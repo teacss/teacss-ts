@@ -6,9 +6,10 @@ let browser;
 beforeAll(async () => {
   browser = await chromium.launch();
 });
+// Playwright allows 30 seconds for graceful shutdown before forced cleanup.
 afterAll(async () => {
   await browser?.close();
-});
+}, 35_000);
 const scenes = ["one", "two"].map((key, index) => ({
   key,
   defaults: { scene: key, value: index + 1 },

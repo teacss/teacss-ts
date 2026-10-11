@@ -288,3 +288,36 @@ by the passing full retry. The failed run is retained. No thresholds, runner
 settings or product source changed for that retry; the timing cause remains
 unproven. Final independent requirements, quality and trail reviews bind to the
 complete staged tree and these receipts before submission.
+
+The five-fix delivery merged [PR #853](https://github.com/teacss/teacss-ts/pull/853):
+reviewed task commit `cb3fc545` became merge `9b20f7f7`. The merge preserved Git
+tree `ba09ebe18798e7358ba6a3d67d9f137e37bd4f87`; local and remote `master`
+were synchronized and clean. Independent requirements, quality and cross-model
+trail reviews approved the final implementation and receipts.
+
+The primary checkout contained 45 ignored artifacts from earlier runs: 40 test
+fixtures, four Finder metadata files and one generated VSIX. They were absent
+from the clean implementation checkout; every shared input was identical. A
+read-only independent review confirmed their test and packaging owners and
+that Storybook does not consume them. They were preserved byte-for-byte under
+`.cache/storybook-review-fixes/checkout-artifacts/`, with original paths and
+checksums in `checkout-artifacts-manifest.json`. The primary source hash then
+matched the frozen acceptance. No source, hash function or gate changed during
+that housekeeping. These documentation additions leave the source-bound
+acceptance valid.
+
+A later documentation-gate run had two 5-second timeouts in a browser-fixture
+hook and Official commons. The exact affected files then passed 36 tests and
+216 assertions. The failed run remains in `verify-delivery-first-failed.log`;
+source, hook settings and thresholds were unchanged while reproducing it.
+Direct Playwright tracing then identified the `afterAll` shutdown wait: every
+case and page had completed, but Bun's default 5-second hook deadline interrupted
+browser closure. Playwright permits 30 seconds for graceful closure before
+forced cleanup. The fixture now gives only that hook 35 seconds while retaining
+awaited closure, all 24 cases, assertions, page/helper limits and case deadlines.
+The candidate trace records browser process exit 0 and completed cleanup; its
+full diagnostic run still had an unchanged disk-cache test timeout. That failure
+is retained, and its timing cause remains unproven. A passing bare `verify` on
+the final tree remains required before submitting this lifecycle repair. The
+test file is excluded from the unchanged Storybook source hash, so the accepted
+development/static browser receipts remain valid.
