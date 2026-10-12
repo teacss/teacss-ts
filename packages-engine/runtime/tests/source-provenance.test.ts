@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { sourceDeclarationIntentsOf, sourceDeclarationStateOf } from "@teacss/config/internal/source-scan";
 import type { Rule } from "@teacss/core";
 import { createDeclarationWatcher } from "../../../packages-integrations/vite/src/source-watcher";
+import { captureLogs } from "../../../scripts/test-logs";
 import { applyTransformerPipeline, createContext } from "../src/index";
 
 it.each(["after", "during"])("keeps active declaration recovery routes when they change %s a failed preparation", async (timing) => {
@@ -127,6 +128,7 @@ it.each(["staging", "commit", "cleanup", "superseded"])("preserves declaration p
 });
 
 it.each(["preparation", "staging", "commit", "cleanup", "callback"])("recovers the generator accepted at the %s boundary after the next load fails", async (phase) => {
+  const logs = captureLogs();
   const root = mkdtempSync(join(tmpdir(), "teacss-accepted-"));
   const entry = join(root, "index.css");
   const source = join(root, "defs.css");
@@ -198,6 +200,7 @@ it.each(["preparation", "staging", "commit", "cleanup", "callback"])("recovers t
     await ctx.reloadConfig();
     expect(callbacks).toBe(3);
     expect((await ctx.generator.generate(new Set())).css).toContain(phase === "cleanup" ? "102px" : "101px");
+    logs.check("failed C");
   } finally {
     report.mockRestore();
     rmSync(root, { recursive: true, force: true });
@@ -205,6 +208,7 @@ it.each(["preparation", "staging", "commit", "cleanup", "callback"])("recovers t
 });
 
 it("publishes only the current failed request and clears obsolete intent before parsing", async () => {
+  const logs = captureLogs();
   const fs = fsDefault;
   const scanner = await import("../../config/src/source-scan-impl");
   const root = mkdtempSync(join(tmpdir(), "teacss-context-failure-"));
@@ -252,6 +256,7 @@ it("publishes only the current failed request and clears obsolete intent before 
     } finally {
       denied.mockRestore();
     }
+    logs.check("shared cause");
   } finally {
     release();
     await initial;

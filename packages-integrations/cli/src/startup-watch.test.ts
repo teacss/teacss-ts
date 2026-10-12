@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { SourceWatchRegistry } from "@teacss/config/internal/source-scan";
 import { type ConsolaReporter, consola } from "consola";
+import { captureLogs } from "../../../scripts/test-logs";
 import { build } from "./index";
 import * as host from "./watcher";
 
@@ -67,6 +68,7 @@ it("replays declaration changes made while the host watcher is still loading", a
 });
 
 it("retries an unchanged declaration after watch reconciliation failed", async () => {
+  const logs = captureLogs();
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-reconcile-"));
   const external = mkdtempSync(join(tmpdir(), "teacss-cli-reconcile-source-"));
   const source = join(external, "defs.css");
@@ -104,6 +106,7 @@ it("retries an unchanged declaration after watch reconciliation failed", async (
     writeFileSync(source, next);
     for (let poll = 0; poll < 100 && !readFileSync(output, "utf8").includes("102px"); poll++) await Bun.sleep(20);
     expect(readFileSync(output, "utf8")).toContain("102px");
+    logs.check("injected reconciliation failure");
   } finally {
     intercepted.mockRestore();
     await session.dispose();

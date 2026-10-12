@@ -3,6 +3,7 @@ import * as nativeFs from "node:fs";
 import { existsSync, promises as fs, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { captureLogs } from "../../../scripts/test-logs";
 import { build } from "./index";
 
 it("respects empty transformed sources and writes them only with rewrite enabled", async () => {
@@ -243,6 +244,7 @@ it.each(["missing", "empty", "exact", "existing", "file-alias"])(
 );
 
 it("recovers a failed staging attempt from a newly declared external source root", async () => {
+  const logs = captureLogs();
   const local = mkdtempSync(join(tmpdir(), "teacss-cli-source-recovery-"));
   const external = mkdtempSync(join(tmpdir(), "teacss-cli-recovery-external-"));
   const sourceRoot = join(external, "future");
@@ -277,6 +279,7 @@ it("recovers a failed staging attempt from a newly declared external source root
       await Bun.sleep(20);
     }
     expect(css).toContain(".gate{width:102px;}");
+    logs.check("waiting for gate declaration");
   } finally {
     await session.dispose();
     rmSync(local, { recursive: true, force: true });
@@ -287,6 +290,7 @@ it("recovers a failed staging attempt from a newly declared external source root
 it.each(["resolved", "factory failure", "staging failure", "permanent factory failure"])(
   "settles declarations created during a CLI reload: %s",
   async (phase) => {
+    const logs = captureLogs();
     const local = mkdtempSync(join(tmpdir(), "teacss-cli-reload-race-"));
     const external = mkdtempSync(join(tmpdir(), "teacss-cli-reload-external-"));
     const file = join(external, "defs.css");
@@ -346,6 +350,7 @@ it.each(["resolved", "factory failure", "staging failure", "permanent factory fa
         expect(readFileSync(output, "utf8")).toContain("101px");
         expect(readFileSync(output, "utf8")).not.toContain("137px");
       } else await waitCss(".gate{width:137px;}");
+      logs.check(...(phase === "resolved" ? [] : permanent ? ["injected reload failure", "permanent failure"] : ["injected reload failure"]));
     } finally {
       await session.dispose();
       rmSync(attemptsRoot, { recursive: true, force: true });
@@ -401,6 +406,7 @@ it("observes declarations created before new native Node CLI reload watchers att
 }, 10000);
 
 it("replaces an errored native declaration watcher before observing a future nested member", async () => {
+  const logs = captureLogs();
   const local = nativeFs.realpathSync(nativeFs.mkdtempSync(join(tmpdir(), "teacss-native-error-")));
   const external = nativeFs.realpathSync(nativeFs.mkdtempSync(join(tmpdir(), "teacss-native-error-source-")));
   nativeFs.mkdirSync(join(external, "nested"));
@@ -459,6 +465,7 @@ it("replaces an errored native declaration watcher before observing a future nes
     expect(css).toContain("103px");
     expect(css).toContain("201px");
     expect(nativeFs.readFileSync(entry, "utf8")).toBe(entryText);
+    logs.check(failure);
   } finally {
     await close?.();
     intercepted.mockRestore();

@@ -3,6 +3,7 @@ import * as fs from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { consola } from "consola";
+import { captureLogs } from "../../../scripts/test-logs";
 import { createAcceptedConfigLoader } from "./recovery";
 import { planSourceWatches, sourceDeclarationStateOf, sourceDeclarationWatchTargets } from "./source-scan";
 import * as scanner from "./source-scan-impl";
@@ -40,6 +41,7 @@ it("keeps accepted A until explicit acceptance and resets reporting on resolutio
 });
 
 it("rejects superseded acceptance and accepts the actual committed copy once", async () => {
+  const logs = captureLogs();
   const inline = { safelist: ["a"] };
   const load = createAcceptedConfigLoader();
   const a = await load("/fixture", inline);
@@ -56,6 +58,7 @@ it("rejects superseded acceptance and accepts the actual committed copy once", a
   const recovered = await load("/fixture", inline);
   expect(recovered.config.safelist).toEqual(["committed"]);
   expect(recovered.sources).toEqual(["/committed.css"]);
+  logs.check(null);
 });
 
 it.each([undefined, null, "primitive", Object.freeze(new Error("frozen"))])("preserves initial thrown identity without an accepted candidate (%p)", async (cause) => {
@@ -73,6 +76,7 @@ it.each([undefined, null, "primitive", Object.freeze(new Error("frozen"))])("pre
 });
 
 it.each(["read", "enumerate"] as const)("carries an initial %s failure on its exact request and recovers after repair", async (operation) => {
+  const logs = captureLogs();
   const root = fs.mkdtempSync(join(tmpdir(), "teacss-request-"));
   const entry = join(root, "index.css");
   const physical = join(root, "physical");
@@ -112,6 +116,7 @@ it.each(["read", "enumerate"] as const)("carries an initial %s failure on its ex
     const result = await repaired;
     expect(result.config.shortcuts).toEqual({ probe: "w:1" });
     expect(sourceDeclarationStateOf(repaired)).toBe(sourceDeclarationStateOf(result));
+    logs.check();
   } finally {
     intercepted.mockRestore();
     fs.rmSync(root, { recursive: true, force: true });
@@ -119,6 +124,7 @@ it.each(["read", "enumerate"] as const)("carries an initial %s failure on its ex
 });
 
 it.each([true, false])("follows the latest request observation when superseded failure settles (latest rejects %p)", async (rejectLatest) => {
+  const logs = captureLogs();
   const root = fs.mkdtempSync(join(tmpdir(), "teacss-request-order-"));
   const entry = join(root, "index.css");
   fs.writeFileSync(entry, '@source "./old.css"; @teacss;');
@@ -148,6 +154,7 @@ it.each([true, false])("follows the latest request observation when superseded f
     expect(await Promise.allSettled([old])).toEqual(latestSettlement);
     expect(sourceDeclarationStateOf(old)).toBe(sourceDeclarationStateOf(latest));
     expect(sourceDeclarationStateOf(old)?.attempted?.patterns).toEqual(["./new.css"]);
+    logs.check();
   } finally {
     intercepted.mockRestore();
     fs.rmSync(root, { recursive: true, force: true });

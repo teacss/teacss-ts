@@ -9,6 +9,7 @@ import { presetStandard } from "@teacss/preset-standard";
 import { consola } from "consola";
 import MagicString from "magic-string";
 import postcss from "postcss";
+import { captureLogs } from "../../../scripts/test-logs";
 import { parseApply as parsePostcssApply } from "./apply";
 import { createPlugin } from "./esm";
 import defaultPluginTeacss, { pluginTeacss } from "./index";
@@ -1457,6 +1458,7 @@ it("retries declarations changed by generator construction before caching the pr
 });
 
 it("retains missing attempted source roots across cached PostCSS recovery", async () => {
+  const logs = captureLogs();
   const dir = repoTempDir("postcss-attempted-root-");
   const external = mkdtempSync(join(tmpdir(), "teacss-postcss-attempted-"));
   dirs.push(external);
@@ -1484,9 +1486,11 @@ it("retains missing attempted source roots across cached PostCSS recovery", asyn
   writeFileSync(file, '@shortcut gate "next:rule"; @safelist "gate";');
   expect((await processCss()).css).toContain(".gate{width:137px;}");
   expect(recovered.messages.some((message) => message.type === "dir-dependency" && message.dir === external && String(message.glob).includes("future"))).toBe(true);
+  logs.check("waiting for declarations");
 });
 
 it.each(["construction", "instability"])("keeps the reusable PostCSS generator after rejected %s and failed loading", async (phase) => {
+  const logs = captureLogs();
   const dir = repoTempDir("postcss-accepted-");
   const entry = join(dir, "index.css");
   const flag = join(dir, "reject");
@@ -1510,4 +1514,5 @@ it.each(["construction", "instability"])("keeps the reusable PostCSS generator a
   writeFileSync(entry, failingEntry);
   expect((await process()).css).toContain("101px");
   expect((await process()).css).toContain("101px");
+  logs.check("failed C");
 });

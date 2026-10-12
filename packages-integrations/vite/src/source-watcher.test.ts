@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createRecoveryConfigLoader } from "@teacss/config";
 import { attachSourceDeclarations, observeSourceDeclarations, sourceDeclarationSnapshot, sourceDeclarationStateOf } from "@teacss/config/internal/source-scan";
+import { captureLogs } from "../../../scripts/test-logs";
 import { createDeclarationWatcher } from "./source-watcher";
 
 it("retires inside a failed refresh callback and drains only during external close", async () => {
@@ -49,6 +50,7 @@ it("retires inside a failed refresh callback and drains only during external clo
 });
 
 it.each(["directory", "file"])("recovers on a physical edit after discovering a %s alias whose first member read fails", async (kind) => {
+  const logs = captureLogs();
   const root = fs.realpathSync(mkdtempSync(join(tmpdir(), "teacss-failed-route-")));
   const lexical = join(root, "lexical");
   const physical = join(root, "physical");
@@ -92,6 +94,7 @@ it.each(["directory", "file"])("recovers on a physical edit after discovering a 
     expect(recovered).toBe(true);
     expect(errors).toEqual([]);
     expect(fs.readFileSync(entry, "utf8")).toBe(`@source "${lexical}/**/*.css"; @teacss;`);
+    logs.check("fixture denied");
   } finally {
     intercepted.mockRestore();
     await watcher.close();

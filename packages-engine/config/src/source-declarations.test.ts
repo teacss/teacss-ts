@@ -2,6 +2,7 @@ import { afterEach, expect, it, spyOn } from "bun:test";
 import fsDefault, * as fs from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { captureLogs } from "../../../scripts/test-logs";
 import { createRecoveryConfigLoader, getConfigSourcesFromError, loadConfig, resolveEntryConfig } from "./index";
 import { observeSourceDeclarations, planSourceWatches, sourceDeclarationStateOf, sourceDeclarationsOf, sourceWatchEventRelevant, sourceWatchTargets } from "./source-scan";
 
@@ -92,6 +93,7 @@ it("preserves literal backslashes in native POSIX watch child names", () => {
 });
 
 it("retains attempted declarations when a preset throws a frozen error", async () => {
+  const logs = captureLogs();
   const root = fixture();
   const file = join(root, "defs.css");
   const entry = join(root, "index.css");
@@ -107,6 +109,7 @@ it("retains attempted declarations when a preset throws a frozen error", async (
   expect(state.attempted?.patterns).toEqual(["./defs.css"]);
   fs.writeFileSync(file, '@shortcut frozen-probe "w:1";');
   expect((await observeSourceDeclarations(state.attempted!)).signature).not.toBe(state.attempted?.signature);
+  logs.check("frozen preset failure");
 });
 
 it.each(["tree", "exact"] as const)("keeps bounded physical sentinels for a dangling %s source symlink and replaces retargeted routes", (kind) => {
@@ -171,6 +174,7 @@ it("shares native watches across lexical aliases and unions their shallow childr
 });
 
 it.each(['"waiting"', "null", "undefined"])("retains parsed source intent after a preset throws %s", async (cause) => {
+  const logs = captureLogs();
   const root = fixture();
   const entry = join(root, "index.css");
   fs.writeFileSync(entry, "@teacss;");
@@ -180,9 +184,11 @@ it.each(['"waiting"', "null", "undefined"])("retains parsed source intent after 
   fs.writeFileSync(entry, '@presets "./preset.mjs"; @source "./future/*.css"; @teacss;');
   const recovered = await load(root, entry);
   expect(sourceDeclarationStateOf(recovered)?.attempted?.patterns).toEqual(["./future/*.css"]);
+  logs.check(cause === '"waiting"' ? "waiting" : cause === "null" ? null : undefined);
 });
 
 it("retains parsed source intent when a member cannot be read", async () => {
+  const logs = captureLogs();
   const root = fixture();
   const entry = join(root, "index.css");
   const file = join(root, "defs.css");
@@ -199,6 +205,7 @@ it("retains parsed source intent when a member cannot be read", async () => {
   try {
     const recovered = await load(root, entry);
     expect(sourceDeclarationStateOf(recovered)?.attempted?.patterns).toEqual(["./defs.css"]);
+    logs.check("blocked source");
   } finally {
     intercepted.mockRestore();
   }
@@ -223,6 +230,7 @@ it.each(['"waiting"', "null", "undefined"])("preserves the public rejection valu
 });
 
 it.each(["enumerate", "read"] as const)("retains a stable %s failure and repairs without changing the entry", async (operation) => {
+  const logs = captureLogs();
   const root = fixture();
   const entry = join(root, "index.css");
   const file = join(root, "defs.css");
@@ -265,9 +273,11 @@ it.each(["enumerate", "read"] as const)("retains a stable %s failure and repairs
   const repaired = await load(root, entry);
   expect(repaired.config.shortcuts).toEqual({ repaired: "w:1" });
   expect(sourceDeclarationStateOf(repaired)?.attempted?.status).toBe("read");
+  logs.check(cause);
 });
 
 it("keeps failed declaration evidence local when a newer request wins", async () => {
+  const logs = captureLogs();
   const root = fixture();
   const entry = join(root, "index.css");
   fs.writeFileSync(entry, "@teacss;");
@@ -297,6 +307,7 @@ it("keeps failed declaration evidence local when a newer request wins", async ()
     reject(null);
     expect(await old).toBe(latest);
     expect(sourceDeclarationStateOf(latest)?.attempted?.patterns).toEqual(["./new.css"]);
+    logs.check();
   } finally {
     intercepted.mockRestore();
   }
@@ -321,6 +332,7 @@ it("keeps the entry dependency on an entry read failure", async () => {
 });
 
 it("keeps separate attempts when a reused read error is frozen between failures", async () => {
+  const logs = captureLogs();
   const root = fixture();
   const entry = join(root, "index.css");
   const first = join(root, "first.css");
@@ -346,6 +358,7 @@ it("keeps separate attempts when a reused read error is frozen between failures"
     expect(current?.patterns).toEqual(["./next.css"]);
     expect(previous?.status === "failed" && previous.cause).toBe(cause);
     expect(current?.status === "failed" && current.cause).toBe(cause);
+    logs.check(cause);
   } finally {
     intercepted.mockRestore();
   }

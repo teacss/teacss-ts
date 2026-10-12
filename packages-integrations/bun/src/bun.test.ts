@@ -7,6 +7,7 @@ import { join, sep } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
 import type { BuildConfig, BuildOutput, OnLoadArgs, OnLoadCallback, OnStartCallback, PluginBuilder, PluginConstraints } from "bun";
 import { consola } from "consola";
+import { captureLogs } from "../../../scripts/test-logs";
 import { pluginTeacss, watchTeacssBuild } from "./index";
 
 const root = mkdtempSync(join(tmpdir(), "teacss-bun-"));
@@ -1399,6 +1400,7 @@ it.each(["existing", "empty", "missing", "exact"])(
 );
 
 it.each(["factory", "staging", "permanent factory failure"])("settles declarations created during a failed Bun %s reload", async (phase) => {
+  const logs = captureLogs();
   const local = mkdtempSync(join(root, "recovery-race-"));
   const external = mkdtempSync(join(tmpdir(), "teacss-bun-recovery-external-"));
   const file = join(external, "defs.css");
@@ -1438,6 +1440,8 @@ it.each(["factory", "staging", "permanent factory failure"])("settles declaratio
       expect(css).toContain("137px");
       expect(css).toContain(".gate");
     }
+    // A staging failure is not reported through consola.
+    logs.check(...(phase === "staging" ? [] : permanent ? ["injected reload failure", "permanent failure"] : ["injected reload failure"]));
   } finally {
     await session.dispose();
     rmSync(attemptsRoot, { recursive: true, force: true });

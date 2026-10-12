@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { build, createServer } from "vite";
+import { captureLogs } from "../../../scripts/test-logs";
 import { pluginTeacss } from "./index";
 
 for (const mode of ["dev", "build"] as const) {
@@ -118,6 +119,7 @@ for (const mode of ["dev", "build"] as const) {
 it.each(["factory", "staging", "permanent factory failure"])(
   "settles declarations created during a failed Vite %s reload",
   async (phase) => {
+    const logs = captureLogs();
     const local = mkdtempSync(join(tmpdir(), "teacss-vite-recovery-race-"));
     const external = mkdtempSync(join(tmpdir(), "teacss-vite-recovery-external-"));
     const file = join(external, "defs.css");
@@ -162,6 +164,8 @@ it.each(["factory", "staging", "permanent factory failure"])(
         expect(css).toContain("137px");
         expect(css).toContain(".gate");
       }
+      // A staging failure is not reported through consola.
+      logs.check(...(phase === "staging" ? [] : permanent ? ["injected reload failure", "permanent failure"] : ["injected reload failure"]));
     } finally {
       await server.close();
       rmSync(attemptsRoot, { recursive: true, force: true });

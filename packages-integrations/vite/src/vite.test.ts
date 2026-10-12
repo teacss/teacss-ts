@@ -7,6 +7,7 @@ import { resolveEntryConfig } from "@teacss/config";
 import { presetStandard } from "@teacss/preset-standard";
 import { consola } from "consola";
 import { build, createServer } from "vite";
+import { captureLogs } from "../../../scripts/test-logs";
 import { pluginTeacss } from "./index";
 
 const root = join(import.meta.dir, ".tmp", "empty-root");
@@ -2083,6 +2084,7 @@ it("invalidates generated CSS snapshots when the build context changes", async (
 });
 
 it.each(["serve", "build"])("keeps retained declaration members out of %s host config watches after a same-intent failure", async (command) => {
+  const logs = captureLogs();
   const local = configTempDir("retained-member-host-");
   const external = configTempDir("retained-member-source-");
   const source = join(external, "defs.css");
@@ -2110,6 +2112,7 @@ it.each(["serve", "build"])("keeps retained declaration members out of %s host c
     expect(watched).not.toContain(external);
     const ctx = (plugins[1] as any).api.getContext();
     expect((await ctx.generator.generate(new Set())).css).toContain("101px");
+    logs.check("waiting for source");
   } finally {
     await main.closeBundle();
   }
