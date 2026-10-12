@@ -130,13 +130,64 @@ and sibling ordering can require one-level native parent-name queries, including
 at the filesystem root. Unplanned entries are filtered before crawler processing,
 so these queries do not enter unrelated directory trees. Input-preserving
 canonical APIs and non-ASCII names can require more parent queries. Exact file
-matching has no planning `stat` gate. Native names, types and sibling order are
-preserved. Followed symlink targets are permitted only on their own traversal
+matching has no planning `stat` gate. Native names and sibling order are
+preserved. A proven directory symlink on a strict ancestor route may be presented
+as a directory when a later declared route link would otherwise trigger the
+crawler’s false cycle detection. Positive source boundaries and the innermost
+route link retain their symlink type and cycle handling. Followed symlink targets are permitted only on their own traversal
 route; excluded links do not widen other branches. Explicit root-wide positives
 and followed source symlinks may still reach the filesystem root. Parent files
 precede descendant files; independent subtree completion order is unspecified.
 Source strings, matching coordinates and integration-specific defaults and
 directory-expansion policies are preserved.
+
+CLI, Vite development/build watch, and Bun watch retain declaration watch intent
+when matched CSS or an entire source root disappears. Recursive watches stay
+inside positive source trees; filtered shallow ancestry watches detect missing
+paths and root replacement, including the physical ancestry of source symlinks.
+The scanner records physical subtrees that its traversal enters through links,
+including empty nested targets. Unresolved links retain only shallow recovery
+routes because resolution fails before the crawler checks exclusions and cycles.
+They grant no recursive physical watch permission. Complete and failed reads
+retain these routes without changing lexical matches or scanning unrelated trees.
+Complete source members and failed member-read paths also retain exact watch
+targets, so glob-matched CSS file symlinks observe physical changes through
+filtered shallow ancestry. Active asynchronous watcher faults retire and report
+the failed handle, then prompt one replacement per unchanged plan. A relevant
+filesystem event on that plan's route or changed topology permits a new attempt; repeated faults alone
+do not keep scheduling replacements. A direct native watch-creation `EACCES`
+retains every successfully opened desired watch and reports the original error.
+Filtered shallow sentinels permit recovery after source permissions change.
+Other unexpected creation failures roll back the staged watches.
+Watch planning retains verified higher shallow routes and healthy source plans
+when native `stat`, `lstat`, or `readlink` denies access with `EACCES`. It reports
+the original causes after committing the usable watches, without scheduling a
+planner retry. Unverified directories grant no watch identity or recursion; other
+unexpected planning errors still propagate immediately.
+PostCSS rechecks declaration membership and contents
+on each processor run. Configuration snapshots record the source CSS actually
+read, so later observations cannot certify stale declarations. After recovery,
+the last-good generator stays active while attempted roots remain observed. A
+change since the failed attempt read its sources triggers another load; an
+unchanged failed attempt settles without repeatedly loading. Parsed source intent
+survives failed enumeration, failed member reads and primitive preset errors,
+including the first failed load before a generator is accepted. Runtime publishes
+that current attempt without invoking the resolved-configuration callback.
+Declaration enumeration retains the first material native callback error and
+waits for the traversal to finish before returning failure with its observed
+routes. Generic content enumeration retains the crawler's error suppression.
+Enumeration `ENOENT`, `ENOTDIR`, and `ELOOP` retain topology absence semantics.
+An enumerated member that disappears during reading fails the attempt. A later
+complete read can accept its absence. Runtime promotes recovery only after the
+live generator commits; PostCSS promotes only its stable reusable generator.
+Rejected or superseded candidates retain the previous accepted configuration,
+while cleanup after a successful commit retains the new one. The public recovery
+loader continues to accept successful resolution immediately. CLI and Vite keep
+complete accepted and attempted members out of host config watches independently
+of intent deduplication. These watches do
+not expand CLI entry extraction or Vite's loaded-module extraction.
+A bounded declaration check every 500 ms also recovers changes omitted by native
+callbacks; unchanged declarations do not reload configuration or rebuild.
 
 Extraction is file-aware for JavaScript, TypeScript, JSX, TSX and MDX;
 HTML quoted and unquoted class attributes are supported.

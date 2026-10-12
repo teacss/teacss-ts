@@ -1,7 +1,10 @@
 import { describe, expect, it } from "bun:test";
 import { join } from "node:path";
+import { type SourceWatchPlan, SourceWatchRegistry, sourceWatchTargets } from "@teacss/config/internal/source-scan";
 import type { BuildConfig, BunPlugin } from "bun";
-import { buildConfigForWatch, sourceWatchTarget, TransactionalWatchers } from "./watch-runtime";
+import { buildConfigForWatch } from "./watch-runtime";
+
+const plan = (directory: string): SourceWatchPlan => ({ directory, recursive: true, children: [], identity: "initial" });
 
 class FakeWatcher {
   closed = false;
@@ -28,7 +31,7 @@ describe("@teacss/bun watch runtime", () => {
   it("compresses child roots beneath an already watched parent", () => {
     const root = join("/workspace", "project");
     const opened: string[] = [];
-    const registry = new TransactionalWatchers(
+    const registry = new SourceWatchRegistry(
       (directory) => {
         opened.push(directory);
         return new FakeWatcher();
@@ -37,11 +40,11 @@ describe("@teacss/bun watch runtime", () => {
       () => {},
     );
 
-    registry.reconcile([join(root, "src"), join(root, "src", "nested"), root, join("/workspace", "project-other")]);
+    registry.reconcile({ plans: [join(root, "src"), join(root, "src", "nested"), root, join("/workspace", "project-other")].map(plan), permissionErrors: [] });
 
     expect(registry.roots).toEqual([root, join("/workspace", "project-other")]);
     expect(opened).toEqual([root, join("/workspace", "project-other")]);
-    registry.dispose();
+    registry.retire();
   });
 
   it("keeps the old topology and closes staged watchers when reconciliation fails", () => {
@@ -50,7 +53,7 @@ describe("@teacss/bun watch runtime", () => {
     const third = join("/workspace", "failure");
     const opened = new Map<string, FakeWatcher[]>();
     let failDirectory: string | undefined;
-    const registry = new TransactionalWatchers(
+    const registry = new SourceWatchRegistry(
       (directory) => {
         const watcher = new FakeWatcher(directory === failDirectory);
         const watchers = opened.get(directory) ?? [];
@@ -62,23 +65,23 @@ describe("@teacss/bun watch runtime", () => {
       () => {},
     );
 
-    registry.reconcile([first]);
+    registry.reconcile({ plans: [first].map(plan), permissionErrors: [] });
     const initial = opened.get(first)?.[0];
     failDirectory = third;
 
-    expect(() => registry.reconcile([second, third])).toThrow("listener setup failed");
+    expect(() => registry.reconcile({ plans: [second, third].map(plan), permissionErrors: [] })).toThrow("listener setup failed");
     expect(registry.roots).toEqual([first]);
     expect(initial?.closed).toEqual(false);
     expect(opened.get(second)?.[0]?.closed).toEqual(true);
     expect(opened.get(third)?.[0]?.closed).toEqual(true);
-    registry.dispose();
+    registry.retire();
   });
 
   it("does not create watchers when a late reconciliation arrives after dispose", () => {
     const first = join("/workspace", "first");
     const second = join("/workspace", "second");
     const opened: FakeWatcher[] = [];
-    const registry = new TransactionalWatchers(
+    const registry = new SourceWatchRegistry(
       () => {
         const watcher = new FakeWatcher();
         opened.push(watcher);
@@ -88,9 +91,9 @@ describe("@teacss/bun watch runtime", () => {
       () => {},
     );
 
-    registry.reconcile([first]);
-    registry.dispose();
-    registry.reconcile([second]);
+    registry.reconcile({ plans: [first].map(plan), permissionErrors: [] });
+    registry.retire();
+    registry.reconcile({ plans: [second].map(plan), permissionErrors: [] });
 
     expect(opened.length).toEqual(1);
     expect(opened[0]?.closed).toEqual(true);
@@ -101,7 +104,7 @@ describe("@teacss/bun watch runtime", () => {
     const root = join("/workspace", "project");
     const opened: FakeWatcher[] = [];
     const errors: unknown[] = [];
-    const registry = new TransactionalWatchers(
+    const registry = new SourceWatchRegistry(
       () => {
         const watcher = new FakeWatcher();
         opened.push(watcher);
@@ -111,7 +114,7 @@ describe("@teacss/bun watch runtime", () => {
       (error) => errors.push(error),
     );
 
-    registry.reconcile([root]);
+    registry.reconcile({ plans: [root].map(plan), permissionErrors: [] });
     const failure = new Error("watch failed");
     opened[0].fail(failure);
 
@@ -119,10 +122,10 @@ describe("@teacss/bun watch runtime", () => {
     expect(registry.roots).toEqual([]);
     expect(errors).toEqual([failure]);
 
-    registry.reconcile([root]);
+    registry.reconcile({ plans: [root].map(plan), permissionErrors: [] });
     expect(opened.length).toEqual(2);
     expect(registry.roots).toEqual([root]);
-    registry.dispose();
+    registry.retire();
   });
 
   it("omits unsupported metafile options without changing the minimum Bun version", () => {
@@ -141,6 +144,60 @@ describe("@teacss/bun watch runtime", () => {
   });
 
   it("resolves only the authored glob syntax when the cwd contains brackets", () => {
-    expect(sourceWatchTarget(join("/workspace", "[app]"), "src/**/*.tsx")).toEqual(join("/workspace", "[app]", "src"));
+    expect(sourceWatchTargets(["src/**/*.tsx"], join("/workspace", "[app]"))).toEqual([{ kind: "tree", path: join("/workspace", "[app]", "src") }]);
   });
+});
+
+it("ignores obsolete native events and errors after replacing an exact handle", () => {
+  const events: Array<(type: string, filename: string | Buffer | null) => void> = [];
+  const handles: FakeWatcher[] = [];
+  const changes: (string | undefined)[] = [];
+  const errors: unknown[] = [];
+  const registry = new SourceWatchRegistry(
+    (_directory, emit) => {
+      events.push(emit);
+      const handle = new FakeWatcher();
+      handles.push(handle);
+      return handle;
+    },
+    (target) => changes.push(target),
+    (error) => errors.push(error),
+  );
+  registry.reconcile({ plans: [plan("/first")], permissionErrors: [] });
+  registry.reconcile({ plans: [plan("/next")], permissionErrors: [] });
+  events[0]("change", "defs.css");
+  handles[0].fail(new Error("stale handle"));
+  expect(changes).toEqual([]);
+  expect(errors).toEqual([]);
+  events[1]("change", "defs.css");
+  expect(changes).toEqual(["/next/defs.css"]);
+  registry.retire();
+  events[1]("change", "defs.css");
+  expect(changes).toEqual(["/next/defs.css"]);
+});
+
+it("rolls back partially opened native handles and tolerates reentrant retirement", () => {
+  const handles: FakeWatcher[] = [];
+  let retireOnOpen = false;
+  let failOpen = false;
+  const registry = new SourceWatchRegistry(
+    (directory) => {
+      if (failOpen && directory === "/third-long") throw new Error("open failed");
+      const handle = new FakeWatcher();
+      handles.push(handle);
+      if (retireOnOpen) registry.retire();
+      return handle;
+    },
+    () => {},
+    () => {},
+  );
+  registry.reconcile({ plans: [plan("/first")], permissionErrors: [] });
+  failOpen = true;
+  expect(() => registry.reconcile({ plans: [plan("/second"), plan("/third-long")], permissionErrors: [] })).toThrow("open failed");
+  expect(handles.map((handle) => handle.closed)).toEqual([false, true]);
+  failOpen = false;
+  retireOnOpen = true;
+  registry.reconcile({ plans: [plan("/second")], permissionErrors: [] });
+  registry.retire();
+  expect(handles.every((handle) => handle.closed)).toBe(true);
 });

@@ -53,3 +53,16 @@ Use a build adapter when another tool owns the module graph. Class sorting is
 editor-owned, not a CLI command.
 
 Pre-1.0.
+
+Watch mode reloads source-scanned `@shortcut` and `@safelist` declarations when
+matched CSS is added, changed, removed, or recreated, including external absolute
+sources and initially missing source roots. CLI entry patterns still determine
+which files contribute extracted utility tokens.
+A bounded declaration check every 500 ms also recovers changes omitted by native
+callbacks; unchanged declarations do not reload configuration or rebuild.
+
+Glob-matched CSS file symlinks observe their physical file targets through
+filtered shallow parent watches, including recovery after a failed member read.
+Nested source directory symlinks observe physical target changes, including empty
+targets and target deletion or recreation. Missing routes use shallow parent
+observation. Failed reads retain the last accepted configuration.

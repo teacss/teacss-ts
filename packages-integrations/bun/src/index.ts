@@ -1,15 +1,16 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { existsSync, type Stats, statSync, watch as watchFileSystem } from "node:fs";
+import { existsSync, type Stats, watch as watchFileSystem } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { dirname, isAbsolute, resolve } from "node:path";
 import process from "node:process";
-import { scanSourceFiles } from "@teacss/config/internal/source-scan";
+import { entryDiscoveryFiles } from "@teacss/config";
+import { createSourceDeclarationCheck, planSourceWatches, probeSourceDeclarations, type SourceDeclarationProbe, SourceWatchRegistry, type SourceWatchTarget, scanSourceFiles, sourceDeclarationStateOf, sourceDeclarationWatchTargets, sourceWatchTargets } from "@teacss/config/internal/source-scan";
 import type { UserConfig, UserConfigDefaults } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
 import { applyTransformerPipeline, createContext, defaultFilesystemGlobs } from "@teacss/runtime";
 import { DEFAULT_SOURCE_IGNORE, generateSources, readSourceFile } from "@teacss/runtime/source-generation";
 import type { BuildConfig, BuildOutput, BunPlugin } from "bun";
-import { buildConfigForWatch, sourceWatchTarget, TransactionalWatchers } from "./watch-runtime";
+import { buildConfigForWatch } from "./watch-runtime";
 
 /** Ids that resolve to the generated TeaCSS utility stylesheet. */
 const ENTRY_RE = /^(?:virtual:)?teacss\.css$/;
@@ -129,18 +130,6 @@ export interface TeacssBuildWatchSession {
   dispose(): Promise<void>;
 }
 
-function existingWatchDirectory(target: string): string {
-  let current = target;
-  const currentStats = statSync(current, { throwIfNoEntry: false });
-  if (currentStats?.isFile()) current = dirname(current);
-  while (!existsSync(current)) {
-    const parent = dirname(current);
-    if (parent === current) break;
-    current = parent;
-  }
-  return current;
-}
-
 function fileSignature(stats: Stats): string {
   return `${stats.mtimeMs}:${stats.ctimeMs}:${stats.size}:${stats.ino}`;
 }
@@ -225,16 +214,15 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
     return invokeCallback("error", onError, error);
   }
 
-  function topologyTargets(files: readonly string[], inputs: ReadonlySet<string> = buildInputs): Set<string> {
-    const targets = new Set<string>([...ctx.getConfigFileList(), ...entrypoints, ...inputs, ...files]);
+  function topologyTargets(files: readonly string[], inputs: ReadonlySet<string> = buildInputs): SourceWatchTarget[] {
+    const targets: SourceWatchTarget[] = [...ctx.getConfigFileList(), ...entrypoints, ...inputs, ...files].map((path) => ({ kind: "exact", path }));
     if (typeof configOrPath !== "object") {
       const target = typeof configOrPath === "string" ? resolve(root, configOrPath) : root;
-      targets.add(target);
+      if (target.endsWith(".css")) targets.push({ kind: "exact", path: target });
+      else for (const file of entryDiscoveryFiles) targets.push({ kind: "exact", path: resolve(target, file) });
     }
-    const base = scanRoot();
-    for (const pattern of ctx.generator.config.content?.filesystem ?? defaultFilesystemGlobs) {
-      if (!pattern.startsWith("!")) targets.add(sourceWatchTarget(base, pattern));
-    }
+    targets.push(...sourceWatchTargets(ctx.generator.config.content?.filesystem ?? defaultFilesystemGlobs, scanRoot(), true));
+    targets.push(...sourceDeclarationWatchTargets(sourceDeclarationStateOf(ctx)));
     return targets;
   }
 
@@ -268,8 +256,8 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
     return (await snapshotPathSets([trackedPaths(files, inputs)]))[0];
   }
 
-  const watchers = new TransactionalWatchers(
-    (directory, onChange) => watchFileSystem(directory, { recursive: true }, onChange),
+  const watchers = new SourceWatchRegistry(
+    (directory, onChange, recursive) => watchFileSystem(directory, { recursive }, onChange),
     (target) => {
       if (target !== undefined && stabilizationInputs.has(target)) changeVersion++;
       if (!watchEventsReady) {
@@ -280,14 +268,12 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
     },
     (error) => {
       void reportError(error);
-      if (!watchEventsReady) startupChange = true;
-      else schedule();
     },
   );
 
   function reconcileWatchers(files: readonly string[], inputs: ReadonlySet<string> = buildInputs) {
+    watchers.reconcile(planSourceWatches(topologyTargets(files, inputs)));
     stabilizationInputs = trackedPaths(files, inputs);
-    return watchers.reconcile(Array.from(topologyTargets(files, inputs), existingWatchDirectory));
   }
 
   function combineErrors(primary: unknown, secondary: unknown, message: string): unknown {
@@ -302,6 +288,9 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
     );
   }
 
+  let declarationsBeforeLoad: SourceDeclarationProbe | undefined;
+  let declarationBaseline: SourceDeclarationProbe | undefined;
+
   async function recoverFrom(error: unknown, inputs: ReadonlySet<string> = buildInputs): Promise<void> {
     if (disposed) return;
     let failure = error;
@@ -314,6 +303,14 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
     if (disposed) return;
     try {
       reconcileWatchers(files, inputs);
+      const declarationState = sourceDeclarationStateOf(ctx);
+      const baseline = await probeSourceDeclarations(declarationState, true, declarationsBeforeLoad);
+      declarationBaseline = baseline;
+      if ((await probeSourceDeclarations(declarationState)).signature !== baseline.signature) {
+        forceBuild = true;
+        if (watchEventsReady) queued = true;
+        else startupChange = true;
+      }
     } catch (watchError) {
       failure = combineErrors(failure, watchError, "TeaCSS build and watcher reconciliation failed");
     }
@@ -322,7 +319,10 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
 
   async function buildOnce(): Promise<void> {
     if (disposed) return;
+    declarationsBeforeLoad = await probeSourceDeclarations(sourceDeclarationStateOf(ctx));
     const attemptChangeVersion = changeVersion;
+    const previousInputs = new Set(stabilizationInputs);
+    const [beforeLoad] = await snapshotPathSets([previousInputs]);
     if (rootInitialized) {
       await ctx.reloadConfig();
     } else {
@@ -334,11 +334,18 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
     if (disposed) return;
     reconcileWatchers(files);
     if (disposed) return;
+    const declarationState = sourceDeclarationStateOf(ctx);
+    const attemptedDeclarations = await probeSourceDeclarations(declarationState, true, declarationsBeforeLoad);
+    declarationBaseline = attemptedDeclarations;
+    const observedDeclarations = await probeSourceDeclarations(declarationState);
+    const declarationsChanged = attemptedDeclarations.signature !== observedDeclarations.signature;
+    const [afterLoad] = await snapshotPathSets([previousInputs]);
+    const changedDuringLoad = beforeLoad !== afterLoad || declarationsChanged;
     const nextSignature = await snapshot(files);
     if (disposed) return;
     const forced = forceBuild;
     forceBuild = false;
-    if (!forced && version > 0 && latestError === undefined && nextSignature === inputSignature) {
+    if (!forced && !changedDuringLoad && version > 0 && latestError === undefined && nextSignature === inputSignature) {
       return;
     }
 
@@ -355,12 +362,13 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
     const nextBuildInputs = buildInputPaths(result, true);
     const currentFiles = await sourceFiles();
     if (disposed) return;
-    const discoveredUnwatchedInput = [...nextBuildInputs].some((file) => !watchers.covers(file));
+    const discoveredUnwatchedInput = [...nextBuildInputs].some((file) => !stabilizationInputs.has(file));
     reconcileWatchers(currentFiles, nextBuildInputs);
     if (disposed) return;
     const [currentKnownSignature, nextInputSignature] = await snapshotPathSets([trackedPaths(currentFiles), trackedPaths(currentFiles, nextBuildInputs)]);
     if (disposed) return;
-    const requiresStabilization = discoveredUnwatchedInput || currentKnownSignature !== nextSignature || changeVersion !== attemptChangeVersion;
+    const finalDeclarations = await probeSourceDeclarations(declarationState);
+    const requiresStabilization = changedDuringLoad || attemptedDeclarations?.signature !== finalDeclarations?.signature || discoveredUnwatchedInput || currentKnownSignature !== nextSignature || changeVersion !== attemptChangeVersion;
 
     latestResult = result;
     latestError = undefined;
@@ -407,13 +415,23 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
 
   function stopWatching() {
     disposed = true;
+    integrity.retire();
     if (timer) clearTimeout(timer);
     timer = undefined;
-    watchers.dispose();
+    watchers.retire();
   }
 
   await attemptBuild();
   watchEventsReady = true;
+  const integrity = createSourceDeclarationCheck(
+    () => sourceDeclarationStateOf(ctx),
+    async (current) => {
+      if (disposed || timer || queued || current.signature === declarationBaseline?.signature) return;
+      if (running) queued = true;
+      else schedule();
+    },
+    reportError,
+  );
   if (startupChange) schedule();
 
   return {
@@ -435,6 +453,7 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
       }
       disposal ??= (async () => {
         stopWatching();
+        await integrity.close();
         await running;
         await drainCallbacks();
       })();

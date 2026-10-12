@@ -60,9 +60,12 @@ traversal. The filesystem adapter avoids listing ordinary ancestors when bounded
 metadata queries establish one directory's native spelling. It compares native
 canonical results for the original and alternate ASCII case. Uncertain identity,
 metadata errors, symlinks, exact file leaves and multiple planned siblings require
-a cached, one-level parent-name query. These queries retain native entry names,
-types and order, but filter out unplanned children before the crawler processes
-them. A necessary query may read the filesystem root; it does not enter unrelated
+a cached, one-level parent-name query. These queries retain native names and
+sibling order, but filter out unplanned children before the crawler processes
+them. A proven strict-ancestor directory alias can be presented as a directory
+when a later alias on the same route would otherwise create a false crawler cycle;
+positive recursive source boundaries retain their native types. A necessary query
+may read the filesystem root; it does not enter unrelated
 directory trees. Input-preserving canonical APIs and non-ASCII names can require
 more parent queries. Exact files do not depend on a planning `stat` succeeding.
 A followed source symlink admits its target only along that traversal's callbacks.
@@ -72,6 +75,13 @@ subtree completion remains asynchronous. Callers own default patterns, file read
 extraction and dependency registration.
 The direct picomatch dependency parses static prefixes, including escapes, braces
 and extglobs; tinyglobby owns all matching and crawler behavior.
+
+Internal watch planning returns verified plans and original permission errors
+separately. Native `stat`, `lstat`, or `readlink` `EACCES` preserves accessible
+shallow ancestry and healthy source plans without inventing directory identities
+or recursive permission. The registry reports those errors after committing
+the usable watches; existing native events observe source-only permission repair.
+Other unexpected planning errors still propagate immediately.
 
 This package does not extract application utilities, generate CSS, or manage a
 build tool's lifecycle.
@@ -127,3 +137,9 @@ Alias names never become selectable role-list candidates.
 The shared semantic compiler `resolveCustomTheme(blocks, baseline)` validates
 against resolved preset values and palette identities and reports
 `EntryConfigError.diagnostics` with original file/range locations.
+
+Source declaration loading requires a complete enumeration. Native enumeration
+errors retain the original cause after the traversal finishes, so recovery keeps
+the accepted shortcuts and safelists. Missing paths, non-directory components, and
+link cycles remain topology absence. Generic `scanSourceFiles` callers retain
+tinyglobby's existing error suppression.

@@ -575,3 +575,22 @@ it("recovery loader follows the dynamically latest request while recovering", as
   expect(staleRecovery).toEqual(current);
   expect(reportError.mock.calls.length).toEqual(0);
 });
+
+it("accepts public successful resolution before its promise continuation", async () => {
+  let failed = false;
+  const config = {
+    get safelist() {
+      if (failed) throw "subsequent failure";
+      return ["accepted-a"];
+    },
+  };
+  const load = createRecoveryConfigLoader();
+  const first = load("/fixture", config);
+  await Promise.resolve();
+  await Promise.resolve();
+  failed = true;
+  const second = load("/fixture", config);
+  expect((await first).config.safelist).toEqual(["accepted-a"]);
+  expect((await second).config.safelist).toEqual(["accepted-a"]);
+  expect("accept" in load).toBe(false);
+});

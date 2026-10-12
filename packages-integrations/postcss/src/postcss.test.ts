@@ -1391,3 +1391,123 @@ it("generates external absolute sources and tracks their configuration dependenc
   expect(result.messages.some((message) => message.type === "dependency" && message.file === tokens)).toBe(true);
   expect(result.messages.some((message) => message.type === "dir-dependency" && message.dir === external)).toBe(true);
 });
+
+it.each(["empty", "missing", "exact", "existing"])("refreshes external %s source declarations in a persistent processor", async (shape) => {
+  const dir = repoTempDir("postcss-source-lifecycle-");
+  const external = mkdtempSync(join(tmpdir(), "teacss-postcss-source-"));
+  dirs.push(external);
+  const root = join(external, "source");
+  const file = join(root, "defs.css");
+  if (shape !== "missing") mkdirSync(root);
+  const declaration = (width: number) => `@shortcut external-probe "w:[${width}px]"; @safelist "external-probe";`;
+  if (shape === "existing") writeFileSync(file, declaration(101));
+  const entry = `@presets "standard"; @source "${shape === "exact" ? file : `${root}/**/*.css`}"; @teacss;`;
+  writeFileSync(join(dir, "index.css"), entry);
+  const processor = postcss([pluginTeacss({ cwd: dir })]);
+  const css = async () => (await processor.process(entry, { from: join(dir, "index.css") })).css;
+  expect(await css()).toContain(shape === "existing" ? ".external-probe{width:101px;}" : "/* layer: preflights */");
+  mkdirSync(root, { recursive: true });
+  writeFileSync(file, declaration(102));
+  expect(await css()).toContain(".external-probe{width:102px;}");
+  writeFileSync(file, declaration(103));
+  expect(await css()).toContain(".external-probe{width:103px;}");
+  rmSync(file);
+  expect(await css()).not.toContain(".external-probe{");
+  writeFileSync(file, declaration(104));
+  expect(await css()).toContain(".external-probe{width:104px;}");
+});
+
+it("keeps last-good declarations through a preset failure and recovers from source repair", async () => {
+  const dir = repoTempDir("postcss-declaration-recovery-");
+  const external = mkdtempSync(join(tmpdir(), "teacss-postcss-recovery-"));
+  dirs.push(external);
+  const file = join(external, "defs.css");
+  const entry = `@presets "./preset.mjs"; @source "${file}"; @teacss;`;
+  writeFileSync(join(dir, "index.css"), entry);
+  writeFileSync(
+    join(dir, "preset.mjs"),
+    `import { readFileSync } from "node:fs"; export default () => { if (readFileSync(${JSON.stringify(file)}, "utf8").includes("broken")) throw new Error("broken declarations"); return { name: "fixture", rules: [["first:rule", { width: "101px" }], ["second:rule", { width: "102px" }]] }; };`,
+  );
+  writeFileSync(file, '@shortcut recovered-probe "first:rule"; @safelist "recovered-probe";');
+  const processor = postcss([pluginTeacss({ cwd: dir })]);
+  const css = async () => (await processor.process(entry, { from: join(dir, "index.css") })).css;
+  const error = spyOn(consola, "error").mockImplementation(ignoreLog);
+  expect(await css()).toContain(".recovered-probe{width:101px;}");
+  writeFileSync(file, '/* broken */ @shortcut recovered-probe "second:rule"; @safelist "recovered-probe";');
+  expect(await css()).toContain(".recovered-probe{width:101px;}");
+  writeFileSync(file, '@shortcut recovered-probe "second:rule"; @safelist "recovered-probe";');
+  expect(await css()).toContain(".recovered-probe{width:102px;}");
+  expect(error).toHaveBeenCalled();
+});
+
+it("retries declarations changed by generator construction before caching the processor", async () => {
+  const dir = repoTempDir("postcss-construction-race-");
+  const file = join(dir, "defs.css");
+  const entry = '@presets "./preset.mjs"; @source "./defs.css"; @teacss;';
+  writeFileSync(join(dir, "index.css"), entry);
+  writeFileSync(file, '@shortcut construction-probe "first:rule"; @safelist "construction-probe";');
+  writeFileSync(
+    join(dir, "preset.mjs"),
+    `import { readFileSync, writeFileSync } from "node:fs"; export default { name: "fixture", rules: [["first:rule", { width: "101px" }], ["second:rule", { width: "102px" }]], configResolved(config) { if (config.content?.filesystem && readFileSync(${JSON.stringify(file)}, "utf8").includes("first:rule")) writeFileSync(${JSON.stringify(file)}, '@shortcut construction-probe "second:rule"; @safelist "construction-probe";'); } };`,
+  );
+  const processor = postcss([pluginTeacss({ cwd: dir })]);
+  const result = await processor.process(entry, { from: join(dir, "index.css") });
+  expect(result.css).toContain(".construction-probe{width:102px;}");
+  expect(result.css).not.toContain("101px");
+});
+
+it("retains missing attempted source roots across cached PostCSS recovery", async () => {
+  const dir = repoTempDir("postcss-attempted-root-");
+  const external = mkdtempSync(join(tmpdir(), "teacss-postcss-attempted-"));
+  dirs.push(external);
+  const sourceRoot = join(external, "future");
+  const file = join(sourceRoot, "defs.css");
+  const entry = join(dir, "index.css");
+  const from = join(dir, "input.css");
+  const calls = join(dir, "calls.txt");
+  writeFileSync(join(dir, "base.mjs"), 'export default { name: "base", rules: [["base:rule", { width: "101px" }]] };');
+  writeFileSync(
+    join(dir, "gate.mjs"),
+    `import { appendFileSync, existsSync } from "node:fs"; export default () => { appendFileSync(${JSON.stringify(calls)}, "call\\n"); if (!existsSync(${JSON.stringify(file)})) throw new Error("waiting for declarations"); return { name: "gate", rules: [["next:rule", { width: "137px" }]] }; };`,
+  );
+  writeFileSync(entry, '@presets "./base.mjs"; @safelist "base:rule"; @teacss;');
+  const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: entry })]);
+  const processCss = () => processor.process("@teacss;", { from });
+  expect((await processCss()).css).toContain("101px");
+  writeFileSync(entry, `@presets "./gate.mjs"; @source "${sourceRoot}/**/*.css"; @teacss;`);
+  const recovered = await processCss();
+  expect(recovered.css).toContain("101px");
+  const failedCalls = statSync(calls).size;
+  expect((await processCss()).css).toContain("101px");
+  expect(statSync(calls).size).toBe(failedCalls);
+  mkdirSync(sourceRoot);
+  writeFileSync(file, '@shortcut gate "next:rule"; @safelist "gate";');
+  expect((await processCss()).css).toContain(".gate{width:137px;}");
+  expect(recovered.messages.some((message) => message.type === "dir-dependency" && message.dir === external && String(message.glob).includes("future"))).toBe(true);
+});
+
+it.each(["construction", "instability"])("keeps the reusable PostCSS generator after rejected %s and failed loading", async (phase) => {
+  const dir = repoTempDir("postcss-accepted-");
+  const entry = join(dir, "index.css");
+  const flag = join(dir, "reject");
+  const from = join(dir, "input.css");
+  writeFileSync(join(dir, "a.mjs"), 'export default { name: "a", rules: [["probe:rule", { width: "101px" }]] };');
+  writeFileSync(join(dir, "c.mjs"), 'export default () => { throw new Error("failed C"); };');
+  const failingEntry = '@presets "./c.mjs"; @teacss;';
+  writeFileSync(
+    join(dir, "b.mjs"),
+    `import { existsSync, writeFileSync } from 'node:fs'; export default () => { let calls=0; return { name:'b', rules:[['probe:rule',{width:'102px'}]], configResolved(){ if (++calls === 2 && existsSync(${JSON.stringify(flag)})) { ${phase === "construction" ? 'throw new Error("rejected B");' : `writeFileSync(${JSON.stringify(entry)}, ${JSON.stringify(failingEntry)});`} } } }; };`,
+  );
+  writeFileSync(entry, '@presets "./a.mjs"; @teacss;');
+  const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
+  const process = () => processor.process(".probe { @apply probe:rule; }", { from }).async();
+  expect((await process()).css).toContain("101px");
+  writeFileSync(flag, "reject");
+  writeFileSync(entry, '@presets "./b.mjs"; @teacss;');
+  if (phase === "construction") await expect(process()).rejects.toThrow("rejected B");
+  else expect((await process()).css).toContain("101px");
+  rmSync(flag);
+  writeFileSync(entry, failingEntry);
+  expect((await process()).css).toContain("101px");
+  expect((await process()).css).toContain("101px");
+});

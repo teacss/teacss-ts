@@ -149,3 +149,22 @@ Import, link, or otherwise include the generated `tea.css` in the application.
   count without generating CSS.
 - `--rewrite` writes source-transformer results (such as `:css:`) back to files.
   An empty result contributes no original utility tokens and can empty that file.
+
+### Source declarations during watch
+
+CSS matched by `@source` contributes `@shortcut` and `@safelist` declarations.
+CLI, Vite development/build watch, and `watchTeacssBuild` update them when files
+or source roots are created, changed, removed, or recreated, including external
+absolute paths. A reused PostCSS processor observes the same changes when its
+runner invokes it again. Exclusions still apply. CLI entry patterns and Vite's
+loaded-module filters continue to control utility extraction. A bounded declaration
+check every 500 ms recovers changes omitted by native callbacks without reloading
+configuration or rebuilding when declarations are unchanged.
+
+Glob-matched CSS file symlinks use filtered shallow parent watches to track
+physical changes, deletion and recreation, including failed-read recovery.
+Nested directory symlinks also track changes at their physical targets, including
+the first file in an empty target and target deletion or recreation. Watchers
+keep recursive observation inside sourced subtrees and use shallow parent-name
+observation for missing routes. A failed load or incomplete file read retains the
+last accepted configuration until a complete replacement succeeds.

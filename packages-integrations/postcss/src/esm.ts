@@ -4,8 +4,8 @@ import type { Stats } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { dirname, extname, join, normalize, relative, resolve } from "node:path";
 import process from "node:process";
-import { createRecoveryConfigLoader, entryDiscoveryFiles, getConfigSourcesFromError, ROLE_DIRECTIVES } from "@teacss/config";
-import { scanSourceFiles } from "@teacss/config/internal/source-scan";
+import { entryDiscoveryFiles, getConfigSourcesFromError, ROLE_DIRECTIVES } from "@teacss/config";
+import { createAcceptedConfigLoader, probeSourceDeclarations, type SourceDeclarationState, scanSourceFiles, sourceDeclarationIntentsOf, sourceDeclarationStateOf } from "@teacss/config/internal/source-scan";
 import type { GenerateResult, TeacssGenerator } from "@teacss/core";
 import { createGenerator } from "@teacss/core";
 import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
@@ -151,7 +151,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     ...options.directiveMap,
   };
 
-  const loadConfig = createRecoveryConfigLoader();
+  const loadConfig = createAcceptedConfigLoader();
   let config: ReturnType<typeof loadConfig> | undefined;
 
   const getConfig = () => {
@@ -197,6 +197,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
   interface GeneratorState {
     generator: TeacssGenerator;
     signature: string;
+    declarations: SourceDeclarationState | undefined;
     sources: string[];
     entryDir: string;
     fileMap: Map<string, string>;
@@ -209,7 +210,8 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
   let pendingConfig: { signature: string; promise: Promise<GeneratorState> } | undefined;
 
   async function getGeneratorState(): Promise<GeneratorState> {
-    const signature = await getConfigSignature(generatorState?.sources ?? []);
+    const observed = await probeSourceDeclarations(generatorState?.declarations);
+    const signature = `${await getConfigSignature(generatorState?.sources ?? [])}|${observed.signature}`;
     if (generatorState?.signature === signature) return generatorState;
     if (pendingConfig?.signature === signature) return pendingConfig.promise;
 
@@ -218,18 +220,31 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     let task!: Promise<GeneratorState>;
     task = (async () => {
       let expectedSignature = signature;
+      let previousDeclarations = observed;
       let mustReload = forceReload;
       let stableResolved: Awaited<ReturnType<typeof loadConfig>> | undefined;
       let next: GeneratorState | undefined;
 
       for (let attempt = 0; attempt < MAX_CONFIG_STABILITY_ATTEMPTS; attempt++) {
         const resolved = mustReload ? await loadConfig(cwd, configOrPath) : await getConfig();
-        const resolvedSignature = await getConfigSignature(resolved.sources);
+        const state = sourceDeclarationStateOf(resolved);
+        const baseline = await probeSourceDeclarations(state, true, previousDeclarations);
+        const resolvedSignature = `${await getConfigSignature(resolved.sources)}|${baseline.signature}`;
 
         if (resolvedSignature === expectedSignature) {
+          const generator = await createGenerator(resolved.config);
+          const current = await probeSourceDeclarations(state);
+          const currentSignature = `${await getConfigSignature(resolved.sources)}|${current.signature}`;
+          if (currentSignature !== resolvedSignature) {
+            previousDeclarations = current;
+            expectedSignature = currentSignature;
+            mustReload = true;
+            continue;
+          }
           stableResolved = resolved;
           next = {
-            generator: await createGenerator(resolved.config),
+            generator,
+            declarations: state,
             signature: resolvedSignature,
             sources: resolved.sources,
             entryDir: resolved.sources[0] ? dirname(resolved.sources[0]) : cwd,
@@ -254,6 +269,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
       if (configRequestVersion === version) {
         config = Promise.resolve(stableResolved);
         generatorState = next;
+        loadConfig.accept(stableResolved);
         return next;
       }
 
@@ -336,6 +352,9 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     }
     const { generator } = state;
     for (const file of getConfigSourceFiles(state.sources)) addDependency(file);
+    for (const snapshot of sourceDeclarationIntentsOf(state.declarations)) {
+      for (const pattern of snapshot.patterns) await addDirectoryDependency(snapshot.base, pattern);
+    }
 
     await parseApply(root, generator, directiveMap.apply, from);
     await parseTheme(root, generator);

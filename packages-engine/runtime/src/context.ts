@@ -1,7 +1,8 @@
 import { dirname, resolve } from "node:path";
 import process from "node:process";
 import type { LoadConfigResult } from "@teacss/config";
-import { createRecoveryConfigLoader, getConfigSourcesFromError } from "@teacss/config";
+import { getConfigSourcesFromError } from "@teacss/config";
+import { copySourceDeclarations, createAcceptedConfigLoader, type SourceDeclarationSnapshot, sourceDeclarationStateOf, sourceDeclarationsOf, stageSourceDeclarations } from "@teacss/config/internal/source-scan";
 import type { Extractor, PreparedGeneratorConfig, SourceCodeTransformer, TeacssGenerator, TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacss/core";
 import { BetterMap, CSS_PLACEHOLDER, createGenerator, escapeRegExp, extractorSplit, IGNORE_COMMENT, INCLUDE_COMMENT, toArray } from "@teacss/core";
 import { createFilter } from "unplugin-utils";
@@ -229,7 +230,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
   const tasks: Promise<void>[] = [];
   const affectedModules = new Set<string>();
 
-  const loadConfig = createRecoveryConfigLoader<Config>();
+  const loadConfig = createAcceptedConfigLoader<Config>();
 
   let reloadVersion = 0;
   let reloadQueue: Promise<void> = Promise.resolve();
@@ -378,9 +379,12 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     }
   }
 
+  let activeDeclarations: SourceDeclarationSnapshot | undefined;
+
   function commitReloadCandidate(
     prepared: PreparedGeneratorConfig,
     result: LoadConfigResult<Config>,
+    effectiveDeclarations: SourceDeclarationSnapshot | undefined,
     nextFilter: (id: unknown) => boolean,
     nextTransformerContext: TransformerContextController<Config>,
   ): { committed: false } | { committed: true; previousTransformerContext: TransformerContextController<Config> | undefined } {
@@ -398,6 +402,8 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       rawConfig = result.config;
       rollupFilter = nextFilter;
       hasCommittedConfig = true;
+      activeDeclarations = effectiveDeclarations;
+      sourceDeclarationStateOf(result)!.consumed = activeDeclarations;
       return { committed: true, previousTransformerContext };
     } catch (error) {
       previousTransformerContext?.activate();
@@ -486,18 +492,25 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
   async function runReload(version: number, requestRoot: string) {
     await _generator;
     let result: LoadConfigResult<Config>;
+    const request = loadConfig(requestRoot, configOrPath, defaults);
     try {
-      result = await loadConfig(requestRoot, configOrPath, defaults);
+      result = await request;
     } catch (error) {
-      if (version === reloadVersion) configFileList = getConfigSourcesFromError(error);
+      if (version === reloadVersion) {
+        configFileList = getConfigSourcesFromError(error);
+        copySourceDeclarations(context, request);
+        stageSourceDeclarations(context, activeDeclarations);
+      }
       throw error;
     }
     if (version !== reloadVersion) return result;
 
-    // Watch topology follows the latest resolved attempt, independently of the
-    // active runtime snapshot, so a candidate file can trigger recovery even if
-    // transformer or extractor staging fails later.
+    const loaded = result;
+    result = copySourceDeclarations({ ...loaded }, loaded);
+    const effectiveDeclarations = sourceDeclarationsOf(result);
+    stageSourceDeclarations(result, activeDeclarations);
     configFileList = result.sources;
+    copySourceDeclarations(context, result);
     resolveConfigResult(result);
 
     const previousTransformers = [...toArray(generator.config.transformers ?? [])];
@@ -544,7 +557,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       const tokenPublication = tokens.beginPublication(stagedCandidateTokens);
       let commit: ReturnType<typeof commitReloadCandidate>;
       try {
-        commit = commitReloadCandidate(prepared, result, nextFilter, nextTransformerContext);
+        commit = commitReloadCandidate(prepared, result, effectiveDeclarations, nextFilter, nextTransformerContext);
       } catch (error) {
         tokens.cancelPublication(tokenPublication);
         let cleanupErrors: unknown[];
@@ -567,6 +580,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
         return result;
       }
 
+      loadConfig.accept(loaded, result);
       await publishReloadCandidate(prepared, nextTransformerContext, commit.previousTransformerContext, previousTransformers, stagedModules, stagedTransformerModules, stagedTransformerTokens, stagedRemovedIds, stagedLifecycleSet, tokenPublication, releases);
 
       return result;

@@ -2081,3 +2081,36 @@ it("invalidates generated CSS snapshots when the build context changes", async (
   expect(secondBundle["second.css"].source.includes(".p\\:2")).toEqual(true);
   expect(secondBundle["second.css"].source.includes(".p\\:4")).toEqual(false);
 });
+
+it.each(["serve", "build"])("keeps retained declaration members out of %s host config watches after a same-intent failure", async (command) => {
+  const local = configTempDir("retained-member-host-");
+  const external = configTempDir("retained-member-source-");
+  const source = join(external, "defs.css");
+  const entry = join(local, "index.css");
+  writeFileSync(source, '@shortcut probe "probe:rule"; @safelist "probe";');
+  writeFileSync(join(local, "preset.mjs"), `import { existsSync } from 'node:fs'; export default () => { if(!existsSync(${JSON.stringify(source)})) throw new Error('waiting for source'); return {name:'fixture',rules:[['probe:rule',{width:'101px'}]]}; };`);
+  writeFileSync(entry, `@presets "./preset.mjs"; @source "${external}/**/*.css"; @teacss;`);
+  const plugins = pluginTeacss(entry);
+  const main = plugins[0] as any;
+  const watched: string[] = [];
+  const host = {
+    addWatchFile(file: string) {
+      watched.push(file);
+    },
+  };
+  try {
+    await main.configResolved({ command, root: local });
+    await main.buildStart.call(host);
+    expect(watched).not.toContain(source);
+    rmSync(source);
+    watched.length = 0;
+    await main.watchChange.call(host, entry, { event: "update" });
+    expect(watched).toContain(entry);
+    expect(watched).not.toContain(source);
+    expect(watched).not.toContain(external);
+    const ctx = (plugins[1] as any).api.getContext();
+    expect((await ctx.generator.generate(new Set())).css).toContain("101px");
+  } finally {
+    await main.closeBundle();
+  }
+});

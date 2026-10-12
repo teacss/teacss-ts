@@ -4,8 +4,14 @@ import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { scanSourceFiles, sourceAncestors, sourcePrefix } from "./source-scan-impl";
 
+function localFixture(prefix: string): string {
+  const directory = join(import.meta.dir, ".tmp");
+  mkdirSync(directory, { recursive: true });
+  return mkdtempSync(join(directory, prefix));
+}
+
 test("external absolute sources enumerate their positive prefix, never incidental ancestors", async () => {
-  const local = mkdtempSync(join(import.meta.dir, ".source-scan-"));
+  const local = localFixture(".source-scan-");
   const external = realpathSync(mkdtempSync(join(tmpdir(), "teacss-source-scan-")));
   const reads: string[] = [];
   const filesystem = {
@@ -34,7 +40,7 @@ test("external absolute sources enumerate their positive prefix, never incidenta
 test("the bounded filesystem preserves tinyglobby matching, directory pruning, expansion and lexical symlinks", async () => {
   const { glob, escapePath } = await import("tinyglobby");
   const { symlinkSync, realpathSync } = await import("node:fs");
-  const local = realpathSync(mkdtempSync(join(import.meta.dir, ".source-scan-[cwd]-")));
+  const local = realpathSync(localFixture(".source-scan-[cwd]-"));
   const external = realpathSync(mkdtempSync(join(tmpdir(), "teacss-source-parity-")));
   const fixtures = [local, external];
   const baselineFs = {
@@ -134,7 +140,7 @@ test("the bounded filesystem preserves tinyglobby matching, directory pruning, e
 });
 
 test("exact files, terminal globstars and unrelated exclusions stay inside positive directories", async () => {
-  const local = mkdtempSync(join(import.meta.dir, ".source-bounds-"));
+  const local = localFixture(".source-bounds-");
   const external = realpathSync(mkdtempSync(join(tmpdir(), "teacss-source-bounds-")));
   try {
     const roots = [join(local, "src"), join(external, "src")];

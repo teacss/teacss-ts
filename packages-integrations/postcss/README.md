@@ -39,3 +39,11 @@ The surrounding PostCSS runner owns watching and rebuilds. Do not add this
 plugin when another TeaCSS build adapter already owns generation.
 
 Pre-1.0. Install one compatible PostCSS 8 host.
+
+A reused processor checks source-scanned CSS membership and contents before
+reusing configuration. New, removed, or recreated files under external absolute
+`@source` roots therefore update their shortcuts and safelists on the next run.
+
+Only a stable, successfully constructed generator becomes the recovery baseline.
+Failed loading, incomplete member reads, or rejected generator construction keep
+the previous accepted configuration available for the next run.
