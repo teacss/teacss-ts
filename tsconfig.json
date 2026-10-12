@@ -18,7 +18,7 @@
       "@teacss/rule-helpers/css-value-syntax": ["./packages-engine/rule-helpers/src/css-value-syntax.ts"],
       "@teacss/rule-helpers/value-resolvers": ["./packages-engine/rule-helpers/src/value-resolvers.ts"],
       "@teacss/config": ["./packages-engine/config/src/index.ts"],
-      "@teacss/config/internal/source-scan": ["./packages-engine/config/src/source-scan.ts"],
+      "@teacss/config/internal/source-scan": ["./packages-engine/config/src/internal/source-scan.ts"],
       "@teacss/autocomplete": ["./packages-engine/autocomplete/src/index.ts"],
       "@teacss/preset-standard": ["./packages-presets/preset-standard/src/index.ts"],
       "@teacss/preset-standard/constants": ["./packages-presets/preset-standard/src/constants.ts"],

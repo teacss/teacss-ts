@@ -1,0 +1,113 @@
+import { expect, it, spyOn } from "bun:test";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { SourceWatchRegistry } from "@teacss/config/internal/source-scan";
+import { type ConsolaReporter, consola } from "consola";
+import { build } from "./index";
+import * as host from "./watcher";
+
+it("replays declaration changes made while the host watcher is still loading", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-startup-"));
+  const external = mkdtempSync(join(tmpdir(), "teacss-cli-startup-source-"));
+  const output = join(root, "tea.css");
+  const source = join(external, "defs.css");
+  writeFileSync(source, '@shortcut probe "base:rule"; @safelist "probe";');
+  writeFileSync(join(root, "page.html"), "base:rule");
+  writeFileSync(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [["base:rule", { width: "101px" }], ["next:rule", { width: "102px" }]] };');
+  writeFileSync(join(root, "index.css"), `@presets "./preset.mjs"; @source "${external}/**/*.css"; @teacss;`);
+  let entered!: () => void;
+  let release!: () => void;
+  const started = new Promise<void>((done) => {
+    entered = done;
+  });
+  const paused = new Promise<void>((done) => {
+    release = done;
+  });
+  const getWatcher = host.getWatcher;
+  const held = spyOn(host, "getWatcher").mockImplementation(async (...args) => {
+    if (args[0]?.cwd === root) {
+      entered();
+      await paused;
+    }
+    return getWatcher(...args);
+  });
+  const errors: unknown[][] = [];
+  const scope = new AsyncLocalStorage<boolean>();
+  const reporter: ConsolaReporter = {
+    log(log) {
+      if (scope.getStore() && log.type === "error") errors.push(log.args);
+    },
+  };
+  consola.addReporter(reporter);
+  const pending = scope.run(true, () => build({ cwd: root, patterns: ["page.html"], outFile: output, preflights: false, watch: true }));
+  try {
+    await started;
+    writeFileSync(source, '@shortcut probe "next:rule"; @safelist "probe";');
+    await Bun.sleep(120);
+    release();
+    await pending;
+    for (let poll = 0; poll < 100; poll++) {
+      try {
+        if (readFileSync(output, "utf8").includes("102px")) break;
+      } catch {}
+      await Bun.sleep(20);
+    }
+    expect(readFileSync(output, "utf8")).toContain("102px");
+    expect(errors).toEqual([]);
+  } finally {
+    release();
+    held.mockRestore();
+    consola.removeReporter(reporter);
+    await (await pending).dispose();
+    rmSync(root, { recursive: true, force: true });
+    rmSync(external, { recursive: true, force: true });
+  }
+});
+
+it("retries an unchanged declaration after watch reconciliation failed", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-reconcile-"));
+  const external = mkdtempSync(join(tmpdir(), "teacss-cli-reconcile-source-"));
+  const source = join(external, "defs.css");
+  const output = join(root, "tea.css");
+  const next = '@shortcut probe "next:rule"; @safelist "probe";';
+  writeFileSync(source, '@shortcut probe "base:rule"; @safelist "probe";');
+  writeFileSync(join(root, "page.html"), "base:rule");
+  writeFileSync(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [["base:rule", { width: "101px" }], ["next:rule", { width: "102px" }]] };');
+  writeFileSync(join(root, "index.css"), `@presets "./preset.mjs"; @source "${external}/**/*.css"; @teacss;`);
+  const session = await build({ cwd: root, patterns: ["page.html"], outFile: output, preflights: false, watch: true });
+  const reconcile = SourceWatchRegistry.prototype.reconcile;
+  let armed = false;
+  let calls = 0;
+  let rejected = false;
+  const intercepted = spyOn(SourceWatchRegistry.prototype, "reconcile").mockImplementation(function (this: SourceWatchRegistry, planning) {
+    if (armed && planning.plans.some((plan) => plan.directory === external) && ++calls >= 2) {
+      rejected = true;
+      throw new Error("injected reconciliation failure");
+    }
+    return reconcile.call(this, planning);
+  });
+  try {
+    for (let poll = 0; poll < 100; poll++) {
+      try {
+        if (readFileSync(output, "utf8").includes("101px")) break;
+      } catch {}
+      await Bun.sleep(20);
+    }
+    expect(readFileSync(output, "utf8")).toContain("101px");
+    armed = true;
+    writeFileSync(source, next);
+    for (let poll = 0; poll < 100 && !rejected; poll++) await Bun.sleep(20);
+    expect(rejected).toBe(true);
+    armed = false;
+    writeFileSync(source, next);
+    for (let poll = 0; poll < 100 && !readFileSync(output, "utf8").includes("102px"); poll++) await Bun.sleep(20);
+    expect(readFileSync(output, "utf8")).toContain("102px");
+  } finally {
+    intercepted.mockRestore();
+    await session.dispose();
+    rmSync(root, { recursive: true, force: true });
+    rmSync(external, { recursive: true, force: true });
+  }
+});

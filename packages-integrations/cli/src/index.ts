@@ -1,6 +1,6 @@
-import { existsSync, promises as fs } from "node:fs";
+import { existsSync, promises as fs, watch as watchFileSystem } from "node:fs";
 import process from "node:process";
-import { scanSourceFiles } from "@teacss/config/internal/source-scan";
+import { createSourceDeclarationCheck, planSourceWatches, probeSourceDeclarations, SourceWatchRegistry, scanSourceFiles, sourceDeclarationMemberPaths, sourceDeclarationStateOf, sourceDeclarationWatchTargets } from "@teacss/config/internal/source-scan";
 import type { ResolvedConfig, UserConfig } from "@teacss/core";
 import { hash, toArray } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
@@ -18,6 +18,7 @@ import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputFi
 export type { CliOptions, CliWatchSession } from "./types";
 
 const FILE_READ_BATCH_SIZE = 32;
+const declarationSnapshots = new WeakMap<object, ReturnType<typeof sourceDeclarationStateOf>>();
 
 async function readFilesInOrder(files: readonly string[], consume: (file: string, code: string) => void) {
   for (let offset = 0; offset < files.length; offset += FILE_READ_BATCH_SIZE) {
@@ -92,7 +93,9 @@ export async function initializeConfig(options: CliOptions) {
   // `icon()`) is inlined in `.css` — not only the no-config fallback path.
   // Diagnostics are opt-in: `--unmatched warn|error` flows into the context
   // defaults (an explicit config-file `unmatched` still wins).
-  const ctx = createContext<UserConfig>(configPath, { transformers: [transformerDirectives()], ...(options.unmatched !== undefined ? { unmatched: options.unmatched } : {}) });
+  const ctx = createContext<UserConfig>(configPath, { transformers: [transformerDirectives()], ...(options.unmatched !== undefined ? { unmatched: options.unmatched } : {}) }, (result) => {
+    declarationSnapshots.set(ctx, sourceDeclarationStateOf(result));
+  });
   await ctx.updateRoot(cwd);
   await applyStandalonePreset(ctx, preset);
 
@@ -285,9 +288,27 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
     const queuedEvents: Array<[string, string]> = [];
     let canHandleEvents = false;
     const scheduleWatchEvent = createSerialTaskScheduler(handleWatchEvent, reportError);
+    const declarationWatchers = new SourceWatchRegistry(
+      (directory, emit, recursive) => watchFileSystem(directory, { recursive }, emit),
+      () => queueWatchEvent("declarations", options.cwd),
+      reportError,
+    );
+    let observedDeclarations = await probeSourceDeclarations(declarationSnapshots.get(ctx), true);
+    function queueWatchEvent(type: string, file: string) {
+      if (disposed) return;
+      if (!canHandleEvents) queuedEvents.push([type, file]);
+      else void scheduleWatchEvent(type, file);
+    }
+    function reconcileDeclarationWatchers() {
+      declarationWatchers.reconcile(planSourceWatches(sourceDeclarationWatchTargets(declarationSnapshots.get(ctx))));
+    }
     const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((f) => f.id));
     const configSources = new Set(resolveConfigWatchFiles(options.cwd, _options.config, ctx.getConfigFileList()));
-    const watchedFiles = resolveWatchFiles(options, sourceFiles, Array.from(configSources));
+    const hostConfigSources = (sources: string[]) => {
+      const declarations = new Set(sourceDeclarationMemberPaths(declarationSnapshots.get(ctx)).map(normalize));
+      return sources.filter((source) => !declarations.has(normalize(source)));
+    };
+    const watchedFiles = resolveWatchFiles(options, sourceFiles, hostConfigSources(Array.from(configSources)));
     let watchTargets = new Set(watchedFiles.map(normalize));
     let watchedRoots = new Set(resolveExistingWatchRoots(watchedFiles));
     const watcher = await getWatcher(
@@ -295,20 +316,21 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       (type, file) => {
         if (disposed) return;
         if (!isWatchPathRelevant(resolve(options.cwd, file), watchTargets)) return;
-        if (!canHandleEvents) {
-          queuedEvents.push([type, file]);
-          return;
-        }
-        void scheduleWatchEvent(type, file);
+        queueWatchEvent(type, file);
       },
       [...watchedRoots],
-    );
+    ).catch((error) => {
+      declarationWatchers.retire();
+      throw error;
+    });
 
     try {
       await waitForWatcherReady(watcher);
+      reconcileDeclarationWatchers();
     } catch (error) {
       disposed = true;
       queuedEvents.length = 0;
+      declarationWatchers.retire();
       await watcher.close();
       throw error;
     }
@@ -337,15 +359,28 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       for (const [file, type] of latestEvents) void scheduleWatchEvent(type, file);
     }
     queuedEvents.length = 0;
+    void scheduleWatchEvent("declarations", options.cwd);
+
+    const integrity = createSourceDeclarationCheck(
+      () => declarationSnapshots.get(ctx),
+      async (current) => {
+        await scheduleWatchEvent.drain();
+        if (disposed || current.signature === observedDeclarations.signature) return;
+        void scheduleWatchEvent("declarations", options.cwd);
+        await scheduleWatchEvent.drain();
+      },
+      reportError,
+    );
 
     async function reconcileWatchFiles() {
       if (disposed) return;
+      reconcileDeclarationWatchers();
       const nextConfigSources = resolveConfigWatchFiles(options.cwd, _options.config, ctx.getConfigFileList()).map(normalize);
       configSources.clear();
       for (const source of nextConfigSources) configSources.add(source);
 
       const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((file) => file.id));
-      const nextWatchFiles = resolveWatchFiles(options, sourceFiles, nextConfigSources);
+      const nextWatchFiles = resolveWatchFiles(options, sourceFiles, hostConfigSources(nextConfigSources));
       const nextRoots = new Set(resolveExistingWatchRoots(nextWatchFiles));
       const reconciliation = planWatchRootReconciliation(watchedRoots, nextRoots);
       if (reconciliation.added.length) watcher.add(reconciliation.added);
@@ -356,10 +391,11 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
     }
 
     async function handleConfigSourceEvent(type: string, file: string) {
+      const beforeLoad = await probeSourceDeclarations(declarationSnapshots.get(ctx));
       for (const files of fileCache.values()) {
         for (const entry of files) invalidateFileEntry(entry);
       }
-      let operationError: unknown;
+      let operationError: { cause: unknown } | undefined;
       try {
         await ctx.reloadConfig();
         if (_options.preset) await applyStandalonePreset(ctx, _options.preset);
@@ -367,16 +403,21 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
         Object.assign(options, newOptions);
         await parseEntries(options, fileCache);
       } catch (error) {
-        operationError = error;
+        operationError = { cause: error };
       }
 
       try {
         await reconcileWatchFiles();
+        const state = declarationSnapshots.get(ctx);
+        const baseline = await probeSourceDeclarations(state, true, beforeLoad);
+        if (!operationError) observedDeclarations = baseline;
+        const changedDuringFailure = operationError && (await probeSourceDeclarations(state)).signature !== baseline.signature;
+        if (!disposed && (!operationError || changedDuringFailure)) void scheduleWatchEvent("declarations", options.cwd);
       } catch (error) {
-        if (operationError) throw new AggregateError([operationError, error], "Failed to reload the TeaCSS configuration and reconcile its watch sources");
+        if (operationError) throw new AggregateError([operationError.cause, error], "Failed to reload the TeaCSS configuration and reconcile its watch sources");
         throw error;
       }
-      if (operationError) throw operationError;
+      if (operationError) throw operationError.cause;
       if (disposed) return;
       const currentConfigSources = ctx.getConfigFileList().map(normalize);
 
@@ -421,6 +462,14 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
     async function handleWatchEvent(type: string, file: string) {
       if (disposed) return;
       const absolutePath = resolve(options.cwd, file);
+      if (type === "declarations") {
+        reconcileDeclarationWatchers();
+        const signature = await probeSourceDeclarations(declarationSnapshots.get(ctx));
+        if (signature.signature === observedDeclarations.signature) return;
+        await handleConfigSourceEvent(type, file);
+        if (!disposed) void debouncedBuild();
+        return;
+      }
       if (type === "addDir" || type === "unlinkDir") {
         rescanBeforeBuild = true;
         void debouncedBuild();
@@ -441,10 +490,13 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       dispose() {
         disposal ??= (async () => {
           disposed = true;
+          integrity.retire();
           canHandleEvents = false;
           queuedEvents.length = 0;
           debouncedBuild.cancel();
           await watcher.close();
+          declarationWatchers.retire();
+          await integrity.close();
           await scheduleWatchEvent.drain();
           debouncedBuild.cancel();
           await activeBuild?.catch(() => undefined);

@@ -1,0 +1,159 @@
+import { expandClassGroups, mergeDeep, type Preset, resolveConfig, splitClassTokens, type UserConfig } from "@teacss/core";
+import { expandEntryImports } from "./expandEntryImports";
+import { type EntryShortcut, parseEntry } from "./parseEntry";
+import { resolveCustomTheme } from "./resolveCustomTheme";
+import { addPresetSourcesToError, resolvePresetGraph } from "./resolvePresets";
+import { attachSourceDeclarations, observeSourceDeclarations, type SourceDeclarationAttempt, type SourceDeclarationSnapshot, sourceDeclarationIntent } from "./source-scan";
+
+export interface ResolveEntryResult {
+  /** UserConfig assembled from the entry — feed straight to `createGenerator`. */
+  config: UserConfig;
+  /** `@custom` var names that didn't register (decision 11 — for diagnostics/warnings). */
+  unknown: string[];
+  /** Whether the entry has a `@teacss;` placeholder. */
+  hasTeacss: boolean;
+  /** Absolute config dependencies: followed imports, sourced CSS, package preset entries, and local preset modules. */
+  sources: string[];
+}
+
+interface SourceDirectiveScan {
+  /** `@shortcut` declarations from matched `.css` files, in visit order. */
+  shortcuts: EntryShortcut[];
+  /** `@safelist` quoted token lists from matched `.css` files, in visit order. */
+  safelist: string[];
+  /** Absolute paths of every matched `.css` file (for watch invalidation). */
+  files: string[];
+  snapshot: SourceDeclarationSnapshot;
+}
+
+/**
+ * Scan `.css` files matched by the entry's `@source` globs for `@shortcut`
+ * and `@safelist` declarations. Explicit `@source` globs are authoritative
+ * (no implicit ignores, like the integrations' content scan); `!`-excluded
+ * globs apply, and non-`.css` matches and files already inlined by `@import`
+ * are skipped. Files are visited in sorted path order, so within the scan a
+ * later path wins a shortcut name conflict. Every matched `.css` file is
+ * reported — one with no registering directive today can gain one later, so
+ * watchers must cover them all.
+ */
+function scanSourceDirectives(snapshot: SourceDeclarationSnapshot): SourceDirectiveScan {
+  const files = snapshot.members.map((member) => member.path);
+  const shortcuts: EntryShortcut[] = [];
+  const safelist: string[] = [];
+  for (const { contents: css } of snapshot.members) {
+    if (!css.includes("@shortcut") && !css.includes("@safelist")) continue;
+    const parsed = parseEntry(css);
+    shortcuts.push(...parsed.shortcuts);
+    safelist.push(...parsed.safelist);
+  }
+  return { shortcuts, safelist, files, snapshot };
+}
+
+/**
+ * Resolve a CSS entry into a `UserConfig` — the single source every integration
+ * uses. `@presets` → presets (no implicit default — an entry with no `@presets`
+ * gets no presets, and the caller warns); `@source` → `content.filesystem`
+ * (`!`-prefixed = exclude); `@custom` → a theme patch; `@shortcut` → custom
+ * shortcuts (later declarations of the same name win); `@safelist` → safelist
+ * tokens (group syntax expands, duplicates collapse).
+ * Unconditional local `@import` statements are followed first, so entry
+ * directives in imported CSS files take effect at the import's position and
+ * the imported files join `sources` for watch invalidation.
+ * `.css` files matched by `@source` also register their `@shortcut` and
+ * `@safelist` declarations (only those two — other entry directives stay
+ * entry/import scoped): they resolve before the entry's own text, so the
+ * entry and its `@import`s win shortcut name conflicts while safelist
+ * tokens accumulate, and the matched files join `sources`.
+ * `base` is the entry file's directory (for `@presets` relative specifiers and
+ * `@import` resolution). Pass `entryFile` when the CSS has a filesystem identity
+ * so an imported file that points back to the root entry closes the cycle.
+ */
+async function resolveEntry(entryCss: string, base: string, entryFile: string | undefined, /** @internal Unsaved CSS text keyed by absolute filename; never committed or written. */ sourceOverrides: ReadonlyMap<string, string> | undefined, evidence: { attempt?: SourceDeclarationAttempt }): Promise<ResolveEntryResult> {
+  const imports = expandEntryImports(entryCss, base, entryFile, sourceOverrides);
+  const entry = parseEntry(imports.css);
+  let aliasIndex = 0;
+  for (const block of entry.custom) if (block.alias) block.alias = imports.aliases[aliasIndex++];
+
+  const intent = sourceDeclarationIntent(
+    base,
+    entry.sources.filter((source) => !source.exclude).map((source) => source.glob),
+    imports.files,
+    entry.sources.filter((source) => source.exclude).map((source) => source.glob),
+  );
+  const sourceScanTask = observeSourceDeclarations(intent, sourceOverrides).then((attempt) => {
+    evidence.attempt = attempt;
+    if (attempt.status === "failed") throw attempt.cause;
+    return scanSourceDirectives(attempt);
+  });
+  const [resolvedPresets, sourceScan] = await Promise.all([entry.presets.length ? resolvePresetGraph(entry.presets, base) : { presets: [], sources: [] }, sourceScanTask]).catch(async (error) => {
+    await sourceScanTask.catch(() => undefined);
+    addPresetSourcesToError(error, imports.files);
+    throw error;
+  });
+  const presets = resolvedPresets.presets;
+
+  // Discover namespaces after preset hooks, then validate the completed entry.
+  let theme: Record<string, unknown> = {};
+  let unknown: string[] = [];
+  let aliases: readonly string[] = [];
+  const candidates = Object.freeze(Object.fromEntries(Object.entries(entry.rolePalettes ?? {}).map(([role, names]) => [role, Object.freeze([...names])])));
+  // A preset hook survives generic config merges and clones; a top-level symbol
+  // would be dropped by mergeConfigs. This is internal parser data, not theme.
+  const candidatePreset: Preset = {
+    name: "@teacss/config/role-palettes",
+    configResolved(config) {
+      Object.defineProperty(config, Symbol.for("@teacss/config/role-palettes"), { value: candidates, configurable: true });
+      Object.defineProperty(config, Symbol.for("@teacss/config/color-aliases"), { value: aliases, configurable: true });
+    },
+  };
+  await resolveConfig({
+    presets,
+    configResolved(config) {
+      const metadata = config as unknown as Record<symbol, readonly string[]>;
+      ({ theme, unknown, aliases } = resolveCustomTheme(entry.custom, { theme: config.theme as Record<string, unknown>, physicalPalettes: metadata[Symbol.for("@teacss/preset-standard/physical-palettes")], aliases: metadata[Symbol.for("@teacss/config/color-aliases")] }));
+      if (entry.rolePalettes) {
+        if (!config.presets.some((preset) => preset.name === "@teacss/preset-standard")) throw new TypeError("Role palette directives require an explicitly enabled Standard preset");
+      }
+      config.theme = mergeDeep(config.theme, theme);
+      if (entry.rolePalettes || aliases.length) candidatePreset.configResolved?.(config);
+    },
+  }).catch((error) => {
+    addPresetSourcesToError(error, [...imports.files, ...sourceScan.files, ...resolvedPresets.sources]);
+    throw error;
+  });
+
+  const filesystem = [...entry.sources.filter((s) => !s.exclude).map((s) => s.glob), ...entry.sources.filter((s) => s.exclude).map((s) => `!${s.glob}`)];
+
+  // Source-scanned declarations resolve first: the entry (and its @imports)
+  // win shortcut name conflicts, while safelist tokens just accumulate.
+  const shortcutDecls = [...sourceScan.shortcuts, ...entry.shortcuts];
+  const shortcuts = Object.fromEntries(shortcutDecls.map(({ name, expansion }) => [name, expansion]));
+
+  const safelist = [...new Set([...sourceScan.safelist, ...entry.safelist].flatMap((tokens) => splitClassTokens(expandClassGroups(tokens))))];
+
+  return attachSourceDeclarations(
+    {
+      // No `@source` leaves `content` undeclared so integrations keep their
+      // default-glob implicit source discovery — an empty `filesystem` array
+      // would silently scan nothing.
+      config: { presets: entry.rolePalettes || aliases.length ? [...presets, candidatePreset] : presets, theme, ...(entry.sources.length ? { content: { filesystem } } : {}), ...(shortcutDecls.length ? { shortcuts } : {}), ...(safelist.length ? { safelist } : {}) } as UserConfig,
+      unknown,
+      // The insertion point belongs to the entry file itself — a stray bare
+      // `@teacss` inside an imported file must not flip it.
+      hasTeacss: imports.files.length === 0 ? entry.hasTeacss : parseEntry(entryCss).hasTeacss,
+      sources: [...imports.files, ...sourceScan.files, ...resolvedPresets.sources],
+    },
+    sourceScan.snapshot,
+  );
+}
+
+export type EntryConfigOutcome = { readonly status: "resolved"; readonly result: ResolveEntryResult } | { readonly status: "failed"; readonly cause: unknown; readonly attempt: SourceDeclarationAttempt | undefined };
+
+export async function resolveEntryWithEvidence(entryCss: string, base: string, entryFile?: string, sourceOverrides?: ReadonlyMap<string, string>): Promise<EntryConfigOutcome> {
+  const evidence: { attempt?: SourceDeclarationAttempt } = {};
+  try {
+    return { status: "resolved", result: await resolveEntry(entryCss, base, entryFile, sourceOverrides, evidence) };
+  } catch (cause) {
+    return { status: "failed", cause, attempt: evidence.attempt };
+  }
+}

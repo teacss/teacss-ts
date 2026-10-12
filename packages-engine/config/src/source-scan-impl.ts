@@ -5,11 +5,19 @@ import picomatch from "picomatch";
 import { type FileSystemAdapter, glob, isDynamicPattern } from "tinyglobby";
 
 /** @internal Filename enumeration shared by TeaCSS integrations. */
+export interface SourceSymlinkRoute {
+  readonly lexical: string;
+  readonly physical: string;
+  readonly status: "entered" | "unresolved";
+}
+
 export interface SourceScanOptions {
   cwd: string;
   ignore?: readonly string[];
   expandDirectories: boolean;
 }
+
+type TraversalLink = { lexical: string; physical: string; admitted: Set<string> };
 
 type ScanFileSystem = FileSystemAdapter & Pick<Partial<typeof nativeFs>, "lstat"> & { realpathNative?: typeof nativeFs.realpath };
 const unescape = (pattern: string) => pattern.replace(/\\(.)/gs, "$1");
@@ -46,18 +54,51 @@ export function sourceAncestors(root: string, paths: Pick<typeof path, "dirname"
   }
 }
 
+export type NativeSourceScanAttempt = { readonly status: "complete"; readonly files: readonly string[]; readonly routes: readonly SourceSymlinkRoute[] } | { readonly status: "failed"; readonly cause: unknown; readonly routes: readonly SourceSymlinkRoute[] };
+
+type NativeSourceScanObservation = {
+  routes: SourceSymlinkRoute[];
+  failure: { cause: unknown } | undefined;
+};
+
 // The injected filesystem is private to this module's tests, absent from the integration export.
-export async function scanSourceFiles(patterns: readonly string[], options: SourceScanOptions, filesystem?: ScanFileSystem): Promise<string[]> {
+export function scanSourceFiles(patterns: readonly string[], options: SourceScanOptions, filesystem?: ScanFileSystem): Promise<string[]> {
+  return runSourceScan(patterns, options, filesystem);
+}
+
+export async function observeSourceFiles(patterns: readonly string[], options: SourceScanOptions, filesystem?: ScanFileSystem): Promise<NativeSourceScanAttempt> {
+  const observation: NativeSourceScanObservation = { routes: [], failure: undefined };
+  try {
+    const files = await runSourceScan(patterns, options, filesystem, observation);
+    const routes = [...observation.routes];
+    return observation.failure ? { status: "failed", cause: observation.failure.cause, routes } : { status: "complete", files, routes };
+  } catch (cause) {
+    return { status: "failed", cause: observation.failure?.cause ?? cause, routes: [...observation.routes] };
+  }
+}
+
+function recordNativeFailure(observation: NativeSourceScanObservation | undefined, cause: NodeJS.ErrnoException | null): void {
+  if (!observation || observation.failure || !cause || cause.code === "ENOENT" || cause.code === "ENOTDIR" || cause.code === "ELOOP") return;
+  observation.failure = { cause };
+}
+
+async function runSourceScan(patterns: readonly string[], options: SourceScanOptions, filesystem?: ScanFileSystem, observation?: NativeSourceScanObservation): Promise<string[]> {
   const fs = { ...nativeFs, ...filesystem };
   const cwd = path.resolve(options.cwd);
   const roots = new Set<string>();
   const leaves = new Set<string>();
   const ancestors = new Map<string, Set<string>>();
   const links = new Map<string, Promise<string | undefined>>();
+  const physicalAncestors = new Map<string, TraversalLink>();
   const realpath = (name: string) => {
     let result = links.get(name);
     if (!result) {
-      result = new Promise<string | undefined>((done) => fs.realpath(name, (error, value) => done(error ? undefined : value)));
+      result = new Promise<string | undefined>((done) =>
+        fs.realpath(name, (error, value) => {
+          if (observation && !error && name !== value) physicalAncestors.set(name, { lexical: name, physical: value, admitted: new Set() });
+          done(error ? undefined : value);
+        }),
+      );
       links.set(name, result);
     }
     return result;
@@ -80,7 +121,22 @@ export async function scanSourceFiles(patterns: readonly string[], options: Sour
       }
     }
   }
-  const route = new AsyncLocalStorage<{ targets: readonly string[]; ancestor?: { directory: string; children: Set<string> } }>();
+  const routeDirectories = new Set([...roots, ...[...roots, ...leaves].flatMap((root) => sourceAncestors(root).map(({ parent }) => parent))]);
+  const directoryLinks = new Map<string, Promise<boolean>>();
+  const isDirectoryLink = (filename: string) => {
+    let pending = directoryLinks.get(filename);
+    if (!pending) {
+      pending = new Promise<boolean>((done) =>
+        fs.lstat(filename, (error, value) => {
+          if (error || !value.isSymbolicLink()) return done(false);
+          fs.stat(filename, (error, target) => done(!error && target.isDirectory()));
+        }),
+      );
+      directoryLinks.set(filename, pending);
+    }
+    return pending;
+  };
+  const route = new AsyncLocalStorage<{ targets: readonly string[]; ancestor?: { directory: string; children: Set<string> }; link?: TraversalLink }>();
   const permitted = (name: string) => [...roots, ...(route.getStore()?.targets ?? [])].some((root) => name === root || name.startsWith(root.endsWith(path.sep) ? root : `${root}${path.sep}`));
   const canonical = filesystem?.realpathNative ?? nativeFs.realpath.native;
   const parentEntries = new Map<string, Promise<nativeFs.Dirent[]>>();
@@ -140,14 +196,55 @@ export async function scanSourceFiles(patterns: readonly string[], options: Sour
   };
   const readdir = (directory: string, readOptions: { withFileTypes: true }, callback: (error: NodeJS.ErrnoException | null, entries: nativeFs.Dirent[]) => void) => {
     const name = path.resolve(directory);
-    if (permitted(name)) return fs.readdir(directory, readOptions, callback);
+    if (permitted(name)) {
+      let link = route.getStore()?.link;
+      if (!link && observation) {
+        const ancestor = [...physicalAncestors.keys()].filter((parent) => name.startsWith(`${parent}${path.sep}`)).sort((a, b) => b.length - a.length)[0];
+        if (ancestor) link = physicalAncestors.get(ancestor);
+      }
+      if (link && observation) {
+        const physical = name === link.physical ? name : path.resolve(link.physical, path.relative(link.lexical, name));
+        if (![...link.admitted].some((root) => physical === root || physical.startsWith(`${root}${path.sep}`))) {
+          link.admitted.add(physical);
+          observation.routes.push({ lexical: name === link.physical ? link.lexical : name, physical, status: "entered" });
+        }
+      }
+      return fs.readdir(directory, readOptions, (error, entries) => {
+        recordNativeFailure(observation, error);
+        callback(error, entries);
+      });
+    }
     const ancestor = route.getStore()?.ancestor;
     const children = ancestor?.directory === name ? ancestor.children : ancestors.get(name);
     if (!children?.size) return callback(null, []);
-    void ancestorEntries(name, children).then(
-      (entries) => callback(null, entries),
-      (error) => callback(error, []),
-    );
+    void ancestorEntries(name, children)
+      .then(async (entries) => {
+        return Promise.all(
+          entries.map(async (entry) => {
+            const filename = path.join(name, entry.name);
+            if (!entry.isSymbolicLink() || roots.has(filename) || !ancestors.has(filename)) return entry;
+            try {
+              if (!(await isDirectoryLink(filename))) return entry;
+              const descendants = [...routeDirectories].filter((directory) => directory.startsWith(`${filename}${path.sep}`));
+              const target = await realpath(filename);
+              if (!target) return entry;
+              const nestedTargets = await Promise.all(descendants.map(async (directory) => ((await isDirectoryLink(directory)) ? realpath(directory) : undefined)));
+              if (!nestedTargets.some((nested) => nested?.startsWith(`${target}${path.sep}`))) return entry;
+              // Retain the innermost route link for fdir's source-subtree cycle check.
+              return { ...entry, isDirectory: () => true, isSymbolicLink: () => false, isFile: () => false, isBlockDevice: () => entry.isBlockDevice(), isCharacterDevice: () => entry.isCharacterDevice(), isFIFO: () => entry.isFIFO(), isSocket: () => entry.isSocket() };
+            } catch {
+              return entry;
+            }
+          }),
+        );
+      })
+      .then(
+        (entries) => callback(null, entries),
+        (error) => {
+          recordNativeFailure(observation, error);
+          callback(error, []);
+        },
+      );
   };
   const resolveLink = (filename: string, callback: (error: NodeJS.ErrnoException | null, target: string) => void) => {
     const current = route.getStore();
@@ -155,12 +252,22 @@ export async function scanSourceFiles(patterns: readonly string[], options: Sour
     const followed = permitted(path.resolve(filename));
     const children = ancestors.get(path.resolve(filename));
     fs.realpath(filename, (error, target) => {
+      recordNativeFailure(observation, error);
+      if (observation && error && (error.code === "ENOENT" || error.code === "ENOTDIR" || error.code === "ELOOP")) {
+        // Resolution failed before fdir's exclusion/cycle checks. This route only
+        // permits shallow recovery sentinels, never recursive physical watching.
+        return fs.readlink(filename, (readError, destination) => {
+          if (!readError) observation.routes.push({ lexical: path.resolve(filename), physical: path.resolve(path.dirname(filename), destination), status: "unresolved" });
+          callback(error, target);
+        });
+      }
       // fdir applies exclusions inside this callback before entering a target.
       // Keep its permission on that route, never on concurrent ancestor walks.
       route.run(
         {
           targets: !error && followed ? [...targets, path.resolve(target)] : targets,
           // A failed planning realpath can recover here without granting the whole target.
+          link: !error ? { lexical: path.resolve(filename), physical: path.resolve(target), admitted: new Set() } : current?.link,
           ancestor: !error && children ? { directory: path.resolve(target), children } : current?.ancestor,
         },
         callback,
@@ -169,8 +276,14 @@ export async function scanSourceFiles(patterns: readonly string[], options: Sour
       );
     });
   };
+  const stat = ((filename: nativeFs.PathLike, callback: (error: NodeJS.ErrnoException | null, value: nativeFs.Stats) => void) => {
+    return fs.stat(filename, (error, value) => {
+      recordNativeFailure(observation, error);
+      callback(error, value);
+    });
+  }) as typeof nativeFs.stat;
   try {
-    return await glob(patterns, { ...options, absolute: true, fs: { ...fs, readdir: readdir as typeof nativeFs.readdir, realpath: resolveLink as typeof nativeFs.realpath } });
+    return await glob(patterns, { ...options, absolute: true, fs: { ...fs, stat, readdir: readdir as typeof nativeFs.readdir, realpath: resolveLink as typeof nativeFs.realpath } });
   } finally {
     route.disable();
   }

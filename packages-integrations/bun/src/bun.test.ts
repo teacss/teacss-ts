@@ -1,7 +1,9 @@
 import { afterAll, afterEach, describe, expect, it, setDefaultTimeout, spyOn } from "bun:test";
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { AsyncLocalStorage } from "node:async_hooks";
+import * as nativeFs from "node:fs";
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
 import type { BuildConfig, BuildOutput, OnLoadArgs, OnLoadCallback, OnStartCallback, PluginBuilder, PluginConstraints } from "bun";
 import { consola } from "consola";
@@ -1305,3 +1307,486 @@ it("builds and watches external absolute sources outside the CSS entry root", as
     rmSync(external, { recursive: true, force: true });
   }
 }, 5000);
+
+it("settles a source declaration created during initial config resolution", async () => {
+  const local = mkdtempSync(join(root, "source-race-"));
+  const external = mkdtempSync(join(tmpdir(), "teacss-bun-race-"));
+  const file = join(external, "defs.css");
+  const entry = join(local, "index.css");
+  writeFileSync(entry, `@source "${external}/**/*.css"; @teacss;`);
+  writeFileSync(join(local, "entry.ts"), 'import "virtual:teacss.css";');
+  let mutated = false;
+  const session = await watchTeacssBuild(
+    { entrypoints: [join(local, "entry.ts")], root: local },
+    {
+      configOrPath: entry,
+      debounce: 10,
+      defaults: {
+        presets: [presetStandard()],
+        async configResolved(config) {
+          if (mutated || !config.content?.filesystem?.length) return;
+          mutated = true;
+          writeFileSync(file, '@shortcut initial-probe "w:[117px]"; @safelist "initial-probe";');
+        },
+      },
+    },
+  );
+  try {
+    let css = "";
+    for (let poll = 0; poll < 100; poll++) {
+      css = session.result ? await cssFrom(session.result) : "";
+      if (css.includes(".initial-probe")) break;
+      await Bun.sleep(20);
+    }
+    expect(css).toContain(".initial-probe");
+    expect(css).toContain("117px");
+  } finally {
+    await session.dispose();
+    rmSync(external, { recursive: true, force: true });
+    rmSync(local, { recursive: true, force: true });
+  }
+});
+
+it.each(["existing", "empty", "missing", "exact"])(
+  "updates %s external declarations through native Bun file and root lifecycle",
+  async (shape) => {
+    const local = mkdtempSync(join(root, "source-root-"));
+    const external = mkdtempSync(join(tmpdir(), "teacss-bun-root-"));
+    const sourceRoot = join(external, "sources");
+    if (shape !== "missing") mkdirSync(sourceRoot);
+    const file = join(sourceRoot, "defs.css");
+    const declaration = (width: number) => `@shortcut root-probe "w:[${width}px]"; @safelist "root-probe";`;
+    if (shape === "existing") writeFileSync(file, declaration(118));
+    const entry = join(local, "index.css");
+    writeFileSync(entry, `@source "${shape === "exact" ? file : `${sourceRoot}/**/*.css`}"; @source "!${sourceRoot}/ignored.css"; @teacss;`);
+    writeFileSync(join(local, "entry.ts"), 'import "virtual:teacss.css";');
+    const session = await watchTeacssBuild({ entrypoints: [join(local, "entry.ts")], root: local }, { configOrPath: entry, defaults: { presets: [presetStandard()] }, debounce: 10 });
+    const waitCss = async (width?: number) => {
+      let css = "";
+      for (let poll = 0; poll < 150; poll++) {
+        css = session.result ? await cssFrom(session.result) : "";
+        if (width === undefined ? !css.includes(".root-probe") : css.includes(".root-probe") && css.includes(`width: ${width}px`)) break;
+        await Bun.sleep(20);
+      }
+      expect(css.includes(".root-probe")).toBe(width !== undefined);
+      if (width !== undefined) expect(css).toContain(`width: ${width}px`);
+      expect(css).not.toContain("999px");
+    };
+    try {
+      await waitCss(shape === "existing" ? 118 : undefined);
+      mkdirSync(sourceRoot, { recursive: true });
+      writeFileSync(join(sourceRoot, "ignored.css"), '@shortcut ignored "w:[999px]"; @safelist "ignored";');
+      writeFileSync(file, declaration(119));
+      await waitCss(119);
+      writeFileSync(file, declaration(120));
+      await waitCss(120);
+      rmSync(file);
+      await waitCss();
+      writeFileSync(file, declaration(118));
+      await waitCss(118);
+      rmSync(sourceRoot, { recursive: true });
+      await waitCss();
+      mkdirSync(sourceRoot);
+      writeFileSync(file, declaration(119));
+      await waitCss(119);
+    } finally {
+      await session.dispose();
+      rmSync(external, { recursive: true, force: true });
+      rmSync(local, { recursive: true, force: true });
+    }
+  },
+  10000,
+);
+
+it.each(["factory", "staging", "permanent factory failure"])("settles declarations created during a failed Bun %s reload", async (phase) => {
+  const local = mkdtempSync(join(root, "recovery-race-"));
+  const external = mkdtempSync(join(tmpdir(), "teacss-bun-recovery-external-"));
+  const file = join(external, "defs.css");
+  const entry = join(local, "index.css");
+  const attemptsRoot = mkdtempSync(join(tmpdir(), "teacss-attempt-count-"));
+  const calls = join(attemptsRoot, "attempts.txt");
+  const permanent = phase === "permanent factory failure";
+  const entrypoint = join(local, "entry.ts");
+  const mutate = `if (!existsSync(${JSON.stringify(file)})) { writeFileSync(${JSON.stringify(file)}, '@shortcut gate "next:rule"; @safelist "gate";'); await new Promise(resolve => setTimeout(resolve, 300)); throw new Error("injected reload failure"); }`;
+  writeFileSync(
+    join(local, "next.mjs"),
+    `import { appendFileSync, existsSync, writeFileSync } from "node:fs"; export default ${permanent || phase === "factory" ? `async () => { appendFileSync(${JSON.stringify(calls)}, "."); await new Promise(resolve => setTimeout(resolve, 100)); ${mutate} ${permanent ? 'throw new Error("permanent failure");' : ""} return { name: "next", rules: [["next:rule", { width: "137px" }]] }; }` : `{ name: "next", rules: [["next:rule", { width: "137px" }]], async configResolved(config) { if (config.content?.filesystem?.length) { ${mutate} } } }`};`,
+  );
+  writeFileSync(entry, "@teacss;");
+  writeFileSync(entrypoint, 'import "virtual:teacss.css";');
+  const session = await watchTeacssBuild({ entrypoints: [entrypoint], root: local }, { configOrPath: entry, debounce: 10, defaults: { presets: [presetStandard()] } });
+  try {
+    writeFileSync(entry, `@presets "./next.mjs"; @source "${external}/**/*.css"; @teacss;`);
+    let css = "";
+    for (let poll = 0; poll < 150; poll++) {
+      css = session.result ? await cssFrom(session.result) : "";
+      if (permanent) {
+        try {
+          if (readFileSync(calls, "utf8").length >= 2) break;
+        } catch {}
+      } else if (css.includes("137px")) break;
+      await Bun.sleep(20);
+    }
+    if (permanent) {
+      expect(readFileSync(calls, "utf8").length).toBeGreaterThanOrEqual(2);
+      await Bun.sleep(500);
+      const settled = readFileSync(calls, "utf8").length;
+      await Bun.sleep(300);
+      expect(readFileSync(calls, "utf8").length).toBe(settled);
+      expect(css).not.toContain("137px");
+    } else {
+      expect(css).toContain("137px");
+      expect(css).toContain(".gate");
+    }
+  } finally {
+    await session.dispose();
+    rmSync(attemptsRoot, { recursive: true, force: true });
+    rmSync(local, { recursive: true, force: true });
+    rmSync(external, { recursive: true, force: true });
+  }
+});
+
+it("watches future non-CSS members through a nested authored source alias", async () => {
+  const local = mkdtempSync(join(tmpdir(), "teacss-bun-content-alias-"));
+  const external = mkdtempSync(join(tmpdir(), "teacss-bun-content-target-"));
+  const lexical = join(local, "sources");
+  mkdirSync(join(lexical, "nested"), { recursive: true });
+  symlinkSync(external, join(lexical, "nested", "alias"));
+  const initial = join(external, "old.html");
+  const added = join(external, "new.html");
+  writeFileSync(initial, "first:rule");
+  const entry = join(local, "index.css");
+  const text = `@presets "./preset.mjs"; @source "${lexical}/**/*.html"; @teacss;`;
+  writeFileSync(entry, text);
+  writeFileSync(join(local, "preset.mjs"), 'export default { name: "fixture", rules: [["first:rule", { width: "111px" }], ["added:rule", { width: "222px" }], ["changed:rule", { width: "333px" }]] };');
+  writeFileSync(join(local, "entry.ts"), 'import "virtual:teacss.css";');
+  const session = await watchTeacssBuild({ root: local, entrypoints: [join(local, "entry.ts")], outdir: join(local, "dist") }, { configOrPath: entry, debounce: 10 });
+  const waitCss = async (present: number[], absent: number[]) => {
+    let css = "";
+    for (let poll = 0; poll < 150; poll++) {
+      css = await cssFrom(requireBuildResult(session));
+      if (present.every((width) => css.includes(`${width}px`)) && absent.every((width) => !css.includes(`${width}px`))) break;
+      await Bun.sleep(20);
+    }
+    for (const width of present) expect(css).toContain(`${width}px`);
+    for (const width of absent) expect(css).not.toContain(`${width}px`);
+  };
+  try {
+    await waitCss([111], [222]);
+    writeFileSync(added, "added:rule");
+    await waitCss([111, 222], []);
+    writeFileSync(initial, "changed:rule");
+    await waitCss([222, 333], [111]);
+    rmSync(added);
+    await waitCss([333], [222]);
+    writeFileSync(added, "first:rule");
+    await waitCss([111, 333], [222]);
+    expect(readFileSync(entry, "utf8")).toBe(text);
+  } finally {
+    await session.dispose();
+    rmSync(local, { recursive: true, force: true });
+    rmSync(external, { recursive: true, force: true });
+  }
+});
+
+it("replaces an errored native source watcher before observing a future nested member", async () => {
+  const local = nativeFs.realpathSync(nativeFs.mkdtempSync(join(tmpdir(), "teacss-native-error-")));
+  const external = nativeFs.realpathSync(nativeFs.mkdtempSync(join(tmpdir(), "teacss-native-error-source-")));
+  nativeFs.mkdirSync(join(external, "nested"));
+  nativeFs.mkdirSync(join(external, "unseen"));
+  const entry = join(local, "index.css");
+  const entryText = `@presets "./preset.mjs"; @source "${external}/**/*.css"; @safelist "control:rule"; @teacss;`;
+  nativeFs.writeFileSync(entry, entryText);
+  nativeFs.writeFileSync(join(external, "nested", "defs.css"), '@shortcut original "first:rule"; @safelist "original";');
+  nativeFs.writeFileSync(join(local, "preset.mjs"), 'export default { name: "fixture", rules: [["first:rule", { width: "101px" }], ["future:rule", { width: "103px" }], ["control:rule", { height: "201px" }]] };');
+  const handles: nativeFs.FSWatcher[] = [];
+  const closed = new Set<nativeFs.FSWatcher>();
+  const changed = new Set<nativeFs.FSWatcher>();
+  const ownership = new AsyncLocalStorage<boolean>();
+  let forwardSourceEvents = true;
+  const watch = nativeFs.watch;
+  const intercepted = spyOn(nativeFs, "watch").mockImplementation(((directory: string, options: nativeFs.WatchOptions, emit: (event: string, filename: string | Buffer | null) => void) => {
+    const ownedSource = ownership.getStore() === true || directory === external || directory.startsWith(`${external}${sep}`);
+    const handle = watch(directory, options, (event, filename) => {
+      if (forwardSourceEvents || !ownedSource) emit(event, filename);
+    });
+    if (directory === external && options.recursive) {
+      handles.push(handle);
+      handle.on("change", (_event, filename) => {
+        if (filename?.toString() === "unseen/future.css") changed.add(handle);
+      });
+      handle.on("close", () => closed.add(handle));
+    }
+    return handle;
+  }) as typeof nativeFs.watch);
+  let close: (() => Promise<void>) | undefined;
+  try {
+    nativeFs.writeFileSync(join(local, "entry.ts"), 'import "virtual:teacss.css";');
+    const errors: unknown[] = [];
+    const session = await ownership.run(true, () =>
+      watchTeacssBuild(
+        { root: local, entrypoints: [join(local, "entry.ts")], outdir: join(local, "dist") },
+        {
+          configOrPath: entry,
+          debounce: 10,
+          onError(error) {
+            errors.push(error);
+          },
+        },
+      ),
+    );
+    close = () => session.dispose();
+    const readCss = async () => cssFrom(requireBuildResult(session));
+    let css = "";
+    for (let poll = 0; poll < 150; poll++) {
+      css = await readCss();
+      if (css.includes("101px") && css.includes("201px")) break;
+      await Bun.sleep(20);
+    }
+    expect(css).toContain("101px");
+    expect(css).toContain("201px");
+    expect(handles).toHaveLength(1);
+    const failure = Object.assign(new Error("controlled native watcher fault"), { code: "EIO" });
+    const beforeRecovery = session.version;
+    handles[0].emit("error", failure);
+    for (let poll = 0; poll < 150 && (handles.length < 2 || !closed.has(handles[0]) || session.version <= beforeRecovery); poll++) await Bun.sleep(20);
+    expect(closed.has(handles[0])).toBe(true);
+    expect(handles).toHaveLength(2);
+    expect(handles[1]).not.toBe(handles[0]);
+    expect(session.version).toBeGreaterThan(beforeRecovery);
+    nativeFs.writeFileSync(join(external, "unseen", "future.css"), '@shortcut future "future:rule"; @safelist "future";');
+    for (let poll = 0; poll < 150; poll++) {
+      css = await readCss();
+      if (css.includes("103px") && changed.has(handles[1])) break;
+      await Bun.sleep(20);
+    }
+    expect(css).toContain("101px");
+    expect(css).toContain("103px");
+    expect(changed.has(handles[1])).toBe(true);
+    expect(css).toContain("201px");
+    expect(nativeFs.readFileSync(entry, "utf8")).toBe(entryText);
+    expect(errors).toEqual([failure]);
+    // Buffered native changes can follow CSS publication; isolate the no-event fault budget after proving replacement delivery.
+    forwardSourceEvents = false;
+    handles[1].emit("error", failure);
+    for (let poll = 0; poll < 150 && (handles.length < 3 || !closed.has(handles[1])); poll++) await Bun.sleep(20);
+    expect(handles).toHaveLength(3);
+    expect(closed.has(handles[1])).toBe(true);
+    expect(handles[2]).not.toBe(handles[1]);
+    handles[2].emit("error", failure);
+    for (let poll = 0; poll < 10; poll++) await Bun.sleep(20);
+    expect(handles).toHaveLength(3);
+    expect(errors).toEqual([failure, failure, failure]);
+    expect(closed.has(handles[2])).toBe(true);
+  } finally {
+    await close?.();
+    intercepted.mockRestore();
+    ownership.disable();
+    nativeFs.rmSync(local, { recursive: true, force: true });
+    nativeFs.rmSync(external, { recursive: true, force: true });
+  }
+}, 15000);
+
+it.each(["file", "alias"] as const)("recovers independent initial declaration read failures through %s sources", async (kind) => {
+  const owned = nativeFs.realpathSync(mkdtempSync(join(tmpdir(), "teacss-bun-first-source-")));
+  const sessions: Awaited<ReturnType<typeof watchTeacssBuild>>[] = [];
+  const members: string[] = [];
+  const entries: Array<{ path: string; text: string }> = [];
+  const errors: unknown[][] = [[], []];
+  const builds = [0, 0];
+  const blocked = new Set<string>();
+  const cause = Object.freeze(Object.assign(new Error("declaration read denied"), { code: "EACCES" }));
+  const read = nativeFs.readFileSync;
+  const intercepted = spyOn(nativeFs, "readFileSync").mockImplementation(((...args: Parameters<typeof nativeFs.readFileSync>) => {
+    if (blocked.has(String(args[0]))) throw cause;
+    return read(...args);
+  }) as typeof nativeFs.readFileSync);
+  const declaration = (value: number) => `@shortcut probe "w:[${value}px]"; @safelist "probe";`;
+  try {
+    for (let index = 0; index < 2; index++) {
+      const project = join(owned, `project-${index}`);
+      const external = join(owned, `external-${index}`);
+      const physical = join(owned, `physical-${index}`);
+      for (const directory of [project, external, physical]) mkdirSync(directory);
+      const member = kind === "alias" ? join(physical, "defs.css") : join(external, "alias.css");
+      members.push(member);
+      writeFileSync(member, declaration(101));
+      if (kind === "alias") {
+        symlinkSync(member, join(external, "alias.css"));
+        blocked.add(join(external, "alias.css"));
+      } else chmodSync(member, 0);
+      const entry = join(project, "index.css");
+      const text = `@source "${external}/**/*.css"; @teacss;`;
+      entries.push({ path: entry, text });
+      writeFileSync(entry, text);
+      writeFileSync(join(project, "app.ts"), 'import "virtual:teacss.css";');
+      sessions.push(
+        await watchTeacssBuild(
+          { root: project, entrypoints: [join(project, "app.ts")], outdir: join(project, "dist") },
+          {
+            configOrPath: entry,
+            defaults: { presets: [presetStandard()] },
+            debounce: 5,
+            onError: (error) => {
+              errors[index].push(error);
+            },
+            onBuild: () => {
+              builds[index]++;
+            },
+          },
+        ),
+      );
+      expect(sessions[index].version).toBe(0);
+      expect(errors[index]).toContainEqual(expect.objectContaining({ code: "EACCES" }));
+    }
+    blocked.delete(join(owned, "external-0", "alias.css"));
+    chmodSync(members[0], 0o600);
+    await rewriteUntilObserved(members[0], declaration(102), async () => sessions[0].result !== undefined && (await cssFrom(requireBuildResult(sessions[0]))).includes("102px"), "physical source repair after initial read failure");
+    expect(sessions[1].version).toBe(0);
+    await sessions[0].dispose();
+    const closedBuilds = builds[0];
+    blocked.delete(join(owned, "external-1", "alias.css"));
+    chmodSync(members[1], 0o600);
+    await rewriteUntilObserved(members[1], declaration(103), async () => sessions[1].result !== undefined && (await cssFrom(requireBuildResult(sessions[1]))).includes("103px"), "independent remaining source repair");
+    writeFileSync(members[0], declaration(104));
+    expect(builds[0]).toBe(closedBuilds);
+    for (const entry of entries) expect(readFileSync(entry.path, "utf8")).toBe(entry.text);
+  } finally {
+    for (const session of sessions) await session.dispose();
+    intercepted.mockRestore();
+    for (const member of members) chmodSync(member, 0o600);
+    rmSync(owned, { recursive: true, force: true });
+  }
+});
+
+it("recovers initial watch permission failure through retained bounded sentinels", async () => {
+  const owned = nativeFs.realpathSync(mkdtempSync(join(tmpdir(), "teacss-bun-watch-permission-")));
+  const project = join(owned, "project");
+  const external = join(owned, "external");
+  const healthy = join(owned, "healthy");
+  const unrelated = join(owned, "unrelated");
+  for (const directory of [project, external, healthy, unrelated]) mkdirSync(directory);
+  const source = join(external, "defs.css");
+  const entry = join(project, "index.css");
+  const text = `@source "${external}/**/*.css"; @source "${healthy}/**/*.css"; @teacss;`;
+  writeFileSync(source, '@shortcut probe "w:[101px]"; @safelist "probe";');
+  writeFileSync(join(healthy, "defs.css"), '@shortcut healthy "w:[201px]"; @safelist "healthy";');
+  writeFileSync(entry, text);
+  writeFileSync(join(project, "app.ts"), 'import "virtual:teacss.css";');
+  chmodSync(external, 0);
+  const handles: Array<{ directory: string; recursive: boolean }> = [];
+  const errors: unknown[] = [];
+  const watch = nativeFs.watch;
+  const intercepted = spyOn(nativeFs, "watch").mockImplementation(((...args: Parameters<typeof nativeFs.watch>) => {
+    const handle = watch(...args);
+    const options: unknown = args[1];
+    handles.push({ directory: String(args[0]), recursive: !!(options && typeof options === "object" && "recursive" in options && options.recursive) });
+    return handle;
+  }) as typeof nativeFs.watch);
+  let session: Awaited<ReturnType<typeof watchTeacssBuild>> | undefined;
+  try {
+    session = await watchTeacssBuild(
+      { root: project, entrypoints: [join(project, "app.ts")], outdir: join(project, "dist") },
+      {
+        configOrPath: entry,
+        defaults: { presets: [presetStandard()] },
+        debounce: 5,
+        onError: (error) => {
+          errors.push(error);
+        },
+      },
+    );
+    expect(errors).toContainEqual(expect.objectContaining({ code: "EACCES", path: external }));
+    expect(handles).toContainEqual({ directory: owned, recursive: false });
+    expect(handles).toContainEqual({ directory: healthy, recursive: true });
+    expect(handles.filter((handle) => handle.recursive).every((handle) => handle.directory === healthy || handle.directory === project)).toBe(true);
+    expect(handles.some((handle) => handle.directory === unrelated)).toBe(false);
+    chmodSync(external, 0o700);
+    await rewriteUntilObserved(source, '@shortcut probe "w:[102px]"; @safelist "probe";', async () => session?.result !== undefined && (await cssFrom(requireBuildResult(session))).includes("102px"), "source-only permission repair");
+    expect(await cssFrom(requireBuildResult(session))).toContain("201px");
+    expect(readFileSync(entry, "utf8")).toBe(text);
+  } finally {
+    await session?.dispose();
+    intercepted.mockRestore();
+    chmodSync(external, 0o700);
+    rmSync(owned, { recursive: true, force: true });
+  }
+});
+
+it.each(["tree", "exact"] as const)("recovers an initial blocked ancestor for a %s source while observing healthy roots", async (kind) => {
+  const owned = nativeFs.realpathSync(mkdtempSync(join(tmpdir(), "teacss-bun-ancestor-permission-")));
+  const project = join(owned, "project");
+  const blocked = join(owned, "blocked");
+  const external = join(blocked, "external");
+  const healthy = join(owned, "healthy");
+  for (const directory of [project, external, healthy]) mkdirSync(directory, { recursive: true });
+  const source = join(external, "defs.css");
+  const healthySource = join(healthy, "defs.css");
+  const declaration = (name: string, width: number) => `@shortcut ${name} "w:[${width}px]"; @safelist "${name}";`;
+  writeFileSync(source, declaration("probe", 101));
+  writeFileSync(healthySource, declaration("healthy", 201));
+  const entry = join(project, "index.css");
+  const text = `@source "${kind === "tree" ? `${external}/**/*.css` : source}"; @source "${healthy}/**/*.css"; @teacss;`;
+  writeFileSync(entry, text);
+  writeFileSync(join(project, "app.ts"), 'import "virtual:teacss.css";');
+  chmodSync(blocked, 0);
+  const delivery = new AsyncLocalStorage<boolean>();
+  const handles: Array<{ directory: string; recursive: boolean; closed: boolean }> = [];
+  const events: string[] = [];
+  const errors: unknown[] = [];
+  const watch = nativeFs.watch;
+  const intercepted = spyOn(nativeFs, "watch").mockImplementation(((...args: Parameters<typeof nativeFs.watch>) => {
+    if (!delivery.getStore()) return watch(...args);
+    const directory = String(args[0]);
+    const options: unknown = args[1];
+    const record = { directory, recursive: !!(options && typeof options === "object" && "recursive" in options && options.recursive), closed: false };
+    const handle = watch(...args);
+    handles.push(record);
+    handle.on("change", (_event, filename) => {
+      if (directory === healthy && filename != null) events.push(filename.toString());
+    });
+    handle.on("close", () => {
+      record.closed = true;
+    });
+    return handle;
+  }) as typeof nativeFs.watch);
+  let session: Awaited<ReturnType<typeof watchTeacssBuild>> | undefined;
+  try {
+    session = await delivery.run(true, () =>
+      watchTeacssBuild(
+        { root: project, entrypoints: [join(project, "app.ts")], outdir: join(project, "dist") },
+        {
+          configOrPath: entry,
+          defaults: { presets: [presetStandard()] },
+          debounce: 5,
+          onError: (error) => {
+            errors.push(error);
+          },
+        },
+      ),
+    );
+    expect(session.version).toBe(0);
+    expect(errors).toContainEqual(expect.objectContaining({ code: "EACCES", path: blocked, syscall: "scandir" }));
+    expect(errors).toContainEqual(expect.objectContaining({ code: "EACCES", path: external, syscall: "stat" }));
+    expect(handles).toContainEqual(expect.objectContaining({ directory: owned, recursive: false }));
+    expect(handles).toContainEqual(expect.objectContaining({ directory: healthy, recursive: true }));
+    expect(handles.filter((handle) => handle.recursive).every((handle) => handle.directory === healthy || handle.directory === project)).toBe(true);
+    const before = errors.length;
+    writeFileSync(healthySource, declaration("healthy", 202));
+    await waitFor(() => events.includes("defs.css") && errors.length > before, "healthy root observation while the ancestor stays blocked");
+    expect(session.version).toBe(0);
+    chmodSync(blocked, 0o700);
+    writeFileSync(source, declaration("probe", 102));
+    await waitForBuildVersion(session, 1);
+    const css = await cssFrom(requireBuildResult(session));
+    expect(css).toContain("102px");
+    expect(css).toContain("202px");
+    expect(readFileSync(entry, "utf8")).toBe(text);
+  } finally {
+    await session?.dispose();
+    intercepted.mockRestore();
+    chmodSync(blocked, 0o700);
+    rmSync(owned, { recursive: true, force: true });
+  }
+  await waitFor(() => handles.every((handle) => handle.closed), "all owned permission-recovery handles to close");
+});

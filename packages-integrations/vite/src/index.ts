@@ -1,13 +1,17 @@
 import { createHash } from "node:crypto";
+import { mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import process from "node:process";
 import { entryDiscoveryFiles } from "@teacss/config";
+import { sourceDeclarationMemberPaths, sourceDeclarationStateOf } from "@teacss/config/internal/source-scan";
 import type { TeacssPluginContext, UserConfigDefaults } from "@teacss/core";
 import { CSS_PLACEHOLDER } from "@teacss/core";
 import { applyTransformerPipeline, createContext, getModuleOutput } from "@teacss/runtime";
 import type { Targets } from "lightningcss";
 import { type LightningCSSOptions, normalizePath, type Plugin, preprocessCSS, type ResolvedConfig, transformWithEsbuild, type ViteDevServer, type UserConfig as ViteUserConfig } from "vite";
 import { createLazyDirectivesTransformer } from "./lazy-directives";
+import { createDeclarationWatcher } from "./source-watcher";
 import type { TeacssVitePluginConfig } from "./types";
 
 export * from "./types";
@@ -208,14 +212,21 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     engineConfig = Object.keys(engineOnlyConfig).length ? engineOnlyConfig : undefined;
   }
 
-  const ctx = createContext<TeacssVitePluginConfig>(engineConfig as any, {
-    envMode: process.env.NODE_ENV === "development" ? "dev" : "build",
-    ...defaults,
-    // Register the directives transformer so `@apply` (+ `@screen`/`theme()`/
-    // `icon()`) is inlined in `.css` files. The transformer's idFilter gates it
-    // to CSS and it fast-bails when none are present; build-only, never the LSP.
-    transformers: [...(defaults.transformers ?? []), createLazyDirectivesTransformer()],
-  });
+  let declarationState: ReturnType<typeof sourceDeclarationStateOf>;
+  const ctx = createContext<TeacssVitePluginConfig>(
+    engineConfig as any,
+    {
+      envMode: process.env.NODE_ENV === "development" ? "dev" : "build",
+      ...defaults,
+      // Register the directives transformer so `@apply` (+ `@screen`/`theme()`/
+      // `icon()`) is inlined in `.css` files. The transformer's idFilter gates it
+      // to CSS and it fast-bails when none are present; build-only, never the LSP.
+      transformers: [...(defaults.transformers ?? []), createLazyDirectivesTransformer()],
+    },
+    (result) => {
+      declarationState = sourceDeclarationStateOf(result);
+    },
+  );
 
   let resolvedEntry = "/__tea.css";
   let resolvedViteConfig: ResolvedConfig | undefined;
@@ -229,6 +240,43 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
   // Replace this snapshot after every reload so obsolete graph nodes cannot
   // keep triggering unrelated replays.
   let configSources = new Set<string>();
+  let declarationWatcher: ReturnType<typeof createDeclarationWatcher> | undefined;
+  let watchTriggerDirectory: string | undefined;
+  let watchTrigger: string | undefined;
+  let watchTriggerVersion = 0;
+
+  async function startDeclarationWatcher() {
+    declarationWatcher ??= createDeclarationWatcher(
+      () => declarationState,
+      async () => {
+        if (isDev) await scheduleConfigReplay();
+        else if (watchTrigger) writeFileSync(watchTrigger, String(++watchTriggerVersion));
+      },
+      (error) => resolvedViteConfig?.logger.error(error instanceof Error ? error.message : String(error)),
+    );
+    try {
+      await declarationWatcher.resolved();
+    } catch (error) {
+      declarationWatcher.retire();
+      declarationWatcher = undefined;
+      throw error;
+    }
+  }
+
+  async function closeDeclarationWatcher() {
+    const active = declarationWatcher;
+    declarationWatcher = undefined;
+    await active?.close();
+    if (watchTriggerDirectory) rmSync(watchTriggerDirectory, { recursive: true, force: true });
+    watchTriggerDirectory = undefined;
+    watchTrigger = undefined;
+  }
+
+  function addConfigWatchFiles(add: (file: string) => void) {
+    const sourced = new Set(sourceDeclarationMemberPaths(declarationState).map(normalizePath));
+    for (const file of configSources) if (!sourced.has(file)) add(file);
+    if (watchTrigger) add(watchTrigger);
+  }
   const latestTransforms = new Map<string, object>();
   const moduleSources = new Map<string, string>();
   const moduleOutputs = new Map<string, string>();
@@ -541,6 +589,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       await ctx.reloadConfig();
     } finally {
       recordConfigSources(ctx.root);
+      if (server || watchTrigger) await startDeclarationWatcher();
     }
     await resolveEntryId();
     const changedModules: string[] = [];
@@ -598,13 +647,21 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       ensureInvalidationBinding();
     },
 
-    buildStart() {
+    async buildStart() {
       buildEntryLoaded = false;
       finalizedBuildCss = undefined;
       finalizedBuildCssHash = undefined;
       ensureInvalidationBinding();
       recordConfigSources();
-      for (const file of configSources) this.addWatchFile(file);
+      if (!isDev && resolvedViteConfig?.build?.watch) {
+        if (!watchTrigger) {
+          watchTriggerDirectory = realpathSync(mkdtempSync(join(tmpdir(), "teacss-vite-watch-")));
+          watchTrigger = join(watchTriggerDirectory, "invalidate");
+          writeFileSync(watchTrigger, "0");
+        }
+        addConfigWatchFiles((file) => this.addWatchFile(file));
+        await startDeclarationWatcher();
+      } else addConfigWatchFiles((file) => this.addWatchFile(file));
     },
 
     async buildEnd(error) {
@@ -625,6 +682,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     configureServer(_server) {
       disposeServerBindings();
       server = _server;
+      void startDeclarationWatcher().catch((error) => _server.config?.logger.error(String(error)));
       // Regenerate the virtual stylesheet when the config reloads.
       ensureInvalidationBinding();
       const entryReady = () => {
@@ -636,15 +694,24 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       removeEntryReadyListener = () => _server.hot?.off(ENTRY_READY_EVENT, entryReady);
       if (_server.httpServer) {
         const close = () => {
-          if (server === _server) disposeBindings();
+          if (server === _server) {
+            disposeBindings();
+            void closeDeclarationWatcher();
+          }
         };
         _server.httpServer.once("close", close);
         removeServerCloseListener = () => _server.httpServer?.off("close", close);
       }
     },
 
-    closeBundle() {
+    async closeBundle() {
       disposeBindings();
+      if (isDev || !resolvedViteConfig?.build?.watch) await closeDeclarationWatcher();
+    },
+
+    async closeWatcher() {
+      disposeBindings();
+      await closeDeclarationWatcher();
     },
 
     transformIndexHtml: {
@@ -681,13 +748,13 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     },
 
     async watchChange(id, change) {
-      const configChanged = configSources.has(normalizePath(id));
+      const configChanged = id === watchTrigger || configSources.has(normalizePath(id));
 
       if (configChanged) {
         try {
           await scheduleConfigReplay();
         } finally {
-          for (const file of configSources) this.addWatchFile(file);
+          addConfigWatchFiles((file) => this.addWatchFile(file));
         }
       } else if (configReplay) await configReplay;
 
