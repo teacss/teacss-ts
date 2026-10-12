@@ -1568,13 +1568,24 @@ it("replaces an errored native source watcher before observing a future nested m
     expect(errors).toEqual([failure]);
     // Buffered native changes can follow CSS publication; isolate the no-event fault budget after proving replacement delivery.
     forwardSourceEvents = false;
+    const beforeSecondRecovery = session.version;
     handles[1].emit("error", failure);
-    for (let poll = 0; poll < 150 && (handles.length < 3 || !closed.has(handles[1])); poll++) await Bun.sleep(20);
+    for (let poll = 0; poll < 150 && (handles.length < 3 || !closed.has(handles[1]) || session.version <= beforeSecondRecovery); poll++) await Bun.sleep(20);
     expect(handles).toHaveLength(3);
     expect(closed.has(handles[1])).toBe(true);
     expect(handles[2]).not.toBe(handles[1]);
+    expect(session.version).toBeGreaterThan(beforeSecondRecovery);
+    // A rebuild reconciles before and after Bun.build and may queue a stabilization build that
+    // reconciles again; wait until no build publishes for ten polls so only the fault can act.
+    for (let poll = 0, quiet = 0, seen = session.version; poll < 150 && quiet < 10; poll++) {
+      await Bun.sleep(20);
+      quiet = session.version === seen ? quiet + 1 : 0;
+      seen = session.version;
+    }
+    const beforeUnpromptedFault = session.version;
     handles[2].emit("error", failure);
     for (let poll = 0; poll < 10; poll++) await Bun.sleep(20);
+    expect(session.version).toBe(beforeUnpromptedFault);
     expect(handles).toHaveLength(3);
     expect(errors).toEqual([failure, failure, failure]);
     expect(closed.has(handles[2])).toBe(true);

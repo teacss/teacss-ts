@@ -577,6 +577,7 @@ it("recovery loader follows the dynamically latest request while recovering", as
 });
 
 it("accepts public successful resolution before its promise continuation", async () => {
+  const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
   let failed = false;
   const config = {
     get safelist() {
@@ -593,4 +594,8 @@ it("accepts public successful resolution before its promise continuation", async
   expect((await first).config.safelist).toEqual(["accepted-a"]);
   expect((await second).config.safelist).toEqual(["accepted-a"]);
   expect("accept" in load).toBe(false);
+  // The failed second resolution is reported once and falls back to the accepted result.
+  expect(reportError.mock.calls.length).toEqual(1);
+  expect(reportError.mock.calls[0]?.[0]).toEqual("[@teacss/config] Error resolving config from the CSS entry:");
+  expect(reportError.mock.calls[0]?.[1]).toEqual("subsequent failure");
 });

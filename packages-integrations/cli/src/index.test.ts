@@ -318,7 +318,17 @@ it.each(["resolved", "factory failure", "staging failure", "permanent factory fa
     };
     try {
       await waitCss("101px");
-      writeFileSync(entry, `@presets "./next.mjs"; @source "${external}/**/*.css"; @teacss;`);
+      const nextEntry = `@presets "./next.mjs"; @source "${external}/**/*.css"; @teacss;`;
+      writeFileSync(entry, nextEntry);
+      // Under heavy load the native watcher occasionally never delivers this write to any watcher in
+      // the process. Rewrite the entry only while no reload has begun; the assertions below still
+      // cover how a started reload settles the declaration it creates.
+      const reloadStarted = () => existsSync(file) || existsSync(calls);
+      for (let poll = 1; poll <= 150 && !reloadStarted(); poll++) {
+        if (poll % 50 === 0) writeFileSync(entry, nextEntry);
+        await Bun.sleep(20);
+      }
+      expect(reloadStarted()).toBe(true);
       if (permanent) {
         let count = 0;
         for (let poll = 0; poll < 150; poll++) {
