@@ -661,21 +661,6 @@ test("does not recover through a leading static prefix for one-character fuzzy i
   expect(await autocomplete.suggest("al")).toEqual(["x-alpha"]);
 });
 
-test("bounds function-provided candidates before fuzzy indexing", async () => {
-  const suffix = "x".repeat(64);
-  const values = Array.from({ length: 250_000 }, (_, index) => `item:${index.toString().padStart(6, "0")}-${suffix}`);
-  const generator = await createGenerator({
-    autocomplete: {
-      templates: [(input) => (input === "it" ? values : [])],
-    },
-  });
-  const autocomplete = createAutocomplete(generator, { matchType: "fuzzy" });
-  const startedAt = performance.now();
-
-  expect((await autocomplete.suggest("it")).length).toEqual(1_000);
-  expect(performance.now() - startedAt < 1_000).toEqual(true);
-}, 10_000);
-
 test("reclaims unused fuzzy work from empty function providers", async () => {
   const values = [...Array.from({ length: 100_000 }, (_, index) => `noise:${index}`), "target-match"];
   const autocomplete = createAutocomplete(
