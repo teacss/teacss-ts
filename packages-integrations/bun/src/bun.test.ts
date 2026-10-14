@@ -774,14 +774,17 @@ describe("@teacss/bun watchTeacssBuild", () => {
     const source = join(watchRoot, "content.html");
     writeFileSync(source, '<div class="p:4"></div>\n');
 
-    const failed = fakeBuildOutput(false);
-    const successful = fakeBuildOutput(true);
-    let buildCalls = 0;
+    // The content decides each build's outcome, so a rewrite or a stabilization
+    // build repeats an outcome instead of shifting later ones.
+    const failing = ['class="m:2"', 'class="d:grid"'];
+    let failedBuilds = 0;
     let buildCallbackCalls = 0;
     let errorCallbackCalls = 0;
     const restoreBuild = replaceBunBuild(async () => {
-      buildCalls++;
-      return buildCalls === 2 || buildCalls === 3 ? failed : successful;
+      const content = readFileSync(source, "utf8");
+      const success = !failing.some((token) => content.includes(token));
+      if (!success) failedBuilds++;
+      return fakeBuildOutput(success);
     });
 
     let session: Awaited<ReturnType<typeof watchTeacssBuild>> | undefined;
@@ -809,16 +812,15 @@ describe("@teacss/bun watchTeacssBuild", () => {
       expect(session.version).toEqual(1);
       expect(session.error).toEqual(undefined);
 
-      writeFileSync(source, '<div class="m:2"></div>\n');
-      await waitFor(() => errorCallbackCalls >= 1, "the first unsuccessful callback build");
-      writeFileSync(source, '<div class="d:grid"></div>\n');
-      await waitFor(() => errorCallbackCalls >= 2, "the second unsuccessful callback build");
-      writeFileSync(source, '<div class="d:flex"></div>\n');
-      await waitForBuildVersion(session, 2);
+      const active = session;
+      await rewriteUntilObserved(source, '<div class="m:2"></div>\n', () => errorCallbackCalls >= 1, "the first unsuccessful callback build");
+      await rewriteUntilObserved(source, '<div class="d:grid"></div>\n', () => errorCallbackCalls >= 2, "the second unsuccessful callback build");
+      await rewriteUntilObserved(source, '<div class="d:flex"></div>\n', () => active.version >= 2, "the recovered build");
+      await waitFor(() => errorCallbackCalls === failedBuilds && buildCallbackCalls === active.version, "the callbacks of the last build");
 
       expect(session.error).toEqual(undefined);
-      expect(buildCallbackCalls).toEqual(2);
-      expect(errorCallbackCalls).toEqual(2);
+      expect(errorCallbackCalls).toEqual(failedBuilds);
+      expect(buildCallbackCalls).toEqual(session.version);
     } finally {
       await session?.dispose();
       console.error = originalConsoleError;
