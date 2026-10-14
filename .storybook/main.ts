@@ -16,7 +16,6 @@ const storybookAliases = [
   { find: /^#\.storybook\/preview$/, replacement: fileURLToPath(new URL("./preview.tsx", import.meta.url)) },
   { find: /^@teacss\/classes$/, replacement: fileURLToPath(new URL("../packages-engine/classes/dist/index.js", import.meta.url)) },
   { find: /^@teacss\/rule-helpers\/constants$/, replacement: fileURLToPath(new URL("../packages-engine/rule-helpers/src/constants.ts", import.meta.url)) },
-  { find: /^teacss$/, replacement: fileURLToPath(new URL("../packages-integrations/teacss/src/index.ts", import.meta.url)) },
 ];
 
 const standardStoryIndexer: Indexer = {

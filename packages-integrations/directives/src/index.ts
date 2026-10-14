@@ -2,9 +2,6 @@ import { isCssId, type SourceCodeTransformer } from "@teacss/core";
 import { transformDirectives } from "./transform";
 import type { TransformerDirectivesOptions } from "./types";
 
-// Entry-config primitives (parseEntry/resolvePresets/customToTheme/diagnoseCustom)
-// moved to @teacss/config. Re-exported here so existing barrel consumers keep working.
-export { customToTheme, diagnoseCustom, parseEntry, resolvePresets } from "@teacss/config";
 export * from "./generateEntry";
 export * from "./spliceEntry";
 export { transformDirectives } from "./transform";

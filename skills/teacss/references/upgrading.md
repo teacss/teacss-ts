@@ -15,6 +15,15 @@ import { pluginTeacss } from "@teacss/astro";
 export default defineConfig({ integrations: [pluginTeacss()] });
 ```
 
+These names are removed without aliases:
+
+| Removed | Replacement |
+| --- | --- |
+| Standard constant tables from the `teacss` root entry | The same tables from `@teacss/preset-standard/constants` |
+| The `teacss` command from `@teacss/cli` | Install `teacss`; it provides the command |
+| `generate`, `optimize`, `transformCss`, `resolveMinify` and `DEFAULT_TARGETS` from `@teacss/rsbuild` | `pluginTeacss` for builds; `generateEntryCss` with `makeReadSources` to compile an entry outside a build |
+| `customToTheme`, `diagnoseCustom`, `parseEntry` and `resolvePresets` from `@teacss/directives` | The same names from `@teacss/config` |
+
 ## From 0.8.0
 
 Start new entries with `@presets "standard,icons,official";`. Existing explicit

@@ -130,7 +130,7 @@ The default and named `pluginTeacss` exports are identical.
 
 ## CLI
 
-Both `teacss/cli` and standalone `@teacss/cli` expose `build`:
+The programmatic `build` API comes from `teacss/cli`:
 
 ```ts
 import { build } from "teacss/cli";

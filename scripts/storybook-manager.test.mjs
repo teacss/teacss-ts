@@ -130,10 +130,10 @@ describe("Storybook preview config", () => {
     expect(source).toContain("background: var(--color-neutral-100");
   });
 
-  it("loads the teacss entry from source while resolving its built runtime dependencies", () => {
+  it("aliases no teacss root entry and resolves built runtime dependencies", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 
-    expect(source).toContain('find: /^teacss$/, replacement: fileURLToPath(new URL("../packages-integrations/teacss/src/index.ts"');
+    expect(source).not.toContain("find: /^teacss$/");
     expect(source).not.toContain("@teacss/preset-icons/merge");
     expect(source).not.toContain("@teacss/preset-standard/merge");
     expect(source).toContain('find: /^@teacss\\/classes$/, replacement: fileURLToPath(new URL("../packages-engine/classes/dist/index.js"');

@@ -52,7 +52,6 @@ const ROOT_LICENSE = readFileSync("LICENSE", "utf8");
 const REQUIRED_PACKED_PATHS = new Map([["teacss", ["bin/teacss.mjs", "dist/cli.js", "dist/cli.d.ts", "dist/preset-official.js", "dist/preset-official.d.ts"]]]);
 const EXACT_PACKED_PATHS = new Map([["@teacss/preset-official", ["LICENSE", "README.md", "dist/index.d.ts", "dist/index.js", "package.json"]]]);
 const REQUIRED_PACKED_BIN_MODES = new Map([
-  ["@teacss/cli", ["bin/teacss.mjs"]],
   ["@teacss/language-server", ["bin/teacss-language-server.js"]],
   ["teacss", ["bin/teacss.mjs"]],
 ]);

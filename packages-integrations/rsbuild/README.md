@@ -34,8 +34,20 @@ programmatic configuration, and imported safelists augment it.
 A custom entry `test` is combined with the directive transform matcher, so
 entries such as `.pcss` still reach TeaCSS.
 
-Advanced tooling may use the exported `generate`, `transformCss`, and
-`optimize` helpers.
+Tooling that compiles an entry outside a build, such as a Storybook setup or a
+test, uses `generateEntryCss` with `makeReadSources`:
+
+```ts
+import { generateEntryCss, makeReadSources } from "@teacss/rsbuild";
+
+const { css } = await generateEntryCss(entryCss, {
+  base: root,
+  entryFile,
+  readSources: makeReadSources(root),
+});
+```
+
+The returned CSS is not optimized.
 
 The optimizer preserves native `:dir()` selectors. The plugin also excludes
 their language-based rewrite in Rsbuild's CSS loader and inherited minimizer

@@ -89,3 +89,12 @@ import { pluginTeacss } from "@teacss/astro";
 
 export default defineConfig({ integrations: [pluginTeacss()] });
 ```
+
+下列名字删除，没有别名：
+
+| 删除 | 替代写法 |
+| --- | --- |
+| 从 `teacss` 主入口导入 Standard 常量表 | 从 `@teacss/preset-standard/constants` 导入 |
+| `@teacss/cli` 注册的 `teacss` 命令 | 安装 `teacss`，命令由它提供 |
+| `@teacss/rsbuild` 的 `generate`、`optimize`、`transformCss`、`resolveMinify`、`DEFAULT_TARGETS` | 构建用 `pluginTeacss`；在构建之外编译入口用 `generateEntryCss` 加 `makeReadSources` |
+| `@teacss/directives` 重复导出的 `customToTheme`、`diagnoseCustom`、`parseEntry`、`resolvePresets` | 从 `@teacss/config` 导入同名函数 |

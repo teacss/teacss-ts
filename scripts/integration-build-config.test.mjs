@@ -76,9 +76,10 @@ describe("integration build configuration", () => {
     expect(teacssManifest.exports["./preset-articles"]).toEqual(undefined);
   });
 
-  it("keeps Standard constants on the teacss root entry without a facade subpath", () => {
+  it("builds no teacss root entry and no constants facade", () => {
+    expect(teacssConfig.entry.index).toEqual(undefined);
     expect(teacssConfig.entry.constants).toEqual(undefined);
-    expect(teacssConfig.deps?.neverBundle.includes("@teacss/preset-standard/constants")).toEqual(true);
+    expect(teacssManifest.exports["."]).toEqual(undefined);
     expect(teacssManifest.exports["./constants"]).toEqual(undefined);
     expect(rootTsconfig.compilerOptions.paths["teacss/constants"]).toEqual(undefined);
   });

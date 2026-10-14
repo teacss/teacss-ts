@@ -2,9 +2,9 @@
 
 The development tool package for TeaCSS.
 
-It provides the `teacss` command, the `teacss/cli` programmatic API, and
-Standard constant tables at the root. Core and preset factories remain
-available through explicit subpaths. Runtime class helpers live in
+It provides the `teacss` command and four subpaths: the `teacss/cli`
+programmatic API, `teacss/core`, and the preset factories. The package has no
+root entry; `import "teacss"` fails. Runtime class helpers live in
 `@teacss/classes`.
 
 ## Install
@@ -31,8 +31,7 @@ npx teacss "src/**/*.{ts,tsx,html}" --preset standard -o tea.css
 `--preset standard` enables utilities when the project has no CSS entry. Add
 `--watch` to rebuild as source files change, and include `tea.css` in the page.
 
-The independent `@teacss/cli` package remains available for direct installs.
-Both `teacss/cli` and `@teacss/cli` expose the programmatic `build` API:
+The programmatic `build` API is available from `teacss/cli`:
 
 ```ts
 import { build } from "teacss/cli";
@@ -107,14 +106,13 @@ by prefix without validating values. `recipe` uses string or named-element
 within the same loaded classes module.
 These functions and their `ClassDict`, `ClassValue`, `Merger`, `ClassProp`,
 `RecipeIntrospection`, `Reciper`, and `VariantProps` types are exported only by
-`@teacss/classes`. The `teacss` root no longer re-exports them.
+`@teacss/classes`.
 
 Custom merger hooks, injected recipe mergers, and preset-only merge entries are
 not supported. See the [migration guide](../../docs/guides/upgrading-to-0-6.md#2-classes-与-recipe)
 when upgrading an integration that used them.
 
-Standard constant tables are re-exported from the root; there is no
-`teacss/constants` subpath.
+Standard constant tables come from `@teacss/preset-standard/constants`.
 
 Pre-1.0. Syntax, configuration, and APIs may change before the stable release.
 

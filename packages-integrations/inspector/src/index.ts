@@ -14,7 +14,7 @@ export type { ModuleTokens } from "./analyzer";
 export { categoryOf, generateDTO } from "./analyzer";
 export * from "./types";
 
-/** The Vite plugin API the main `teacss()` plugin exposes (see @teacss/vite). */
+/** The Vite plugin API the main `pluginTeacss()` plugin exposes (see @teacss/vite). */
 interface TeacssApi {
   getContext: () => TeacssPluginContext;
 }
@@ -148,7 +148,7 @@ export function createInspectorApi(ctx: TeacssPluginContext, store: InspectorSto
 
 /**
  * Vite plugin: mounts the TeaCSS inspector on the dev server. Add it alongside
- * `teacss()` — it discovers the live context through that plugin's `teacss:api`
+ * `pluginTeacss()` — it discovers the live context through that plugin's `teacss:api`
  * and serves the UI at `/${CLIENT_BASE}` with its JSON API at `/${API_BASE}`.
  * Dev-only (`apply: "serve"`).
  */
@@ -244,7 +244,7 @@ export function pluginInspector(): Plugin {
         resetModules();
       }
       ctx = nextContext;
-      if (!ctx) config.logger.warn("[teacss:inspector] no teacss() plugin found — the inspector is disabled.");
+      if (!ctx) config.logger.warn("[teacss:inspector] no pluginTeacss() plugin found — the inspector is disabled.");
       // Config/regeneration invalidates the overview cache.
       else disposeInvalidation = ctx.onInvalidate(bump);
     },

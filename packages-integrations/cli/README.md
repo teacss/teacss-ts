@@ -1,18 +1,19 @@
 # @teacss/cli
 
-Generate a standalone TeaCSS stylesheet from the command line. The `teacss`
-development tool also includes this command and exposes `build` from
-`teacss/cli`; this independent package remains available for direct use.
+The implementation behind the `teacss` command. Install the `teacss`
+development tool to run the command; this package does not register it.
 
 ```sh
-npm install --save-dev @teacss/cli
+npm install --save-dev teacss
 npx teacss "src/**/*.{ts,tsx,html}" -o tea.css
 npx teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
 npx teacss --check
 ```
 
 Use the equivalent local-binary command for pnpm, Yarn, or Bun. Run
-`teacss --help` for all options.
+`teacss --help` for all options. Import the programmatic API from
+`teacss/cli`, which is the stable path. Imports from `@teacss/cli` itself are
+tooling API and may change in a minor version.
 
 Configuration comes from `index.css`, `src/index.css`, or
 `package.json#teacss.entry`:
@@ -34,7 +35,7 @@ normal generation leaves the source file intact.
 ## Programmatic watch
 
 ```ts
-import { build } from "@teacss/cli";
+import { build } from "teacss/cli";
 
 const session = await build({
   patterns: ["src/**/*.{ts,tsx,html}"],

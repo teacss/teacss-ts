@@ -8,14 +8,14 @@ import { ensureFreshBuild } from "../../../scripts/test-build-cache";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, "..", "..", "..");
-const bin = join(here, "..", "bin", "teacss.mjs");
-const builtCli = join(here, "..", "dist", "cli.mjs");
+// The `teacss` package runs this module as its command.
+const bin = join(here, "..", "dist", "cli.mjs");
 
 function buildBin() {
   ensureFreshBuild({
     command: ["bun", "run", "--filter", "@teacss/cli", "build"],
     cwd: repoRoot,
-    output: builtCli,
+    output: bin,
     inputs: [
       join(here, "..", "src"),
       join(here, "..", "package.json"),
@@ -25,9 +25,9 @@ function buildBin() {
       join(repoRoot, "packages-engine", "core", "src"),
       join(repoRoot, "packages-engine", "runtime", "src"),
     ],
-    missingMessage: "[cli.test] dist bin missing after `bun run --filter @teacss/cli build`",
+    missingMessage: "[cli.test] dist cli missing after `bun run --filter @teacss/cli build`",
   });
-  if (!existsSync(bin) || !existsSync(builtCli)) throw new Error("[cli.test] dist bin missing");
+  if (!existsSync(bin)) throw new Error("[cli.test] dist cli missing");
 }
 
 buildBin();

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: accepted
 priority: P1
 ---
 
@@ -7,13 +7,16 @@ priority: P1
 
 ## Status
 
-- As of：2026-10-14，草案。仓库版本为 0.8.2，未发布；用户还在调整，调整完成前不发布，也不升 1.0。
+- As of：2026-10-14，已接受（用户要求开始 1.0 前整理）。仓库版本为 0.8.2，未发布；用户还在调整，调整完成前不发布，也不升 1.0。
 - Works now：本文按 0.8.2 的仓库状态（`54bc8df0`）列出所有对外表面，并给出分级建议。数字来自当时的构建产物与测试：
   公开包导出逐个导入 `dist` 统计，Standard 类名数取自 `scripts/gen-vocab.test.mjs`，Official 名字数取自 `shortcuts` 导出。
 - Decided：2026-10-14 用户答复开放问题 1、2：第三方预设不在 1.0 承诺之内；视觉取值可在小版本调整。
 - Version plan：2026-10-14 用户决定，至少半年内（约 2027-04 前）不做升 1.0 的决定，API 稳定后再发布。
   此前 teacss-ts 的发布都用 0.8.x；0.9.0 留给 teacss-rs 做兼容，teacss-ts 不使用。
-- Next：用户审阅分级与其余开放问题；接受后写成规格，再按“1.0 前整理”逐项处理。
+- Cleanup：2026-10-14 用户定了四项方向：集成作者接口归工具级；`@teacss/rsbuild` 的 `generateEntryCss`、`makeReadSources`
+  升为稳定，其余 5 个实现导出删除；命令只由 `teacss` 提供；删除 `teacss` 主入口。七项整理按下文“1.0 前整理”完成，
+  随 0.8.2 发布，替换表在两份升级指南中。
+- Next：冻结条件 2 至 5；开放问题 1 至 3。
 - Known limits：只列名字和契约，不列每个类名；单个类名的清单由生成的词表和测试固定。类型导出（`interface`、`type`）未逐个统计。
 
 ## Problem
@@ -81,14 +84,14 @@ TeaCSS 自带的三个预设不受影响。
 | `@teacss/classes` | `cn`、`recipe`、`omitAttributes` 及其类型 |
 | `@teacss/vite` | `pluginTeacss`、`defineConfig` |
 | `@teacss/astro` | `pluginTeacss` |
-| `@teacss/rsbuild` | `pluginTeacss` |
+| `@teacss/rsbuild` | `pluginTeacss`、`generateEntryCss`、`makeReadSources` |
 | `@teacss/bun` | `pluginTeacss`、`watchTeacssBuild` |
 | `@teacss/postcss` | `pluginTeacss` 与默认导出；`./esm` 的 `createPlugin` |
 | `@teacss/preset-standard` | `presetStandard`、默认导出、`defineConfig`、`transformerCompileClass`；`./constants` 的 296 个值表 |
 | `@teacss/preset-official` | `presetOfficial`、默认导出、`shortcuts` |
 | `@teacss/preset-icons` | `presetIcons`、默认导出、`icons`、`BUNDLED_COLLECTIONS`；`./browser`、`./core` |
-| `teacss` | `teacss/cli` 的 `build`、`checkProject`、`initializeConfig`；`teacss/core`、`teacss/preset-*` 子路径 |
-| `@teacss/config` | `resolveEntryConfig`、`loadConfig`、`EntryConfigError` |
+| `teacss` | `teacss/cli` 的 `build`、`checkProject`、`initializeConfig`；`teacss/core`、`teacss/preset-*` 子路径；没有主入口 |
+| `@teacss/config` | `resolveEntryConfig`、`loadConfig`、`parseEntry`、`EntryConfigError` |
 | `@teacss/runtime` | `createContext` |
 
 ### 稳定：CLI
@@ -101,7 +104,15 @@ TeaCSS 自带的三个预设不受影响。
 `@teacss/autocomplete`（9 个导出）、`@teacss/language-service`（23 个）、`@teacss/language-server`（5 个及 `./server`）、
 `@teacss/inspector`（6 个，`pluginInspector` 除外，它按稳定处理）、VS Code 扩展的 `teacss.*` 设置与命令。
 
+`@teacss/cli` 的编程接口也是工具级；稳定的导入路径是 `teacss/cli`。
+
+集成作者接口是工具级，Skill 的 `integration-authors.md` 教的就是这一组：`@teacss/directives/core`、
+`@teacss/runtime/source-generation`、`@teacss/core` 的 `splitClassTokens`、`expandVariantGroup`、`expandClassGroups`，
+以及 `@teacss/classes` 的类型。第三方集成与第三方预设一样不在 1.0 承诺之内。
+
 ### 内部
+
+内部级的导出不能从包里删掉：仓库里的预设和适配器通过 npm 包互相引用这些名字。它们保留导出，semver 不覆盖。
 
 | 表面 | 现状 |
 | --- | --- |
@@ -110,21 +121,20 @@ TeaCSS 自带的三个预设不受影响。
 | `@teacss/core` | 97 个导出，含 `BetterMap`、`CountableSet`、`TwoKeyMap`、`clone`、`hash`、`e`、`createNanoEvents` 等工具函数 |
 | `@teacss/runtime` 其余导出与 `./source-generation` | 变换管线与源生成实现 |
 | `@teacss/rule-helpers` 及四个子路径 | 规则作者用的解析与取值函数，共 112 个导出 |
-| `@teacss/directives` 与 `./core` | 指令变换实现；其中 4 个函数是 `@teacss/config` 的重复导出 |
-| `@teacss/rsbuild` 除 `pluginTeacss` 外的 7 个导出 | `generate`、`optimize`、`transformCss`、`makeReadSources`、`resolveMinify` 等 |
-| `@teacss/cli` | 与 `teacss` 重复的独立包 |
+| `@teacss/directives` 主入口 | 指令变换实现 |
 
 ### 1.0 前整理
 
-下列各项是在统计中发现、建议冻结前处理的地方，按“不留兼容层”的规则直接删除或改名：
+下列各项是在统计中发现、冻结前处理的地方，按“不留兼容层”的规则直接删除。2026-10-14 全部完成：
 
-1. 把内部级表面移出公开导出，至少删除 `@teacss/config/internal/source-scan` 子路径与 `@teacss/rsbuild` 的 7 个实现导出。
-2. `@teacss/directives` 不再重复导出 `@teacss/config` 的函数。
-3. 合并 CLI：`teacss` 与 `@teacss/cli` 都注册 `teacss` 命令，保留一个。
-4. `teacss` 的主入口目前等于 `@teacss/preset-standard/constants` 的 296 个值表；主入口应导出什么需要决定。
-5. `defineConfig` 在 `@teacss/vite` 与 `@teacss/preset-standard` 各有一个，都是原样返回配置的类型助手；保留一个或说明分工。
-6. 预设与 PostCSS 同时有默认导出和具名导出；1.0 选定一种写法。
-7. `@teacss/inspector` 的注释和警告仍称 Vite 插件为 `teacss()`，改为 `pluginTeacss()`。
+1. 内部级表面：跨包引用的导出保留，只在本文标为内部；`@teacss/rsbuild` 删除 `generate`、`optimize`、`transformCss`、
+   `resolveMinify`、`DEFAULT_TARGETS`，实现移到包内的 `src/plugin.ts`。
+2. `@teacss/directives` 不再重复导出 `customToTheme`、`diagnoseCustom`、`parseEntry`、`resolvePresets`。
+3. `@teacss/cli` 不再注册 `teacss` 命令，命令只由 `teacss` 提供。
+4. 删除 `teacss` 主入口；Standard 常量表从 `@teacss/preset-standard/constants` 导入。
+5. 两个 `defineConfig` 都保留，类型不同：`@teacss/vite` 的约束插件选项，`@teacss/preset-standard` 的约束 `UserConfig`。不改代码。
+6. 默认导出与具名导出都保留：文档以具名导出为准，默认导出照顾按默认导出加载插件的宿主（如 PostCSS 配置）。不改代码。
+7. `@teacss/inspector` 的注释和警告改称 `pluginTeacss()`。
 
 ### 冻结条件
 

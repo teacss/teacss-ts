@@ -8,7 +8,7 @@ import { mergeRsbuildConfig, type RsbuildConfig } from "@rsbuild/core";
 import { presetOfficial } from "@teacss/preset-official";
 import { presetStandard } from "@teacss/preset-standard";
 import { consola } from "consola";
-import { generate, generateEntryCss, optimize, pluginTeacss, resolveMinify, transformCss } from "./index";
+import { generate, generateEntryCss, optimize, pluginTeacss, resolveMinify, transformCss } from "./plugin";
 
 const CONFIG = { config: { presets: [presetStandard()] } };
 const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
@@ -355,7 +355,7 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
   });
 
   it("keeps the last good package preset while its built entry is replaced", () => {
-    const moduleUrl = pathToFileURL(join(import.meta.dir, "index.ts")).href;
+    const moduleUrl = pathToFileURL(join(import.meta.dir, "plugin.ts")).href;
     const script = `
       import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
       import { tmpdir } from "node:os";

@@ -4,12 +4,10 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { build, checkProject, initializeConfig } from "@teacss/cli";
-import * as standardConstants from "@teacss/preset-standard/constants";
 import { ensureFreshBuild } from "../../../scripts/test-build-cache";
 import * as cliEntry from "./cli";
 import * as coreEntry from "./core";
 import { createGenerator } from "./core";
-import * as defaultEntry from "./index";
 import { presetIcons } from "./preset-icons";
 import presetOfficialDefault, { presetOfficial } from "./preset-official";
 import * as standardPresetEntry from "./preset-standard";
@@ -45,13 +43,11 @@ function ensureCliBuilt() {
 }
 
 describe("teacss development package", () => {
-  it("keeps runtime classes out of the root entry and package dependencies", () => {
+  it("has no root entry and keeps runtime classes out of the package dependencies", () => {
     const manifest = JSON.parse(readFileSync(join(packageRoot, "package.json"), "utf8"));
 
-    expect(defaultEntry).toEqual(standardConstants);
-    expect("cn" in defaultEntry).toEqual(false);
-    expect("recipe" in defaultEntry).toEqual(false);
-    expect("omitAttributes" in defaultEntry).toEqual(false);
+    expect(manifest.exports["."]).toEqual(undefined);
+    expect(manifest.types).toEqual(undefined);
     expect(manifest.dependencies["@teacss/classes"]).toEqual(undefined);
     expect(manifest.dependencies["@teacss/cli"]).toEqual("workspace:*");
     expect(manifest.bin).toEqual({ teacss: "./bin/teacss.mjs" });

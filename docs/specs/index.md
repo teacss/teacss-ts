@@ -6,6 +6,12 @@ TeaCSS 0.7.2 is published to npm and VS Code Marketplace. The
 covers the appearance attribute rename and ink/gray role defaults. Current usage belongs in the
 [v0 contract](../proposals/v00-teacss.md).
 
+## 0.8.2 — unpublished
+
+| Spec | Status |
+| --- | --- |
+| [Pre-1.0 API cleanup](pre-1-0-api-cleanup.md) | Implemented 2026-10-14 from [proposal v12](../proposals/v12-api-1-0-inventory.md): `teacss` loses its root entry, `@teacss/cli` its command, `@teacss/rsbuild` five implementation exports, `@teacss/directives` four duplicate exports. Breaking, no aliases; ships in 0.8.2. |
+
 ## 0.8.0 — released
 
 | Spec | Status |

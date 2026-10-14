@@ -238,9 +238,6 @@
     "packages-integrations/cli": {
       "name": "@teacss/cli",
       "version": "0.8.2",
-      "bin": {
-        "teacss": "./bin/teacss.mjs",
-      },
       "dependencies": {
         "@teacss/config": "workspace:*",
         "@teacss/core": "workspace:*",
