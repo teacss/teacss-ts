@@ -58,7 +58,8 @@ for (const mode of ["dev", "build"] as const) {
             expect(builds).toBeGreaterThan(0);
             readCss = async () => {
               // A rebuild truncates and rewrites the manifest between START and END, so read only between builds.
-              while (building) await Bun.sleep(20);
+              for (let poll = 0; poll < 250 && building; poll++) await Bun.sleep(20);
+              expect(building).toBe(false);
               const manifest = JSON.parse(fs.readFileSync(join(output, ".vite", "manifest.json"), "utf8"));
               return manifest["index.html"].css.map((file: string) => fs.readFileSync(join(output, file), "utf8")).join("\n");
             };

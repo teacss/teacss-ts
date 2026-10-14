@@ -1,4 +1,9 @@
-# 从 TeaCSS 0.7.2 升级到 0.8.0
+# 升级到 TeaCSS 0.8.x
+
+本指南覆盖 0.7.2 到 0.8.0，以及之后的 0.8.x 补丁版本。
+
+## 从 0.7.2 升级到 0.8.0
+
 
 TeaCSS 0.8.0 已发布到 npm 与 VS Code Marketplace。
 从更早版本升级时，先按 [0.7 升级指南](upgrading-to-0-7.md) 升到 0.7.2。
@@ -80,7 +85,7 @@ Official 新增四个无触发器的外观（`look-dimmed`、`look-pressed`、`l
 - `radio`、`status` 画圆改用 `rd:50%`，形状不变、生成的 CSS 文本变化。
 - 标记里统一写 `rd:Nx`；`rd:$radius-Nx` 只在 CSS 模板里用。正方形画圆写 `rd:50%`，不写 `rd:100%`。
 
-## 0.8.2（未发布）
+## 从 0.8.1 升级到 0.8.2（未发布）
 
 `@teacss/astro` 的集成导出从 `teacss` 改名为 `pluginTeacss`，与其他适配器一致。旧名字没有别名：
 

@@ -27,7 +27,7 @@ emits no CSS and reports nothing by default, so verify before you finish.
    presets supply utilities and shortcuts. New projects start with
    `@presets "standard,icons,official";` and drop the presets they do not use.
 2. Check the installed `teacss` version in the lockfile. This skill describes
-   0.8.x. For a project behind 0.8.1, read [Upgrade](references/upgrading.md)
+   0.8.x. For a project behind 0.8.2, read [Upgrade](references/upgrading.md)
    before changing classes; it also covers adopting Official commons and
    background patterns in an existing codebase.
 3. Look up every prefix or value you have not seen in this skill in the

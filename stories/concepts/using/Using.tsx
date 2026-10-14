@@ -86,7 +86,7 @@ export function Using() {
           </GuideChoice>
         </GuideChoiceGrid>
         <GuideNote>
-          For runtime class composition, install <code>@teacss/classes</code> separately and import helpers from that package. The independent <code>@teacss/cli</code> package remains available.
+          For runtime class composition, install <code>@teacss/classes</code> separately and import helpers from that package. The <code>teacss</code> command comes from the <code>teacss</code> package.
         </GuideNote>
       </GuideStep>
 

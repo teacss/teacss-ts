@@ -86,7 +86,7 @@ Version 0.6.7 adds twelve opt-in `bg-pattern-*` classes, such as
 `bg-pattern-graph-paper` and `bg-pattern-dot-grid`. They paint transparent images;
 applications supply the surface and the optional primary/neutral ink colors.
 See [background patterns](skills/teacss/references/presets.md#background-patterns)
-for geometry and overrides. Confirm 0.6.7 package availability before upgrading.
+for geometry and overrides.
 
 Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
 
@@ -144,7 +144,7 @@ come only from `@teacss/classes`.
   and behavior.
 - [Upgrade from 0.5.2 to 0.6.9](docs/guides/upgrading-to-0-6.md): dependencies, Classes, configuration, colors, and verification.
 - [Upgrade from 0.6.9 to 0.7.2](docs/guides/upgrading-to-0-7.md): alignment shorthands, `logo` icons, the Yiplex `lime`, the data-dense color and layout profiles, and the removal of `--scaling`.
-- [Upgrade from 0.7.2 to 0.8.0](docs/guides/upgrading-to-0-8.md): state looks, density context, dense tables, radius rules, `@custom` color aliases and the site-bound focus color.
+- [Upgrade to 0.8.x](docs/guides/upgrading-to-0-8.md): state looks, density context, dense tables, radius rules, `@custom` color aliases and the site-bound focus color in 0.8.0; the Astro `pluginTeacss` rename and the removed exports in 0.8.2.
 - [Guides](docs/guides/index.md): repository and release workflows.
 - [Design knowledge](docs/knowledge/index.md): reusable findings for future design.
 - Package READMEs: package-specific APIs, exports, and examples.

@@ -47,6 +47,10 @@ function harness(plugin: ReturnType<typeof pluginTeacss>, addDependency: (file: 
 }
 const text = (r: string | { code: string }) => (typeof r === "string" ? r : r.code);
 
+it("exports only the plugin and the entry compiler", async () => {
+  expect(Object.keys(await import("./index")).sort()).toEqual(["generateEntryCss", "makeReadSources", "pluginTeacss"]);
+});
+
 describe("@teacss/rsbuild plugin @apply transform", () => {
   it("resolves focused entry configuration and requires explicit Standard", async () => {
     const run = harness(pluginTeacss({ config: { presets: [presetStandard({ preflight: "on-demand" })] }, contents: ["outline-color:focused-900@focus-visible"], optimize: false }));
