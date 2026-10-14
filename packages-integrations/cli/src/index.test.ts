@@ -266,8 +266,15 @@ it("recovers a failed staging attempt from a newly declared external source root
       await Bun.sleep(20);
     }
     expect(readFileSync(output, "utf8")).toContain("101px");
-    writeFileSync(entry, `@presets "./preset.mjs"; @source "${sourceRoot}/**/*.css"; @teacss;`);
-    for (let poll = 0; poll < 150 && !existsSync(failure); poll++) await Bun.sleep(20);
+    const nextEntry = `@presets "./preset.mjs"; @source "${sourceRoot}/**/*.css"; @teacss;`;
+    writeFileSync(entry, nextEntry);
+    // The watcher registers tea.css right after the first build. Bun drops native events that land
+    // while another fs.watch is being registered in the process, so rewrite the entry until the
+    // staging attempt starts.
+    for (let poll = 1; poll <= 150 && !existsSync(failure); poll++) {
+      if (poll % 25 === 0) writeFileSync(entry, nextEntry);
+      await Bun.sleep(20);
+    }
     expect(readFileSync(failure, "utf8")).toBe("waiting for gate declaration");
     expect(readFileSync(output, "utf8")).toContain("101px");
     await fs.mkdir(sourceRoot);

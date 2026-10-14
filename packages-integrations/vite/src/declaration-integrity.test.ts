@@ -37,6 +37,7 @@ for (const mode of ["dev", "build"] as const) {
           fs.writeFileSync(join(local, "main.js"), 'import "virtual:teacss.css";');
           let readCss: () => Promise<string>;
           let builds = 0;
+          let building = false;
           if (mode === "dev") {
             const server = await createServer({ root: local, configFile: false, logLevel: "silent", plugins: pluginTeacss(entry), server: { middlewareMode: true } });
             close = () => server.close();
@@ -49,11 +50,15 @@ for (const mode of ["dev", "build"] as const) {
             if (!("on" in watcher)) throw new Error("Expected a Vite build watcher");
             close = () => watcher.close();
             watcher.on("event", (event) => {
+              if (event.code === "START") building = true;
+              else if (event.code === "END" || event.code === "ERROR") building = false;
               if (event.code === "END") builds++;
             });
             for (let poll = 0; poll < 100 && builds === 0; poll++) await Bun.sleep(20);
             expect(builds).toBeGreaterThan(0);
             readCss = async () => {
+              // A rebuild truncates and rewrites the manifest between START and END, so read only between builds.
+              while (building) await Bun.sleep(20);
               const manifest = JSON.parse(fs.readFileSync(join(output, ".vite", "manifest.json"), "utf8"));
               return manifest["index.html"].css.map((file: string) => fs.readFileSync(join(output, file), "utf8")).join("\n");
             };
