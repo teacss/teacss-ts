@@ -172,11 +172,12 @@ JavaScript; use `role="grid"` only with a complete grid keyboard model.
 Native disabled and focus remain available; `aria-disabled` requires handlers
 to block activation. Day borders and all other colors are consumer-owned.
 
-`choice-marker` reserves a 16px in-flow icon slot at default spacing, revealed
-only by its direct parent's `aria-current="true"`. It includes a reduced-motion
-safe opacity transition, not selection logic or a palette. Supply an icon and
-`aria-hidden="true"` on the decorative marker. Unlike `menu-indicator`, it is
-not absolutely positioned and does not read `aria-checked`.
+`choice-marker` reserves a 16px in-flow icon slot at default spacing. The
+marker starts hidden at `opacity:0%`, and the consumer supplies the trigger that
+reveals it, for example `opacity:100@in-aria-[current=true]`. It includes a
+reduced-motion safe opacity transition, not selection logic or a palette. Supply
+an icon and `aria-hidden="true"` on the decorative marker. Unlike
+`menu-indicator`, it is not absolutely positioned.
 
 `color-input` styles native `input[type="color"]`: a 36px square below `sm`,
 32px above it at the default spacing, with 4px padding and rounded engine
@@ -523,8 +524,9 @@ The keyboard-focused option skips its entrance transition so its ring appears im
 Place `filter-reset` directly inside that filter; wrapped inputs and nested
 filters do not drive its collapsing or reset visibility. Checkboxes (or
 `data-filter-mode="multiple"`) keep multi-select choices visible. Keep
-`menu-indicator` directly inside its `menu-action`; only that action's
-`aria-checked="true"` reveals the marker, not another ancestor's state.
+`menu-indicator` directly inside its `menu-action`. The marker starts hidden at
+`opacity:0%`, and the consumer supplies the trigger that reveals it, for example
+`opacity:100@in-aria-[checked=true]` on the indicator.
 
 `table` sets 14/20 text, 4px block and 12px inline cell padding and 12px header
 text, and floors every cell at a 32px row plus the row line. Rows stay one step
@@ -618,8 +620,9 @@ Layout follows text flow: `stack-row` is `d:flex flex-direction:row ali:center`,
 container's writing mode. Add `flex-wrap:wrap`, `juc:space-between`
 and `gap:` explicitly when needed.
 
-`center-flex` and `center-flex-inline` set both `ali:center` and
-`juc:center`; `center-grid` sets `d:grid pli:center`.
+`center-flex` sets `d:flex ali:center juc:center`, and `center-flex-inline`
+sets `d:inline-flex ali:center juc:center`; `center-grid` sets `d:grid pli:center`.
+Do not add a separate `d:flex`.
 These combinations align content within existing space; they do not establish
 container dimensions. The `-inline` endings describe the outer display type.
 

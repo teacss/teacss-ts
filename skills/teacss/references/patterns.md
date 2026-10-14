@@ -201,8 +201,9 @@ Official enabled, `table table-row table-numeric` supplies the same geometry.
 
 ## Report
 
-The dictionary is teaching data; its meanings and target palettes belong to the
-application, not TeaCSS or a component library. Share it with the workbench:
+This dictionary is an example. Its meanings and target palettes belong to the
+application, not to TeaCSS or a component library. Share one dictionary between
+the report and the workbench:
 
 ```css
 @presets "standard,icons,official";

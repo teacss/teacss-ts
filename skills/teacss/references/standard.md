@@ -233,7 +233,7 @@ accents   ink tomato red ruby crimson pink plum purple violet iris indigo blue
 ```
 
 Gray is pure; mauve/slate/sage/olive/sand lean purple/blue/green/lime/yellow.
-`lime` is Yiplex's brand lime: `800` is #BAC836.
+`lime` is a brand palette, not Radix lime: `800` is #BAC836.
 
 ### Customization and accepted values
 

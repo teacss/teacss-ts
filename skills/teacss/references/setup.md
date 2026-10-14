@@ -74,11 +74,9 @@ Select presets, sources and theme values in the entry:
   nesting and `@preset` are errors; comma paths need a wrapper.
 - `@source` globs are relative to the CSS entry. If the entry is
   `src/index.css`, use `@source "./**/*.{js,jsx,ts,tsx,html}"`, not `./src/**/*`.
-  Absolute sources may point outside the project without scanning unrelated
-  directory trees. Necessary one-level ancestor queries preserve native names
-  and file order; these queries can include the filesystem root. Symlinks inside
-  sources retain their followed targets. An excluded symlink does not widen scans
-  of other sources.
+  An absolute path may point outside the project; only the matched tree is
+  scanned. Symlinked files and directories inside a source are followed to
+  their targets, and an excluded symlink widens no other scan.
 - Include source extensions; leading `!` excludes files.
 - `@safelist "<tokens>"` covers unscanned/dynamic classes. Whitespace-separated
   lists accept groups and accumulate.
@@ -150,12 +148,14 @@ six selectable [roles](standard.md#colors); focused is bound once by the site:
 @teacss;
 ```
 
-Absent roles default to ink/gray without lists. Lists union and sort; they enable
-explicit html choices (including ink), never change defaults.
-Removing a role's lists clears its choices. Built-in palettes need 12 steps without
-role references, including modes and fallbacks.
-`@custom`/`theme.colors` override values; custom names are utility-only.
-Programmatic consumers use `resolveEntryConfig()`.
+Without lists, every role keeps its default palette (primary `ink`, neutral
+`gray`; see [roles](standard.md#colors)). Lists are unioned and sorted. They only
+enable explicit html choices (`ink` included) and never change the defaults;
+removing a role's lists removes its html choices. A palette listed for a role
+needs all 12 steps defined without role references, in every mode and fallback.
+`@custom` (or programmatic `theme.colors`) overrides individual values; a custom
+family name works in utilities but cannot be listed for a role. Programmatic
+consumers call `resolveEntryConfig()`.
 
 ```html
 <html data-css-primary="blue" data-css-neutral="slate" data-css-appearance="dark">
@@ -169,16 +169,17 @@ unless `@custom focused "primary";`, a palette binding or an explicit step
 override replaces it. `@focused` lists are removed; `data-css-focused` has no effect.
 Registered choices switch without regeneration.
 
-`@dark`/`@light` test html for every target. Neither matches without valid explicit
-mode; `defaultMode` names the base table. `modeSelectors: { dark: ".night", light:
-".day" }` adds html aliases; none are implicit. Canonical `data-css-appearance` wins
-even when invalid; conflicting aliases activate neither condition. Mode names
-preserve case, spaces and punctuation; empty names, NUL and unpaired surrogates
-are invalid. OS conditions are independent.
+`@dark` and `@light` read `<html>` for every styled target. Neither matches
+until html carries a valid explicit mode; `defaultMode` only names the base
+value table. Programmatic `modeSelectors: { dark: ".night", light: ".day" }`
+adds html aliases, and none exist by default. A `data-css-appearance` attribute
+wins over aliases even when its value is invalid, and two conflicting aliases
+activate neither condition. Mode names keep their case, spaces and punctuation.
+`@os-dark` and `@os-light` are independent of all of this.
 
-`preflightRoot` explicitly repeats global values at configured selectors, always
-using html selections. Whole themes, role scheme blocks and `data-css-theme`
-are unsupported.
+`preflightRoot` repeats the global variables at the configured selectors, still
+following the html selections. Whole-theme switching, role scheme blocks and
+`data-css-theme` do not exist.
 
 ### Color dictionaries
 
@@ -198,14 +199,15 @@ states and focus this way without any role lists or html role selectors. Lists
 still only enable candidates; focused has no list. Without a binding, all seven
 defaults remain unchanged.
 
-Names use lowercase kebab-case and cannot end in a numeric segment. Non-role
-names cannot reuse a built-in palette, an earlier alias or a complete custom
-base palette formed earlier. Sparse earlier steps and later per-step overrides
-are allowed; repeated role bindings use the last value. Targets need all 12
-effective steps in base and modes; `000` is optional. Targets may be declared
-later, but cannot be aliases or roles, except focused may follow primary/neutral.
-The statement expands 13 `var()` declarations; `000` has a white fallback.
-Mode blocks always overlay base values; later declarations win within each mode.
+An alias name is lowercase kebab-case and cannot end in a numeric segment. A
+non-role alias cannot reuse a built-in palette name, an earlier alias, or a
+custom palette whose 12 steps were already defined. Individual steps may be
+overridden before or after the binding; a repeated role binding takes the last
+value. The target needs all 12 steps in the base and in every mode, with `000`
+optional, and may be declared later. A target cannot be another alias or a role,
+except that `focused` may target `primary` or `neutral`. Each binding expands to
+13 `var()` declarations, with a white fallback for `000`. Mode blocks overlay the
+base, and the last declaration wins within a mode.
 
 ### Root distances and size
 

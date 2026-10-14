@@ -116,8 +116,8 @@ Standard 继续只提供普通 `property:value` 规则，不拥有这些 shortcu
 | media | `media-fluid` | `d:block inline-size:100% block-size:auto` |
 | content | `content-wrap` | `min-inline-size:0 overflow-wrap:anywhere` |
 | content | `content-inline-bounds` | `min-inline-size:0 max-inline-size:100%` |
-| surface | `surface-card` | `rd:6x border-width:1` |
-| surface | `surface-panel` | `rd:5x border-width:1` |
+| surface | `surface-card` | `rd:4x border-width:1`（0.7.2 起，见 [Dense layout profile](dense-layout-profile.md)） |
+| surface | `surface-panel` | `rd:4x border-width:1`（0.7.2 起，见 [Dense layout profile](dense-layout-profile.md)） |
 | surface | `surface-popup` | `rd:4x border-width:1 shadow:4x` |
 | surface | `surface-overlay` | `border-width:1 shadow:5x` |
 

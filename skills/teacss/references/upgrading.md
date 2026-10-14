@@ -1,11 +1,13 @@
 # Upgrade to 0.8.x
 
-Confirm publication; see [setup](setup.md).
+Check the installed version in the lockfile, then apply every section from
+that version forward. Removed names have no aliases.
 
 ## From 0.8.1
 
-`@teacss/astro` renames its integration export from `teacss` to `pluginTeacss`,
-matching the other adapters. The old name has no alias:
+The `@teacss/astro` integration export is renamed from `teacss` to
+`pluginTeacss`, which matches the other build adapters. Change the import and
+the call in `astro.config.*`:
 
 ```ts
 import { pluginTeacss } from "@teacss/astro";
@@ -85,8 +87,9 @@ Menu actions, listbox options, and custom select options now have 4px radii.
 
 ## From 0.7.1
 
-Text on `800`/`850`: `<role>-000`. Darker light 900 (yellow orange amber blue
-cyan), dark 850 (jade blue) and orange 800.
+Text on `800` and `850` fills is `<role>-000`. For contrast, three groups were
+darkened slightly: light-mode `900` for yellow, orange, amber, blue and cyan,
+dark-mode `850` for jade and blue, and orange `800`.
 
 Signal roles now use [fixed forms](standard.md#choosing-a-step). Migrate:
 
@@ -116,17 +119,22 @@ Layout follows the [density rules](standard.md#density):
 
 ## From 0.7.0
 
-`icon:brands-*` → `icon:logo-*` (no alias); `lime` adopts Yiplex's brand lime.
+`icon:brands-*` became `icon:logo-*` with no alias. The `lime` palette changed
+to the brand lime (`800` is #BAC836).
 
 ## From 0.6.9
 
-Rename classes, `@apply`, recipes, safelists; no alias, same CSS:
-`justify-content/items/self` → `juc/jui/jus`; `align-*` → `alc/ali/als`; `place-*` → `plc/pli/pls`.
+Alignment prefixes were shortened with no alias and the same CSS:
+`justify-content:` is `juc:`, `justify-items:` is `jui:`, `justify-self:` is
+`jus:`, `align-content:` is `alc:`, `align-items:` is `ali:`, `align-self:` is
+`als:`, `place-content:` is `plc:`, `place-items:` is `pli:`, `place-self:` is
+`pls:`. Rename them in classes, `@apply`, recipes and safelists.
 
 ## From 0.6.8
 
-Chevrons/breadcrumb separators self-centre; popover placements use `self-`
-keywords, axis-only margins (override: `m-*@[.popover-content&]`). Drop local fixes.
+Chevrons and breadcrumb separators centre themselves, and popover placements
+use `self-` keywords with margins on the placement axis only (override with
+`m-*@[.popover-content&]`). Remove local workarounds for either.
 
 ## From 0.6.7
 
@@ -140,7 +148,7 @@ CSS or inline styles with [`preflight: true`](standard.md#preflight).
 | `data-css-scheme` | `data-css-appearance` |
 | `dataset.cssScheme` | `dataset.cssAppearance` |
 
-Update html/SSR/controllers/selectors/tests; rebuild. No alias.
+Update html, SSR, controllers, selectors and tests, then rebuild. There is no alias.
 
 Defaults: primary=ink, neutral=gray; see [steps](standard.md#choosing-a-step).
 Keep gray/sage: `@primary "gray"; @neutral "sage";` plus
@@ -171,22 +179,26 @@ remove constructor/instanceof uses, await creation.
 
 ## Typography
 
-Standard + Official: same-condition/importance
-`font-size:3x letter-spacing:3x line-height:3x` → `text-3x`.
-[Typography](presets.md#typography) covers headings/merging. Retain semantics/weight/wrapping; 2x/3x leading follows spacing.
+With Standard and Official, replace `font-size:3x letter-spacing:3x line-height:3x`
+under one condition and importance with `text-3x`; see
+[typography](presets.md#typography) for headings and merging. Keep heading
+levels, weight and wrapping as they were. Heading leading at steps 2 and 3 now
+follows `--spacing`.
 
 ## Opt-in commons
 
-- One focus owner: choose `look-ring-shadow@focus-visible` or `look-ring-shadow-flat@focus-visible`.
-  Avoid duplicate focus; match `shadow-outline-offset-color:*` to surface.
-- Exact `d:flex flex-direction:column gap:4 p:4` → `overlay-content`.
+- Give each control one focus owner: `look-ring-shadow@focus-visible` or
+  `look-ring-shadow-flat@focus-visible`, with `shadow-outline-offset-color:*`
+  matching the surface.
+- Replace an exact `d:flex flex-direction:column gap:4 p:4` with `overlay-content`.
 
-See [presets](presets.md). Verify keyboard/pointer/clipping/scaling/root colors/
-open-closed DOM. `--check` checks config.
+After adopting commons from [presets](presets.md), verify keyboard and pointer
+behavior, clipping, scaling, root colors, and the open and closed DOM states.
+`teacss --check` prints the resolved configuration.
 
 ## Background patterns
 
-Requires 0.6.7+. Check [catalogue](presets.md#background-patterns) support.
+Background patterns need 0.6.7 or later; see the [catalogue](presets.md#background-patterns).
 
 ### Existing Aster components
 
@@ -194,8 +206,9 @@ Apply this section only when migrating an existing Aster BackgroundPattern
 component with this variant contract; other applications choose their own
 variants and presentation.
 
-Keep its 16 variants/default graph-paper/invalid fallback/slots/attributes/hidden/
-caller overrides/independent recipes. Eleven reuse matching bg-pattern names.
+Keep its 16 variants, the graph-paper default, the invalid-value fallback,
+slots, attributes, hidden behavior, caller overrides and independent recipes.
+Eleven variants reuse the Official class of the same name.
 Final alpha inks: C(x) = `color-mix(in oklab,var(--color-neutral-700) x%,transparent)`;
 P/N = `--bg-pattern-primary-color` / `--bg-pattern-neutral-color`.
 
@@ -209,7 +222,8 @@ P/N = `--bg-pattern-primary-color` / `--bg-pattern-neutral-color`.
 | fine-grain | C(55) first group / C(45) second |
 | sparse-grain | C(65) first group / C(55) second |
 
-Twelfth: letter-grid uses graph-paper/24px/local --background-pattern-line:
+The twelfth, `letter-grid`, uses `bg-pattern-graph-paper` at 24px with its local
+`--background-pattern-line` input:
 
 ```html
 <div class="bg-pattern-graph-paper bg-size:[24px_24px,24px_24px] $bg-pattern-primary-color:[color-mix(in_oklab,var(--background-pattern-line,var(--color-neutral-700))_40%,transparent)]">Content</div>
@@ -217,7 +231,9 @@ Twelfth: letter-grid uses graph-paper/24px/local --background-pattern-line:
 
 The Aster migration moves checkerboard-grid/graph-paper/letter-grid lines to
 50%–calc(50% + 1px), including 24px letter tiles. Other 13 variants keep geometry.
-Retain surface/text/layout; verify rendering/overrides; no duplicate fallback.
-Four stay local: honeycomb/concentric-squares (mask/pseudo-elements), fading-hatch
-(opaque surface overlay), line-grid (168deg surface gradient). Official line-grid
-is new transparent 12–13px/24px geometry. All 20 Gradient variants stay unchanged.
+Keep surface, text and layout as they were, verify rendering and overrides, and
+do not add a second fallback. Four variants stay local: honeycomb and
+concentric-squares (mask and pseudo-elements), fading-hatch (opaque surface
+overlay) and the original line-grid (168deg surface gradient); Official's
+`bg-pattern-line-grid` is a different, transparent 12 to 13px line per 24px.
+All 20 Gradient variants are unchanged.

@@ -18,6 +18,34 @@ Operational guidance that does not belong in `AGENTS.md`.
   repository source, Storybook, maintenance commands, or files outside that
   tree.
 
+### TeaCSS Skill writing
+
+`skills/teacss` is shared with the downstream plugin repository
+`github.com/teacss/skills`, which syncs it by diff. Since 2026-10-14 both
+repositories start from the downstream text at `8870d47`. Keep the diffs small:
+
+- Write for a model that reads the Skill cold, in the middle of a task. Use whole
+  sentences with one idea each. Do not write slash lists such as
+  `tokens/scanning/groups` or fragment chains.
+- Say what each rule applies to: the element, the condition, the breakpoint.
+  Give numbers with units and the width where they hold, such as `32px from sm`.
+  Put "only" and "never" next to the word they limit.
+- Put the common case first and exceptions after it. Leave out implementation
+  detail such as watchers, timers or selector assembly, unless the reader must act on it.
+- Every example class must match a rule in the shipped engine. An example of a
+  wrong spelling is allowed when its sentence says it is wrong.
+- Keep file names and heading anchors stable; the references link to each other
+  by anchor. Add a section instead of moving one, and rename only together with
+  every link.
+- Keep `SKILL.md` an entry point of about 1,100 words; details belong in
+  `references/`.
+- Write contracts as tables and examples as `html` or `ts` blocks with complete
+  static tokens.
+- When behavior changes, update the reference section that owns the subject and
+  the upgrade guide in the same commit, and name both in the commit message.
+- Do not use internal project names such as Yiplex or Astrosim. A migration
+  written for one product names that product in its heading.
+
 ## Verification
 
 Start with the smallest relevant check and run the full gate before submitting

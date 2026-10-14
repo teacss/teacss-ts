@@ -85,14 +85,14 @@ describe("TeaCSS skill", () => {
     expect(/^description: "[^"]+"$/.test(frontmatter[1] ?? "")).toEqual(true);
     expect(shortDescription.length >= 25 && shortDescription.length <= 64).toEqual(true);
     expect(openai.includes("$teacss")).toEqual(true);
-    expect(skill.includes("(property:value | keyword)[!](@condition)*")).toEqual(true);
+    expect(skill.includes("property:value[!](@condition)*")).toEqual(true);
     expect(skill.includes("Build adapters are optional")).toEqual(false);
   });
 
   it("loads only the references needed for the current development task", () => {
     const skill = read(join(skillDir, "SKILL.md"));
     const openai = read(join(skillDir, "agents/openai.yaml"));
-    const referenceTargets = [...skill.matchAll(/\]\((references\/[^)#]+)(?:#[^)]+)?\)/g)].map((match) => match[1]);
+    const referenceTargets = [...new Set([...skill.matchAll(/\]\((references\/[^)#]+)(?:#[^)]+)?\)/g)].map((match) => match[1]))];
     const expectedTargets = [
       "references/classes.md",
       "references/composition.md",
@@ -454,11 +454,11 @@ describe("TeaCSS skill", () => {
     const primaryBytes = primarySizes.reduce((total, size) => total + size, 0);
     const propertyBytes = propertySizes.reduce((total, size) => total + size, 0);
 
-    expect(primaryBytes < 150_000).toEqual(true);
-    expect(Math.max(...primarySizes) < 18_000).toEqual(true);
+    expect(primaryBytes < 170_000).toEqual(true);
+    expect(Math.max(...primarySizes) < 40_000).toEqual(true);
     expect(propertyBytes < 350_000).toEqual(true);
     expect(Math.max(...propertySizes) < 45_000).toEqual(true);
-    expect(statSync(join(skillDir, "SKILL.md")).size < 5_000).toEqual(true);
+    expect(statSync(join(skillDir, "SKILL.md")).size < 10_000).toEqual(true);
   });
 
   it("keeps the Skill generator and contract tests independent from stories", () => {

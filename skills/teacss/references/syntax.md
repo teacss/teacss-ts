@@ -26,9 +26,10 @@ Standard registers only `property:value` rules. Roles and mode use
 
 Each prefix defines its own accepted scales, units, fractions, negatives,
 variables, arbitrary values, and CSS-wide keywords.
-Declaration values reject mismatched containers, top-level semicolons and unclosed
-comments/strings. Custom-variable bracket and `$var` values never fall back to raw
-text after failed decoding; raw custom-variable values retain underscores.
+A value with unbalanced brackets, a top-level semicolon, or an unclosed comment
+or string is rejected. A `$name:[...]` or `$name:$other` value that fails to
+decode emits nothing rather than raw text; a plain `$name:value` keeps its
+underscores.
 
 ## Conditions
 

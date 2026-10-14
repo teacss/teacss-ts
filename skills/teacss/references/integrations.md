@@ -152,19 +152,12 @@ Import, link, or otherwise include the generated `tea.css` in the application.
 
 ### Source declarations during watch
 
-CSS matched by `@source` contributes `@shortcut` and `@safelist` declarations.
-CLI, Vite development/build watch, and `watchTeacssBuild` update them when files
-or source roots are created, changed, removed, or recreated, including external
-absolute paths. A reused PostCSS processor observes the same changes when its
-runner invokes it again. Exclusions still apply. CLI entry patterns and Vite's
-loaded-module filters continue to control utility extraction. A bounded declaration
-check every 500 ms recovers changes omitted by native callbacks without reloading
-configuration or rebuilding when declarations are unchanged.
-
-Glob-matched CSS file symlinks use filtered shallow parent watches to track
-physical changes, deletion and recreation, including failed-read recovery.
-Nested directory symlinks also track changes at their physical targets, including
-the first file in an empty target and target deletion or recreation. Watchers
-keep recursive observation inside sourced subtrees and use shallow parent-name
-observation for missing routes. A failed load or incomplete file read retains the
-last accepted configuration until a complete replacement succeeds.
+`@shortcut` and `@safelist` declarations in `@source`-matched CSS update live.
+The CLI, Vite development and build watch, and `watchTeacssBuild` pick up files
+and source roots that are created, changed, removed or recreated, including
+external absolute paths and symlinked files or directories; a 500 ms check
+catches changes the native watcher misses. A reused PostCSS processor sees the
+same changes on its next run. Exclusions still apply, and utility extraction
+still follows the CLI entry patterns and Vite's loaded-module filter. A failed
+or partial read keeps the last accepted configuration until a complete
+replacement loads.
