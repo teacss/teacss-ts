@@ -5,10 +5,10 @@ generated stylesheet into Astro pages.
 
 ```ts
 import { defineConfig } from "astro/config";
-import { teacss } from "@teacss/astro";
+import { pluginTeacss } from "@teacss/astro";
 
 export default defineConfig({
-  integrations: [teacss()],
+  integrations: [pluginTeacss()],
 });
 ```
 
@@ -17,7 +17,7 @@ Set `injectEntry: false` to import `virtual:teacss.css` yourself. A string
 statement. Use `injectExtra` to append statements while keeping the default:
 
 ```ts
-teacss({
+pluginTeacss({
   injectExtra: ['import "./src/styles.css";'],
 });
 ```

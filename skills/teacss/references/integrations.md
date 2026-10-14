@@ -17,10 +17,10 @@ All use the same [CSS entry](setup.md#css-entry).
 
 ```ts
 import { defineConfig } from "astro/config";
-import { teacss } from "@teacss/astro";
+import { pluginTeacss } from "@teacss/astro";
 
 export default defineConfig({
-  integrations: [teacss()],
+  integrations: [pluginTeacss()],
 });
 ```
 

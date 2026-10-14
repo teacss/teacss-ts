@@ -2,6 +2,17 @@
 
 Confirm publication; see [setup](setup.md).
 
+## From 0.8.1
+
+`@teacss/astro` renames its integration export from `teacss` to `pluginTeacss`,
+matching the other adapters. The old name has no alias:
+
+```ts
+import { pluginTeacss } from "@teacss/astro";
+
+export default defineConfig({ integrations: [pluginTeacss()] });
+```
+
 ## From 0.8.0
 
 Start new entries with `@presets "standard,icons,official";`. Existing explicit

@@ -79,3 +79,13 @@ Official 新增四个无触发器的外观（`look-dimmed`、`look-pressed`、`l
 - 菜单项（`menu-action`）、`listbox-option`、自定义 select 的选项圆角从 3px 改为 4px，与 8px 面板、4px 内距同心。
 - `radio`、`status` 画圆改用 `rd:50%`，形状不变、生成的 CSS 文本变化。
 - 标记里统一写 `rd:Nx`；`rd:$radius-Nx` 只在 CSS 模板里用。正方形画圆写 `rd:50%`，不写 `rd:100%`。
+
+## 0.8.2（未发布）
+
+`@teacss/astro` 的集成导出从 `teacss` 改名为 `pluginTeacss`，与其他适配器一致。旧名字没有别名：
+
+```ts
+import { pluginTeacss } from "@teacss/astro";
+
+export default defineConfig({ integrations: [pluginTeacss()] });
+```
