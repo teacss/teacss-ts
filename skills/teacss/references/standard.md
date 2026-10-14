@@ -372,11 +372,10 @@ Check these value differences:
 
 ## Constant tables
 
-Import application constants from `@teacss/preset-standard/constants`.
-The `teacss` root re-exports them for development tools:
+Import constants from `@teacss/preset-standard/constants`:
 
 ```ts
 import { breakpointKeywords, primaryColors } from "@teacss/preset-standard/constants";
 ```
 
-There is no `teacss/constants` entry.
+The `teacss` package has no root entry and no `teacss/constants` entry.
