@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium, firefox, webkit } from "playwright";
+import { launchOptions } from "./lib/browser-launch.mjs";
 import { storybookSourceHash } from "./storybook-evidence.mjs";
 
 const base = new URL(process.argv[2] ?? "http://localhost:3000/");
 const report = [];
 for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
-  const browser = await type.launch();
+  const browser = await type.launch(launchOptions(type));
   try {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const page = await context.newPage();

@@ -6,6 +6,7 @@ import { presetStandard } from "@teacss/preset-standard";
 import { learningCode } from "@teacss/storybooks/learning";
 import { chromium, firefox, webkit } from "playwright";
 import { contextualDefinition } from "../stories/standard/_learning/contextual.tsx";
+import { launchOptions } from "./lib/browser-launch.mjs";
 import { storybookSourceHash } from "./storybook-evidence.mjs";
 
 const base = new URL(process.argv[2] ?? "http://localhost:3110/");
@@ -70,7 +71,7 @@ async function poll(read, accept, message) {
 }
 
 for (const engine of requested) {
-  const browser = await types[engine].launch({ headless: true });
+  const browser = await types[engine].launch(launchOptions(types[engine], { headless: true }));
   const result = { engine, version: browser.version(), checks: [], support: [] };
   report.engines.push(result);
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "no-preference" });

@@ -6,6 +6,7 @@ import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
 import { assertBrowserReport } from "./check-browser.mjs";
+import { launchOptions } from "./lib/browser-launch.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = join(root, ".cache", "official-browser-checks");
@@ -416,7 +417,7 @@ try {
   const surfaces = await fixture("surfaces");
   for (const engine of [chromium, firefox, webkit]) {
     context = `${engine.name()} launch`;
-    const browser = await engine.launch({ headless: true });
+    const browser = await engine.launch(launchOptions(engine, { headless: true }));
     const result = { name: engine.name(), version: browser.version(), assertions: 0, routes: [], forcedColors: "not executed", pointerInputs: [] };
     report.engines.push(result);
     const check = (name, passed, actual) => {

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium, firefox, webkit } from "playwright";
+import { launchOptions } from "./lib/browser-launch.mjs";
 import { storybookSourceHash } from "./storybook-evidence.mjs";
 import { verifyLearningScenes } from "./storybook-scene-checks.mjs";
 
@@ -42,7 +43,7 @@ const requestedEngines = engineOption ? engineOption.slice("--engines=".length).
 for (const engine of requestedEngines) assert.ok(browserTypes[engine], `Unknown browser ${engine}`);
 for (const engine of requestedEngines) {
   const type = browserTypes[engine];
-  const browser = await type.launch();
+  const browser = await type.launch(launchOptions(type));
   const result = { engine, version: browser.version(), pages: [], checks: [], timings: [] };
   report.engines.push(result);
   try {

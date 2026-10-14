@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium, firefox, webkit } from "playwright";
+import { launchOptions } from "./lib/browser-launch.mjs";
 import { checkDensePresentation } from "./storybook-dense-checks.mjs";
 import { storybookSourceHash } from "./storybook-evidence.mjs";
 
@@ -23,7 +24,7 @@ async function waitForValue(locator, property, expected) {
 }
 
 for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
-  const browser = await type.launch();
+  const browser = await type.launch(launchOptions(type));
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     const errors = [];

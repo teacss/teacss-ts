@@ -5,6 +5,7 @@ import { presetStandard } from "@teacss/preset-standard";
 import { learningCode } from "@teacss/storybooks/learning";
 import { chromium, firefox, webkit } from "playwright";
 import { spacingDefinition } from "../stories/standard/_learning/spacing.tsx";
+import { launchOptions } from "./lib/browser-launch.mjs";
 import { storybookSourceHash } from "./storybook-evidence.mjs";
 
 const path = ".cache/browser-checks/spacing-consumers";
@@ -30,7 +31,7 @@ for (const [name, property, args, token] of [
 }
 const evidence = [];
 for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
-  const browser = await type.launch();
+  const browser = await type.launch(launchOptions(type));
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     for (const fixture of fixtures) {

@@ -5,6 +5,7 @@ import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
+import { launchOptions } from "./lib/browser-launch.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = join(root, ".cache", "browser-checks");
@@ -49,7 +50,7 @@ async function run(name, resultKey) {
 
     for (const engine of [chromium, firefox, webkit]) {
       context = `${engine.name()} launch`;
-      const browser = await engine.launch({ headless: true });
+      const browser = await engine.launch(launchOptions(engine, { headless: true }));
       const result = { name: engine.name(), version: browser.version(), routes: [], assertions: 0 };
       report.engines.push(result);
       try {
