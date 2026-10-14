@@ -11,6 +11,8 @@ priority: P1
 - Works now：本文按 0.8.2 的仓库状态（`54bc8df0`）列出所有对外表面，并给出分级建议。数字来自当时的构建产物与测试：
   公开包导出逐个导入 `dist` 统计，Standard 类名数取自 `scripts/gen-vocab.test.mjs`，Official 名字数取自 `shortcuts` 导出。
 - Decided：2026-10-14 用户答复开放问题 1、2：第三方预设不在 1.0 承诺之内；视觉取值可在小版本调整。
+- Version plan：2026-10-14 用户决定，至少半年内（约 2027-04 前）不做升 1.0 的决定，API 稳定后再发布。
+  此前 teacss-ts 的发布都用 0.8.x；0.9.0 留给 teacss-rs 做兼容，teacss-ts 不使用。
 - Next：用户审阅分级与其余开放问题；接受后写成规格，再按“1.0 前整理”逐项处理。
 - Known limits：只列名字和契约，不列每个类名；单个类名的清单由生成的词表和测试固定。类型导出（`interface`、`type`）未逐个统计。
 
