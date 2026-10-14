@@ -5,9 +5,6 @@ that version forward. Removed names have no aliases.
 
 ## From 0.8.1
 
-This section describes 0.8.2, which is not yet on npm. Projects on 0.8.1 keep
-the old names until they install 0.8.2.
-
 The `@teacss/astro` integration export is renamed from `teacss` to
 `pluginTeacss`, which matches the other build adapters. Change the import and
 the call in `astro.config.*`:

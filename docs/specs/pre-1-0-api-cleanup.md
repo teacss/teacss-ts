@@ -7,7 +7,7 @@ target-version: 0.8.2
 
 # 1.0 前 API 整理
 
-来自 [v12 提案](../proposals/v12-api-1-0-inventory.md) 的“1.0 前整理”，2026-10-14 接受并实现，随 0.8.2 发布（未发布）。
+来自 [v12 提案](../proposals/v12-api-1-0-inventory.md) 的“1.0 前整理”，2026-10-14 接受并实现，随 0.8.2 发布（2026-10-14 已发布）。
 破坏性变更，不留别名；替换表在 [Skill 升级指南](../../skills/teacss/references/upgrading.md#from-081)
 与 [0.8 升级指南](../guides/upgrading-to-0-8.md)。
 

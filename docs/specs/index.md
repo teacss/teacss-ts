@@ -1,16 +1,16 @@
 # Implementation specs
 
 The 0.6.3 specifications below are implemented and verified in TeaCSS.
-TeaCSS 0.8.1 is published to npm and VS Code Marketplace from `6d75c5a9`. The
+TeaCSS 0.8.2 is published to npm from `c9ed6287` and to the VS Code Marketplace from `791b06a8`. The
 [0.6.3 to 0.6.7 migration](../guides/upgrading-to-0-6.md#从-063-升级到-067)
 covers the appearance attribute rename and ink/gray role defaults. Current usage belongs in the
 [v0 contract](../proposals/v00-teacss.md).
 
-## 0.8.2 — unpublished
+## 0.8.2 — released
 
 | Spec | Status |
 | --- | --- |
-| [Pre-1.0 API cleanup](pre-1-0-api-cleanup.md) | Implemented 2026-10-14 from [proposal v12](../proposals/v12-api-1-0-inventory.md): `teacss` loses its root entry, `@teacss/cli` its command, `@teacss/rsbuild` five implementation exports, `@teacss/directives` four duplicate exports. Breaking, no aliases; ships in 0.8.2. |
+| [Pre-1.0 API cleanup](pre-1-0-api-cleanup.md) | Implemented 2026-10-14 from [proposal v12](../proposals/v12-api-1-0-inventory.md): `teacss` loses its root entry, `@teacss/cli` its command, `@teacss/rsbuild` five implementation exports, `@teacss/directives` four duplicate exports. Breaking, no aliases; released in 0.8.2. |
 
 ## 0.8.0 — released
 
