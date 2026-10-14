@@ -93,7 +93,7 @@
     "@types/css-tree": "catalog:",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
-    "bun-types": "1.4.2",
+    "bun-types": "1.4.3",
     "consola": "catalog:",
     "css-tree": "catalog:",
     "lucide-react": "^1.41.0",
@@ -109,7 +109,7 @@
     "unrun": "^0.3.1",
     "vite": "catalog:"
   },
-  "packageManager": "bun@1.4.2",
+  "packageManager": "bun@1.4.3",
   "catalog": {
     "@iconify-json/bxl": "^1.2.4",
     "@iconify-json/flagpack": "^1.2.8",
