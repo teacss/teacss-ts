@@ -103,3 +103,7 @@ export default defineConfig({ integrations: [pluginTeacss()] });
 | `@teacss/cli` 注册的 `teacss` 命令 | 安装 `teacss`，命令由它提供 |
 | `@teacss/rsbuild` 的 `generate`、`optimize`、`transformCss`、`resolveMinify`、`DEFAULT_TARGETS` | 构建用 `pluginTeacss`；在构建之外编译入口用 `generateEntryCss` 加 `makeReadSources` |
 | `@teacss/directives` 重复导出的 `customToTheme`、`diagnoseCustom`、`parseEntry`、`resolvePresets` | 从 `@teacss/config` 导入同名函数 |
+
+## 从 0.8.2 升级到 0.8.4
+
+0.8.4 没有需要迁移的改动，只更新版本号。0.8.3 没有发布。
