@@ -19,7 +19,9 @@ function newestInputMtimeMs(path: string): number {
   const stat = statSync(path);
   if (!stat.isDirectory()) return sourceExtensions.has(extname(path)) ? stat.mtimeMs : 0;
 
-  let newest = stat.mtimeMs;
+  // Count source files only: tests create and remove `.tmp` inside `src`, which
+  // bumps the directory mtime and would rebuild (and clean) a dist another test reads.
+  let newest = 0;
   for (const entry of readdirSync(path, { withFileTypes: true })) {
     if (entry.isDirectory() && skippedDirectories.has(entry.name)) continue;
     newest = Math.max(newest, newestInputMtimeMs(join(path, entry.name)));
