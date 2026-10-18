@@ -9,6 +9,14 @@ import { scanTopLevelAtRules } from "./scanCustom";
 import type { SourceDeclarationAttempt } from "./source-scan";
 import { copySourceDeclarations } from "./source-scan";
 
+const ENTRY_PROVENANCE = Symbol.for("@teacss/config/entry-provenance");
+/** Same shape as copySourceDeclarations: carry the entry identity onto the merged config. */
+function copyEntryProvenance<T extends object>(target: T, source: object): T {
+  const descriptor = Object.getOwnPropertyDescriptor(source, ENTRY_PROVENANCE);
+  if (descriptor) Object.defineProperty(target, ENTRY_PROVENANCE, { value: descriptor.value, configurable: true });
+  return target;
+}
+
 export interface LoadConfigResult<U> {
   config: U;
   /** CSS entry graph, package preset entries, and bounded local preset graphs. */
@@ -102,6 +110,8 @@ async function resolveLoadConfig<U extends UserConfig>(cwd: string, configOrPath
   const resolvedEntry = outcome.result;
   const { config } = resolvedEntry;
   const merged = mergeDefinedConfig(defaults, config as U);
+  copySourceDeclarations(merged, config);
+  copyEntryProvenance(merged, config);
 
   // No implicit default preset: an entry that declares no `@presets` produces no
   // utilities. Honor a caller-supplied default (e.g. the editor's), else prompt

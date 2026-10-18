@@ -131,12 +131,19 @@ async function resolveEntry(entryCss: string, base: string, entryFile: string | 
 
   const safelist = [...new Set([...sourceScan.safelist, ...entry.safelist].flatMap((tokens) => splitClassTokens(expandClassGroups(tokens))))];
 
+  // No `@source` leaves `content` undeclared so integrations keep their
+  // default-glob implicit source discovery — an empty `filesystem` array
+  // would silently scan nothing.
+  const config = { presets: entry.rolePalettes || aliases.length ? [...presets, candidatePreset] : presets, theme, ...(entry.sources.length ? { content: { filesystem } } : {}), ...(shortcutDecls.length ? { shortcuts } : {}), ...(safelist.length ? { safelist } : {}) } as UserConfig;
+  // Engine facades (v02.9 §4.4) read the entry identity and the declaration
+  // snapshot off the config object itself; both stay non-enumerable so
+  // mergeDefinedConfig/mergeConfigs never copy them into clones.
+  const entryProvenance = Object.freeze({ base, entryFile, entryCss: entryFile === undefined ? undefined : sourceOverrides?.get(entryFile), derivedKeys: Object.keys(config) });
+  Object.defineProperty(config, Symbol.for("@teacss/config/entry-provenance"), { value: entryProvenance, configurable: true });
+  attachSourceDeclarations(config, sourceScan.snapshot);
   return attachSourceDeclarations(
     {
-      // No `@source` leaves `content` undeclared so integrations keep their
-      // default-glob implicit source discovery — an empty `filesystem` array
-      // would silently scan nothing.
-      config: { presets: entry.rolePalettes || aliases.length ? [...presets, candidatePreset] : presets, theme, ...(entry.sources.length ? { content: { filesystem } } : {}), ...(shortcutDecls.length ? { shortcuts } : {}), ...(safelist.length ? { safelist } : {}) } as UserConfig,
+      config,
       unknown,
       // The insertion point belongs to the entry file itself — a stray bare
       // `@teacss` inside an imported file must not flip it.
