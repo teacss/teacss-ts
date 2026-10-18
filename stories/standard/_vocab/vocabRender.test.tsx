@@ -44,16 +44,16 @@ describe("propRender", () => {
     expect(examples).toContain("w:inherit");
     expect(examples).toContain("w:30x");
   });
-  it("keeps canonical values in primary examples and excludes compatibility aliases", () => {
+  it("keeps direct values in primary examples and excludes variable, arbitrary, global and theme forms", () => {
     expect(
       directReferenceRows([
-        { class: "display:block", css: "display:block;" },
-        { class: "d:block", css: "display:block;", role: "alias" },
-        { class: "display:$value", css: "display:var(--value);" },
-        { class: "display:inherit", css: "display:inherit;" },
+        { class: "d:block", css: "display:block;" },
+        { class: "d:[flow-root]", css: "display:flow-root;" },
+        { class: "d:$value", css: "display:var(--value);" },
+        { class: "d:inherit", css: "display:inherit;" },
         { class: "gap:1x", css: "gap:var(--spacing-1x);" },
       ]).map((row) => row.class),
-    ).toEqual(["display:block"]);
+    ).toEqual(["d:block"]);
   });
 
   it("groups merged gutter references by emitted CSS property", () => {

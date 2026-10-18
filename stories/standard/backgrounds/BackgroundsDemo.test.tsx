@@ -25,7 +25,7 @@ describe("Background demos", () => {
     expect(html.includes("background-size:96px 48px")).toEqual(false);
   });
 
-  it("uses the same intrinsic SVG fixture for sizing keywords, full, and a two-value comparison", () => {
+  it("uses the same intrinsic SVG fixture for sizing keywords, 100%, and a two-value comparison", () => {
     const html = renderDemo(BackgroundSizeDemo);
 
     expect(countOccurrences(html, 'data-background-fixture="intrinsic-asymmetric"')).toEqual(5);
@@ -94,5 +94,6 @@ describe("Background demos", () => {
     expect(examples.includes("bg-repeat:none")).toEqual(false);
     expect(html.includes("Compatibility aliases")).toEqual(false);
     expect(html.includes("Prefer bg-repeat:repeat.")).toEqual(false);
+    expect(html.includes("compatibility aliases")).toEqual(false);
   });
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
-import { assertMatched, assertMerge, assertPrimitives, assertRule, assertUtilities } from "../../tests/testers";
+import { assertMatched, assertMerge, assertRule, assertUtilities } from "../../tests/testers";
 import { presetStandard } from "../index";
 
 describe("line-height (full name only)", () => {
@@ -75,7 +75,7 @@ describe("CSS Line Grid properties", () => {
 });
 
 describe("CSS Rhythm properties", () => {
-  assertPrimitives("block-step", "");
+  assertMatched("block-step", []);
   assertUtilities("block-step", "");
 
   assertRule("block-step-size:none", ".block-step-size\\:none{block-step-size:none;}");

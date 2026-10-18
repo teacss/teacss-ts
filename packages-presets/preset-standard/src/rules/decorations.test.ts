@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertPrimitives, assertRule } from "../../tests/testers";
+import { assertMatched, assertMerge, assertRule } from "../../tests/testers";
 
 describe("text-align (text-align)", () => {
   assertRule("text-align:left", ".text-align\\:left{text-align:left;}");
@@ -249,7 +249,7 @@ describe("text-underline-offset (text-underline-offset / underline-offset)", () 
 });
 
 describe("text-stroke (complete shorthand + -webkit longhands)", () => {
-  assertPrimitives("text-stroke", "");
+  assertMatched("text-stroke", []);
   assertRule("text-stroke:0", "");
   assertRule("text-stroke:2", "");
   assertRule("text-stroke:2px", "");
@@ -296,7 +296,7 @@ describe("text-align-last", () => {
 });
 
 describe("text-emphasis (complete shorthand + longhands)", () => {
-  assertPrimitives("text-emphasis", "");
+  assertMatched("text-emphasis", []);
   assertRule("text-emphasis:filled", ".text-emphasis\\:filled{text-emphasis:filled;}");
   assertRule("text-emphasis:sesame", ".text-emphasis\\:sesame{text-emphasis:sesame;}");
   assertRule("text-emphasis-style:filled", ".text-emphasis-style\\:filled{text-emphasis-style:filled;}");

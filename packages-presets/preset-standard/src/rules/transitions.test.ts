@@ -109,6 +109,10 @@ describe("transition-timing (transition-timing-function)", () => {
   assertRule("transition-timing:step-start", ".transition-timing\\:step-start{transition-timing-function:step-start;}");
   assertRule("transition-timing:[cubic-bezier(0.4,0,0.2,1)]", ".transition-timing\\:\\[cubic-bezier\\(0\\.4\\,0\\,0\\.2\\,1\\)\\]{transition-timing-function:cubic-bezier(0.4,0,0.2,1);}");
   assertRule("transition-timing:[linear(0,_0.5_50%,_1)]", ".transition-timing\\:\\[linear\\(0\\,_0\\.5_50\\%\\,_1\\)\\]{transition-timing-function:linear(0, 0.5 50%, 1);}");
+  assertRule("transition-timing:[linear(0%_0,100%_1)]", ".transition-timing\\:\\[linear\\(0\\%_0\\,100\\%_1\\)\\]{transition-timing-function:linear(0% 0,100% 1);}");
+  assertRule("transition-timing:[linear(0%_50%_0,100%_1)]", ".transition-timing\\:\\[linear\\(0\\%_50\\%_0\\,100\\%_1\\)\\]{transition-timing-function:linear(0% 50% 0,100% 1);}");
+  assertRule("transition-timing:[steps(1.0,end)]", "");
+  assertRule("transition-timing:[steps(1e0,end)]", "");
   assertRule("transition-timing:[foo]", "");
   assertRule("transition-timing:[cubic-bezier(2,0,0.2,1)]", "");
   assertRule("transition-timing:[steps(0,end)]", "");

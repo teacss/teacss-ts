@@ -5,7 +5,7 @@ import { groupCssBackedPaletteRows } from "@teacss/storybooks/standard/PaletteRe
 import { learningIntroForProperty } from "@teacss/storybooks/standard/propertyLearning";
 import { type RuleReferenceGroup } from "@teacss/storybooks/standard/RuleTokenGallery";
 import { CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/storybooks/standard/StandardStorySections";
-import { compatibilityAliasGroup, globalKeywordValues } from "@teacss/storybooks/standard/tokenReferenceRows";
+import { globalKeywordValues } from "@teacss/storybooks/standard/tokenReferenceRows";
 import type { ComponentType, CSSProperties } from "react";
 import { standardLearningDefinition } from "../_learning/registry";
 import { metadataFor, type VocabPageMetadata } from "./pageMetadata";
@@ -29,7 +29,7 @@ const lengthValuePattern =
 const lengthPropertyPattern =
   /(?:^|-)width$|(?:^|-)height$|(?:^|-)size$|(?:^|-)gap$|(?:^|-)margin$|(?:^|-)padding$|(?:^|-)inset$|(?:^|-)offset$|(?:^|-)radius$|(?:^|-)spacing$|(?:^|-)basis$|(?:^|-)indent$|(?:^|-)blur$|(?:^|-)spread$|(?:^|-)outset$|(?:^|-)dashoffset$|line-height|line-padding|tab-size|border-spacing|translate|perspective|distance|stroke-width|outline-width|rule-width|block-step-size|view-timeline-inset|shape-margin|columns|column-width|hyphenate-limit-zone|baseline-shift|initial-letter-wrap/;
 const cssKeywordValues = new Set(["auto", "normal", "none", "min", "max", "fit", "stretch", "thin", "medium", "thick", "contain", "cover"]);
-const otherColorReferenceGroups = new Set(["css-color-keywords", "supported-forms", "global-keywords", "compatibility-aliases"]);
+const otherColorReferenceGroups = new Set(["css-color-keywords", "supported-forms", "global-keywords"]);
 
 type ReferenceProfile = "color" | "length" | "semantic";
 
@@ -123,7 +123,7 @@ function isThemeTokenRow(row: VocabRow) {
 }
 
 export function directReferenceRows(rows: readonly VocabRow[]) {
-  return rows.filter((row) => row.role !== "alias" && !isGlobalKeywordRow(row) && !isVariableOrArbitraryRow(row) && !isThemeTokenRow(row));
+  return rows.filter((row) => !isGlobalKeywordRow(row) && !isVariableOrArbitraryRow(row) && !isThemeTokenRow(row));
 }
 
 function isSupportedFormRow(row: VocabRow) {
@@ -610,7 +610,6 @@ function VocabPageStatus({ property, metadata, rows }: { property: string; metad
           {experimentalTokenCount} experimental {experimentalTokenCount === 1 ? "token is" : "tokens are"} labeled in Token reference.
         </span>
       ) : null}
-      {metadata.aliases.length ? <span>{metadata.aliases.length} compatibility aliases are listed separately in Token reference.</span> : null}
     </aside>
   );
 }
@@ -619,7 +618,7 @@ export function propRender(category: string, property: string, Demo?: ComponentT
   return (args?: Record<string, unknown>, context?: { loaded?: Record<string, unknown> }) => {
     const table = context?.loaded?.standardVocabTable as VocabTable | undefined;
     const rows = table?.[property] ?? [];
-    const canonicalRows = referenceRowsWithoutDuplicateEscapes(rows.filter((row) => row.role !== "alias"));
+    const canonicalRows = referenceRowsWithoutDuplicateEscapes(rows);
     const pageMetadata = metadataFor(category, property);
     const referenceProfile = referenceProfileFor(property, canonicalRows);
 
@@ -651,16 +650,10 @@ export function GeneratedTokenReference({ category, property, rows }: { category
     const status = tokenStatuses[row.class];
     return status == null ? row : { ...row, ...status };
   });
-  const canonicalRows = referenceRowsWithoutDuplicateEscapes(rowsWithStatuses.filter((row) => row.role !== "alias"));
-  const aliasRows = rowsWithStatuses.filter((row) => row.role === "alias");
+  const canonicalRows = referenceRowsWithoutDuplicateEscapes(rowsWithStatuses);
   const referenceProfile = referenceProfileFor(property, canonicalRows);
   const groupByCssProperty = shouldGroupReferenceByCssProperty(category, property, canonicalRows);
-  const primaryReferenceGroups = groupByCssProperty ? cssPropertyReferenceGroupsFor(canonicalRows) : referenceGroupsFor(referenceProfile, canonicalRows);
-  const aliases = compatibilityAliasGroup(
-    aliasRows.map((row) => ({ className: row.class, css: row.css })),
-    canonicalRows.map((row) => ({ className: row.class, css: row.css })),
-  );
-  const referenceGroups = aliases == null ? primaryReferenceGroups : [...primaryReferenceGroups, aliases];
+  const referenceGroups = groupByCssProperty ? cssPropertyReferenceGroupsFor(canonicalRows) : referenceGroupsFor(referenceProfile, canonicalRows);
   const anchorPrefix = anchorPrefixFor(category, property);
 
   return groupByCssProperty ? <TokenReferenceGroups groups={referenceGroups} anchorPrefix={anchorPrefix} groupDataAttribute="data-property" /> : <TokenReferenceForProfile profile={referenceProfile} groups={referenceGroups} anchorPrefix={anchorPrefix} />;

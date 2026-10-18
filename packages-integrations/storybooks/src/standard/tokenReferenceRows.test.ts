@@ -1,29 +1,39 @@
 import { describe, expect, it } from "bun:test";
-import { compatibilityAliasGroup } from "./tokenReferenceRows";
+import { tokenGroupsByTokenValue, withAdditionalRows } from "./tokenReferenceRows";
 
-describe("compatibilityAliasGroup", () => {
-  it("points aliases at the first canonical token with matching CSS", () => {
-    const aliases = [
-      { className: "d:block", css: "display:block;", value: "block" },
-      { className: "legacy:unknown", css: "legacy:value;", value: "unknown" },
+describe("token reference rows", () => {
+  it("keeps the authored row when additional references repeat its token", () => {
+    const rows = [{ className: "d:block", css: "display:block;" }];
+    const additional = [
+      { className: "d:block", css: "display:grid;" },
+      { className: "d:flow-root", css: "display:flow-root;" },
+      { className: "d:flow-root", css: "display:flex;" },
     ];
 
-    expect(
-      compatibilityAliasGroup(aliases, [
-        { className: "display:block", css: "display:block;" },
-        { className: "display:flow-root", css: "display:flow-root;" },
-      ]),
-    ).toEqual({
-      title: "Compatibility aliases",
-      dataValue: "compatibility-aliases",
-      rows: [
-        { className: "d:block", css: "display:block;", guidance: "Prefer display:block." },
-        { className: "legacy:unknown", css: "legacy:value;", guidance: "Compatibility spelling; prefer the canonical value for new code." },
-      ],
-    });
+    expect(withAdditionalRows(rows, additional)).toEqual([
+      { className: "d:block", css: "display:block;" },
+      { className: "d:flow-root", css: "display:flow-root;" },
+    ]);
+    expect(rows).toEqual([{ className: "d:block", css: "display:block;" }]);
+    expect(additional).toHaveLength(3);
   });
 
-  it("omits an empty alias group", () => {
-    expect(compatibilityAliasGroup([], [{ className: "display:block", css: "display:block;" }])).toEqual(null);
+  it("filters values across logical and physical prefixes while preserving group order", () => {
+    const groups = [
+      {
+        title: "Physical",
+        rows: [
+          { className: "p-x:4", css: "padding-left:1rem;padding-right:1rem;" },
+          { className: "p-x:8", css: "padding-left:2rem;padding-right:2rem;" },
+        ],
+      },
+      { title: "Logical", rows: [{ className: "p-inline:8", css: "padding-inline:2rem;" }] },
+    ];
+
+    expect(tokenGroupsByTokenValue(groups, ["8"])).toEqual([
+      { title: "Physical", rows: [{ className: "p-x:8", css: "padding-left:2rem;padding-right:2rem;" }] },
+      { title: "Logical", rows: [{ className: "p-inline:8", css: "padding-inline:2rem;" }] },
+    ]);
+    expect(groups[0].rows).toHaveLength(2);
   });
 });

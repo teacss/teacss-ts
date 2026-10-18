@@ -43,6 +43,10 @@ Use `makeArbitraryValueRule` for dynamic bracket and variable fallbacks.
 `constructor`, while ignoring inherited values. Reuse the exported CSS
 identifier and grammar helpers instead of maintaining partial validators.
 
+CSS easing validation requires integer tokens for literal `steps()` counts;
+numeric functions and variable substitutions remain supported. In `linear()`,
+the one or two percentages may appear together before or after the output number.
+
 This package does not choose vocabulary or run generation.
 
 Pre-1.0. Helper behavior remains preset-oriented.

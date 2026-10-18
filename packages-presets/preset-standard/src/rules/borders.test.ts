@@ -1,14 +1,14 @@
 import { describe, expect, it } from "bun:test";
 import { createAutocomplete } from "@teacss/autocomplete";
-import { assertMerge, assertPrimitives, assertRule, assertUtilities, testerPromise } from "../../tests/testers";
+import { assertMatched, assertMerge, assertRule, assertUtilities, testerPromise } from "../../tests/testers";
 
 describe("border bare defaults removed", () => {
-  assertPrimitives("border", "");
+  assertMatched("border", []);
   assertUtilities("border", "");
-  assertPrimitives("border-x", "");
-  assertPrimitives("border-t", "");
-  assertPrimitives("border-l", "");
-  assertPrimitives("border-d", "");
+  assertMatched("border-x", []);
+  assertMatched("border-t", []);
+  assertMatched("border-l", []);
+  assertMatched("border-d", []);
 });
 
 describe("border shorthand accepts only bracketed, variable, or global-keyword values", () => {

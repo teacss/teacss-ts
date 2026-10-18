@@ -45,7 +45,7 @@ function isSteps(value: string): boolean {
   const position = normalizedCssIdentifier(components[1] ?? "end");
   const positions = new Set(["jump-start", "jump-end", "jump-none", "jump-both", "start", "end"]);
   if (!positions.has(position)) return false;
-  if (cssNumberRe.test(count)) return Number.isInteger(Number(count)) && Number(count) >= (position === "jump-none" ? 2 : 1);
+  if (cssNumberRe.test(count)) return /^[+-]?\d+$/.test(count) && Number(count) >= (position === "jump-none" ? 2 : 1);
   const type = inferNumericFunction(count, new Set());
   return type === "number" || type === "unknown";
 }
@@ -58,7 +58,9 @@ function isLinear(value: string): boolean {
     stops.length > 0 &&
     stops.every((stop) => {
       const components = splitTopLevelWhitespace(stop);
-      return components.length >= 1 && components.length <= 3 && isCssNumberValue(components[0]) && components.slice(1).every(isCssPercentageValue);
+      if (components.length < 1 || components.length > 3) return false;
+      // The percentage group stays together, but CSS's && allows it on either side.
+      return (isCssNumberValue(components[0]) && components.slice(1).every(isCssPercentageValue)) || (isCssNumberValue(components.at(-1)!) && components.slice(0, -1).every(isCssPercentageValue));
     })
   );
 }

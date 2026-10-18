@@ -5,15 +5,10 @@ const HUE_METHODS = new Set(hueInterpolationMethods);
 const POLAR_COLOR_SPACES = new Set(polarColorSpace);
 const COLOR_SPACES = new Set([...rectangularColorSpace, ...polarColorSpace]);
 
-const HORIZONTAL_POSITION = new Set(["left", "right"]);
-const VERTICAL_POSITION = new Set(["top", "bottom"]);
-const POSITION_KEYWORDS = new Set(["left", "right", "top", "bottom", "center"]);
-const SIDE_KEYWORDS = new Set(["left", "right", "top", "bottom"]);
-
 const gradientRadialShapeSizes = new Set(["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner"]);
 
 function resolveGradientDirective(keyword: "at" | "to", value: string): string | undefined {
-  const resolved = h.bracket.cssvar(value) ?? (keyword === "to" ? resolveSideOrCorner(value) : resolvePosition(value));
+  const resolved = h.bracket(value) ?? getOwn(placementMap, value);
   return resolved == null ? undefined : `${keyword} ${resolved}`;
 }
 
@@ -89,57 +84,4 @@ export function resolveGradientInComponent(value: string): string | undefined {
   const space = value.slice(0, separator);
   const method = value.slice(separator + 1);
   if (POLAR_COLOR_SPACES.has(space) && HUE_METHODS.has(method)) return `in ${space} ${method} hue`;
-}
-
-function resolvePosition(value: string): string | undefined {
-  const mapped = getOwn(placementMap, value);
-  if (mapped != null) return mapped;
-
-  const parts = value.split("-");
-  if (parts.length === 0 || parts.some((part) => part.length === 0)) return;
-
-  if (parts.every((part) => POSITION_KEYWORDS.has(part))) {
-    if (parts.length === 1) return parts[0];
-    if (parts.length === 2 && isValidPositionKeywordPair(parts[0], parts[1])) return parts.join(" ");
-    return;
-  }
-
-  if (parts.length === 2) {
-    const side = parts[0];
-    const offset = resolvePositionOffset(parts[1]);
-    if (SIDE_KEYWORDS.has(side) && offset != null) return `${side} ${offset}`;
-  }
-
-  if (parts.length === 4) {
-    const [firstSide, firstRawOffset, secondSide, secondRawOffset] = parts;
-    const firstOffset = resolvePositionOffset(firstRawOffset);
-    const secondOffset = resolvePositionOffset(secondRawOffset);
-    if (firstOffset != null && secondOffset != null && SIDE_KEYWORDS.has(firstSide) && SIDE_KEYWORDS.has(secondSide) && positionAxis(firstSide) !== positionAxis(secondSide)) {
-      return `${firstSide} ${firstOffset} ${secondSide} ${secondOffset}`;
-    }
-  }
-}
-
-function resolveSideOrCorner(value: string): string | undefined {
-  const placement = getOwn(placementMap, value);
-  if (placement != null && value !== "center") return placement;
-
-  const parts = value.split("-");
-  if (parts.length === 1 && SIDE_KEYWORDS.has(parts[0])) return parts[0];
-  if (parts.length === 2 && parts.every((part) => SIDE_KEYWORDS.has(part)) && positionAxis(parts[0]) !== positionAxis(parts[1])) return parts.join(" ");
-}
-
-function resolvePositionOffset(value: string): string | undefined {
-  return h.cssvar.rem(value);
-}
-
-function isValidPositionKeywordPair(first: string, second: string): boolean {
-  if (first === "center" || second === "center") return first !== second;
-  return positionAxis(first) !== positionAxis(second);
-}
-
-function positionAxis(value: string): "x" | "y" | "center" {
-  if (HORIZONTAL_POSITION.has(value)) return "x";
-  if (VERTICAL_POSITION.has(value)) return "y";
-  return "center";
 }

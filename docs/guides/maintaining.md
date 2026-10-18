@@ -154,9 +154,14 @@ Useful focused checks:
 | Generated content             | `bun run check:generated`                                                    |
 | Storybook                     | Commands in [Authoring a Standard Gallery Page](storybook-gallery.md#verify) |
 
-`bun test` first rejects packages without real assertions, skipped-only
-suites, and committed `.only` calls. Keep rule tests explicit and assert real
-CSS or matching output.
+`bun run test` runs the static test gate alongside the Bun suite. The gate checks
+each package for test declarations and assertion calls outside `.skip`/`.todo`
+suites, and rejects committed `.only` calls in tests across the repository,
+including scripts and stories. It parses JavaScript and TypeScript test files
+so comments and fixture strings cannot stand in for coverage. This is a static
+safeguard, not proof of runtime reachability or assertion quality. Keep rule tests
+explicit and assert real CSS or matching output; rejection tests should assert
+that the token is unmatched, not just absent from one CSS layer.
 
 For absolute `@source` regressions, use an OS temporary directory outside the
 config resolution base and instrument native directory reads and returned entry

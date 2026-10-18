@@ -7,7 +7,7 @@ import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGu
 import { groupCssBackedPaletteRows } from "./PaletteReference";
 import type { RuleReferenceGroup, RuleReferenceSubgroup } from "./RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "./StandardStorySections";
-import { compatibilityAliasGroup, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "./tokenReferenceRows";
+import { isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "./tokenReferenceRows";
 
 type DataAttribute = `data-${string}`;
 
@@ -86,7 +86,7 @@ export function standardGeneratedGlobalRows(prefix: string, cssProperty: string,
 }
 
 export function standardGeneratedRows(table: GeneratedVocabTable, property: string, guidance: (value: string, className: string) => ReactNode) {
-  return rowsForGeneratedGuidance(table, property, guidance).filter((row) => row.role !== "alias");
+  return rowsForGeneratedGuidance(table, property, guidance);
 }
 
 function dataKey(value: ReactNode) {
@@ -244,10 +244,8 @@ function namedColorRows(rows: readonly GeneratedGuidanceRow[]) {
 }
 
 function StandardGeneratedColorTokenReference({ anchorPrefix, groupDataAttribute, isSupportedForm, rows }: { anchorPrefix: string; groupDataAttribute?: DataAttribute; isSupportedForm: (row: GeneratedGuidanceRow) => boolean; rows: readonly GeneratedGuidanceRow[] }) {
-  const canonicalRows = rows.filter((row) => row.role !== "alias");
-  const aliasRows = rows.filter((row) => row.role === "alias");
   const { palettes, special: nonPaletteRows } = groupCssBackedPaletteRows(
-    canonicalRows,
+    rows,
     (row) => row.value,
     (row) => row.css,
   );
@@ -279,8 +277,7 @@ function StandardGeneratedColorTokenReference({ anchorPrefix, groupDataAttribute
       dataValue: "global-keywords",
       rows: referenceRows(globalRows),
     },
-    compatibilityAliasGroup(aliasRows, canonicalRows),
-  ].filter((group): group is RuleReferenceGroup => group != null && group.rows.length > 0);
+  ].filter((group) => group.rows.length > 0);
 
   return (
     <>
@@ -292,20 +289,18 @@ function StandardGeneratedColorTokenReference({ anchorPrefix, groupDataAttribute
 
 export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle = tokenReferenceTitles.cssKeywords, extraRows, groupDataAttribute, groupRowsByCssProperty = false, isSupportedForm = defaultIsSupportedForm, property = "", rows, themeTokenValues = [] }: StandardGeneratedTokenReferenceProps) {
   const allRows = withAdditionalRows(rows, extraRows);
-  const canonicalRows = allRows.filter((row) => row.role !== "alias");
-  const aliasRows = allRows.filter((row) => row.role === "alias");
   const paletteRowCount = groupCssBackedPaletteRows(
-    canonicalRows,
+    allRows,
     (row) => row.value,
     (row) => row.css,
   ).palettes.reduce((count, palette) => count + palette.rows.length, 0);
   if (paletteRowCount >= 10) return <StandardGeneratedColorTokenReference anchorPrefix={anchorPrefix} groupDataAttribute={groupDataAttribute} isSupportedForm={isSupportedForm} rows={allRows} />;
 
   const themeTokenValueSet = new Set(themeTokenValues);
-  const themeTokenRows = canonicalRows.filter((row) => themeTokenValueSet.has(row.value));
-  const cssKeywordRows = canonicalRows.filter((row) => !themeTokenValueSet.has(row.value) && !isSupportedForm(row) && !isGlobalKeywordValue(row.value));
-  const supportedRows = canonicalRows.filter((row) => !themeTokenValueSet.has(row.value) && isSupportedForm(row));
-  const globalRows = canonicalRows.filter((row) => isGlobalKeywordValue(row.value));
+  const themeTokenRows = allRows.filter((row) => themeTokenValueSet.has(row.value));
+  const cssKeywordRows = allRows.filter((row) => !themeTokenValueSet.has(row.value) && !isSupportedForm(row) && !isGlobalKeywordValue(row.value));
+  const supportedRows = allRows.filter((row) => !themeTokenValueSet.has(row.value) && isSupportedForm(row));
+  const globalRows = allRows.filter((row) => isGlobalKeywordValue(row.value));
   const groups: RuleReferenceGroup[] = [];
 
   if (themeTokenRows.length) {
@@ -353,9 +348,6 @@ export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle 
       sections: globalSections ?? undefined,
     });
   }
-
-  const aliases = compatibilityAliasGroup(aliasRows, canonicalRows);
-  if (aliases) groups.push(aliases);
 
   return <TokenReferenceGroups anchorPrefix={anchorPrefix} groupDataAttribute={groupDataAttribute} groups={groups} />;
 }

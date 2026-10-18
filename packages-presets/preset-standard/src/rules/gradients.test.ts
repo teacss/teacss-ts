@@ -216,6 +216,19 @@ describe("generated mask gradient fixed family layers", () => {
 });
 
 describe("generated gradient shared components", () => {
+  // Bare placements use the published keyword table; offset positions and
+  // reordered corners remain available through the bracket escape hatch.
+  assertRule("g-at:top-left", ".g-at\\:top-left{--T-g-at:at top left;}");
+  assertRule("g-at:bottom-right", ".g-at\\:bottom-right{--T-g-at:at bottom right;}");
+  assertRule("g-to:bottom-left", ".g-to\\:bottom-left{--T-g-linear:to bottom left;}");
+  assertRule("g-to:[right_top]", ".g-to\\:\\[right_top\\]{--T-g-linear:to right top;}");
+  assertRule("g-at:[left_2rem]", ".g-at\\:\\[left_2rem\\]{--T-g-at:at left 2rem;}");
+  assertMatched("g-to:center", []);
+  assertMatched("g-to:right-top", []);
+  assertMatched("g-at:center-left", []);
+  assertMatched("g-at:left-2rem", []);
+  assertMatched("g-at:left-2rem-top-25%", []);
+  assertMatched("g-pivot:bottom-right-25%", []);
   assertUtilities("g-to:right", ".g-to\\:right{--T-g-linear:to right;}");
   assertUtilities("g-to:top-right", ".g-to\\:top-right{--T-g-linear:to top right;}");
   assertUtilities("g-angle:45deg", ".g-angle\\:45deg{--T-g-linear:45deg;}");

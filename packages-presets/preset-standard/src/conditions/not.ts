@@ -72,7 +72,7 @@ function canNegateSuffix(suffix: string): boolean {
  * `parent` becomes `@media not (...)`.
  *
  * @example withNot(pseudoConditionResolver) // @!disabled -> :not(:disabled)
- * @example withNot(mediaConditionResolver)  // @!forced-colors -> @media not (forced-colors: active)
+ * @example withNot(createMediaConditionResolver())  // @!forced-colors -> @media not (forced-colors: active)
  */
 export function withNot(resolver: ConditionResolver): ConditionResolver {
   return (cond, ctx) => {

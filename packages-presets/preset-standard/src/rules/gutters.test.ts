@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertPrimitives, assertRule, assertUtilities } from "../../tests/testers";
+import { assertMatched, assertMerge, assertRule, assertUtilities } from "../../tests/testers";
 
 describe("gap", () => {
   assertRule("gap:2", ".gap\\:2{gap:calc(var(--spacing) * 2);}");
@@ -87,14 +87,14 @@ describe("CSS Gaps decoration break controls", () => {
 });
 
 describe("CSS Gaps decoration rule shorthands", () => {
-  assertPrimitives("rule", "");
+  assertMatched("rule", []);
   assertUtilities("rule", "");
   assertRule("rule:[2px_solid_red]", ".rule\\:\\[2px_solid_red\\]{rule:2px solid red;}");
   assertRule("rule:$rule", ".rule\\:\\$rule{rule:var(--rule);}");
   assertRule("rule:inherit", ".rule\\:inherit{rule:inherit;}");
   assertRule("rule:2", "");
 
-  assertPrimitives("rule-column", "");
+  assertMatched("rule-column", []);
   assertUtilities("rule-column", "");
   assertRule("rule-column:[2px_solid_red]", ".rule-column\\:\\[2px_solid_red\\]{column-rule:2px solid red;}");
   assertRule("rule-column:$rule", ".rule-column\\:\\$rule{column-rule:var(--rule);}");
@@ -103,7 +103,7 @@ describe("CSS Gaps decoration rule shorthands", () => {
   assertRule("column-rule", "");
   assertRule("column-rule:[2px_solid_red]", "");
 
-  assertPrimitives("rule-row", "");
+  assertMatched("rule-row", []);
   assertUtilities("rule-row", "");
   assertRule("rule-row:[thin_dashed_currentColor]", ".rule-row\\:\\[thin_dashed_currentColor\\]{row-rule:thin dashed currentColor;}");
   assertRule("rule-row:$rule", ".rule-row\\:\\$rule{row-rule:var(--rule);}");

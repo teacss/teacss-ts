@@ -52,14 +52,13 @@ for (const [category, groups] of Object.entries(categories)) {
   const seenByProperty = new Map();
   for (const group of groups) {
     const rows = (pages[group.property] ??= []);
-    const pageState = (pageMetadata[group.property] ??= { tiers: new Set(), declaredKinds: new Set(), kinds: new Set(), aliases: new Set(), browserGates: new Set(), tokenTiers: new Map(), tokenBrowserGates: new Map(), prefixForms: {}, allowEquivalentDeclarations: false });
+    const pageState = (pageMetadata[group.property] ??= { tiers: new Set(), declaredKinds: new Set(), kinds: new Set(), browserGates: new Set(), tokenTiers: new Map(), tokenBrowserGates: new Map(), prefixForms: {}, allowEquivalentDeclarations: false });
     const seen = seenByProperty.get(group.property) ?? new Set();
     seenByProperty.set(group.property, seen);
     if (group.tier != null) pageState.tiers.add(group.tier);
     if (group.kind != null) pageState.declaredKinds.add(group.kind);
     if (group.browserGate != null) pageState.browserGates.add(group.browserGate);
     if (group.allowEquivalentDeclarations === true) pageState.allowEquivalentDeclarations = true;
-    for (const alias of group.aliases ?? []) pageState.aliases.add(alias);
     for (const [token, tier] of Object.entries(group.tokenTiers ?? {})) {
       const previous = pageState.tokenTiers.get(token);
       if (previous != null && previous !== tier) manifestErrors.push(`${category}/${group.property} declares conflicting tiers for ${token}: ${previous}, ${tier}`);
@@ -70,7 +69,6 @@ for (const [category, groups] of Object.entries(categories)) {
       if (previous != null && previous !== browserGate) manifestErrors.push(`${category}/${group.property} declares conflicting browser gates for ${token}`);
       else pageState.tokenBrowserGates.set(token, browserGate);
     }
-    const aliases = new Set(group.aliases ?? []);
     const prefixes = group.bare ? [""] : group.prefixes;
     const values = group.globals === true ? [...group.values, ...globalKeywords] : group.globals == null ? group.values : [...group.values, ...group.globals];
     for (const prefix of prefixes) {
@@ -102,7 +100,7 @@ for (const [category, groups] of Object.entries(categories)) {
           const tier = group.tokenTiers?.[cls];
           const browserGate = group.tokenBrowserGates?.[cls];
           pageState.kinds.add(kind);
-          rows.push({ class: cls, css: decls, ...(aliases.has(cls) ? { role: "alias" } : {}), ...(group.tokenKinds?.[cls] == null ? {} : { kind }), ...(tier == null ? {} : { tier }), ...(browserGate == null ? {} : { browserGate }) });
+          rows.push({ class: cls, css: decls, ...(group.tokenKinds?.[cls] == null ? {} : { kind }), ...(tier == null ? {} : { tier }), ...(browserGate == null ? {} : { browserGate }) });
           if (prefixForms != null) markForm(prefixForms, value);
         }
       }
@@ -203,20 +201,12 @@ function finalizePageMetadata(category, pages, pageMetadata, errors) {
     if (state.declaredKinds.size > 1) errors.push(`${category}/${property} declares conflicting page kinds: ${[...state.declaredKinds].join(", ")}`);
     if (state.browserGates.size > 1) errors.push(`${category}/${property} declares conflicting browser gates`);
 
-    const aliases = [...state.aliases];
     const rowsByClass = new Map(rows.map((row) => [row.class, row]));
-    const canonicalCss = new Set(rows.filter((row) => row.role !== "alias").map((row) => row.css));
-    for (const alias of aliases) {
-      const row = rowsByClass.get(alias);
-      if (row == null) errors.push(`${category}/${property} declares missing alias ${alias}`);
-      else if (row.role !== "alias") errors.push(`${category}/${property} did not mark ${alias} as an alias`);
-      else if (!canonicalCss.has(row.css)) errors.push(`${category}/${property} alias ${alias} has no canonical token with the same CSS`);
-    }
 
     if (!state.allowEquivalentDeclarations) {
       const canonicalByCss = new Map();
       for (const row of rows) {
-        if (row.role === "alias" || isEscapeToken(row.class)) continue;
+        if (isEscapeToken(row.class)) continue;
         const canonical = canonicalByCss.get(row.css);
         if (canonical == null) canonicalByCss.set(row.css, row.class);
         else errors.push(`${category}/${property} publishes duplicate canonical tokens ${canonical} and ${row.class} with identical CSS`);
@@ -244,7 +234,6 @@ function finalizePageMetadata(category, pages, pageMetadata, errors) {
       tier: [...state.tiers][0] ?? "stable",
       kind: kinds.length > 1 ? "mixed" : (kinds[0] ?? "direct"),
       kinds,
-      aliases,
       ...(Object.keys(tokenStatuses).length === 0 ? {} : { tokenStatuses }),
       forms: {
         arbitrary: supportedPrefixForms.some((forms) => forms.arbitrary) || values.some((value) => value.startsWith("[")),
@@ -259,28 +248,21 @@ function finalizePageMetadata(category, pages, pageMetadata, errors) {
 }
 
 function serializeMetadata(value) {
-  const aliasArrays = [];
   const kindArrays = [];
   const formatted = Object.fromEntries(
     Object.entries(value).map(([category, pages]) => [
       category,
       Object.fromEntries(
         Object.entries(pages).map(([property, page]) => {
-          const placeholder = `__TEACSS_ALIASES_${aliasArrays.length}__`;
           const kindsPlaceholder = `__TEACSS_KINDS_${kindArrays.length}__`;
-          aliasArrays.push(page.aliases);
           kindArrays.push(page.kinds);
-          return [property, { ...page, kinds: kindsPlaceholder, aliases: placeholder }];
+          return [property, { ...page, kinds: kindsPlaceholder }];
         }),
       ),
     ]),
   );
 
   let serialized = JSON.stringify(formatted, null, 2);
-  for (const [index, aliases] of aliasArrays.entries()) {
-    const aliasesJson = `[${aliases.map((alias) => JSON.stringify(alias)).join(", ")}]`;
-    serialized = serialized.replace(JSON.stringify(`__TEACSS_ALIASES_${index}__`), aliasesJson);
-  }
   for (const [index, kinds] of kindArrays.entries()) {
     const kindsJson = `[${kinds.map((kind) => JSON.stringify(kind)).join(", ")}]`;
     serialized = serialized.replace(JSON.stringify(`__TEACSS_KINDS_${index}__`), kindsJson);
@@ -312,7 +294,6 @@ function renderTypographyExampleSource(pages) {
   const tokens = [];
   for (const [property, rows] of Object.entries(pages)) {
     for (const row of rows) {
-      if (row.role === "alias") continue;
       const separator = row.class.indexOf(":");
       const value = separator < 0 ? row.class : row.class.slice(separator + 1);
       const isTheme = !value.startsWith("$") && (/var\(--(?:line-height|letter-spacing|word-spacing)-/.test(row.css) || paletteValue(row.css) === value);

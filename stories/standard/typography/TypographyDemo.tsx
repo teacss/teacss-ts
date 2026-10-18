@@ -5,7 +5,7 @@ import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, r
 import { StandardGeneratedDemo } from "@teacss/storybooks/standard/StandardGeneratedSections";
 import { CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups } from "@teacss/storybooks/standard/StandardStorySections";
 import { BrowserGatedCssNote, CssSupportStatus } from "@teacss/storybooks/standard/SupportNotes";
-import { compatibilityAliasGroup, isGlobalKeywordValue } from "@teacss/storybooks/standard/tokenReferenceRows";
+import { isGlobalKeywordValue } from "@teacss/storybooks/standard/tokenReferenceRows";
 import type { CSSProperties, ReactNode } from "react";
 import overflowsTable from "../_vocab/tables.generated/overflows.json";
 import typographyGeneratedTable from "../_vocab/tables.generated/typography.json";
@@ -309,12 +309,10 @@ function textCombineGuidance(value: string) {
 }
 
 function TypographyTokenReference({ rows, title }: { rows: readonly TypographyRow[]; title: string }) {
-  const canonicalRows = rows.filter((row) => row.role !== "alias");
-  const aliasRows = rows.filter((row) => row.role === "alias");
-  const themeRows = canonicalRows.filter((row) => isThemeTypographyRow(row));
-  const supportedRows = canonicalRows.filter((row) => isSupportedTypographyForm(row));
-  const globalRows = canonicalRows.filter((row) => isGlobalKeywordValue(row.value));
-  const cssKeywordRows = canonicalRows.filter((row) => !isThemeTypographyRow(row) && !isSupportedTypographyForm(row) && !isGlobalKeywordValue(row.value));
+  const themeRows = rows.filter((row) => isThemeTypographyRow(row));
+  const supportedRows = rows.filter((row) => isSupportedTypographyForm(row));
+  const globalRows = rows.filter((row) => isGlobalKeywordValue(row.value));
+  const cssKeywordRows = rows.filter((row) => !isThemeTypographyRow(row) && !isSupportedTypographyForm(row) && !isGlobalKeywordValue(row.value));
   const groups = standardReferenceGroups({
     themeTokens: themeRows,
     cssKeywords: cssKeywordRows,
@@ -322,14 +320,11 @@ function TypographyTokenReference({ rows, title }: { rows: readonly TypographyRo
     globalKeywords: globalRows,
   });
 
-  const aliases = compatibilityAliasGroup(aliasRows, canonicalRows);
-  if (aliases) groups.push(aliases);
-
   return <TokenReferenceGroups anchorPrefix={`typography-${title}`} groups={groups} />;
 }
 
 function TypographyExamplesSection({ note, rows, children }: { note: ReactNode; rows: readonly TypographyRow[]; children: ReactNode }) {
-  const groups = completeTypographyExampleGroups({ children, note, rows: rows.filter((row) => row.role !== "alias") });
+  const groups = completeTypographyExampleGroups({ children, note, rows });
 
   return (
     <CoreExampleGroups
@@ -351,15 +346,13 @@ function TypographyExamplesSection({ note, rows, children }: { note: ReactNode; 
 }
 
 function GuidedTypographyDemo({ title, intro, note, rows, children }: { title: string; intro: ReactNode; note: ReactNode; rows: readonly TypographyRow[]; children: ReactNode }) {
-  const canonicalRows = rows.filter((row) => row.role !== "alias");
-  const aliasesNote = rows.some((row) => row.role === "alias") ? ", and compatibility aliases" : "";
   return (
     <DemoCanvasWithReference
       title={title}
       intro={intro}
-      examplesNote={canonicalRows.some((row) => isThemeTypographyRow(row)) ? "Every configured theme token is shown first, followed by every canonical CSS keyword and representative supported forms when available." : "Every canonical CSS keyword is shown, followed by representative supported forms when available."}
+      examplesNote={rows.some((row) => isThemeTypographyRow(row)) ? "Every configured theme token is shown first, followed by every canonical CSS keyword and representative supported forms when available." : "Every canonical CSS keyword is shown, followed by representative supported forms when available."}
       reference={<TypographyTokenReference rows={rows} title={title} />}
-      referenceNote={`Theme tokens when available, CSS keywords, TeaCSS-supported forms, global keywords${aliasesNote} for ${title}.`}
+      referenceNote={`Theme tokens when available, CSS keywords, TeaCSS-supported forms, global keywords for ${title}.`}
     >
       <TypographyExamplesSection note={note} rows={rows}>
         {children}

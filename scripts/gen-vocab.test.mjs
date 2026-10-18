@@ -343,7 +343,6 @@ describe("gen-vocab script", () => {
     expect(groupFor("svgs", "stroke-color")?.values.includes("[red,_blue]")).toEqual(false);
     expect(groupFor("adjustments", "window-drag")?.tier).toEqual("experimental");
     expect(groupFor("animations", "animation")?.kind).toEqual("shorthand");
-    expect(groupFor("layouts", "box-sizing")?.aliases).toEqual(undefined);
     expect(categories.layouts.find((group) => group.property === "box-sizing" && group.bare)).toEqual(undefined);
   });
 
@@ -357,10 +356,10 @@ describe("gen-vocab script", () => {
   });
 
   it("keeps one canonical spelling and omits removed convenience aliases", () => {
-    expect(tables.layouts["box-sizing"].find((row) => row.class === "box-sizing:border-box")?.role).toEqual(undefined);
+    expect(tables.layouts["box-sizing"].find((row) => row.class === "box-sizing:border-box")?.css).toEqual("box-sizing:border-box;");
     expect(tables.layouts["box-sizing"].find((row) => row.class === "box-sizing:border")).toEqual(undefined);
     expect(tables.layouts["box-sizing"].find((row) => row.class === "border-box")).toEqual(undefined);
-    expect(tables.backgrounds["background-repeat"].find((row) => row.class === "bg-repeat:repeat")?.role).toEqual(undefined);
+    expect(tables.backgrounds["background-repeat"].find((row) => row.class === "bg-repeat:repeat")?.css).toEqual("background-repeat:repeat;");
     expect(tables.backgrounds["background-repeat"].find((row) => row.class === "bg-repeat:both")).toEqual(undefined);
     expect(tables.masking["mask-repeat"].find((row) => row.class === "mask-repeat:x")).toEqual(undefined);
     expect(tables.typography["overflow-wrap"].find((row) => row.class === "overflow-wrap:break")).toEqual(undefined);
@@ -387,7 +386,7 @@ describe("gen-vocab script", () => {
         const byCss = new Map();
         for (const row of rows) {
           const value = row.class.includes(":") ? row.class.slice(row.class.indexOf(":") + 1) : row.class;
-          if (row.role === "alias" || value.startsWith("[") || value.startsWith("$")) continue;
+          if (value.startsWith("[") || value.startsWith("$")) continue;
           const classes = byCss.get(row.css) ?? [];
           classes.push(row.class);
           byCss.set(row.css, classes);
@@ -404,12 +403,12 @@ describe("gen-vocab script", () => {
   it("generates one validated metadata entry for every vocabulary page", () => {
     const missingMetadata = [];
     const orphanedMetadata = [];
-    const invalidRoles = [];
+    const retiredRoles = [];
 
     for (const [category, pages] of Object.entries(tables)) {
       for (const [property, rows] of Object.entries(pages)) {
         if (metadata[category]?.[property] == null) missingMetadata.push(`${category}/${property}`);
-        if (rows.some((row) => row.role != null && row.role !== "alias")) invalidRoles.push(`${category}/${property}`);
+        if (rows.some((row) => Object.hasOwn(row, "role"))) retiredRoles.push(`${category}/${property}`);
       }
     }
     for (const [category, pages] of Object.entries(metadata)) {
@@ -420,7 +419,7 @@ describe("gen-vocab script", () => {
 
     expect(missingMetadata).toEqual([]);
     expect(orphanedMetadata).toEqual([]);
-    expect(invalidRoles).toEqual([]);
+    expect(retiredRoles).toEqual([]);
     expect(metadata.typography["text-group-align"].tier).toEqual("experimental");
     expect(metadata.overflows["line-clamp"].kind).toEqual("composite");
     expect(metadata.overflows["text-overflow"].kind).toEqual("direct");
@@ -455,7 +454,11 @@ describe("gen-vocab script", () => {
     expect(metadata.spacing.margin.forms).toEqual({ arbitrary: true, variable: true, global: true });
     expect(metadata.spacing.margin.prefixForms.m).toEqual({ arbitrary: true, variable: true, global: true });
     expect(metadata.grids["grid-columns"].forms).toEqual({ arbitrary: true, variable: true, global: true });
-    expect(metadata.layouts["box-sizing"].aliases).toEqual([]);
+    expect(
+      Object.values(metadata)
+        .flatMap((pages) => Object.values(pages))
+        .some((page) => Object.hasOwn(page, "aliases")),
+    ).toEqual(false);
   });
 
   it("keeps filter roots limited to explicit value-bearing forms", () => {

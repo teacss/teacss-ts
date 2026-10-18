@@ -14,6 +14,33 @@ describe("CSS time and easing syntax", () => {
     expect(isCssEasingValue("cubic-bezier(2, 0, 1, 1)")).toEqual(false);
   });
 
+  it("requires integer token syntax for literal step counts", () => {
+    expect(isCssEasingValue("steps(1)")).toEqual(true);
+    expect(isCssEasingValue("steps(+2, jump-none)")).toEqual(true);
+    expect(isCssEasingValue("steps(02)")).toEqual(true);
+    expect(isCssEasingValue(`steps(${"9".repeat(400)})`)).toEqual(true);
+    expect(isCssEasingValue("steps(calc(1.5))")).toEqual(true);
+    expect(isCssEasingValue("steps(var(--count))")).toEqual(true);
+    expect(isCssEasingValue("steps(1.0)")).toEqual(false);
+    expect(isCssEasingValue("steps(1e0)")).toEqual(false);
+    expect(isCssEasingValue("steps(2.0, jump-none)")).toEqual(false);
+    expect(isCssEasingValue("steps(0)")).toEqual(false);
+    expect(isCssEasingValue("steps(-1)")).toEqual(false);
+    expect(isCssEasingValue(`steps(-${"9".repeat(400)})`)).toEqual(false);
+    expect(isCssEasingValue("steps(1, jump-none)")).toEqual(false);
+  });
+
+  it("accepts linear stop percentages before or after their output number", () => {
+    expect(isCssEasingValue("linear(0% 0, 100% 1)")).toEqual(true);
+    expect(isCssEasingValue("linear(0% 50% 0, 100% 1)")).toEqual(true);
+    expect(isCssEasingValue("linear(0 0% 50%, 1 100%)")).toEqual(true);
+    expect(isCssEasingValue("linear(calc(0%) calc(0), calc(100%) calc(1))")).toEqual(true);
+    expect(isCssEasingValue("linear(0% 0 50%, 1)")).toEqual(false);
+    expect(isCssEasingValue("linear(0 1, 1)")).toEqual(false);
+    expect(isCssEasingValue("linear(0%, 100%)")).toEqual(false);
+    expect(isCssEasingValue("linear(0% 50% 75% 0, 1)")).toEqual(false);
+  });
+
   it("matches easing keywords and function names case-insensitively", () => {
     expect(isCssEasingValue("EASE")).toEqual(true);
     expect(isCssEasingValue("Ease-In-Out")).toEqual(true);

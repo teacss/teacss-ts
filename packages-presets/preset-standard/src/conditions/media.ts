@@ -15,7 +15,7 @@
 
 import { type ConditionResolver, type ParsedCondition, type ResolvedCondition } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
-import { modeConditionSuffix, rootModeSelector } from "../context";
+import { modeConditionSuffix } from "../context";
 import type { ModeSelectors } from "../types";
 import { DIRECTIONS, MEDIA_FEATURES } from "./vocabulary";
 
@@ -28,11 +28,6 @@ export interface MediaConditionOptions {
    * `@os-dark` / `@os-light`.
    */
   modeSelectors?: ModeSelectors;
-}
-
-/** Resolve the page root, including configured aliases for dark/light. */
-export function modeSelector(mode: string, selectors?: ModeSelectors): string {
-  return rootModeSelector(mode, selectors);
 }
 
 /** Create the media-feature and direction resolver, with root appearance selection. */
@@ -60,6 +55,3 @@ export function createMediaConditionResolver(options: MediaConditionOptions = {}
     return undefined;
   };
 }
-
-/** Default media resolver, using canonical data-css-appearance on html. */
-export const mediaConditionResolver: ConditionResolver = createMediaConditionResolver();

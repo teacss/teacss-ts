@@ -7,7 +7,6 @@ export type VocabPageMetadata = {
   tier: VocabTier;
   kind: VocabKind;
   kinds: Exclude<VocabKind, "mixed">[];
-  aliases: string[];
   tokenStatuses?: Record<string, { tier: VocabTier; browserGate?: string }>;
   forms: {
     arbitrary: boolean;
@@ -26,7 +25,6 @@ export function metadataFor(category: string, property: string): VocabPageMetada
       tier: "stable",
       kind: "direct",
       kinds: ["direct"],
-      aliases: [],
       forms: { arbitrary: false, variable: false, global: false },
       prefixForms: {},
     }

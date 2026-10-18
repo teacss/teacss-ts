@@ -23,7 +23,7 @@ for (const category of Object.keys(categories)) {
   const pageOptions = {};
   const pageRules = {};
   for (const [property, rows] of Object.entries(table)) {
-    const eligible = rows.filter((row) => row.role !== "alias" && ((category === "bases" && property === "variable") || !row.class.includes("$")) && !/:(?:inherit|initial|unset|revert|revert-layer)$/.test(row.class));
+    const eligible = rows.filter((row) => ((category === "bases" && property === "variable") || !row.class.includes("$")) && !/:(?:inherit|initial|unset|revert|revert-layer)$/.test(row.class));
     const byPrefix = Map.groupBy(eligible, (row) => row.class.split(":")[0]);
     const candidates = [];
     for (const group of byPrefix.values()) {

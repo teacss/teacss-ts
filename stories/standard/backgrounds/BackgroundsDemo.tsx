@@ -5,7 +5,7 @@ import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, r
 import { groupPaletteRows } from "@teacss/storybooks/standard/PaletteReference";
 import { type RuleReferenceGroup } from "@teacss/storybooks/standard/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/storybooks/standard/StandardStorySections";
-import { compatibilityAliasGroup, isGlobalKeywordValue, referenceRows, rowsByValue, tokenValueFromClassName } from "@teacss/storybooks/standard/tokenReferenceRows";
+import { isGlobalKeywordValue, referenceRows, rowsByValue, tokenValueFromClassName } from "@teacss/storybooks/standard/tokenReferenceRows";
 import type { CSSProperties, ReactNode } from "react";
 import backgroundsGeneratedTable from "../_vocab/tables.generated/backgrounds.json";
 
@@ -314,13 +314,11 @@ const backgroundRepeatExampleGroups = [
 ] as const satisfies readonly CoreExampleGroup<BackgroundSample>[];
 
 const backgroundRepeatExamplesNote = "Each example shows how the same source image tiles, stops, or fits across the background box.";
-const backgroundRepeatReferenceNote = "CSS keywords, TeaCSS-supported forms, global keywords, and compatibility aliases for background-repeat.";
+const backgroundRepeatReferenceNote = "CSS keywords, TeaCSS-supported forms, and global keywords for background-repeat.";
 const backgroundRepeatCssKeywordValues = new Set(["repeat", "repeat-x", "repeat-y", "no-repeat", "space", "round"]);
-const backgroundRepeatCanonicalRows = backgroundRepeatGuidanceRows.filter((row) => row.role !== "alias");
-const backgroundRepeatAliasRows = backgroundRepeatGuidanceRows.filter((row) => row.role === "alias");
-const backgroundRepeatCssKeywordRows = backgroundRepeatCanonicalRows.filter((row) => backgroundRepeatCssKeywordValues.has(row.value));
-const backgroundRepeatSupportedFormRows = backgroundRepeatCanonicalRows.filter((row) => !backgroundRepeatCssKeywordValues.has(row.value) && !isGlobalKeywordValue(row.value));
-const backgroundRepeatGlobalKeywordRows = backgroundRepeatCanonicalRows.filter((row) => isGlobalKeywordValue(row.value));
+const backgroundRepeatCssKeywordRows = backgroundRepeatGuidanceRows.filter((row) => backgroundRepeatCssKeywordValues.has(row.value));
+const backgroundRepeatSupportedFormRows = backgroundRepeatGuidanceRows.filter((row) => !backgroundRepeatCssKeywordValues.has(row.value) && !isGlobalKeywordValue(row.value));
+const backgroundRepeatGlobalKeywordRows = backgroundRepeatGuidanceRows.filter((row) => isGlobalKeywordValue(row.value));
 
 function BackgroundRepeatTokenReference() {
   const groups: RuleReferenceGroup[] = [
@@ -340,9 +338,6 @@ function BackgroundRepeatTokenReference() {
       rows: referenceRows(backgroundRepeatGlobalKeywordRows),
     },
   ];
-  const aliases = compatibilityAliasGroup(backgroundRepeatAliasRows, backgroundRepeatCanonicalRows);
-  if (aliases) groups.push(aliases);
-
   return <TokenReferenceGroups anchorPrefix="bg-repeat" groups={groups} />;
 }
 
@@ -439,7 +434,7 @@ const backgroundSizeExampleGroups: readonly CoreExampleGroup<BackgroundSample>[]
   },
 ] as const;
 
-const backgroundSizeExamplesNote = "Each example shows one sizing mode for the same intrinsic image: natural size, fitted size, or the TeaCSS single-value 100% alias.";
+const backgroundSizeExamplesNote = "Each example shows one sizing mode for the same intrinsic image: natural size, fitted size, or the single-value 100% size.";
 const backgroundSizeReferenceNote = "CSS keywords, TeaCSS-supported forms, and global keywords for background-size.";
 const backgroundSizeCssKeywordValues = new Set(["auto", "cover", "contain"]);
 const backgroundSizeCssKeywordRows = backgroundSizeGuidanceRows.filter((row) => backgroundSizeCssKeywordValues.has(row.value));

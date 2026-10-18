@@ -1,8 +1,8 @@
 import { describe } from "bun:test";
-import { assertMerge, assertPrimitives, assertRule, assertUtilities } from "../../tests/testers";
+import { assertMatched, assertMerge, assertRule, assertUtilities } from "../../tests/testers";
 
 describe("outline", () => {
-  assertPrimitives("outline", "");
+  assertMatched("outline", []);
   assertUtilities("outline", "");
   assertRule("outline:[2px_solid_red]", ".outline\\:\\[2px_solid_red\\]{outline:2px solid red;}");
   assertRule("outline:$x", ".outline\\:\\$x{outline:var(--x);}");

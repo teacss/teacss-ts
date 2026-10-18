@@ -33,8 +33,6 @@ export type VocabGroup = {
   tokenTiers?: Readonly<Record<string, "stable" | "advanced" | "experimental">>;
   /** Token-level browser-support warnings, keyed by complete class token. */
   tokenBrowserGates?: Readonly<Record<string, string>>;
-  /** Duplicate public spellings retained for compatibility, expressed as complete class tokens. */
-  aliases?: readonly string[];
   /** Distinct composite utilities on this page may intentionally emit the same declarations. */
   allowEquivalentDeclarations?: boolean;
   /** Concise browser-support warning shown for gated pages. */

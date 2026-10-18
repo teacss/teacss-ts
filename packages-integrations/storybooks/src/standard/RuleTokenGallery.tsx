@@ -84,7 +84,6 @@ const referenceGroupGuidance: Record<string, string> = {
   "css-keywords": "Use these named CSS values to select the property's behavior.",
   "supported-forms": "These examples show the additional value forms accepted by this property, including variables and bracket syntax where supported.",
   "global-keywords": "These CSS-wide values inherit or reset the property through the cascade.",
-  "compatibility-aliases": "Alternative public spellings are listed separately from the canonical tokens.",
 };
 
 type SyntaxSegment = {

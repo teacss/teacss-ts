@@ -262,6 +262,10 @@ describe("animation-timing-function (animation-timing)", () => {
   assertRule("animation-timing:step-start", ".animation-timing\\:step-start{animation-timing-function:step-start;}");
   assertRule("animation-timing:[ease-in-out]", ".animation-timing\\:\\[ease-in-out\\]{animation-timing-function:ease-in-out;}");
   assertRule("animation-timing:[steps(4,end)]", ".animation-timing\\:\\[steps\\(4\\,end\\)\\]{animation-timing-function:steps(4,end);}");
+  assertRule("animation-timing:[linear(0%_0,100%_1)]", ".animation-timing\\:\\[linear\\(0\\%_0\\,100\\%_1\\)\\]{animation-timing-function:linear(0% 0,100% 1);}");
+  assertRule("animation-timing:[linear(0%_50%_0,100%_1)]", ".animation-timing\\:\\[linear\\(0\\%_50\\%_0\\,100\\%_1\\)\\]{animation-timing-function:linear(0% 50% 0,100% 1);}");
+  assertRule("animation-timing:[steps(1.0,end)]", "");
+  assertRule("animation-timing:[steps(1e0,end)]", "");
   assertRule("animation-timing:[foo]", "");
   assertRule("animation-timing:$x", ".animation-timing\\:\\$x{animation-timing-function:var(--x);}");
   assertRule("animation-timing:inherit", ".animation-timing\\:inherit{animation-timing-function:inherit;}");
