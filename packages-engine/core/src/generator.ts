@@ -3668,34 +3668,25 @@ interface FacadeModule {
   selectEngineRequest(args: { hostCoreVersion: string; option: unknown; env: string | undefined }): { engine: "rust" | "ts"; reason?: string; path?: string; invalidEnv?: string };
 }
 const FACADE_SPECIFIER = "@teacss/engine/facade";
-/** Cached per process, including the failure (no retry on every createGenerator). */
-let facadePromise: Promise<FacadeModule | null> | undefined;
-function loadFacade(mode: EngineMode): Promise<FacadeModule | null> {
+/** Cached per process, including the failure (no retry on every createGenerator); each call decides how to report it. */
+let facadePromise: Promise<FacadeModule | Error> | undefined;
+function loadFacade(): Promise<FacadeModule | Error> {
   return (facadePromise ??= import(/* @vite-ignore */ FACADE_SPECIFIER).then(
     (m) => m as FacadeModule,
-    (error: unknown) => {
-      if (mode === "rust") throw new Error(`[teacss] engine: TEACSS_ENGINE=rust but @teacss/engine is not available: ${(error as Error).message}`);
-      // An option-level "auto" without the package resolves to ts like the alpha's
-      // opt-in default, so it stays silent; TEACSS_ENGINE=auto asked for Rust (v02.9 §9).
-      if (process.env.TEACSS_ENGINE === "auto" || process.env.TEACSS_ENGINE_DEBUG === "1") reportFallback("engine-unavailable", "@teacss/engine", "info");
-      else countFallback("engine-unavailable");
-      return null;
-    },
+    (error: unknown) => (error instanceof Error ? error : new Error(String(error))),
   ));
 }
 
-function countFallback(reason: string) {
+const reported = new Set<string>();
+/** Counts every fallback; "silent" prints only with TEACSS_ENGINE_DEBUG=1 (v02.9 rev 2 §8.1). */
+function reportFallback(reason: string, path: string, level: "info" | "warn" | "silent") {
   const stats = engineStats();
   stats.fallbacks[reason] = (stats.fallbacks[reason] ?? 0) + 1;
-}
-
-const reported = new Set<string>();
-function reportFallback(reason: string, path: string, level: "info" | "warn") {
-  countFallback(reason);
+  if (level === "silent" && process.env.TEACSS_ENGINE_DEBUG !== "1") return;
   const key = `${reason}\0${path}`;
   if (reported.has(key)) return;
   reported.add(key);
-  consola[level](`[teacss] engine: falling back to the TypeScript engine (${reason} at ${path})`);
+  consola[level === "warn" ? "warn" : "info"](`[teacss] engine: falling back to the TypeScript engine (${reason} at ${path})`);
 }
 
 if (process.env.TEACSS_ENGINE_STATS === "1") {
@@ -3712,8 +3703,13 @@ if (process.env.TEACSS_ENGINE_STATS === "1") {
 export async function createGenerator<Theme extends object = object>(config?: UserConfig<Theme>, defaults?: UserConfigDefaults<Theme>): Promise<TeacssGenerator<Theme>> {
   const mode = selectEngineMode(config, defaults);
   if (mode !== "ts") {
-    const facade = await loadFacade(mode);
-    if (facade) {
+    const facade = await loadFacade();
+    if (facade instanceof Error) {
+      if (mode === "rust") throw new Error(`[teacss] engine: TEACSS_ENGINE=rust but @teacss/engine is not available: ${facade.message}`);
+      // An option-level "auto" without the package resolves to ts like the alpha's
+      // opt-in default; TEACSS_ENGINE=auto asked for Rust (v02.9 rev 2 §9).
+      reportFallback("engine-unavailable", "@teacss/engine", process.env.TEACSS_ENGINE === "auto" ? "info" : "silent");
+    } else {
       const selection = facade.selectEngineRequest({ hostCoreVersion: version, option: defaults?.engine ?? config?.engine, env: process.env.TEACSS_ENGINE });
       if (selection.engine === "rust") {
         const host = { core: { version, createGenerator, extractorSplit, isCountableSet, isTokenShaped, toEscapedSelector }, report: reportFallback };

@@ -32,21 +32,45 @@ it("does not import @teacss/engine when TEACSS_ENGINE=ts", async () => {
   expect((await generator.generate(["a:test"], { preflights: false })).css).toContain("color:red");
 });
 
-it("stays silent when an option-level auto finds no @teacss/engine, and still counts the fallback", async () => {
+it("stays silent when an option-level engine:auto finds no @teacss/engine", async () => {
   delete process.env.TEACSS_ENGINE;
   delete process.env.TEACSS_ENGINE_DEBUG;
   mock.module("@teacss/engine/facade", () => {
     throw new Error("Cannot find package '@teacss/engine'");
   });
   const info = spyOn(consola, "info").mockImplementation(ignoreLog);
-  const warn = spyOn(consola, "warn").mockImplementation(ignoreLog);
   const { createGenerator } = await freshCore();
   const before = (globalThis as any)[Symbol.for("@teacss/engine/stats")]?.fallbacks["engine-unavailable"] ?? 0;
+  await createGenerator({ rules: [["a:test", { color: "red" }]] }, { engine: "auto" });
   const generator = await createGenerator({ rules: [["a:test", { color: "red" }]] }, { engine: "auto" });
   expect((await generator.generate(["a:test"], { preflights: false })).css).toContain("color:red");
   expect(info.mock.calls).toEqual([]);
-  expect(warn.mock.calls).toEqual([]);
-  expect((globalThis as any)[Symbol.for("@teacss/engine/stats")].fallbacks["engine-unavailable"]).toBe(before + 1);
+  expect((globalThis as any)[Symbol.for("@teacss/engine/stats")].fallbacks["engine-unavailable"]).toBe(before + 2);
+});
+
+it("prints the silent fallback once with TEACSS_ENGINE_DEBUG=1", async () => {
+  delete process.env.TEACSS_ENGINE;
+  process.env.TEACSS_ENGINE_DEBUG = "1";
+  mock.module("@teacss/engine/facade", () => {
+    throw new Error("Cannot find package '@teacss/engine'");
+  });
+  const info = spyOn(consola, "info").mockImplementation(ignoreLog);
+  const { createGenerator } = await freshCore();
+  await createGenerator({}, { engine: "auto" });
+  await createGenerator({}, { engine: "auto" });
+  expect(info.mock.calls).toEqual([["[teacss] engine: falling back to the TypeScript engine (engine-unavailable at @teacss/engine)"]]);
+});
+
+it("throws for TEACSS_ENGINE=rust even after an option-level auto cached the missing package", async () => {
+  delete process.env.TEACSS_ENGINE;
+  mock.module("@teacss/engine/facade", () => {
+    throw new Error("Cannot find package '@teacss/engine'");
+  });
+  spyOn(consola, "info").mockImplementation(ignoreLog);
+  const { createGenerator } = await freshCore();
+  await createGenerator({}, { engine: "auto" });
+  process.env.TEACSS_ENGINE = "rust";
+  await expect(createGenerator({})).rejects.toThrow(/^\[teacss\] engine: TEACSS_ENGINE=rust but @teacss\/engine is not available: /);
 });
 
 it("falls back once with consola.info when TEACSS_ENGINE=auto and @teacss/engine is missing", async () => {
