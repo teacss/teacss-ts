@@ -467,3 +467,15 @@ export function definePreset<Theme extends object = object>(preset: Preset<Theme
 export function definePreset(preset: any) {
   return preset;
 }
+
+export const PRESET_OPTIONS_KEYS = Object.freeze({
+  standard: Symbol.for("@teacss/preset-standard/options"),
+  icons: Symbol.for("@teacss/preset-icons/options"),
+  official: Symbol.for("@teacss/preset-official/options"),
+});
+
+/** Attach the factory options to a preset so an engine facade can translate it without executing rule code. Non-enumerable: survives `mergeConfigs` and never leaks into config clones. */
+export function tagPresetOptions<P extends Preset<any>>(preset: P, key: symbol, options: object): P {
+  Object.defineProperty(preset, key, { value: options, enumerable: false, configurable: true, writable: false });
+  return preset;
+}
