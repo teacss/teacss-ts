@@ -181,6 +181,15 @@
     "packages-engine/core": {
       "name": "@teacss/core",
       "version": "0.8.4",
+      "dependencies": {
+        "consola": "catalog:",
+      },
+      "peerDependencies": {
+        "@teacss/engine": ">=0.9.0",
+      },
+      "optionalPeers": [
+        "@teacss/engine",
+      ],
     },
     "packages-engine/rule-helpers": {
       "name": "@teacss/rule-helpers",
