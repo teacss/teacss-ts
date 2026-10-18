@@ -1,8 +1,8 @@
 import type { IconifyLoaderOptions } from "@iconify/utils";
 import { loadIcon } from "@iconify/utils";
 import { encodeSvgForCss } from "@iconify/utils/lib/svg/encode-svg-for-css";
-import type { CSSObject } from "@teacss/core";
-import { definePreset, getEnvFlags, warnOnce } from "@teacss/core";
+import type { CSSObject, Preset } from "@teacss/core";
+import { definePreset, getEnvFlags, PRESET_OPTIONS_KEYS, tagPresetOptions, warnOnce } from "@teacss/core";
 import { BUNDLED_COLLECTIONS, loadBundledIcon } from "./bundled";
 import { iconRuleRE } from "./syntax";
 import type { IconsOptions, ParsedIcon } from "./types";
@@ -144,7 +144,7 @@ export const presetIcons = /* @__PURE__ */ definePreset((options: IconsOptions =
     throw new Error(failure);
   };
 
-  return {
+  const preset: Preset = {
     name: "@teacss/preset-icons",
     enforce: "pre",
     options,
@@ -219,6 +219,7 @@ export const presetIcons = /* @__PURE__ */ definePreset((options: IconsOptions =
       ],
     ],
   };
+  return tagPresetOptions(preset, PRESET_OPTIONS_KEYS.icons, options);
 });
 
 function parseIconName(body: string, collectionNames: ReadonlySet<string>): ParsedIconName | undefined {
