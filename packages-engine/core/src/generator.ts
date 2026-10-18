@@ -1,3 +1,4 @@
+import { consola } from "consola";
 import { version } from "../package.json";
 import { ownArrayValues } from "./array-internal";
 import { addBoundedSetValue, BoundedMap, BoundedSet, MAX_RUNTIME_CACHE_ENTRIES, setBoundedMapValue } from "./bounded-cache";
@@ -7,6 +8,7 @@ import { validateResolvedConfig } from "./config-validation";
 import { LAYER_PREFLIGHTS, LAYER_UTILITIES } from "./constants";
 import { buildDynamicIndex, type DynamicRuleIndex } from "./dynamic-index";
 import { extensionValue } from "./extension-internal";
+import { extractorSplit } from "./extractors";
 import { expandClassGroups } from "./group";
 import { splitClassTokens } from "./literal";
 import { appendOwnArrayValue as appendOwn } from "./literal-internal";
@@ -25,6 +27,7 @@ import type {
   CSSObjectInput,
   CSSValueInput,
   DynamicExpansionMatcher,
+  EngineMode,
   ExpansionInlineValue,
   ExpansionValue,
   ExtendedTokenInfo,
@@ -3641,8 +3644,99 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 /** Generator instance type; create instances with `await createGenerator()`. */
 export type TeacssGenerator<Theme extends object = object> = TeacssGeneratorInternal<Theme>;
 
+const ENGINE_STATS = Symbol.for("@teacss/engine/stats");
+type EngineStats = { rust: number; ts: number; fallbacks: Record<string, number> };
+function engineStats(): EngineStats {
+  const g = globalThis as { [ENGINE_STATS]?: EngineStats };
+  return (g[ENGINE_STATS] ??= { rust: 0, ts: 0, fallbacks: Object.create(null) });
+}
+
+const VALID_MODES = new Set<EngineMode>(["auto", "rust", "ts"]);
+/** TEACSS_ENGINE > defaults.engine > config.engine > "ts". The env var also overrides an explicit "ts". */
+function selectEngineMode(config: UserConfig<any> | undefined, defaults: UserConfigDefaults<any> | undefined): EngineMode {
+  const env = process.env.TEACSS_ENGINE;
+  if (env !== undefined && env !== "") {
+    if (VALID_MODES.has(env as EngineMode)) return env as EngineMode;
+    warnOnce(`[teacss] engine: ignoring TEACSS_ENGINE="${env}" (expected auto, rust or ts)`);
+  }
+  return defaults?.engine ?? config?.engine ?? "ts";
+}
+
+/** Structural view of `@teacss/engine/facade` (v02.9 §2.2); typed locally so typechecking does not need the optional peer. */
+interface FacadeModule {
+  createGenerator(config: object, defaults: object, host: object): Promise<{ ok: true; generator: object } | { ok: false; reason: string; path: string }>;
+  selectEngineRequest(args: { hostCoreVersion: string; option: unknown; env: string | undefined }): { engine: "rust" | "ts"; reason?: string; path?: string; invalidEnv?: string };
+}
+const FACADE_SPECIFIER = "@teacss/engine/facade";
+/** Cached per process, including the failure (no retry on every createGenerator). */
+let facadePromise: Promise<FacadeModule | null> | undefined;
+function loadFacade(mode: EngineMode): Promise<FacadeModule | null> {
+  return (facadePromise ??= import(/* @vite-ignore */ FACADE_SPECIFIER).then(
+    (m) => m as FacadeModule,
+    (error: unknown) => {
+      if (mode === "rust") throw new Error(`[teacss] engine: TEACSS_ENGINE=rust but @teacss/engine is not available: ${(error as Error).message}`);
+      // An option-level "auto" without the package resolves to ts like the alpha's
+      // opt-in default, so it stays silent; TEACSS_ENGINE=auto asked for Rust (v02.9 §9).
+      if (process.env.TEACSS_ENGINE === "auto" || process.env.TEACSS_ENGINE_DEBUG === "1") reportFallback("engine-unavailable", "@teacss/engine", "info");
+      else countFallback("engine-unavailable");
+      return null;
+    },
+  ));
+}
+
+function countFallback(reason: string) {
+  const stats = engineStats();
+  stats.fallbacks[reason] = (stats.fallbacks[reason] ?? 0) + 1;
+}
+
+const reported = new Set<string>();
+function reportFallback(reason: string, path: string, level: "info" | "warn") {
+  countFallback(reason);
+  const key = `${reason}\0${path}`;
+  if (reported.has(key)) return;
+  reported.add(key);
+  consola[level](`[teacss] engine: falling back to the TypeScript engine (${reason} at ${path})`);
+}
+
+if (process.env.TEACSS_ENGINE_STATS === "1") {
+  process.on("exit", () => {
+    const { rust, ts, fallbacks } = engineStats();
+    const entries = Object.entries(fallbacks)
+      .sort((a, b) => b[1] - a[1])
+      .map(([k, v]) => `${k}=${v}`)
+      .join(", ");
+    process.stderr.write(`[teacss] engine stats: rust=${rust} ts=${ts} fallbacks: ${entries}\n`);
+  });
+}
+
 export async function createGenerator<Theme extends object = object>(config?: UserConfig<Theme>, defaults?: UserConfigDefaults<Theme>): Promise<TeacssGenerator<Theme>> {
+  const mode = selectEngineMode(config, defaults);
+  if (mode !== "ts") {
+    const facade = await loadFacade(mode);
+    if (facade) {
+      const selection = facade.selectEngineRequest({ hostCoreVersion: version, option: defaults?.engine ?? config?.engine, env: process.env.TEACSS_ENGINE });
+      if (selection.engine === "rust") {
+        const host = { core: { version, createGenerator, extractorSplit, isCountableSet, isTokenShaped, toEscapedSelector }, report: reportFallback };
+        const result = await facade.createGenerator(config ?? {}, defaults ?? {}, host);
+        if (result.ok) {
+          engineStats().rust++;
+          return result.generator as unknown as TeacssGenerator<Theme>;
+        }
+        if (mode === "rust" && process.env.TEACSS_ENGINE_STRICT === "1") throw new Error(`[teacss] engine: unsupported configuration for the Rust engine (${result.reason} at ${result.path})`);
+        reportFallback(result.reason, result.path, mode === "rust" ? "warn" : "info");
+      } else if (selection.reason) {
+        reportFallback(selection.reason, selection.path ?? "@teacss/core", mode === "rust" ? "warn" : "info");
+      }
+    }
+  }
+  engineStats().ts++;
   return await TeacssGeneratorInternal.create(config, defaults);
+}
+
+/** @internal Clears the per-process facade and fallback-report caches between tests. */
+export function __resetEngineHookForTests() {
+  facadePromise = undefined;
+  reported.clear();
 }
 
 export const regexScopePlaceholder = /\s\$\$\s+/g;

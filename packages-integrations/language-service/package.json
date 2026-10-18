@@ -44,6 +44,7 @@
     "access": "public"
   },
   "inlinedDependencies": {
+    "consola": "3.4.2",
     "fzf": "0.5.2",
     "lru-cache": "11.5.3"
   }
