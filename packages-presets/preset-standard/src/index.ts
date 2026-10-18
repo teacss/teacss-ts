@@ -1,5 +1,5 @@
 import type { Preset, ResolvedConfig, UserConfig } from "@teacss/core";
-import { definePreset } from "@teacss/core";
+import { definePreset, PRESET_OPTIONS_KEYS, tagPresetOptions } from "@teacss/core";
 import { validateContextNames } from "./context";
 import { postprocessors } from "./postprocessors";
 import { preflights } from "./preflights";
@@ -97,7 +97,7 @@ export const presetStandard = definePreset<object, PresetStandardOptions>((optio
     },
     ...(compileClass ? { transformers: [transformerCompileClass(typeof compileClass === "object" ? compileClass : {})] } : {}),
   };
-  return preset;
+  return tagPresetOptions(preset, PRESET_OPTIONS_KEYS.standard, options);
 });
 
 /** Default export = the preset factory behind the `@presets "standard"` built-in name. */

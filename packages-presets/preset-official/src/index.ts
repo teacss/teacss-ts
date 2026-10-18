@@ -1,4 +1,4 @@
-import type { Preset } from "@teacss/core";
+import { PRESET_OPTIONS_KEYS, type Preset, tagPresetOptions } from "@teacss/core";
 import type { Theme } from "@teacss/preset-standard";
 import { commonsShortcuts } from "./commons";
 import { componentsShortcuts } from "./components";
@@ -10,11 +10,7 @@ export type { CustomShortcut } from "./types";
 export const shortcuts: CustomShortcut[] = [...commonsShortcuts, ...componentsShortcuts];
 
 export function presetOfficial(): Preset<Theme> {
-  return {
-    name: "@teacss/preset-official",
-    rules: [proseRule],
-    shortcuts,
-  };
+  return tagPresetOptions({ name: "@teacss/preset-official", rules: [proseRule], shortcuts }, PRESET_OPTIONS_KEYS.official, {});
 }
 
 export default presetOfficial;
