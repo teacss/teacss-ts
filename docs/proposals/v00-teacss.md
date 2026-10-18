@@ -267,7 +267,11 @@ and the private merge policy. Accepted prefixes/values are documented in the
 - `steps()` and `cubic-bezier()` validate literal counts, numeric types and x
   ranges; correctly typed calculations retain CSS rounding/clamping semantics.
   Escaped function identifiers, argument-boundary comments, variable step
-  positions and complete variable argument lists are accepted without rewriting.
+  positions and complete variable argument lists are accepted. Standard makes
+  calculated Bézier x ranges explicit with `clamp(0,<math>,1)` before optimization
+  in animation/transition timing, shorthand and keyframe declarations. This
+  preserves CSS semantics when Lightning CSS folds calculations; literal x,
+  unrestricted y and custom-property values retain their authored ranges.
   See [validation and browser limits](../knowledge/steps-and-cubic-bezier-easing.md).
 
 See the [Standard reference](../../packages-presets/preset-standard/README.md)

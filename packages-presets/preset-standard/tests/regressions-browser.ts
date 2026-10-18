@@ -14,6 +14,7 @@ const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll('"',
 
 interface EasingCase {
   value: string;
+  generatedReference?: string;
   support: "required" | "draft" | "invalid";
   samples?: number[];
   times?: number[];
@@ -57,7 +58,9 @@ const easings: EasingCase[] = [
   { value: "cubic-bezier(var(--points))", support: "required", variables: { "--points": "0,0,1,1" }, samples: [0, 0.25, 0.5, 1] },
   // x(t) = t³; t = 0, .25, .5, .75, 1 gives exact input/output pairs.
   { value: "cubic-bezier(0,-2,0,3)", support: "required", times: [0, 15.625, 125, 421.875, 1000], samples: [0, -0.40625, 0.5, 1.40625, 1] },
-  { value: "cubic-bezier(calc(-1),0,calc(2),1)", support: "draft", samples: [0, 0.25, 0.5, 1] },
+  { value: "cubic-bezier(calc(-1),0,calc(2),1)", generatedReference: "cubic-bezier(0,0,1,1)", support: "draft", samples: [0, 0.25, 0.5, 1] },
+  { value: "cubic-bezier(calc(-1),-2,calc(-1),3)", generatedReference: "cubic-bezier(0,-2,0,3)", support: "draft", times: [0, 15.625, 125, 421.875, 1000], samples: [0, -0.40625, 0.5, 1.40625, 1] },
+  { value: "cubic-bezier(min(-1,2),0,max(1,2),1)", generatedReference: "cubic-bezier(0,0,1,1)", support: "draft", samples: [0, 0.25, 0.5, 1] },
   { value: "cubic-bezier(calc(0px / 1px),0,1,1)", support: "draft", samples: [0, 0.25, 0.5, 1] },
   { value: "steps(1.0)", support: "invalid" },
   { value: "steps(1e0)", support: "invalid" },
@@ -102,6 +105,8 @@ function checkRegressions(rejected: boolean, easingCases: EasingCase[]) {
       authored.style.setProperty(name, value);
       document.getElementById(`easing-${index}`)!.style.setProperty(name, value);
     }
+    const reference = document.createElement("div");
+    document.body.append(reference);
     const support: boolean[] = [];
     const computed: string[] = [];
     for (const property of ["animation-timing-function", "transition-timing-function"]) {
@@ -116,7 +121,25 @@ function checkRegressions(rejected: boolean, easingCases: EasingCase[]) {
       if (!supported) authored.style.removeProperty(property);
       const generatedValue = style(`easing-${index}`).getPropertyValue(property);
       computed.push(generatedValue);
-      check(`${entry.value} generated ${property}`, canonicalEasing(generatedValue), canonicalEasing(getComputedStyle(authored).getPropertyValue(property)));
+      // Range guards can make the spec-equivalent curve usable in engines
+      // rejecting the original calculation. Keep the original syntax probe;
+      // assert generated output against an independently authored reference.
+      reference.style.setProperty(property, entry.generatedReference ?? "ease");
+      const expected = entry.generatedReference ? getComputedStyle(reference).getPropertyValue(property) : getComputedStyle(authored).getPropertyValue(property);
+      check(`${entry.value} generated ${property}`, canonicalEasing(generatedValue), canonicalEasing(expected));
+      if (entry.generatedReference) {
+        const generatedAnimation = reference.animate([{ transform: "translateX(0px)" }, { transform: "translateX(100px)" }], { duration: 1000, fill: "both", easing: generatedValue });
+        try {
+          generatedAnimation.pause();
+          for (const [sampleIndex, time] of (entry.times ?? [0, 250, 500, 1000]).entries()) {
+            generatedAnimation.currentTime = time;
+            const actual = new DOMMatrixReadOnly(getComputedStyle(reference).transform).m41 / 100;
+            check(`${entry.value} generated ${property} output at ${time}`, Math.abs(actual - entry.samples![sampleIndex]) < 0.00001, true);
+          }
+        } finally {
+          generatedAnimation.cancel();
+        }
+      }
     }
     check(`${entry.value} animation and transition support agree`, support[0], support[1]);
     let errorName: string | undefined;
@@ -147,6 +170,7 @@ function checkRegressions(rejected: boolean, easingCases: EasingCase[]) {
     } finally {
       animation?.cancel();
       authored.remove();
+      reference.remove();
     }
     check(`${entry.value} Web Animations acceptance agrees with CSS`, errorName, support[0] ? undefined : "TypeError");
     // Matrix serialization differs in precision between engines. The tolerance

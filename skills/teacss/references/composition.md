@@ -121,7 +121,7 @@ current CSS Easing editor's draft, but Chromium 153, Firefox 155 and WebKit 26.6
 reject the single-stop value. Use `animation-timing:[linear(0,0)]` or
 `transition-timing:[linear(0,0)]` for constant zero output in those browsers.
 The `linear` keyword produces 0→1 progress and is not equivalent. TeaCSS emits
-the authored easing without a browser fallback or rewrite.
+the authored `linear()` easing without a browser fallback or rewrite.
 
 Literal `steps()` counts must be positive integer tokens (at least two for `jump-none`).
 `cubic-bezier()` takes four numbers; only the first and third are restricted to
@@ -132,6 +132,12 @@ browser support. Escaped function names, comments around arguments,
 as all four comma-separated numbers; partial argument-list expansion is not
 supported. For consistent output across browsers, prefer literal in-range counts
 and x coordinates. Y coordinates may overshoot.
+
+Standard emits calculated Bézier x coordinates as `clamp(0,<math>,1)` in timing,
+shorthand and keyframe declarations. For example, `calc(-1)` becomes
+`clamp(0,calc(-1),1)`, preserving the CSS-required zero bound when Lightning CSS
+folds calculations. Literal x values, y coordinates, direct `var()` arguments
+and custom-property definitions are unchanged. Utility syntax needs no migration.
 
 ## Directional marks
 

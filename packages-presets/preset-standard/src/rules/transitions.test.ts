@@ -127,7 +127,7 @@ describe("transition-timing (transition-timing-function)", () => {
   assertRule("transition-timing:[steps(calc(0))]", ".transition-timing\\:\\[steps\\(calc\\(0\\)\\)\\]{transition-timing-function:steps(calc(0));}");
   assertRule("transition-timing:[steps(calc(1),jump-none)]", ".transition-timing\\:\\[steps\\(calc\\(1\\)\\,jump-none\\)\\]{transition-timing-function:steps(calc(1),jump-none);}");
   assertRule("transition-timing:[steps(calc(2px_/_1px))]", ".transition-timing\\:\\[steps\\(calc\\(2px_\\/_1px\\)\\)\\]{transition-timing-function:steps(calc(2px / 1px));}");
-  assertRule("transition-timing:[cubic-bezier(calc(-1),0,calc(2),1)]", ".transition-timing\\:\\[cubic-bezier\\(calc\\(-1\\)\\,0\\,calc\\(2\\)\\,1\\)\\]{transition-timing-function:cubic-bezier(calc(-1),0,calc(2),1);}");
+  assertRule("transition-timing:[cubic-bezier(calc(-1),0,calc(2),1)]", ".transition-timing\\:\\[cubic-bezier\\(calc\\(-1\\)\\,0\\,calc\\(2\\)\\,1\\)\\]{transition-timing-function:cubic-bezier(clamp(0,calc(-1),1),0,clamp(0,calc(2),1),1);}");
   assertRule("transition-timing:[cubic-bezier(0,-2,1,3)]", ".transition-timing\\:\\[cubic-bezier\\(0\\,-2\\,1\\,3\\)\\]{transition-timing-function:cubic-bezier(0,-2,1,3);}");
   assertMatched("transition-timing:[steps(2,)]", []);
   assertMatched("transition-timing:[steps(2,calc(1))]", []);

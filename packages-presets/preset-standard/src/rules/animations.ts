@@ -11,7 +11,7 @@ import type { Theme } from "../types";
  * a `theme.animation` keyframes entry into the full `animation` shorthand (duration /
  * timing / count from the theme), and emits the matching `@keyframes` ON DEMAND (only
  * for names actually used). `animation:[…]` / `$var` are the
- * raw shorthand escape hatch (verbatim, no theme expansion / @keyframes — bring your own keyframes).
+ * raw shorthand escape hatch (no theme expansion / @keyframes — bring your own keyframes).
  * Duration/delay use the time handler; timing-function shares the `--timing-*` theme easings with
  * transitions.
  */
@@ -150,7 +150,7 @@ const animationShorthandRule: Rule<Theme> = [
   /^animation:(.+)$/,
   ([, v], { symbols, theme }: RuleContext<Theme>): CSSValueInput[] | CSSObject | undefined => {
     if (v === "none") return { animation: "none" };
-    // `[…]` / `$var` / CSS-wide keyword → raw shorthand, verbatim (no theme expansion, no @keyframes).
+    // `[…]` / `$var` / CSS-wide keyword → raw shorthand (no theme expansion, no @keyframes).
     const raw = h.bracket.cssvar.global(v);
     if (raw != null) return { animation: raw };
     // bare → theme keyframe name → shorthand + on-demand @keyframes.
@@ -166,7 +166,7 @@ export const animations: Rule<Theme>[] = [
   animationShorthandRule,
   // animation:<name> — named theme animation → full shorthand (duration/timing/count from the theme)
   // + on-demand @keyframes (emitted only for names used). `animation:none`
-  // resets. `animation:[…]` / `animation:$var` are the raw shorthand escape hatch — verbatim, no theme
+  // resets. `animation:[…]` / `animation:$var` are the raw shorthand escape hatch — no theme
   // expansion or @keyframes (you supply timing & keyframes yourself) — consistent with `[…]` elsewhere.
   // Keep shorthand constituents after `animation:` in generated CSS so they
   // remain effective when authors compose a preset with explicit longhands.

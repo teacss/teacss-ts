@@ -90,7 +90,10 @@ support may advance without failing the gate, but accepted values must produce
 the specified constant output. Two-stop controls and malformed values remain
 mandatory assertions; see the [easing investigation](../knowledge/linear-easing-single-stop.md).
 It also covers `steps()` boundaries, all positions, Bézier overshoot, escapes,
-comments and substitutions. Calculated range/type support gaps are observations;
+comments and substitutions. Calculated Bézier x regression cases compare generated
+output with independent, spec-equivalent literal curves and sample both timing
+properties in every output mode; helper tests also check repeated optimizer passes.
+The original native support probes remain separate. Calculated range/type support gaps are observations;
 the known Firefox count-clamping failures are logged and saved explicitly as
 `knownDiscrepancies`, with actual and expected samples. See the
 [steps/Bézier audit](../knowledge/steps-and-cubic-bezier-easing.md).

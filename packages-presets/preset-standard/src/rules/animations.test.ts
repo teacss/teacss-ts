@@ -280,7 +280,7 @@ describe("animation-timing-function (animation-timing)", () => {
   assertRule("animation-timing:[steps(calc(0))]", ".animation-timing\\:\\[steps\\(calc\\(0\\)\\)\\]{animation-timing-function:steps(calc(0));}");
   assertRule("animation-timing:[steps(calc(1),jump-none)]", ".animation-timing\\:\\[steps\\(calc\\(1\\)\\,jump-none\\)\\]{animation-timing-function:steps(calc(1),jump-none);}");
   assertRule("animation-timing:[steps(calc(2px_/_1px))]", ".animation-timing\\:\\[steps\\(calc\\(2px_\\/_1px\\)\\)\\]{animation-timing-function:steps(calc(2px / 1px));}");
-  assertRule("animation-timing:[cubic-bezier(calc(-1),0,calc(2),1)]", ".animation-timing\\:\\[cubic-bezier\\(calc\\(-1\\)\\,0\\,calc\\(2\\)\\,1\\)\\]{animation-timing-function:cubic-bezier(calc(-1),0,calc(2),1);}");
+  assertRule("animation-timing:[cubic-bezier(calc(-1),0,calc(2),1)]", ".animation-timing\\:\\[cubic-bezier\\(calc\\(-1\\)\\,0\\,calc\\(2\\)\\,1\\)\\]{animation-timing-function:cubic-bezier(clamp(0,calc(-1),1),0,clamp(0,calc(2),1),1);}");
   assertRule("animation-timing:[cubic-bezier(0,-2,1,3)]", ".animation-timing\\:\\[cubic-bezier\\(0\\,-2\\,1\\,3\\)\\]{animation-timing-function:cubic-bezier(0,-2,1,3);}");
   assertMatched("animation-timing:[steps(2,)]", []);
   assertMatched("animation-timing:[steps(2,calc(1))]", []);

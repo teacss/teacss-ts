@@ -339,6 +339,11 @@ compiled classes. Kept unknown classes are escaped back into the original JS quo
   utilities override these defaults. Gate decorative motion with `@motion-safe`
   or stop it with `animation:none@motion-reduce`.
 - Bare background/mask sizes cannot be negative.
+- Calculated Bézier x coordinates emit `clamp(0,<math>,1)` in animation/transition
+  timing, shorthand and keyframe declarations. This preserves their implicit CSS
+  range through Lightning CSS optimization. Literal x, y overshoot and raw
+  custom-property values are unchanged; valid syntax remains independent of
+  browser support.
 - Border-spacing axis variables do not inherit into nested tables.
 - Gradient properties are registered on demand, retaining shared fallbacks
   and neutral additive-mask layers without registering unrelated families.

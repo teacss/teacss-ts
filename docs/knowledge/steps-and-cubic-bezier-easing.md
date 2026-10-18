@@ -1,7 +1,7 @@
 # Steps and cubic Bézier easing
 
-TeaCSS validates easing syntax independently of browser support and preserves the
-authored declaration. This audit extends the [single-stop linear investigation](linear-easing-single-stop.md).
+TeaCSS validates easing syntax independently of browser support and preserves
+easing semantics through optimization. This audit extends the [single-stop linear investigation](linear-easing-single-stop.md).
 The sources and Playwright 1.63.0 engines below were inspected on 2026-10-18.
 
 ## Intended behavior
@@ -68,7 +68,8 @@ escaped function names, comments at argument boundaries, and substitutions in
 step-position / complete Bézier-argument positions. Function recognition now
 uses the shared complete-function parser. Boundary trivia is removed only for
 validation, without joining tokens or manufacturing spaces in calculations.
-The emitted CSS keeps the authored spelling and comments. The shared substitution
+Except for the calculated Bézier x guards described below, emitted CSS keeps
+the authored spelling and comments. The shared substitution
 validator also rejects top-level `;` and `!` in fallback values, while preserving
 those characters inside strings, comments and nested blocks.
 
@@ -89,21 +90,22 @@ The two known Firefox count failures are explicitly reported as
 all other supported output is asserted. Corrected Firefox behavior clears those
 entries automatically. `bun run verify` covers helper and generator tests.
 
-The final full verification passed: 12,552 tests across 454 files. The complete
-four-mode easing probe ran in all three engines: Chromium had 1,736 passing
-assertions; Firefox had 1,720 plus the two reported count discrepancies per mode;
-WebKit had four failures among 1,744 assertions, all from the optimizer defect
-below (two properties in each optimized mode). Theme and spacing browser checks
-passed in all three engines. The browser command intentionally remains red.
+The complete four-mode regression probe now passes in all three engines:
+Chromium has 1,888 assertions, Firefox has 1,872 plus the two reported count
+discrepancies per mode, and WebKit has 1,904. The full `bun run check:browser`
+gate also passes theme, spacing and Official checks in all three engines.
 
-## Remaining limits
+## Lightning CSS optimization correction
 
-The browser gate currently fails on an optimizer defect: Lightning CSS 1.33.0
+Lightning CSS 1.33.0
 rewrites `cubic-bezier(calc(-1),0,calc(2),1)` to
 `cubic-bezier(-1,0,2,1)`. WebKit accepts the original and rejects the optimized
-form, falling back to `ease`. The generated-versus-native assertion remains a
-failure for optimized output; it is not included among the tolerated browser
-observations. A minimal reproduction is:
+form, falling back to `ease`. This happens even with `minify: false`.
+Its [easing parser](https://github.com/parcel-bundler/lightningcss/blob/v1.33.0/src/values/easing.rs)
+reads each coordinate as a
+[CSS number](https://github.com/parcel-bundler/lightningcss/blob/v1.33.0/src/values/number.rs),
+eagerly folding calculations without retaining the x range or the distinction
+between a literal and a calculated result. A minimal upstream reproduction is:
 
 ```js
 import { transform } from "lightningcss";
@@ -114,9 +116,36 @@ console.log(transform({
 }).code.toString());
 ```
 
-The browser differences above also remain unresolved upstream. No browser shim or
-fallback rewrite is emitted. Choose literal in-range values for current
-interoperability.
+Standard now makes the implicit range explicit: a mathematical x argument emits
+`clamp(0,<original math>,1)`. Lightning CSS folds the example to the valid,
+equivalent `cubic-bezier(0,0,1,1)`. A second optimizer pass preserves that result,
+so build adapters can process generated CSS more than once. No adapter-specific
+optimizer wrapper or dependency patch is required.
+
+The correction applies to the four animation/transition timing and shorthand
+properties, including declarations in generated keyframes. It does not clamp
+literal x coordinates, unrestricted y coordinates, or direct `var()`/`env()`
+token substitutions; doing so could make invalid literals valid. Custom-property
+definitions, strings, URLs, selectors and feature queries remain unchanged.
+Other functions remain opaque, including the query tokens inside
+[`if()`](https://drafts.csswg.org/css-values-5/#if-notation); substitution fallbacks
+can still contain an easing value. Unresolved numerical math stays in CSS for
+runtime evaluation.
+
+The original failing case remains in all four browser modes. Its original syntax
+is still probed independently. Generated output is compared with an independently
+authored, spec-equivalent literal reference, then sampled for both timing
+properties. Added cases cover `min()`/`max()` and a calculated curve with negative
+and greater-than-one output, so clamping y or replacing the curve with `ease`
+cannot pass. Helper tests cover repeated Lightning CSS passes, non-minified
+processing, unresolved math, invalid literals and preservation boundaries.
+
+## Remaining limits
+
+The upstream Lightning CSS defect still affects unrelated authored CSS outside
+Standard's generated declarations. The browser differences above also remain
+unresolved upstream. Choose literal in-range counts and x coordinates when
+authoring CSS that needs current interoperability without Standard's output guard.
 
 The preset-oriented validator still does not implement general pending-token
 substitution, for example `cubic-bezier(0,var(--remaining-points))` when the

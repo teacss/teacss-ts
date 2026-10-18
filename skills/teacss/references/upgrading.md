@@ -15,6 +15,13 @@ numbers in `--points` instead of mixing literal arguments with a variable that
 expands to several arguments. See [composition](composition.md#transitions) for
 browser and numeric-range guidance.
 
+Calculated Bézier x coordinates now emit explicit `clamp(0,<math>,1)` guards in
+animation/transition timing, shorthand and keyframe declarations. This prevents
+Lightning CSS from folding valid calculations into invalid literals that WebKit
+rejects. Existing utilities keep their easing semantics; generated CSS snapshots
+may change. Literal coordinates, y overshoot and custom-property definitions are
+unchanged. See [composition](composition.md#transitions).
+
 ## From 0.8.1
 
 The `@teacss/astro` integration export is renamed from `teacss` to
