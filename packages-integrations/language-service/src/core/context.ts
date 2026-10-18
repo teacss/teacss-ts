@@ -221,7 +221,9 @@ export class ContextManager {
 
     if (!this.discoveredConfigs.has(dir)) this.log(`🛠 Resolving config for ${dir}`);
 
-    const context = createContext(dir, {}, (result) => {
+    // Tooling stays on the TypeScript engine (v02.9 §1.2): rule objects and
+    // autocomplete data are read directly from the generator config.
+    const context = createContext(dir, { engine: "ts" }, (result) => {
       result.config.details = true;
     });
 
