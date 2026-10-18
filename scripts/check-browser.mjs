@@ -74,7 +74,8 @@ async function run(name, resultKey) {
             assertBrowserReport(assertions, `${engine.name()} ${route} unhovered`);
           }
           if (pageErrors.length) throw new Error(`${engine.name()} ${route}: ${pageErrors.join("; ")}`);
-          result.routes.push({ route, assertions: assertions.count, ...(assertions.observations ? { observations: assertions.observations } : {}) });
+          result.routes.push({ route, assertions: assertions.count, ...(assertions.observations ? { observations: assertions.observations } : {}), ...(assertions.knownDiscrepancies?.length ? { knownDiscrepancies: assertions.knownDiscrepancies } : {}) });
+          if (assertions.knownDiscrepancies?.length) console.warn(`${name}: ${engine.name()} ${route}: ${JSON.stringify(assertions.knownDiscrepancies)}`);
           result.assertions += assertions.count;
         }
         console.log(`${name}: ${result.name} ${result.version}: ${result.routes.length} routes, ${result.assertions} assertions passed`);

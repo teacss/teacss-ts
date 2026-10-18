@@ -30,6 +30,62 @@ describe("CSS time and easing syntax", () => {
     expect(isCssEasingValue("steps(1, jump-none)")).toEqual(false);
   });
 
+  it("decodes complete easing function identifiers without joining tokens", () => {
+    expect(isCssEasingValue(String.raw`st\65ps(2)`)).toEqual(true);
+    expect(isCssEasingValue(String.raw`cubic-b\65zier(0,0,1,1)`)).toEqual(true);
+    expect(isCssEasingValue(String.raw`lin\65 ar(0,1)`)).toEqual(true);
+    expect(isCssEasingValue(String.raw`st\65/**/ps(2)`)).toEqual(false);
+    expect(isCssEasingValue("steps (2)")).toEqual(false);
+    expect(isCssEasingValue("steps(2)junk()")).toEqual(false);
+    expect(isCssEasingValue("cubic-bezier(0,0,1,1))")).toEqual(false);
+  });
+
+  it("allows comments around easing arguments without merging numeric tokens", () => {
+    expect(isCssEasingValue("steps(2/**/,/**/start)")).toEqual(true);
+    expect(isCssEasingValue("cubic-bezier(/**/0,0/**/,1,1)")).toEqual(true);
+    expect(isCssEasingValue("steps(1/**/0)")).toEqual(false);
+    expect(isCssEasingValue("steps(2\u00a0/**/)")).toEqual(false);
+    expect(isCssEasingValue("cubic-bezier(0\u00a0/**/,0,1,1)")).toEqual(false);
+    expect(isCssEasingValue("steps(2,jump-/**/none)")).toEqual(false);
+    expect(isCssEasingValue("cubic-bezier(0/**/.5,0,1,1)")).toEqual(false);
+  });
+
+  it("defers variable step positions and complete argument lists", () => {
+    expect(isCssEasingValue("steps(2,var(--position))")).toEqual(true);
+    expect(isCssEasingValue("steps(1,var(--position))")).toEqual(true);
+    expect(isCssEasingValue("steps(var(--arguments))")).toEqual(true);
+    expect(isCssEasingValue("cubic-bezier(var(--points))")).toEqual(true);
+    expect(isCssEasingValue("cubic-bezier(env(curve))")).toEqual(true);
+    expect(isCssEasingValue("steps(2,var(position))")).toEqual(false);
+    expect(isCssEasingValue("cubic-bezier(var(points))")).toEqual(false);
+    expect(isCssEasingValue("cubic-bezier(var(--points,;))")).toEqual(false);
+    expect(isCssEasingValue("cubic-bezier(var(--points,!important))")).toEqual(false);
+    expect(isCssEasingValue("steps(2,var(--position,;))")).toEqual(false);
+    expect(isCssEasingValue("steps(2,env(position,!))")).toEqual(false);
+    expect(isCssEasingValue('cubic-bezier(var(--points,";!"))')).toEqual(true);
+    expect(isCssEasingValue("cubic-bezier(var(--points,/*;!*/0,0,1,1))")).toEqual(true);
+    expect(isCssEasingValue("steps(0,var(--position))")).toEqual(false);
+  });
+
+  it("keeps numeric function rounding and clamping separate from literal ranges", () => {
+    expect(isCssEasingValue("steps(calc(0))")).toEqual(true);
+    expect(isCssEasingValue("steps(calc(-2))")).toEqual(true);
+    expect(isCssEasingValue("steps(calc(1),jump-none)")).toEqual(true);
+    expect(isCssEasingValue("steps(calc(2px / 1px))")).toEqual(true);
+    expect(isCssEasingValue("cubic-bezier(calc(-1),0,calc(2),1)")).toEqual(true);
+    expect(isCssEasingValue("cubic-bezier(calc(1px / 1px),0,1,1)")).toEqual(true);
+    expect(isCssEasingValue("cubic-bezier(0,-2,1,3)")).toEqual(true);
+    expect(isCssEasingValue("cubic-bezier(-0.1,0,1,1)")).toEqual(false);
+    expect(isCssEasingValue("cubic-bezier(0,0,1.1,1)")).toEqual(false);
+    expect(isCssEasingValue("cubic-bezier(0%,0,1,1)")).toEqual(false);
+    expect(isCssEasingValue("cubic-bezier(0,0,1)")).toEqual(false);
+    expect(isCssEasingValue("cubic-bezier(0,0,1,1,)")).toEqual(false);
+    expect(isCssEasingValue("steps(calc(2%))")).toEqual(false);
+    expect(isCssEasingValue("steps(calc(2px))")).toEqual(false);
+    expect(isCssEasingValue("steps(2,calc(1))")).toEqual(false);
+    expect(isCssEasingValue("steps(2,)")).toEqual(false);
+  });
+
   it("accepts linear stop percentages before or after their output number", () => {
     expect(isCssEasingValue("linear(0% 0, 100% 1)")).toEqual(true);
     expect(isCssEasingValue("linear(0% 50% 0, 100% 1)")).toEqual(true);

@@ -2,6 +2,7 @@
 
 从当前实现提炼的可复用规律与研究方向；批准的未来契约放在 [specs](../specs/index.md)。
 
+- [Steps and cubic Bézier easing](steps-and-cubic-bezier-easing.md): literal validation, calculated ranges, parser fixes, and browser conformance gaps.
 - [Single-stop linear easing](linear-easing-single-stop.md): specification versions, three-engine observations, and TeaCSS's validation contract.
 
 - [Classes：覆盖规则与性能设计](classes-coverage-principles.md)：当前边界、顺序与覆盖规律、

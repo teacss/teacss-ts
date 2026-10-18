@@ -3,6 +3,18 @@
 Check the installed version in the lockfile, then apply every section from
 that version forward. Removed names have no aliases.
 
+## Easing validation corrections
+
+Animation and transition timing brackets now accept escaped CSS function names,
+comments around arguments, variable step positions and complete variable Bézier
+argument lists. Malformed variable fallbacks with a top-level `;` or `!` are
+rejected. Existing valid utilities need no changes. A previously unmatched
+utility using these forms now emits CSS; confirm the intended animation after
+upgrading. Use `transition-timing:[cubic-bezier(var(--points))]` with all four
+numbers in `--points` instead of mixing literal arguments with a variable that
+expands to several arguments. See [composition](composition.md#transitions) for
+browser and numeric-range guidance.
+
 ## From 0.8.1
 
 The `@teacss/astro` integration export is renamed from `teacss` to

@@ -89,6 +89,11 @@ assignment and generated declarations, and sampled Web Animations output. Draft
 support may advance without failing the gate, but accepted values must produce
 the specified constant output. Two-stop controls and malformed values remain
 mandatory assertions; see the [easing investigation](../knowledge/linear-easing-single-stop.md).
+It also covers `steps()` boundaries, all positions, Bézier overshoot, escapes,
+comments and substitutions. Calculated range/type support gaps are observations;
+the known Firefox count-clamping failures are logged and saved explicitly as
+`knownDiscrepancies`, with actual and expected samples. See the
+[steps/Bézier audit](../knowledge/steps-and-cubic-bezier-easing.md).
 
 The same command also runs `check-official-browser.mjs`, reusing
 `fragments-browser.ts`, `popover-browser.ts`, `tabs-browser.ts`,

@@ -1,6 +1,7 @@
 import { cssNumberRe, cssPercentageRe, inferNumericFunction } from "./css-numeric-syntax";
+import { isCssVariableSubstitutionValue } from "./css-substitution-syntax";
 import { splitTopLevelCommas, splitTopLevelWhitespace } from "./css-syntax";
-import { normalizedCssIdentifier } from "./css-value-tokenizer";
+import { normalizedCssIdentifier, parseCompleteFunction } from "./css-value-tokenizer";
 
 const cssEasingKeywords = new Set(["linear", "ease", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end"]);
 
@@ -22,16 +23,22 @@ function isCssPercentageValue(value: string): boolean {
   return type === "percentage" || type === "unknown";
 }
 
-// CSS function names and keywords are ASCII case-insensitive.
+// Only discard trivia at argument boundaries: comments must not join tokens
+// (1/**/0 is not 10), or supply whitespace required by calc() operators.
+function trimEasingTrivia(value: string): string {
+  return value.replace(/^(?:[ \t\n\r\f]|\/\*(?:[^*]|\*(?!\/))*\*\/)+|(?:[ \t\n\r\f]|\/\*(?:[^*]|\*(?!\/))*\*\/)+$/g, "");
+}
+
 function easingFunctionArguments(value: string, name: string): string | undefined {
-  const prefix = `${name}(`;
-  return value.slice(0, prefix.length).toLowerCase() === prefix && value.endsWith(")") ? value.slice(prefix.length, -1) : undefined;
+  const call = parseCompleteFunction(value);
+  return call?.name === name ? call.args : undefined;
 }
 
 function isCubicBezier(value: string): boolean {
   const args = easingFunctionArguments(value, "cubic-bezier");
   if (args == null) return false;
-  const components = splitTopLevelCommas(args);
+  const components = splitTopLevelCommas(args).map(trimEasingTrivia);
+  if (components.length === 1 && isCssVariableSubstitutionValue(components[0])) return true;
   if (components.length !== 4 || components.some((component) => !isCssNumberValue(component))) return false;
   return [components[0], components[2]].every((component) => !cssNumberRe.test(component) || (Number(component) >= 0 && Number(component) <= 1));
 }
@@ -39,13 +46,15 @@ function isCubicBezier(value: string): boolean {
 function isSteps(value: string): boolean {
   const args = easingFunctionArguments(value, "steps");
   if (args == null) return false;
-  const components = splitTopLevelCommas(args);
+  const components = splitTopLevelCommas(args).map(trimEasingTrivia);
   if (components.length < 1 || components.length > 2) return false;
   const count = components[0];
   const position = normalizedCssIdentifier(components[1] ?? "end");
   const positions = new Set(["jump-start", "jump-end", "jump-none", "jump-both", "start", "end"]);
-  if (!positions.has(position)) return false;
+  if (!positions.has(position) && !isCssVariableSubstitutionValue(components[1] ?? "")) return false;
   if (cssNumberRe.test(count)) return /^[+-]?\d+$/.test(count) && Number(count) >= (position === "jump-none" ? 2 : 1);
+  // Numeric functions round/clamp in their CSS context, unlike literals.
+  // https://drafts.csswg.org/css-values-4/#numeric-functions
   const type = inferNumericFunction(count, new Set());
   return type === "number" || type === "unknown";
 }
@@ -68,6 +77,6 @@ function isLinear(value: string): boolean {
 }
 
 export function isCssEasingValue(value: string): boolean {
-  const items = splitTopLevelCommas(value);
+  const items = splitTopLevelCommas(value).map(trimEasingTrivia);
   return items.length > 0 && items.every((item) => cssEasingKeywords.has(normalizedCssIdentifier(item)) || isCubicBezier(item) || isSteps(item) || isLinear(item) || inferNumericFunction(item, new Set()) === "unknown");
 }

@@ -123,6 +123,16 @@ reject the single-stop value. Use `animation-timing:[linear(0,0)]` or
 The `linear` keyword produces 0→1 progress and is not equivalent. TeaCSS emits
 the authored easing without a browser fallback or rewrite.
 
+Literal `steps()` counts must be positive integer tokens (at least two for `jump-none`).
+`cubic-bezier()` takes four numbers; only the first and third are restricted to
+`[0,1]`. Calculations can round or clamp in CSS, so acceptance does not guarantee
+browser support. Escaped function names, comments around arguments,
+`animation-timing:[steps(2,var(--position))]`, and
+`transition-timing:[cubic-bezier(var(--points))]` are supported. Define `--points`
+as all four comma-separated numbers; partial argument-list expansion is not
+supported. For consistent output across browsers, prefer literal in-range counts
+and x coordinates. Y coordinates may overshoot.
+
 ## Directional marks
 
 Use an icon preset, inline SVG, or an application `@shortcut`. Standard has no

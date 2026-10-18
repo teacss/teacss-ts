@@ -16,6 +16,11 @@ interface EasingCase {
   value: string;
   support: "required" | "draft" | "invalid";
   samples?: number[];
+  times?: number[];
+  variables?: Record<string, string>;
+  // Firefox 155 parses these counts but fails to clamp them. Keep the
+  // spec expectation in observations; do not pin its incorrect output.
+  firefoxUnclampedCount?: boolean;
 }
 const easings: EasingCase[] = [
   { value: "linear", support: "required", samples: [0, 0.25, 0.5, 1] },
@@ -29,12 +34,55 @@ const easings: EasingCase[] = [
   { value: "linear()", support: "invalid" },
   { value: "linear(0,)", support: "invalid" },
   { value: "linear(0%)", support: "invalid" },
+  { value: "steps(2)", support: "required", samples: [0, 0, 0.5, 1] },
+  { value: "steps(2,start)", support: "required", samples: [0.5, 0.5, 1, 1] },
+  { value: "steps(2,end)", support: "required", samples: [0, 0, 0.5, 1] },
+  { value: "steps(2,jump-start)", support: "required", samples: [0.5, 0.5, 1, 1] },
+  { value: "steps(2,jump-end)", support: "required", samples: [0, 0, 0.5, 1] },
+  { value: "steps(2,jump-none)", support: "required", samples: [0, 0, 1, 1] },
+  { value: "steps(2,jump-both)", support: "required", samples: [1 / 3, 1 / 3, 2 / 3, 1] },
+  { value: "steps(4)", support: "required", times: [0, 249, 250, 251, 999, 1000], samples: [0, 0, 0.25, 0.25, 0.75, 1] },
+  { value: String.raw`st\65ps(2)`, support: "required", samples: [0, 0, 0.5, 1] },
+  { value: "steps(2/**/,/**/start)", support: "required", samples: [0.5, 0.5, 1, 1] },
+  { value: "steps(2,var(--position))", support: "required", variables: { "--position": "jump-none" }, samples: [0, 0, 1, 1] },
+  { value: "steps(var(--arguments))", support: "required", variables: { "--arguments": "2,start" }, samples: [0.5, 0.5, 1, 1] },
+  { value: "steps(calc(1.5))", support: "required", samples: [0, 0, 0.5, 1] },
+  { value: "steps(calc(0))", support: "required", samples: [0, 0, 0, 1], firefoxUnclampedCount: true },
+  { value: "steps(calc(-2))", support: "required", samples: [0, 0, 0, 1], firefoxUnclampedCount: true },
+  { value: "steps(calc(1),jump-none)", support: "draft", samples: [0, 0, 1, 1] },
+  { value: "steps(calc(2px / 1px))", support: "draft", samples: [0, 0, 0.5, 1] },
+  { value: "cubic-bezier(0,0,1,1)", support: "required", samples: [0, 0.25, 0.5, 1] },
+  { value: String.raw`cubic-b\65zier(0,0,1,1)`, support: "required", samples: [0, 0.25, 0.5, 1] },
+  { value: "cubic-bezier(0/**/,0,1,1)", support: "required", samples: [0, 0.25, 0.5, 1] },
+  { value: "cubic-bezier(var(--points))", support: "required", variables: { "--points": "0,0,1,1" }, samples: [0, 0.25, 0.5, 1] },
+  // x(t) = t³; t = 0, .25, .5, .75, 1 gives exact input/output pairs.
+  { value: "cubic-bezier(0,-2,0,3)", support: "required", times: [0, 15.625, 125, 421.875, 1000], samples: [0, -0.40625, 0.5, 1.40625, 1] },
+  { value: "cubic-bezier(calc(-1),0,calc(2),1)", support: "draft", samples: [0, 0.25, 0.5, 1] },
+  { value: "cubic-bezier(calc(0px / 1px),0,1,1)", support: "draft", samples: [0, 0.25, 0.5, 1] },
+  { value: "steps(1.0)", support: "invalid" },
+  { value: "steps(1e0)", support: "invalid" },
+  { value: "steps(0)", support: "invalid" },
+  { value: "steps(1,jump-none)", support: "invalid" },
+  { value: "steps(2,)", support: "invalid" },
+  { value: "steps(2,var(--position,!))", support: "invalid" },
+  { value: "cubic-bezier(var(--points,;))", support: "invalid" },
+  { value: "steps(calc(2%))", support: "invalid" },
+  { value: "steps(2,calc(1))", support: "invalid" },
+  { value: "steps(1/**/0)", support: "invalid" },
+  { value: String.raw`st\65/**/ps(2)`, support: "invalid" },
+  { value: "cubic-bezier(-0.1,0,1,1)", support: "invalid" },
+  { value: "cubic-bezier(0,0,1.1,1)", support: "invalid" },
+  { value: "cubic-bezier(0%,0,1,1)", support: "invalid" },
+  { value: "cubic-bezier(0,0,1)", support: "invalid" },
+  { value: "cubic-bezier(0,0,1,1,)", support: "invalid" },
 ];
 const easingTokens = (value: string) => ["animation", "transition"].map((prefix) => `${prefix}-timing:[${value.replaceAll(" ", "_")}]`);
 
 function checkRegressions(rejected: boolean, easingCases: EasingCase[]) {
   const results: { name: string; passed: boolean; actual: unknown; expected: unknown }[] = [];
   const check = (name: string, actual: unknown, expected: unknown) => results.push({ name, passed: actual === expected, actual, expected });
+  // Lightning CSS shortens jump-start to start; both are specified aliases.
+  const canonicalEasing = (value: string) => value.replaceAll(", jump-start)", ", start)").replaceAll(", jump-end)", ")");
   const style = (id: string, pseudo?: string) => getComputedStyle(document.getElementById(id)!, pseudo);
   check("important string beats ordinary content", style("important", "::before").content, '"!important"');
   check("reserved container name rejected", rejected, true);
@@ -46,9 +94,14 @@ function checkRegressions(rejected: boolean, easingCases: EasingCase[]) {
     check(`animation ${index} keeps underlying transform`, new DOMMatrixReadOnly(style(`animation-${index}`).transform).m41, 40);
   }
   const observations: Record<string, unknown>[] = [];
+  const knownDiscrepancies: Record<string, unknown>[] = [];
   for (const [index, entry] of easingCases.entries()) {
     const authored = document.createElement("div");
     document.body.append(authored);
+    for (const [name, value] of Object.entries(entry.variables ?? {})) {
+      authored.style.setProperty(name, value);
+      document.getElementById(`easing-${index}`)!.style.setProperty(name, value);
+    }
     const support: boolean[] = [];
     const computed: string[] = [];
     for (const property of ["animation-timing-function", "transition-timing-function"]) {
@@ -63,18 +116,31 @@ function checkRegressions(rejected: boolean, easingCases: EasingCase[]) {
       if (!supported) authored.style.removeProperty(property);
       const generatedValue = style(`easing-${index}`).getPropertyValue(property);
       computed.push(generatedValue);
-      check(`${entry.value} generated ${property}`, generatedValue, getComputedStyle(authored).getPropertyValue(property));
+      check(`${entry.value} generated ${property}`, canonicalEasing(generatedValue), canonicalEasing(getComputedStyle(authored).getPropertyValue(property)));
     }
     check(`${entry.value} animation and transition support agree`, support[0], support[1]);
     let errorName: string | undefined;
     let samples: number[] | undefined;
     let animation: Animation | undefined;
     try {
-      animation = authored.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1000, fill: "both", easing: entry.value });
+      // Web Animations does not resolve var(); CSS does. Sample its resolved
+      // value for substitution cases and test the authored form separately.
+      if (entry.variables) {
+        let variableError: string | undefined;
+        try {
+          const unresolved = authored.animate([], { easing: entry.value });
+          unresolved.cancel();
+        } catch (error) {
+          variableError = error instanceof Error ? error.name : String(error);
+        }
+        check(`${entry.value} unresolved Web Animations easing`, variableError, "TypeError");
+      }
+      const easing = entry.variables ? getComputedStyle(authored).animationTimingFunction : entry.value;
+      animation = authored.animate([{ transform: "translateX(0px)" }, { transform: "translateX(100px)" }], { duration: 1000, fill: "both", easing });
       animation.pause();
-      samples = [0, 250, 500, 1000].map((time) => {
+      samples = (entry.times ?? [0, 250, 500, 1000]).map((time) => {
         animation!.currentTime = time;
-        return Number(getComputedStyle(authored).opacity);
+        return new DOMMatrixReadOnly(getComputedStyle(authored).transform).m41 / 100;
       });
     } catch (error) {
       errorName = error instanceof Error ? error.name : String(error);
@@ -83,12 +149,19 @@ function checkRegressions(rejected: boolean, easingCases: EasingCase[]) {
       authored.remove();
     }
     check(`${entry.value} Web Animations acceptance agrees with CSS`, errorName, support[0] ? undefined : "TypeError");
-    if (support[0]) check(`${entry.value} sampled output`, JSON.stringify(samples), JSON.stringify(entry.samples));
+    // Matrix serialization differs in precision between engines. The tolerance
+    // is 0.001px on the 100px animation and still detects clamping/step errors.
+    const conforms = samples != null && samples.length === entry.samples?.length && samples.every((sample, index) => Math.abs(sample - entry.samples![index]) < 0.00001);
+    if (support[0]) {
+      if (entry.firefoxUnclampedCount && navigator.userAgent.includes("Firefox/") && !conforms) {
+        knownDiscrepancies.push({ value: entry.value, issue: "Firefox does not clamp calculated step count", samples, expected: entry.samples });
+      } else check(`${entry.value} sampled output`, conforms, true);
+    }
     // Record current support without treating a future implementation of the
-    // draft as a regression. Its constant-output semantics must still pass.
-    observations.push({ value: entry.value, support, computed, samples, errorName });
+    // draft as a regression. Its specified output must still pass.
+    observations.push({ value: entry.value, support, computed, samples, expectedSamples: entry.samples, conforms: support[0] ? conforms : undefined, errorName });
   }
-  const report = { passed: results.every((result) => result.passed), count: results.length, results, observations };
+  const report = { passed: results.every((result) => result.passed), count: results.length, results, observations, knownDiscrepancies };
   (window as typeof window & { regressionResult: unknown }).regressionResult = report;
   document.getElementById("results")!.textContent = JSON.stringify(report, null, 2);
 }

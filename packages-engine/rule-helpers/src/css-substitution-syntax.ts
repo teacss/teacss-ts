@@ -1,5 +1,5 @@
 import { consumeCssEscape, consumeCssIdentifier, decodeCssIdentifier, isCssIdentifier } from "./css-identifier";
-import { splitTopLevelCommas, splitTopLevelDelimiter, splitTopLevelWhitespace } from "./css-syntax";
+import { hasTopLevelDelimiter, splitTopLevelCommas, splitTopLevelDelimiter, splitTopLevelWhitespace } from "./css-syntax";
 import { isCssCustomIdentifier, isCssDashedIdentifier, normalizedCssIdentifier, parseCompleteFunction } from "./css-value-tokenizer";
 
 /** True when a complete value is a syntactically valid unresolved var() or env() substitution. */
@@ -136,7 +136,9 @@ function isValidSubstitutionHead(name: string, head: string): boolean {
 }
 
 export function isValidSubstitutionFunction(name: string, args: string): boolean {
-  return isValidSubstitutionHead(name, splitTopLevelCommas(args)[0] ?? "");
+  // A fallback is a declaration-value, which excludes top-level ; and !.
+  // Delimiters inside strings, comments and nested blocks remain untouched.
+  return !hasTopLevelDelimiter(args, ";") && !hasTopLevelDelimiter(args, "!") && isValidSubstitutionHead(name, splitTopLevelCommas(args)[0] ?? "");
 }
 
 export function isValidAttrFunctionArgs(args: string): boolean {

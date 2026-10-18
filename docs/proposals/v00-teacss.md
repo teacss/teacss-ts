@@ -264,6 +264,11 @@ and the private merge policy. Accepted prefixes/values are documented in the
   draft grammar and emits them unchanged. Acceptance does not establish browser
   support. Use `linear(0,0)` for interoperable constant zero output; `linear`
   means 0→1 progress. See the [specification and browser evidence](../knowledge/linear-easing-single-stop.md).
+- `steps()` and `cubic-bezier()` validate literal counts, numeric types and x
+  ranges; correctly typed calculations retain CSS rounding/clamping semantics.
+  Escaped function identifiers, argument-boundary comments, variable step
+  positions and complete variable argument lists are accepted without rewriting.
+  See [validation and browser limits](../knowledge/steps-and-cubic-bezier-easing.md).
 
 See the [Standard reference](../../packages-presets/preset-standard/README.md)
 for property composition, reset and scale details.
