@@ -159,7 +159,7 @@ numeric validator.
 | Vite custom generated preflights | Guarded before Vite processing and final optimization |
 | Vite PostCSS imports/output with Lightning CSS minification | Guarded after PostCSS, preserving the input seen by user plugins |
 | Rsbuild adapter optimization and native CSS loader/minifier | Guarded before parsing, including imported CSS, CSS Modules and PostCSS output |
-| Vite native Lightning CSS bundled `.css` imports | Source-backed timing repair before native minification; includes nested imports and module compositions |
+| Vite native Lightning CSS entries and imports, including compiled Sass and Less | Captured-source timing repair before native minification; includes nested imports and module compositions |
 | Bun native build | The audited minified and non-minified output preserves calculations |
 | CLI and TeaCSS PostCSS adapter | No direct Lightning CSS call; a separately configured downstream optimizer remains its owner's responsibility |
 
@@ -167,54 +167,97 @@ Vite 8.3.2's
 [`compileLightningCSS`](https://github.com/vitejs/vite/blob/v8.3.2/packages/vite/src/node/plugins/css.ts)
 uses `bundleAsync` with its own filesystem reader for imported stylesheets.
 Those reads bypass Vite plugin transforms. Lightning CSS eagerly folds the
-calculation before its [visitor hooks](https://lightningcss.dev/transforms.html)
+calculation before its [AST visitors](https://lightningcss.dev/transforms.html)
 run. The folded value alone cannot distinguish a valid calculation from an
 invalid literal, but the stylesheet and rule visitors retain original filenames
 and rule locations.
 
-TeaCSS uses that source evidence for imported `.css` files. It parses the
-original source and the same source with explicit math guards, compares their
+TeaCSS captures the exact CSS returned by the native resolver, including compiled
+Sass and Less. It parses that source and the same source with explicit math guards,
+compares their
 timing declarations, and applies only matching differences at the corresponding
 source rule. A literal and calculation that fold to identical numbers remain
 distinct by their declaration position. Unrelated declarations are not returned
 through Lightning CSS's AST serializer. This avoids its separate serialization
-failure for ordinary variable ASTs. The root stylesheet uses the existing source
-guard; rereading its file would not prove what earlier Vite plugins transformed.
-Per-bundle evidence is rebuilt when files change.
+failure for ordinary variable ASTs. Captured root input also proves what earlier
+plugins or preprocessors produced; rereading its file would not. Evidence is
+scoped to each bundle and rebuilt when files change.
 
 Native bundling still owns CSS Modules identities and `composes`, relative asset
 URLs, conditional imports and source maps. Tests compare module CSS and JavaScript
 with an unmodified native build using equivalent literal curves. Visitor
 composition preserves user transforms, including deliberate timing replacements.
-No source files, dependencies or host import resolvers are patched.
+The per-call resolver wrapper delegates reads and resolution to Vite and returns
+source text unchanged. No source files, dependency modules or global state are
+patched.
 
 The original native import regressions remain ordinary assertions, with both
 minified and non-minified output required to preserve the correct curves.
-`node scripts/check-authored-easing-browser.mjs` builds eight Vite/Rsbuild paths
+`node scripts/check-authored-easing-browser.mjs` builds sixteen Vite/Rsbuild paths
 and checks 21 assertions per path in Chromium, Firefox and WebKit. It samples
 transforms against independently calculated Bézier values, including negative
 and greater-than-one y output, identity curves and invalid literal controls.
 Rsbuild also has a real-build fixture for a representative cloned preprocessor
-rule in both plugin orders, including imported children; Sass/Less themselves
-are not installed in this workspace. Every path and engine runs even when an
-earlier assertion fails. The report is
+rule in both plugin orders, including imported children. Every path and engine
+runs even when an earlier assertion fails. The report is
 `.cache/browser-checks/authored-easing-report.json`; any failed assertion makes
 the command exit nonzero. It is part of `bun run check:browser`.
 
-The final browser run on 2026-10-18 passed all 168 authored assertions in each
-engine: Chromium 153.0.8010.12, Firefox 155.0 and WebKit 26.6. All eight build
-paths passed 21/21 each, including native Vite imports with minification on and
-off. Existing Standard and Official suites also passed; the known Firefox step
-count discrepancies remain separately reported observations.
+The final browser run on 2026-10-19 passed all 336 authored assertions in each
+engine: Chromium 153.0.8010.12, Firefox 155.0 and WebKit 26.6. All sixteen build
+paths passed 21/21 each, including direct and imported Sass and Less with
+minification on and off. Existing Standard and Official suites also passed;
+the known Firefox step-count discrepancies remain separately reported observations.
+
+## Native Sass and Less boundary (2026-10-19)
+
+Real compiler regressions use Sass 1.105.2 and Less 4.9.1 with Vite 8.3.2
+and Lightning CSS 1.33.0. Sass interpolation and Less escaped strings emit
+`cubic-bezier(calc(-1),-2,calc(-1),3)` as compiled CSS. The expected optimized
+curve is `cubic-bezier(0,-2,0,3)`. Before correction, native parsing folded the
+calculated coordinates to literal `-1`. All three browsers then fell back to
+`ease`. The failing direct/import and minified/unminified regressions remain
+ordinary assertions; out-of-range literal controls must remain invalid.
+
+The missing boundary is available in Lightning CSS's JavaScript wrapper. Its
+visitor factory is invoked as `options.visitor(context)` before the native parse.
+A normal function receives that call's options as `this`, including Vite's final
+resolver. TeaCSS wraps this resolver only for the current call, captures the CSS
+returned by each read and returns it unchanged. This supplies compiled-source
+evidence for roots and imports without recompilation, source edits or a switch
+of transformer. Direct `transform()` calls expose their input bytes at the same
+factory boundary.
+
+AST repair still requires a matching rule location and complete timing-declaration
+sequence. Invalid literals, unrestricted y coordinates and authoritative user
+visitor replacements retain their behavior. User factories receive the original
+native options and dependency context. Their hooks, Sass custom functions and
+importers run once. Concurrent bundles have independent source evidence.
+
+The native source text and maps remain untouched. Tests compare complete source
+maps with unmodified native builds, including Unicode, compressed Sass output
+and later-rule positions. Real builds compare CSS Module names, JavaScript exports
+and asset URLs against equivalent literal curves at the same original filenames.
+Sass dependency tracking and changed compiler output are checked across rebuilds.
+The separate Less postprocessor was removed after the same six Less regressions
+passed through the shared boundary without it; worker selection stays host-owned.
+Sass, Less and the test source-map decoder are development dependencies only.
+
+The factory receiver is verified implementation behavior of Lightning CSS 1.33.0,
+not a documented cross-version API guarantee. The Vite adapter requires this
+source boundary and reports an explicit compatibility error if it disappears,
+instead of emitting incorrect Sass output. Boundary tests exercise that failure
+as well as genuine compiler errors. No module export interception or dependency
+patch is needed.
+
+References: [Lightning CSS's Node wrapper](https://github.com/parcel-bundler/lightningcss/blob/v1.33.0/node/index.js),
+[Vite's CSS pipeline](https://github.com/vitejs/vite/blob/v8.3.2/packages/vite/src/node/plugins/css.ts),
+[Vite preprocessing options](https://vite.dev/config/shared-options#css-preprocessoroptions),
+and [Sass JavaScript options](https://sass-lang.com/documentation/js-api/interfaces/options/).
 
 ## Remaining limits
 
-The source-backed Vite repair applies to plain `.css` imports. Its native
-preprocessor-to-Lightning boundary still lacks a pre-parse hook: source before
-Sass/Less processing does not prove the resulting declaration. Those pipelines
-need an upstream parser correction or the PostCSS transformer followed by
-Lightning CSS minification. The browser differences above also remain unresolved
-upstream. Literal in-range
+The browser differences above remain unresolved upstream. Literal in-range
 counts and x coordinates avoid these particular interoperability gaps; valid
 calculated syntax is not rejected to conceal missing browser support.
 

@@ -31,11 +31,12 @@ When Lightning CSS is configured, calculated Bézier x coordinates are guarded
 before direct CSS/CSS Modules parsing and generated-preflight optimization.
 With the PostCSS transformer, the guard runs after user plugins and imports,
 before Lightning CSS minification. Authored source maps are retained.
-Native Lightning CSS imports of `.css` files use original source locations to
-repair only proven calculated timing values before minification. CSS Modules,
-asset URLs and user visitors retain their native behavior. The native
-preprocessor-to-Lightning boundary still lacks a pre-parse hook; use the PostCSS
-transformer with Lightning CSS minification for that boundary.
+Native Lightning CSS processing captures the exact CSS returned by Vite's
+resolver, including compiled Sass and Less in entries and imports. Original
+source locations identify proven calculated timing values for repair before
+minification. CSS Modules, assets, source maps and user visitors retain their
+native behavior. Preprocessor hooks run once; compiler options, worker selection
+and import resolution remain Vite-owned. No transformer change is needed.
 See the [easing audit](../../docs/knowledge/steps-and-cubic-bezier-easing.md#authored-css-exposure)
 for coverage and limitations.
 

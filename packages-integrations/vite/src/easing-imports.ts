@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { prepareEasingStylesheet } from "@teacss/directives/internal/easing";
-import { type CustomAtRules, composeVisitors, transform, type Visitor, type VisitorFunction } from "lightningcss";
+import { type BundleAsyncOptions, type CustomAtRules, composeVisitors, type TransformOptions, transform, type Visitor, type VisitorFunction } from "lightningcss";
 import type { LightningCSSOptions } from "vite";
 
 type RuleExitVisitor = Extract<Visitor<CustomAtRules>["RuleExit"], (...args: never[]) => unknown>;
@@ -11,6 +11,7 @@ type RecordValue = Record<string, unknown>;
 type DeclarationBlock = { declarations: unknown[]; importantDeclarations: unknown[] };
 type SourceRule = { type: string; value: RecordValue; key: string };
 type BlockRepair = { before: Declaration[]; after: Declaration[]; field: keyof DeclarationBlock; block: number };
+type NativeOptions = BundleAsyncOptions<CustomAtRules> & Partial<Pick<TransformOptions<CustomAtRules>, "code">>;
 const easingProperties = new Set(["animation", "animation-timing-function", "transition", "transition-timing-function"]);
 
 function record(value: unknown): value is RecordValue {
@@ -76,12 +77,12 @@ function parseRules(source: string, filename: string, options: LightningCSSOptio
   return rules;
 }
 
-function sourceRepairs(filename: string, options: LightningCSSOptions): Map<string, BlockRepair[]> {
+function sourceRepairs(filename: string, options: LightningCSSOptions, compiledSource?: string): Map<string, BlockRepair[]> {
   const repairs = new Map<string, BlockRepair[]>();
-  // Vite can preprocess other extensions inside its resolver. Their original
-  // text does not prove the declarations or locations in the parsed CSS.
-  if (!/\.css$/i.test(filename)) return repairs;
-  const source = readFileSync(filename, "utf8");
+  // Only the native read boundary proves preprocessor output. A standalone
+  // bundle using LC's default filesystem resolver can still prove plain CSS.
+  if (compiledSource === undefined && !/\.css$/i.test(filename)) return repairs;
+  const source = compiledSource ?? readFileSync(filename, "utf8");
   const guarded = prepareEasingStylesheet(source);
   if (source === guarded) return repairs;
   const before = parseRules(source, filename, options);
@@ -114,13 +115,40 @@ function sourceRepairs(filename: string, options: LightningCSSOptions): Map<stri
  * using the bundled rules' original file/position before LC minification. Native
  * imports, module identities, URL provenance and source maps remain host-owned.
  */
-export function createEasingImportVisitor(options: LightningCSSOptions): NonNullable<LightningCSSOptions["visitor"]> {
-  const guard: VisitorFunction<CustomAtRules> = (context) => {
-    const user = typeof options.visitor === "function" ? options.visitor(context) : options.visitor;
+export function createEasingImportVisitor(options: LightningCSSOptions, requireSourceBoundary = false): NonNullable<LightningCSSOptions["visitor"]> {
+  const guard: VisitorFunction<CustomAtRules> = function (this: NativeOptions | undefined, context) {
+    // LC's Node wrapper calls options.visitor(context) before parsing. Its
+    // receiver exposes Vite's final resolver, after the host has installed it.
+    // Fail explicitly if that boundary changes instead of silently losing Sass.
+    function assertBoundary(native: NativeOptions | undefined) {
+      if (requireSourceBoundary && typeof native?.resolver?.read !== "function" && !(native?.code instanceof Uint8Array)) {
+        throw new Error("TeaCSS requires the Lightning CSS visitor factory to expose native source input before parsing.");
+      }
+    }
+    assertBoundary(this);
+    const user = typeof options.visitor === "function" ? options.visitor.call(this, context) : options.visitor;
+    assertBoundary(this);
+    const compiledSources = new Map<string, string>();
+    // TeaCSS's final generated-CSS pass uses transform(), not bundleAsync().
+    if (this?.code) compiledSources.set(this.filename, Buffer.from(this.code).toString());
+    const resolver = this?.resolver;
+    const read = resolver?.read;
+    if (this && resolver && read) {
+      this.resolver = {
+        ...resolver,
+        resolve: resolver.resolve?.bind(resolver),
+        async read(filename) {
+          const source = await read.call(resolver, filename);
+          compiledSources.set(filename, source);
+          return source;
+        },
+      };
+    }
     // Let LC dispatch both function and mapped visitor forms. Calling each
     // dispatcher once avoids re-entering the provenance cursor on replacements.
     const dispatch = composeVisitors([{ Rule() {}, RuleExit() {}, Declaration() {} }, user ?? {}]) as Visitor<CustomAtRules>;
     let sources: string[] = [];
+    const nativeOptions = this;
     let sourceOptions = options;
     let authoritativeStylesheet = false;
     const ruleScopes: { authoritative: boolean; exits: number }[] = [];
@@ -130,12 +158,17 @@ export function createEasingImportVisitor(options: LightningCSSOptions): NonNull
     function changesFor(rule: SourceRule): BlockRepair[] | undefined {
       if (!record(rule.value.loc)) return;
       const sourceIndex = rule.value.loc.source_index;
-      // The entry was already guarded by TeaCSS's source hook. Reading its
-      // file would also miss virtual input and transformations by other plugins.
-      if (typeof sourceIndex !== "number" || sourceIndex === 0) return;
+      if (typeof sourceIndex !== "number") return;
+      const compiledSource = compiledSources.get(sources[sourceIndex]);
+      if (requireSourceBoundary && compiledSource === undefined) {
+        throw new Error(`TeaCSS did not capture Lightning CSS input for ${sources[sourceIndex]}. The native source boundary is incompatible.`);
+      }
+      // Root files cannot prove virtual/transformed/preprocessed input. Exact
+      // text captured from Vite's resolver can, including the compiled entry.
+      if (sourceIndex === 0 && compiledSource === undefined) return;
       let source = repairs.get(sourceIndex);
       if (!source) {
-        source = sourceRepairs(sources[sourceIndex], sourceOptions);
+        source = sourceRepairs(sources[sourceIndex], sourceOptions, compiledSource);
         repairs.set(sourceIndex, source);
       }
       return source.get(rule.key);
@@ -159,10 +192,10 @@ export function createEasingImportVisitor(options: LightningCSSOptions): NonNull
       ...user,
       StyleSheet(stylesheet) {
         sources = stylesheet.sources;
-        // Vite enables CSS Modules for the entry, and LC applies that parser
-        // mode to every bundled import, regardless of each import's filename.
+        // Every import shares the native entry's parser mode. Prefer the actual
+        // call options, including changes made by the user's factory.
         const modules = /\.module\.(css|less|sass|scss|styl|stylus|pcss|postcss|sss)(?:$|\?)/.test(sources[0]);
-        sourceOptions = { ...options, cssModules: modules ? (options.cssModules ?? true) : false };
+        sourceOptions = nativeOptions ? { ...nativeOptions, cssModules: nativeOptions.cssModules ?? false } : { ...options, cssModules: modules ? (options.cssModules ?? true) : false };
         if (!user?.StyleSheet) return;
         // Visitors receive a JS copy of the native AST. Prepare the user's
         // input without returning the entire tree through LC's serializer.

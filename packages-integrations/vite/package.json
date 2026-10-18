@@ -30,6 +30,7 @@
     "magic-string": "catalog:"
   },
   "devDependencies": {
+    "@jridgewell/remapping": "catalog:",
     "consola": "catalog:",
     "vite": "catalog:"
   },

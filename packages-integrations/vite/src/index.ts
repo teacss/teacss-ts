@@ -646,7 +646,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       if (config.css.transformer === "lightningcss") {
         const { createEasingImportVisitor } = await import("./easing-imports");
         const options = config.css.lightningcss ?? {};
-        config.css.lightningcss = { ...options, visitor: createEasingImportVisitor(options) };
+        config.css.lightningcss = { ...options, visitor: createEasingImportVisitor(options, true) };
       }
       isDev = config.command === "serve";
       await ctx.updateRoot(config.root);

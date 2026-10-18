@@ -27,7 +27,10 @@ at supported optimization boundaries, so authored output snapshots may also
 change. Native Vite Lightning CSS imports of `.css` files are covered, including
 nested imports and CSS Modules. No utility syntax migration or transformer
 change is needed. See [integration limits](integrations.md#authored-easing-and-lightning-css)
-for preprocessor and external optimizer boundaries.
+for external optimizer boundaries. Native Vite Sass and Less output is now
+covered after compilation, including interpolation, custom functions and imported
+files. Existing preprocessor options, plugins, worker selection and source maps
+are retained. No additional Less plugin or switch to PostCSS is required.
 
 ## From 0.8.1
 

@@ -26,14 +26,25 @@ async function cssFiles(directory) {
   return (await Promise.all(entries.map(async (entry) => (entry.isDirectory() ? cssFiles(join(directory, entry.name)) : entry.name.endsWith(".css") ? [await readFile(join(directory, entry.name), "utf8")] : [])))).flat();
 }
 
-async function fixture({ name, host, transformer, imported = false, minify, nativeLoader = true }) {
+function preprocessorSource(css, language) {
+  if (language === "scss") {
+    return `@use "sass:string";$curve:string.unquote("${curve}");$identity:string.unquote("${identity}");${css.replaceAll(curve, "#{$curve}").replaceAll(identity, "#{$identity}")}`;
+  }
+  if (language === "less") {
+    return `@curve:~"${curve}";@identity:~"${identity}";${css.replaceAll(curve, "@curve").replaceAll(identity, "@identity")}`;
+  }
+  return css;
+}
+
+async function fixture({ name, host, transformer, imported = false, minify, nativeLoader = true, language = "css" }) {
   const project = join(directory, name);
   await mkdir(project);
   await writeFile(join(project, "index.html"), '<script type="module" src="/main.js"></script>');
-  await writeFile(join(project, "main.js"), 'import "./entry.css";import styles from "./curves.module.css";console.log(styles);');
-  await writeFile(join(project, "entry.css"), imported ? '@import "./child.css";' : authored);
-  await writeFile(join(project, "child.css"), authored);
-  await writeFile(join(project, "curves.module.css"), `.moduleCurve{animation-timing-function:${curve}}`);
+  const entry = imported ? "entry.css" : `entry.${language}`;
+  await writeFile(join(project, "main.js"), `import "./${entry}";import styles from "./curves.module.${language}";console.log(styles);`);
+  await writeFile(join(project, entry), imported ? `@import "./child.${language}";` : preprocessorSource(authored, language));
+  await writeFile(join(project, `child.${language}`), preprocessorSource(authored, language));
+  await writeFile(join(project, `curves.module.${language}`), preprocessorSource(`.moduleCurve{animation-timing-function:${curve}}`, language));
   if (host === "vite") {
     await build({
       configFile: false,
@@ -68,6 +79,18 @@ try {
     // These assert the same correct semantics as every other path. A host
     // limitation must remain a failing regression, never an accepted result.
     ...[false, true].map((minify) => ({ name: `vite-native-import-${minify}`, host: "vite", transformer: "lightningcss", imported: true, minify })),
+    ...["scss", "less"].flatMap((language) =>
+      [false, true].flatMap((imported) =>
+        [false, true].map((minify) => ({
+          name: `vite-native-${language}-${imported ? "import" : "direct"}-${minify}`,
+          host: "vite",
+          transformer: "lightningcss",
+          language,
+          imported,
+          minify,
+        })),
+      ),
+    ),
     ...[false, true].map((minify) => ({ name: `rsbuild-native-import-${minify}`, host: "rsbuild", imported: true, minify })),
     { name: "rsbuild-minifier-import", host: "rsbuild", imported: true, minify: true, nativeLoader: false },
   ];

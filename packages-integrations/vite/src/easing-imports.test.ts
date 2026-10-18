@@ -99,7 +99,7 @@ it("rebuilds source evidence for each bundle and composes the user's visitor fac
   expect(calls).toBe(2);
 });
 
-it("does not overwrite a user's deliberate stylesheet change or guess preprocessor provenance", async () => {
+it("preserves deliberate user changes and requires compiled evidence for preprocessors", async () => {
   const root = fixture({ "entry.module.css": "@import './child.css';", "child.css": `.a{animation-timing-function:${calculated}}` });
   const result = await compile(root, {
     visitor: {
@@ -114,7 +114,11 @@ it("does not overwrite a user's deliberate stylesheet change or guess preprocess
   expect(result.code.toString()).toContain("animation-timing-function: ease");
   writeFileSync(join(root, "entry.module.css"), "@import './child.scss';");
   writeFileSync(join(root, "child.scss"), `.a{animation-timing-function:${calculated}}`);
-  expect((await compile(root)).code.toString()).toContain("cubic-bezier(-1, -2, -1, 3)");
+  // A default filesystem bundle exposes no compiled-source evidence. Keep the
+  // original no-guessing assertion, then exercise the captured read boundary.
+  const uncaptured = await bundleAsync({ filename: join(root, "entry.module.css"), visitor: createEasingImportVisitor({}) });
+  expect(uncaptured.code.toString()).toContain("cubic-bezier(-1, -2, -1, 3)");
+  expect((await compile(root)).code.toString()).toContain(corrected);
 });
 
 it("does not use an entry file's authored calculations as evidence for transformed root input", async () => {

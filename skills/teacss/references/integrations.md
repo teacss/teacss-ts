@@ -23,15 +23,12 @@ Rsbuild guards imported CSS and PostCSS output before its native CSS loader
 and minifier. Source maps retain authored positions.
 
 Vite's native `css.transformer: "lightningcss"` also preserves calculated easing
-in imported `.css` files, including nested imports and CSS Module compositions.
-Import conditions, asset URLs and configured Lightning CSS visitors are retained.
-No configuration change is needed.
-
-Known limitation: the native preprocessor-to-Lightning boundary cannot recover
-calculation provenance from Sass/Less source. Use the PostCSS transformer with
-Lightning CSS minification for that boundary; the adapter does not change the
-configured transformer automatically. Valid calculations remain valid syntax
-regardless of browser support.
+in imported `.css` files and compiled Sass and Less, including entry files,
+nested imports and CSS Module compositions. Preprocessor interpolation and custom
+functions are covered through their compiled CSS. User hooks run once; import
+conditions, asset URLs, source maps, compiler options and configured Lightning
+CSS visitors are retained. No configuration or transformer change is needed.
+Valid calculations remain valid syntax regardless of browser support.
 External optimizers after the CLI or PostCSS adapter need their own correction.
 
 ## Astro
