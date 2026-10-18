@@ -32,8 +32,25 @@ it("does not import @teacss/engine when TEACSS_ENGINE=ts", async () => {
   expect((await generator.generate(["a:test"], { preflights: false })).css).toContain("color:red");
 });
 
-it("falls back once with consola.info when engine:auto and @teacss/engine is missing", async () => {
+it("stays silent when an option-level auto finds no @teacss/engine, and still counts the fallback", async () => {
   delete process.env.TEACSS_ENGINE;
+  delete process.env.TEACSS_ENGINE_DEBUG;
+  mock.module("@teacss/engine/facade", () => {
+    throw new Error("Cannot find package '@teacss/engine'");
+  });
+  const info = spyOn(consola, "info").mockImplementation(ignoreLog);
+  const warn = spyOn(consola, "warn").mockImplementation(ignoreLog);
+  const { createGenerator } = await freshCore();
+  const before = (globalThis as any)[Symbol.for("@teacss/engine/stats")]?.fallbacks["engine-unavailable"] ?? 0;
+  const generator = await createGenerator({ rules: [["a:test", { color: "red" }]] }, { engine: "auto" });
+  expect((await generator.generate(["a:test"], { preflights: false })).css).toContain("color:red");
+  expect(info.mock.calls).toEqual([]);
+  expect(warn.mock.calls).toEqual([]);
+  expect((globalThis as any)[Symbol.for("@teacss/engine/stats")].fallbacks["engine-unavailable"]).toBe(before + 1);
+});
+
+it("falls back once with consola.info when TEACSS_ENGINE=auto and @teacss/engine is missing", async () => {
+  process.env.TEACSS_ENGINE = "auto";
   mock.module("@teacss/engine/facade", () => {
     throw new Error("Cannot find package '@teacss/engine'");
   });

@@ -3675,16 +3675,23 @@ function loadFacade(mode: EngineMode): Promise<FacadeModule | null> {
     (m) => m as FacadeModule,
     (error: unknown) => {
       if (mode === "rust") throw new Error(`[teacss] engine: TEACSS_ENGINE=rust but @teacss/engine is not available: ${(error as Error).message}`);
-      reportFallback("engine-unavailable", "@teacss/engine", "info");
+      // An option-level "auto" without the package resolves to ts like the alpha's
+      // opt-in default, so it stays silent; TEACSS_ENGINE=auto asked for Rust (v02.9 §9).
+      if (process.env.TEACSS_ENGINE === "auto" || process.env.TEACSS_ENGINE_DEBUG === "1") reportFallback("engine-unavailable", "@teacss/engine", "info");
+      else countFallback("engine-unavailable");
       return null;
     },
   ));
 }
 
-const reported = new Set<string>();
-function reportFallback(reason: string, path: string, level: "info" | "warn") {
+function countFallback(reason: string) {
   const stats = engineStats();
   stats.fallbacks[reason] = (stats.fallbacks[reason] ?? 0) + 1;
+}
+
+const reported = new Set<string>();
+function reportFallback(reason: string, path: string, level: "info" | "warn") {
+  countFallback(reason);
   const key = `${reason}\0${path}`;
   if (reported.has(key)) return;
   reported.add(key);
