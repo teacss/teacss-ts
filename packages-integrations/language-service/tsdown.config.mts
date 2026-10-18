@@ -8,7 +8,7 @@ export default defineConfig({
   platform: "node",
   deps: {
     alwaysBundle: ["@teacss/core"],
-    onlyBundle: ["fzf", "lru-cache"],
+    onlyBundle: ["consola", "fzf", "lru-cache"],
     dts: {
       neverBundle: ["@teacss/autocomplete", "@teacss/config", "@teacss/core", "@teacss/preset-standard", "@teacss/runtime"],
     },
