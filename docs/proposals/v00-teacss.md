@@ -260,6 +260,10 @@ and the private merge policy. Accepted prefixes/values are documented in the
 - Named `spin` defaults to `1s linear infinite`; `spinner` fades a loader leaf
   from opacity 1 to .25 with `800ms linear infinite`. Applications compose the
   leaves and opt into reduced-motion conditions.
+- Easing validation accepts single-stop `linear()` values under the editor's
+  draft grammar and emits them unchanged. Acceptance does not establish browser
+  support. Use `linear(0,0)` for interoperable constant zero output; `linear`
+  means 0→1 progress. See the [specification and browser evidence](../knowledge/linear-easing-single-stop.md).
 
 See the [Standard reference](../../packages-presets/preset-standard/README.md)
 for property composition, reset and scale details.

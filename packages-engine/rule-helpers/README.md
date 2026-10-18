@@ -46,6 +46,11 @@ identifier and grammar helpers instead of maintaining partial validators.
 CSS easing validation requires integer tokens for literal `steps()` counts;
 numeric functions and variable substitutions remain supported. In `linear()`,
 the one or two percentages may appear together before or after the output number.
+The validator accepts a single stop, including `linear(0)`, following the
+[CSS Easing editor's draft](https://drafts.csswg.org/css-easing-2/#the-linear-easing-function).
+This is grammar validation, not browser feature detection. Chromium 153,
+Firefox 155 and WebKit 26.6 reject that form; `linear(0,0)` provides constant
+zero output in those engines. The `linear` keyword instead produces 0→1 progress.
 
 This package does not choose vocabulary or run generation.
 

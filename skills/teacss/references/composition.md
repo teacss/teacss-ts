@@ -116,6 +116,13 @@ transition-property:colors transition-duration:150 transition-timing:ease
 
 `transition:colors` and bare transition names are unmatched.
 
+`animation-timing:[linear(0)]` and `transition-timing:[linear(0)]` match the
+current CSS Easing editor's draft, but Chromium 153, Firefox 155 and WebKit 26.6
+reject the single-stop value. Use `animation-timing:[linear(0,0)]` or
+`transition-timing:[linear(0,0)]` for constant zero output in those browsers.
+The `linear` keyword produces 0→1 progress and is not equivalent. TeaCSS emits
+the authored easing without a browser fallback or rewrite.
+
 ## Directional marks
 
 Use an icon preset, inline SVG, or an application `@shortcut`. Standard has no

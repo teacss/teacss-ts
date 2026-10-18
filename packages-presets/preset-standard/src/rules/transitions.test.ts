@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertMatched, assertMerge, assertRule } from "../../tests/testers";
 
 describe("transition", () => {
   assertRule("transition:full", "");
@@ -106,6 +106,13 @@ describe("transition-timing (transition-timing-function)", () => {
   assertRule("transition-timing:accelerate", ".transition-timing\\:accelerate{transition-timing-function:var(--timing-accelerate);}");
   assertRule("transition-timing:tooltip", ".transition-timing\\:tooltip{transition-timing-function:var(--timing-tooltip);}");
   assertRule("transition-timing:linear", ".transition-timing\\:linear{transition-timing-function:linear;}");
+  assertRule("transition-timing:[linear(0)]", ".transition-timing\\:\\[linear\\(0\\)\\]{transition-timing-function:linear(0);}");
+  assertRule("transition-timing:[linear(0_0%_100%)]", ".transition-timing\\:\\[linear\\(0_0\\%_100\\%\\)\\]{transition-timing-function:linear(0 0% 100%);}");
+  assertRule("transition-timing:[linear(0,0)]", ".transition-timing\\:\\[linear\\(0\\,0\\)\\]{transition-timing-function:linear(0,0);}");
+  assertRule("transition-timing:[linear(0,1)]", ".transition-timing\\:\\[linear\\(0\\,1\\)\\]{transition-timing-function:linear(0,1);}");
+  assertMatched("transition-timing:[linear()]", []);
+  assertMatched("transition-timing:[linear(0,)]", []);
+  assertMatched("transition-timing:[linear(0%)]", []);
   assertRule("transition-timing:step-start", ".transition-timing\\:step-start{transition-timing-function:step-start;}");
   assertRule("transition-timing:[cubic-bezier(0.4,0,0.2,1)]", ".transition-timing\\:\\[cubic-bezier\\(0\\.4\\,0\\,0\\.2\\,1\\)\\]{transition-timing-function:cubic-bezier(0.4,0,0.2,1);}");
   assertRule("transition-timing:[linear(0,_0.5_50%,_1)]", ".transition-timing\\:\\[linear\\(0\\,_0\\.5_50\\%\\,_1\\)\\]{transition-timing-function:linear(0, 0.5 50%, 1);}");

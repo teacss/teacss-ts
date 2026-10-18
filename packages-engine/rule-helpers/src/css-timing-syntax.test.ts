@@ -41,6 +41,28 @@ describe("CSS time and easing syntax", () => {
     expect(isCssEasingValue("linear(0% 50% 75% 0, 1)")).toEqual(false);
   });
 
+  it("accepts a single linear stop according to the editor's draft without requiring browser support", () => {
+    expect(isCssEasingValue("linear(0)")).toEqual(true);
+    expect(isCssEasingValue("linear(0.5)")).toEqual(true);
+    expect(isCssEasingValue("linear(-1)")).toEqual(true);
+    expect(isCssEasingValue("linear(0 50%)")).toEqual(true);
+    expect(isCssEasingValue("linear(0 0% 100%)")).toEqual(true);
+    expect(isCssEasingValue("linear(0% 100% 0)")).toEqual(true);
+    expect(isCssEasingValue("linear(calc(0))")).toEqual(true);
+    expect(isCssEasingValue("linear(0), ease")).toEqual(true);
+    expect(isCssEasingValue("linear(0, 0)")).toEqual(true);
+    expect(isCssEasingValue("linear(0, 1)")).toEqual(true);
+  });
+
+  it("still requires a complete number-bearing stop in every linear argument", () => {
+    expect(isCssEasingValue("linear()")).toEqual(false);
+    expect(isCssEasingValue("linear(0,)")).toEqual(false);
+    expect(isCssEasingValue("linear(,0)")).toEqual(false);
+    expect(isCssEasingValue("linear(0%)")).toEqual(false);
+    expect(isCssEasingValue("linear(0px)")).toEqual(false);
+    expect(isCssEasingValue("linear(0), linear()")).toEqual(false);
+  });
+
   it("matches easing keywords and function names case-insensitively", () => {
     expect(isCssEasingValue("EASE")).toEqual(true);
     expect(isCssEasingValue("Ease-In-Out")).toEqual(true);

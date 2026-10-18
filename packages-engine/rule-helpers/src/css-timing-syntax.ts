@@ -54,6 +54,8 @@ function isLinear(value: string): boolean {
   const args = easingFunctionArguments(value, "linear");
   if (args == null) return false;
   const stops = splitTopLevelCommas(args);
+  // The editor's draft permits one stop; validation does not imply browser support.
+  // https://drafts.csswg.org/css-easing-2/#linear-easing-function-output
   return (
     stops.length > 0 &&
     stops.every((stop) => {

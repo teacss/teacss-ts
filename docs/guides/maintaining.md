@@ -84,6 +84,11 @@ shortcut conditions, reverse, local overrides and real hover) and
 `regressions-browser.ts` (raw/minified, with/without layers: compiled string
 content, important text, reserved container names and additive animation merging).
 Their reports are `spacing-report.json` and `regressions-report.json` in the same directory.
+The regression fixture also records single-stop `linear()` support, native CSS
+assignment and generated declarations, and sampled Web Animations output. Draft
+support may advance without failing the gate, but accepted values must produce
+the specified constant output. Two-stop controls and malformed values remain
+mandatory assertions; see the [easing investigation](../knowledge/linear-easing-single-stop.md).
 
 The same command also runs `check-official-browser.mjs`, reusing
 `fragments-browser.ts`, `popover-browser.ts`, `tabs-browser.ts`,

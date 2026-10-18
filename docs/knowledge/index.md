@@ -2,6 +2,8 @@
 
 从当前实现提炼的可复用规律与研究方向；批准的未来契约放在 [specs](../specs/index.md)。
 
+- [Single-stop linear easing](linear-easing-single-stop.md): specification versions, three-engine observations, and TeaCSS's validation contract.
+
 - [Classes：覆盖规则与性能设计](classes-coverage-principles.md)：当前边界、顺序与覆盖规律、
   固定引擎的性能做法，以及下一版联合覆盖的研究与验证要求。
 - [根级角色选择、颜色覆盖与间距缩放](role-schemes-and-density.md)：Radix Themes 的官方设计与固定源码依据，

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { createAutocomplete } from "@teacss/autocomplete";
 import { createGenerator, type DynamicMatcher, type RuleContext, symbols } from "@teacss/core";
-import { assertMerge, assertRule, testerPromise } from "../../tests/testers";
+import { assertMatched, assertMerge, assertRule, testerPromise } from "../../tests/testers";
 import { presetStandard } from "../index";
 import type { Theme } from "../types";
 import { animations } from "./animations";
@@ -259,6 +259,13 @@ describe("animation-timing-function (animation-timing)", () => {
   assertRule("animation-timing:tooltip", ".animation-timing\\:tooltip{animation-timing-function:var(--timing-tooltip);}");
   assertRule("animation-timing-function:ease-in", "");
   assertRule("animation-timing:linear", ".animation-timing\\:linear{animation-timing-function:linear;}");
+  assertRule("animation-timing:[linear(0)]", ".animation-timing\\:\\[linear\\(0\\)\\]{animation-timing-function:linear(0);}");
+  assertRule("animation-timing:[linear(0_0%_100%)]", ".animation-timing\\:\\[linear\\(0_0\\%_100\\%\\)\\]{animation-timing-function:linear(0 0% 100%);}");
+  assertRule("animation-timing:[linear(0,0)]", ".animation-timing\\:\\[linear\\(0\\,0\\)\\]{animation-timing-function:linear(0,0);}");
+  assertRule("animation-timing:[linear(0,1)]", ".animation-timing\\:\\[linear\\(0\\,1\\)\\]{animation-timing-function:linear(0,1);}");
+  assertMatched("animation-timing:[linear()]", []);
+  assertMatched("animation-timing:[linear(0,)]", []);
+  assertMatched("animation-timing:[linear(0%)]", []);
   assertRule("animation-timing:step-start", ".animation-timing\\:step-start{animation-timing-function:step-start;}");
   assertRule("animation-timing:[ease-in-out]", ".animation-timing\\:\\[ease-in-out\\]{animation-timing-function:ease-in-out;}");
   assertRule("animation-timing:[steps(4,end)]", ".animation-timing\\:\\[steps\\(4\\,end\\)\\]{animation-timing-function:steps(4,end);}");

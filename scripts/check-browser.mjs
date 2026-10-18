@@ -74,7 +74,7 @@ async function run(name, resultKey) {
             assertBrowserReport(assertions, `${engine.name()} ${route} unhovered`);
           }
           if (pageErrors.length) throw new Error(`${engine.name()} ${route}: ${pageErrors.join("; ")}`);
-          result.routes.push({ route, assertions: assertions.count });
+          result.routes.push({ route, assertions: assertions.count, ...(assertions.observations ? { observations: assertions.observations } : {}) });
           result.assertions += assertions.count;
         }
         console.log(`${name}: ${result.name} ${result.version}: ${result.routes.length} routes, ${result.assertions} assertions passed`);
