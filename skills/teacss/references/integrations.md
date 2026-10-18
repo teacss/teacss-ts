@@ -13,6 +13,27 @@ All use the same [CSS entry](setup.md#css-entry).
 | PostCSS | `@teacss/postcss postcss` | Include the processed CSS entry |
 | Next.js | `@teacss/postcss postcss` | Import the CSS entry in the root layout |
 
+## Authored easing and Lightning CSS
+
+Vite/Astro and Rsbuild preserve calculated Bézier x ranges before owned
+Lightning CSS optimization paths, without changing literal coordinates or y
+overshoot. This also covers CSS Modules and custom generated preflights.
+Vite's PostCSS path guards the resulting CSS after user PostCSS plugins run;
+Rsbuild guards imported CSS and PostCSS output before its native CSS loader
+and minifier. Source maps retain authored positions.
+
+Vite's native `css.transformer: "lightningcss"` also preserves calculated easing
+in imported `.css` files, including nested imports and CSS Module compositions.
+Import conditions, asset URLs and configured Lightning CSS visitors are retained.
+No configuration change is needed.
+
+Known limitation: the native preprocessor-to-Lightning boundary cannot recover
+calculation provenance from Sass/Less source. Use the PostCSS transformer with
+Lightning CSS minification for that boundary; the adapter does not change the
+configured transformer automatically. Valid calculations remain valid syntax
+regardless of browser support.
+External optimizers after the CLI or PostCSS adapter need their own correction.
+
 ## Astro
 
 ```ts

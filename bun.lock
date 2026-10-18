@@ -370,6 +370,7 @@
       "name": "@teacss/rsbuild",
       "version": "0.8.4",
       "dependencies": {
+        "@jridgewell/remapping": "catalog:",
         "@teacss/config": "workspace:*",
         "@teacss/core": "workspace:*",
         "@teacss/directives": "workspace:*",
@@ -418,6 +419,7 @@
         "@teacss/directives": "workspace:*",
         "@teacss/runtime": "workspace:*",
         "lightningcss": "catalog:",
+        "magic-string": "catalog:",
       },
       "devDependencies": {
         "consola": "catalog:",

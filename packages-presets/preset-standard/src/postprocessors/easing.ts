@@ -2,7 +2,7 @@ import { type Postprocessor, VirtualKey } from "@teacss/core";
 import { consumeCssEscape } from "@teacss/rule-helpers";
 import { findFirstTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
 import { normalizedCssIdentifier } from "@teacss/rule-helpers/css-value-syntax";
-import { prepareEasingOutput } from "../helpers/easing-output";
+import { prepareEasingOutput } from "@teacss/rule-helpers/internal/easing";
 
 const easingProperties = new Set(["animation", "animation-timing-function", "transition", "transition-timing-function"]);
 

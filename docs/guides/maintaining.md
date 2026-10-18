@@ -98,6 +98,14 @@ the known Firefox count-clamping failures are logged and saved explicitly as
 `knownDiscrepancies`, with actual and expected samples. See the
 [steps/Bézier audit](../knowledge/steps-and-cubic-bezier-easing.md).
 
+The authored integration gate, `check-authored-easing-browser.mjs`, builds real
+Vite and Rsbuild fixtures without Standard and samples their easing output in
+all three engines. Its report is
+`.cache/browser-checks/authored-easing-report.json`. Native Vite Lightning CSS
+imports are mandatory regressions with and without minification. Every
+integration path must preserve x clamping, y overshoot and invalid literal
+controls. See the [authored-CSS audit](../knowledge/steps-and-cubic-bezier-easing.md#authored-css-exposure).
+
 The same command also runs `check-official-browser.mjs`, reusing
 `fragments-browser.ts`, `popover-browser.ts`, `tabs-browser.ts`,
 `background-pattern-browser.ts` and `geometry-browser.ts`. It checks 12 generated-CSS modes

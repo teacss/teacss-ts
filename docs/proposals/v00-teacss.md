@@ -587,6 +587,13 @@ stay unchanged. CLI `--check` reports resolved setup
 without generating CSS; `--preset standard` can select vocabulary without an entry.
 See [integrations](../../skills/teacss/references/integrations.md) for setup.
 
+Vite/Astro and Rsbuild preserve calculated Bézier x ranges in authored timing
+and shorthand declarations before owned Lightning CSS optimization paths.
+Native Vite `.css` imports use original source locations to repair proven
+calculated values before minification; native CSS Modules, asset URLs and import
+conditions are retained. Invalid literal coordinates and unrestricted y values
+are unchanged. See the [audit and preprocessor limits](../knowledge/steps-and-cubic-bezier-easing.md#authored-css-exposure).
+
 Editor tooling uses the nearest active entry and source graph for completion,
 hover, references, diagnostics and color previews. DOM context values are not
 utility candidates; role attributes have their own configured-palette completion.

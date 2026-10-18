@@ -26,7 +26,8 @@
     "@teacss/core": "workspace:*",
     "@teacss/directives": "workspace:*",
     "@teacss/runtime": "workspace:*",
-    "lightningcss": "catalog:"
+    "lightningcss": "catalog:",
+    "magic-string": "catalog:"
   },
   "devDependencies": {
     "consola": "catalog:",

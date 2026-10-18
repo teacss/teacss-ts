@@ -11,6 +11,7 @@
   "exports": {
     ".": "./dist/index.js",
     "./core": "./dist/core.js",
+    "./internal/easing": "./dist/internal/easing.js",
     "./package.json": "./package.json"
   },
   "types": "./dist/index.d.ts",

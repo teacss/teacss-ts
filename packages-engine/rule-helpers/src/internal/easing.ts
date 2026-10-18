@@ -1,6 +1,6 @@
-import { consumeCssName, decodeCssIdentifier } from "@teacss/rule-helpers";
-import { findClosingParenthesis, splitTopLevelCommas } from "@teacss/rule-helpers/css-syntax";
-import { inferNumericFunction } from "@teacss/rule-helpers/css-value-syntax";
+import { consumeCssName, decodeCssIdentifier } from "../css-identifier";
+import { findClosingParenthesis, splitTopLevelCommas } from "../css-syntax";
+import { inferNumericFunction } from "../css-value-syntax";
 
 const mathFunctions = new Set(["calc", "min", "max", "clamp", "round", "mod", "rem", "abs", "sign", "pow", "sqrt", "hypot", "log", "exp", "sin", "cos", "tan", "asin", "acos", "atan", "atan2"]);
 const trivia = /^(?:[ \t\n\r\f]|\/\*(?:[^*]|\*(?!\/))*\*\/)+|(?:[ \t\n\r\f]|\/\*(?:[^*]|\*(?!\/))*\*\/)+$/g;
@@ -11,9 +11,12 @@ function clampCoordinate(argument: string): string {
   const name = decodeCssIdentifier(value.slice(0, end)).toLowerCase();
   // var()/env() substitute tokens; wrapping them could make an invalid literal
   // valid. Only math results have the implicit range we are making explicit.
-  if (value[end] !== "(" || !mathFunctions.has(name)) return argument;
+  if (value[end] !== "(" || !mathFunctions.has(name) || findClosingParenthesis(value, end) !== value.length - 1) return argument;
   const type = inferNumericFunction(value, new Set());
-  if (type !== "number" && type !== "unknown") return argument;
+  // Authored CSS may use math the preset validator does not understand (for
+  // example comments inside calc). Keep those tokens intact inside the guard;
+  // this does not turn invalid math or a dimensional result into a number.
+  if (type != null && type !== "number" && type !== "unknown") return argument;
   if (name === "clamp") {
     const bounds = splitTopLevelCommas(value.slice(end + 1, -1));
     if (bounds.length === 3 && bounds[0] === "0" && bounds[2] === "1") return argument;

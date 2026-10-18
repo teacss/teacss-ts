@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
+import { prepareEasingOutput } from "@teacss/rule-helpers/internal/easing";
 import { transform } from "lightningcss";
-import { prepareEasingOutput } from "./easing-output";
 
 const optimize = (value: string, minify = true) => transform({ filename: "easing.css", code: Buffer.from(`.a{animation-timing-function:${value}}`), minify }).code.toString();
 
@@ -28,6 +28,13 @@ describe("optimizer-safe easing output", () => {
     expect(prepareEasingOutput("cubic-bezier(calc(1px),0,calc(100%),1)")).toBe("cubic-bezier(calc(1px),0,calc(100%),1)");
     expect(prepareEasingOutput("cubic-bezier(calc(-1),0,1)")).toBe("cubic-bezier(calc(-1),0,1)");
     expect(prepareEasingOutput("cubic-bezier(calc(-1),0,1,1")).toBe("cubic-bezier(calc(-1),0,1,1");
+  });
+
+  it("preserves authored math comments without relying on the preset validator's grammar", () => {
+    expect(optimize(prepareEasingOutput("cubic-bezier(calc(-1/**/),-2,calc(2/**/),3)"))).toContain("cubic-bezier(0,-2,1,3)");
+    expect(prepareEasingOutput("cubic-bezier(calc(1/**/0),0,1,1)")).toContain("clamp(0,calc(1/**/0),1)");
+    expect(prepareEasingOutput("cubic-bezier(calc(-1) + 1,0,1,1)")).toBe("cubic-bezier(calc(-1) + 1,0,1,1)");
+    expect(prepareEasingOutput("cubic-bezier(calc(2) * 2,0,1,1)")).toBe("cubic-bezier(calc(2) * 2,0,1,1)");
   });
 
   it("handles escaped names, comments, lists and shorthand values without touching strings or URLs", () => {

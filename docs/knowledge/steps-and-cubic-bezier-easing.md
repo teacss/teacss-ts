@@ -1,7 +1,8 @@
 # Steps and cubic Bézier easing
 
-TeaCSS validates easing syntax independently of browser support and preserves
-easing semantics through optimization. This audit extends the [single-stop linear investigation](linear-easing-single-stop.md).
+TeaCSS validates easing syntax independently of browser support. This audit
+records intended optimization semantics and remaining host defects, extending
+the [single-stop linear investigation](linear-easing-single-stop.md).
 The sources and Playwright 1.63.0 engines below were inspected on 2026-10-18.
 
 ## Intended behavior
@@ -92,8 +93,8 @@ entries automatically. `bun run verify` covers helper and generator tests.
 
 The complete four-mode regression probe now passes in all three engines:
 Chromium has 1,888 assertions, Firefox has 1,872 plus the two reported count
-discrepancies per mode, and WebKit has 1,904. The full `bun run check:browser`
-gate also passes theme, spacing and Official checks in all three engines.
+discrepancies per mode, and WebKit has 1,904. The Standard, theme, spacing and Official checks pass in all three engines.
+The authored-CSS gate below also checks native Vite imports.
 
 ## Lightning CSS optimization correction
 
@@ -119,8 +120,8 @@ console.log(transform({
 Standard now makes the implicit range explicit: a mathematical x argument emits
 `clamp(0,<original math>,1)`. Lightning CSS folds the example to the valid,
 equivalent `cubic-bezier(0,0,1,1)`. A second optimizer pass preserves that result,
-so build adapters can process generated CSS more than once. No adapter-specific
-optimizer wrapper or dependency patch is required.
+so build adapters can process generated CSS more than once. The same internal
+value guard is shared by Standard and the authored-CSS integration guards below.
 
 The correction applies to the four animation/transition timing and shorthand
 properties, including declarations in generated keyframes. It does not clamp
@@ -140,12 +141,82 @@ and greater-than-one output, so clamping y or replacing the curve with `ease`
 cannot pass. Helper tests cover repeated Lightning CSS passes, non-minified
 processing, unresolved math, invalid literals and preservation boundaries.
 
+## Authored CSS exposure
+
+The integration audit covers CSS without Standard enabled. The shared stylesheet
+pass edits only declaration values in the four timing/shorthand properties,
+including vendor-prefixed declarations and keyframes. It preserves original
+source positions through MagicString maps; Rsbuild composes previous loader maps.
+Feature queries, selectors, strings and custom-property definitions are opaque.
+The guard requires one complete math function per x argument: wrapping stray
+`calc(-1) + 1` would incorrectly supply a missing calculation context. Comments
+inside valid authored math remain accepted independently of Standard's narrower
+numeric validator.
+
+| Optimization path | Result |
+| --- | --- |
+| Vite native Lightning CSS, direct CSS and CSS Modules | Guarded before parsing |
+| Vite custom generated preflights | Guarded before Vite processing and final optimization |
+| Vite PostCSS imports/output with Lightning CSS minification | Guarded after PostCSS, preserving the input seen by user plugins |
+| Rsbuild adapter optimization and native CSS loader/minifier | Guarded before parsing, including imported CSS, CSS Modules and PostCSS output |
+| Vite native Lightning CSS bundled `.css` imports | Source-backed timing repair before native minification; includes nested imports and module compositions |
+| Bun native build | The audited minified and non-minified output preserves calculations |
+| CLI and TeaCSS PostCSS adapter | No direct Lightning CSS call; a separately configured downstream optimizer remains its owner's responsibility |
+
+Vite 8.3.2's
+[`compileLightningCSS`](https://github.com/vitejs/vite/blob/v8.3.2/packages/vite/src/node/plugins/css.ts)
+uses `bundleAsync` with its own filesystem reader for imported stylesheets.
+Those reads bypass Vite plugin transforms. Lightning CSS eagerly folds the
+calculation before its [visitor hooks](https://lightningcss.dev/transforms.html)
+run. The folded value alone cannot distinguish a valid calculation from an
+invalid literal, but the stylesheet and rule visitors retain original filenames
+and rule locations.
+
+TeaCSS uses that source evidence for imported `.css` files. It parses the
+original source and the same source with explicit math guards, compares their
+timing declarations, and applies only matching differences at the corresponding
+source rule. A literal and calculation that fold to identical numbers remain
+distinct by their declaration position. Unrelated declarations are not returned
+through Lightning CSS's AST serializer. This avoids its separate serialization
+failure for ordinary variable ASTs. The root stylesheet uses the existing source
+guard; rereading its file would not prove what earlier Vite plugins transformed.
+Per-bundle evidence is rebuilt when files change.
+
+Native bundling still owns CSS Modules identities and `composes`, relative asset
+URLs, conditional imports and source maps. Tests compare module CSS and JavaScript
+with an unmodified native build using equivalent literal curves. Visitor
+composition preserves user transforms, including deliberate timing replacements.
+No source files, dependencies or host import resolvers are patched.
+
+The original native import regressions remain ordinary assertions, with both
+minified and non-minified output required to preserve the correct curves.
+`node scripts/check-authored-easing-browser.mjs` builds eight Vite/Rsbuild paths
+and checks 21 assertions per path in Chromium, Firefox and WebKit. It samples
+transforms against independently calculated Bézier values, including negative
+and greater-than-one y output, identity curves and invalid literal controls.
+Rsbuild also has a real-build fixture for a representative cloned preprocessor
+rule in both plugin orders, including imported children; Sass/Less themselves
+are not installed in this workspace. Every path and engine runs even when an
+earlier assertion fails. The report is
+`.cache/browser-checks/authored-easing-report.json`; any failed assertion makes
+the command exit nonzero. It is part of `bun run check:browser`.
+
+The final browser run on 2026-10-18 passed all 168 authored assertions in each
+engine: Chromium 153.0.8010.12, Firefox 155.0 and WebKit 26.6. All eight build
+paths passed 21/21 each, including native Vite imports with minification on and
+off. Existing Standard and Official suites also passed; the known Firefox step
+count discrepancies remain separately reported observations.
+
 ## Remaining limits
 
-The upstream Lightning CSS defect still affects unrelated authored CSS outside
-Standard's generated declarations. The browser differences above also remain
-unresolved upstream. Choose literal in-range counts and x coordinates when
-authoring CSS that needs current interoperability without Standard's output guard.
+The source-backed Vite repair applies to plain `.css` imports. Its native
+preprocessor-to-Lightning boundary still lacks a pre-parse hook: source before
+Sass/Less processing does not prove the resulting declaration. Those pipelines
+need an upstream parser correction or the PostCSS transformer followed by
+Lightning CSS minification. The browser differences above also remain unresolved
+upstream. Literal in-range
+counts and x coordinates avoid these particular interoperability gaps; valid
+calculated syntax is not rejected to conceal missing browser support.
 
 The preset-oriented validator still does not implement general pending-token
 substitution, for example `cubic-bezier(0,var(--remaining-points))` when the

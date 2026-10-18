@@ -27,6 +27,18 @@ passes generated rules through Vite's CSS transform and minifier, and includes
 the final CSS digest in dependent chunk hashes. Fixed asset names stay fixed.
 Generated utility CSS has no build sourcemap.
 
+When Lightning CSS is configured, calculated Bézier x coordinates are guarded
+before direct CSS/CSS Modules parsing and generated-preflight optimization.
+With the PostCSS transformer, the guard runs after user plugins and imports,
+before Lightning CSS minification. Authored source maps are retained.
+Native Lightning CSS imports of `.css` files use original source locations to
+repair only proven calculated timing values before minification. CSS Modules,
+asset URLs and user visitors retain their native behavior. The native
+preprocessor-to-Lightning boundary still lacks a pre-parse hook; use the PostCSS
+transformer with Lightning CSS minification for that boundary.
+See the [easing audit](../../docs/knowledge/steps-and-cubic-bezier-easing.md#authored-css-exposure)
+for coverage and limitations.
+
 Astro projects should use `@teacss/astro`. Add `@teacss/inspector` only for
 development inspection.
 

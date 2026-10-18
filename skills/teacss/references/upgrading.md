@@ -22,6 +22,13 @@ rejects. Existing utilities keep their easing semantics; generated CSS snapshots
 may change. Literal coordinates, y overshoot and custom-property definitions are
 unchanged. See [composition](composition.md#transitions).
 
+The Vite/Astro and Rsbuild adapters now apply the same guard to authored CSS
+at supported optimization boundaries, so authored output snapshots may also
+change. Native Vite Lightning CSS imports of `.css` files are covered, including
+nested imports and CSS Modules. No utility syntax migration or transformer
+change is needed. See [integration limits](integrations.md#authored-easing-and-lightning-css)
+for preprocessor and external optimizer boundaries.
+
 ## From 0.8.1
 
 The `@teacss/astro` integration export is renamed from `teacss` to

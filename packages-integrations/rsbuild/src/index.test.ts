@@ -20,6 +20,7 @@ function harness(plugin: ReturnType<typeof pluginTeacss>, addDependency: (file: 
   let beforeCompile: ((context: { environment: { name: string } }) => void | Promise<void>) | undefined;
   plugin.setup({
     modifyRsbuildConfig() {},
+    modifyBundlerChain() {},
     transform: (options: { test?: RegExp | RegExp[] }, fn: typeof handler) => {
       transformTest = options.test;
       handler = fn;
@@ -390,6 +391,7 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
 
         pluginTeacss().setup({
           modifyRsbuildConfig() {},
+    modifyBundlerChain() {},
           transform(_options, handler) {
             transform = handler;
           },
@@ -952,6 +954,25 @@ describe("@teacss/rsbuild generateEntryCss (entry-driven)", () => {
 });
 
 describe("@teacss/rsbuild optimize", () => {
+  it.each([false, true])("preserves authored calculated easing ranges with minify=%s", async (minify) => {
+    const authored = ".math{animation-timing-function:cubic-bezier(calc(-1),-2,calc(2),3)}.literal{transition-timing-function:cubic-bezier(-1,-2,2,3)}.tokens{--curve:cubic-bezier(calc(-1),-2,calc(2),3)}";
+    const { css, skipped } = await optimize(authored, { minify });
+    const compact = css.replace(/\s/g, "");
+    expect(compact).toContain("animation-timing-function:cubic-bezier(0,-2,1,3)");
+    expect(compact).toContain("transition-timing-function:cubic-bezier(-1,-2,2,3)");
+    expect(compact).toContain("--curve:cubic-bezier(calc(-1),-2,calc(2),3)");
+    expect(skipped).toBe(0);
+    expect((await optimize(css, { minify })).css).toBe(css);
+  });
+
+  it("preserves easing feature queries while guarding their declarations", async () => {
+    const curve = "cubic-bezier(calc(-1),-2,calc(2),3)";
+    const { css } = await optimize(`@import "a.css" supports(animation-timing-function:${curve});@supports (animation-timing-function:${curve}){.a{animation-timing-function:${curve}}}`);
+    expect(css).toContain(`supports(animation-timing-function:${curve})`);
+    expect(css).toContain(`@supports (animation-timing-function:${curve})`);
+    expect(css).toContain(".a{animation-timing-function:cubic-bezier(0,-2,1,3)}");
+  });
+
   it("preserves toggle direction instead of approximating it with language", async () => {
     const generated = await generate({ config: { presets: [presetStandard(), presetOfficial()] }, contents: ["toggle"] });
     const { css, skipped } = await optimize(generated.css);
@@ -997,6 +1018,7 @@ describe("@teacss/rsbuild direction preservation", () => {
     let configure: ((config: RsbuildConfig, utils: { mergeRsbuildConfig: typeof mergeRsbuildConfig }) => RsbuildConfig) | undefined;
     pluginTeacss().setup({
       modifyRsbuildConfig: (fn: typeof configure) => (configure = fn),
+      modifyBundlerChain() {},
       onBeforeEnvironmentCompile() {},
       transform() {},
     } as any);

@@ -13,6 +13,7 @@
     "./constants": "./dist/constants.js",
     "./css-syntax": "./dist/css-syntax.js",
     "./css-value-syntax": "./dist/css-value-syntax.js",
+    "./internal/easing": "./dist/internal/easing.js",
     "./value-resolvers": "./dist/value-resolvers.js",
     "./package.json": "./package.json"
   },

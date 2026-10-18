@@ -7,8 +7,10 @@ import { entryDiscoveryFiles } from "@teacss/config";
 import { sourceDeclarationMemberPaths, sourceDeclarationStateOf } from "@teacss/config/internal/source-scan";
 import type { TeacssPluginContext, UserConfigDefaults } from "@teacss/core";
 import { CSS_PLACEHOLDER } from "@teacss/core";
+import { prepareEasingCss, prepareEasingStylesheet } from "@teacss/directives/internal/easing";
 import { applyTransformerPipeline, createContext, getModuleOutput } from "@teacss/runtime";
 import type { Targets } from "lightningcss";
+import MagicString from "magic-string";
 import { type LightningCSSOptions, normalizePath, type Plugin, preprocessCSS, type ResolvedConfig, transformWithEsbuild, type ViteDevServer, type UserConfig as ViteUserConfig } from "vite";
 import { createLazyDirectivesTransformer } from "./lazy-directives";
 import { createDeclarationWatcher } from "./source-watcher";
@@ -364,7 +366,8 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
 
     const filename = resolve(config.root, resolvedEntry.slice(1));
     const preprocessConfig = config.css.transformer === "lightningcss" && config.build.cssMinify ? { ...config, build: { ...config.build, cssMinify: false } } : config;
-    const output = (await preprocessCSS(css, filename, preprocessConfig)).code;
+    const prepared = config.css.transformer === "lightningcss" ? prepareEasingStylesheet(css) : css;
+    const output = (await preprocessCSS(prepared, filename, preprocessConfig)).code;
     if (!config.build.cssMinify) return output;
 
     if (config.build.cssMinify === "esbuild") {
@@ -406,7 +409,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     const { transform } = await import("lightningcss");
     const result = transform({
       ...config.css.lightningcss,
-      code: Buffer.from(output),
+      code: Buffer.from(prepareEasingStylesheet(output)),
       cssModules: undefined,
       filename,
       minify: true,
@@ -640,6 +643,11 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
 
     async configResolved(config) {
       resolvedViteConfig = config;
+      if (config.css.transformer === "lightningcss") {
+        const { createEasingImportVisitor } = await import("./easing-imports");
+        const options = config.css.lightningcss ?? {};
+        config.css.lightningcss = { ...options, visitor: createEasingImportVisitor(options) };
+      }
       isDev = config.command === "serve";
       await ctx.updateRoot(config.root);
       recordConfigSources(config.root);
@@ -857,5 +865,25 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     },
   };
 
-  return [main, api];
+  function easingGuard(enforce?: "pre"): Plugin {
+    return {
+      name: enforce ? "teacss:easing-source" : "teacss:easing-output",
+      enforce,
+      transform(code, id) {
+        const config = resolvedViteConfig;
+        if (!config || (config.css.transformer !== "lightningcss" && config.build.cssMinify !== "lightningcss")) return null;
+        // The normal hook also sees CSS after Vite's preprocessors/PostCSS and
+        // before vite:css-post performs inline or bundle minification.
+        if (!/\.(?:css|scss|sass|less|styl|stylus|sss)(?:$|\?)/i.test(id) || /[?&](?:raw|url)(?:&|$)/.test(id)) return null;
+        // Preprocessor input is not CSS. The normal hook handles its output.
+        if (enforce && (config.css.transformer !== "lightningcss" || !/\.css(?:$|\?)/i.test(id))) return null;
+        const source = new MagicString(code);
+        prepareEasingCss(source);
+        if (!source.hasChanged()) return null;
+        return { code: source.toString(), map: source.generateMap({ hires: true, includeContent: true, source: id }) };
+      },
+    };
+  }
+
+  return [main, api, easingGuard("pre"), easingGuard()];
 }

@@ -71,7 +71,7 @@ it("aligns a custom generated stylesheet id through Vite resolution", async () =
   const plugins = viteConfig.vite.plugins.flat();
   const main = plugins.find((plugin: any) => plugin.name === "teacss");
   const inject = plugins.find((plugin: any) => plugin.name === "teacss:astro");
-  await main.configResolved({ command: "serve", root, plugins });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root, plugins });
   inject.configResolved({ root, plugins });
   const resolutions: unknown[][] = [];
   const importer = join(root, "page.astro");
@@ -123,7 +123,7 @@ it("loads the CSS entry by default when no inline TeaCSS config is passed", asyn
   const main = plugins.find((p: any) => p.name === "teacss");
   const api = plugins.find((p: any) => p.name === "teacss:api").api;
 
-  await main.configResolved({ command: "serve", root: dir, plugins } as any);
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: dir, plugins } as any);
 
   const config = await api.getContext().getConfig();
   expect(config.theme?.colors?.brand?.["500"]).toBe("#abcabc");
@@ -141,7 +141,7 @@ it("loads the CSS entry when only Vite options are passed", async () => {
   const main = plugins.find((p: any) => p.name === "teacss");
   const api = plugins.find((p: any) => p.name === "teacss:api").api;
 
-  await main.configResolved({ command: "serve", root: dir, plugins } as any);
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: dir, plugins } as any);
 
   expect((await api.getContext().getConfig()).theme?.colors?.brand?.["500"]).toEqual("#abcabc");
 });

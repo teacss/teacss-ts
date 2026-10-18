@@ -55,4 +55,11 @@ defaults, so explicit and nested `dir` values stay correct. Other browser
 targets and transformations are unchanged; directional styles require native
 `:dir()` support. Custom host CSS options must preserve this exclusion.
 
+Calculated Bézier x coordinates are guarded before both adapter optimization
+and Rsbuild's native Lightning CSS processing, including imported CSS, CSS
+Modules and PostCSS output. The internal loader preserves and composes source
+maps. Literal x coordinates, y overshoot, feature queries and custom-property
+definitions remain unchanged. See the
+[easing audit](../../docs/knowledge/steps-and-cubic-bezier-easing.md#authored-css-exposure).
+
 Pre-1.0. No PostCSS plugin is required beside this adapter.

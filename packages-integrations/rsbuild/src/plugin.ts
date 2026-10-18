@@ -13,6 +13,7 @@ import { statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, isAbsolute, resolve } from "node:path";
 import process from "node:process";
+import { fileURLToPath } from "node:url";
 import type { Minify, RsbuildPlugin } from "@rsbuild/core";
 import type { TeacssGenerator, UserConfig } from "@teacss/core";
 import { DEFAULT_SOURCE_IGNORE, generateSources, readSourceFile } from "@teacss/runtime/source-generation";
@@ -241,8 +242,9 @@ async function generateEntryCssWithState(entryCss: string, options: GenerateEntr
  */
 export async function optimize(css: string, { minify = true, targets, browserslist }: { minify?: boolean; targets?: Targets; browserslist?: string[] } = {}): Promise<{ css: string; skipped: number }> {
   const { transform, browserslistToTargets, Features } = await import("lightningcss");
+  const { prepareEasingStylesheet } = await import("@teacss/directives/internal/easing");
   const resolvedTargets = targets ?? (browserslist?.length ? browserslistToTargets(browserslist) : DEFAULT_TARGETS);
-  const protectedAll = protectVariableAllDeclarations(css);
+  const protectedAll = protectVariableAllDeclarations(prepareEasingStylesheet(css));
   const out = transform({
     filename: "teacss.css",
     code: Buffer.from(protectedAll.css),
@@ -348,6 +350,35 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
       // Rsbuild 2 also processes generated CSS with its own Lightning CSS
       // loader; its CSS minimizer inherits these options. Keep both paths exact.
       api.modifyRsbuildConfig((config, { mergeRsbuildConfig }) => mergeRsbuildConfig({ tools: { lightningcssLoader: { exclude: { dirSelector: true } } } }, config));
+
+      // Loaders execute right to left. Protect compiled declarations after
+      // preprocessors/PostCSS and before either native Lightning CSS pass.
+      // Include the guard in css-loader's imported-file pipeline as well.
+      api.modifyBundlerChain({
+        order: "post",
+        handler(chain, { CHAIN_ID, environment }) {
+          const config = environment.config;
+          if (config.tools.lightningcssLoader === false && !resolveMinify(config.output.minify, config.mode === "production")) return;
+          const loader = fileURLToPath(new URL(import.meta.url.endsWith(".ts") ? "./easing-loader.ts" : "./easing-loader.js", import.meta.url));
+          type Rule = ReturnType<typeof chain.module.rule> | ReturnType<ReturnType<typeof chain.module.rule>["rule"]>;
+          // Sass/Less plugins clone the CSS rule in their normal hooks. Visit
+          // existing branches afterwards, including their nested oneOf rules.
+          const rules: Rule[] = [...chain.module.rules.values()];
+          for (const rule of rules) {
+            rules.push(...rule.rules.values(), ...rule.oneOfs.values());
+            if (!rule.uses.has(CHAIN_ID.USE.CSS)) continue;
+            const inherited = rule.uses.has("teacss-easing");
+            const before = rule.uses.has(CHAIN_ID.USE.LIGHTNINGCSS) ? CHAIN_ID.USE.LIGHTNINGCSS : CHAIN_ID.USE.CSS;
+            rule.use("teacss-easing").loader(loader).after(before);
+            if (!inherited) {
+              rule.use(CHAIN_ID.USE.CSS).tap((options) => {
+                const current = options as { importLoaders?: number };
+                return { ...current, importLoaders: (current.importLoaders ?? 0) + 1 };
+              });
+            }
+          }
+        },
+      });
 
       // Each Rsbuild setup and environment owns its lazy @apply generator.
       let configLoader: Promise<ConfigLoader> | undefined;

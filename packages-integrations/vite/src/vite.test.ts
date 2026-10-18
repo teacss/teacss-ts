@@ -28,9 +28,9 @@ afterEach(() => {
   for (const dir of tempDirs.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 
-it("exposes the plugin pair with a global-mode api", () => {
+it("exposes the global-mode api and CSS optimization guards", () => {
   const plugins = pluginTeacss({ presets: [presetStandard()] });
-  expect(plugins.map((p) => p.name)).toEqual(["teacss", "teacss:api"]);
+  expect(plugins.map((p) => p.name)).toEqual(["teacss", "teacss:api", "teacss:easing-source", "teacss:easing-output"]);
 
   const api = (plugins[1] as any).api;
   expect(api.getMode()).toBe("global");
@@ -50,8 +50,8 @@ it("keeps one invalidation binding per active server and releases it when the pl
     };
   };
 
-  await main.configResolved({ command: "serve", root });
-  await main.configResolved({ command: "serve", root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root });
 
   const createServer = () => {
     let updates = 0;
@@ -110,7 +110,7 @@ it("stops retrying when the ready virtual stylesheet is absent from the module g
     return () => {};
   };
 
-  await main.configResolved({ command: "serve", root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root });
   main.configureServer({
     config: { logger: { error() {} } },
     hot,
@@ -143,7 +143,7 @@ it("coalesces concurrent dev extractions before reloading the virtual stylesheet
   const watcher = new EventEmitter();
   watcher.on("change", () => reloads++);
 
-  await main.configResolved({ command: "serve", root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root });
   main.configureServer({
     hot,
     httpServer,
@@ -173,7 +173,7 @@ it("refreshes every environment's copy of the virtual stylesheet when a client i
   const watcher = new EventEmitter();
   watcher.on("change", (file: string) => order.push(`change:${file}`));
 
-  await main.configResolved({ command: "serve", root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root });
   main.configureServer({
     hot,
     httpServer,
@@ -200,7 +200,7 @@ it("scans source and serves generated CSS from the virtual entry", async () => {
   const plugins = pluginTeacss({ presets: [presetStandard()] });
   const main = plugins[0] as any;
 
-  await main.configResolved({ command: "serve", root: root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: root });
 
   const resolved = await main.resolveId("virtual:teacss.css");
   expect(resolved).toBe("/__tea.css");
@@ -224,7 +224,7 @@ it("reuses a generated CSS snapshot until source extraction invalidates it", asy
     ws: { send() {} },
   };
 
-  await main.configResolved({ command: "serve", root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root });
   main.configureServer(server);
   const resolved = await main.resolveId("virtual:teacss.css");
   await main.transform('<div class="p:4"></div>', id);
@@ -260,7 +260,7 @@ it("reuses generated CSS when an HTML transform extracts the same tokens", async
   const ctx = (plugins[1] as any).api.getContext();
   const id = join(root, "snapshot-index.html");
 
-  await main.configResolved({ command: "serve", root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root });
   const resolved = await main.resolveId("virtual:teacss.css");
   const html = '<div class="p:4"></div>';
   await main.transformIndexHtml.handler(html, { filename: id });
@@ -280,7 +280,7 @@ it("reuses generated CSS after an unrelated file deletion", async () => {
   const main = plugins[0] as any;
   const ctx = (plugins[1] as any).api.getContext();
 
-  await main.configResolved({ command: "serve", root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root });
   const resolved = await main.resolveId("virtual:teacss.css");
   await main.transform('<div class="p:4"></div>', join(root, "tracked.html"));
   const generate = spyOn(ctx.generator, "generate");
@@ -393,7 +393,7 @@ it("refreshes generated CSS after public context state changes", async () => {
   const main = plugins[0] as any;
   const ctx = (plugins[1] as any).api.getContext();
 
-  await main.configResolved({ command: "serve", root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root });
   const resolved = await main.resolveId("virtual:teacss.css");
   expect(await main.load(resolved)).toEqual("");
 
@@ -418,7 +418,7 @@ it("removes tokens when a served module no longer contains them", async () => {
   const main = plugins[0] as any;
   const id = join(root, "hot.tsx");
 
-  await main.configResolved({ command: "serve", root: root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: root });
 
   const resolved = await main.resolveId("virtual:teacss.css");
   await main.transform('<div class="p:4"></div>', id);
@@ -438,7 +438,7 @@ it("removes tokens when a served module is deleted", async () => {
   const ctx = (plugins[1] as any).api.getContext();
   const id = join(root, "deleted.tsx");
 
-  await main.configResolved({ command: "serve", root: root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: root });
 
   const resolved = await main.resolveId("virtual:teacss.css");
   await main.transform('<div class=":css-card: d:flex"></div>', id);
@@ -457,7 +457,7 @@ it("removes tokens when a served module becomes ignored", async () => {
   const main = plugins[0] as any;
   const id = join(root, "ignored.tsx");
 
-  await main.configResolved({ command: "serve", root: root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: root });
 
   const resolved = await main.resolveId("virtual:teacss.css");
   await main.transform('<div class="p:4"></div>', id);
@@ -492,7 +492,7 @@ it("keeps the latest module when source transforms finish out of order", async (
   const main = plugins[0] as any;
   const id = join(root, "out-of-order.tsx");
 
-  await main.configResolved({ command: "serve", root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root });
   const resolved = await main.resolveId("virtual:teacss.css");
   const stale = main.transform('<div class="p:4"></div>', id);
   await started;
@@ -530,7 +530,7 @@ it("does not restore an in-flight module after it is deleted", async () => {
   const main = plugins[0] as any;
   const id = join(root, "deleted-in-flight.tsx");
 
-  await main.configResolved({ command: "serve", root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root });
   const resolved = await main.resolveId("virtual:teacss.css");
   const stale = main.transform('<div class="p:4"></div>', id);
   await started;
@@ -550,7 +550,7 @@ it("registers the CSS entry, package preset, and entry-discovery topology as wat
   const main = pluginTeacss()[0] as any;
   const watched: string[] = [];
 
-  await main.configResolved({ command: "build", root: configRoot });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "build", root: configRoot });
   await main.buildStart.call({
     addWatchFile(file: string) {
       watched.push(file);
@@ -572,7 +572,7 @@ it("watches and reloads a local preset dependency graph", async () => {
   const watched: string[] = [];
   const id = join(configRoot, "app.tsx");
 
-  await main.configResolved({ command: "serve", root: configRoot });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: configRoot });
   await main.buildStart.call({
     addWatchFile(file: string) {
       watched.push(file);
@@ -612,7 +612,7 @@ it("replaces stale preset graph sources while keeping the current graph and miss
   const main = pluginTeacss()[0] as any;
 
   try {
-    await main.configResolved({ command: "serve", root: configRoot });
+    await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: configRoot });
     await main.transform('<div class="brand:rule"></div>', id);
     const resolved = await main.resolveId("virtual:teacss.css");
     expect((await main.load(resolved)).includes("color:red")).toEqual(true);
@@ -685,7 +685,7 @@ it("keeps the last CSS snapshot while a configuration reload is pending", async 
   writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n');
   const main = pluginTeacss()[0] as any;
 
-  await main.configResolved({ command: "serve", root: configRoot });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: configRoot });
   await main.transform('<div class="brand:rule"></div>', id);
   const resolved = await main.resolveId("virtual:teacss.css");
   expect((await main.load(resolved)).includes("color:red")).toEqual(true);
@@ -727,7 +727,7 @@ it("keeps the last CSS snapshot when a configuration reload fails", async () => 
     ],
   })[0] as any;
 
-  await main.configResolved({ command: "serve", root: configRoot });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: configRoot });
   await main.transform('<div class="p:4"></div>', id);
   const resolved = await main.resolveId("virtual:teacss.css");
   expect((await main.load(resolved)).includes(".p\\:4")).toEqual(true);
@@ -767,7 +767,7 @@ it("watches recovery sources after staging fails and replays when a missing pres
     ],
   })[0] as any;
 
-  await main.configResolved({ command: "serve", root: configRoot });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: configRoot });
   main.configureServer({
     moduleGraph: {
       getModuleById(moduleId: string) {
@@ -828,7 +828,7 @@ it("recovers when a previously missing local preset is created", async () => {
   const main = pluginTeacss()[0] as any;
   const id = join(configRoot, "app.tsx");
 
-  await main.configResolved({ command: "serve", root: configRoot });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: configRoot });
   await main.transform('<div class="brand:rule"></div>', id);
   const resolved = await main.resolveId("virtual:teacss.css");
   expect((await main.load(resolved)).includes("color:red")).toEqual(true);
@@ -853,7 +853,7 @@ it("keeps CSS entry discovery when only Vite options are passed", async () => {
   const main = plugins[0] as any;
   const api = (plugins[1] as any).api;
 
-  await main.configResolved({ command: "serve", root: configRoot });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: configRoot });
 
   expect((await api.getContext().getConfig()).theme?.colors?.brand?.["500"]).toEqual("#abcabc");
 });
@@ -867,7 +867,7 @@ it("reloads when a higher-priority CSS entry is added", async () => {
   const main = pluginTeacss()[0] as any;
   const id = join(configRoot, "app.tsx");
 
-  await main.configResolved({ command: "serve", root: configRoot });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: configRoot });
   const resolved = await main.resolveId("virtual:teacss.css");
   await main.transform('<div class="bg-color:brand-500"></div>', id);
   expect((await main.load(resolved)).includes("#111111")).toEqual(true);
@@ -887,7 +887,7 @@ it("reloads the CSS configuration entry when it changes", async () => {
   const main = pluginTeacss()[0] as any;
   const id = join(configRoot, "app.tsx");
 
-  await main.configResolved({ command: "serve", root: configRoot });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: configRoot });
 
   const resolved = await main.resolveId("virtual:teacss.css");
   await main.transform('<div class="bg-color:brand-500"></div>', id);
@@ -909,7 +909,7 @@ it("replays source transformers after the CSS configuration reloads", async () =
   const plugins = pluginTeacss();
   const main = plugins[0] as any;
 
-  await main.configResolved({ command: "serve", root: configRoot });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: configRoot });
   const resolved = await main.resolveId("virtual:teacss.css");
   await main.transform('<div class=":css-card: d:flex"></div>', id);
   expect((await main.load(resolved)).includes("display:flex")).toEqual(true);
@@ -943,7 +943,7 @@ it("restores an unchanged module after the pipeline excludes and then includes i
   const main = plugins[0] as any;
   const ctx = (plugins[1] as any).api.getContext();
 
-  await main.configResolved({ command: "serve", root: configRoot });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: configRoot });
   const resolved = await main.resolveId("virtual:teacss.css");
   const initial = await main.transform(source, id);
   expect(initial.code.includes("pipeline-active")).toEqual(true);
@@ -987,7 +987,7 @@ it("activates an unchanged module that the initial pipeline excluded", async () 
   const messages: Array<{ type: string }> = [];
   const moduleNode = { url: "/app.tsx" };
 
-  await main.configResolved({ command: "serve", root: configRoot });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: configRoot });
   main.configureServer({
     moduleGraph: {
       getModuleById(moduleId: string) {
@@ -1042,7 +1042,7 @@ it("invalidates cached id-filtered transformer output across reloads while the g
   const messages: Array<{ type: string }> = [];
   const moduleNode = { url: "/hidden.tsx" };
 
-  await main.configResolved({ command: "serve", root: configRoot });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: configRoot });
   main.configureServer({
     moduleGraph: {
       getModuleById(moduleId: string) {
@@ -1107,7 +1107,7 @@ it("invalidates a module when config replay recovers its first failed transform"
   const messages: Array<{ type: string }> = [];
   const moduleNode = { url: "/recover.tsx" };
 
-  await main.configResolved({ command: "serve", root: configRoot });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: configRoot });
   main.configureServer({
     moduleGraph: {
       getModuleById(moduleId: string) {
@@ -1158,7 +1158,7 @@ it("invalidates Vite modules when configuration replay changes transformed code"
   const messages: Array<{ type: string }> = [];
   const moduleNode = { url: "/app.tsx" };
 
-  await main.configResolved({ command: "serve", root: configRoot });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: configRoot });
   main.configureServer({
     moduleGraph: {
       getModuleById(moduleId: string) {
@@ -1222,7 +1222,7 @@ it("finishes in-flight transforms before configuration replay", async () => {
   });
   const main = plugins[0] as any;
 
-  await main.configResolved({ command: "serve", root: configRoot });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: configRoot });
   const transform = main.transform('<div class="p:4"></div>', id);
   await started;
 
@@ -1239,7 +1239,7 @@ it("inlines @apply (incl. conditions) in .css via the directives transformer", a
   const plugins = pluginTeacss({ presets: [presetStandard()] });
   const main = plugins[0] as any;
 
-  await main.configResolved({ command: "serve", root: root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: root });
 
   const res = await main.transform(".btn{ @apply p:4 m:2@hover; }", join(root, "x.css"));
   expect(res?.code).toContain("padding:"); // unconditioned → inlined
@@ -1255,7 +1255,7 @@ it("runs the pre-phase transformer: `:css:` compiles to a hashed class (default-
   const plugins = pluginTeacss({ presets: [presetStandard()] });
   const main = plugins[0] as any;
 
-  await main.configResolved({ command: "serve", root: root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: root });
 
   // preset-standard ships transformerCompileClass (enforce: "pre") on by default;
   // the vite hook must run the pre phase for `:css:` to be rewritten.
@@ -1303,7 +1303,7 @@ it("emits a build placeholder and replaces it in generateBundle", async () => {
   const plugins = pluginTeacss({ presets: [presetStandard()] });
   const main = plugins[0] as any;
 
-  await main.configResolved({ command: "build", root: root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "build", root: root });
   const resolved = await main.resolveId("virtual:teacss.css");
 
   // Build mode serves a placeholder, not the (incomplete) CSS.
@@ -1335,7 +1335,7 @@ it("replaces the completed CSS hash when a watch rebuild finishes scanning", asy
   const buildContext = { addWatchFile() {} };
   const moduleId = join(root, "watch-build.html");
 
-  await main.configResolved({ command: "build", root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "build", root });
   const resolved = await main.resolveId("virtual:teacss.css");
 
   main.buildStart.call(buildContext);
@@ -1366,7 +1366,7 @@ it("removes production tokens from modules that leave the watch graph", async ()
   const detachedId = join(root, "detached.tsx");
   const activeId = join(root, "active.tsx");
 
-  await main.configResolved({ command: "build", root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "build", root });
   const resolved = await main.resolveId("virtual:teacss.css");
 
   main.buildStart.call(buildContext);
@@ -1410,7 +1410,7 @@ it("reconciles production modules when the virtual entry leaves the watch graph"
   const buildContext = { addWatchFile() {} };
   const detachedId = join(root, "detached-with-entry.tsx");
 
-  await main.configResolved({ command: "build", root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "build", root });
   const resolved = await main.resolveId("virtual:teacss.css");
 
   main.buildStart.call(buildContext);
@@ -1449,7 +1449,7 @@ it("preserves transformer-owned modules outside the Rollup graph", async () => {
   });
   const main = plugins[0] as any;
 
-  await main.configResolved({ command: "build", root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "build", root });
   const resolved = await main.resolveId("virtual:teacss.css");
   main.buildStart.call({ addWatchFile() {} });
   const placeholder = await main.load(resolved);
@@ -1474,7 +1474,7 @@ it("finalizes the production CSS hash before output rendering begins", async () 
   const api = plugins[1] as any;
   const moduleId = join(root, "build-end.html");
 
-  await main.configResolved({ command: "build", root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "build", root });
   const resolved = await main.resolveId("virtual:teacss.css");
 
   main.buildStart.call({ addWatchFile() {} });
@@ -1492,7 +1492,7 @@ it("rehashes a cached virtual stylesheet that remains in the production watch gr
   const buildContext = { addWatchFile() {} };
   const moduleId = join(root, "cached-watch-build.html");
 
-  await main.configResolved({ command: "build", root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "build", root });
   const resolved = await main.resolveId("virtual:teacss.css");
 
   main.buildStart.call(buildContext);
@@ -2042,7 +2042,7 @@ it("skips stylesheet generation when no CSS asset contains the build placeholder
   const main = plugins[0] as any;
   const ctx = (plugins[1] as any).api.getContext();
 
-  await main.configResolved({ command: "build", root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "build", root });
   await main.transform('<div class="p:4"></div>', join(root, "no-placeholder.html"));
   const generate = spyOn(ctx.generator, "generate");
   const bundle: Record<string, any> = {
@@ -2063,7 +2063,7 @@ it("invalidates generated CSS snapshots when the build context changes", async (
   const ctx = (plugins[1] as any).api.getContext();
   const id = join(root, "build-snapshot.html");
 
-  await main.configResolved({ command: "build", root });
+  await main.configResolved({ css: { transformer: "postcss" }, command: "build", root });
   const resolved = await main.resolveId("virtual:teacss.css");
   const placeholder = await main.load(resolved);
   await main.transform('<div class="p:4"></div>', id);
@@ -2101,7 +2101,7 @@ it.each(["serve", "build"])("keeps retained declaration members out of %s host c
     },
   };
   try {
-    await main.configResolved({ command, root: local });
+    await main.configResolved({ css: { transformer: "postcss" }, command, root: local });
     await main.buildStart.call(host);
     expect(watched).not.toContain(source);
     rmSync(source);
