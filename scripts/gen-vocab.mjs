@@ -33,7 +33,7 @@ const check = process.argv.includes("--check");
 // Reduce the generated CSS to the utility's own declarations: take the last
 // `{ … }` block — see `stories/standard/_vocab/declsOf.ts` (shared with the parity test).
 
-const gen = await createGenerator({ presets: [presetStandard()] });
+const gen = await createGenerator({ presets: [presetStandard()] }, { engine: "ts" });
 const out = {};
 const metadata = {};
 const emptyTokens = [];
