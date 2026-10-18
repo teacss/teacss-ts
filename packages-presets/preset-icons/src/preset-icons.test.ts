@@ -449,3 +449,13 @@ it("prints nothing when a collection loader throws and warn is off", async () =>
 
   expect(seen).toEqual([]);
 });
+
+it("tags the preset with the raw factory options for engine facades", () => {
+  const ICONS = Symbol.for("@teacss/preset-icons/options");
+  const options = { scale: 1.2, collections: { lucide: async () => ({ prefix: "lucide", icons: {} }) } };
+  const preset = presetIcons(options) as unknown as Record<symbol, unknown>;
+  expect(preset[ICONS]).toBe(options);
+  expect((presetIcons() as unknown as Record<symbol, unknown>)[ICONS]).toEqual({});
+  expect(Object.getOwnPropertyDescriptor(preset, ICONS)?.enumerable).toBe(false);
+  expect((browserEntry.presetIcons() as unknown as Record<symbol, unknown>)[ICONS]).toEqual({});
+});
