@@ -15,6 +15,9 @@ function preflightValue<Value>(source: object, key: PropertyKey): Value | undefi
 export async function generateApplyPreflights<Theme extends object>(generator: TeacssGenerator<Theme>, generated: readonly StringifiedUtil<Theme>[], filename?: string): Promise<string> {
   if (!generated.length) return "";
 
+  // A Rust-backed generator exposes `config.preflights` only after its TypeScript
+  // fallback exists (v02.9 §8.10); the TS generator has no such member.
+  await (generator as unknown as { [key: symbol]: (() => Promise<unknown>) | undefined })[Symbol.for("@teacss/engine/materialize")]?.();
   const config = generator.config;
   const preflights: Preflight[] = [];
   const assertCurrent = () => {
@@ -35,12 +38,15 @@ export async function generateApplyPreflights<Theme extends object>(generator: T
 
   // Reuse Core's layer materialization without matching more utility selectors
   // or changing the live generator's configuration and incremental state.
-  const output = await createGenerator({
-    layers: config.layers,
-    sortLayers: config.sortLayers,
-    outputToCssLayers: config.outputToCssLayers,
-    preflights,
-  });
+  const output = await createGenerator(
+    {
+      layers: config.layers,
+      sortLayers: config.sortLayers,
+      outputToCssLayers: config.outputToCssLayers,
+      preflights,
+    },
+    { engine: "ts" },
+  );
   const result = await output.generate(new Set<string>(), { safelist: false });
   assertCurrent();
   // Dependencies describe document-wide themes, not classes exported by this

@@ -10,7 +10,32 @@ import { handleScreen } from "./screen";
 import { hasStrayEntryDirectives, stripStrayEntryDirectives } from "./stripEntryDirectives";
 import type { TransformerDirectivesContext, TransformerDirectivesOptions } from "./types";
 
+const ENGINE_INSTANCE = Symbol.for("@teacss/engine/instance");
+/** Structural view of the Rust engine (v02.2 §3); no dependency on @teacss/engine. */
+interface RustEngine {
+  transformStylesheet(id: string, code: string): { edits: Array<{ start: number; end: number; text: string }> } | null;
+}
+
+function usesDefaultDirectiveOptions(options: TransformerDirectivesOptions): boolean {
+  const applyVariable = options.applyVariable;
+  const defaultApply = applyVariable === undefined || (Array.isArray(applyVariable) ? applyVariable.length === 1 && applyVariable[0] === "--at-apply" : applyVariable === "--at-apply");
+  return defaultApply && (options.throwOnMissing === undefined || options.throwOnMissing === true);
+}
+
 export async function transformDirectives(code: MagicStringLike, generator: TeacssGenerator, options: TransformerDirectivesOptions, filename?: string, originalCode?: string, offset?: number) {
+  // Rust backend (v02.9 §6.3): the engine owns @apply/--at-apply/@screen/theme()/icon()
+  // and the trailing apply preflights. Nested Raw re-entries (originalCode set) and
+  // non-default options stay on the TypeScript path below.
+  const engine = (generator as { [ENGINE_INSTANCE]?: RustEngine | null })[ENGINE_INSTANCE];
+  if (engine && originalCode === undefined && usesDefaultDirectiveOptions(options)) {
+    const result = engine.transformStylesheet(filename ?? "", code.original);
+    if (result)
+      for (const { start, end, text } of result.edits) {
+        if (start === end) code.appendLeft(start, text);
+        else code.overwrite(start, end, text);
+      }
+    return;
+  }
   const applyUtilities = new Map<number, StringifiedUtil[]>();
   await transformStylesheet(code, generator, options, applyUtilities, filename, originalCode, offset);
   // Keep dependencies with the CSS module that consumes them. Bundlers may
