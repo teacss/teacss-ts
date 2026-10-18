@@ -210,7 +210,10 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
   let rawConfig = {} as Config;
   let configFileList: string[] = [];
   let generator: TeacssGenerator;
-  const _generator = createGenerator(rawConfig, defaults).then((r) => {
+  // First-party integrations opt into the engine hook; an explicit `engine`
+  // (e.g. the language service's "ts") wins (v02.9 §8.5).
+  const generatorDefaults: UserConfigDefaults = defaults.engine === undefined ? { ...defaults, engine: "auto" } : defaults;
+  const _generator = createGenerator(rawConfig, generatorDefaults).then((r) => {
     generator = r;
     return r;
   });
