@@ -599,3 +599,34 @@ it("accepts public successful resolution before its promise continuation", async
   expect(reportError.mock.calls[0]?.[0]).toEqual("[@teacss/config] Error resolving config from the CSS entry:");
   expect(reportError.mock.calls[0]?.[1]).toEqual("subsequent failure");
 });
+
+it("carries entry provenance and declaration state on the config object as non-enumerable symbols", async () => {
+  const dir = tempDir();
+  writeFileSync(join(dir, "defs.css"), '@shortcut card "m:2";\n@safelist "p:4";\n');
+  writeFileSync(join(dir, "index.css"), '@teacss;\n@source "./defs.css";\n@shortcut btn "p:4";\n');
+  const result = await loadConfig(dir, dir, { presets: [{ name: "fixture" }], envMode: "dev" } as any);
+  const config = result.config as any;
+  const provenance = config[Symbol.for("@teacss/config/entry-provenance")];
+  expect(provenance).toEqual({ base: dir, entryFile: join(dir, "index.css"), entryCss: undefined, derivedKeys: ["presets", "theme", "content", "shortcuts", "safelist"] });
+  expect(Object.isFrozen(provenance)).toBe(true);
+  const state = config[Symbol.for("@teacss/config/source-declarations")];
+  expect(state?.consumed?.status).toBe("read");
+  expect(state.consumed.members.map((m: { path: string }) => m.path)).toEqual([join(dir, "defs.css")]);
+  expect(Object.keys(config).sort()).toEqual(["content", "envMode", "presets", "safelist", "shortcuts", "theme"]);
+  expect(
+    Object.getOwnPropertySymbols(config)
+      .map((s) => s.description)
+      .sort(),
+  ).toEqual(["@teacss/config/entry-provenance", "@teacss/config/source-declarations"]);
+});
+
+it("records unsaved entry text in provenance when sourceOverrides hit the entry", async () => {
+  const dir = tempDir();
+  const entry = join(dir, "index.css");
+  writeFileSync(entry, "@teacss;\n");
+  const { resolveEntryConfig } = await import("./index");
+  const { config } = await resolveEntryConfig('@teacss;\n@shortcut btn "p:4";\n', dir, entry, new Map([[entry, '@teacss;\n@shortcut btn "p:4";\n']]));
+  const provenance = (config as any)[Symbol.for("@teacss/config/entry-provenance")];
+  expect(provenance.entryCss).toBe('@teacss;\n@shortcut btn "p:4";\n');
+  expect(provenance.derivedKeys).toEqual(["presets", "theme", "shortcuts"]);
+});
