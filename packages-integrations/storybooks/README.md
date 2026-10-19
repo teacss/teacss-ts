@@ -52,3 +52,11 @@ globals, scene keys, and exports. See the [browser acceptance procedure](../../d
 Generated Standard references use the current vocabulary directly. Their private
 row and page metadata contain no compatibility alias roles or lists; keep retired
 spellings in migration guidance and rejection tests.
+
+The manager uses a separate document with a fixed ink/gray theme. Its sidebar and
+toolbar mirror the sunken neutral material; preview palette controls affect the
+examples. Appearance stays synchronized between both documents. Shared preview
+chrome uses Official heading, prose and label roles and materials without changing
+the styles demonstrated inside specimens. Code remains monospace with ligatures
+disabled. Variable activities include their parent definitions and child consumers
+in both the preview and copied usage code.

@@ -14,7 +14,7 @@ import type { VocabRow, VocabTable } from "./types";
 const muted = "color-mix(in oklab, currentColor 55%, transparent)";
 const exampleGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,150px),1fr))] gap:3 min-w:0";
 const exampleCardClassName = "d:grid gap:2 min-w:0";
-const exampleLabelClassName = "font-family:mono font-size:[13px] text-color:primary-900 overflow-wrap:anywhere";
+const exampleLabelClassName = "font-family:mono font-size:1x text-color:primary-900 overflow-wrap:anywhere";
 const exampleFrameClassName = "min-h:18 d:grid pli:center p:3 overflow:hidden border-width:1 border-color:neutral-400 rd:2x bg-color:neutral-150";
 const sceneShell: CSSProperties = { width: "100%", minHeight: 112, boxSizing: "border-box" };
 const sceneFineText: CSSProperties = { fontSize: 11.5, color: muted, lineHeight: 1.35 };
@@ -566,49 +566,30 @@ function TokenReferenceForProfile({ anchorPrefix, groups, profile }: { anchorPre
   );
 }
 
-const tierTone: Record<VocabPageMetadata["tier"], string> = {
-  stable: "bg-color:primary-200 text-color:primary-950",
-  advanced: "bg-color:general-200 text-color:general-950",
-  experimental: "bg-color:warning-200 text-color:warning-950",
-};
-
-function VocabPageStatus({ property, metadata, rows }: { property: string; metadata: VocabPageMetadata; rows: readonly VocabRow[] }) {
-  const tierGuidance = metadata.tier === "stable" ? "Recommended default surface." : metadata.tier === "advanced" ? "Use when the stable shorthand is not precise enough." : "TeaCSS experimental surface; expect the authoring contract to change.";
+function VocabPageStatus({ property, metadata }: { property: string; metadata: VocabPageMetadata }) {
   const experimentalTokenCount = Object.values(metadata.tokenStatuses ?? {}).filter((status) => status.tier === "experimental").length;
-  const prefixes = [...new Set(rows.map((row) => tokenPrefix(row.class)).filter(Boolean))];
-  const valueForms = referenceGroupDefinitions.filter(({ key }) => rows.some((row) => semanticGroupKey(row) === key));
+  const prefixes = property === "variable" ? [] : Object.entries(metadata.prefixForms);
+  const showStatus = metadata.tier === "experimental" || Boolean(metadata.browserGate) || experimentalTokenCount > 0;
   return (
-    <aside aria-label="Property overview" data-vocab-page={property} data-vocab-tier={metadata.tier} data-vocab-kind={metadata.kind} className="d:grid gap:4 p:5 rd:3x bg-color:neutral-150 text-color:neutral-950 font-size:[14px] line-height:[1.6] min-w:0">
-      <div className="d:flex flex-wrap:wrap ali:center gap:3">
-        <strong className={`p-inline:2 p-block:1 rd:2x font-size:[12px] font-weight:6x ${tierTone[metadata.tier]}`}>{metadata.tier}</strong>
-        <span>{tierGuidance}</span>
-        <span className="text-color:neutral-900">CSS mapping: {metadata.kind === "mixed" ? metadata.kinds.join(" + ") : metadata.kind}</span>
-      </div>
-      <dl className="m:0 d:grid gap:3 min-w:0">
-        {prefixes.length ? (
-          <div className="d:grid grid-columns:[110px_minmax(0,1fr)] grid-columns:[minmax(0,1fr)]@max-[620px] gap:2 min-w:0">
-            <dt className="font-weight:6x">Utility prefixes</dt>
-            <dd className="m:0 d:flex flex-wrap:wrap gap:2 min-w:0">
-              {prefixes.map((prefix) => (
-                <code key={prefix} className="p-inline:2 rd:1x bg-color:neutral-200 text-color:primary-900 overflow-wrap:anywhere">
-                  {prefix}
-                </code>
-              ))}
-            </dd>
-          </div>
-        ) : null}
-        {valueForms.length ? (
-          <div className="d:grid grid-columns:[110px_minmax(0,1fr)] grid-columns:[minmax(0,1fr)]@max-[620px] gap:2 min-w:0">
-            <dt className="font-weight:6x">Value groups</dt>
-            <dd className="m:0 text-color:neutral-900">{valueForms.map(({ title }) => title).join(" · ")}</dd>
-          </div>
-        ) : null}
-      </dl>
-      {metadata.browserGate ? <span>{metadata.browserGate}</span> : null}
+    <aside hidden={!prefixes.length && !showStatus} aria-label="Property overview" data-vocab-page={property} data-vocab-tier={metadata.tier} data-vocab-kind={metadata.kind} className={prefixes.length || showStatus ? "material-surface d:grid gap:4 p:4 text-color:neutral-950 prose-3x prose-2x@sm min-w:0" : undefined}>
+      {metadata.tier === "experimental" ? <p className="m:0">Experimental authoring syntax may change. Check the generated CSS and browser support before using it.</p> : null}
+      {prefixes.length ? (
+        <dl className="m:0 d:grid gap:3 min-w:0">
+          {prefixes.map(([prefix, forms]) => (
+            <div key={prefix} className="d:grid grid-columns:[minmax(110px,0.3fr)_minmax(0,1fr)] grid-columns:[minmax(0,1fr)]@max-[620px] gap:2 min-w:0">
+              <dt>
+                <code className="font-family:mono overflow-wrap:anywhere">{prefix}</code>
+              </dt>
+              <dd className="m:0 text-color:neutral-900">{[forms.arbitrary ? "Bracket values" : null, forms.variable ? "CSS variables" : null, forms.global ? "Global keywords" : null].filter(Boolean).join(" · ") || "See the supported values in Token reference."}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+      {metadata.browserGate ? <p className="m:0">{metadata.browserGate}</p> : null}
       {experimentalTokenCount > 0 ? (
-        <span>
+        <p className="m:0">
           {experimentalTokenCount} experimental {experimentalTokenCount === 1 ? "token is" : "tokens are"} labeled in Token reference.
-        </span>
+        </p>
       ) : null}
     </aside>
   );
@@ -624,7 +605,7 @@ export function propRender(category: string, property: string, Demo?: ComponentT
 
     const definition = standardLearningDefinition(category, property);
     const node = (
-      <RuleReferenceProvider reference={rows.length > 0 ? () => <GeneratedTokenReference category={category} property={property} rows={rows} /> : null} overview={<VocabPageStatus property={property} metadata={pageMetadata} rows={canonicalRows} />}>
+      <RuleReferenceProvider reference={rows.length > 0 ? () => <GeneratedTokenReference category={category} property={property} rows={rows} /> : null} overview={<VocabPageStatus property={property} metadata={pageMetadata} />}>
         {Demo ? (
           <Demo />
         ) : (

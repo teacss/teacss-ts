@@ -143,3 +143,186 @@ export async function checkDocumentationDesign(page, base) {
   if (failures.length) throw new AggregateError(failures, failures.map((error) => error.message).join("\n"));
   return evidence;
 }
+
+export async function checkStorybookChrome(page, base) {
+  const evidence = [];
+  const failures = [];
+  async function check(name, run) {
+    try {
+      await run();
+      evidence.push(name);
+    } catch (error) {
+      failures.push(new Error(`${name}: ${error.message}`, { cause: error }));
+    }
+  }
+  for (const theme of ["light", "dark"]) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const manager = new URL(base);
+    manager.search = new URLSearchParams({ path: "/story/standard-bases--variable", globals: `theme:${theme};primary:ink;neutral:gray` }).toString();
+    await page.goto(manager.href, { waitUntil: "networkidle" });
+    const frame = page.frameLocator("#storybook-preview-iframe");
+    await frame.getByRole("heading", { name: "variable", exact: true }).waitFor();
+    await page.locator(`html[data-css-appearance="${theme}"]`).waitFor({ state: "attached" });
+    await check(`${theme} manager type and machine metadata`, async () => {
+      const samples = await page
+        .locator('#storybook-explorer-searchfield, [data-testid="sb-preview-toolbar"] button, .sidebar-item a[rel="canonical"], [data-action="collapse-root"] span')
+        .evaluateAll((nodes) => nodes.filter((node) => node.getBoundingClientRect().width > 0).map((node) => ({ text: node.textContent, size: getComputedStyle(node).fontSize, font: getComputedStyle(node).fontFamily })));
+      assert.ok(samples.length > 5, "Navigation typography check has rendered controls");
+      for (const sample of samples) {
+        assert.ok(["12px", "14px", "16px"].includes(sample.size), `${sample.text || "Search"}: ${sample.size} is outside the label scale`);
+        assert.match(sample.font, /Geist Sans/);
+      }
+      const icons = await page
+        .locator(".sidebar-item svg")
+        .evaluateAll((nodes) =>
+          nodes
+            .filter((node) => node.getBoundingClientRect().width > 0)
+            .map((node) => ({ icon: getComputedStyle(node).color, row: node.closest(".sidebar-item").dataset.selected === "true" ? getComputedStyle(node.closest(".sidebar-item")).color : getComputedStyle(document.documentElement).getPropertyValue("--teacss-manager-focus").trim() })),
+        );
+      assert.ok(icons.length > 0);
+      for (const icon of icons) assert.equal(icon.icon, icon.row.startsWith("#") ? (theme === "light" ? "rgb(100, 100, 100)" : "rgb(180, 180, 180)") : icon.row, "Navigation icons use neutral colors");
+      const version = await page.locator('#storybook-sidebar-region a[title^="TeaCSS"]').evaluate((node) => ({ font: getComputedStyle(node, "::after").fontFamily, size: getComputedStyle(node, "::after").fontSize }));
+      assert.match(version.font, /Geist Mono/);
+      assert.equal(version.size, "12px");
+      const toolbarAction = page.getByRole("button", { name: "Go to TeaCSS introduction", exact: true });
+      await toolbarAction.hover();
+      const hover = await toolbarAction.evaluate((node) => ({ background: getComputedStyle(node).backgroundColor, transition: getComputedStyle(node).transitionDuration }));
+      assert.equal(hover.background, theme === "light" ? "rgb(240, 240, 240)" : "rgb(42, 42, 42)");
+      assert.equal(hover.transition, "0s");
+      await page.mouse.move(0, 0);
+    });
+    await check(`${theme} manager docked materials`, async () => {
+      const backgrounds = await page.locator('#storybook-sidebar-region, [role="toolbar"]').evaluateAll((nodes) =>
+        nodes.map((node) => {
+          let current = node;
+          while (current && getComputedStyle(current).backgroundColor === "rgba(0, 0, 0, 0)") current = current.parentElement;
+          return current ? getComputedStyle(current).backgroundColor : null;
+        }),
+      );
+      assert.ok(backgrounds.length >= 2);
+      for (const background of backgrounds) assert.equal(background, theme === "light" ? "rgb(249, 249, 249)" : "rgb(25, 25, 25)", "Docked navigation and tools use the sunken step");
+    });
+    await check(`${theme} preview reading hierarchy and toolbar`, async () => {
+      assert.equal(await frame.getByRole("heading", { name: "variable", exact: true }).evaluate((node) => getComputedStyle(node).fontSize), "24px");
+      const actions = frame.locator("[data-learning-actions] button");
+      const states = await actions.evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const s = getComputedStyle(node);
+          return { background: s.backgroundColor, border: s.borderTopColor, font: s.fontFamily, scale: s.scale };
+        }),
+      );
+      assert.equal(states.length, 2);
+      for (const state of states) {
+        assert.equal(state.background, "rgba(0, 0, 0, 0)");
+        assert.equal(state.border, "rgba(0, 0, 0, 0)");
+        assert.match(state.font, /Geist Sans/);
+        assert.equal(state.scale, "none");
+      }
+      await actions.first().hover();
+      await page.mouse.down();
+      try {
+        assert.equal(await actions.first().evaluate((node) => getComputedStyle(node).transitionDuration), "0s");
+      } finally {
+        await page.mouse.up();
+        await page.mouse.move(0, 0);
+      }
+    });
+    await check(`${theme} variable overview describes the language accurately`, async () => {
+      const main = await frame.locator("main").innerText();
+      assert.doesNotMatch(main, /Recommended default surface|CSS mapping:|Utility prefixes|Value groups|Complete list of variable definitions/);
+      assert.match(main, /\$name:value/);
+      assert.match(main, /\$name/);
+      assert.equal(await frame.locator('[data-vocab-page="variable"]').evaluate((node) => node.hidden && node.parentElement.tagName === "SECTION"), true, "Empty overview leaves no visible wrapper or extra grid row");
+    });
+    await check(`${theme} variable definitions reach a visible consumer`, async () => {
+      const choices = frame.getByRole("combobox", { name: "Example value", exact: true });
+      for (const token of ["$gap:1rem", "$brand:$color-primary-900", "$x:$gap"]) {
+        await choices.selectOption({ label: token });
+        const variable = `--${token.slice(1, token.indexOf(":"))}`;
+        await frame.locator("[data-learning-measurement] dt").filter({ hasText: variable }).waitFor();
+        const propagation = await frame.locator("[data-learning-target]").evaluate((target, variable) => {
+          const value = getComputedStyle(target).getPropertyValue(variable).trim();
+          const consumer = [...target.querySelectorAll("*")].find((node) => node.getBoundingClientRect().width > 0 && [...node.classList].some((name) => name.includes(`:$${variable.slice(2)}`)));
+          return {
+            value,
+            consumer: consumer
+              ? {
+                  className: consumer.className,
+                  value: getComputedStyle(consumer).getPropertyValue(variable).trim(),
+                  width: consumer.getBoundingClientRect().width,
+                  height: consumer.getBoundingClientRect().height,
+                  padding: getComputedStyle(consumer).padding,
+                  background: getComputedStyle(consumer).backgroundColor,
+                  markerInset: consumer.firstElementChild.getBoundingClientRect().left - consumer.getBoundingClientRect().left,
+                }
+              : null,
+          };
+        }, variable);
+        assert.notEqual(propagation.value, "", `${token}: selected declaration is measured`);
+        assert.ok(propagation.consumer, `${token}: a visible child consumes the declared variable`);
+        assert.equal(propagation.consumer.value, propagation.value);
+        assert.ok(propagation.consumer.width > 0 && propagation.consumer.height > 0);
+        const resolved = await frame.locator("html").evaluate((node, variable) => {
+          const probe = document.createElement("span");
+          probe.style.color = "var(--color-primary-900)";
+          node.append(probe);
+          const result = variable === "--brand" ? getComputedStyle(probe).color : `${Number.parseFloat(getComputedStyle(node).fontSize)}px`;
+          probe.remove();
+          return result;
+        }, variable);
+        if (variable === "--brand") assert.equal(propagation.consumer.background, resolved);
+        else if (variable === "--x") assert.equal(`${propagation.consumer.width}px`, resolved);
+        else {
+          assert.equal(propagation.consumer.padding, resolved);
+          assert.equal(`${propagation.consumer.markerInset}px`, resolved);
+        }
+      }
+    });
+    await check(`${theme} variable consumers show the inherited value`, async () => {
+      const choices = frame.getByRole("combobox", { name: "Example value", exact: true });
+      for (const [token, property] of [
+        ["m:$gap", "margin"],
+        ["p:$gap", "padding"],
+        ["w:$gap", "width"],
+      ]) {
+        await choices.selectOption({ label: token });
+        const measurement = frame.locator("[data-learning-measurement] dl > div").filter({ has: frame.locator("dt").getByText(property, { exact: true }) });
+        await measurement.waitFor();
+        const actual = await frame.locator("[data-learning-target]").evaluate((node, property) => ({ value: getComputedStyle(node).getPropertyValue(property), variable: getComputedStyle(node).getPropertyValue("--gap").trim() }), property);
+        assert.notEqual(actual.variable, "");
+        assert.equal(actual.value, await frame.locator("html").evaluate((node) => getComputedStyle(node).fontSize), `${token} resolves the inherited 1rem value`);
+        assert.equal(await measurement.locator("dd").innerText(), actual.value);
+      }
+      await frame.locator("[data-code-disclosure]").click();
+      const listing = frame.locator('[data-code-presentation="learning"] [aria-label="Code listing"]');
+      const code = await listing.locator("pre").evaluate((node) => ({ font: getComputedStyle(node).fontFamily, ligatures: getComputedStyle(node).fontVariantLigatures, transition: getComputedStyle(node.parentElement).transitionDuration }));
+      assert.match(code.font, /Geist Mono/);
+      assert.equal(code.ligatures, "none");
+      assert.equal(code.transition, "0s", "Code disclosure does not animate its height");
+      assert.doesNotMatch(await listing.innerText(), /data-learning-/);
+    });
+    await check(`${theme} reference typography and surfaces`, async () => {
+      const reference = frame.locator("details[data-token-reference]");
+      await reference.locator("summary").click();
+      const token = reference.getByRole("button", { name: "$gap:1rem", exact: true });
+      await token.click();
+      const details = frame.getByRole("region", { name: "Selected token details", exact: true });
+      const styles = await details.evaluate((node) => {
+        const panel = getComputedStyle(node);
+        const heading = getComputedStyle(node.querySelector("h3"));
+        const code = getComputedStyle(node.querySelector("pre code"));
+        return { border: panel.borderTopWidth, radius: panel.borderTopLeftRadius, heading: heading.fontFamily, size: heading.fontSize, code: code.fontFamily, ligatures: code.fontVariantLigatures };
+      });
+      assert.equal(styles.border, "1px");
+      assert.equal(styles.radius, "8px");
+      assert.match(styles.heading, /Geist Sans/);
+      assert.ok(Number.parseFloat(styles.size) >= 16);
+      assert.match(styles.code, /Geist Mono/);
+      assert.equal(styles.ligatures, "none");
+      await details.getByRole("button", { name: "Close details", exact: true }).click();
+      assert.equal(await token.evaluate((node) => document.activeElement === node), true);
+    });
+  }
+  if (failures.length) throw new AggregateError(failures, failures.map((error) => error.message).join("\n"));
+  return evidence;
+}

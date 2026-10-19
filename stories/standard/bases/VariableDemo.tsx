@@ -26,7 +26,7 @@ function VariableToken({ className }: { className: VariableClassName }) {
   return <TokenLabel>{className}</TokenLabel>;
 }
 
-const variableReferenceNote = "Complete list of variable definitions and variable consumers used by this page. Open when you need the generated surface.";
+const variableReferenceNote = "Representative examples of variable definitions and consumers. Open a token to inspect its generated CSS.";
 
 function VariableTokenReference() {
   const groups: RuleReferenceGroup[] = [
@@ -50,16 +50,6 @@ const variableExampleGroups = [
     title: "Define variables",
     note: "$name:value writes a CSS custom property on the current element, so a parent can define semantic values once for its children.",
     samples: [
-      <LabeledSample key="$brand:$color-primary-900" label={<VariableToken className="$brand:$color-primary-900" />}>
-        <div className={`$brand:$color-primary-900 ${variableWrapFrameClassName}`} data-variable-scope="">
-          <span className={`bg-color:$brand text-color:primary-100 ${chipClassName}`} data-variable-consumer="">
-            brand fill
-          </span>
-          <span className={`text-color:$brand ${whiteChipClassName}`} data-variable-consumer="">
-            brand text
-          </span>
-        </div>
-      </LabeledSample>,
       <LabeledSample key="$gap:1rem" label={<VariableToken className="$gap:1rem" />}>
         <div className={`$gap:1rem ${variableWrapFrameClassName}`} data-variable-scope="">
           <span className={`p:$gap bg-color:primary-800 text-color:primary-000 ${unpaddedChipClassName}`} data-variable-consumer="">

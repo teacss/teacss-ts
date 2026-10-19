@@ -7,9 +7,8 @@ describe("DemoCanvas", () => {
   it("gives the page heading and introduction a readable document hierarchy", () => {
     const html = renderToStaticMarkup(<DemoCanvas title="Article" intro="An explanatory paragraph." />);
     const heading = html.match(/<h1 class="([^"]*)"/)?.[1] ?? "";
-    expect(heading).toContain("font-size:5x font-weight:6x");
-    expect(heading).toContain("line-height:4x");
-    expect(html).toContain('max-w:[70ch] font-size:3x font-size:2x@sm line-height:4x line-height:3x@sm text-color:neutral-950">An explanatory paragraph.');
+    expect(heading).toContain("heading-6x");
+    expect(html).toContain('max-w:[70ch] prose-3x prose-2x@sm text-color:neutral-950">An explanatory paragraph.');
   });
 
   it("uses TeaCSS utilities for shared layout without injected styles", () => {
@@ -89,7 +88,7 @@ describe("DemoCanvas", () => {
     expect(html.includes("dc-sections")).toEqual(false);
   });
 
-  it("keeps a complete single-sentence learning intro and shortens only a long first sentence", () => {
+  it("preserves the full learning introduction including qualifications after the first sentence", () => {
     const definition: LearningDefinition = { id: "standard-test--intro", defaultScene: "sample", scenes: { sample: { label: "Sample", note: "Example", defaults: {}, render: () => <div>preview</div>, tokens: () => [] } } };
     const sentence = "Learn how this property changes the space inside a box.";
     const renderIntro = (intro: string) =>
@@ -100,8 +99,7 @@ describe("DemoCanvas", () => {
       );
 
     expect(renderIntro(sentence)).toContain(`>${sentence}</p>`);
-    expect(renderIntro(`${sentence} Then compare the other examples.`)).toContain(`>${sentence}</p>`);
-    expect(renderIntro(`${sentence} Then compare the other examples.`)).not.toContain("Then compare");
+    expect(renderIntro(`${sentence} This applies only to the content box.`)).toContain(`>${sentence} This applies only to the content box.</p>`);
     expect(renderIntro("Learn padding. Compare examples.")).toContain(">Learn padding. Compare examples.</p>");
   });
 

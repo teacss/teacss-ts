@@ -87,7 +87,7 @@ describe("background pattern gallery", () => {
     expect(html.match(/<h1\b/gu)).toHaveLength(1);
     expect(html).toContain(">background-pattern</h1>");
     expect(html.match(/data-doc-heading=/gu)).toHaveLength(rows.length);
-    expect(html).toContain(">Copy</button>");
+    expect(html).toContain(">Copy code</button>");
     expect(html).toContain("The surface stays visible.");
     expect(html).toContain("Aster’s line-grid also owns a shaded background gradient.");
   });

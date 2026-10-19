@@ -114,7 +114,7 @@ button.rg-token {
 
 .rg-token:hover,
 .rg-token:focus-visible {
-  color: var(--teacss-accent-hover);
+  color: var(--color-neutral-950);
   background: var(--color-neutral-300);
 }
 
@@ -147,10 +147,6 @@ button.rg-token {
   overflow-wrap: anywhere;
   line-height: var(--line-height-2x);
   font-size: var(--font-size-2x);
-  color: var(--color-neutral-950, #18181b);
-  background: var(--color-neutral-100, #fff);
-  border: 1px solid var(--color-neutral-600);
-  border-radius: var(--radius-4x);
   padding: calc(var(--spacing) * 4);
 }
 
@@ -215,4 +211,13 @@ button.rg-token {
 .rg-token:not([data-dismissed="true"]):focus .rg-card,
 .rg-token:not([data-dismissed="true"]):focus-visible .rg-card {
   display: block;
+}
+
+[data-code-presentation] pre,
+[data-learning-code] pre,
+[data-learning-token] code,
+[data-token-reference] code,
+[data-selected-token] pre,
+.rg-card code {
+  font-variant-ligatures: none;
 }

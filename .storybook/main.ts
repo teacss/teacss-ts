@@ -147,7 +147,7 @@ const config: StorybookConfig = {
     <style>
       ${managerFontFaces}
       /* Keep Storybook's native brand link and center its workspace version. */
-      #storybook-sidebar-region a[title^="TeaCSS v"] {
+      #storybook-sidebar-region a[title="TeaCSS"] {
         display: inline-flex;
         flex-direction: row;
         align-items: center;
@@ -155,31 +155,76 @@ const config: StorybookConfig = {
         line-height: 1;
       }
 
-      #storybook-sidebar-region a[title^="TeaCSS v"] img {
+      #storybook-sidebar-region a[title="TeaCSS"] img {
         width: 112px;
         max-width: 100% !important;
         max-height: 24px;
         object-fit: contain;
       }
 
-      #storybook-sidebar-region a[title^="TeaCSS v"]::after {
+      #storybook-sidebar-region a[title="TeaCSS"]::after {
         content: "v${version}";
-        font-size: 10px;
+        font-family: "Geist Mono", monospace;
+        font-size: 12px;
+        font-variant-ligatures: none;
         font-weight: 400;
-        opacity: 0.7;
+        color: var(--teacss-manager-focus, #646464);
         white-space: nowrap;
       }
 
-      /* Sidebar feedback is immediate, including before the manager initializes. */
-      #storybook-sidebar-region button,
-      #storybook-sidebar-region .sidebar-item {
+      #storybook-sidebar-region,
+      #storybook-preview-wrapper,
+      #storybook-panel-root {
+        box-shadow: none;
+        border-radius: 0;
+      }
+      #storybook-sidebar-region,
+      [data-testid="sb-preview-toolbar"] {
+        background: var(--teacss-manager-sunken, #f9f9f9);
+        box-shadow: none;
+      }
+      #storybook-sidebar-region :is(button, input, a, .sidebar-item),
+      [data-testid="sb-preview-toolbar"] :is(button, a),
+      #storybook-panel-root :is(button, input, select, [role="tab"]),
+      [role="menu"], [role="menuitem"], [role="listbox"], [role="option"],
+      [data-radix-popper-content-wrapper] {
+        font-family: "Geist Sans", sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      #storybook-sidebar-region :is(kbd, code),
+      [data-testid="sb-preview-toolbar"] :is(kbd, code),
+      [role="menu"] :is(kbd, code) {
+        font-family: "Geist Mono", monospace;
+        font-size: 12px;
+        font-variant-ligatures: none;
+      }
+      #storybook-sidebar-region :is(button, a, .sidebar-item),
+      [data-testid="sb-preview-toolbar"] :is(button, a),
+      [role="menuitem"], [role="option"] {
         transition: none;
       }
+      #storybook-sidebar-region button:not(:disabled):not([data-selected="true"]):not(.sidebar-item[data-selected="true"] *):hover,
+      #storybook-sidebar-region .sidebar-item:not([data-selected="true"]):hover,
+      [data-testid="sb-preview-toolbar"] :is(button, a):hover,
+      [role="menuitem"]:hover, [role="option"]:hover {
+        background-color: var(--teacss-manager-hover-bg, #f0f0f0);
+      }
+      #storybook-sidebar-region button:not(:disabled):not([data-selected="true"]):not(.sidebar-item[data-selected="true"] *):active,
+      [data-testid="sb-preview-toolbar"] button:not(:disabled):active,
+      [role="menuitem"]:active, [role="option"]:active {
+        background-color: var(--teacss-manager-pressed-bg, #e8e8e8);
+        transform: none;
+      }
+      #storybook-sidebar-region :is(button, input, a):focus-visible,
+      [data-testid="sb-preview-toolbar"] :is(button, a):focus-visible,
+      [role="menuitem"]:focus-visible, [role="option"]:focus-visible {
+        outline: 2px solid var(--teacss-manager-focus, #646464);
+        outline-offset: 2px;
+      }
 
-      /* Use the same gray hover surface for sidebar rows and controls. */
-      #storybook-sidebar-region button:not(:disabled):not([data-selected="true"]):not(.sidebar-item[data-selected="true"] *):is(:hover, :active),
-      #storybook-sidebar-region .sidebar-item:not([data-selected="true"]):hover {
-        background-color: var(--teacss-manager-hover-bg, #efefef);
+      #storybook-sidebar-region .sidebar-item:not([data-selected="true"]) svg {
+        color: var(--teacss-manager-focus, #646464);
       }
 
       /* Storybook fixes selected rows to white text; ink needs dark text here. */

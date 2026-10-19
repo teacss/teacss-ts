@@ -99,7 +99,7 @@ export async function checkDensePresentation(page, base) {
           },
         }),
       );
-      await page.locator("[data-learning-code]").getByRole("button", { name: "Copy", exact: true }).click();
+      await page.locator("[data-learning-code]").getByRole("button", { name: "Copy code", exact: true }).click();
       await page.waitForFunction(() => window.denseCopy?.includes("pos:absolute"));
       assert.match(await page.evaluate(() => window.denseCopy), /pos:relative/);
       await page.getByRole("tab", { name: "Generated CSS", exact: true }).click();
@@ -107,7 +107,7 @@ export async function checkDensePresentation(page, base) {
       await page.waitForFunction(() => document.querySelector("[data-learning-code] pre").textContent.includes("position:absolute"));
       assert.match(await page.locator("[data-learning-code] pre").textContent(), /position:relative/);
       const listing = page.locator('[data-learning-code] [aria-label="Code listing"]');
-      await page.locator("[data-learning-code]").getByRole("button", { name: "Copy", exact: true }).focus();
+      await page.locator("[data-learning-code]").getByRole("button", { name: "Copy code", exact: true }).focus();
       await page.keyboard.press("Tab");
       assert.equal(await listing.evaluate((element) => element === document.activeElement), true);
       const readingFocus = await listing.evaluate(contrast);
@@ -119,8 +119,8 @@ export async function checkDensePresentation(page, base) {
       evidence.push({ kind: "code-reading-focus", theme, width, ...readingFocus });
       const headings = await page.locator("main h1, main [data-doc-heading]").evaluateAll((nodes) => nodes.slice(0, 2).map((element) => ({ font: getComputedStyle(element).fontSize, line: getComputedStyle(element).lineHeight })));
       assert.deepEqual(headings, [
-        { font: "20px", line: "26px" },
-        { font: "16px", line: "22px" },
+        { font: "24px", line: "30px" },
+        { font: "16px", line: "24px" },
       ]);
     }
     await open("concepts-report--report", theme, 320);

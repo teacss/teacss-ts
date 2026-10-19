@@ -4,7 +4,7 @@ import { ruleFrameClassName } from "./RuleTokenGallery";
 export const demoFrameClassName = `${ruleFrameClassName} p:3x`;
 export const demoCompactFrameClassName = `${ruleFrameClassName} p:2x`;
 export const demoChipClassName = "d:inline-block rd:2x p-x:[10px] p-y:2x";
-export const demoSampleLabelClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
+export const demoSampleLabelClassName = "m:0 label-1x text-color:neutral-900";
 export const demoLabeledSampleClassName = "d:grid gap:[6px]";
 export const demoSampleGridClassName = "d:flex flex-wrap:wrap gap:3x ali:start";
 export const demoWrapRowClassName = "d:flex flex-wrap:wrap gap:[10px] ali:center";

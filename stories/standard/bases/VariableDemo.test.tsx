@@ -6,10 +6,13 @@ describe("VariableDemo", () => {
   it("uses real parent variable scopes and child consumers", () => {
     const html = renderStoryNode(<VariableDemo />);
 
-    expect(html.match(/data-variable-scope=""/g)?.length).toEqual(7);
-    expect(html.match(/data-variable-consumer=""/g)?.length).toEqual(10);
+    expect(html.match(/data-variable-scope=""/g)?.length).toEqual(6);
+    expect(html.match(/data-variable-consumer=""/g)?.length).toEqual(8);
     expect(html.includes("$brand:$color-primary-900")).toEqual(true);
+    expect(html.match(/class="\$brand:\$color-primary-900 [^"]*" data-variable-scope=""/g)).toHaveLength(1);
     expect(html.includes("bg-color:$brand")).toEqual(true);
+    expect(html.includes("text-color:$brand")).toEqual(true);
+    for (const consumer of ["p:$gap", "m:$gap", "w:$gap"]) expect(html.includes(consumer)).toEqual(true);
     expect(html.includes("border-color:$brand")).toEqual(true);
     expect(html.includes("$gap:8rem $x:$gap")).toEqual(true);
     expect(html.includes("w:$x")).toEqual(true);

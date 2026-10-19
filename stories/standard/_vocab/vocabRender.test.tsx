@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { DemoCanvasWithReference } from "@teacss/storybooks/standard/DemoCanvas";
 import { renderStoryNode } from "@teacss/storybooks/testing";
+import { metadataFor } from "./pageMetadata";
 import tables from "./tables.generated";
 import type { VocabRow, VocabTable } from "./types";
 import { directReferenceRows, GeneratedTokenReference, propRender, referenceRowsWithoutDuplicateEscapes } from "./vocabRender";
@@ -102,9 +103,28 @@ describe("propRender", () => {
     expect(stableHtml.includes('data-vocab-tier="stable"')).toEqual(true);
     expect(stableHtml.includes("shorthand")).toEqual(true);
     expect(experimentalHtml.includes('data-vocab-tier="experimental"')).toEqual(true);
-    expect(experimentalHtml.includes("TeaCSS experimental surface; expect the authoring contract to change.")).toEqual(true);
+    expect(experimentalHtml.includes("Experimental authoring syntax may change. Check the generated CSS and browser support before using it.")).toEqual(true);
     expect(experimentalHtml.includes("Confirm browser support before production use.")).toEqual(false);
     expect(experimentalHtml.includes("CSS Text Level 4 draft feature with limited browser support.")).toEqual(true);
+  });
+
+  it("describes metadata prefixes even when the sampled rows omit them", () => {
+    const html = renderProperty("spacing", "padding", { padding: [{ class: "p:1", css: "padding:calc(var(--spacing)*1);" }] });
+    const overview = html.match(/<aside[^>]* aria-label="Property overview"[\s\S]*?<\/aside>/)?.[0] ?? "";
+    const prefixes = Object.keys(metadataFor("spacing", "padding").prefixForms);
+    expect(prefixes.length).toBeGreaterThan(1);
+    for (const prefix of prefixes) expect(overview).toContain(`>${prefix}</code>`);
+    expect(overview).not.toContain("Recommended default");
+    expect(overview).not.toContain("CSS mapping: direct");
+  });
+
+  it("does not infer Variable prefix or keyword summaries from example literals", () => {
+    const html = renderProperty("bases", "variable", { variable: [{ class: "$gap:1rem", css: "--gap:1rem;" }] });
+    const overview = html.match(/<aside[^>]* aria-label="Property overview"[\s\S]*?<\/aside>/)?.[0] ?? "";
+    expect(overview).toContain('data-vocab-page="variable"');
+    expect(overview).not.toContain("CSS keywords");
+    expect(overview).not.toContain("$gap");
+    expect(overview).not.toContain("<dl");
   });
 
   it("surfaces token-level experimental support without demoting the whole page", () => {

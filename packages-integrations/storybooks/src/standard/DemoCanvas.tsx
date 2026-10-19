@@ -14,19 +14,19 @@ const DemoAuditModeContext = createContext<DemoAuditMode>("default");
 
 const canvasClassName = "d:grid gap:4 min-w:0 text-color:neutral-950 font-family:sans";
 const headerClassName = "d:grid gap:4 p-n:4 border-n-width:1 border-n-style:solid border-n-color:neutral-500";
-const titleClassName = "m:0 font-family:sans font-size:5x font-weight:6x letter-spacing:0 line-height:4x text-color:neutral-950 overflow-wrap:anywhere";
-const introClassName = "m:0 max-w:[70ch] font-size:3x font-size:2x@sm line-height:4x line-height:3x@sm text-color:neutral-950";
+const titleClassName = "m:0 heading-6x text-color:neutral-950 overflow-wrap:anywhere";
+const introClassName = "m:0 max-w:[70ch] prose-3x prose-2x@sm text-color:neutral-950";
 export const demoExampleRowClassName = "d:grid grid-columns:[minmax(0,0.32fr)_minmax(0,0.68fr)] grid-columns:[minmax(0,1fr)]@max-[760px] gap:4 ali:start min-w:0 p-block:4 p-u:0@first border-u-width:1 border-u-width:0@first border-u-style:solid border-u-color:neutral-500";
 const sectionInfoClassName = "d:grid alc:start gap:[12px] min-w:0";
-const sectionTitleClassName = "m:0 font-size:3x font-weight:6x line-height:[calc(var(--spacing)*5.5)] text-color:neutral-950";
-const sectionSampleClassName = "min-w:0 rd:4x bg-color:neutral-100 p:4";
+const sectionTitleClassName = "m:0 heading-3x text-color:neutral-950";
+const sectionSampleClassName = "material-surface min-w:0 p:4";
 const labelClassName = "font-family:mono font-size:2x line-height:2x text-color:primary-900 overflow-wrap:anywhere";
-const noteClassName = "m:0 max-w:[42ch] font-size:3x font-size:2x@sm line-height:4x line-height:3x@sm text-color:neutral-900";
+const noteClassName = "m:0 max-w:[42ch] prose-3x prose-2x@sm text-color:neutral-900";
 const referenceLinkClassName = "text-color:primary-900 decoration-line:underline decoration-thickness:1 underline-offset:3";
-const collapsibleClassName = "min-w:0 p:4 rd:4x bg-color:neutral-100";
-const collapsibleSummaryClassName = "cursor:pointer rd:2x text-color:neutral-950 font-size:3x font-weight:6x line-height:[calc(var(--spacing)*5.5)] outline-offset:4 outline-color:focused-900@focus-visible content:normal@::marker";
-const collapsibleTitleClassName = "font-weight:6x";
-const collapsibleNoteClassName = "d:block m-u:2 max-w:[72ch] text-color:neutral-900 font-size:3x font-size:2x@sm font-weight:normal line-height:4x line-height:3x@sm";
+const collapsibleClassName = "material-surface min-w:0 p:4";
+const collapsibleSummaryClassName = "cursor:pointer rd:2x text-color:neutral-950 heading-3x outline-offset:4 outline-color:focused-900@focus-visible content:normal@::marker";
+const collapsibleTitleClassName = "heading-3x";
+const collapsibleNoteClassName = "d:block m-u:2 max-w:[72ch] text-color:neutral-900 prose-3x prose-2x@sm";
 const collapsibleBodyClassName = "p-u:4";
 
 export function DemoAuditModeProvider({ mode, children }: { mode: DemoAuditMode; children: ReactNode }) {
@@ -41,7 +41,7 @@ export function PropertyIntro({ title, intro, overview }: { title: ReactNode; in
       <h1 className={titleClassName}>{title}</h1>
       {intro ? <p className={introClassName}>{intro}</p> : null}
       {w3cReference ? (
-        <p className="m:0 font-size:1x line-height:2x">
+        <p className="m:0 label-1x">
           <a href={w3cReference.url} target="_blank" rel="noreferrer" className={referenceLinkClassName}>
             W3C CSS: {w3cReference.property}
           </a>
@@ -57,8 +57,6 @@ export function DemoCanvas({ title, intro, examplesNote, inlineExamples = false,
   const learning = session?.definition.id.startsWith("standard-") ? session : undefined;
   const ruleReference = useContext(RuleReferenceContext);
   const ruleReferenceContent = ruleReference?.content;
-  const firstSentenceEnd = typeof intro === "string" ? intro.indexOf(". ") : -1;
-  const visibleIntro = learning && typeof intro === "string" && firstSentenceEnd >= 40 ? intro.slice(0, firstSentenceEnd + 1) : intro;
   let renderedRuleReference: ReactNode = null;
   if (ruleReference && ruleReferenceContent) {
     if (ruleReference.inlineReference) renderedRuleReference = typeof ruleReferenceContent === "function" ? ruleReferenceContent() : ruleReferenceContent;
@@ -67,7 +65,7 @@ export function DemoCanvas({ title, intro, examplesNote, inlineExamples = false,
 
   return (
     <section className={canvasClassName}>
-      <PropertyIntro title={title} intro={visibleIntro} overview={learning ? undefined : ruleReference?.overview} />
+      <PropertyIntro title={title} intro={intro} overview={learning ? undefined : ruleReference?.overview} />
       {learning ? <LearningWorkbench /> : null}
       {children == null ? null : inlineExamples ? (
         <StandardExamplesContent sectionHeadingLevel={2} suppressInlineReferences={Boolean(ruleReferenceContent)}>
@@ -78,7 +76,7 @@ export function DemoCanvas({ title, intro, examplesNote, inlineExamples = false,
           {children}
         </CoreExamplesSection>
       )}
-      {learning && ruleReference?.overview ? <aside>{ruleReference.overview}</aside> : null}
+      {learning ? ruleReference?.overview : null}
       {renderedRuleReference}
     </section>
   );

@@ -49,9 +49,9 @@ type TokenReferenceGroupsProps = {
 const examplesStackClassName = "d:grid gap:[18px]";
 const exampleListClassName = "d:grid gap:0";
 const exampleInfoClassName = "d:grid alc:start gap:1x min-w:0";
-const exampleTitleClassName = "m:0 font-size:[16px] font-weight:7x line-height:[1.5] text-color:neutral-950";
-const exampleNoteClassName = "m:0 max-w:[42ch] font-size:[14px] line-height:[1.65] text-color:neutral-900";
-const tokenReferenceTitleClassName = "m:0 m-n:4 font-size:[16px] font-weight:7x text-color:neutral-950";
+const exampleTitleClassName = "m:0 heading-3x text-color:neutral-950";
+const exampleNoteClassName = "m:0 max-w:[42ch] prose-3x prose-2x@sm text-color:neutral-900";
+const tokenReferenceTitleClassName = "m:0 m-n:4 heading-3x text-color:neutral-950";
 
 function dataAttribute(name: DataAttribute) {
   return { [name]: "" };

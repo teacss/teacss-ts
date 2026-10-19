@@ -36,11 +36,10 @@ describe("Storybook manager config", () => {
     const manager = readFileSync(".storybook/manager.ts", "utf8");
     const main = readFileSync(".storybook/main.ts", "utf8");
 
-    expect(manager).toContain('import { version } from "../package.json";');
     expect(main).toContain('JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"))');
-    expect(manager.match(/brandTitle: `TeaCSS v\$\{version\}`/gu)).toHaveLength(2);
+    expect(manager.match(/brandTitle: "TeaCSS"/gu)).toHaveLength(2);
     for (const appearance of ["light", "dark"]) expect(manager).toContain(`https://css-buckets.teasim.com/logos/teacss-logo-color-${appearance}.webp`);
-    expect(main).toContain('a[title^="TeaCSS v"] img');
+    expect(main).toContain('a[title="TeaCSS"] img');
     expect(main).toContain("width: 112px");
     expect(main).toContain("max-width: 100% !important");
     expect(main).toMatch(/content: "v\$\{version\}"/u);

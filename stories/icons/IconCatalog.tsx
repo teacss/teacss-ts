@@ -171,7 +171,7 @@ function CatalogContents({ collection, prefix, title, intro }: CatalogProps) {
           ) : null}
           <div className="d:flex flex-wrap:wrap ali:center juc:space-between gap:2x">
             <p className={summaryClassName}>Select an icon to inspect its class, effect and usage code.</p>
-            <p className="m:0 font-family:mono font-size:1x line-height:2x text-color:neutral-950" aria-live="polite" aria-atomic="true">
+            <p className="m:0 label-1x font-variant-numeric:tabular-nums text-color:neutral-950" aria-live="polite" aria-atomic="true">
               {visible.length === entries.length ? `${entries.length} icons` : `${visible.length} of ${entries.length} icons`}
             </p>
           </div>

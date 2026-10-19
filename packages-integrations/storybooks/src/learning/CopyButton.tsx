@@ -14,7 +14,7 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
     <span className="d:grid gap:1 min-w:0 font-family:sans">
       <button
         type="button"
-        className="min-h:9 min-h:8@sm p-block:1 p-inline:3 border-width:1 border-color:neutral-600 border-color:neutral-700@hover rd:2x bg-color:neutral-200 bg-color:neutral-300@hover text-color:neutral-950 font-size:3x font-size:2x@sm line-height:3x line-height:2x@sm cursor:pointer outline-color:focused-900@focus-visible outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2"
+        className="min-h:9 min-h:8@sm p-block:1 p-inline:3 rd:2x btn--minimal font-size:3x font-size:2x@sm line-height:3x line-height:2x@sm cursor:pointer outline-color:focused-900@focus-visible outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2"
         onClick={async () => {
           const current = ++request.current;
           setStatus("Copying…");

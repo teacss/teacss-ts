@@ -92,14 +92,20 @@ function subject(category: string, property: string, token: string, declarations
         </p>
       </div>
     );
-  if (category === "bases" && property === "variable")
+  if (category === "bases" && property === "variable") {
+    const definition = token.startsWith("$");
+    const consumer = token === "$gap:1rem" ? "p:$gap" : token === "$brand:$color-primary-900" ? "bg-color:$brand" : token === "$x:$gap" ? "w:$x" : token;
+    const parent = definition ? `${token === "$x:$gap" ? "$gap:1rem " : ""}${token}` : "$gap:1rem";
+    const instruction = definition ? `${parent} defines the parent variable. The child consumes it with ${consumer}.` : `The parent defines $gap:1rem. The child consumes it with ${consumer}.`;
     return (
-      <div style={{ "--gap": "1rem", "--brand": "var(--color-primary-900)" } as CSSProperties}>
-        <div {...attrs} style={{ border: "1px solid currentColor" }}>
-          The parent declares --gap: 1rem and --brand: var(--color-primary-900).
+      <div className={parent} data-learning-target={definition ? "" : undefined} style={{ display: "flow-root", padding: 16, background: "var(--color-neutral-200)" }}>
+        <p style={{ margin: "0 0 16px", fontSize: 14, lineHeight: 1.5 }}>{instruction}</p>
+        <div className={consumer} data-learning-target={definition ? undefined : ""} style={{ minHeight: 48, background: consumer === "bg-color:$brand" ? undefined : "var(--color-primary-300)", outline: "1px solid var(--color-neutral-600)" }}>
+          <div style={{ height: 16, background: "var(--color-neutral-100)", border: "1px solid var(--color-neutral-600)" }} />
         </div>
       </div>
     );
+  }
   if (["fonts", "typography", "decorations", "wrapping", "speech", "publishing"].includes(category))
     return (
       <article {...attrs} style={styles({ maxWidth: "100%", width: 320, minHeight: 112, fontSize: 16, lineHeight: 1.6, padding: 8 })}>
@@ -151,16 +157,37 @@ export function generatedLearningDefinition(category: string, property: string, 
       values: {
         label: "Compare values",
         note:
-          category === "spacing" && property === "inset"
-            ? "The dashed box is the relative containing block. The absolute target moves with the chosen inset; the surrounding gutter keeps negative offsets visible."
-            : "Choose a generated value and inspect its real CSS in the context below. More examples explain additional prerequisites and combinations; platform-dependent and compositional values may need those contexts to produce a visible change.",
+          category === "bases" && property === "variable"
+            ? "Choose a variable definition or consumer. Definitions live on the parent; the child shows the consuming property. Computed styles report the selected definition or the child’s spacing."
+            : category === "spacing" && property === "inset"
+              ? "The dashed box is the relative containing block. The absolute target moves with the chosen inset; the surrounding gutter keeps negative offsets visible."
+              : "Choose a value and inspect its generated CSS. Some values need the prerequisites or combinations shown in More examples.",
         defaults: { choice: choices[0].key },
         parameters: { choice: { label: "Example value", options: choices.map((choice) => choice.key), labels: Object.fromEntries(choices.map((choice) => [choice.key, choice.token])) } },
         render: (args, definition) => {
           const choice = resolve(args);
           return subject(category, property, choice.token, definition?.declarations?.[choice.token] ?? "");
         },
-        tokens: (args) => [...(["animations", "transitions", "motions"].includes(category) ? generatedSceneCandidates.motion : category === "spacing" && property === "inset" ? Object.values(generatedSceneCandidates.inset) : []), resolve(args).token],
+        tokens: (args) => {
+          const token = resolve(args).token;
+          if (category === "bases" && property === "variable") {
+            if (token === "$gap:1rem") return [token, "p:$gap"];
+            if (token === "$brand:$color-primary-900") return [token, "bg-color:$brand"];
+            if (token === "$x:$gap") return ["$gap:1rem", token, "w:$x"];
+            return ["$gap:1rem", token];
+          }
+          return [...(["animations", "transitions", "motions"].includes(category) ? generatedSceneCandidates.motion : category === "spacing" && property === "inset" ? Object.values(generatedSceneCandidates.inset) : []), token];
+        },
+        properties:
+          category === "bases" && property === "variable"
+            ? (args) => {
+                const token = resolve(args).token;
+                if (token === "$gap:1rem") return ["--gap"];
+                if (token === "$brand:$color-primary-900") return ["--brand"];
+                if (token === "$x:$gap") return ["--gap", "--x"];
+                return ["--gap", token.startsWith("m:") ? "margin" : token.startsWith("p:") ? "padding" : "width"];
+              }
+            : undefined,
       },
     },
     applyToken: (token): LearningArgs | null => {

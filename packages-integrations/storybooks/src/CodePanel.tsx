@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactElement, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { type ReactElement, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { TOKEN_CLASS, tokenize } from "./highlight";
 
 export interface CodePanelProps {
@@ -13,12 +13,11 @@ export interface CodePanelProps {
   labelledBy?: string;
 }
 
-const CONTROL =
-  "min-h:9 min-h:8@sm p-block:1 p-inline:3 border-width:1 rd:2x btn--outline@surface-hairline btn--neutral@surface-layered font-size:3x font-size:2x@sm line-height:3x line-height:2x@sm cursor:pointer outline-color:focused-900@focus-visible outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2";
+const CONTROL = "min-h:9 min-h:8@sm p-block:1 p-inline:3 rd:2x btn--minimal font-size:3x font-size:2x@sm line-height:3x line-height:2x@sm cursor:pointer outline-color:focused-900@focus-visible outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2";
 
-const VEIL = "bg-color:[color-mix(in_oklab,var(--color-neutral-100)_45%,transparent)] bg-image:[linear-gradient(to_top,var(--color-neutral-100)_30%,color-mix(in_oklab,var(--color-neutral-100)_60%,transparent))]";
+const VEIL = "bg-color:[color-mix(in_oklab,var(--color-neutral-150)_45%,transparent)] bg-image:[linear-gradient(to_top,var(--color-neutral-150)_30%,color-mix(in_oklab,var(--color-neutral-150)_60%,transparent))]";
 
-const LISTING = "min-w:0 overflow-x:auto outline-color:focused-900@focus-visible outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2 transition-property:[max-block-size] transition-duration:200 transition-timing:ease-in-out transition:none@motion-reduce";
+const LISTING = "min-w:0 overflow-x:auto outline-color:focused-900@focus-visible outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2";
 
 const TEASER = "max-h:[calc(var(--line-height-2x)*5.5)]";
 
@@ -67,10 +66,8 @@ async function copy(text: string): Promise<boolean> {
 export function CodePanel({ code, defaultOpen = false, toolbar, presentation = "default", listingId, labelledBy }: CodePanelProps): ReactElement {
   const [open, setOpen] = useState(defaultOpen);
   const [copied, setCopied] = useState<"copied" | "failed" | null>(null);
-  const [full, setFull] = useState(0);
   const generatedId = useId();
   const listing = listingId ?? generatedId;
-  const body = useRef<HTMLElement>(null);
   const settle = useRef<number>(undefined);
   const copyRequest = useRef(0);
   const currentCode = useRef(code);
@@ -80,26 +77,6 @@ export function CodePanel({ code, defaultOpen = false, toolbar, presentation = "
   const fits = fitsTeaser(code);
   const learning = presentation === "learning";
   const shown = learning ? open : fits || open;
-
-  // Animate to content height instead of spending the transition on empty space.
-  useLayoutEffect(() => {
-    const listing = body.current;
-    const content = listing?.firstElementChild;
-    const measure = () => setFull(code.length === 0 ? 0 : (listing?.scrollHeight ?? 0));
-    measure();
-    if (!content) return;
-    // Generated styles and fonts can arrive after the first layout measurement.
-    let frame = 0;
-    const observer = new ResizeObserver(() => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(measure);
-    });
-    observer.observe(content);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [code, shown]);
 
   useEffect(() => {
     copyRequest.current++;
@@ -111,7 +88,7 @@ export function CodePanel({ code, defaultOpen = false, toolbar, presentation = "
   }, [code]);
 
   return (
-    <div className="min-w:0 bg-color:neutral-150" data-code-presentation={presentation}>
+    <div className="material-sunken min-w:0" data-code-presentation={presentation}>
       <div className="d:flex flex-wrap:wrap ali:center juc:end gap:2 p:1">
         {toolbar}
         {learning && (
@@ -135,7 +112,7 @@ export function CodePanel({ code, defaultOpen = false, toolbar, presentation = "
           }}
           type="button"
         >
-          {copied === "copied" ? "Copied" : copied === "failed" ? "Failed" : "Copy"}
+          {copied === "copied" ? "Copied" : copied === "failed" ? "Failed" : "Copy code"}
         </button>
       </div>
 
@@ -150,12 +127,10 @@ export function CodePanel({ code, defaultOpen = false, toolbar, presentation = "
           aria-labelledby={labelledBy}
           role={learning ? "tabpanel" : undefined}
           hidden={learning && !open}
-          className={`${LISTING} ${fits ? "" : shown ? "overflow-y:auto max-h:$listing-open" : `overflow-y:hidden ${TEASER}`}`}
+          className={`${LISTING} ${fits ? "" : shown ? `overflow-y:auto ${learning ? "max-h:[20rem]" : "max-h:[30rem]"}` : `overflow-y:hidden ${TEASER}`}`}
           id={listing}
           // Keep clipped lines out of the accessibility tree and tab order.
           inert={!shown}
-          ref={body}
-          style={{ "--listing-open": `min(${learning ? "20rem" : "30rem"}, ${full}px)` } as CSSProperties}
           // Keep horizontal scrolling keyboard-accessible across browsers.
           tabIndex={shown ? 0 : undefined}
         >
@@ -180,7 +155,7 @@ export function CodePanel({ code, defaultOpen = false, toolbar, presentation = "
 
         {!fits && !learning && (
           <>
-            <span aria-hidden="true" className={`pos:absolute i:0 pointer-events:none transition-property:[opacity] transition-duration:200 transition-timing:ease-in-out ${VEIL} ${open ? "opacity:0" : "opacity:100"}`} data-code-veil={!open} />
+            <span aria-hidden="true" className={`pos:absolute i:0 pointer-events:none ${VEIL} ${open ? "opacity:0" : "opacity:100"}`} data-code-veil={!open} />
 
             <div className="pos:absolute i-b:0 i-x:0 d:flex ali:end juc:center p-y:3 pointer-events:none">
               <button aria-controls={listing} aria-expanded={open} className={`pointer-events:auto ${CONTROL}`} onClick={() => setOpen(!open)} type="button">

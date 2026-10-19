@@ -1,8 +1,8 @@
 {
   "baseline": "2be12ba3",
-  "time": "2026-10-19T07:26:30.849Z",
-  "runStarted": "2026-10-19T07:00:00.000Z",
-  "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
+  "time": "2026-10-19T08:56:36.881Z",
+  "runStarted": "2026-10-19T08:42:36.089Z",
+  "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
   "passed": true,
   "pages": [
     "concepts-classes--classes-story",
@@ -845,8 +845,8 @@
     ],
     "navigation-3110": [
       {
-        "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
-        "time": "2026-10-19T07:20:17.745Z",
+        "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
+        "time": "2026-10-19T08:54:02.274Z",
         "url": "http://localhost:3110/",
         "engine": "chromium",
         "version": "153.0.8010.12",
@@ -865,8 +865,8 @@
         ]
       },
       {
-        "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
-        "time": "2026-10-19T07:20:23.232Z",
+        "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
+        "time": "2026-10-19T08:54:07.395Z",
         "url": "http://localhost:3110/",
         "engine": "firefox",
         "version": "155.0",
@@ -885,8 +885,8 @@
         ]
       },
       {
-        "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
-        "time": "2026-10-19T07:20:28.074Z",
+        "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
+        "time": "2026-10-19T08:54:11.944Z",
         "url": "http://localhost:3110/",
         "engine": "webkit",
         "version": "26.6",
@@ -906,8 +906,8 @@
       }
     ],
     "polish-3110": {
-      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
-      "time": "2026-10-19T07:18:08.563Z",
+      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
+      "time": "2026-10-19T08:54:12.248Z",
       "url": "http://localhost:3110/",
       "engines": [
         {
@@ -917,37 +917,37 @@
               "kind": "token-details-navigation",
               "width": 1280,
               "activation": "Enter",
-              "top": -0.03125
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 1280,
               "activation": "Space",
-              "top": -0.03125
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 1280,
               "activation": "click",
-              "top": -0.03125
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 320,
               "activation": "Enter",
-              "top": -0.125
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 320,
               "activation": "Space",
-              "top": -0.125
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 320,
               "activation": "click",
-              "top": -0.125
+              "top": 0
             },
             {
               "kind": "inset",
@@ -1122,7 +1122,7 @@
               "theme": "light",
               "width": 1280,
               "foreground": "oklch(0.243 0 0)",
-              "background": "oklch(0.991 0 0)",
+              "background": "oklch(0.981 0 0)",
               "rgb": [
                 32,
                 32,
@@ -1136,7 +1136,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 15.881195678099926
+              "ratio": 15.475590546459427
             },
             {
               "kind": "inset",
@@ -1311,7 +1311,7 @@
               "theme": "light",
               "width": 390,
               "foreground": "oklch(0.243 0 0)",
-              "background": "oklch(0.991 0 0)",
+              "background": "oklch(0.981 0 0)",
               "rgb": [
                 32,
                 32,
@@ -1325,7 +1325,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 15.881195678099926
+              "ratio": 15.475590546459427
             },
             {
               "kind": "inset",
@@ -1500,7 +1500,7 @@
               "theme": "light",
               "width": 320,
               "foreground": "oklch(0.243 0 0)",
-              "background": "oklch(0.991 0 0)",
+              "background": "oklch(0.981 0 0)",
               "rgb": [
                 32,
                 32,
@@ -1514,7 +1514,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 15.881195678099926
+              "ratio": 15.475590546459427
             },
             {
               "kind": "report-keyboard",
@@ -1658,14 +1658,14 @@
                 "font": "14px",
                 "line": "20px",
                 "rect": {
-                  "x": 35,
-                  "y": 467.6875,
-                  "width": 420.90625,
+                  "x": 36,
+                  "y": 465.71875,
+                  "width": 422.6875,
                   "height": 135,
-                  "top": 467.6875,
-                  "right": 455.90625,
-                  "bottom": 602.6875,
-                  "left": 35
+                  "top": 465.71875,
+                  "right": 458.6875,
+                  "bottom": 600.71875,
+                  "left": 36
                 }
               }
             },
@@ -1718,12 +1718,12 @@
                 "line": "20px",
                 "rect": {
                   "x": 20,
-                  "y": 468.359375,
+                  "y": 466.203125,
                   "width": 288,
                   "height": 163,
-                  "top": 468.359375,
+                  "top": 466.203125,
                   "right": 308,
-                  "bottom": 631.359375,
+                  "bottom": 629.203125,
                   "left": 20
                 }
               }
@@ -1922,7 +1922,7 @@
               "theme": "dark",
               "width": 1280,
               "foreground": "oklch(0.949 0 0)",
-              "background": "oklch(0.178 0 0)",
+              "background": "oklch(0.213 0 0)",
               "rgb": [
                 238,
                 238,
@@ -1936,7 +1936,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 16.275267230207366
+              "ratio": 15.153619579980617
             },
             {
               "kind": "inset",
@@ -2111,7 +2111,7 @@
               "theme": "dark",
               "width": 390,
               "foreground": "oklch(0.949 0 0)",
-              "background": "oklch(0.178 0 0)",
+              "background": "oklch(0.213 0 0)",
               "rgb": [
                 238,
                 238,
@@ -2125,7 +2125,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 16.275267230207366
+              "ratio": 15.153619579980617
             },
             {
               "kind": "inset",
@@ -2300,7 +2300,7 @@
               "theme": "dark",
               "width": 320,
               "foreground": "oklch(0.949 0 0)",
-              "background": "oklch(0.178 0 0)",
+              "background": "oklch(0.213 0 0)",
               "rgb": [
                 238,
                 238,
@@ -2314,7 +2314,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 16.275267230207366
+              "ratio": 15.153619579980617
             },
             {
               "kind": "report-keyboard",
@@ -2458,14 +2458,14 @@
                 "font": "14px",
                 "line": "20px",
                 "rect": {
-                  "x": 35,
-                  "y": 467.6875,
-                  "width": 420.90625,
+                  "x": 36,
+                  "y": 465.71875,
+                  "width": 422.6875,
                   "height": 135,
-                  "top": 467.6875,
-                  "right": 455.90625,
-                  "bottom": 602.6875,
-                  "left": 35
+                  "top": 465.71875,
+                  "right": 458.6875,
+                  "bottom": 600.71875,
+                  "left": 36
                 }
               }
             },
@@ -2518,12 +2518,12 @@
                 "line": "20px",
                 "rect": {
                   "x": 20,
-                  "y": 468.359375,
+                  "y": 466.203125,
                   "width": 288,
                   "height": 163,
-                  "top": 468.359375,
+                  "top": 466.203125,
                   "right": 308,
-                  "bottom": 631.359375,
+                  "bottom": 629.203125,
                   "left": 20
                 }
               }
@@ -2627,6 +2627,22 @@
             "ordinary specimen caption uses prose",
             "machine specimen caption retains mono and framed material"
           ],
+          "chrome": [
+            "light manager type and machine metadata",
+            "light manager docked materials",
+            "light preview reading hierarchy and toolbar",
+            "light variable overview describes the language accurately",
+            "light variable definitions reach a visible consumer",
+            "light variable consumers show the inherited value",
+            "light reference typography and surfaces",
+            "dark manager type and machine metadata",
+            "dark manager docked materials",
+            "dark preview reading hierarchy and toolbar",
+            "dark variable overview describes the language accurately",
+            "dark variable definitions reach a visible consumer",
+            "dark variable consumers show the inherited value",
+            "dark reference typography and surfaces"
+          ],
           "version": "153.0.8010.12",
           "status": "passed",
           "checks": [
@@ -2638,7 +2654,7 @@
             "reset including unchanged defaults",
             "computed color follows globals",
             "hairline and layered page/panel materials in both appearances",
-            "ordinary action variants follow the surface style",
+            "toolbar actions retain minimal emphasis across surface styles",
             "physical edge",
             "logical RTL and writing mode",
             "390/320 dark blue palette across five pages",
@@ -2670,19 +2686,19 @@
               "kind": "token-details-navigation",
               "width": 320,
               "activation": "Enter",
-              "top": 0.100006103515625
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 320,
               "activation": "Space",
-              "top": 0.100006103515625
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 320,
               "activation": "click",
-              "top": 0.100006103515625
+              "top": 0
             },
             {
               "kind": "inset",
@@ -2857,7 +2873,7 @@
               "theme": "light",
               "width": 1280,
               "foreground": "oklch(0.243 0 0)",
-              "background": "oklch(0.991 0 0)",
+              "background": "oklch(0.981 0 0)",
               "rgb": [
                 32,
                 32,
@@ -2871,7 +2887,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 15.881195678099926
+              "ratio": 15.475590546459427
             },
             {
               "kind": "inset",
@@ -3046,7 +3062,7 @@
               "theme": "light",
               "width": 390,
               "foreground": "oklch(0.243 0 0)",
-              "background": "oklch(0.991 0 0)",
+              "background": "oklch(0.981 0 0)",
               "rgb": [
                 32,
                 32,
@@ -3060,7 +3076,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 15.881195678099926
+              "ratio": 15.475590546459427
             },
             {
               "kind": "inset",
@@ -3235,7 +3251,7 @@
               "theme": "light",
               "width": 320,
               "foreground": "oklch(0.243 0 0)",
-              "background": "oklch(0.991 0 0)",
+              "background": "oklch(0.981 0 0)",
               "rgb": [
                 32,
                 32,
@@ -3249,7 +3265,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 15.881195678099926
+              "ratio": 15.475590546459427
             },
             {
               "kind": "report-keyboard",
@@ -3393,14 +3409,14 @@
                 "font": "14px",
                 "line": "20px",
                 "rect": {
-                  "x": 35,
-                  "y": 467.70001220703125,
-                  "width": 420.91668701171875,
+                  "x": 36,
+                  "y": 465.70001220703125,
+                  "width": 422.8833312988281,
                   "height": 135,
-                  "top": 467.70001220703125,
-                  "right": 455.91668701171875,
-                  "bottom": 602.7000122070312,
-                  "left": 35
+                  "top": 465.70001220703125,
+                  "right": 458.8833312988281,
+                  "bottom": 600.7000122070312,
+                  "left": 36
                 }
               }
             },
@@ -3453,12 +3469,12 @@
                 "line": "20px",
                 "rect": {
                   "x": 20,
-                  "y": 467.6000061035156,
+                  "y": 466.20001220703125,
                   "width": 288,
                   "height": 163,
-                  "top": 467.6000061035156,
+                  "top": 466.20001220703125,
                   "right": 308,
-                  "bottom": 630.6000061035156,
+                  "bottom": 629.2000122070312,
                   "left": 20
                 }
               }
@@ -3657,7 +3673,7 @@
               "theme": "dark",
               "width": 1280,
               "foreground": "oklch(0.949 0 0)",
-              "background": "oklch(0.178 0 0)",
+              "background": "oklch(0.213 0 0)",
               "rgb": [
                 238,
                 238,
@@ -3671,7 +3687,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 16.275267230207366
+              "ratio": 15.153619579980617
             },
             {
               "kind": "inset",
@@ -3846,7 +3862,7 @@
               "theme": "dark",
               "width": 390,
               "foreground": "oklch(0.949 0 0)",
-              "background": "oklch(0.178 0 0)",
+              "background": "oklch(0.213 0 0)",
               "rgb": [
                 238,
                 238,
@@ -3860,7 +3876,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 16.275267230207366
+              "ratio": 15.153619579980617
             },
             {
               "kind": "inset",
@@ -4035,7 +4051,7 @@
               "theme": "dark",
               "width": 320,
               "foreground": "oklch(0.949 0 0)",
-              "background": "oklch(0.178 0 0)",
+              "background": "oklch(0.213 0 0)",
               "rgb": [
                 238,
                 238,
@@ -4049,7 +4065,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 16.275267230207366
+              "ratio": 15.153619579980617
             },
             {
               "kind": "report-keyboard",
@@ -4072,7 +4088,7 @@
                 "style": "auto",
                 "ratio": 16.275267230207366
               },
-              "scrollLeft": 47
+              "scrollLeft": 46
             },
             {
               "kind": "annotation",
@@ -4193,14 +4209,14 @@
                 "font": "14px",
                 "line": "20px",
                 "rect": {
-                  "x": 35,
-                  "y": 467.70001220703125,
-                  "width": 420.91668701171875,
+                  "x": 36,
+                  "y": 465.70001220703125,
+                  "width": 422.8833312988281,
                   "height": 135,
-                  "top": 467.70001220703125,
-                  "right": 455.91668701171875,
-                  "bottom": 602.7000122070312,
-                  "left": 35
+                  "top": 465.70001220703125,
+                  "right": 458.8833312988281,
+                  "bottom": 600.7000122070312,
+                  "left": 36
                 }
               }
             },
@@ -4253,12 +4269,12 @@
                 "line": "20px",
                 "rect": {
                   "x": 20,
-                  "y": 467.6000061035156,
+                  "y": 466.20001220703125,
                   "width": 288,
                   "height": 163,
-                  "top": 467.6000061035156,
+                  "top": 466.20001220703125,
                   "right": 308,
-                  "bottom": 630.6000061035156,
+                  "bottom": 629.2000122070312,
                   "left": 20
                 }
               }
@@ -4362,6 +4378,22 @@
             "ordinary specimen caption uses prose",
             "machine specimen caption retains mono and framed material"
           ],
+          "chrome": [
+            "light manager type and machine metadata",
+            "light manager docked materials",
+            "light preview reading hierarchy and toolbar",
+            "light variable overview describes the language accurately",
+            "light variable definitions reach a visible consumer",
+            "light variable consumers show the inherited value",
+            "light reference typography and surfaces",
+            "dark manager type and machine metadata",
+            "dark manager docked materials",
+            "dark preview reading hierarchy and toolbar",
+            "dark variable overview describes the language accurately",
+            "dark variable definitions reach a visible consumer",
+            "dark variable consumers show the inherited value",
+            "dark reference typography and surfaces"
+          ],
           "version": "155.0",
           "status": "passed",
           "checks": [
@@ -4373,7 +4405,7 @@
             "reset including unchanged defaults",
             "computed color follows globals",
             "hairline and layered page/panel materials in both appearances",
-            "ordinary action variants follow the surface style",
+            "toolbar actions retain minimal emphasis across surface styles",
             "physical edge",
             "logical RTL and writing mode",
             "390/320 dark blue palette across five pages",
@@ -4387,37 +4419,37 @@
               "kind": "token-details-navigation",
               "width": 1280,
               "activation": "Enter",
-              "top": -0.03125
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 1280,
               "activation": "Space",
-              "top": -0.03125
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 1280,
               "activation": "click",
-              "top": -0.03125
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 320,
               "activation": "Enter",
-              "top": -0.125
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 320,
               "activation": "Space",
-              "top": -0.125
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 320,
               "activation": "click",
-              "top": -0.125
+              "top": 0
             },
             {
               "kind": "inset",
@@ -4592,7 +4624,7 @@
               "theme": "light",
               "width": 1280,
               "foreground": "oklch(0.243 0 0)",
-              "background": "oklch(0.991 0 0)",
+              "background": "oklch(0.981 0 0)",
               "rgb": [
                 32,
                 32,
@@ -4606,7 +4638,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 15.881195678099926
+              "ratio": 15.475590546459427
             },
             {
               "kind": "inset",
@@ -4781,7 +4813,7 @@
               "theme": "light",
               "width": 390,
               "foreground": "oklch(0.243 0 0)",
-              "background": "oklch(0.991 0 0)",
+              "background": "oklch(0.981 0 0)",
               "rgb": [
                 32,
                 32,
@@ -4795,7 +4827,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 15.881195678099926
+              "ratio": 15.475590546459427
             },
             {
               "kind": "inset",
@@ -4970,7 +5002,7 @@
               "theme": "light",
               "width": 320,
               "foreground": "oklch(0.243 0 0)",
-              "background": "oklch(0.991 0 0)",
+              "background": "oklch(0.981 0 0)",
               "rgb": [
                 32,
                 32,
@@ -4984,7 +5016,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 15.881195678099926
+              "ratio": 15.475590546459427
             },
             {
               "kind": "report-keyboard",
@@ -5007,7 +5039,7 @@
                 "style": "auto",
                 "ratio": 15.881195678099926
               },
-              "scrollLeft": 49
+              "scrollLeft": 50
             },
             {
               "kind": "annotation",
@@ -5128,14 +5160,14 @@
                 "font": "14px",
                 "line": "20px",
                 "rect": {
-                  "x": 35,
-                  "y": 467.6875,
-                  "width": 420.90625,
+                  "x": 36,
+                  "y": 465.71875,
+                  "width": 422.6875,
                   "height": 135,
-                  "top": 467.6875,
-                  "right": 455.90625,
-                  "bottom": 602.6875,
-                  "left": 35
+                  "top": 465.71875,
+                  "right": 458.6875,
+                  "bottom": 600.71875,
+                  "left": 36
                 }
               }
             },
@@ -5188,12 +5220,12 @@
                 "line": "20px",
                 "rect": {
                   "x": 20,
-                  "y": 468.359375,
+                  "y": 466.203125,
                   "width": 288,
                   "height": 163,
-                  "top": 468.359375,
+                  "top": 466.203125,
                   "right": 308,
-                  "bottom": 631.359375,
+                  "bottom": 629.203125,
                   "left": 20
                 }
               }
@@ -5392,7 +5424,7 @@
               "theme": "dark",
               "width": 1280,
               "foreground": "oklch(0.949 0 0)",
-              "background": "oklch(0.178 0 0)",
+              "background": "oklch(0.213 0 0)",
               "rgb": [
                 238,
                 238,
@@ -5406,7 +5438,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 16.275267230207366
+              "ratio": 15.153619579980617
             },
             {
               "kind": "inset",
@@ -5581,7 +5613,7 @@
               "theme": "dark",
               "width": 390,
               "foreground": "oklch(0.949 0 0)",
-              "background": "oklch(0.178 0 0)",
+              "background": "oklch(0.213 0 0)",
               "rgb": [
                 238,
                 238,
@@ -5595,7 +5627,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 16.275267230207366
+              "ratio": 15.153619579980617
             },
             {
               "kind": "inset",
@@ -5770,7 +5802,7 @@
               "theme": "dark",
               "width": 320,
               "foreground": "oklch(0.949 0 0)",
-              "background": "oklch(0.178 0 0)",
+              "background": "oklch(0.213 0 0)",
               "rgb": [
                 238,
                 238,
@@ -5784,7 +5816,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 16.275267230207366
+              "ratio": 15.153619579980617
             },
             {
               "kind": "report-keyboard",
@@ -5807,7 +5839,7 @@
                 "style": "auto",
                 "ratio": 16.275267230207366
               },
-              "scrollLeft": 49
+              "scrollLeft": 60
             },
             {
               "kind": "annotation",
@@ -5928,14 +5960,14 @@
                 "font": "14px",
                 "line": "20px",
                 "rect": {
-                  "x": 35,
-                  "y": 467.6875,
-                  "width": 420.90625,
+                  "x": 36,
+                  "y": 465.71875,
+                  "width": 422.6875,
                   "height": 135,
-                  "top": 467.6875,
-                  "right": 455.90625,
-                  "bottom": 602.6875,
-                  "left": 35
+                  "top": 465.71875,
+                  "right": 458.6875,
+                  "bottom": 600.71875,
+                  "left": 36
                 }
               }
             },
@@ -5988,12 +6020,12 @@
                 "line": "20px",
                 "rect": {
                   "x": 20,
-                  "y": 468.359375,
+                  "y": 466.203125,
                   "width": 288,
                   "height": 163,
-                  "top": 468.359375,
+                  "top": 466.203125,
                   "right": 308,
-                  "bottom": 631.359375,
+                  "bottom": 629.203125,
                   "left": 20
                 }
               }
@@ -6097,6 +6129,22 @@
             "ordinary specimen caption uses prose",
             "machine specimen caption retains mono and framed material"
           ],
+          "chrome": [
+            "light manager type and machine metadata",
+            "light manager docked materials",
+            "light preview reading hierarchy and toolbar",
+            "light variable overview describes the language accurately",
+            "light variable definitions reach a visible consumer",
+            "light variable consumers show the inherited value",
+            "light reference typography and surfaces",
+            "dark manager type and machine metadata",
+            "dark manager docked materials",
+            "dark preview reading hierarchy and toolbar",
+            "dark variable overview describes the language accurately",
+            "dark variable definitions reach a visible consumer",
+            "dark variable consumers show the inherited value",
+            "dark reference typography and surfaces"
+          ],
           "version": "26.6",
           "status": "passed",
           "checks": [
@@ -6108,7 +6156,7 @@
             "reset including unchanged defaults",
             "computed color follows globals",
             "hairline and layered page/panel materials in both appearances",
-            "ordinary action variants follow the surface style",
+            "toolbar actions retain minimal emphasis across surface styles",
             "physical edge",
             "logical RTL and writing mode",
             "390/320 dark blue palette across five pages",
@@ -6118,10 +6166,10 @@
       ]
     },
     "contextual-dev": {
-      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
+      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
       "url": "http://localhost:3110/",
-      "commit": "5657f8bfa506d75f0055c756f76bbb5da6b39e6b",
-      "time": "2026-10-19T07:16:46.291Z",
+      "commit": "7e2e0b92fec317375e5da28fc915fd448d2d247e",
+      "time": "2026-10-19T08:52:48.346Z",
       "engines": [
         {
           "engine": "chromium",
@@ -7220,7 +7268,7 @@
                 },
                 {
                   "box": 204,
-                  "text": "Preview viewport: 1280px; requested container: 440px; actual query content box: 406.0px; @container-sm: 24rem (384.0px). Computed flex-direction: row; condition matched; available width and padding limit the query size.",
+                  "text": "Preview viewport: 320px; requested container: 440px; actual query content box: 170.0px; @container-sm: 24rem (384.0px). Computed flex-direction: column; condition not matched; available width and padding limit the query size.",
                   "pageWidth": 320,
                   "pageScroll": 320
                 },
@@ -11105,9 +11153,9 @@
       "passed": true
     },
     "sections-dev": {
-      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
+      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
       "url": "http://localhost:3110/",
-      "time": "2026-10-19T07:17:22.641Z",
+      "time": "2026-10-19T08:53:22.516Z",
       "passed": true,
       "engines": [
         {
@@ -11195,27 +11243,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 540
+              "ms": 448
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 633
+              "ms": 535
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 243
+              "ms": 196
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 265
+              "ms": 218
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 337
+              "ms": 240
             }
           ]
         },
@@ -11304,27 +11352,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 1493
+              "ms": 605
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 1568
+              "ms": 638
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 469
+              "ms": 290
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 832
+              "ms": 318
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 689
+              "ms": 337
             }
           ]
         },
@@ -11413,27 +11461,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 867
+              "ms": 725
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 953
+              "ms": 771
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 296
+              "ms": 291
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 427
+              "ms": 343
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 387
+              "ms": 346
             }
           ]
         }
@@ -11442,8 +11490,8 @@
     },
     "navigation-3111": [
       {
-        "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
-        "time": "2026-10-19T07:26:10.119Z",
+        "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
+        "time": "2026-10-19T08:48:15.104Z",
         "url": "http://localhost:3111/",
         "engine": "chromium",
         "version": "153.0.8010.12",
@@ -11462,8 +11510,8 @@
         ]
       },
       {
-        "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
-        "time": "2026-10-19T07:26:14.823Z",
+        "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
+        "time": "2026-10-19T08:48:19.170Z",
         "url": "http://localhost:3111/",
         "engine": "firefox",
         "version": "155.0",
@@ -11482,8 +11530,8 @@
         ]
       },
       {
-        "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
-        "time": "2026-10-19T07:26:18.550Z",
+        "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
+        "time": "2026-10-19T08:48:22.943Z",
         "url": "http://localhost:3111/",
         "engine": "webkit",
         "version": "26.6",
@@ -11503,8 +11551,8 @@
       }
     ],
     "polish-3111": {
-      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
-      "time": "2026-10-19T07:07:29.073Z",
+      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
+      "time": "2026-10-19T08:42:36.344Z",
       "url": "http://localhost:3111/",
       "engines": [
         {
@@ -11514,37 +11562,37 @@
               "kind": "token-details-navigation",
               "width": 1280,
               "activation": "Enter",
-              "top": -0.03125
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 1280,
               "activation": "Space",
-              "top": -0.03125
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 1280,
               "activation": "click",
-              "top": -0.03125
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 320,
               "activation": "Enter",
-              "top": -0.125
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 320,
               "activation": "Space",
-              "top": -0.125
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 320,
               "activation": "click",
-              "top": -0.125
+              "top": 0
             },
             {
               "kind": "inset",
@@ -11719,7 +11767,7 @@
               "theme": "light",
               "width": 1280,
               "foreground": "oklch(0.243 0 0)",
-              "background": "oklch(0.991 0 0)",
+              "background": "oklch(0.981 0 0)",
               "rgb": [
                 32,
                 32,
@@ -11733,7 +11781,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 15.881195678099926
+              "ratio": 15.475590546459427
             },
             {
               "kind": "inset",
@@ -11908,7 +11956,7 @@
               "theme": "light",
               "width": 390,
               "foreground": "oklch(0.243 0 0)",
-              "background": "oklch(0.991 0 0)",
+              "background": "oklch(0.981 0 0)",
               "rgb": [
                 32,
                 32,
@@ -11922,7 +11970,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 15.881195678099926
+              "ratio": 15.475590546459427
             },
             {
               "kind": "inset",
@@ -12097,7 +12145,7 @@
               "theme": "light",
               "width": 320,
               "foreground": "oklch(0.243 0 0)",
-              "background": "oklch(0.991 0 0)",
+              "background": "oklch(0.981 0 0)",
               "rgb": [
                 32,
                 32,
@@ -12111,7 +12159,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 15.881195678099926
+              "ratio": 15.475590546459427
             },
             {
               "kind": "report-keyboard",
@@ -12255,14 +12303,14 @@
                 "font": "14px",
                 "line": "20px",
                 "rect": {
-                  "x": 35,
-                  "y": 467.6875,
-                  "width": 420.90625,
+                  "x": 36,
+                  "y": 465.71875,
+                  "width": 422.6875,
                   "height": 135,
-                  "top": 467.6875,
-                  "right": 455.90625,
-                  "bottom": 602.6875,
-                  "left": 35
+                  "top": 465.71875,
+                  "right": 458.6875,
+                  "bottom": 600.71875,
+                  "left": 36
                 }
               }
             },
@@ -12315,12 +12363,12 @@
                 "line": "20px",
                 "rect": {
                   "x": 20,
-                  "y": 468.359375,
+                  "y": 466.203125,
                   "width": 288,
                   "height": 163,
-                  "top": 468.359375,
+                  "top": 466.203125,
                   "right": 308,
-                  "bottom": 631.359375,
+                  "bottom": 629.203125,
                   "left": 20
                 }
               }
@@ -12519,7 +12567,7 @@
               "theme": "dark",
               "width": 1280,
               "foreground": "oklch(0.949 0 0)",
-              "background": "oklch(0.178 0 0)",
+              "background": "oklch(0.213 0 0)",
               "rgb": [
                 238,
                 238,
@@ -12533,7 +12581,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 16.275267230207366
+              "ratio": 15.153619579980617
             },
             {
               "kind": "inset",
@@ -12708,7 +12756,7 @@
               "theme": "dark",
               "width": 390,
               "foreground": "oklch(0.949 0 0)",
-              "background": "oklch(0.178 0 0)",
+              "background": "oklch(0.213 0 0)",
               "rgb": [
                 238,
                 238,
@@ -12722,7 +12770,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 16.275267230207366
+              "ratio": 15.153619579980617
             },
             {
               "kind": "inset",
@@ -12897,7 +12945,7 @@
               "theme": "dark",
               "width": 320,
               "foreground": "oklch(0.949 0 0)",
-              "background": "oklch(0.178 0 0)",
+              "background": "oklch(0.213 0 0)",
               "rgb": [
                 238,
                 238,
@@ -12911,7 +12959,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 16.275267230207366
+              "ratio": 15.153619579980617
             },
             {
               "kind": "report-keyboard",
@@ -13055,14 +13103,14 @@
                 "font": "14px",
                 "line": "20px",
                 "rect": {
-                  "x": 35,
-                  "y": 467.6875,
-                  "width": 420.90625,
+                  "x": 36,
+                  "y": 465.71875,
+                  "width": 422.6875,
                   "height": 135,
-                  "top": 467.6875,
-                  "right": 455.90625,
-                  "bottom": 602.6875,
-                  "left": 35
+                  "top": 465.71875,
+                  "right": 458.6875,
+                  "bottom": 600.71875,
+                  "left": 36
                 }
               }
             },
@@ -13115,12 +13163,12 @@
                 "line": "20px",
                 "rect": {
                   "x": 20,
-                  "y": 468.359375,
+                  "y": 466.203125,
                   "width": 288,
                   "height": 163,
-                  "top": 468.359375,
+                  "top": 466.203125,
                   "right": 308,
-                  "bottom": 631.359375,
+                  "bottom": 629.203125,
                   "left": 20
                 }
               }
@@ -13224,6 +13272,22 @@
             "ordinary specimen caption uses prose",
             "machine specimen caption retains mono and framed material"
           ],
+          "chrome": [
+            "light manager type and machine metadata",
+            "light manager docked materials",
+            "light preview reading hierarchy and toolbar",
+            "light variable overview describes the language accurately",
+            "light variable definitions reach a visible consumer",
+            "light variable consumers show the inherited value",
+            "light reference typography and surfaces",
+            "dark manager type and machine metadata",
+            "dark manager docked materials",
+            "dark preview reading hierarchy and toolbar",
+            "dark variable overview describes the language accurately",
+            "dark variable definitions reach a visible consumer",
+            "dark variable consumers show the inherited value",
+            "dark reference typography and surfaces"
+          ],
           "version": "153.0.8010.12",
           "status": "passed",
           "checks": [
@@ -13235,7 +13299,7 @@
             "reset including unchanged defaults",
             "computed color follows globals",
             "hairline and layered page/panel materials in both appearances",
-            "ordinary action variants follow the surface style",
+            "toolbar actions retain minimal emphasis across surface styles",
             "physical edge",
             "logical RTL and writing mode",
             "390/320 dark blue palette across five pages",
@@ -13267,19 +13331,19 @@
               "kind": "token-details-navigation",
               "width": 320,
               "activation": "Enter",
-              "top": 0.100006103515625
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 320,
               "activation": "Space",
-              "top": 0.100006103515625
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 320,
               "activation": "click",
-              "top": 0.100006103515625
+              "top": 0
             },
             {
               "kind": "inset",
@@ -13454,7 +13518,7 @@
               "theme": "light",
               "width": 1280,
               "foreground": "oklch(0.243 0 0)",
-              "background": "oklch(0.991 0 0)",
+              "background": "oklch(0.981 0 0)",
               "rgb": [
                 32,
                 32,
@@ -13468,7 +13532,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 15.881195678099926
+              "ratio": 15.475590546459427
             },
             {
               "kind": "inset",
@@ -13643,7 +13707,7 @@
               "theme": "light",
               "width": 390,
               "foreground": "oklch(0.243 0 0)",
-              "background": "oklch(0.991 0 0)",
+              "background": "oklch(0.981 0 0)",
               "rgb": [
                 32,
                 32,
@@ -13657,7 +13721,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 15.881195678099926
+              "ratio": 15.475590546459427
             },
             {
               "kind": "inset",
@@ -13832,7 +13896,7 @@
               "theme": "light",
               "width": 320,
               "foreground": "oklch(0.243 0 0)",
-              "background": "oklch(0.991 0 0)",
+              "background": "oklch(0.981 0 0)",
               "rgb": [
                 32,
                 32,
@@ -13846,7 +13910,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 15.881195678099926
+              "ratio": 15.475590546459427
             },
             {
               "kind": "report-keyboard",
@@ -13869,7 +13933,7 @@
                 "style": "auto",
                 "ratio": 15.881195678099926
               },
-              "scrollLeft": 45
+              "scrollLeft": 47
             },
             {
               "kind": "annotation",
@@ -13990,14 +14054,14 @@
                 "font": "14px",
                 "line": "20px",
                 "rect": {
-                  "x": 35,
-                  "y": 467.70001220703125,
-                  "width": 420.91668701171875,
+                  "x": 36,
+                  "y": 465.70001220703125,
+                  "width": 422.8833312988281,
                   "height": 135,
-                  "top": 467.70001220703125,
-                  "right": 455.91668701171875,
-                  "bottom": 602.7000122070312,
-                  "left": 35
+                  "top": 465.70001220703125,
+                  "right": 458.8833312988281,
+                  "bottom": 600.7000122070312,
+                  "left": 36
                 }
               }
             },
@@ -14050,12 +14114,12 @@
                 "line": "20px",
                 "rect": {
                   "x": 20,
-                  "y": 467.6000061035156,
+                  "y": 466.20001220703125,
                   "width": 288,
                   "height": 163,
-                  "top": 467.6000061035156,
+                  "top": 466.20001220703125,
                   "right": 308,
-                  "bottom": 630.6000061035156,
+                  "bottom": 629.2000122070312,
                   "left": 20
                 }
               }
@@ -14254,7 +14318,7 @@
               "theme": "dark",
               "width": 1280,
               "foreground": "oklch(0.949 0 0)",
-              "background": "oklch(0.178 0 0)",
+              "background": "oklch(0.213 0 0)",
               "rgb": [
                 238,
                 238,
@@ -14268,7 +14332,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 16.275267230207366
+              "ratio": 15.153619579980617
             },
             {
               "kind": "inset",
@@ -14443,7 +14507,7 @@
               "theme": "dark",
               "width": 390,
               "foreground": "oklch(0.949 0 0)",
-              "background": "oklch(0.178 0 0)",
+              "background": "oklch(0.213 0 0)",
               "rgb": [
                 238,
                 238,
@@ -14457,7 +14521,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 16.275267230207366
+              "ratio": 15.153619579980617
             },
             {
               "kind": "inset",
@@ -14632,7 +14696,7 @@
               "theme": "dark",
               "width": 320,
               "foreground": "oklch(0.949 0 0)",
-              "background": "oklch(0.178 0 0)",
+              "background": "oklch(0.213 0 0)",
               "rgb": [
                 238,
                 238,
@@ -14646,7 +14710,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 16.275267230207366
+              "ratio": 15.153619579980617
             },
             {
               "kind": "report-keyboard",
@@ -14790,14 +14854,14 @@
                 "font": "14px",
                 "line": "20px",
                 "rect": {
-                  "x": 35,
-                  "y": 467.70001220703125,
-                  "width": 420.91668701171875,
+                  "x": 36,
+                  "y": 465.70001220703125,
+                  "width": 422.8833312988281,
                   "height": 135,
-                  "top": 467.70001220703125,
-                  "right": 455.91668701171875,
-                  "bottom": 602.7000122070312,
-                  "left": 35
+                  "top": 465.70001220703125,
+                  "right": 458.8833312988281,
+                  "bottom": 600.7000122070312,
+                  "left": 36
                 }
               }
             },
@@ -14850,12 +14914,12 @@
                 "line": "20px",
                 "rect": {
                   "x": 20,
-                  "y": 467.6000061035156,
+                  "y": 466.20001220703125,
                   "width": 288,
                   "height": 163,
-                  "top": 467.6000061035156,
+                  "top": 466.20001220703125,
                   "right": 308,
-                  "bottom": 630.6000061035156,
+                  "bottom": 629.2000122070312,
                   "left": 20
                 }
               }
@@ -14959,6 +15023,22 @@
             "ordinary specimen caption uses prose",
             "machine specimen caption retains mono and framed material"
           ],
+          "chrome": [
+            "light manager type and machine metadata",
+            "light manager docked materials",
+            "light preview reading hierarchy and toolbar",
+            "light variable overview describes the language accurately",
+            "light variable definitions reach a visible consumer",
+            "light variable consumers show the inherited value",
+            "light reference typography and surfaces",
+            "dark manager type and machine metadata",
+            "dark manager docked materials",
+            "dark preview reading hierarchy and toolbar",
+            "dark variable overview describes the language accurately",
+            "dark variable definitions reach a visible consumer",
+            "dark variable consumers show the inherited value",
+            "dark reference typography and surfaces"
+          ],
           "version": "155.0",
           "status": "passed",
           "checks": [
@@ -14970,7 +15050,7 @@
             "reset including unchanged defaults",
             "computed color follows globals",
             "hairline and layered page/panel materials in both appearances",
-            "ordinary action variants follow the surface style",
+            "toolbar actions retain minimal emphasis across surface styles",
             "physical edge",
             "logical RTL and writing mode",
             "390/320 dark blue palette across five pages",
@@ -14984,37 +15064,37 @@
               "kind": "token-details-navigation",
               "width": 1280,
               "activation": "Enter",
-              "top": -0.03125
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 1280,
               "activation": "Space",
-              "top": -0.03125
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 1280,
               "activation": "click",
-              "top": -0.03125
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 320,
               "activation": "Enter",
-              "top": -0.125
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 320,
               "activation": "Space",
-              "top": -0.125
+              "top": 0
             },
             {
               "kind": "token-details-navigation",
               "width": 320,
               "activation": "click",
-              "top": -0.125
+              "top": 0
             },
             {
               "kind": "inset",
@@ -15189,7 +15269,7 @@
               "theme": "light",
               "width": 1280,
               "foreground": "oklch(0.243 0 0)",
-              "background": "oklch(0.991 0 0)",
+              "background": "oklch(0.981 0 0)",
               "rgb": [
                 32,
                 32,
@@ -15203,7 +15283,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 15.881195678099926
+              "ratio": 15.475590546459427
             },
             {
               "kind": "inset",
@@ -15378,7 +15458,7 @@
               "theme": "light",
               "width": 390,
               "foreground": "oklch(0.243 0 0)",
-              "background": "oklch(0.991 0 0)",
+              "background": "oklch(0.981 0 0)",
               "rgb": [
                 32,
                 32,
@@ -15392,7 +15472,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 15.881195678099926
+              "ratio": 15.475590546459427
             },
             {
               "kind": "inset",
@@ -15567,7 +15647,7 @@
               "theme": "light",
               "width": 320,
               "foreground": "oklch(0.243 0 0)",
-              "background": "oklch(0.991 0 0)",
+              "background": "oklch(0.981 0 0)",
               "rgb": [
                 32,
                 32,
@@ -15581,7 +15661,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 15.881195678099926
+              "ratio": 15.475590546459427
             },
             {
               "kind": "report-keyboard",
@@ -15604,7 +15684,7 @@
                 "style": "auto",
                 "ratio": 15.881195678099926
               },
-              "scrollLeft": 50
+              "scrollLeft": 49
             },
             {
               "kind": "annotation",
@@ -15725,14 +15805,14 @@
                 "font": "14px",
                 "line": "20px",
                 "rect": {
-                  "x": 35,
-                  "y": 467.6875,
-                  "width": 420.90625,
+                  "x": 36,
+                  "y": 465.71875,
+                  "width": 422.6875,
                   "height": 135,
-                  "top": 467.6875,
-                  "right": 455.90625,
-                  "bottom": 602.6875,
-                  "left": 35
+                  "top": 465.71875,
+                  "right": 458.6875,
+                  "bottom": 600.71875,
+                  "left": 36
                 }
               }
             },
@@ -15785,12 +15865,12 @@
                 "line": "20px",
                 "rect": {
                   "x": 20,
-                  "y": 468.359375,
+                  "y": 466.203125,
                   "width": 288,
                   "height": 163,
-                  "top": 468.359375,
+                  "top": 466.203125,
                   "right": 308,
-                  "bottom": 631.359375,
+                  "bottom": 629.203125,
                   "left": 20
                 }
               }
@@ -15989,7 +16069,7 @@
               "theme": "dark",
               "width": 1280,
               "foreground": "oklch(0.949 0 0)",
-              "background": "oklch(0.178 0 0)",
+              "background": "oklch(0.213 0 0)",
               "rgb": [
                 238,
                 238,
@@ -16003,7 +16083,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 16.275267230207366
+              "ratio": 15.153619579980617
             },
             {
               "kind": "inset",
@@ -16178,7 +16258,7 @@
               "theme": "dark",
               "width": 390,
               "foreground": "oklch(0.949 0 0)",
-              "background": "oklch(0.178 0 0)",
+              "background": "oklch(0.213 0 0)",
               "rgb": [
                 238,
                 238,
@@ -16192,7 +16272,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 16.275267230207366
+              "ratio": 15.153619579980617
             },
             {
               "kind": "inset",
@@ -16367,7 +16447,7 @@
               "theme": "dark",
               "width": 320,
               "foreground": "oklch(0.949 0 0)",
-              "background": "oklch(0.178 0 0)",
+              "background": "oklch(0.213 0 0)",
               "rgb": [
                 238,
                 238,
@@ -16381,7 +16461,7 @@
                 255
               ],
               "style": "solid",
-              "ratio": 16.275267230207366
+              "ratio": 15.153619579980617
             },
             {
               "kind": "report-keyboard",
@@ -16404,7 +16484,7 @@
                 "style": "auto",
                 "ratio": 16.275267230207366
               },
-              "scrollLeft": 58
+              "scrollLeft": 50
             },
             {
               "kind": "annotation",
@@ -16525,14 +16605,14 @@
                 "font": "14px",
                 "line": "20px",
                 "rect": {
-                  "x": 35,
-                  "y": 467.6875,
-                  "width": 420.90625,
+                  "x": 36,
+                  "y": 465.71875,
+                  "width": 422.6875,
                   "height": 135,
-                  "top": 467.6875,
-                  "right": 455.90625,
-                  "bottom": 602.6875,
-                  "left": 35
+                  "top": 465.71875,
+                  "right": 458.6875,
+                  "bottom": 600.71875,
+                  "left": 36
                 }
               }
             },
@@ -16585,12 +16665,12 @@
                 "line": "20px",
                 "rect": {
                   "x": 20,
-                  "y": 468.359375,
+                  "y": 466.203125,
                   "width": 288,
                   "height": 163,
-                  "top": 468.359375,
+                  "top": 466.203125,
                   "right": 308,
-                  "bottom": 631.359375,
+                  "bottom": 629.203125,
                   "left": 20
                 }
               }
@@ -16694,6 +16774,22 @@
             "ordinary specimen caption uses prose",
             "machine specimen caption retains mono and framed material"
           ],
+          "chrome": [
+            "light manager type and machine metadata",
+            "light manager docked materials",
+            "light preview reading hierarchy and toolbar",
+            "light variable overview describes the language accurately",
+            "light variable definitions reach a visible consumer",
+            "light variable consumers show the inherited value",
+            "light reference typography and surfaces",
+            "dark manager type and machine metadata",
+            "dark manager docked materials",
+            "dark preview reading hierarchy and toolbar",
+            "dark variable overview describes the language accurately",
+            "dark variable definitions reach a visible consumer",
+            "dark variable consumers show the inherited value",
+            "dark reference typography and surfaces"
+          ],
           "version": "26.6",
           "status": "passed",
           "checks": [
@@ -16705,7 +16801,7 @@
             "reset including unchanged defaults",
             "computed color follows globals",
             "hairline and layered page/panel materials in both appearances",
-            "ordinary action variants follow the surface style",
+            "toolbar actions retain minimal emphasis across surface styles",
             "physical edge",
             "logical RTL and writing mode",
             "390/320 dark blue palette across five pages",
@@ -16715,10 +16811,10 @@
       ]
     },
     "contextual-static": {
-      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
+      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
       "url": "http://localhost:3111/",
-      "commit": "5657f8bfa506d75f0055c756f76bbb5da6b39e6b",
-      "time": "2026-10-19T07:25:01.548Z",
+      "commit": "7e2e0b92fec317375e5da28fc915fd448d2d247e",
+      "time": "2026-10-19T08:47:09.787Z",
       "engines": [
         {
           "engine": "chromium",
@@ -21702,9 +21798,9 @@
       "passed": true
     },
     "sections-static": {
-      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
+      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
       "url": "http://localhost:3111/",
-      "time": "2026-10-19T07:25:33.820Z",
+      "time": "2026-10-19T08:47:41.328Z",
       "passed": true,
       "engines": [
         {
@@ -21792,27 +21888,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 345
+              "ms": 429
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 353
+              "ms": 521
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 182
+              "ms": 195
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 158
+              "ms": 192
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 142
+              "ms": 177
             }
           ]
         },
@@ -21901,27 +21997,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 415
+              "ms": 450
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 441
+              "ms": 504
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 209
+              "ms": 196
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 243
+              "ms": 256
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 249
+              "ms": 254
             }
           ]
         },
@@ -22010,27 +22106,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 775
+              "ms": 737
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 903
+              "ms": 782
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 212
+              "ms": 214
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 345
+              "ms": 313
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 387
+              "ms": 311
             }
           ]
         }
@@ -22040,8 +22136,8 @@
   },
   "spacingConsumers": [
     {
-      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
-      "time": "2026-10-19T07:26:19.354Z",
+      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
+      "time": "2026-10-19T08:56:22.583Z",
       "engine": "chromium",
       "version": "153.0.8010.12",
       "fixture": "padding",
@@ -22053,8 +22149,8 @@
       }
     },
     {
-      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
-      "time": "2026-10-19T07:26:19.462Z",
+      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
+      "time": "2026-10-19T08:56:22.679Z",
       "engine": "chromium",
       "version": "153.0.8010.12",
       "fixture": "margin",
@@ -22066,8 +22162,8 @@
       }
     },
     {
-      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
-      "time": "2026-10-19T07:26:20.994Z",
+      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
+      "time": "2026-10-19T08:56:24.180Z",
       "engine": "firefox",
       "version": "155.0",
       "fixture": "padding",
@@ -22079,8 +22175,8 @@
       }
     },
     {
-      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
-      "time": "2026-10-19T07:26:21.086Z",
+      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
+      "time": "2026-10-19T08:56:24.264Z",
       "engine": "firefox",
       "version": "155.0",
       "fixture": "margin",
@@ -22092,8 +22188,8 @@
       }
     },
     {
-      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
-      "time": "2026-10-19T07:26:22.141Z",
+      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
+      "time": "2026-10-19T08:56:25.392Z",
       "engine": "webkit",
       "version": "26.6",
       "fixture": "padding",
@@ -22105,8 +22201,8 @@
       }
     },
     {
-      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
-      "time": "2026-10-19T07:26:22.247Z",
+      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
+      "time": "2026-10-19T08:56:25.482Z",
       "engine": "webkit",
       "version": "26.6",
       "fixture": "margin",
@@ -22119,25 +22215,23 @@
     }
   ],
   "manualZoom": {
-    "time": "2026-10-19T07:11:20.785Z",
+    "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
+    "time": "2026-10-19T08:44:14.704Z",
     "url": "http://localhost:3111/",
     "passed": true,
     "zoom": "native 200%",
-    "method": "Chrome native View > Zoom In menu; baseline DPR 2 / viewport 1644px, zoomed DPR 4 / viewport 822px; screenshot and DOM inspection",
+    "method": "Native Chrome View > Zoom In and popup buttons; accessibility tree confirmed 200%. Command+0 restored 100%, confirmed in the native tree, then returned to original user tab. Rechecked rebuilt final source after removing the empty overview wrapper.",
     "pages": [
-      "concepts-introduce--introduce-story",
-      "official-components--breadcrumb"
+      "standard-bases--variable (light)"
     ],
     "checks": [
-      "Both pages remain within the 822px viewport without horizontal overflow at native 200%",
-      "Introduction actions remain readable and separated",
-      "Breadcrumb prose wraps in Sans and machine captions retain Mono"
+      "Manager navigation, page heading, full intro, breadcrumb and on-page outline remain readable without clipping.",
+      "Try it reflows to one column; Reset example and Share example remain visible and separate from the selector and description."
     ],
     "screenshots": [
-      ".cache/standard-design-review/introduce-200.png",
-      ".cache/standard-design-review/breadcrumb-200.png"
+      ".cache/storybook-refresh/native-200-final.png"
     ],
-    "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73"
+    "priorBroaderChecks": ".cache/storybook-refresh/native-zoom-before-wrapper-fix.json"
   },
   "historicalEvidence": {
     "scope": "Preserved earlier implementation evidence; not rerun or used to accept the current source. No current speedup claim.",

@@ -58,7 +58,7 @@ export function SiteFrame({ id, title, name, navigate, globals, children }: { id
             Skip to content
           </a>
           <div className="d:flex flex-wrap:wrap ali:center juc:space-between gap:2 m-n:4">
-            <nav aria-label="Breadcrumb" className="d:flex flex-wrap:wrap flex:1 min-w:0 ali:center gap:2 font-size:1x line-height:2x">
+            <nav aria-label="Breadcrumb" className="d:flex flex-wrap:wrap flex:1 min-w:0 ali:center gap:2 label-1x">
               <StoryLink storyId={siteSections[0].storyId} className={quietLink}>
                 Library
               </StoryLink>
@@ -108,23 +108,23 @@ export function SiteFrame({ id, title, name, navigate, globals, children }: { id
               <nav aria-label="Continue learning" className="d:grid grid-columns:[repeat(2,minmax(0,1fr))] gap:4 m-u:4 p-u:4 border-u-width:1 border-color:neutral-500">
                 {previous ? (
                   <StoryLink storyId={previous.id} className={readingLink}>
-                    <span className="font-size:1x line-height:2x text-color:neutral-900">Previous</span>
-                    <span className="font-size:3x line-height:[calc(var(--spacing)*5.5)] font-weight:6x">← {previous.title}</span>
+                    <span className="label-1x text-color:neutral-900">Previous</span>
+                    <span className="heading-3x">← {previous.title}</span>
                   </StoryLink>
                 ) : (
                   <span />
                 )}
                 {next ? (
                   <StoryLink storyId={next.id} className={`${readingLink} text-align:end`}>
-                    <span className="font-size:1x line-height:2x text-color:neutral-900">Next</span>
-                    <span className="font-size:3x line-height:[calc(var(--spacing)*5.5)] font-weight:6x">{next.title} →</span>
+                    <span className="label-1x text-color:neutral-900">Next</span>
+                    <span className="heading-3x">{next.title} →</span>
                   </StoryLink>
                 ) : null}
               </nav>
             ) : null}
           </main>
 
-          <footer className="d:flex flex-wrap:wrap ali:center juc:space-between gap:3 m-u:4 p-u:4 border-u-width:1 border-color:neutral-500 text-color:neutral-900 font-size:1x line-height:2x">
+          <footer className="d:flex flex-wrap:wrap ali:center juc:space-between gap:3 m-u:4 p-u:4 border-u-width:1 border-color:neutral-500 text-color:neutral-900 label-1x">
             <span>TeaCSS · A predictable language for styles.</span>
             <a href="https://github.com/teacss/teacss-ts" target="_blank" rel="noreferrer" className={quietLink}>
               Source on GitHub ↗

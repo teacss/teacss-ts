@@ -95,13 +95,13 @@ export function LearningWorkbench({ parameterControls }: { parameterControls?: R
   return (
     <section className="material-surface" data-learning-workbench={definition.id} data-learning-scene={String(args.scene)} data-learning-args={JSON.stringify(args)}>
       <header data-learning-header="">
-        <h2 id="learning-example" tabIndex={-1} data-doc-heading="">
+        <h2 className="heading-3x" id="learning-example" tabIndex={-1} data-doc-heading="">
           Try it
         </h2>
         <div data-learning-actions="">
           <button type="button" aria-label="Reset example" onClick={reset}>
             <RotateCcw size={14} strokeWidth={1.5} aria-hidden="true" />
-            Reset
+            Reset example
           </button>
           <button
             type="button"
@@ -123,7 +123,7 @@ export function LearningWorkbench({ parameterControls }: { parameterControls?: R
             }}
           >
             <Share2 size={14} strokeWidth={1.5} aria-hidden="true" />
-            Share
+            Share example
           </button>
         </div>
       </header>

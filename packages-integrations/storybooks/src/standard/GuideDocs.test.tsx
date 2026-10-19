@@ -17,9 +17,8 @@ describe("beginner guide pages", () => {
     expect(summaryHtml.includes("grid-columns:[minmax(0,1fr)]@max-[860px]")).toEqual(true);
     expect(html.includes("max-w:[1040px]")).toEqual(false);
     expect(html.includes("max-w:[1260px]")).toEqual(false);
-    expect(html.match(/<h1 class="([^"]*)"/)?.[1]).toContain("font-size:5x font-weight:6x");
-    expect(html.match(/<h1 class="([^"]*)"/)?.[1]).toContain("line-height:4x");
-    expect(html.match(/<p class="([^"]*)" data-learning-lead=""/)?.[1]).toContain("font-size:3x font-size:2x@sm line-height:4x line-height:3x@sm");
+    expect(html.match(/<h1 class="([^"]*)"/)?.[1]).toContain("heading-6x");
+    expect(html.match(/<p class="([^"]*)" data-learning-lead=""/)?.[1]).toContain("prose-3x prose-2x@sm");
   });
 
   it("renders installation without guide-specific CSS classes", () => {

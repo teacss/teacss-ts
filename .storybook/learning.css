@@ -15,13 +15,6 @@
   padding: var(--learning-inset);
 }
 
-[data-learning-header] h2 {
-  margin: 0;
-  font-size: var(--font-size-3x);
-  line-height: calc(var(--spacing) * 5.5);
-  font-weight: 600;
-}
-
 [data-learning-actions] {
   display: flex;
   gap: calc(var(--spacing) * 2);
@@ -34,7 +27,7 @@
   gap: var(--spacing);
   min-block-size: calc(var(--spacing) * 8);
   padding: calc(var(--spacing) - 1px) calc(var(--spacing) * 3);
-  border: 1px solid var(--color-neutral-600);
+  border: 1px solid transparent;
   border-radius: var(--radius-2x);
   background: transparent;
   color: var(--color-neutral-950);
@@ -42,15 +35,12 @@
   font-size: var(--font-size-2x);
   line-height: var(--line-height-2x);
   cursor: pointer;
-  transition:
-    background-color 100ms ease,
-    color 100ms ease;
 }
 
 [data-learning-actions] button:hover,
 [data-learning-code-tabs] button:hover {
   background: var(--color-neutral-200);
-  border-color: var(--color-neutral-700);
+  border-color: transparent;
   color: var(--color-neutral-950);
 }
 
@@ -58,17 +48,6 @@
 [data-learning-code-tabs] button:active {
   background: var(--color-neutral-300);
   transition: none;
-}
-
-html[data-css-surface="layered"] :is([data-learning-actions], [data-learning-code-tabs]) button {
-  border-color: transparent;
-  background: var(--color-neutral-200);
-}
-html[data-css-surface="layered"] :is([data-learning-actions], [data-learning-code-tabs]) button:hover {
-  background: var(--color-neutral-300);
-}
-html[data-css-surface="layered"] :is([data-learning-actions], [data-learning-code-tabs]) button:active {
-  background: var(--color-neutral-400);
 }
 
 [data-learning-workbench] :is(button, select, input, a):focus-visible {
@@ -253,9 +232,6 @@ html[data-css-surface="layered"] :is([data-learning-actions], [data-learning-cod
   min-inline-size: 0;
   border-block-start: 1px solid var(--color-neutral-500);
 }
-[data-code-presentation="learning"] {
-  background: var(--color-neutral-100);
-}
 [data-code-presentation="learning"] > div:first-child {
   justify-content: space-between;
   flex-wrap: wrap;
@@ -270,7 +246,8 @@ html[data-css-surface="layered"] :is([data-learning-actions], [data-learning-cod
   gap: calc(var(--spacing) * 1);
 }
 [data-learning-code-tabs] [aria-selected="true"] {
-  background: var(--color-primary-200);
+  background: var(--color-neutral-300);
+  box-shadow: inset 0 -2px var(--color-neutral-950);
   color: var(--color-neutral-950);
   font-weight: 600;
 }

@@ -4,7 +4,6 @@ import { Button } from "storybook/internal/components";
 import { GLOBALS_UPDATED } from "storybook/internal/core-events";
 import { type API, addons, type HashEntry, types, useGlobals, useStorybookApi } from "storybook/manager-api";
 import { create, type ThemeVars } from "storybook/theming";
-import { version } from "../package.json";
 import { fontFamily } from "../packages-presets/preset-standard/src/themes/typography";
 
 type StorybookGlobals = {
@@ -16,19 +15,7 @@ type GlobalsUpdatedPayload = {
   userGlobals?: StorybookGlobals;
 };
 
-const sidebarSections: Record<string, { name: string; purpose: string }> = {
-  concepts: { name: "Concepts", purpose: "Learn" },
-  standard: { name: "Standard", purpose: "Reference" },
-  official: { name: "Official", purpose: "Components" },
-  icons: { name: "Icons", purpose: "Resources" },
-};
-
-const renderSidebarLabel = (item: HashEntry) => {
-  const section = sidebarSections[item.id];
-  if (item.type !== "root" || !section) return item.name;
-
-  return createElement("span", { style: { display: "inline-flex", alignItems: "baseline", gap: 8, letterSpacing: 0, textTransform: "none" } }, createElement("span", { style: { fontSize: 11, fontWeight: 650 } }, section.name), createElement("span", { style: { fontSize: 10, fontWeight: 400 } }, section.purpose));
-};
+const renderSidebarLabel = (item: HashEntry) => (item.type === "root" ? createElement("span", { style: { fontSize: 12, fontWeight: 600, letterSpacing: 0, textTransform: "none" } }, item.name) : item.name);
 
 const IntroductionLink = () => {
   const api = useStorybookApi();
@@ -67,16 +54,16 @@ const AppearanceToggle = () => {
 const managerThemes = {
   light: create({
     base: "light",
-    brandTitle: `TeaCSS v${version}`,
+    brandTitle: "TeaCSS",
     brandImage: "https://css-buckets.teasim.com/logos/teacss-logo-color-light.webp",
     colorPrimary: "#202020",
     colorSecondary: "#202020",
-    appBg: "#fcfcfc",
+    appBg: "#f9f9f9",
     appContentBg: "#fcfcfc",
-    appHoverBg: "#efefef",
+    appHoverBg: "#f0f0f0",
     appPreviewBg: "#fcfcfc",
     appBorderColor: "#d9d9d9",
-    appBorderRadius: 4,
+    appBorderRadius: 0,
     fontBase: fontFamily.sans,
     fontCode: fontFamily.mono,
     textColor: "#202020",
@@ -85,7 +72,7 @@ const managerThemes = {
     barTextColor: "#646464",
     barHoverColor: "#202020",
     barSelectedColor: "#202020",
-    barBg: "#fcfcfc",
+    barBg: "#f9f9f9",
     buttonBg: "#fcfcfc",
     buttonBorder: "#cecece",
     booleanBg: "#f9f9f9",
@@ -97,16 +84,16 @@ const managerThemes = {
   }),
   dark: create({
     base: "dark",
-    brandTitle: `TeaCSS v${version}`,
+    brandTitle: "TeaCSS",
     brandImage: "https://css-buckets.teasim.com/logos/teacss-logo-color-dark.webp",
     colorPrimary: "#eeeeee",
     colorSecondary: "#eeeeee",
-    appBg: "#111111",
-    appContentBg: "#191919",
-    appHoverBg: "#222222",
+    appBg: "#191919",
+    appContentBg: "#111111",
+    appHoverBg: "#2a2a2a",
     appPreviewBg: "#111111",
     appBorderColor: "#3a3a3a",
-    appBorderRadius: 4,
+    appBorderRadius: 0,
     fontBase: fontFamily.sans,
     fontCode: fontFamily.mono,
     textColor: "#eeeeee",
@@ -115,7 +102,7 @@ const managerThemes = {
     barTextColor: "#b4b4b4",
     barHoverColor: "#eeeeee",
     barSelectedColor: "#eeeeee",
-    barBg: "#111111",
+    barBg: "#191919",
     buttonBg: "#191919",
     buttonBorder: "#606060",
     booleanBg: "#191919",
@@ -148,6 +135,9 @@ const syncManagerTheme = (globals?: StorybookGlobals) => {
   const theme = managerThemes[appearance];
   document.documentElement.setAttribute("data-css-appearance", appearance);
   document.documentElement.style.setProperty("--teacss-manager-hover-bg", theme.appHoverBg);
+  document.documentElement.style.setProperty("--teacss-manager-pressed-bg", appearance === "dark" ? "#313131" : "#e8e8e8");
+  document.documentElement.style.setProperty("--teacss-manager-focus", appearance === "dark" ? "#b4b4b4" : "#646464");
+  document.documentElement.style.setProperty("--teacss-manager-sunken", theme.barBg);
   // setConfig re-emits the initial layout, including showPanel: false.
   if (managerApi) managerApi.setOptions({ theme });
   else addons.setConfig({ theme });

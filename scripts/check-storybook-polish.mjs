@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium, firefox, webkit } from "playwright";
 import { launchOptions } from "./lib/browser-launch.mjs";
 import { checkDensePresentation } from "./storybook-dense-checks.mjs";
-import { checkDocumentationDesign } from "./storybook-design-checks.mjs";
+import { checkDocumentationDesign, checkStorybookChrome } from "./storybook-design-checks.mjs";
 import { storybookSourceHash } from "./storybook-evidence.mjs";
 
 const base = new URL(process.argv[2] ?? "http://localhost:3110");
@@ -76,8 +76,8 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
         assert.equal(actual.borderWidth, "1px", "Surface styles preserve panel geometry");
         assert.equal(actual.border, surface === "hairline" ? actual.colors[500] : "rgba(0, 0, 0, 0)");
         for (const action of actual.actions) {
-          assert.equal(action.background, surface === "hairline" ? "rgba(0, 0, 0, 0)" : actual.colors[200]);
-          assert.equal(action.border, surface === "hairline" ? actual.colors[600] : "rgba(0, 0, 0, 0)");
+          assert.equal(action.background, "rgba(0, 0, 0, 0)", "Toolbar actions use minimal emphasis in both surface styles");
+          assert.equal(action.border, "rgba(0, 0, 0, 0)");
         }
       }
     }
@@ -101,7 +101,7 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
         },
       }),
     );
-    await workbench.getByRole("button", { name: "Copy", exact: true }).click();
+    await workbench.getByRole("button", { name: "Copy code", exact: true }).click();
     await page.waitForFunction(() => typeof window.collapsedCopy === "string");
     assert.match(await page.evaluate(() => window.collapsedCopy), /className="p:4"/, "Collapsed code still copies the complete snippet");
     const usage = workbench.getByRole("tab", { name: "Usage code", exact: true });
@@ -174,7 +174,7 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
             Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: () => Promise.reject(new Error("denied")) } });
             document.execCommand = () => false;
           });
-          await page.locator("[data-learning-code]").getByRole("button", { name: "Copy", exact: true }).click();
+          await page.locator("[data-learning-code]").getByRole("button", { name: "Copy code", exact: true }).click();
           await page.getByText("Select the code to copy it manually.", { exact: true }).waitFor();
           const toolbar = await page
             .locator('[data-code-presentation="learning"] > div')
@@ -189,11 +189,13 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
     }
     const design = await checkDocumentationDesign(page, base);
     const dense = await checkDensePresentation(page, base);
+    const chrome = await checkStorybookChrome(page, base);
     assert.deepEqual(errors, []);
     report.engines.push({
       engine,
       dense,
       design,
+      chrome,
       version: browser.version(),
       status: "passed",
       checks: [
@@ -205,7 +207,7 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
         "reset including unchanged defaults",
         "computed color follows globals",
         "hairline and layered page/panel materials in both appearances",
-        "ordinary action variants follow the surface style",
+        "toolbar actions retain minimal emphasis across surface styles",
         "physical edge",
         "logical RTL and writing mode",
         "390/320 dark blue palette across five pages",

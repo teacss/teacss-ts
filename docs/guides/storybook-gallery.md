@@ -4,8 +4,10 @@ Each `standard/<group>` maps to a key in
 [`categories.ts`](../../stories/standard/_vocab/categories.ts). Every unique
 `property` becomes one Storybook page; several prefixes may share that page.
 Pages render a title and learning goal, **Try it**, copyable usage/generated CSS,
-**More examples**, a property overview, and collapsed **Token reference**. The overview lists the choice tier, CSS mapping,
-utility prefixes, and available value groups from the generated vocabulary.
+**More examples**, any relevant property guidance, and collapsed **Token reference**.
+Guidance lists supported value forms from prefix metadata and preserves browser
+limitations and experimental notices. Variable examples show parent definitions
+and child consumers instead of inferring syntax categories from example literals.
 Token CSS always comes from `presetStandard`, never handwritten output.
 
 The global `SiteFrame` decorator owns page width, padding and breadcrumbs. The

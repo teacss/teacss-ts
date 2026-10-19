@@ -33,14 +33,15 @@ describe("fitsTeaser", () => {
 
 test("uses one sunken neutral step for both appearances", () => {
   const html = renderToStaticMarkup(createElement(CodePanel, { code: "const ready = true;" }));
-  expect(html.includes("bg-color:neutral-150")).toEqual(true);
+  expect(html.includes("material-sunken")).toEqual(true);
   expect(html.includes("@dark")).toEqual(false);
 });
 
-test("the listing height transition stops under reduced motion", () => {
+test("the listing opens without an animated height change", () => {
   const source = readFileSync(new URL("./CodePanel.tsx", import.meta.url), "utf8");
 
-  expect(source).toMatch(/const LISTING = [^\n]*transition:none@motion-reduce/u);
+  expect(source).not.toContain("transition-duration:200");
+  expect(source).not.toContain("max-block-size");
 });
 
 test("a collapsed long listing renders a theme-adaptive scrim beneath its fade", () => {
@@ -48,7 +49,7 @@ test("a collapsed long listing renders a theme-adaptive scrim beneath its fade",
   const html = renderToStaticMarkup(createElement(CodePanel, { code }));
 
   expect(html).toContain('data-code-veil="true"');
-  expect(html).toContain("bg-color:[color-mix(in_oklab,var(--color-neutral-100)_45%,transparent)]");
-  expect(html).toContain("bg-image:[linear-gradient(to_top,var(--color-neutral-100)_30%,color-mix(in_oklab,var(--color-neutral-100)_60%,transparent))]");
+  expect(html).toContain("bg-color:[color-mix(in_oklab,var(--color-neutral-150)_45%,transparent)]");
+  expect(html).toContain("bg-image:[linear-gradient(to_top,var(--color-neutral-150)_30%,color-mix(in_oklab,var(--color-neutral-150)_60%,transparent))]");
   expect(html).toContain("opacity:100");
 });
