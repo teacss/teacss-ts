@@ -138,6 +138,7 @@ target-version: 0.8.5
 - 后备度量：为系统后备生成带 `size-adjust`、`ascent-override`、`descent-override`、`line-gap-override` 的
   `@font-face`（名字如 `'Geist Sans Fallback'`），插在字体栈的 Geist 之后。数值及适用范围见[字体证据](../plans/geist-font-evidence.md)。
 - 按需：preflight 只在生成的 CSS 用到 `sans` 栈时输出 Geist Sans 的 `@font-face`，用到 `mono` 时输出 Geist Mono 的。
+  默认 reset 的 `code`、`kbd`、`samp`、`pre` 规则也算用到 `mono`，所以开启 reset 时两族都输出；未被页面文字使用的字体浏览器不会下载。
 - 不提供关闭开关（Q6）：Geist Sans 与 Geist Mono 始终随 TeaCSS 发布；要用其他字体的项目自行覆盖
   `--font-family-sans`、`--font-family-mono`，并接受多一次字体下载。
 - `url()` 交付：Standard 输出带版本与内容摘要的合法字体 data URL；Runtime 识别并校验这些资源。
@@ -158,7 +159,7 @@ target-version: 0.8.5
 | `btn--outline` | `transparent` | `neutral-950` | 1px `neutral-600` | 边框 `neutral-700`，底 `neutral-200` | 底 `neutral-300` |
 | `btn--neutral` | `neutral-200` | `neutral-950` | 无 | `neutral-300` | `neutral-400` |
 | `btn--minimal` | `transparent` | `neutral-950` | 无 | `neutral-200` | `neutral-300` |
-| `btn--general` 等四个 | `<role>-900` | `neutral-100` | 无 | `<role>-950` | `inset-shadow:1x` |
+| `btn--general` 等四个 | `<role>-900` | `neutral-100` | 无 | `<role>-950` | `<role>-950`，`inset-shadow:1x` |
 | `btn--large` | 尺寸：控件高 48px、`label-4x`、内距 `p-x:6`（T6 目检） | | | | |
 
 - 悬停写 `@hover@hover-hover`；按下写 `@active`，不缩放，颜色与表列内阴影立即生效（无过渡）。悬停文字、背景和边框颜色过渡 100ms，焦点轮廓立即生效。
@@ -226,7 +227,7 @@ prose 改名 article。Q3同意。Q4同意，Q5同意。"）。
 | A3 | 六种材质在两种风格、浅深两种模式下的填充、边框颜色、阴影、圆角符合 §3 表；强制对比模式下每种材质有可见边框（浏览器矩阵）。 |
 | A4 | 54 个排版名生成 §4.1 的字号、行高、字重；`cn("label-2x", "prose-3x-mono")` 只保留后者。 |
 | A5 | §4.3 的 17 个旧名与 `prose`、`prose-hans`、`prose-hant` 不再匹配，有拒绝测试；Official 与 Storybook 中无残留。 |
-| A6 | 生成的 CSS 用到 `sans` 时含 Geist Sans 的 `@font-face`（两个子集、`unicode-range`、`swap`），只用 `sans` 时不含 Geist Mono；覆盖字体变量后 Geist 的 `@font-face` 照常输出。六种宿主的示例构建后字体文件可加载（浏览器网络记录）。 |
+| A6 | 生成的 CSS 用到 `sans` 时含 Geist Sans 的 `@font-face`（两个子集、`unicode-range`、`swap`）；默认 reset 给 `code`、`kbd`、`samp`、`pre` 使用 `mono` 栈，因此开启 reset 时两族都输出，去掉 reset 后只用 `sans` 时不含 Geist Mono；覆盖字体变量后 Geist 的 `@font-face` 照常输出。六种宿主的示例构建后字体文件可加载（浏览器网络记录）。 |
 | A7 | 仓库中除历史升级指南外不再出现 `IBM Plex Sans`、`IBM Plex Mono`。 |
 | A8 | 九个按钮类的悬停、按下、焦点、禁用、加载态符合 §6；按下不缩放；加载态宽度不变（浏览器矩阵测宽）；每个变体文字对比度 ≥ 4.5:1（两种模式）。 |
 | A9 | `look-faded-down` 位移 4px，`modal--motion` 150ms；`navbar-brand`、`pagination-link` 按下不缩放。 |
