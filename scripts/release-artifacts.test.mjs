@@ -36,11 +36,23 @@ describe("release artifacts", () => {
   });
 
   it("does not mistake network failure for an available version", async () => {
+    let calls = 0;
     await expect(
       assertUnpublished([pkg("a")], async () => {
+        calls++;
         throw new Error("connection reset");
       }),
     ).rejects.toThrow("Registry lookup failed for a@0.6.2: connection reset");
+    expect(calls).toBe(3);
+  });
+
+  it("retries a transient network failure before trusting the registry answer", async () => {
+    let calls = 0;
+    await assertUnpublished([pkg("a")], async () => {
+      if (++calls === 1) throw new TypeError("fetch failed");
+      return new Response("{}", { status: 404 });
+    });
+    expect(calls).toBe(2);
   });
 
   it("includes every public workspace in the actual release inventory", () => {

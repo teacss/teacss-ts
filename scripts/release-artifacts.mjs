@@ -44,15 +44,20 @@ export function orderReleasePackages(packages) {
   return ordered;
 }
 
+const lookupAttempts = 3;
+
 export async function assertUnpublished(packages, fetchRegistry = fetch) {
   const existing = await Promise.all(
     packages.map(async ({ manifest }) => {
       const target = `${manifest.name}@${manifest.version}`;
       let response;
-      try {
-        response = await fetchRegistry(`${npmRegistry}${encodeURIComponent(manifest.name)}/${manifest.version}`, { signal: AbortSignal.timeout(30_000), redirect: "error" });
-      } catch (error) {
-        throw new Error(`Registry lookup failed for ${target}: ${error instanceof Error ? error.message : String(error)}`);
+      // Retry network errors: the pre-publish check runs after the long gate, when pooled sockets may be stale.
+      for (let attempt = 1; !response; attempt++) {
+        try {
+          response = await fetchRegistry(`${npmRegistry}${encodeURIComponent(manifest.name)}/${manifest.version}`, { signal: AbortSignal.timeout(30_000), redirect: "error" });
+        } catch (error) {
+          if (attempt >= lookupAttempts) throw new Error(`Registry lookup failed for ${target}: ${error instanceof Error ? error.message : String(error)}`);
+        }
       }
       if (response.status === 404) return null;
       if (response.ok) return target;
