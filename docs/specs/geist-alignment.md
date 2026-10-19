@@ -1,6 +1,6 @@
 ---
 source: v13-geist-alignment
-status: draft
+status: accepted
 priority: P1
 target-version: 0.8.5
 ---
@@ -8,7 +8,8 @@ target-version: 0.8.5
 # Geist 对齐契约
 
 来源：[提案 v13](../proposals/v13-geist-alignment.md)，所有者 2026-10-19 定案。编写时基线 `43ff9b35`（0.8.4 之后）。
-本规格在 §10 的问题答复前保持 draft；答复只改对应小节，不改已定的方向。
+2026-10-19 所有者答复 §10 的 Q0–Q5（经 billgo-skills 会话转述），本规格转为 accepted；Q6（字体关闭方式与 `url()`）
+仍待 T1 原型实测后定，§5 中相关两条在此之前不实施。
 
 ## 0. 基线（2026-10-19 实测）
 
@@ -35,7 +36,7 @@ target-version: 0.8.5
 
 ## 2. 表面风格
 
-- 新根属性（名字见 §10 Q3，暂记 `data-css-surface`），只在 `<html>` 上生效，取值 `hairline` 与 `layered`；
+- 新根属性 `data-css-surface`（Q3），只在 `<html>` 上生效，取值 `hairline` 与 `layered`；
   缺省、空值或未知值按 `hairline`。与 `data-css-appearance` 相同：后代上的属性无效，切换无需重新生成。
 - Standard 注册两个根条件 `@surface-hairline`、`@surface-layered`，选择器形态与 `@dark`/`@light` 相同
   （根属性匹配，附加特异性 `0,1,0`）。
@@ -52,7 +53,9 @@ target-version: 0.8.5
 
 ## 3. Official 表面材质
 
-六种材质，按高低排列。类名见 §10 Q1，下表暂用材质名。每种都带 `border-width:1`；边框颜色在无可见边框时为
+六种材质，按高低排列，类名为 `material-<名>`（Q1）：`material-surface`、`material-sunken`、`material-tooltip`、
+`material-menu`、`material-dialog`、`material-fullscreen`。材质与组件分开命名，组件内部引用材质。材质只引用角色台阶，
+不绑定物理色板（Q0）。每种都带 `border-width:1`；边框颜色在无可见边框时为
 `transparent`，供强制对比模式画边，并让两种风格的尺寸一致。
 
 | 材质 | 填充 | 边框颜色 | 阴影 | 圆角 |
@@ -65,9 +68,9 @@ target-version: 0.8.5
 | fullscreen | `neutral-100` | 浅色 `transparent`、深色 `neutral-500` | `shadow:6x` | `rd:6x` |
 
 - 材质不含悬停。可交互卡片由使用方加 `border-color:neutral-600@hover@hover-hover`。
-- 材质不设文字颜色；`tooltip` 是否保留现有观感由 §10 Q1 的样本目检决定。
+- 材质不设文字颜色；`tooltip-content` 的观感在 T7 目检。
 - 控件（`btn`、输入框、`tab`）不用材质，仍按元素选圆角。
-- 迁移：`surface-card`、`surface-panel` → surface；`surface-popup` → menu；`surface-overlay` → dialog。
+- 迁移：`surface-card`、`surface-panel` → `material-surface`；`surface-popup` → `material-menu`；`surface-overlay` → `material-dialog`。
   12 个引用它们的组件随之改写：`card`、`stat-group`、`timeline-box`、`calendar`、`dropzone` → surface；
   `toolbar`、`mockup-code`、`alert` → 按用途取 sunken 或 surface（见计划 T5 的逐个清单）；`dropdown-panel`、
   `popover-content` → menu；`modal`、`sheet` → dialog；`tooltip-content` → tooltip。
@@ -97,7 +100,8 @@ target-version: 0.8.5
 - label 与 prose 字重 400；每个角色定义 `strong` 的字重：label、prose 为 600，heading 为 700。
 - `-mono` 变体：`font-family:mono` 加测量得到的字号修正（每档一个 `font-size` 值或统一 `size-adjust`），使
   Geist Mono 与同档 Geist Sans 的 x 高一致。修正值在 T1 实测，写回本表附表。
-- 角色不带响应式字号。控件的小屏 16px 规则见 §10 Q5。
+- 角色不带响应式字号。Official 控件（`btn`、`input`、`select`、`textarea` 等）在自身定义里保留"`sm` 以下 16px、
+  `sm` 起 14px"，避免 iOS 聚焦放大；控件里写的排版角色字号由控件定义覆盖（Q5）。
 
 ### 4.2 合并
 
@@ -114,9 +118,10 @@ target-version: 0.8.5
 | `text-control`、`text-label` | `label-2x`（`text-label` 的 500 字重：写 `font-weight:5x`，或用 `<strong>`） |
 | `text-body` | `prose-2x` |
 | `text-caption`、`text-dense` | `label-1x` |
-| `text-description` | `prose-2x m:0`（§10 Q4） |
-| `text-eyebrow` | `label-1x letter-spacing:[0.12em] text-transform:uppercase`（§10 Q4） |
-| `text-field` | `label-2x font-family:inherit`（§10 Q4） |
+| `text-description` | `prose-2x m:0` |
+| `text-eyebrow` | `label-1x letter-spacing:[0.12em] text-transform:uppercase` |
+| `text-field` | `label-2x font-family:inherit` |
+| `prose` | `article`（Q2） |
 | `prose-hans`、`prose-hant` | `article-hans`、`article-hant` |
 
 保留：`text-balance`、`text-pretty`、`text-truncate`、`plain-list`、`heading-inherit`。
@@ -156,7 +161,7 @@ target-version: 0.8.5
   `aria-disabled` 照旧。
 - `look-pressed` 保留（缩放 0.96，触控为主的产品可选用）；`navbar-brand`、`pagination-link` 去掉
   `look-pressed`，改为颜色台阶（`bg-color:neutral-300@active`）。
-- 这些变体绑定颜色，与 v08 的"颜色不进 Official"冲突，见 §10 Q0。
+- 变体只引用角色台阶（Q0）；色板仍由入口与 `<html>` 选择。
 
 ## 7. 动效
 
@@ -185,19 +190,20 @@ target-version: 0.8.5
 - v0 合约：Standard 圆角、字体、根属性；Official 材质、排版、按钮。v12：新根属性与名字进入稳定级清单。
 - 版本 0.8.5；发布后通知 billgo-skills（版本号）与 teasim-astro（迁移）。
 
-## 10. 待定问题
+## 10. 问题与答复
 
-所有者答复前，以下各项按"建议"写入规格但不实施。
+所有者 2026-10-19 答复 Q0–Q5（原话："Official 不绑定物理颜色，只引用角色台阶。材质和组件分开命名，组件内部引用材质。
+prose 改名 article。Q3同意。Q4同意，Q5同意。"）。
 
-| # | 问题 | 建议 |
+| # | 问题 | 答复 |
 | --- | --- | --- |
-| Q0 | v08 定"颜色永远不进 Official"。材质、按钮变体、`site-cross` 都绑定颜色。 | 本次决定取代该条：Official 的材质与 `btn--*` 变体可以绑定角色颜色；组件与其他修饰仍不带颜色。在 v08 提案与 v0 合约注明。 |
-| Q1 | 材质名 `tooltip`、`menu` 与现有组件同名；`surface` 与旧 `surface-*` 族同前缀。 | 类名加前缀 `material-`：`material-surface`、`material-sunken`、`material-tooltip`、`material-menu`、`material-dialog`、`material-fullscreen`。材质名本身（跨平台不变项）不变。 |
-| Q2 | 新 `prose-Nx` 与现有文章容器 `prose` 同族；`prose-hans` 已改名 `article-hans`。 | `prose` 一并改名 `article`，使 `article`、`article-hans`、`article-hant` 一族，`prose-Nx` 只表示排版角色。 |
+| Q0 | v08 定"颜色永远不进 Official"，材质、按钮变体、`site-cross` 都要带颜色。 | Official 不绑定物理色板，只引用角色台阶（如 `neutral-500`、`primary-800`、`failure-900`）；色板仍由入口与 `<html>` 选择。v08 的规则改写为这一表述（T8）。 |
+| Q1 | 材质名 `tooltip`、`menu` 与现有组件同名。 | 材质与组件分开命名：`material-surface`、`material-sunken`、`material-tooltip`、`material-menu`、`material-dialog`、`material-fullscreen`；组件内部引用材质。 |
+| Q2 | 新 `prose-Nx` 与文章容器 `prose` 同族。 | `prose` 改名 `article`，与 `article-hans`、`article-hant` 一族；`prose-Nx` 只是排版角色。 |
 | Q3 | 根属性名。 | `data-css-surface`，取值 `hairline`、`layered`。 |
-| Q4 | `text-description`、`text-eyebrow`、`text-field` 逐个处理。 | 三个都删除，替代写法如 §4.3 表；不新增修饰类。 |
-| Q5 | `text-control`、`text-body` 在 `sm` 以下是 16px，避免 iOS 输入框聚焦时放大；`label-2x` 固定 14px。 | Official 控件（`btn`、`input`、`select`、`textarea` 等）在自身定义里保留"小屏 16px、`sm` 起 14px"，不借用排版角色；使用方在控件内写 `label-2x` 时由控件定义覆盖字号。 |
-| Q6 | 自带字体的关闭方式与 `url()` 解析。CSS 入口写 `@presets "standard"` 时无法给预设传参。 | 关闭：只要 `sans`/`mono` 栈不以 Geist 开头（用户用 `@custom` 覆盖字体栈），就不输出对应 `@font-face`，无需新开关；另给 `presetStandard({ fonts: false })` 供编程配置。`url()`：T1 原型实测后定，候选为包内相对路径经各宿主的资源管线处理，失败的宿主改为 data URI 或在文档里要求复制文件。 |
+| Q4 | `text-description`、`text-eyebrow`、`text-field`。 | 三个都删除，替代写法见 §4.3。 |
+| Q5 | 控件在 `sm` 以下的 16px。 | 控件在自身定义里保留小屏 16px（§4.1）。 |
+| Q6 | 自带字体的关闭方式与 `url()` 解析。 | **待定。** 由 T1 原型在六种宿主上实测，带结果给出选项再请所有者决定。建议的关闭方式：`sans`/`mono` 栈不以 Geist 开头时不输出对应 `@font-face`，另给 `presetStandard({ fonts: false })`。 |
 
 ## 11. 验收
 
@@ -207,7 +213,7 @@ target-version: 0.8.5
 | A2 | `<html data-css-surface="layered">` 时 `@surface-layered` 生效，缺省、空值、未知值按 `hairline`；后代属性无效。 |
 | A3 | 六种材质在两种风格、浅深两种模式下的填充、边框颜色、阴影、圆角符合 §3 表；强制对比模式下每种材质有可见边框（浏览器矩阵）。 |
 | A4 | 54 个排版名生成 §4.1 的字号、行高、字重；`cn("label-2x", "prose-3x-mono")` 只保留后者。 |
-| A5 | §4.3 的 17 个旧名与 `prose-hans`、`prose-hant`（及 Q2 采纳时的 `prose`）不再匹配，有拒绝测试；Official 与 Storybook 中无残留。 |
+| A5 | §4.3 的 17 个旧名与 `prose`、`prose-hans`、`prose-hant` 不再匹配，有拒绝测试；Official 与 Storybook 中无残留。 |
 | A6 | 生成的 CSS 用到 `sans` 时含 Geist Sans 的 `@font-face`（两个子集、`unicode-range`、`swap`），只用 `sans` 时不含 Geist Mono；关闭后都不含。六种宿主的示例构建后字体文件可加载（浏览器网络记录）。 |
 | A7 | 仓库中除历史升级指南外不再出现 `IBM Plex Sans`、`IBM Plex Mono`。 |
 | A8 | 九个按钮类的悬停、按下、焦点、禁用、加载态符合 §6；按下不缩放；加载态宽度不变（浏览器矩阵测宽）；每个变体文字对比度 ≥ 4.5:1（两种模式）。 |

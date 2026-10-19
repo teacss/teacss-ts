@@ -11,7 +11,9 @@ priority: P1
   所有者要求先完成全部规划、暂不实施。
 - Works now：本提案、[规格](../specs/geist-alignment.md)（draft，含待定问题）与[实施计划](../plans/geist-alignment.md)。
   没有代码改动。
-- Next：所有者回答规格 §10 的待定问题，规格转为 accepted 后按计划实施；实施前不升版本号。
+- Answers：2026-10-19 所有者答复 Q0–Q5：Official 只引用角色台阶、不绑定物理色板；材质类名 `material-*` 与组件分开；
+  `prose` 改名 `article`；根属性 `data-css-surface`；删除三个用途类；控件保留小屏 16px。规格转为 accepted。
+- Next：Q6（字体关闭方式与 `url()`）待 T1 原型实测后决定；所有者确认开工后按计划实施。实施前不升版本号。
 - Known limits：字体文件的 `url()` 解析与关闭方式要先用原型实测（计划 T1）；Geist 对
   `slashed-zero`、`tabular-nums` 的支持未实测。
 
@@ -69,6 +71,4 @@ v0 合约与升级指南；0.8.5 发布。
 
 ## Open questions
 
-见[规格 §10](../specs/geist-alignment.md#10-待定问题)：材质类名与 `tooltip`、`menu` 组件冲突；`prose`
-与新 `prose-Nx` 同族；根属性名；三个用途类的处理；控件在小屏的 16px 字号；字体的关闭方式与
-`url()` 解析。
+Q0–Q5 已答复，见[规格 §10](../specs/geist-alignment.md#10-问题与答复)。剩 Q6：自带字体的关闭方式与 `url()` 解析，由计划 T1 原型实测后决定。

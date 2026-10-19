@@ -1,7 +1,7 @@
 ---
 source-spec: geist-alignment
 target-version: 0.8.5
-status: planned
+status: planned (T0 done)
 ---
 
 # Geist 对齐实施计划
@@ -21,8 +21,8 @@ status: planned
 
 ## 2. 任务
 
-- [ ] T0 答复待定问题
-  - Acceptance：所有者答复 spec §10 Q0–Q6；spec 按答复改写并转为 `accepted`；本计划的名字随之定稿。
+- [x] T0 答复待定问题（Q0–Q5 于 2026-10-19 答复；Q6 移到 T1 之后）
+  - Acceptance：所有者答复 spec §10 Q0–Q5；spec 按答复改写并转为 `accepted`；本计划的名字随之定稿。
   - Verify：spec、本计划与提案三处名字一致。
 
 - [ ] T1 原型：字体与度量（只读结论，代码丢弃）
@@ -35,6 +35,7 @@ status: planned
     - 测量 Geist Sans 与系统后备（SF、Segoe UI、Roboto、Arial）的度量差，得到后备 `@font-face` 的四个覆盖值。
     - 测量 Geist Mono 相对 Geist Sans 的 x 高，得到 `-mono` 的字号修正。
     - 渲染 `slashed-zero`、`tabular-nums` 样张，记录两种字体是否支持。
+    - 带实测结果列出 Q6 的选项，请所有者决定；决定前 T3 不开始。
   - Verify：结论写入 spec §4.1 附表与 §5，并在本文 §4 记录。
 
 - [ ] T2 Standard：圆角、根属性、字体栈
@@ -51,7 +52,7 @@ status: planned
 
 - [ ] T4 Official：排版角色
   - Depends on：T0、T1（mono 修正值）
-  - Acceptance：spec §4 的 54 个名字；删除与改名（含 Q2 采纳时的 `prose`）；32 个内部引用逐个改写
+  - Acceptance：spec §4 的 54 个名字；删除与改名（含 `prose` → `article`）；32 个内部引用逐个改写
     （`badge`、`calendar-weekday`、`calendar-day`、`chat-header`、`chat-footer`、`dock-label`、`empty-description`、
     `empty-content`、`field-label`、`field-hint`、`field-legend`、`field-row`、`field-error`、`file-input`、`dropzone-content`、
     `join-text`、`list`、`listbox-option`、`listbox-empty`、`menu`、`menu-action`、`menu-label`、`menu-shortcut`、`meter-value`、
@@ -61,7 +62,7 @@ status: planned
 
 - [ ] T5 Official：材质与表面迁移
   - Depends on：T2、T4
-  - Acceptance：spec §3 六种材质（名字按 Q1）；12 个组件改用材质，逐个记录取值：`card`、`stat-group`、`timeline-box`、
+  - Acceptance：spec §3 六种 `material-*` 材质；12 个组件改用材质，逐个记录取值：`card`、`stat-group`、`timeline-box`、
     `calendar`、`dropzone` → surface；`toolbar`、`mockup-code` → sunken；`alert` → surface；`dropdown-panel`、`popover-content`
     → menu；`modal`、`sheet` → dialog；`tooltip-content` → tooltip；四个旧 `surface-*` 删除并有拒绝测试。
   - Verify：`bun test packages-presets/preset-official`；baseline fixture。

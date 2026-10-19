@@ -10,7 +10,7 @@ covers the appearance attribute rename and ink/gray role defaults. Current usage
 
 | Spec | Status |
 | --- | --- |
-| [Geist alignment](geist-alignment.md) | Draft 2026-10-19 from [proposal v13](../proposals/v13-geist-alignment.md): radius, surface style, materials, typography roles, Geist fonts, button variants, motion, `site-cross`. Not implemented; open questions Q0–Q6 (Official colors, material names, `prose`, attribute name, three helpers, control 16px, font opt-out and `url()`). Plan: [geist-alignment](../plans/geist-alignment.md). |
+| [Geist alignment](geist-alignment.md) | Accepted 2026-10-19 (Q0–Q5 answered; Q6 font opt-out and url() pending the T1 prototype) from [proposal v13](../proposals/v13-geist-alignment.md): radius, surface style, materials, typography roles, Geist fonts, button variants, motion, `site-cross`. Not implemented. Plan: [geist-alignment](../plans/geist-alignment.md). |
 
 ## 0.8.2 — released
 
