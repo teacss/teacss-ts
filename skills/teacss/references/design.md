@@ -99,15 +99,13 @@ own styling. Materials do not choose text colors or hover behavior.
 
 ### Radius in enterprise software
 
-Dense business software (ERP, asset management, analytics) uses small, steady
-corners: shape stays quiet so numbers and states carry the signal. Pick the
-radius by what the element is, never by its size or by taste:
+Choose corners by element role, not size or taste:
 
 | Element | Radius |
 | --- | --- |
 | Control: button, input, select, tab, pagination link, toolbar item, row inside a popup (menu, listbox, select option) | `rd:2x` (4px) |
 | Small part: badge, kbd, checkbox, tree row, code label, skeleton | `rd:1x` (3px) |
-| Surface: card, panel, popover, dropdown, dialog, sheet edge, chart frame, image tile | `rd:4x` (8px) |
+| Surface: card, panel, popover, dropdown, dialog, undocked sheet, chart frame, image tile | `rd:4x` (8px) |
 | Pill: switch track, meter, progress, a chip meant to read as a pill | `rd:9999px` |
 | Circle: avatar, status dot, radio, step marker (square elements only) | `rd:50%` |
 | Table cell, joined inner edge, full-bleed band, docked sidebar | `rd:0` |
@@ -124,13 +122,14 @@ Rules:
 - **Square what touches an edge.** A panel docked to the viewport or another
   panel, a table inside a card that clips it (`overflow:hidden`), and the inner
   sides of joined controls (`join`) have no radius on the touching side.
+  Clip joined footers locally with square top corners and a bottom radius of
+  `max(0px, outer radius - border width)`. Keep preview overflow visible.
 - **Tables have no rounded cells.** Round the frame around the table, not the
   rows; a selected or hovered row is a full-width band.
 - **Buttons are not pills.** Only status chips and filters may use
   `rd:9999px`; primary and secondary actions stay `rd:2x`.
-- **One knob.** Change the overall feel with `--T-radius-factor` on html (for
-  example `0.5` for a sharper Blueprint-like look); never swap steps per
-  component. Write `rd:Nx` in markup; `$radius-*` belongs in CSS templates.
+- **One knob.** Scale radii with `--T-radius-factor` on html; never swap steps
+  per component. Use `rd:Nx` in markup and `$radius-*` in CSS templates.
 - **Circles need squares.** `rd:50%` on a non-square element makes an ellipse;
   `rd:9999px` on a square makes a circle by accident. Use each for its intent.
 
@@ -138,6 +137,8 @@ Rules:
 (`look-ring-inset`) inside clipped surfaces.
 - Shadows and rings compose: `shadow:2x shadow-outline-width:2
   shadow-outline-color:focused-900/40`. `inset-shadow:1x` can mark a pressed state.
+- Rounded tabs use fill and weight, not a bottom stripe; keep `aria-selected`
+  and a forced-colors border cue.
 - Change border color rather than width to avoid layout shifts.
   Row separators use `divide-y-width:1 divide-color:neutral-500`.
 

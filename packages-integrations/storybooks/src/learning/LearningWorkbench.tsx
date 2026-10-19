@@ -183,7 +183,7 @@ export function LearningWorkbench({ parameterControls }: { parameterControls?: R
           ) : null}
         </div>
         <div data-learning-output="">
-          <div key={`${args.scene}:${session.resetRevision ?? 0}`} ref={preview} className="material-sunken" data-learning-preview="" data-learning-scene={String(args.scene)}>
+          <div key={`${args.scene}:${session.resetRevision ?? 0}`} ref={preview} className="material-sunken rd:4x" data-learning-preview="" data-learning-scene={String(args.scene)}>
             <style>{learningCss(definition, args)}</style>
             {scene.baseline ? (
               <div data-learning-comparison="">

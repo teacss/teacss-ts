@@ -30,7 +30,7 @@ export function Specimen({ caption, captionKind, children, code, framed = false 
         )}
         <div className={`d:flex flex-wrap:wrap ali:center min-h:7 min-w:0 ${carded ? "gap:4 juc:center p:4" : "gap:2 als:stretch"}`}>{children}</div>
         {code !== undefined && (
-          <div className="border-t-width:1 border-color:neutral-500 min-w:0">
+          <div className="border-t-width:1 border-color:neutral-500 min-w:0 rd-n:[max(0px,calc(var(--radius-4x)-1px))]">
             <CodePanel code={code} />
           </div>
         )}

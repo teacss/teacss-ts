@@ -4,7 +4,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-tabs.json";
 
-const ACTIVE = "text-color:neutral-950 border-b-width:2 border-color:primary-900";
+const ACTIVE = "text-color:neutral-950 bg-color:neutral-300 font-weight:6x border-color:transparent border-color:currentColor@forced-colors";
 const PANEL = "border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 m-t:3 overflow-wrap:anywhere p:2@!sm";
 const LIST = "tab-list border-width:1 border-color:neutral-500";
 const STATE_TAB = "max-w:100% white-space:normal overflow-wrap:anywhere";

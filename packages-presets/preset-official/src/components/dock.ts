@@ -17,7 +17,7 @@ export const dockShortcuts: CustomShortcut[] = [
       "max-w:32",
       "min-inline-size:0",
       "m-b:2",
-      "rd:4x",
+      "rd:2x",
       "cursor:pointer",
       "appearance:none",
       "decoration-line:none",

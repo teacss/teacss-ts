@@ -457,7 +457,8 @@ Override its padding with matching `.sheet` specificity if needed.
 `sheet--top`, `sheet--right`, `sheet--bottom` and `sheet--left` place a sheet on a
 fixed viewport edge with the same size, border and motion as the logical sides in
 LTR horizontal text, but never mirror with direction. Use the logical sides for
-text-flow placement.
+text-flow placement. All eight edge modifiers set `rd:0` because every corner
+touches a viewport edge. The base `sheet` retains its dialog radius.
 
 ```txt
 block             card
@@ -714,7 +715,7 @@ merging classes; `cn` does not resolve different material names.
 
 Dark outer shadows use `--shadow-ambient`; `shadow-color:` overrides it.
 
-Official radii follow three classes: controls, tabs, joined groups and the rows
+Official radii follow three classes: controls, tabs, dock items, joined groups and the rows
 inside popups (menu actions, listbox and select options) `rd:2x` (4px); small
 parts such as badges, kbd, checkboxes and tree rows `rd:1x` (3px); surfaces
 `rd:4x` (8px). Pills use `rd:9999px` and square circles `rd:50%`. Nested layers

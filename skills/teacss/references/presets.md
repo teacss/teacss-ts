@@ -282,6 +282,7 @@ Check contrast, clipping and forced colors for every custom control.
   content. `sheet--safe-area` pads all four physical edges by at least 2rem.
   `sheet--top`, `--right`, `--bottom` and `--left` (0.6.9+) are physical and never
   mirror; `sheet--block-start` and the other logical sides follow text flow.
+  All eight edge modifiers set `rd:0`; the base `sheet` keeps its dialog radius.
 - `collapse-chevron` on a direct summary reads only its own `details[open]`.
   `collapse-motion` on a native `details` animates `::details-content` when the
   browser supports height interpolation and motion is not reduced; do not

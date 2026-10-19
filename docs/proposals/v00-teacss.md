@@ -313,7 +313,9 @@ Popover placement modifiers resolve `self-` position-area keywords against the
 popover's own direction and keep margin only on the placement axis, so start/end
 placements align flush with the anchor; their margins use `.popover-content`
 specificity. `sheet--top/right/bottom/left` are physical viewport edges that never
-mirror; the logical sheet sides follow writing direction.
+mirror; the logical sheet sides follow writing direction. All eight edge
+modifiers set zero radius at viewport boundaries; the base sheet retains its
+dialog radius.
 `overlay-content` supplies only flex column, gap 4 and padding 4 from `--spacing`.
 Use it on inner content with one padding owner; existing Popover/Dropdown
 visibility, positioning and runtime contracts remain independent.
@@ -522,8 +524,12 @@ Since 0.7.2 Official controls are 36px below `sm` and 32px from `sm`; `btn--comp
 `input--compact`, `input-shell--compact`, `select--compact`, `tab--compact` and
 `pagination-link--compact` make 24px controls with 14/20 text. `table` rows are
 32px (14/20 text, 6px/12px cell padding, 12px header). Official radii follow three
-classes: controls, tabs and join corners `rd:2x`, small parts `rd:1x`, surfaces
+classes: controls, tabs, dock items and join corners `rd:2x`, small parts `rd:1x`, surfaces
 `rd:4x`; `tab-list` is `rd:3x`. `--T-radius-factor` scales every radius.
+Storybook code footers keep their joined top edge square and clip their exposed
+bottom corners to the containing panel radius minus its border width. Inset
+previews and standalone guide code blocks own an 8px surface radius. Rounded
+code tabs use fill and weight for selection, with a border cue in forced colors.
 
 ### Group and peer
 

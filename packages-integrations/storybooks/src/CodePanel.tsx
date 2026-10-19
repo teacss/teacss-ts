@@ -13,11 +13,11 @@ export interface CodePanelProps {
   labelledBy?: string;
 }
 
-const CONTROL = "min-h:9 min-h:8@sm p-block:1 p-inline:3 rd:2x btn--minimal font-size:3x font-size:2x@sm line-height:3x line-height:2x@sm cursor:pointer outline-color:focused-900@focus-visible outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2";
+const CONTROL = "min-h:9 min-h:8@sm p-block:1 p-inline:3 rd:2x btn--minimal font-size:3x font-size:2x@sm line-height:3x line-height:2x@sm cursor:pointer outline-color:focused-900@focus-visible outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:-2";
 
 const VEIL = "bg-color:[color-mix(in_oklab,var(--color-neutral-150)_45%,transparent)] bg-image:[linear-gradient(to_top,var(--color-neutral-150)_30%,color-mix(in_oklab,var(--color-neutral-150)_60%,transparent))]";
 
-const LISTING = "min-w:0 overflow-x:auto outline-color:focused-900@focus-visible outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2";
+const LISTING = "min-w:0 overflow-x:auto outline-color:focused-900@focus-visible outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:-2";
 
 const TEASER = "max-h:[calc(var(--line-height-2x)*5.5)]";
 
@@ -88,7 +88,7 @@ export function CodePanel({ code, defaultOpen = false, toolbar, presentation = "
   }, [code]);
 
   return (
-    <div className="material-sunken min-w:0" data-code-presentation={presentation}>
+    <div className="material-sunken min-w:0 rd:inherit overflow:hidden" data-code-presentation={presentation}>
       <div className="d:flex flex-wrap:wrap ali:center juc:end gap:2 p:1">
         {toolbar}
         {learning && (

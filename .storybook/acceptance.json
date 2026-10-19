@@ -1,8 +1,8 @@
 {
   "baseline": "2be12ba3",
-  "time": "2026-10-19T09:55:26.958Z",
-  "runStarted": "2026-10-19T09:25:56.000Z",
-  "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
+  "time": "2026-10-19T10:27:38.339Z",
+  "runStarted": "2026-10-19T10:08:30.000Z",
+  "sourceHash": "848b18016218a1bf08cd38e1c8c5147557d71105da85c00554662c0a280cbf45",
   "passed": true,
   "pages": [
     "concepts-classes--classes-story",
@@ -845,8 +845,8 @@
     ],
     "navigation-3110": [
       {
-        "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
-        "time": "2026-10-19T09:54:34.309Z",
+        "sourceHash": "848b18016218a1bf08cd38e1c8c5147557d71105da85c00554662c0a280cbf45",
+        "time": "2026-10-19T10:26:52.955Z",
         "url": "http://localhost:3110/",
         "engine": "chromium",
         "version": "153.0.8010.12",
@@ -865,8 +865,8 @@
         ]
       },
       {
-        "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
-        "time": "2026-10-19T09:54:39.449Z",
+        "sourceHash": "848b18016218a1bf08cd38e1c8c5147557d71105da85c00554662c0a280cbf45",
+        "time": "2026-10-19T10:26:57.871Z",
         "url": "http://localhost:3110/",
         "engine": "firefox",
         "version": "155.0",
@@ -885,8 +885,8 @@
         ]
       },
       {
-        "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
-        "time": "2026-10-19T09:54:43.800Z",
+        "sourceHash": "848b18016218a1bf08cd38e1c8c5147557d71105da85c00554662c0a280cbf45",
+        "time": "2026-10-19T10:27:02.361Z",
         "url": "http://localhost:3110/",
         "engine": "webkit",
         "version": "26.6",
@@ -906,8 +906,8 @@
       }
     ],
     "polish-3110": {
-      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
-      "time": "2026-10-19T09:51:58.541Z",
+      "sourceHash": "848b18016218a1bf08cd38e1c8c5147557d71105da85c00554662c0a280cbf45",
+      "time": "2026-10-19T10:23:48.032Z",
       "url": "http://localhost:3110/",
       "engines": [
         {
@@ -2593,6 +2593,69 @@
               }
             }
           ],
+          "boundaries": [
+            "light/1280/hairline/ltr code selection has stable control edges",
+            "light/1280/hairline/ltr/collapsed footer follows outer corners",
+            "light/1280/hairline/ltr/expanded footer follows outer corners",
+            "light/1280/hairline/rtl code selection has stable control edges",
+            "light/1280/hairline/rtl/collapsed footer follows outer corners",
+            "light/1280/hairline/rtl/expanded footer follows outer corners",
+            "light/1280/layered/ltr code selection has stable control edges",
+            "light/1280/layered/ltr/collapsed footer follows outer corners",
+            "light/1280/layered/ltr/expanded footer follows outer corners",
+            "light/1280/layered/rtl code selection has stable control edges",
+            "light/1280/layered/rtl/collapsed footer follows outer corners",
+            "light/1280/layered/rtl/expanded footer follows outer corners",
+            "light/1280 inset preview owns a surface radius",
+            "light/1280 framed specimens constrain code background",
+            "light/1280 Official example selection keeps uniform borders",
+            "light/320/hairline/ltr code selection has stable control edges",
+            "light/320/hairline/ltr/collapsed footer follows outer corners",
+            "light/320/hairline/ltr/expanded footer follows outer corners",
+            "light/320/hairline/rtl code selection has stable control edges",
+            "light/320/hairline/rtl/collapsed footer follows outer corners",
+            "light/320/hairline/rtl/expanded footer follows outer corners",
+            "light/320/layered/ltr code selection has stable control edges",
+            "light/320/layered/ltr/collapsed footer follows outer corners",
+            "light/320/layered/ltr/expanded footer follows outer corners",
+            "light/320/layered/rtl code selection has stable control edges",
+            "light/320/layered/rtl/collapsed footer follows outer corners",
+            "light/320/layered/rtl/expanded footer follows outer corners",
+            "light/320 inset preview owns a surface radius",
+            "light/320 framed specimens constrain code background",
+            "light/320 Official example selection keeps uniform borders",
+            "dark/1280/hairline/ltr code selection has stable control edges",
+            "dark/1280/hairline/ltr/collapsed footer follows outer corners",
+            "dark/1280/hairline/ltr/expanded footer follows outer corners",
+            "dark/1280/hairline/rtl code selection has stable control edges",
+            "dark/1280/hairline/rtl/collapsed footer follows outer corners",
+            "dark/1280/hairline/rtl/expanded footer follows outer corners",
+            "dark/1280/layered/ltr code selection has stable control edges",
+            "dark/1280/layered/ltr/collapsed footer follows outer corners",
+            "dark/1280/layered/ltr/expanded footer follows outer corners",
+            "dark/1280/layered/rtl code selection has stable control edges",
+            "dark/1280/layered/rtl/collapsed footer follows outer corners",
+            "dark/1280/layered/rtl/expanded footer follows outer corners",
+            "dark/1280 inset preview owns a surface radius",
+            "dark/1280 framed specimens constrain code background",
+            "dark/1280 Official example selection keeps uniform borders",
+            "dark/320/hairline/ltr code selection has stable control edges",
+            "dark/320/hairline/ltr/collapsed footer follows outer corners",
+            "dark/320/hairline/ltr/expanded footer follows outer corners",
+            "dark/320/hairline/rtl code selection has stable control edges",
+            "dark/320/hairline/rtl/collapsed footer follows outer corners",
+            "dark/320/hairline/rtl/expanded footer follows outer corners",
+            "dark/320/layered/ltr code selection has stable control edges",
+            "dark/320/layered/ltr/collapsed footer follows outer corners",
+            "dark/320/layered/ltr/expanded footer follows outer corners",
+            "dark/320/layered/rtl code selection has stable control edges",
+            "dark/320/layered/rtl/collapsed footer follows outer corners",
+            "dark/320/layered/rtl/expanded footer follows outer corners",
+            "dark/320 inset preview owns a surface radius",
+            "dark/320 framed specimens constrain code background",
+            "dark/320 Official example selection keeps uniform borders",
+            "forced-colors preserves code selection and keyboard focus"
+          ],
           "design": [
             "light/1280 guide text and code fonts",
             "light/1280/hairline guide materials",
@@ -3302,7 +3365,7 @@
                 "style": "auto",
                 "ratio": 15.881195678099926
               },
-              "scrollLeft": 47
+              "scrollLeft": 44
             },
             {
               "kind": "annotation",
@@ -4102,7 +4165,7 @@
                 "style": "auto",
                 "ratio": 16.275267230207366
               },
-              "scrollLeft": 47
+              "scrollLeft": 46
             },
             {
               "kind": "annotation",
@@ -4357,6 +4420,69 @@
                 "radius": "4px"
               }
             }
+          ],
+          "boundaries": [
+            "light/1280/hairline/ltr code selection has stable control edges",
+            "light/1280/hairline/ltr/collapsed footer follows outer corners",
+            "light/1280/hairline/ltr/expanded footer follows outer corners",
+            "light/1280/hairline/rtl code selection has stable control edges",
+            "light/1280/hairline/rtl/collapsed footer follows outer corners",
+            "light/1280/hairline/rtl/expanded footer follows outer corners",
+            "light/1280/layered/ltr code selection has stable control edges",
+            "light/1280/layered/ltr/collapsed footer follows outer corners",
+            "light/1280/layered/ltr/expanded footer follows outer corners",
+            "light/1280/layered/rtl code selection has stable control edges",
+            "light/1280/layered/rtl/collapsed footer follows outer corners",
+            "light/1280/layered/rtl/expanded footer follows outer corners",
+            "light/1280 inset preview owns a surface radius",
+            "light/1280 framed specimens constrain code background",
+            "light/1280 Official example selection keeps uniform borders",
+            "light/320/hairline/ltr code selection has stable control edges",
+            "light/320/hairline/ltr/collapsed footer follows outer corners",
+            "light/320/hairline/ltr/expanded footer follows outer corners",
+            "light/320/hairline/rtl code selection has stable control edges",
+            "light/320/hairline/rtl/collapsed footer follows outer corners",
+            "light/320/hairline/rtl/expanded footer follows outer corners",
+            "light/320/layered/ltr code selection has stable control edges",
+            "light/320/layered/ltr/collapsed footer follows outer corners",
+            "light/320/layered/ltr/expanded footer follows outer corners",
+            "light/320/layered/rtl code selection has stable control edges",
+            "light/320/layered/rtl/collapsed footer follows outer corners",
+            "light/320/layered/rtl/expanded footer follows outer corners",
+            "light/320 inset preview owns a surface radius",
+            "light/320 framed specimens constrain code background",
+            "light/320 Official example selection keeps uniform borders",
+            "dark/1280/hairline/ltr code selection has stable control edges",
+            "dark/1280/hairline/ltr/collapsed footer follows outer corners",
+            "dark/1280/hairline/ltr/expanded footer follows outer corners",
+            "dark/1280/hairline/rtl code selection has stable control edges",
+            "dark/1280/hairline/rtl/collapsed footer follows outer corners",
+            "dark/1280/hairline/rtl/expanded footer follows outer corners",
+            "dark/1280/layered/ltr code selection has stable control edges",
+            "dark/1280/layered/ltr/collapsed footer follows outer corners",
+            "dark/1280/layered/ltr/expanded footer follows outer corners",
+            "dark/1280/layered/rtl code selection has stable control edges",
+            "dark/1280/layered/rtl/collapsed footer follows outer corners",
+            "dark/1280/layered/rtl/expanded footer follows outer corners",
+            "dark/1280 inset preview owns a surface radius",
+            "dark/1280 framed specimens constrain code background",
+            "dark/1280 Official example selection keeps uniform borders",
+            "dark/320/hairline/ltr code selection has stable control edges",
+            "dark/320/hairline/ltr/collapsed footer follows outer corners",
+            "dark/320/hairline/ltr/expanded footer follows outer corners",
+            "dark/320/hairline/rtl code selection has stable control edges",
+            "dark/320/hairline/rtl/collapsed footer follows outer corners",
+            "dark/320/hairline/rtl/expanded footer follows outer corners",
+            "dark/320/layered/ltr code selection has stable control edges",
+            "dark/320/layered/ltr/collapsed footer follows outer corners",
+            "dark/320/layered/ltr/expanded footer follows outer corners",
+            "dark/320/layered/rtl code selection has stable control edges",
+            "dark/320/layered/rtl/collapsed footer follows outer corners",
+            "dark/320/layered/rtl/expanded footer follows outer corners",
+            "dark/320 inset preview owns a surface radius",
+            "dark/320 framed specimens constrain code background",
+            "dark/320 Official example selection keeps uniform borders",
+            "forced-colors preserves code selection and keyboard focus"
           ],
           "design": [
             "light/1280 guide text and code fonts",
@@ -6123,6 +6249,69 @@
               }
             }
           ],
+          "boundaries": [
+            "light/1280/hairline/ltr code selection has stable control edges",
+            "light/1280/hairline/ltr/collapsed footer follows outer corners",
+            "light/1280/hairline/ltr/expanded footer follows outer corners",
+            "light/1280/hairline/rtl code selection has stable control edges",
+            "light/1280/hairline/rtl/collapsed footer follows outer corners",
+            "light/1280/hairline/rtl/expanded footer follows outer corners",
+            "light/1280/layered/ltr code selection has stable control edges",
+            "light/1280/layered/ltr/collapsed footer follows outer corners",
+            "light/1280/layered/ltr/expanded footer follows outer corners",
+            "light/1280/layered/rtl code selection has stable control edges",
+            "light/1280/layered/rtl/collapsed footer follows outer corners",
+            "light/1280/layered/rtl/expanded footer follows outer corners",
+            "light/1280 inset preview owns a surface radius",
+            "light/1280 framed specimens constrain code background",
+            "light/1280 Official example selection keeps uniform borders",
+            "light/320/hairline/ltr code selection has stable control edges",
+            "light/320/hairline/ltr/collapsed footer follows outer corners",
+            "light/320/hairline/ltr/expanded footer follows outer corners",
+            "light/320/hairline/rtl code selection has stable control edges",
+            "light/320/hairline/rtl/collapsed footer follows outer corners",
+            "light/320/hairline/rtl/expanded footer follows outer corners",
+            "light/320/layered/ltr code selection has stable control edges",
+            "light/320/layered/ltr/collapsed footer follows outer corners",
+            "light/320/layered/ltr/expanded footer follows outer corners",
+            "light/320/layered/rtl code selection has stable control edges",
+            "light/320/layered/rtl/collapsed footer follows outer corners",
+            "light/320/layered/rtl/expanded footer follows outer corners",
+            "light/320 inset preview owns a surface radius",
+            "light/320 framed specimens constrain code background",
+            "light/320 Official example selection keeps uniform borders",
+            "dark/1280/hairline/ltr code selection has stable control edges",
+            "dark/1280/hairline/ltr/collapsed footer follows outer corners",
+            "dark/1280/hairline/ltr/expanded footer follows outer corners",
+            "dark/1280/hairline/rtl code selection has stable control edges",
+            "dark/1280/hairline/rtl/collapsed footer follows outer corners",
+            "dark/1280/hairline/rtl/expanded footer follows outer corners",
+            "dark/1280/layered/ltr code selection has stable control edges",
+            "dark/1280/layered/ltr/collapsed footer follows outer corners",
+            "dark/1280/layered/ltr/expanded footer follows outer corners",
+            "dark/1280/layered/rtl code selection has stable control edges",
+            "dark/1280/layered/rtl/collapsed footer follows outer corners",
+            "dark/1280/layered/rtl/expanded footer follows outer corners",
+            "dark/1280 inset preview owns a surface radius",
+            "dark/1280 framed specimens constrain code background",
+            "dark/1280 Official example selection keeps uniform borders",
+            "dark/320/hairline/ltr code selection has stable control edges",
+            "dark/320/hairline/ltr/collapsed footer follows outer corners",
+            "dark/320/hairline/ltr/expanded footer follows outer corners",
+            "dark/320/hairline/rtl code selection has stable control edges",
+            "dark/320/hairline/rtl/collapsed footer follows outer corners",
+            "dark/320/hairline/rtl/expanded footer follows outer corners",
+            "dark/320/layered/ltr code selection has stable control edges",
+            "dark/320/layered/ltr/collapsed footer follows outer corners",
+            "dark/320/layered/ltr/expanded footer follows outer corners",
+            "dark/320/layered/rtl code selection has stable control edges",
+            "dark/320/layered/rtl/collapsed footer follows outer corners",
+            "dark/320/layered/rtl/expanded footer follows outer corners",
+            "dark/320 inset preview owns a surface radius",
+            "dark/320 framed specimens constrain code background",
+            "dark/320 Official example selection keeps uniform borders",
+            "forced-colors preserves code selection and keyboard focus"
+          ],
           "design": [
             "light/1280 guide text and code fonts",
             "light/1280/hairline guide materials",
@@ -6208,10 +6397,10 @@
       ]
     },
     "contextual-dev": {
-      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
+      "sourceHash": "848b18016218a1bf08cd38e1c8c5147557d71105da85c00554662c0a280cbf45",
       "url": "http://localhost:3110/",
-      "commit": "4f22e5e8b6aa80fe0c211d18d054efa9f5b37c59",
-      "time": "2026-10-19T09:50:48.594Z",
+      "commit": "0cd365b427de771ad50f83f480e8ce79f41e0a95",
+      "time": "2026-10-19T10:22:39.119Z",
       "engines": [
         {
           "engine": "chromium",
@@ -11195,9 +11384,9 @@
       "passed": true
     },
     "sections-dev": {
-      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
+      "sourceHash": "848b18016218a1bf08cd38e1c8c5147557d71105da85c00554662c0a280cbf45",
       "url": "http://localhost:3110/",
-      "time": "2026-10-19T09:51:23.203Z",
+      "time": "2026-10-19T10:23:12.635Z",
       "passed": true,
       "engines": [
         {
@@ -11290,22 +11479,22 @@
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 526
+              "ms": 529
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 192
+              "ms": 280
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 213
+              "ms": 203
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 236
+              "ms": 231
             }
           ]
         },
@@ -11394,27 +11583,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 605
+              "ms": 585
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 656
+              "ms": 681
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 294
+              "ms": 295
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 327
+              "ms": 313
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 349
+              "ms": 344
             }
           ]
         },
@@ -11503,27 +11692,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 762
+              "ms": 706
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 725
+              "ms": 782
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 360
+              "ms": 296
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 335
+              "ms": 340
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 339
+              "ms": 375
             }
           ]
         }
@@ -11532,8 +11721,8 @@
     },
     "navigation-3111": [
       {
-        "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
-        "time": "2026-10-19T09:47:06.178Z",
+        "sourceHash": "848b18016218a1bf08cd38e1c8c5147557d71105da85c00554662c0a280cbf45",
+        "time": "2026-10-19T10:17:22.950Z",
         "url": "http://localhost:3111/",
         "engine": "chromium",
         "version": "153.0.8010.12",
@@ -11552,8 +11741,8 @@
         ]
       },
       {
-        "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
-        "time": "2026-10-19T09:47:13.924Z",
+        "sourceHash": "848b18016218a1bf08cd38e1c8c5147557d71105da85c00554662c0a280cbf45",
+        "time": "2026-10-19T10:17:27.284Z",
         "url": "http://localhost:3111/",
         "engine": "firefox",
         "version": "155.0",
@@ -11572,8 +11761,8 @@
         ]
       },
       {
-        "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
-        "time": "2026-10-19T09:47:17.702Z",
+        "sourceHash": "848b18016218a1bf08cd38e1c8c5147557d71105da85c00554662c0a280cbf45",
+        "time": "2026-10-19T10:17:30.904Z",
         "url": "http://localhost:3111/",
         "engine": "webkit",
         "version": "26.6",
@@ -11593,8 +11782,8 @@
       }
     ],
     "polish-3111": {
-      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
-      "time": "2026-10-19T09:36:19.198Z",
+      "sourceHash": "848b18016218a1bf08cd38e1c8c5147557d71105da85c00554662c0a280cbf45",
+      "time": "2026-10-19T10:14:44.347Z",
       "url": "http://localhost:3111/",
       "engines": [
         {
@@ -13279,6 +13468,69 @@
                 "radius": "4px"
               }
             }
+          ],
+          "boundaries": [
+            "light/1280/hairline/ltr code selection has stable control edges",
+            "light/1280/hairline/ltr/collapsed footer follows outer corners",
+            "light/1280/hairline/ltr/expanded footer follows outer corners",
+            "light/1280/hairline/rtl code selection has stable control edges",
+            "light/1280/hairline/rtl/collapsed footer follows outer corners",
+            "light/1280/hairline/rtl/expanded footer follows outer corners",
+            "light/1280/layered/ltr code selection has stable control edges",
+            "light/1280/layered/ltr/collapsed footer follows outer corners",
+            "light/1280/layered/ltr/expanded footer follows outer corners",
+            "light/1280/layered/rtl code selection has stable control edges",
+            "light/1280/layered/rtl/collapsed footer follows outer corners",
+            "light/1280/layered/rtl/expanded footer follows outer corners",
+            "light/1280 inset preview owns a surface radius",
+            "light/1280 framed specimens constrain code background",
+            "light/1280 Official example selection keeps uniform borders",
+            "light/320/hairline/ltr code selection has stable control edges",
+            "light/320/hairline/ltr/collapsed footer follows outer corners",
+            "light/320/hairline/ltr/expanded footer follows outer corners",
+            "light/320/hairline/rtl code selection has stable control edges",
+            "light/320/hairline/rtl/collapsed footer follows outer corners",
+            "light/320/hairline/rtl/expanded footer follows outer corners",
+            "light/320/layered/ltr code selection has stable control edges",
+            "light/320/layered/ltr/collapsed footer follows outer corners",
+            "light/320/layered/ltr/expanded footer follows outer corners",
+            "light/320/layered/rtl code selection has stable control edges",
+            "light/320/layered/rtl/collapsed footer follows outer corners",
+            "light/320/layered/rtl/expanded footer follows outer corners",
+            "light/320 inset preview owns a surface radius",
+            "light/320 framed specimens constrain code background",
+            "light/320 Official example selection keeps uniform borders",
+            "dark/1280/hairline/ltr code selection has stable control edges",
+            "dark/1280/hairline/ltr/collapsed footer follows outer corners",
+            "dark/1280/hairline/ltr/expanded footer follows outer corners",
+            "dark/1280/hairline/rtl code selection has stable control edges",
+            "dark/1280/hairline/rtl/collapsed footer follows outer corners",
+            "dark/1280/hairline/rtl/expanded footer follows outer corners",
+            "dark/1280/layered/ltr code selection has stable control edges",
+            "dark/1280/layered/ltr/collapsed footer follows outer corners",
+            "dark/1280/layered/ltr/expanded footer follows outer corners",
+            "dark/1280/layered/rtl code selection has stable control edges",
+            "dark/1280/layered/rtl/collapsed footer follows outer corners",
+            "dark/1280/layered/rtl/expanded footer follows outer corners",
+            "dark/1280 inset preview owns a surface radius",
+            "dark/1280 framed specimens constrain code background",
+            "dark/1280 Official example selection keeps uniform borders",
+            "dark/320/hairline/ltr code selection has stable control edges",
+            "dark/320/hairline/ltr/collapsed footer follows outer corners",
+            "dark/320/hairline/ltr/expanded footer follows outer corners",
+            "dark/320/hairline/rtl code selection has stable control edges",
+            "dark/320/hairline/rtl/collapsed footer follows outer corners",
+            "dark/320/hairline/rtl/expanded footer follows outer corners",
+            "dark/320/layered/ltr code selection has stable control edges",
+            "dark/320/layered/ltr/collapsed footer follows outer corners",
+            "dark/320/layered/ltr/expanded footer follows outer corners",
+            "dark/320/layered/rtl code selection has stable control edges",
+            "dark/320/layered/rtl/collapsed footer follows outer corners",
+            "dark/320/layered/rtl/expanded footer follows outer corners",
+            "dark/320 inset preview owns a surface radius",
+            "dark/320 framed specimens constrain code background",
+            "dark/320 Official example selection keeps uniform borders",
+            "forced-colors preserves code selection and keyboard focus"
           ],
           "design": [
             "light/1280 guide text and code fonts",
@@ -15045,6 +15297,69 @@
               }
             }
           ],
+          "boundaries": [
+            "light/1280/hairline/ltr code selection has stable control edges",
+            "light/1280/hairline/ltr/collapsed footer follows outer corners",
+            "light/1280/hairline/ltr/expanded footer follows outer corners",
+            "light/1280/hairline/rtl code selection has stable control edges",
+            "light/1280/hairline/rtl/collapsed footer follows outer corners",
+            "light/1280/hairline/rtl/expanded footer follows outer corners",
+            "light/1280/layered/ltr code selection has stable control edges",
+            "light/1280/layered/ltr/collapsed footer follows outer corners",
+            "light/1280/layered/ltr/expanded footer follows outer corners",
+            "light/1280/layered/rtl code selection has stable control edges",
+            "light/1280/layered/rtl/collapsed footer follows outer corners",
+            "light/1280/layered/rtl/expanded footer follows outer corners",
+            "light/1280 inset preview owns a surface radius",
+            "light/1280 framed specimens constrain code background",
+            "light/1280 Official example selection keeps uniform borders",
+            "light/320/hairline/ltr code selection has stable control edges",
+            "light/320/hairline/ltr/collapsed footer follows outer corners",
+            "light/320/hairline/ltr/expanded footer follows outer corners",
+            "light/320/hairline/rtl code selection has stable control edges",
+            "light/320/hairline/rtl/collapsed footer follows outer corners",
+            "light/320/hairline/rtl/expanded footer follows outer corners",
+            "light/320/layered/ltr code selection has stable control edges",
+            "light/320/layered/ltr/collapsed footer follows outer corners",
+            "light/320/layered/ltr/expanded footer follows outer corners",
+            "light/320/layered/rtl code selection has stable control edges",
+            "light/320/layered/rtl/collapsed footer follows outer corners",
+            "light/320/layered/rtl/expanded footer follows outer corners",
+            "light/320 inset preview owns a surface radius",
+            "light/320 framed specimens constrain code background",
+            "light/320 Official example selection keeps uniform borders",
+            "dark/1280/hairline/ltr code selection has stable control edges",
+            "dark/1280/hairline/ltr/collapsed footer follows outer corners",
+            "dark/1280/hairline/ltr/expanded footer follows outer corners",
+            "dark/1280/hairline/rtl code selection has stable control edges",
+            "dark/1280/hairline/rtl/collapsed footer follows outer corners",
+            "dark/1280/hairline/rtl/expanded footer follows outer corners",
+            "dark/1280/layered/ltr code selection has stable control edges",
+            "dark/1280/layered/ltr/collapsed footer follows outer corners",
+            "dark/1280/layered/ltr/expanded footer follows outer corners",
+            "dark/1280/layered/rtl code selection has stable control edges",
+            "dark/1280/layered/rtl/collapsed footer follows outer corners",
+            "dark/1280/layered/rtl/expanded footer follows outer corners",
+            "dark/1280 inset preview owns a surface radius",
+            "dark/1280 framed specimens constrain code background",
+            "dark/1280 Official example selection keeps uniform borders",
+            "dark/320/hairline/ltr code selection has stable control edges",
+            "dark/320/hairline/ltr/collapsed footer follows outer corners",
+            "dark/320/hairline/ltr/expanded footer follows outer corners",
+            "dark/320/hairline/rtl code selection has stable control edges",
+            "dark/320/hairline/rtl/collapsed footer follows outer corners",
+            "dark/320/hairline/rtl/expanded footer follows outer corners",
+            "dark/320/layered/ltr code selection has stable control edges",
+            "dark/320/layered/ltr/collapsed footer follows outer corners",
+            "dark/320/layered/ltr/expanded footer follows outer corners",
+            "dark/320/layered/rtl code selection has stable control edges",
+            "dark/320/layered/rtl/collapsed footer follows outer corners",
+            "dark/320/layered/rtl/expanded footer follows outer corners",
+            "dark/320 inset preview owns a surface radius",
+            "dark/320 framed specimens constrain code background",
+            "dark/320 Official example selection keeps uniform borders",
+            "forced-colors preserves code selection and keyboard focus"
+          ],
           "design": [
             "light/1280 guide text and code fonts",
             "light/1280/hairline guide materials",
@@ -15754,7 +16069,7 @@
                 "style": "auto",
                 "ratio": 15.881195678099926
               },
-              "scrollLeft": 57
+              "scrollLeft": 76
             },
             {
               "kind": "annotation",
@@ -16810,6 +17125,69 @@
               }
             }
           ],
+          "boundaries": [
+            "light/1280/hairline/ltr code selection has stable control edges",
+            "light/1280/hairline/ltr/collapsed footer follows outer corners",
+            "light/1280/hairline/ltr/expanded footer follows outer corners",
+            "light/1280/hairline/rtl code selection has stable control edges",
+            "light/1280/hairline/rtl/collapsed footer follows outer corners",
+            "light/1280/hairline/rtl/expanded footer follows outer corners",
+            "light/1280/layered/ltr code selection has stable control edges",
+            "light/1280/layered/ltr/collapsed footer follows outer corners",
+            "light/1280/layered/ltr/expanded footer follows outer corners",
+            "light/1280/layered/rtl code selection has stable control edges",
+            "light/1280/layered/rtl/collapsed footer follows outer corners",
+            "light/1280/layered/rtl/expanded footer follows outer corners",
+            "light/1280 inset preview owns a surface radius",
+            "light/1280 framed specimens constrain code background",
+            "light/1280 Official example selection keeps uniform borders",
+            "light/320/hairline/ltr code selection has stable control edges",
+            "light/320/hairline/ltr/collapsed footer follows outer corners",
+            "light/320/hairline/ltr/expanded footer follows outer corners",
+            "light/320/hairline/rtl code selection has stable control edges",
+            "light/320/hairline/rtl/collapsed footer follows outer corners",
+            "light/320/hairline/rtl/expanded footer follows outer corners",
+            "light/320/layered/ltr code selection has stable control edges",
+            "light/320/layered/ltr/collapsed footer follows outer corners",
+            "light/320/layered/ltr/expanded footer follows outer corners",
+            "light/320/layered/rtl code selection has stable control edges",
+            "light/320/layered/rtl/collapsed footer follows outer corners",
+            "light/320/layered/rtl/expanded footer follows outer corners",
+            "light/320 inset preview owns a surface radius",
+            "light/320 framed specimens constrain code background",
+            "light/320 Official example selection keeps uniform borders",
+            "dark/1280/hairline/ltr code selection has stable control edges",
+            "dark/1280/hairline/ltr/collapsed footer follows outer corners",
+            "dark/1280/hairline/ltr/expanded footer follows outer corners",
+            "dark/1280/hairline/rtl code selection has stable control edges",
+            "dark/1280/hairline/rtl/collapsed footer follows outer corners",
+            "dark/1280/hairline/rtl/expanded footer follows outer corners",
+            "dark/1280/layered/ltr code selection has stable control edges",
+            "dark/1280/layered/ltr/collapsed footer follows outer corners",
+            "dark/1280/layered/ltr/expanded footer follows outer corners",
+            "dark/1280/layered/rtl code selection has stable control edges",
+            "dark/1280/layered/rtl/collapsed footer follows outer corners",
+            "dark/1280/layered/rtl/expanded footer follows outer corners",
+            "dark/1280 inset preview owns a surface radius",
+            "dark/1280 framed specimens constrain code background",
+            "dark/1280 Official example selection keeps uniform borders",
+            "dark/320/hairline/ltr code selection has stable control edges",
+            "dark/320/hairline/ltr/collapsed footer follows outer corners",
+            "dark/320/hairline/ltr/expanded footer follows outer corners",
+            "dark/320/hairline/rtl code selection has stable control edges",
+            "dark/320/hairline/rtl/collapsed footer follows outer corners",
+            "dark/320/hairline/rtl/expanded footer follows outer corners",
+            "dark/320/layered/ltr code selection has stable control edges",
+            "dark/320/layered/ltr/collapsed footer follows outer corners",
+            "dark/320/layered/ltr/expanded footer follows outer corners",
+            "dark/320/layered/rtl code selection has stable control edges",
+            "dark/320/layered/rtl/collapsed footer follows outer corners",
+            "dark/320/layered/rtl/expanded footer follows outer corners",
+            "dark/320 inset preview owns a surface radius",
+            "dark/320 framed specimens constrain code background",
+            "dark/320 Official example selection keeps uniform borders",
+            "forced-colors preserves code selection and keyboard focus"
+          ],
           "design": [
             "light/1280 guide text and code fonts",
             "light/1280/hairline guide materials",
@@ -16895,10 +17273,10 @@
       ]
     },
     "contextual-static": {
-      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
+      "sourceHash": "848b18016218a1bf08cd38e1c8c5147557d71105da85c00554662c0a280cbf45",
       "url": "http://localhost:3111/",
-      "commit": "4f22e5e8b6aa80fe0c211d18d054efa9f5b37c59",
-      "time": "2026-10-19T09:45:45.271Z",
+      "commit": "0cd365b427de771ad50f83f480e8ce79f41e0a95",
+      "time": "2026-10-19T10:13:43.496Z",
       "engines": [
         {
           "engine": "chromium",
@@ -17997,7 +18375,7 @@
                 },
                 {
                   "box": 204,
-                  "text": "Preview viewport: 320px; requested container: 440px; actual query content box: 170.0px; @container-sm: 24rem (384.0px). Computed flex-direction: column; condition not matched; available width and padding limit the query size.",
+                  "text": "Preview viewport: 1280px; requested container: 440px; actual query content box: 406.0px; @container-sm: 24rem (384.0px). Computed flex-direction: row; condition matched; available width and padding limit the query size.",
                   "pageWidth": 320,
                   "pageScroll": 320
                 },
@@ -21882,9 +22260,9 @@
       "passed": true
     },
     "sections-static": {
-      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
+      "sourceHash": "848b18016218a1bf08cd38e1c8c5147557d71105da85c00554662c0a280cbf45",
       "url": "http://localhost:3111/",
-      "time": "2026-10-19T09:46:22.834Z",
+      "time": "2026-10-19T10:14:13.857Z",
       "passed": true,
       "engines": [
         {
@@ -21972,27 +22350,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 409
+              "ms": 413
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 474
+              "ms": 521
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 225
+              "ms": 196
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 206
+              "ms": 170
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 195
+              "ms": 148
             }
           ]
         },
@@ -22081,27 +22459,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 672
+              "ms": 463
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 624
+              "ms": 512
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 375
+              "ms": 213
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 286
+              "ms": 276
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 244
+              "ms": 239
             }
           ]
         },
@@ -22190,27 +22568,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 792
+              "ms": 749
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 862
+              "ms": 797
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 229
+              "ms": 209
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 471
+              "ms": 306
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 404
+              "ms": 295
             }
           ]
         }
@@ -22220,8 +22598,8 @@
   },
   "spacingConsumers": [
     {
-      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
-      "time": "2026-10-19T09:47:18.372Z",
+      "sourceHash": "848b18016218a1bf08cd38e1c8c5147557d71105da85c00554662c0a280cbf45",
+      "time": "2026-10-19T10:17:23.917Z",
       "engine": "chromium",
       "version": "153.0.8010.12",
       "fixture": "padding",
@@ -22233,8 +22611,8 @@
       }
     },
     {
-      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
-      "time": "2026-10-19T09:47:18.483Z",
+      "sourceHash": "848b18016218a1bf08cd38e1c8c5147557d71105da85c00554662c0a280cbf45",
+      "time": "2026-10-19T10:17:24.023Z",
       "engine": "chromium",
       "version": "153.0.8010.12",
       "fixture": "margin",
@@ -22246,8 +22624,8 @@
       }
     },
     {
-      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
-      "time": "2026-10-19T09:47:20.139Z",
+      "sourceHash": "848b18016218a1bf08cd38e1c8c5147557d71105da85c00554662c0a280cbf45",
+      "time": "2026-10-19T10:17:25.491Z",
       "engine": "firefox",
       "version": "155.0",
       "fixture": "padding",
@@ -22259,8 +22637,8 @@
       }
     },
     {
-      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
-      "time": "2026-10-19T09:47:20.315Z",
+      "sourceHash": "848b18016218a1bf08cd38e1c8c5147557d71105da85c00554662c0a280cbf45",
+      "time": "2026-10-19T10:17:25.575Z",
       "engine": "firefox",
       "version": "155.0",
       "fixture": "margin",
@@ -22272,8 +22650,8 @@
       }
     },
     {
-      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
-      "time": "2026-10-19T09:47:21.955Z",
+      "sourceHash": "848b18016218a1bf08cd38e1c8c5147557d71105da85c00554662c0a280cbf45",
+      "time": "2026-10-19T10:17:26.593Z",
       "engine": "webkit",
       "version": "26.6",
       "fixture": "padding",
@@ -22285,8 +22663,8 @@
       }
     },
     {
-      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
-      "time": "2026-10-19T09:47:22.046Z",
+      "sourceHash": "848b18016218a1bf08cd38e1c8c5147557d71105da85c00554662c0a280cbf45",
+      "time": "2026-10-19T10:17:26.675Z",
       "engine": "webkit",
       "version": "26.6",
       "fixture": "margin",
@@ -22299,22 +22677,22 @@
     }
   ],
   "manualZoom": {
-    "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
-    "time": "2026-10-19T09:41:09.004Z",
+    "sourceHash": "848b18016218a1bf08cd38e1c8c5147557d71105da85c00554662c0a280cbf45",
+    "time": "2026-10-19T10:09:26.247Z",
     "url": "http://localhost:3111/",
     "passed": true,
     "zoom": "native 200%",
-    "method": "Chrome native Cmd+0 then five Cmd+plus actions; native toolbar reported Zoom: 200%. Actual light/dark screenshots inspected.",
+    "method": "Chrome native Cmd+0 then five Cmd+plus actions; native toolbar reported Zoom: 200%. Actual light/dark screenshots inspected and zoom restored.",
     "pages": [
-      "concepts-palette--palette"
+      "official-components--breadcrumb"
     ],
     "checks": [
-      "Light guidance and type remain readable at native 200%; matrix stays in its local scrolling region.",
-      "Dark Settings menu remains opaque, rounded, fully readable and dismissible; Escape restores focus to Settings."
+      "Collapsed toolbar remains within continuous rounded frame at native 200%.",
+      "Dark expanded code retains readable wrapping and a visible inset keyboard focus ring."
     ],
     "screenshots": [
-      ".cache/storybook-review-fixes/final-palette-light-200.png",
-      ".cache/storybook-review-fixes/final-palette-dark-menu-200.png"
+      ".cache/component-boundaries/zoom-light.png",
+      ".cache/component-boundaries/zoom-dark-focus.png"
     ]
   },
   "historicalEvidence": {
