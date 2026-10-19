@@ -22,6 +22,7 @@ const markup = `
 <div id="grid" class="site-grid grid-columns:2 grid-rows:2 w:80 h:40"><div id="grid-cell" class="site-cell">First</div><div class="site-cell">Second</div><div class="site-cell">Third</div><div class="site-cell">Fourth</div><span id="cross" class="site-cross i-t:50% i-s:50%" aria-hidden="true"></span></div>
 <div id="stat" class="stat-value">123,456</div><span id="crossfade" class="icon-crossfade" aria-hidden="true"></span>
 <div style="visibility:hidden;pointer-events:none">${sheetSides.map((side) => `<div id="sheet-${side}" class="sheet sheet--${side}">Sheet</div>`).join("")}</div>
+<button id="dock-control" class="dock-item" type="button">Home</button>
 <div id="fade" class="look-faded-down"></div><dialog id="modal" class="modal modal--motion" open>Dialog</dialog>
 <div id="role" class="prose-3x-mono"><strong>Strong</strong></div><div id="override" class="heading-4x font-size:5x line-height:6x font-weight:4x">Override</div>
 `;

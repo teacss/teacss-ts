@@ -66,6 +66,7 @@ for (const [port, label] of [
   for (const row of polish.engines) {
     assert.equal(row.status, "passed");
     assert.equal(row.design.length, 32, "Actual documentation pages retain their design checks");
+    assert.equal(row.boundaries.length, 61, "Code and component boundaries retain their real-page regressions");
     for (const theme of ["light", "dark"]) {
       for (const name of [
         "manager type and machine metadata",

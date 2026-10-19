@@ -62,7 +62,7 @@ describe("dense layout geometry", () => {
           .find(Boolean)
       );
     };
-    for (const name of ["control-base", "field-base", "select", "tab", "pagination-link", "otp-slot", "list-row"]) expect({ name, radius: radius(name) }).toEqual({ name, radius: "rd:2x" });
+    for (const name of ["control-base", "field-base", "select", "tab", "dock-item", "pagination-link", "otp-slot", "list-row"]) expect({ name, radius: radius(name) }).toEqual({ name, radius: "rd:2x" });
     for (const name of ["badge", "kbd", "tree-row"]) expect({ name, radius: radius(name) }).toEqual({ name, radius: "rd:1x" });
     // Popup rows sit in an 8px panel with 4px padding, so they are 4px controls (v10 R2, R3).
     for (const name of ["menu-action", "listbox-option"]) expect({ name, radius: radius(name) }).toEqual({ name, radius: "rd:2x" });

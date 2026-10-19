@@ -65,7 +65,8 @@ export async function checkDocumentationDesign(page, base) {
           assert.equal(panel.radius, "8px");
           const source = await style(code);
           assert.equal(source.background, palette["neutral-150"], "Code uses the sunken fill");
-          assert.equal(source.radius, "0px");
+          assert.equal(source.radius, "8px", "Standalone code is a surface, not a joined band");
+          assert.equal(source.border, "rgba(0, 0, 0, 0)", "Standalone code must not inherit the workbench separator");
         });
         await check(`${theme}/${width}/${surface} introduction actions`, async () => {
           const normal = await style(primary);

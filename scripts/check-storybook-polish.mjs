@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium, firefox, webkit } from "playwright";
 import { launchOptions } from "./lib/browser-launch.mjs";
+import { checkComponentBoundaries } from "./storybook-boundary-checks.mjs";
 import { checkDensePresentation } from "./storybook-dense-checks.mjs";
 import { checkDocumentationDesign, checkReviewRegressions, checkStorybookChrome } from "./storybook-design-checks.mjs";
 import { storybookSourceHash } from "./storybook-evidence.mjs";
@@ -187,6 +188,7 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
         assert.equal(await page.locator('[data-learning-code-tabs] [aria-selected="true"]').count(), 1);
       }
     }
+    const boundaries = await checkComponentBoundaries(page, base);
     const design = await checkDocumentationDesign(page, base);
     const dense = await checkDensePresentation(page, base);
     const chrome = await checkStorybookChrome(page, base);
@@ -195,6 +197,7 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
     report.engines.push({
       engine,
       dense,
+      boundaries,
       design,
       chrome,
       review,

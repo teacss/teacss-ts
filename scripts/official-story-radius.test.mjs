@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 const roots = ["stories/official", "packages-integrations/storybooks/src"];
 const excludedDirectories = ["packages-integrations/storybooks/src/site/", "packages-integrations/storybooks/src/standard/"];
 const allowedValues = new Set(["0", "1x", "2x", "3x", "4x", "50%", "9999px", "inherit"]);
-const radiusToken = /(?<![\w-])rd(?:-[a-z]{1,2})?:([^\s"'`}@)<]+)/gu;
+const radiusToken = /(?<![\w-])rd(?:-[a-z]{1,2})?:(\[[^\]\s]+\]|[^\s"'`}@)<]+)/gu;
 
 function sources() {
   const files = [];
@@ -29,7 +29,8 @@ export function radiusViolations(text, file = "sample") {
     for (const match of line.matchAll(radiusToken)) {
       const value = match[1] ?? "";
       // 3x is the tab-list's concentric radius; it appears only beside tab-list.
-      const allowed = allowedValues.has(value) && (value !== "3x" || line.includes("tab-list"));
+      const concentricFooter = file === "packages-integrations/storybooks/src/Specimen.tsx" && match[0] === "rd-n:[max(0px,calc(var(--radius-4x)-1px))]";
+      const allowed = concentricFooter || (allowedValues.has(value) && (value !== "3x" || line.includes("tab-list")));
       if (!allowed) findings.push(`${file}:${index + 1} ${match[0]}`);
     }
   });
@@ -43,6 +44,16 @@ describe("Official story radius discipline", () => {
 
   it("uses only the Official radius classes", () => {
     expect(sources().flatMap((file) => radiusViolations(readFileSync(file, "utf8"), file))).toEqual([]);
+  });
+
+  it("permits only the border-adjusted Specimen footer and keeps arbitrary radii rejected elsewhere", () => {
+    const footer = "rd-n:[max(0px,calc(var(--radius-4x)-1px))]";
+    const file = "packages-integrations/storybooks/src/Specimen.tsx";
+    expect(radiusViolations(footer, file)).toEqual([]);
+    expect(radiusViolations(footer)).toEqual([`sample:1 ${footer}`]);
+    for (const wrong of [footer.replace("4x", "5x"), footer.replace("1px", "2px"), footer.replace("rd-n", "rd"), "rd:[10px]"]) {
+      expect(radiusViolations(wrong, file)).toEqual([`${file}:1 ${wrong}`]);
+    }
   });
 
   it("rejects 12px and 16px frames, theme-variable spellings, 100% circles and arbitrary radii", () => {

@@ -280,7 +280,7 @@ export async function checkGeist(page, fixture, result, check) {
         const nodes = [...document.querySelectorAll('[id^="sheet-"]')];
         const readSheet = (node) => {
           const s = getComputedStyle(node);
-          return { id: node.id, translate: s.translate, opacity: s.opacity, duration: s.transitionDuration };
+          return { id: node.id, corners: [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomLeftRadius, s.borderBottomRightRadius], translate: s.translate, opacity: s.opacity, duration: s.transitionDuration };
         };
         for (const node of nodes) {
           node.dir = direction;
@@ -293,9 +293,16 @@ export async function checkGeist(page, fixture, result, check) {
         return { closed, open: nodes.map(readSheet) };
       }, direction);
       const offsets = { "block-start": "0px -4px", "block-end": "0px 4px", "inline-start": direction === "rtl" ? "4px" : "-4px", "inline-end": direction === "rtl" ? "-4px" : "4px", top: "0px -4px", bottom: "0px 4px", left: "-4px", right: "4px" };
+      for (const sheet of [...sheets.closed, ...sheets.open])
+        check(
+          `${direction} ${sheet.id} viewport corners are square`,
+          sheet.corners.every((radius) => radius === "0px"),
+          sheet,
+        );
       for (const sheet of sheets.closed) check(`${direction} ${sheet.id} exits by 4px with opacity`, sheet.translate === offsets[sheet.id.slice(6)] && sheet.opacity === "0", sheet);
       for (const sheet of sheets.open) check(`${direction} ${sheet.id} opens in place in 150ms`, sheet.translate === "0px" && sheet.opacity === "1" && sheet.duration.split(", ").every((value) => value === "0.15s"), sheet);
     }
+    check("dock action has a control radius", (await read("dock-control")).radius === "4px");
     const crossfade = await read("crossfade");
     check("icon crossfade animates only opacity in 150ms", crossfade.transitionProperty === "opacity" && crossfade.transition === "0.15s", crossfade);
     await page.locator("#atomic-button").hover();
