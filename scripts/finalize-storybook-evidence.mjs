@@ -79,6 +79,11 @@ for (const [port, label] of [
         assert.ok(row.chrome.includes(`${theme} ${name}`), `Missing real-page check: ${theme} ${name}`);
       }
     }
+    for (const theme of ["light", "dark"]) {
+      for (const name of ["palette typography", "palette action guidance", "icon code selection", "theme primary action example", "settings menu material", "palette menu material"]) {
+        assert.ok(row.review.includes(`${theme} ${name}`), `Missing review regression: ${theme} ${name}`);
+      }
+    }
     const counts = Object.fromEntries(["token-details-navigation", "inset", "code-reading-focus", "report-keyboard", "annotation", "token", "declarations-focus", "forced-colors", "icon-controls"].map((kind) => [kind, row.dense.filter((check) => check.kind === kind).length]));
     assert.deepEqual(counts, { "token-details-navigation": 6, inset: 12, "code-reading-focus": 6, "report-keyboard": 2, annotation: 8, token: 4, "declarations-focus": 4, "forced-colors": 1, "icon-controls": 4 });
   }

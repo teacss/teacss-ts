@@ -17,6 +17,7 @@ export async function checkDocumentationDesign(page, base) {
     url.search = new URLSearchParams({ id, viewMode: "story", globals: `theme:${theme};primary:lime;neutral:gray` }).toString();
     await page.goto(url.href, { waitUntil: "networkidle" });
     await page.locator("main").waitFor();
+    await page.locator(`html[data-css-appearance="${theme}"][data-css-primary="lime"][data-css-neutral="gray"]`).waitFor({ state: "attached" });
     await page.evaluate(() => document.fonts.ready);
   }
   const style = (locator) =>
@@ -322,6 +323,148 @@ export async function checkStorybookChrome(page, base) {
       await details.getByRole("button", { name: "Close details", exact: true }).click();
       assert.equal(await token.evaluate((node) => document.activeElement === node), true);
     });
+  }
+  if (failures.length) throw new AggregateError(failures, failures.map((error) => error.message).join("\n"));
+  return evidence;
+}
+
+export async function checkReviewRegressions(page, base) {
+  const evidence = [];
+  const failures = [];
+  const check = async (name, run) => {
+    try {
+      await run();
+      evidence.push(name);
+    } catch (error) {
+      failures.push(new Error(`${name}: ${error.message}`, { cause: error }));
+    }
+  };
+  const open = async (id, theme, manager = false) => {
+    const url = new URL(manager ? "/" : "iframe.html", base);
+    url.search = new URLSearchParams({ ...(manager ? { path: `/story/${id}` } : { id, viewMode: "story" }), globals: `theme:${theme};primary:ink;neutral:gray` });
+    await page.goto(url.href, { waitUntil: "networkidle" });
+    await page.locator(`html[data-css-appearance="${theme}"]`).waitFor({ state: "attached" });
+    if (!manager) await page.locator('html[data-css-primary="ink"][data-css-neutral="gray"]').waitFor({ state: "attached" });
+    await page.evaluate(() => document.fonts.ready);
+  };
+  const style = (node) => {
+    const s = getComputedStyle(node);
+    return { background: s.backgroundColor, color: s.color, border: s.borderColor, weight: s.fontWeight, shadow: s.boxShadow, decoration: s.textDecorationLine, borderWidth: s.borderWidth };
+  };
+  for (const theme of ["light", "dark"]) {
+    await open("concepts-palette--palette", theme);
+    await check(`${theme} palette typography`, async () => {
+      const status = page.getByRole("region", { name: "palette matrix", exact: true }).getByRole("status");
+      for (const node of [status, page.locator('[data-palette-roles="primary"]')]) {
+        const actual = await node.evaluate((el) => ({ font: getComputedStyle(el).fontFamily, size: getComputedStyle(el).fontSize }));
+        assert.match(actual.font, /Geist Sans/);
+        assert.equal(actual.size, "14px");
+      }
+      const labels = await page
+        .getByRole("region", { name: "palette matrix", exact: true })
+        .locator("div")
+        .evaluateAll((nodes) => nodes.filter((node) => node.children.length === 0 && node.textContent.trim()).map((node) => ({ text: node.textContent, size: Number.parseFloat(getComputedStyle(node).fontSize) })));
+      assert.ok(labels.length > 12);
+      assert.deepEqual(
+        labels.filter(({ size }) => size < 12 || size === 13),
+        [],
+        "Palette labels use supported readable type steps",
+      );
+      assert.equal(await page.locator("[data-token]").count(), 384, "All 32 families and 12 steps remain available");
+    });
+    await check(`${theme} palette action guidance`, async () => {
+      const table = page.locator('[data-palette-roles="primary"]');
+      const solid = table.getByRole("row").filter({ has: page.getByRole("cell", { name: "800", exact: true }) });
+      assert.doesNotMatch(await solid.innerText(), /primary button/i, "Raw 800 palette capability is not the approved button recipe");
+      assert.match(await page.locator("main").innerText(), /primary-900/, "The approved primary action step is documented");
+    });
+    await open("icons-lucide--lucide", theme);
+    await check(`${theme} icon code selection`, async () => {
+      const details = page.getByRole("region", { name: "Selected icon", exact: true });
+      const usage = details.getByRole("button", { name: "Usage code", exact: true });
+      const css = details.getByRole("button", { name: "Generated CSS", exact: true });
+      for (const [selected, other, pattern] of [
+        [usage, css, /className=/],
+        [css, usage, /mask/],
+        [usage, css, /className=/],
+      ]) {
+        await selected.click();
+        await page.mouse.move(0, 0);
+        await page.waitForFunction((node) => node.getAnimations().length === 0, await selected.elementHandle());
+        assert.equal(await selected.getAttribute("aria-pressed"), "true");
+        assert.equal(await other.getAttribute("aria-pressed"), "false");
+        assert.notDeepEqual(await selected.evaluate(style), await other.evaluate(style), "Selected code mode remains visually distinct without hover");
+        await details.getByRole("region", { name: "Code listing", exact: true }).waitFor();
+        assert.match(await details.getByRole("region", { name: "Code listing", exact: true }).innerText(), pattern);
+      }
+    });
+    await open("standard-bases--theme", theme);
+    await check(`${theme} theme primary action example`, async () => {
+      for (const mode of ["light", "dark"]) {
+        const frame = page.frameLocator(`iframe[title="${mode} theme preview"]`);
+        const button = frame.getByRole("button", { name: "Save changes", exact: true });
+        const actual = await button.evaluate((el) => {
+          const probe = el.ownerDocument.createElement("span");
+          el.ownerDocument.body.append(probe);
+          const color = (token) => {
+            probe.style.color = `var(--color-${token})`;
+            return getComputedStyle(probe).color;
+          };
+          const s = getComputedStyle(el);
+          const result = { background: s.backgroundColor, color: s.color, primary: color("primary-900"), foreground: color("neutral-100") };
+          probe.remove();
+          return result;
+        });
+        assert.equal(actual.background, actual.primary, `${mode} Save changes uses primary-900`);
+        assert.equal(actual.color, actual.foreground);
+      }
+      const example = await page.locator("pre").filter({ hasText: "Save changes" }).innerText();
+      assert.match(example, /bg-color:primary-900/);
+      assert.match(example, /text-color:neutral-100/);
+    });
+    await open("standard-bases--variable", theme, true);
+    await page.frameLocator("#storybook-preview-iframe").getByRole("heading", { name: "variable", exact: true }).waitFor();
+    for (const [name, trigger, popup] of [
+      ["settings", page.getByRole("switch", { name: "Settings", exact: true }), page.getByRole("dialog", { name: "Settings", exact: true })],
+      ["palette", page.getByRole("button", { name: "Primary palette primary: ink", exact: true }), page.getByRole("listbox", { name: "Primary palette", exact: true })],
+    ]) {
+      await check(`${theme} ${name} menu material`, async () => {
+        await trigger.click();
+        await popup.waitFor();
+        const neutral = await page
+          .frameLocator("#storybook-preview-iframe")
+          .locator("html")
+          .evaluate((el) => getComputedStyle(el).getPropertyValue("--color-neutral-100").trim());
+        const material = await popup.evaluate((el, neutral) => {
+          const canvas = document.createElement("canvas");
+          canvas.width = canvas.height = 1;
+          const context = canvas.getContext("2d");
+          const pixel = (color) => {
+            context.clearRect(0, 0, 1, 1);
+            context.fillStyle = color;
+            context.fillRect(0, 0, 1, 1);
+            return [...context.getImageData(0, 0, 1, 1).data].join(",");
+          };
+          const ancestors = [];
+          for (let node = el; node && node !== document.body; node = node.parentElement) ancestors.push(node);
+          const painted = [...ancestors, ...el.querySelectorAll("div")].filter((node) => node.clientWidth >= 100 && getComputedStyle(node).backgroundColor !== "rgba(0, 0, 0, 0)");
+          return painted.map((node) => {
+            const s = getComputedStyle(node);
+            return { radius: s.borderRadius, background: s.backgroundColor, matchesNeutral: pixel(s.backgroundColor) === pixel(neutral), shadow: s.boxShadow, borderWidth: s.borderTopWidth };
+          });
+        }, neutral);
+        assert.ok(
+          material.some((s) => s.radius === "8px" && s.matchesNeutral && s.shadow !== "none" && s.borderWidth === "1px"),
+          `Menu uses opaque neutral-100, 8px corners, border and shadow: ${JSON.stringify(material)}`,
+        );
+      });
+      if (await popup.isVisible()) {
+        await page.keyboard.press("Escape");
+        await popup.waitFor({ state: "hidden" });
+        await page.waitForFunction((el) => el === document.activeElement, await trigger.elementHandle());
+        assert.equal(await trigger.evaluate((el) => el === document.activeElement), true, `${name} returns focus`);
+      }
+    }
   }
   if (failures.length) throw new AggregateError(failures, failures.map((error) => error.message).join("\n"));
   return evidence;

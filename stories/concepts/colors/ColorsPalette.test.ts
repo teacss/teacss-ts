@@ -10,8 +10,8 @@ describe("ColorsPalette", () => {
   it("lists one shared step-role table per group, with the bright-solid families named", () => {
     const html = renderDemo(ColorsPalette);
     for (const [group, solid, text] of [
-      ["neutral", "Solid background: neutral button, tag", "High-contrast text: body, heading"],
-      ["primary", "Solid background: primary button; highest chroma", "High-contrast text"],
+      ["neutral", "Raw solid background; ordinary controls use 200–400", "High-contrast text: body, heading"],
+      ["primary", "Raw solid background; main actions use primary-900", "High-contrast text"],
     ]) {
       const table = html.slice(html.indexOf(`data-palette-roles="${group}"`));
       expect(table).toContain(`${group} step roles (light and dark)`);

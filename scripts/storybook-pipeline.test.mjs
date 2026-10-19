@@ -9,9 +9,9 @@ const context = config.plugins
   .api.getContext();
 
 describe("Storybook Vite source pipeline", () => {
-  it("emits shared form colors and dynamic animation and typography specimens", async () => {
+  it("emits shared form colors, palette typography and dynamic specimens", async () => {
     await context.ready;
-    for (const name of ["packages-integrations/storybooks/src/tone.ts", "stories/standard/animations/AnimationTheme.source.ts", "stories/standard/typography/typographyExampleSource.generated.ts"]) {
+    for (const name of ["packages-integrations/storybooks/src/tone.ts", "stories/concepts/colors/ColorsPalette.tsx", "stories/standard/animations/AnimationTheme.source.ts", "stories/standard/typography/typographyExampleSource.generated.ts"]) {
       const path = resolve(name);
       const source = readFileSync(path, "utf8");
       expect(context.filter(source, path)).toEqual(true);
@@ -24,6 +24,8 @@ describe("Storybook Vite source pipeline", () => {
       .join("}");
     expect(neutralTextRules).toContain(".text-color\\:neutral-900\\@\\:\\:placeholder::placeholder");
     expect(neutralTextRules).toContain(".text-color\\:neutral-900\\@\\[\\&\\>\\:is\\(input\\,textarea\\)\\]\\@\\:\\:placeholder>:is(input,textarea)::placeholder");
+    expect(css).toContain(".prose-2x{font-size:var(--font-size-2x);");
+    expect(css).toContain(".label-1x-mono{");
     expect(css).toContain(".animation\\:bounce-alt{");
     expect(css).toContain(".letter-spacing\\:1x{letter-spacing:var(--letter-spacing-1x);}");
     expect(css).toContain(".word-spacing\\:8x{word-spacing:var(--word-spacing-8x);}");
@@ -49,7 +51,7 @@ describe("Storybook Vite source pipeline", () => {
 
   it("preserves the CSS entry's teaching and test exclusions", async () => {
     await context.ready;
-    for (const name of ["packages-integrations/storybooks/src/tone.test.ts", "stories/concepts/syntax/syntax.examples.ts", "stories/concepts/colors/ColorsPalette.tsx", "stories/standard/conditions/ConditionsReference.tsx", "stories/standard/_vocab/categories.ts", "stories/standard/scrolling/scrolling.stories.tsx"]) {
+    for (const name of ["packages-integrations/storybooks/src/tone.test.ts", "stories/concepts/syntax/syntax.examples.ts", "stories/standard/conditions/ConditionsReference.tsx", "stories/standard/_vocab/categories.ts", "stories/standard/scrolling/scrolling.stories.tsx"]) {
       expect(context.filter('<div class="p:4" />', resolve(name))).toEqual(false);
     }
     expect(context.filter('<div class="p:4" />', resolve("examples/react-vite/src/App.tsx"))).toEqual(false);
