@@ -1,0 +1,216 @@
+---
+source: v13-geist-alignment
+status: draft
+priority: P1
+target-version: 0.8.5
+---
+
+# Geist 对齐契约
+
+来源：[提案 v13](../proposals/v13-geist-alignment.md)，所有者 2026-10-19 定案。编写时基线 `43ff9b35`（0.8.4 之后）。
+本规格在 §10 的问题答复前保持 draft；答复只改对应小节，不改已定的方向。
+
+## 0. 基线（2026-10-19 实测）
+
+- Official 共 434 个名字。受影响的现有名字：`text-1x`–`9x`、8 个用途类、`heading-1x`–`9x`、`prose`、
+  `prose-hans`、`prose-hant`、`surface-card`、`surface-panel`、`surface-popup`、`surface-overlay`、`btn`、
+  `look-pressed`、`look-faded-down`、`modal--motion`、`site-*`。
+- 旧排版名在仓库中出现 443 次（Official 源码 24 个文件、Storybook 40 个文件、Skill 5 个文件，其余为文档）；
+  32 个 Official 名字内部引用它们。四个旧 `surface-*` 被 12 个组件引用。
+- `@teacss/classes` 的排版合并组是 `/^(?:text|heading)-[1-9]x$/`（`merge.ts:33`）。
+- 圆角在 Standard `themes/radius.ts`；字体栈在 `themes/typography.ts` 与 `preflights/reset.ts`，首选 IBM Plex。
+- `look-pressed`（`scale:96`）被 `navbar-brand`、`pagination-link` 使用；`look-faded-down` 位移 `translate-y:2`（8px）。
+- npm `geist` 1.8.1（2026-10-16 发布）声明 `SIL OPEN FONT LICENSE`，仓库 `vercel/geist-font`。
+
+## 1. 圆角刻度
+
+| 档 | 旧 | 新 |
+| --- | --- | --- |
+| `rd:7x` / `--radius-7x` | 20px | 24px（`1.5rem`） |
+| `rd:8x` / `--radius-8x` | 24px | 32px（`2rem`） |
+| `rd:9x` / `--radius-9x` | 32px | 48px（`3rem`） |
+
+1x–6x 不变，仍乘 `--T-radius-factor`。用法规则不变：小件 `rd:1x`、控件 `rd:2x`、表面 `rd:4x`，5x 以上只给营销页
+（[圆角规范](official-radius-rules.md) R1 照旧）。
+
+## 2. 表面风格
+
+- 新根属性（名字见 §10 Q3，暂记 `data-css-surface`），只在 `<html>` 上生效，取值 `hairline` 与 `layered`；
+  缺省、空值或未知值按 `hairline`。与 `data-css-appearance` 相同：后代上的属性无效，切换无需重新生成。
+- Standard 注册两个根条件 `@surface-hairline`、`@surface-layered`，选择器形态与 `@dark`/`@light` 相同
+  （根属性匹配，附加特异性 `0,1,0`）。
+- 两种风格的含义：
+
+| | 细边（默认） | 分层 |
+| --- | --- | --- |
+| 页面 | `neutral-100` | `neutral-150` |
+| 面板、卡片、分组 | `neutral-100`，1px `neutral-500` 边框 | `neutral-100`，边框透明 |
+| 凹陷区（侧栏、工具栏、代码块） | `neutral-150` | `neutral-150` |
+
+- 一个产品只选一种，同一视图不混用。页面底色由使用方写在 `body` 上，例如
+  `bg-color:neutral-100 bg-color:neutral-150@surface-layered`。
+
+## 3. Official 表面材质
+
+六种材质，按高低排列。类名见 §10 Q1，下表暂用材质名。每种都带 `border-width:1`；边框颜色在无可见边框时为
+`transparent`，供强制对比模式画边，并让两种风格的尺寸一致。
+
+| 材质 | 填充 | 边框颜色 | 阴影 | 圆角 |
+| --- | --- | --- | --- | --- |
+| surface | `neutral-100` | 细边 `neutral-500`；分层 `transparent` | 无 | `rd:4x` |
+| sunken | `neutral-150` | `transparent` | 无 | 不设（由组件定） |
+| tooltip | `neutral-100` | 浅色 `transparent`、深色 `neutral-500` | `shadow:2x` | `rd:2x` |
+| menu | `neutral-100` | `neutral-500` | `shadow:4x` | `rd:4x` |
+| dialog | `neutral-100` | 浅色 `transparent`、深色 `neutral-500` | `shadow:5x` | `rd:4x` |
+| fullscreen | `neutral-100` | 浅色 `transparent`、深色 `neutral-500` | `shadow:6x` | `rd:6x` |
+
+- 材质不含悬停。可交互卡片由使用方加 `border-color:neutral-600@hover@hover-hover`。
+- 材质不设文字颜色；`tooltip` 是否保留现有观感由 §10 Q1 的样本目检决定。
+- 控件（`btn`、输入框、`tab`）不用材质，仍按元素选圆角。
+- 迁移：`surface-card`、`surface-panel` → surface；`surface-popup` → menu；`surface-overlay` → dialog。
+  12 个引用它们的组件随之改写：`card`、`stat-group`、`timeline-box`、`calendar`、`dropzone` → surface；
+  `toolbar`、`mockup-code`、`alert` → 按用途取 sunken 或 surface（见计划 T5 的逐个清单）；`dropdown-panel`、
+  `popover-content` → menu；`modal`、`sheet` → dialog；`tooltip-content` → tooltip。
+  四个旧名删除，不留别名。
+
+## 4. 排版角色
+
+### 4.1 名字与取值
+
+54 个名字：`label-Nx`、`prose-Nx`、`heading-Nx`（N = 1…9），及各自的 `-mono` 变体。字号沿用
+`font-size:Nx`（12 14 16 18 20 24 28 36 60px），字距沿用 `letter-spacing:Nx`。
+
+| N | 字号 | label 行高 | prose 行高 | heading 行高 | heading 字重 |
+| --- | --- | --- | --- | --- | --- |
+| 1x | 12 | 16 | 20 | 16 | 600 |
+| 2x | 14 | 20 | 22 | 20 | 600 |
+| 3x | 16 | 24 | 26 | 24 | 600 |
+| 4x | 18 | 26 | 28 | 24 | 600 |
+| 5x | 20 | 28 | 30 | 28 | 600 |
+| 6x | 24 | 30 | 32 | 30 | 600 |
+| 7x | 28 | 36 | 36 | 36 | 600 |
+| 8x | 36 | 40 | 44 | 40 | 600 |
+| 9x | 60 | 60 | 68 | 60 | 600 |
+
+- label 行高等于现在 `text-Nx` 的行高；heading 行高与字距等于现在 `heading-Nx`。
+- prose 的正文档（2x–4x）比值 1.55–1.63；大档逐步收紧。数值在 T6 目检后可调整，调整写回本表。
+- label 与 prose 字重 400；每个角色定义 `strong` 的字重：label、prose 为 600，heading 为 700。
+- `-mono` 变体：`font-family:mono` 加测量得到的字号修正（每档一个 `font-size` 值或统一 `size-adjust`），使
+  Geist Mono 与同档 Geist Sans 的 x 高一致。修正值在 T1 实测，写回本表附表。
+- 角色不带响应式字号。控件的小屏 16px 规则见 §10 Q5。
+
+### 4.2 合并
+
+`@teacss/classes` 的排版组改为 `/^(?:label|prose|heading)-[1-9]x(?:-mono)?$/`：54 个名字互斥，后写者胜，
+与现在 18 个名字的行为相同。
+
+### 4.3 删除与改名
+
+不留别名。升级指南给出下表：
+
+| 删除 | 替代 |
+| --- | --- |
+| `text-1x` … `text-9x` | 单行写 `label-Nx`，多行写 `prose-Nx` |
+| `text-control`、`text-label` | `label-2x`（`text-label` 的 500 字重：写 `font-weight:5x`，或用 `<strong>`） |
+| `text-body` | `prose-2x` |
+| `text-caption`、`text-dense` | `label-1x` |
+| `text-description` | `prose-2x m:0`（§10 Q4） |
+| `text-eyebrow` | `label-1x letter-spacing:[0.12em] text-transform:uppercase`（§10 Q4） |
+| `text-field` | `label-2x font-family:inherit`（§10 Q4） |
+| `prose-hans`、`prose-hant` | `article-hans`、`article-hant` |
+
+保留：`text-balance`、`text-pretty`、`text-truncate`、`plain-list`、`heading-inherit`。
+32 个引用旧名的 Official 名字改写为新名（逐个清单见计划 T4），生成的 CSS 变化列入 baseline fixture 的 `changed`。
+
+## 5. 字体
+
+- 字体栈：`sans` 首选 `'Geist Sans'`，`mono` 首选 `'Geist Mono'`，删除 `'IBM Plex Sans'`、`'IBM Plex Mono'`；
+  中文与系统后备不变。`classic` 保留 IBM Plex Serif。
+- 自带文件：npm `geist` 的可变 WOFF2（Sans、Mono 各一），拉丁基础与拉丁扩展两个子集，按 `unicode-range`
+  加载；`font-display: swap`；授权文件 `OFL.txt` 随包发布。依赖版本取发布满两周的版本（1.8.1 于 2026-10-30 满两周，
+  此前用 1.7.2），在 T1 核对两版是否都含可变 WOFF2。
+- 后备度量：为系统后备生成带 `size-adjust`、`ascent-override`、`descent-override`、`line-gap-override` 的
+  `@font-face`（名字如 `'Geist Sans Fallback'`），插在字体栈的 Geist 之后。数值在 T1 测量。
+- 按需：preflight 只在生成的 CSS 用到 `sans` 栈时输出 Geist Sans 的 `@font-face`，用到 `mono` 时输出 Geist Mono 的。
+- 关闭：§10 Q6。
+- `url()` 解析：§10 Q6，由 T1 原型在 Vite、Astro、Rsbuild、Bun、PostCSS、CLI 六种宿主上实测后定。
+- 实测并记录 Geist 与 Geist Mono 对 `font-variant-numeric: slashed-zero` 与 `tabular-nums` 的支持；不支持的特性在
+  Skill 里如实写明。
+- 替换所有写死的 `'IBM Plex Sans'`、`'IBM Plex Mono'`：`typography.ts`、`reset.ts`、`typography.test.ts`、
+  `preset-standard/README.md`、v0 合约、`dense-layout-profile.md`、Skill。历史升级指南不改。
+
+## 6. Official 按钮变体
+
+| 类 | 填充 | 文字 | 边框 | 悬停 | 按下 |
+| --- | --- | --- | --- | --- | --- |
+| `btn--primary` | `primary-800` | `primary-000` | 无 | `primary-850` | `primary-900`（T6 对比度实测后定） |
+| `btn--outline` | `transparent` | `neutral-950` | 1px `neutral-600` | 边框 `neutral-700`，底 `neutral-200` | 底 `neutral-300` |
+| `btn--neutral` | `neutral-200` | `neutral-950` | 无 | `neutral-300` | `neutral-400` |
+| `btn--minimal` | `transparent` | `neutral-950` | 无 | `neutral-200` | `neutral-300` |
+| `btn--general` 等四个 | `<role>-900` | `neutral-100` | 无 | `<role>-950` | `inset-shadow:1x` |
+| `btn--large` | 尺寸：控件高 48px、`label-4x`、内距 `p-x:6`（T6 目检） | | | | |
+
+- 悬停写 `@hover@hover-hover`；按下写 `@active`，只换颜色，不缩放，立即生效（无过渡）。悬停过渡 100ms。
+- 焦点环沿用 `focus-ring` 系列，`focused-900`。
+- 加载态：`aria-busy="true"` 时文字 `opacity:0`、按钮宽度不变，子元素 `.btn-spinner`（新部件）居中显示；
+  `aria-disabled` 照旧。
+- `look-pressed` 保留（缩放 0.96，触控为主的产品可选用）；`navbar-brand`、`pagination-link` 去掉
+  `look-pressed`，改为颜色台阶（`bg-color:neutral-300@active`）。
+- 这些变体绑定颜色，与 v08 的"颜色不进 Official"冲突，见 §10 Q0。
+
+## 7. 动效
+
+- `look-faded-down` 位移由 `translate-y:2`（8px）改为 `translate-y:1`（4px）。
+- `modal--motion` 打开时长 200 改为 150。
+- `transition-overlay` 保持 150ms ease-out；不加模糊；不从触发点缩放。
+- Standard 的 `animation:fade-in-up` 等关键帧属于 animate.css 词表，不改；文档不再推荐它们做界面进场。
+- `design.md` 删除 `scale:105` 悬停示例；写明：按下用颜色台阶；悬停换一级台阶约 100ms；进退场与浮层用透明度加
+  4px 位移、150ms；图标切换只交叉淡入淡出；分块错开进场只用于营销页首屏。
+
+## 8. `site-cross`
+
+- 新部件 `site-cross`：放在 `site-grid` 的行列交点，`aria-hidden="true"` 由使用方写；尺寸 9px 十字，两条 1px 线，
+  颜色继承 site 线色（`currentColor` 取自 `site-grid` 的边框色）；绝对定位在交点中心。
+- 不做虚线，不做穿过单元的线。
+- `presets.md` site frame 一节写约束：只用于营销页和文档首页；线与十字 `aria-hidden`；最多嵌套一层；
+  线用 `neutral-500`，两种模式下可见；不需要线的网格用普通 grid。
+
+## 9. 文档、Skill 与发布
+
+- 升级指南（Skill `upgrading.md` 与 `docs/guides/upgrading-to-0-8.md`）"From 0.8.4"一节，分小节列出：删除与改名
+  对照表；圆角三档旧值；字体更换与关闭方式；新材质与对照；按钮变体；根属性。
+- Skill：`standard.md`（圆角、密度、字体）、`presets.md`（排版、材质、按钮、site frame、类名总表）、`design.md`
+  （表面、排版、动效、圆角用法）、`patterns.md`（手写表面与按钮示例改为材质与变体）、`classes.md`（合并组）。
+  遵守 [Skill 写作规范](../guides/maintaining.md#teacss-skill-writing)，示例类名可被引擎识别。
+- v0 合约：Standard 圆角、字体、根属性；Official 材质、排版、按钮。v12：新根属性与名字进入稳定级清单。
+- 版本 0.8.5；发布后通知 billgo-skills（版本号）与 teasim-astro（迁移）。
+
+## 10. 待定问题
+
+所有者答复前，以下各项按"建议"写入规格但不实施。
+
+| # | 问题 | 建议 |
+| --- | --- | --- |
+| Q0 | v08 定"颜色永远不进 Official"。材质、按钮变体、`site-cross` 都绑定颜色。 | 本次决定取代该条：Official 的材质与 `btn--*` 变体可以绑定角色颜色；组件与其他修饰仍不带颜色。在 v08 提案与 v0 合约注明。 |
+| Q1 | 材质名 `tooltip`、`menu` 与现有组件同名；`surface` 与旧 `surface-*` 族同前缀。 | 类名加前缀 `material-`：`material-surface`、`material-sunken`、`material-tooltip`、`material-menu`、`material-dialog`、`material-fullscreen`。材质名本身（跨平台不变项）不变。 |
+| Q2 | 新 `prose-Nx` 与现有文章容器 `prose` 同族；`prose-hans` 已改名 `article-hans`。 | `prose` 一并改名 `article`，使 `article`、`article-hans`、`article-hant` 一族，`prose-Nx` 只表示排版角色。 |
+| Q3 | 根属性名。 | `data-css-surface`，取值 `hairline`、`layered`。 |
+| Q4 | `text-description`、`text-eyebrow`、`text-field` 逐个处理。 | 三个都删除，替代写法如 §4.3 表；不新增修饰类。 |
+| Q5 | `text-control`、`text-body` 在 `sm` 以下是 16px，避免 iOS 输入框聚焦时放大；`label-2x` 固定 14px。 | Official 控件（`btn`、`input`、`select`、`textarea` 等）在自身定义里保留"小屏 16px、`sm` 起 14px"，不借用排版角色；使用方在控件内写 `label-2x` 时由控件定义覆盖字号。 |
+| Q6 | 自带字体的关闭方式与 `url()` 解析。CSS 入口写 `@presets "standard"` 时无法给预设传参。 | 关闭：只要 `sans`/`mono` 栈不以 Geist 开头（用户用 `@custom` 覆盖字体栈），就不输出对应 `@font-face`，无需新开关；另给 `presetStandard({ fonts: false })` 供编程配置。`url()`：T1 原型实测后定，候选为包内相对路径经各宿主的资源管线处理，失败的宿主改为 data URI 或在文档里要求复制文件。 |
+
+## 11. 验收
+
+| # | 可观察结果 |
+| --- | --- |
+| A1 | `rd:7x`、`rd:8x`、`rd:9x` 生成 24/32/48px（乘 `--T-radius-factor`）；1x–6x 字节不变。 |
+| A2 | `<html data-css-surface="layered">` 时 `@surface-layered` 生效，缺省、空值、未知值按 `hairline`；后代属性无效。 |
+| A3 | 六种材质在两种风格、浅深两种模式下的填充、边框颜色、阴影、圆角符合 §3 表；强制对比模式下每种材质有可见边框（浏览器矩阵）。 |
+| A4 | 54 个排版名生成 §4.1 的字号、行高、字重；`cn("label-2x", "prose-3x-mono")` 只保留后者。 |
+| A5 | §4.3 的 17 个旧名与 `prose-hans`、`prose-hant`（及 Q2 采纳时的 `prose`）不再匹配，有拒绝测试；Official 与 Storybook 中无残留。 |
+| A6 | 生成的 CSS 用到 `sans` 时含 Geist Sans 的 `@font-face`（两个子集、`unicode-range`、`swap`），只用 `sans` 时不含 Geist Mono；关闭后都不含。六种宿主的示例构建后字体文件可加载（浏览器网络记录）。 |
+| A7 | 仓库中除历史升级指南外不再出现 `IBM Plex Sans`、`IBM Plex Mono`。 |
+| A8 | 九个按钮类的悬停、按下、焦点、禁用、加载态符合 §6；按下不缩放；加载态宽度不变（浏览器矩阵测宽）；每个变体文字对比度 ≥ 4.5:1（两种模式）。 |
+| A9 | `look-faded-down` 位移 4px，`modal--motion` 150ms；`navbar-brand`、`pagination-link` 按下不缩放。 |
+| A10 | `site-cross` 在交点居中，颜色与线一致，两种模式可见。 |
+| A11 | `bun run verify`、`bun run check:browser` 通过；Skill 链接与示例检查通过；升级指南含 §9 列出的各小节。 |

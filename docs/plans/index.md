@@ -5,6 +5,7 @@ Plans track execution and verification. Approved behavior belongs in
 
 | Plan | Status |
 | --- | --- |
+| [Geist alignment](geist-alignment.md) | Planned 2026-10-19, not started: T0 answers spec §10, T1 font prototype, T2–T8 Standard/Official/Storybook/docs, T9 verify and release 0.8.5. |
 | [Dense Storybook presentation](storybook-dense-presentation.md) | Delivered via [PR #852](https://github.com/teacss/teacss-ts/pull/852): dense chrome, real Inset context and keyboard repairs; 544 pages/764 scenes pass in development and static builds across three engines. Released in 0.8.0. |
 | [Data semantics across surfaces](data-semantics-across-surfaces.md) | Implemented from `20e75920`: T1–T7 and DS00a–DS06 pass, including bare verify/browser and development/static Storybook in three engines. Released in 0.8.0. Delivery checkpoints in the [decision log](data-semantics-decisions.tsv); retained reports in the [evidence archive](data-semantics-evidence.json). |
 | [Official state looks](official-state-looks.md) | Completed 2026-10-09; all 418 surviving shortcuts byte-identical, verify and browser matrices pass. Released in 0.8.0. |

@@ -6,6 +6,12 @@ TeaCSS 0.8.4 is published to npm and the VS Code Marketplace from `a0d9783f`; 0.
 covers the appearance attribute rename and ink/gray role defaults. Current usage belongs in the
 [v0 contract](../proposals/v00-teacss.md).
 
+## 0.8.5 — planned
+
+| Spec | Status |
+| --- | --- |
+| [Geist alignment](geist-alignment.md) | Draft 2026-10-19 from [proposal v13](../proposals/v13-geist-alignment.md): radius, surface style, materials, typography roles, Geist fonts, button variants, motion, `site-cross`. Not implemented; open questions Q0–Q6 (Official colors, material names, `prose`, attribute name, three helpers, control 16px, font opt-out and `url()`). Plan: [geist-alignment](../plans/geist-alignment.md). |
+
 ## 0.8.2 — released
 
 | Spec | Status |
