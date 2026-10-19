@@ -13,19 +13,17 @@ const roles = {
 };
 const bands = [
   ["100 / 150", "Page / subtle surfaces", "bg-color:neutral-100 · bg-color:neutral-150"],
-  ["200 / 300 / 400", "Normal / hovered / selected UI backgrounds", "bg-color:primary-200 · bg-color:primary-300@hover · bg-color:primary-400@active"],
+  ["200 / 300 / 400", "Ordinary / hovered / pressed control fills", "bg-color:neutral-200 · bg-color:neutral-300@hover · bg-color:neutral-400@active"],
   ["500 / 600 / 700", "Subtle / normal / hovered borders", "border-color:neutral-500 · border-color:neutral-600 · border-color:neutral-700@hover"],
-  ["800 / 850", "Solid / hovered solid fills", "bg-color:primary-800 · bg-color:primary-850@hover"],
+  ["800 / 850", "Raw solid / hovered solid fills", "bg-color:primary-800 · bg-color:primary-850@hover"],
   ["900 / 950", "Supporting / high-contrast text", "text-color:neutral-900 · text-color:neutral-950"],
 ];
-const code = "m:0 p:4 rd:2x bg-color:neutral-150 text-color:neutral-950 font-family:mono font-size:2x white-space:pre-wrap overflow-wrap:anywhere";
+const code = "m:0 p:4 material-sunken rd:2x text-color:neutral-950 prose-2x-mono white-space:pre-wrap overflow-wrap:anywhere";
 const section = "d:grid gap:4 p-y:5 border-b-width:1 border-color:neutral-500";
 const cell = "p:3 text-align:left vertical-align:top border-b-width:1 border-color:neutral-500";
 const link = "text-color:primary-900 decoration-line:underline outline-offset:2";
-const component = `<button class="bg-color:primary-200 text-color:primary-950
-  bg-color:primary-300@hover bg-color:primary-400@active
-  outline-style:solid@focus-visible outline-width:2@focus-visible
-  outline-offset:2 outline-color:focused-900@focus-visible">
+const component = `<button class="btn bg-color:primary-900 text-color:neutral-100
+  bg-color:primary-950@hover bg-color:primary-950@active">
   Save changes
 </button>
 <p class="bg-color:success-200 text-color:success-950">
@@ -42,7 +40,7 @@ export function ThemeReference() {
         <h3 className="m:0 font-weight:6x">Write components with role colors</h3>
         <p className="m:0">
           Use the seven predefined role colors throughout reusable components. Keep physical palette names, hex values and other raw colors in central theme configuration. Use numbered role steps directly; do not introduce background, hover or component color aliases. Official supplies component structure and adds no
-          color tokens.
+          color tokens. Use Official button variants and materials for the interface design.
         </p>
         <p className="m:0">This keeps component classes stable: changing the role selections updates surfaces, actions, text and states together.</p>
         <p className="m:0">
@@ -105,7 +103,8 @@ export function ThemeReference() {
           </table>
         </div>
         <p className="m:0">
-          The examples below pair soft 200 backgrounds with 950 text. Solid 800/850 fills need a foreground checked against the selected palette in both modes; a fixed white foreground does not suit every palette. An inverted 900 background with 100 text is another option. Recheck contrast after changing palettes.
+          These bands describe palette capabilities. Ordinary controls use neutral; selected items may use primary-200 with a visible selection marker. The one main action uses btn btn--primary: primary-900 with neutral-100 text and primary-950 on hover. Raw 800/850 fills remain available with the family’s 000
+          foreground; they are not the recommended primary-button design. Recheck contrast after changing palettes.
         </p>
         <p className="m:0">Use focused-900 for a visible focus outline with an explicit style and width. Subtle borders are decorative; use a stronger 900 step for control boundaries that need more contrast. State colors should accompany a label or icon, as in the examples below.</p>
         <a className={link} href="/?path=/story/concepts-palette--palette">
@@ -117,7 +116,7 @@ export function ThemeReference() {
         <pre className={code}>
           <code>{component}</code>
         </pre>
-        <p className="m:0">The same numbered colors work on Official components such as btn, card and alert. The number identifies the use, and @hover or @active identifies the condition. Keep palette selection outside reusable components so they follow the site’s theme.</p>
+        <p className="m:0">Official button variants and materials apply the design’s role steps to components such as btn, card and alert. The number identifies the use, and @hover or @active identifies the condition. Keep palette selection outside reusable components so they follow the site’s theme.</p>
       </section>
       <section className={section}>
         <h3 className="m:0 font-weight:6x">Switch palettes without rewriting components</h3>

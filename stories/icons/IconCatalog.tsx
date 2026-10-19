@@ -12,7 +12,7 @@ const cellClassName = "d:grid pli:center min-h:[56px] p:3x rd:2x border-width:1 
 const searchClassName =
   "w:100% min-w:0 min-h:9 min-h:8@sm p-block:1 p-inline:3 rd:2x border-width:1 border-style:solid border-color:neutral-600 border-color:neutral-700@hover bg-color:neutral-200 bg-color:neutral-300@hover text-color:neutral-950 font-family:sans font-size:3x font-size:2x@sm line-height:3x line-height:2x@sm outline-width:2@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible outline-offset:2";
 const controlClassName =
-  "min-h:9 min-h:8@sm p-block:1 p-inline:3 rd:2x border-width:1 border-style:solid border-color:neutral-600 border-color:neutral-700@hover bg-color:neutral-200 bg-color:neutral-300@hover text-color:neutral-950 font-family:sans font-size:3x font-size:2x@sm line-height:3x line-height:2x@sm cursor:pointer outline-width:2@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible outline-offset:2 opacity:50@disabled cursor:default@disabled bg-color:primary-200@aria-pressed bg-color:primary-300@aria-pressed@hover";
+  "min-h:9 min-h:8@sm p-block:1 p-inline:3 rd:2x border-width:1 border-style:solid border-color:neutral-600 border-color:neutral-700@hover bg-color:neutral-200 bg-color:neutral-300@hover text-color:neutral-950 font-family:sans font-size:3x font-size:2x@sm line-height:3x line-height:2x@sm cursor:pointer outline-width:2@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible outline-offset:2 opacity:50@disabled cursor:default@disabled bg-color:primary-200@aria-pressed bg-color:primary-300@aria-pressed@hover border-color:primary-900@aria-pressed font-weight:6x@aria-pressed";
 const summaryClassName = "m:0 font-size:3x font-size:2x@sm line-height:4x line-height:3x@sm text-color:neutral-900";
 
 function IconCell({ entry, token, size, selected, onSelect }: { entry: IconEntry; token: string; size: { width: number; height: number }; selected: boolean; onSelect: () => void }) {
@@ -111,10 +111,10 @@ function IconDetails({ collection, entry }: { collection: string; entry: IconEnt
       ) : null}
       <div className="d:flex flex-wrap:wrap gap:2">
         <button type="button" className={controlClassName} aria-pressed={tab === "usage"} onClick={() => setTab("usage")}>
-          Usage code
+          {tab === "usage" ? <span aria-hidden="true">✓ </span> : null}Usage code
         </button>
         <button type="button" className={controlClassName} aria-pressed={tab === "css"} onClick={() => setTab("css")}>
-          Generated CSS
+          {tab === "css" ? <span aria-hidden="true">✓ </span> : null}Generated CSS
         </button>
       </div>
       {tab === "usage" ? <CodePanel code={iconUsageCode(collection, entry.name)} defaultOpen /> : rule ? <CodePanel code={rule} defaultOpen /> : <p className={summaryClassName}>{failed ? "Generated CSS is unavailable until the preview loads." : "Loading generated CSS…"}</p>}

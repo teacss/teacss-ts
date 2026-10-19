@@ -2,6 +2,7 @@ import { PropertyIntro } from "@teacss/storybooks/standard/DemoCanvas";
 import { type CSSProperties, useEffect, useState } from "react";
 import { colors } from "../../../packages-presets/preset-standard/src/themes/colors";
 import { modes } from "../../../packages-presets/preset-standard/src/themes/modes";
+import { fontFamily } from "../../../packages-presets/preset-standard/src/themes/typography";
 
 // A Radix-style color reference (radix-ui.com/colors): every named family as a
 // 12-step row, rendered from the palette source. Light/dark is driven by the
@@ -20,14 +21,14 @@ const RADIX_BANDS: readonly PaletteBand[] = [
 // Step roles are shared by every family in a group and hold in both appearances.
 const NEUTRAL_ROLES: StepRoles = {
   "100": "App background",
-  "150": "Subtle background: card, sidebar, striped row, code block",
+  "150": "Sunken background: sidebar, toolbar, code block",
   "200": "Component background: input, secondary button",
   "300": "Hovered component background",
   "400": "Pressed or selected component background",
   "500": "Subtle border: separator, card, header",
   "600": "Interactive element border: input",
   "700": "Strong border: hovered input",
-  "800": "Solid background: neutral button, tag",
+  "800": "Raw solid background; ordinary controls use 200–400",
   "850": "Hovered solid background",
   "900": "Low-contrast text: secondary, caption, placeholder",
   "950": "High-contrast text: body, heading",
@@ -35,15 +36,15 @@ const NEUTRAL_ROLES: StepRoles = {
 const PRIMARY_ROLES: StepRoles = {
   "100": "App background, tinted",
   "150": "Subtle background: callout",
-  "200": "Component background: soft badge, soft button",
-  "300": "Hovered component background",
-  "400": "Pressed or selected: selected row",
+  "200": "Selected background; ordinary controls use neutral",
+  "300": "Hovered selected background",
+  "400": "Pressed selected background",
   "500": "Subtle border",
   "600": "Interactive element border",
   "700": "Strong border: hovered border",
-  "800": "Solid background: primary button; highest chroma",
+  "800": "Raw solid background; main actions use primary-900",
   "850": "Hovered solid background",
-  "900": "Low-contrast text: link, label",
+  "900": "Links and main action fill (with neutral-100 text)",
   "950": "High-contrast text",
 };
 
@@ -61,8 +62,8 @@ const PALETTE_GROUPS: readonly PaletteGroup[] = [
 ];
 const FAMILIES = PALETTE_GROUPS.flatMap((group) => group.families);
 
-const sans = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
-const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+const sans = fontFamily.sans;
+const mono = fontFamily.mono;
 
 type Ramp = Record<string, string>;
 export type PaletteBand = { label: string; span: number };
@@ -76,13 +77,16 @@ export type Tone = {
   hairline: string;
 };
 
-export const toneFor = (dark: boolean): Tone => ({
-  background: dark ? "#0a0a0b" : "#fff",
-  stickyBackground: dark ? "#0a0a0b" : "#fff",
-  foreground: dark ? "#ededee" : "#18181b",
-  muted: dark ? "color-mix(in oklab, #fff 62%, transparent)" : "color-mix(in oklab, #000 55%, transparent)",
-  hairline: dark ? "color-mix(in oklab, #fff 12%, transparent)" : "color-mix(in oklab, #000 10%, transparent)",
-});
+export const toneFor = (dark: boolean): Tone => {
+  const neutral = dark ? modes.dark.colors.gray : colors.gray;
+  return {
+    background: `var(--color-neutral-100, ${neutral["100"]})`,
+    stickyBackground: `var(--color-neutral-100, ${neutral["100"]})`,
+    foreground: `var(--color-neutral-950, ${neutral["950"]})`,
+    muted: `var(--color-neutral-900, ${neutral["900"]})`,
+    hairline: `var(--color-neutral-500, ${neutral["500"]})`,
+  };
+};
 
 const rampOf = (family: string, dark: boolean): Ramp => {
   const light = (colors as Record<string, Ramp>)[family] ?? {};
@@ -123,48 +127,54 @@ export function createPaletteCopy(onChange: (state: PaletteCopyState) => void, w
  */
 export function PaletteGrid({ groups, bands = [], label, dark, tone, copyState, onCopy }: { groups: readonly PaletteGroup[]; bands?: readonly PaletteBand[]; label: string; dark: boolean; tone: Tone; copyState: PaletteCopyState; onCopy: (token: string) => void }) {
   const grid: CSSProperties = { display: "grid", gridTemplateColumns: "76px repeat(12, minmax(40px, 1fr))", gap: 4, alignItems: "stretch", minWidth: 620 };
-  const bandHead: CSSProperties = { fontFamily: sans, fontSize: 11, fontWeight: 650, color: tone.foreground, padding: "0 0 5px", borderBottom: `1px solid ${tone.hairline}` };
-  const numHead: CSSProperties = { fontFamily: mono, fontSize: 10.5, color: tone.foreground, textAlign: "center", padding: "3px 0 2px" };
-  const famLabel: CSSProperties = { position: "sticky", left: 0, zIndex: 1, background: tone.stickyBackground, fontFamily: mono, fontSize: 12, color: tone.muted, display: "flex", alignItems: "center", justifyContent: "flex-end", textAlign: "right", padding: "0 8px 0 0", whiteSpace: "nowrap" };
+  const bandHead: CSSProperties = { color: tone.foreground, padding: "0 0 5px", borderBottom: `1px solid ${tone.hairline}` };
+  const numHead: CSSProperties = { color: tone.foreground, textAlign: "center", padding: "3px 0 2px" };
+  const famLabel: CSSProperties = { position: "sticky", left: 0, zIndex: 1, background: tone.stickyBackground, color: tone.muted, display: "flex", alignItems: "center", justifyContent: "flex-end", textAlign: "right", padding: "0 8px 0 0", whiteSpace: "nowrap" };
   const swatch: CSSProperties = { minHeight: 34, border: `1px solid ${tone.hairline}`, padding: 0, cursor: "copy" };
   const groupHead: CSSProperties = { margin: 0, gridColumn: "1 / -1", display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 12px", padding: "14px 0 4px", borderBottom: `1px solid ${tone.hairline}` };
 
   return (
     <section style={{ display: "grid", gap: 10, minWidth: 0 }} aria-label={label}>
-      <div role="status" aria-live="polite" aria-atomic="true" style={{ minHeight: 20, fontSize: 13 }}>
+      <div role="status" aria-live="polite" aria-atomic="true" className="prose-2x" style={{ minHeight: 22 }}>
         {copyState.status === "copying" ? `Copying ${copyState.token}…` : copyState.status === "copied" ? `Copied ${copyState.token}` : copyState.status === "failed" ? "Copy failed. Select the token below and copy it manually." : "Select a swatch to copy its background utility."}
       </div>
       {copyState.status === "failed" ? (
-        <label style={{ display: "grid", gap: 6, fontSize: 13 }}>
+        <label className="prose-2x" style={{ display: "grid", gap: 6 }}>
           Token to copy manually
-          <input readOnly value={copyState.token} onFocus={(event) => event.currentTarget.select()} style={{ width: "100%", boxSizing: "border-box", padding: 10, color: tone.foreground, background: tone.background, border: `1px solid ${tone.hairline}`, fontFamily: mono }} />
+          <input className="label-2x-mono" readOnly value={copyState.token} onFocus={(event) => event.currentTarget.select()} style={{ width: "100%", boxSizing: "border-box", padding: 10, color: tone.foreground, background: tone.background, border: `1px solid ${tone.hairline}`, fontFamily: mono }} />
         </label>
       ) : null}
       <div style={{ width: "100%", minWidth: 0, overflowX: "auto", overflowY: "hidden", paddingBottom: 1 }}>
         <div style={grid}>
           {bands.length ? <div style={famLabel} /> : null}
           {bands.map((band) => (
-            <div key={band.label} style={{ ...bandHead, gridColumn: `span ${band.span}` }}>
+            <div key={band.label} className="label-1x font-weight:6x" style={{ ...bandHead, gridColumn: `span ${band.span}` }}>
               {band.label}
             </div>
           ))}
           <div style={famLabel} />
           {STEPS.map((step) => (
-            <div key={step} style={numHead}>
+            <div key={step} className="label-1x-mono" style={numHead}>
               {step}
             </div>
           ))}
           {groups.flatMap((group) => [
             group.title ? (
               <h2 key={`${group.title}-group`} data-palette-group={group.title} style={groupHead}>
-                <span style={{ fontFamily: sans, fontSize: 14, fontWeight: 650, color: tone.foreground }}>{group.title}</span>
-                {group.note ? <span style={{ fontFamily: sans, fontSize: 12, color: tone.muted }}>{group.note}</span> : null}
+                <span className="heading-3x" style={{ color: tone.foreground }}>
+                  {group.title}
+                </span>
+                {group.note ? (
+                  <span className="prose-2x" style={{ color: tone.muted }}>
+                    {group.note}
+                  </span>
+                ) : null}
               </h2>
             ) : null,
             ...group.families.flatMap((family) => {
               const ramp = rampOf(family, dark);
               return [
-                <div key={`${family}-label`} style={famLabel}>
+                <div key={`${family}-label`} className="label-1x-mono" style={famLabel}>
                   {family}
                 </div>,
                 ...STEPS.map((step) => {
@@ -185,8 +195,10 @@ export function PaletteGrid({ groups, bands = [], label, dark, tone, copyState, 
 export function StepRoleTable({ caption, roles, stepLabel = (step) => step, tone, ...attributes }: { caption: string; roles: StepRoles; stepLabel?: (step: (typeof STEPS)[number]) => string; tone: Tone } & Record<`data-${string}`, string>) {
   const cell: CSSProperties = { padding: "6px 10px 6px 0", borderBottom: `1px solid ${tone.hairline}`, textAlign: "left", verticalAlign: "top" };
   return (
-    <table {...attributes} style={{ borderCollapse: "collapse", fontSize: 13, color: tone.foreground, width: "100%", maxWidth: 640 }}>
-      <caption style={{ textAlign: "left", fontWeight: 650, padding: "0 0 6px" }}>{caption}</caption>
+    <table {...attributes} className="prose-2x" style={{ borderCollapse: "collapse", color: tone.foreground, width: "100%", maxWidth: 640 }}>
+      <caption className="label-2x font-weight:6x" style={{ textAlign: "left", padding: "0 0 6px" }}>
+        {caption}
+      </caption>
       <thead>
         <tr>
           <th scope="col" style={{ ...cell, color: tone.muted, fontWeight: 500 }}>
@@ -200,7 +212,9 @@ export function StepRoleTable({ caption, roles, stepLabel = (step) => step, tone
       <tbody>
         {STEPS.map((step) => (
           <tr key={step}>
-            <td style={{ ...cell, fontFamily: mono }}>{stepLabel(step)}</td>
+            <td className="label-2x-mono" style={cell}>
+              {stepLabel(step)}
+            </td>
             <td style={cell}>{roles[step]}</td>
           </tr>
         ))}
@@ -229,12 +243,19 @@ export function ColorsPalette({ dark = false }: { dark?: boolean }) {
           </>
         }
       />
+      <p className="prose-2x m:0">
+        The matrix shows raw palette capabilities. For interface design, use neutral for ordinary controls and btn btn--primary for the one main action: primary-900 with neutral-100 text, then primary-950 on hover. Keep 800/850 available for raw solid colors with the family’s 000 foreground.
+      </p>
       <PaletteGrid groups={PALETTE_GROUPS} bands={RADIX_BANDS} label="palette matrix" dark={dark} tone={tone} copyState={copyState} onCopy={(token) => void clipboard.copy(token)} />
       {PALETTE_GROUPS.map((group) =>
         group.roles && group.title ? (
           <section key={group.title} style={{ display: "grid", gap: 8 }}>
             <StepRoleTable caption={`${group.title} step roles (light and dark)`} roles={group.roles} tone={tone} data-palette-roles={group.title} />
-            {group.rolesNote ? <p style={{ margin: 0, maxWidth: "70ch", fontSize: 13, color: tone.muted, lineHeight: 1.6 }}>{group.rolesNote}</p> : null}
+            {group.rolesNote ? (
+              <p className="prose-2x" style={{ margin: 0, maxWidth: "70ch", color: tone.muted }}>
+                {group.rolesNote}
+              </p>
+            ) : null}
           </section>
         ) : null,
       )}

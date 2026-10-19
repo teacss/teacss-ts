@@ -4,6 +4,8 @@ import { Button } from "storybook/internal/components";
 import { GLOBALS_UPDATED } from "storybook/internal/core-events";
 import { type API, addons, type HashEntry, types, useGlobals, useStorybookApi } from "storybook/manager-api";
 import { create, type ThemeVars } from "storybook/theming";
+import { colors } from "../packages-presets/preset-standard/src/themes/colors";
+import { modes } from "../packages-presets/preset-standard/src/themes/modes";
 import { fontFamily } from "../packages-presets/preset-standard/src/themes/typography";
 
 type StorybookGlobals = {
@@ -138,6 +140,10 @@ const syncManagerTheme = (globals?: StorybookGlobals) => {
   document.documentElement.style.setProperty("--teacss-manager-pressed-bg", appearance === "dark" ? "#313131" : "#e8e8e8");
   document.documentElement.style.setProperty("--teacss-manager-focus", appearance === "dark" ? "#b4b4b4" : "#646464");
   document.documentElement.style.setProperty("--teacss-manager-sunken", theme.barBg);
+  const neutral = appearance === "dark" ? modes.dark.colors.gray : colors.gray;
+  document.documentElement.style.setProperty("--teacss-manager-menu-fill", neutral["100"]);
+  document.documentElement.style.setProperty("--teacss-manager-menu-border", neutral["500"]);
+  document.documentElement.style.setProperty("--teacss-manager-menu-text", neutral["950"]);
   // setConfig re-emits the initial layout, including showPanel: false.
   if (managerApi) managerApi.setOptions({ theme });
   else addons.setConfig({ theme });

@@ -4,6 +4,8 @@ import type { StorybookConfig } from "@storybook/react-vite";
 import { loadCsf } from "storybook/internal/csf-tools";
 import type { Indexer } from "storybook/internal/types";
 import { mergeConfig } from "vite";
+import { radius } from "../packages-presets/preset-standard/src/themes/radius";
+import { boxShadow } from "../packages-presets/preset-standard/src/themes/shadow";
 import { parseDirectStandardStoryExports } from "../stories/standard/_vocab/standardStorySource.ts";
 
 // Node loads this file directly; a named JSON import needs attributes it rejects.
@@ -221,6 +223,23 @@ const config: StorybookConfig = {
       [role="menuitem"]:focus-visible, [role="option"]:focus-visible {
         outline: 2px solid var(--teacss-manager-focus, #646464);
         outline-offset: 2px;
+      }
+
+      .react-aria-Popover[aria-label="Storybook menu"] > div,
+      div:has(> [role="listbox"]) {
+        background: var(--teacss-manager-menu-fill, #fcfcfc);
+        border: 1px solid var(--teacss-manager-menu-border, #d9d9d9);
+        border-radius: ${radius["4x"]};
+        box-shadow: ${boxShadow["4x"].join(", ")};
+        filter: none;
+        color: var(--teacss-manager-menu-text, #202020);
+        font-family: "Geist Sans", sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+        overflow: hidden;
+      }
+      div:has(> [role="listbox"]) > [role="listbox"] {
+        border-radius: inherit;
       }
 
       #storybook-sidebar-region .sidebar-item:not([data-selected="true"]) svg {

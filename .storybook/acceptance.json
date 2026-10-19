@@ -1,8 +1,8 @@
 {
   "baseline": "2be12ba3",
-  "time": "2026-10-19T08:56:36.881Z",
-  "runStarted": "2026-10-19T08:42:36.089Z",
-  "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
+  "time": "2026-10-19T09:55:26.958Z",
+  "runStarted": "2026-10-19T09:25:56.000Z",
+  "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
   "passed": true,
   "pages": [
     "concepts-classes--classes-story",
@@ -845,8 +845,8 @@
     ],
     "navigation-3110": [
       {
-        "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
-        "time": "2026-10-19T08:54:02.274Z",
+        "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
+        "time": "2026-10-19T09:54:34.309Z",
         "url": "http://localhost:3110/",
         "engine": "chromium",
         "version": "153.0.8010.12",
@@ -865,8 +865,8 @@
         ]
       },
       {
-        "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
-        "time": "2026-10-19T08:54:07.395Z",
+        "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
+        "time": "2026-10-19T09:54:39.449Z",
         "url": "http://localhost:3110/",
         "engine": "firefox",
         "version": "155.0",
@@ -885,8 +885,8 @@
         ]
       },
       {
-        "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
-        "time": "2026-10-19T08:54:11.944Z",
+        "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
+        "time": "2026-10-19T09:54:43.800Z",
         "url": "http://localhost:3110/",
         "engine": "webkit",
         "version": "26.6",
@@ -906,8 +906,8 @@
       }
     ],
     "polish-3110": {
-      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
-      "time": "2026-10-19T08:54:12.248Z",
+      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
+      "time": "2026-10-19T09:51:58.541Z",
       "url": "http://localhost:3110/",
       "engines": [
         {
@@ -2643,6 +2643,20 @@
             "dark variable consumers show the inherited value",
             "dark reference typography and surfaces"
           ],
+          "review": [
+            "light palette typography",
+            "light palette action guidance",
+            "light icon code selection",
+            "light theme primary action example",
+            "light settings menu material",
+            "light palette menu material",
+            "dark palette typography",
+            "dark palette action guidance",
+            "dark icon code selection",
+            "dark theme primary action example",
+            "dark settings menu material",
+            "dark palette menu material"
+          ],
           "version": "153.0.8010.12",
           "status": "passed",
           "checks": [
@@ -3288,7 +3302,7 @@
                 "style": "auto",
                 "ratio": 15.881195678099926
               },
-              "scrollLeft": 46
+              "scrollLeft": 47
             },
             {
               "kind": "annotation",
@@ -4088,7 +4102,7 @@
                 "style": "auto",
                 "ratio": 16.275267230207366
               },
-              "scrollLeft": 46
+              "scrollLeft": 47
             },
             {
               "kind": "annotation",
@@ -4393,6 +4407,20 @@
             "dark variable definitions reach a visible consumer",
             "dark variable consumers show the inherited value",
             "dark reference typography and surfaces"
+          ],
+          "review": [
+            "light palette typography",
+            "light palette action guidance",
+            "light icon code selection",
+            "light theme primary action example",
+            "light settings menu material",
+            "light palette menu material",
+            "dark palette typography",
+            "dark palette action guidance",
+            "dark icon code selection",
+            "dark theme primary action example",
+            "dark settings menu material",
+            "dark palette menu material"
           ],
           "version": "155.0",
           "status": "passed",
@@ -5839,7 +5867,7 @@
                 "style": "auto",
                 "ratio": 16.275267230207366
               },
-              "scrollLeft": 60
+              "scrollLeft": 50
             },
             {
               "kind": "annotation",
@@ -6145,6 +6173,20 @@
             "dark variable consumers show the inherited value",
             "dark reference typography and surfaces"
           ],
+          "review": [
+            "light palette typography",
+            "light palette action guidance",
+            "light icon code selection",
+            "light theme primary action example",
+            "light settings menu material",
+            "light palette menu material",
+            "dark palette typography",
+            "dark palette action guidance",
+            "dark icon code selection",
+            "dark theme primary action example",
+            "dark settings menu material",
+            "dark palette menu material"
+          ],
           "version": "26.6",
           "status": "passed",
           "checks": [
@@ -6166,10 +6208,10 @@
       ]
     },
     "contextual-dev": {
-      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
+      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
       "url": "http://localhost:3110/",
-      "commit": "7e2e0b92fec317375e5da28fc915fd448d2d247e",
-      "time": "2026-10-19T08:52:48.346Z",
+      "commit": "4f22e5e8b6aa80fe0c211d18d054efa9f5b37c59",
+      "time": "2026-10-19T09:50:48.594Z",
       "engines": [
         {
           "engine": "chromium",
@@ -11153,9 +11195,9 @@
       "passed": true
     },
     "sections-dev": {
-      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
+      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
       "url": "http://localhost:3110/",
-      "time": "2026-10-19T08:53:22.516Z",
+      "time": "2026-10-19T09:51:23.203Z",
       "passed": true,
       "engines": [
         {
@@ -11243,27 +11285,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 448
+              "ms": 434
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 535
+              "ms": 526
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 196
+              "ms": 192
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 218
+              "ms": 213
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 240
+              "ms": 236
             }
           ]
         },
@@ -11357,22 +11399,22 @@
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 638
+              "ms": 656
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 290
+              "ms": 294
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 318
+              "ms": 327
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 337
+              "ms": 349
             }
           ]
         },
@@ -11461,27 +11503,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 725
+              "ms": 762
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 771
+              "ms": 725
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 291
+              "ms": 360
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 343
+              "ms": 335
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 346
+              "ms": 339
             }
           ]
         }
@@ -11490,8 +11532,8 @@
     },
     "navigation-3111": [
       {
-        "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
-        "time": "2026-10-19T08:48:15.104Z",
+        "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
+        "time": "2026-10-19T09:47:06.178Z",
         "url": "http://localhost:3111/",
         "engine": "chromium",
         "version": "153.0.8010.12",
@@ -11510,8 +11552,8 @@
         ]
       },
       {
-        "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
-        "time": "2026-10-19T08:48:19.170Z",
+        "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
+        "time": "2026-10-19T09:47:13.924Z",
         "url": "http://localhost:3111/",
         "engine": "firefox",
         "version": "155.0",
@@ -11530,8 +11572,8 @@
         ]
       },
       {
-        "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
-        "time": "2026-10-19T08:48:22.943Z",
+        "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
+        "time": "2026-10-19T09:47:17.702Z",
         "url": "http://localhost:3111/",
         "engine": "webkit",
         "version": "26.6",
@@ -11551,8 +11593,8 @@
       }
     ],
     "polish-3111": {
-      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
-      "time": "2026-10-19T08:42:36.344Z",
+      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
+      "time": "2026-10-19T09:36:19.198Z",
       "url": "http://localhost:3111/",
       "engines": [
         {
@@ -13288,6 +13330,20 @@
             "dark variable consumers show the inherited value",
             "dark reference typography and surfaces"
           ],
+          "review": [
+            "light palette typography",
+            "light palette action guidance",
+            "light icon code selection",
+            "light theme primary action example",
+            "light settings menu material",
+            "light palette menu material",
+            "dark palette typography",
+            "dark palette action guidance",
+            "dark icon code selection",
+            "dark theme primary action example",
+            "dark settings menu material",
+            "dark palette menu material"
+          ],
           "version": "153.0.8010.12",
           "status": "passed",
           "checks": [
@@ -14733,7 +14789,7 @@
                 "style": "auto",
                 "ratio": 16.275267230207366
               },
-              "scrollLeft": 46
+              "scrollLeft": 47
             },
             {
               "kind": "annotation",
@@ -15038,6 +15094,20 @@
             "dark variable definitions reach a visible consumer",
             "dark variable consumers show the inherited value",
             "dark reference typography and surfaces"
+          ],
+          "review": [
+            "light palette typography",
+            "light palette action guidance",
+            "light icon code selection",
+            "light theme primary action example",
+            "light settings menu material",
+            "light palette menu material",
+            "dark palette typography",
+            "dark palette action guidance",
+            "dark icon code selection",
+            "dark theme primary action example",
+            "dark settings menu material",
+            "dark palette menu material"
           ],
           "version": "155.0",
           "status": "passed",
@@ -15684,7 +15754,7 @@
                 "style": "auto",
                 "ratio": 15.881195678099926
               },
-              "scrollLeft": 49
+              "scrollLeft": 57
             },
             {
               "kind": "annotation",
@@ -16790,6 +16860,20 @@
             "dark variable consumers show the inherited value",
             "dark reference typography and surfaces"
           ],
+          "review": [
+            "light palette typography",
+            "light palette action guidance",
+            "light icon code selection",
+            "light theme primary action example",
+            "light settings menu material",
+            "light palette menu material",
+            "dark palette typography",
+            "dark palette action guidance",
+            "dark icon code selection",
+            "dark theme primary action example",
+            "dark settings menu material",
+            "dark palette menu material"
+          ],
           "version": "26.6",
           "status": "passed",
           "checks": [
@@ -16811,10 +16895,10 @@
       ]
     },
     "contextual-static": {
-      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
+      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
       "url": "http://localhost:3111/",
-      "commit": "7e2e0b92fec317375e5da28fc915fd448d2d247e",
-      "time": "2026-10-19T08:47:09.787Z",
+      "commit": "4f22e5e8b6aa80fe0c211d18d054efa9f5b37c59",
+      "time": "2026-10-19T09:45:45.271Z",
       "engines": [
         {
           "engine": "chromium",
@@ -21798,9 +21882,9 @@
       "passed": true
     },
     "sections-static": {
-      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
+      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
       "url": "http://localhost:3111/",
-      "time": "2026-10-19T08:47:41.328Z",
+      "time": "2026-10-19T09:46:22.834Z",
       "passed": true,
       "engines": [
         {
@@ -21888,27 +21972,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 429
+              "ms": 409
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 521
+              "ms": 474
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 195
+              "ms": 225
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 192
+              "ms": 206
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 177
+              "ms": 195
             }
           ]
         },
@@ -21997,27 +22081,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 450
+              "ms": 672
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 504
+              "ms": 624
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 196
+              "ms": 375
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 256
+              "ms": 286
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 254
+              "ms": 244
             }
           ]
         },
@@ -22106,27 +22190,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 737
+              "ms": 792
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 782
+              "ms": 862
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 214
+              "ms": 229
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 313
+              "ms": 471
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 311
+              "ms": 404
             }
           ]
         }
@@ -22136,8 +22220,8 @@
   },
   "spacingConsumers": [
     {
-      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
-      "time": "2026-10-19T08:56:22.583Z",
+      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
+      "time": "2026-10-19T09:47:18.372Z",
       "engine": "chromium",
       "version": "153.0.8010.12",
       "fixture": "padding",
@@ -22149,8 +22233,8 @@
       }
     },
     {
-      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
-      "time": "2026-10-19T08:56:22.679Z",
+      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
+      "time": "2026-10-19T09:47:18.483Z",
       "engine": "chromium",
       "version": "153.0.8010.12",
       "fixture": "margin",
@@ -22162,8 +22246,8 @@
       }
     },
     {
-      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
-      "time": "2026-10-19T08:56:24.180Z",
+      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
+      "time": "2026-10-19T09:47:20.139Z",
       "engine": "firefox",
       "version": "155.0",
       "fixture": "padding",
@@ -22175,8 +22259,8 @@
       }
     },
     {
-      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
-      "time": "2026-10-19T08:56:24.264Z",
+      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
+      "time": "2026-10-19T09:47:20.315Z",
       "engine": "firefox",
       "version": "155.0",
       "fixture": "margin",
@@ -22188,8 +22272,8 @@
       }
     },
     {
-      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
-      "time": "2026-10-19T08:56:25.392Z",
+      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
+      "time": "2026-10-19T09:47:21.955Z",
       "engine": "webkit",
       "version": "26.6",
       "fixture": "padding",
@@ -22201,8 +22285,8 @@
       }
     },
     {
-      "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
-      "time": "2026-10-19T08:56:25.482Z",
+      "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
+      "time": "2026-10-19T09:47:22.046Z",
       "engine": "webkit",
       "version": "26.6",
       "fixture": "margin",
@@ -22215,23 +22299,23 @@
     }
   ],
   "manualZoom": {
-    "sourceHash": "9f4005129e975ead251c71f45407da9277732be4eb74f68747e6f60274fdc16d",
-    "time": "2026-10-19T08:44:14.704Z",
+    "sourceHash": "9cb73568cf3f881b3e1f8a3c47d7ee41e2be09aeec6c8edce382975372518274",
+    "time": "2026-10-19T09:41:09.004Z",
     "url": "http://localhost:3111/",
     "passed": true,
     "zoom": "native 200%",
-    "method": "Native Chrome View > Zoom In and popup buttons; accessibility tree confirmed 200%. Command+0 restored 100%, confirmed in the native tree, then returned to original user tab. Rechecked rebuilt final source after removing the empty overview wrapper.",
+    "method": "Chrome native Cmd+0 then five Cmd+plus actions; native toolbar reported Zoom: 200%. Actual light/dark screenshots inspected.",
     "pages": [
-      "standard-bases--variable (light)"
+      "concepts-palette--palette"
     ],
     "checks": [
-      "Manager navigation, page heading, full intro, breadcrumb and on-page outline remain readable without clipping.",
-      "Try it reflows to one column; Reset example and Share example remain visible and separate from the selector and description."
+      "Light guidance and type remain readable at native 200%; matrix stays in its local scrolling region.",
+      "Dark Settings menu remains opaque, rounded, fully readable and dismissible; Escape restores focus to Settings."
     ],
     "screenshots": [
-      ".cache/storybook-refresh/native-200-final.png"
-    ],
-    "priorBroaderChecks": ".cache/storybook-refresh/native-zoom-before-wrapper-fix.json"
+      ".cache/storybook-review-fixes/final-palette-light-200.png",
+      ".cache/storybook-review-fixes/final-palette-dark-menu-200.png"
+    ]
   },
   "historicalEvidence": {
     "scope": "Preserved earlier implementation evidence; not rerun or used to accept the current source. No current speedup claim.",

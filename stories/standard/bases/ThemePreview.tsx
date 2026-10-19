@@ -14,7 +14,7 @@ const choices = {
 const defaults = { primary: "", neutral: "", focused: "", success: "", warning: "", failure: "", general: "" };
 const alternative = { primary: "blue", neutral: "slate", focused: "", success: "green", warning: "yellow", failure: "ruby", general: "cyan" };
 const focus = "outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2 outline-color:focused-900@focus-visible";
-const action = `min-h:10 p-x:4 p-y:2 rd:2x bg-color:primary-200 bg-color:primary-300@hover bg-color:primary-400@active text-color:primary-950 ${focus}`;
+const action = "btn btn--minimal";
 const states = [
   { name: "Success", text: "Your changes have been saved.", colors: "bg-color:success-200 text-color:success-950 border-color:success-500" },
   { name: "Warning", text: "Your session will expire soon.", colors: "bg-color:warning-200 text-color:warning-950 border-color:warning-500" },
@@ -125,7 +125,7 @@ const ROLE_SWATCHES: Record<(typeof COLOR_ROLES)[number], Record<(typeof SCALE_S
   },
 };
 
-export const themeEntry = `@presets "standard";
+export const themeEntry = `@presets "standard,official";
 ${COLOR_ROLES.map((role) => `@${role} "${choices[role].join(",")}";`).join("\n")}
 @teacss;`;
 
@@ -180,7 +180,7 @@ export function ThemePreview() {
         <button type="button" className={action} onClick={() => setSelected(alternative)}>
           Apply alternate palette set
         </button>
-        <button type="button" className={`min-h:10 p-x:4 p-y:2 rd:2x bg-color:neutral-200 text-color:neutral-950 ${focus}`} onClick={() => setSelected(defaults)}>
+        <button type="button" className={action} onClick={() => setSelected(defaults)}>
           Reset to defaults
         </button>
       </div>
@@ -202,12 +202,12 @@ export function ThemePreview() {
       <div className="d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,24rem),1fr))] gap:4">
         {(["light", "dark"] as const).map((mode) => (
           <ThemeFrame key={mode} mode={mode} selected={selected}>
-            <section aria-label={`${mode} theme preview`} className="d:grid gap:4 min-w:0 p:4 rd:3x bg-color:neutral-100 text-color:neutral-950">
+            <section aria-label={`${mode} theme preview`} className="d:grid gap:4 min-w:0 p:4 bg-color:neutral-100 text-color:neutral-950">
               <h4 className="m:0 font-weight:6x">{mode} preview</h4>
               <p data-css-primary="red" className="m:0 text-color:primary-900">
                 This descendant follows html’s primary selection; its own role attribute has no effect.
               </p>
-              <div className="d:grid gap:4 p:4 rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150">
+              <div className="d:grid gap:4 p:4 material-surface">
                 <div>
                   <p className="m:0 font-weight:6x">Project settings</p>
                   <p className="m:0 text-color:neutral-900">Neutral builds the surface, borders and supporting text.</p>
@@ -216,7 +216,7 @@ export function ThemePreview() {
                   Notification email
                   <input id={`theme-email-${mode}`} type="email" defaultValue="team@example.com" className={`w:100% min-w:0 min-h:10 p:2 rd:1x border-width:1 border-color:neutral-900 border-color:focused-900@focus-visible bg-color:neutral-100 text-color:neutral-950 ${focus}`} />
                 </label>
-                <button type="button" className={action}>
+                <button type="button" className="btn btn--primary">
                   Save changes
                 </button>
               </div>
@@ -237,7 +237,7 @@ export function ThemePreview() {
                         {SCALE_STEPS.map((step) => (
                           <div key={step} className="min-w:0 text-align:center">
                             <span title={`${role}-${step}`} className={`d:block h:7 ${ROLE_SWATCHES[role][step]}`} />
-                            <span className="font-family:mono font-size:[10px]">{step}</span>
+                            <span className="label-1x-mono">{step}</span>
                           </div>
                         ))}
                       </div>
@@ -260,6 +260,7 @@ export function SpacingPreview() {
       <div className="d:flex gap:3">
         {[640, 768].map((value) => (
           <button key={value} type="button" className={action} aria-pressed={width === value} onClick={() => setWidth(value)}>
+            {width === value ? <span aria-hidden="true">✓ </span> : null}
             {value}px preview
           </button>
         ))}
@@ -267,9 +268,9 @@ export function SpacingPreview() {
       <p className="m:0">The document below uses $spacing:0.125rem@sm on html. At 768px, numeric padding and named gaps both halve; below 768px they return to their defaults. For a whole-page size change, prefer browser zoom or the root font size.</p>
       <div className="overflow-x:auto">
         <ThemeFrame mode="light" selected={defaults} rootClassName="$spacing:0.125rem@sm" width={width}>
-          <div className="d:flex gap:5x p:4 bg-color:neutral-150">
-            <div className="p:4 bg-color:primary-200">p:4</div>
-            <div className="p:4x bg-color:primary-200">p:4x · gap:5x</div>
+          <div className="d:flex gap:5x p:4 material-sunken">
+            <div className="p:4 bg-color:neutral-200">p:4</div>
+            <div className="p:4x bg-color:neutral-200">p:4x · gap:5x</div>
           </div>
         </ThemeFrame>
       </div>

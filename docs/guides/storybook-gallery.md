@@ -16,6 +16,16 @@ section headings with `data-doc-heading` for the in-flow outline disclosure at e
 headings out. Icons is a searchable catalog with its own audit profile, rather
 than a Core examples / Token reference page.
 
+Theme and palette pages distinguish raw color capabilities from interface
+recommendations: ordinary controls use neutral, and the main action uses
+`btn btn--primary` (`primary-900` with `neutral-100` text and `primary-950` on
+hover). Palette 800/850 solids remain available with their 000 foreground.
+Catalog controls show selection with a persistent marker as well as color.
+Palette chrome uses Geist typography roles and the selected neutral palette;
+the swatches retain each physical family's source colors. Manager dropdowns
+and the Settings popover map to `material-menu`: neutral-100 fill,
+neutral-500 border, 4x shadow and 8px radius.
+
 ## Key files
 
 ```text

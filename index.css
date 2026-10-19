@@ -24,7 +24,6 @@
 @source "!./stories/{concepts,icons,standard}/**/*.stories.tsx";
 @source "!./stories/**/*.test.{ts,tsx}";
 @source "!./stories/standard/_vocab/categories.ts";
-@source "!./stories/concepts/colors/ColorsPalette.tsx";
 @source "!./stories/standard/conditions/ConditionsReference.tsx";
 @source "!./stories/concepts/syntax/syntax.examples.ts";
 @teacss;
