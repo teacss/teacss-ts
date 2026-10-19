@@ -87,10 +87,12 @@ const rows = [
   ]),
   specimenRow("the child combinator", [
     {
+      captionKind: "text",
       caption: "ARIA radio group — Custom buttons use roving focus and boundary keys.",
       node: <AriaRating />,
     },
     {
+      captionKind: "text",
       caption: "read-only — One image description conveys the complete score.",
       node: (
         <div className={FRAME}>
@@ -107,6 +109,7 @@ const rows = [
   ]),
   specimenRow("overridden", [
     {
+      captionKind: "text",
       caption: "Consumer sizing — Enlarge every rating item while keeping all five inside the container.",
       node: (
         <div className={FRAME}>

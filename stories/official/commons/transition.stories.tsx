@@ -25,6 +25,7 @@ const rows = [
   specimenRow("independent icon transition", [{ caption: "icon-crossfade — Consumer-owned stacking, size and state. Opacity cross-fades over 150ms only when motion is allowed; reduced motion changes state instantly.", node: <CrossfadeDemo /> }]),
   specimenRow("properties", [
     {
+      captionKind: "code",
       caption: "transition-none · transition-all · transition-colors · transition-opacity · transition-shadow · transition-transform",
       node: (
         <div className="stack-row flex-wrap:wrap gap:2">

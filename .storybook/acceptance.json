@@ -1,8 +1,8 @@
 {
   "baseline": "2be12ba3",
-  "time": "2026-10-19T06:40:26.761Z",
-  "runStarted": "2026-10-19T05:58:57.000Z",
-  "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
+  "time": "2026-10-19T07:26:30.849Z",
+  "runStarted": "2026-10-19T07:00:00.000Z",
+  "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
   "passed": true,
   "pages": [
     "concepts-classes--classes-story",
@@ -845,8 +845,8 @@
     ],
     "navigation-3110": [
       {
-        "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
-        "time": "2026-10-19T06:36:57.032Z",
+        "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
+        "time": "2026-10-19T07:20:17.745Z",
         "url": "http://localhost:3110/",
         "engine": "chromium",
         "version": "153.0.8010.12",
@@ -865,8 +865,8 @@
         ]
       },
       {
-        "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
-        "time": "2026-10-19T06:37:07.616Z",
+        "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
+        "time": "2026-10-19T07:20:23.232Z",
         "url": "http://localhost:3110/",
         "engine": "firefox",
         "version": "155.0",
@@ -885,8 +885,8 @@
         ]
       },
       {
-        "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
-        "time": "2026-10-19T06:37:13.770Z",
+        "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
+        "time": "2026-10-19T07:20:28.074Z",
         "url": "http://localhost:3110/",
         "engine": "webkit",
         "version": "26.6",
@@ -906,8 +906,8 @@
       }
     ],
     "polish-3110": {
-      "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
-      "time": "2026-10-19T06:34:39.605Z",
+      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
+      "time": "2026-10-19T07:18:08.563Z",
       "url": "http://localhost:3110/",
       "engines": [
         {
@@ -2593,6 +2593,40 @@
               }
             }
           ],
+          "design": [
+            "light/1280 guide text and code fonts",
+            "light/1280/hairline guide materials",
+            "light/1280/hairline introduction actions",
+            "light/1280/layered guide materials",
+            "light/1280/layered introduction actions",
+            "light/1280 guide fits viewport",
+            "light/320 guide text and code fonts",
+            "light/320/hairline guide materials",
+            "light/320/hairline introduction actions",
+            "light/320/layered guide materials",
+            "light/320/layered introduction actions",
+            "light/320 guide fits viewport",
+            "light/hairline installation choice material",
+            "light/layered installation choice material",
+            "light sheet material and backdrop",
+            "dark/1280 guide text and code fonts",
+            "dark/1280/hairline guide materials",
+            "dark/1280/hairline introduction actions",
+            "dark/1280/layered guide materials",
+            "dark/1280/layered introduction actions",
+            "dark/1280 guide fits viewport",
+            "dark/320 guide text and code fonts",
+            "dark/320/hairline guide materials",
+            "dark/320/hairline introduction actions",
+            "dark/320/layered guide materials",
+            "dark/320/layered introduction actions",
+            "dark/320 guide fits viewport",
+            "dark/hairline installation choice material",
+            "dark/layered installation choice material",
+            "dark sheet material and backdrop",
+            "ordinary specimen caption uses prose",
+            "machine specimen caption retains mono and framed material"
+          ],
           "version": "153.0.8010.12",
           "status": "passed",
           "checks": [
@@ -3238,7 +3272,7 @@
                 "style": "auto",
                 "ratio": 15.881195678099926
               },
-              "scrollLeft": 47
+              "scrollLeft": 46
             },
             {
               "kind": "annotation",
@@ -4293,6 +4327,40 @@
                 "radius": "4px"
               }
             }
+          ],
+          "design": [
+            "light/1280 guide text and code fonts",
+            "light/1280/hairline guide materials",
+            "light/1280/hairline introduction actions",
+            "light/1280/layered guide materials",
+            "light/1280/layered introduction actions",
+            "light/1280 guide fits viewport",
+            "light/320 guide text and code fonts",
+            "light/320/hairline guide materials",
+            "light/320/hairline introduction actions",
+            "light/320/layered guide materials",
+            "light/320/layered introduction actions",
+            "light/320 guide fits viewport",
+            "light/hairline installation choice material",
+            "light/layered installation choice material",
+            "light sheet material and backdrop",
+            "dark/1280 guide text and code fonts",
+            "dark/1280/hairline guide materials",
+            "dark/1280/hairline introduction actions",
+            "dark/1280/layered guide materials",
+            "dark/1280/layered introduction actions",
+            "dark/1280 guide fits viewport",
+            "dark/320 guide text and code fonts",
+            "dark/320/hairline guide materials",
+            "dark/320/hairline introduction actions",
+            "dark/320/layered guide materials",
+            "dark/320/layered introduction actions",
+            "dark/320 guide fits viewport",
+            "dark/hairline installation choice material",
+            "dark/layered installation choice material",
+            "dark sheet material and backdrop",
+            "ordinary specimen caption uses prose",
+            "machine specimen caption retains mono and framed material"
           ],
           "version": "155.0",
           "status": "passed",
@@ -4939,7 +5007,7 @@
                 "style": "auto",
                 "ratio": 15.881195678099926
               },
-              "scrollLeft": 50
+              "scrollLeft": 49
             },
             {
               "kind": "annotation",
@@ -5739,7 +5807,7 @@
                 "style": "auto",
                 "ratio": 16.275267230207366
               },
-              "scrollLeft": 62
+              "scrollLeft": 49
             },
             {
               "kind": "annotation",
@@ -5995,6 +6063,40 @@
               }
             }
           ],
+          "design": [
+            "light/1280 guide text and code fonts",
+            "light/1280/hairline guide materials",
+            "light/1280/hairline introduction actions",
+            "light/1280/layered guide materials",
+            "light/1280/layered introduction actions",
+            "light/1280 guide fits viewport",
+            "light/320 guide text and code fonts",
+            "light/320/hairline guide materials",
+            "light/320/hairline introduction actions",
+            "light/320/layered guide materials",
+            "light/320/layered introduction actions",
+            "light/320 guide fits viewport",
+            "light/hairline installation choice material",
+            "light/layered installation choice material",
+            "light sheet material and backdrop",
+            "dark/1280 guide text and code fonts",
+            "dark/1280/hairline guide materials",
+            "dark/1280/hairline introduction actions",
+            "dark/1280/layered guide materials",
+            "dark/1280/layered introduction actions",
+            "dark/1280 guide fits viewport",
+            "dark/320 guide text and code fonts",
+            "dark/320/hairline guide materials",
+            "dark/320/hairline introduction actions",
+            "dark/320/layered guide materials",
+            "dark/320/layered introduction actions",
+            "dark/320 guide fits viewport",
+            "dark/hairline installation choice material",
+            "dark/layered installation choice material",
+            "dark sheet material and backdrop",
+            "ordinary specimen caption uses prose",
+            "machine specimen caption retains mono and framed material"
+          ],
           "version": "26.6",
           "status": "passed",
           "checks": [
@@ -6016,10 +6118,10 @@
       ]
     },
     "contextual-dev": {
-      "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
+      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
       "url": "http://localhost:3110/",
-      "commit": "164944d9f5e952ea1913ba5bb6785a6b515c2191",
-      "time": "2026-10-19T06:32:34.891Z",
+      "commit": "5657f8bfa506d75f0055c756f76bbb5da6b39e6b",
+      "time": "2026-10-19T07:16:46.291Z",
       "engines": [
         {
           "engine": "chromium",
@@ -7118,7 +7220,7 @@
                 },
                 {
                   "box": 204,
-                  "text": "Preview viewport: 320px; requested container: 440px; actual query content box: 170.0px; @container-sm: 24rem (384.0px). Computed flex-direction: column; condition not matched; available width and padding limit the query size.",
+                  "text": "Preview viewport: 1280px; requested container: 440px; actual query content box: 406.0px; @container-sm: 24rem (384.0px). Computed flex-direction: row; condition matched; available width and padding limit the query size.",
                   "pageWidth": 320,
                   "pageScroll": 320
                 },
@@ -11003,9 +11105,9 @@
       "passed": true
     },
     "sections-dev": {
-      "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
+      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
       "url": "http://localhost:3110/",
-      "time": "2026-10-19T06:33:30.748Z",
+      "time": "2026-10-19T07:17:22.641Z",
       "passed": true,
       "engines": [
         {
@@ -11093,27 +11195,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 746
+              "ms": 540
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 886
+              "ms": 633
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 433
+              "ms": 243
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 364
+              "ms": 265
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 383
+              "ms": 337
             }
           ]
         },
@@ -11202,27 +11304,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 2601
+              "ms": 1493
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 2178
+              "ms": 1568
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 890
+              "ms": 469
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 567
+              "ms": 832
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 635
+              "ms": 689
             }
           ]
         },
@@ -11311,27 +11413,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 1036
+              "ms": 867
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 1176
+              "ms": 953
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 389
+              "ms": 296
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 519
+              "ms": 427
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 488
+              "ms": 387
             }
           ]
         }
@@ -11340,8 +11442,8 @@
     },
     "navigation-3111": [
       {
-        "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
-        "time": "2026-10-19T06:40:01.343Z",
+        "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
+        "time": "2026-10-19T07:26:10.119Z",
         "url": "http://localhost:3111/",
         "engine": "chromium",
         "version": "153.0.8010.12",
@@ -11360,8 +11462,8 @@
         ]
       },
       {
-        "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
-        "time": "2026-10-19T06:40:05.843Z",
+        "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
+        "time": "2026-10-19T07:26:14.823Z",
         "url": "http://localhost:3111/",
         "engine": "firefox",
         "version": "155.0",
@@ -11380,8 +11482,8 @@
         ]
       },
       {
-        "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
-        "time": "2026-10-19T06:40:09.480Z",
+        "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
+        "time": "2026-10-19T07:26:18.550Z",
         "url": "http://localhost:3111/",
         "engine": "webkit",
         "version": "26.6",
@@ -11401,8 +11503,8 @@
       }
     ],
     "polish-3111": {
-      "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
-      "time": "2026-10-19T06:38:46.438Z",
+      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
+      "time": "2026-10-19T07:07:29.073Z",
       "url": "http://localhost:3111/",
       "engines": [
         {
@@ -13088,6 +13190,40 @@
               }
             }
           ],
+          "design": [
+            "light/1280 guide text and code fonts",
+            "light/1280/hairline guide materials",
+            "light/1280/hairline introduction actions",
+            "light/1280/layered guide materials",
+            "light/1280/layered introduction actions",
+            "light/1280 guide fits viewport",
+            "light/320 guide text and code fonts",
+            "light/320/hairline guide materials",
+            "light/320/hairline introduction actions",
+            "light/320/layered guide materials",
+            "light/320/layered introduction actions",
+            "light/320 guide fits viewport",
+            "light/hairline installation choice material",
+            "light/layered installation choice material",
+            "light sheet material and backdrop",
+            "dark/1280 guide text and code fonts",
+            "dark/1280/hairline guide materials",
+            "dark/1280/hairline introduction actions",
+            "dark/1280/layered guide materials",
+            "dark/1280/layered introduction actions",
+            "dark/1280 guide fits viewport",
+            "dark/320 guide text and code fonts",
+            "dark/320/hairline guide materials",
+            "dark/320/hairline introduction actions",
+            "dark/320/layered guide materials",
+            "dark/320/layered introduction actions",
+            "dark/320 guide fits viewport",
+            "dark/hairline installation choice material",
+            "dark/layered installation choice material",
+            "dark sheet material and backdrop",
+            "ordinary specimen caption uses prose",
+            "machine specimen caption retains mono and framed material"
+          ],
           "version": "153.0.8010.12",
           "status": "passed",
           "checks": [
@@ -13733,7 +13869,7 @@
                 "style": "auto",
                 "ratio": 15.881195678099926
               },
-              "scrollLeft": 47
+              "scrollLeft": 45
             },
             {
               "kind": "annotation",
@@ -14788,6 +14924,40 @@
                 "radius": "4px"
               }
             }
+          ],
+          "design": [
+            "light/1280 guide text and code fonts",
+            "light/1280/hairline guide materials",
+            "light/1280/hairline introduction actions",
+            "light/1280/layered guide materials",
+            "light/1280/layered introduction actions",
+            "light/1280 guide fits viewport",
+            "light/320 guide text and code fonts",
+            "light/320/hairline guide materials",
+            "light/320/hairline introduction actions",
+            "light/320/layered guide materials",
+            "light/320/layered introduction actions",
+            "light/320 guide fits viewport",
+            "light/hairline installation choice material",
+            "light/layered installation choice material",
+            "light sheet material and backdrop",
+            "dark/1280 guide text and code fonts",
+            "dark/1280/hairline guide materials",
+            "dark/1280/hairline introduction actions",
+            "dark/1280/layered guide materials",
+            "dark/1280/layered introduction actions",
+            "dark/1280 guide fits viewport",
+            "dark/320 guide text and code fonts",
+            "dark/320/hairline guide materials",
+            "dark/320/hairline introduction actions",
+            "dark/320/layered guide materials",
+            "dark/320/layered introduction actions",
+            "dark/320 guide fits viewport",
+            "dark/hairline installation choice material",
+            "dark/layered installation choice material",
+            "dark sheet material and backdrop",
+            "ordinary specimen caption uses prose",
+            "machine specimen caption retains mono and framed material"
           ],
           "version": "155.0",
           "status": "passed",
@@ -16234,7 +16404,7 @@
                 "style": "auto",
                 "ratio": 16.275267230207366
               },
-              "scrollLeft": 49
+              "scrollLeft": 58
             },
             {
               "kind": "annotation",
@@ -16490,6 +16660,40 @@
               }
             }
           ],
+          "design": [
+            "light/1280 guide text and code fonts",
+            "light/1280/hairline guide materials",
+            "light/1280/hairline introduction actions",
+            "light/1280/layered guide materials",
+            "light/1280/layered introduction actions",
+            "light/1280 guide fits viewport",
+            "light/320 guide text and code fonts",
+            "light/320/hairline guide materials",
+            "light/320/hairline introduction actions",
+            "light/320/layered guide materials",
+            "light/320/layered introduction actions",
+            "light/320 guide fits viewport",
+            "light/hairline installation choice material",
+            "light/layered installation choice material",
+            "light sheet material and backdrop",
+            "dark/1280 guide text and code fonts",
+            "dark/1280/hairline guide materials",
+            "dark/1280/hairline introduction actions",
+            "dark/1280/layered guide materials",
+            "dark/1280/layered introduction actions",
+            "dark/1280 guide fits viewport",
+            "dark/320 guide text and code fonts",
+            "dark/320/hairline guide materials",
+            "dark/320/hairline introduction actions",
+            "dark/320/layered guide materials",
+            "dark/320/layered introduction actions",
+            "dark/320 guide fits viewport",
+            "dark/hairline installation choice material",
+            "dark/layered installation choice material",
+            "dark sheet material and backdrop",
+            "ordinary specimen caption uses prose",
+            "machine specimen caption retains mono and framed material"
+          ],
           "version": "26.6",
           "status": "passed",
           "checks": [
@@ -16511,10 +16715,10 @@
       ]
     },
     "contextual-static": {
-      "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
+      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
       "url": "http://localhost:3111/",
-      "commit": "164944d9f5e952ea1913ba5bb6785a6b515c2191",
-      "time": "2026-10-19T06:37:40.454Z",
+      "commit": "5657f8bfa506d75f0055c756f76bbb5da6b39e6b",
+      "time": "2026-10-19T07:25:01.548Z",
       "engines": [
         {
           "engine": "chromium",
@@ -21498,9 +21702,9 @@
       "passed": true
     },
     "sections-static": {
-      "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
+      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
       "url": "http://localhost:3111/",
-      "time": "2026-10-19T06:38:13.609Z",
+      "time": "2026-10-19T07:25:33.820Z",
       "passed": true,
       "engines": [
         {
@@ -21588,27 +21792,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 337
+              "ms": 345
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 363
+              "ms": 353
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 189
+              "ms": 182
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 160
+              "ms": 158
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 144
+              "ms": 142
             }
           ]
         },
@@ -21697,27 +21901,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 436
+              "ms": 415
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 480
+              "ms": 441
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 213
+              "ms": 209
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 258
+              "ms": 243
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 275
+              "ms": 249
             }
           ]
         },
@@ -21806,27 +22010,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 700
+              "ms": 775
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 785
+              "ms": 903
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 188
+              "ms": 212
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 320
+              "ms": 345
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 334
+              "ms": 387
             }
           ]
         }
@@ -21836,8 +22040,8 @@
   },
   "spacingConsumers": [
     {
-      "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
-      "time": "2026-10-19T06:40:14.060Z",
+      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
+      "time": "2026-10-19T07:26:19.354Z",
       "engine": "chromium",
       "version": "153.0.8010.12",
       "fixture": "padding",
@@ -21849,8 +22053,8 @@
       }
     },
     {
-      "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
-      "time": "2026-10-19T06:40:14.158Z",
+      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
+      "time": "2026-10-19T07:26:19.462Z",
       "engine": "chromium",
       "version": "153.0.8010.12",
       "fixture": "margin",
@@ -21862,8 +22066,8 @@
       }
     },
     {
-      "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
-      "time": "2026-10-19T06:40:15.885Z",
+      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
+      "time": "2026-10-19T07:26:20.994Z",
       "engine": "firefox",
       "version": "155.0",
       "fixture": "padding",
@@ -21875,8 +22079,8 @@
       }
     },
     {
-      "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
-      "time": "2026-10-19T06:40:15.976Z",
+      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
+      "time": "2026-10-19T07:26:21.086Z",
       "engine": "firefox",
       "version": "155.0",
       "fixture": "margin",
@@ -21888,8 +22092,8 @@
       }
     },
     {
-      "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
-      "time": "2026-10-19T06:40:17.040Z",
+      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
+      "time": "2026-10-19T07:26:22.141Z",
       "engine": "webkit",
       "version": "26.6",
       "fixture": "padding",
@@ -21901,8 +22105,8 @@
       }
     },
     {
-      "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
-      "time": "2026-10-19T06:40:17.133Z",
+      "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73",
+      "time": "2026-10-19T07:26:22.247Z",
       "engine": "webkit",
       "version": "26.6",
       "fixture": "margin",
@@ -21915,82 +22119,25 @@
     }
   ],
   "manualZoom": {
-    "time": "2026-10-19T06:21:52.831Z",
+    "time": "2026-10-19T07:11:20.785Z",
     "url": "http://localhost:3111/",
     "passed": true,
     "zoom": "native 200%",
-    "method": "Chrome native UI via CUA: Command+0 then five Command+= steps; AX confirmed Zoom: 200%. Restored Command+0; devicePixelRatio returned 2. No CSS zoom or device emulation.",
+    "method": "Chrome native View > Zoom In menu; baseline DPR 2 / viewport 1644px, zoomed DPR 4 / viewport 822px; screenshot and DOM inspection",
     "pages": [
-      "official-components--btn/loading",
-      "official-components--btn/large",
-      "official-components--btn/loading dark code",
-      "standard-spacing--padding/logical RTL"
+      "concepts-introduce--introduce-story",
+      "official-components--breadcrumb"
     ],
     "checks": [
-      {
-        "dpr": 4,
-        "height": 32,
-        "innerWidth": 822,
-        "name": "loading at native 200%",
-        "scrollWidth": 822,
-        "width": 117.359375
-      },
-      {
-        "busy": "false",
-        "name": "loading completion",
-        "status": "Changes saved.",
-        "width": 117.359375
-      },
-      {
-        "fontSize": "18px",
-        "height": 48,
-        "innerWidth": 822,
-        "name": "marketing large at 200%",
-        "scrollWidth": 822
-      },
-      {
-        "appearance": "dark",
-        "code": true,
-        "innerWidth": 822,
-        "name": "dark complete copyable code at 200%",
-        "scrollWidth": 822
-      },
-      {
-        "name": "RTL logical padding at native 200%",
-        "left": "0px",
-        "right": "16px",
-        "innerWidth": 822,
-        "scrollWidth": 822
-      },
-      {
-        "name": "native zoom restored",
-        "dpr": 2,
-        "innerWidth": 1644
-      },
-      {
-        "name": "Final runner revision: native 200% RTL recheck",
-        "dpr": 4,
-        "innerWidth": 822,
-        "scrollWidth": 822,
-        "paddingLeft": "0px",
-        "paddingRight": "16px",
-        "restoredDpr": 2
-      },
-      {
-        "name": "Final frozen source: dark complete loading code at native 200%",
-        "code": true,
-        "dpr": 4,
-        "innerWidth": 822,
-        "scrollWidth": 822,
-        "restoredDpr": 2
-      }
+      "Both pages remain within the 822px viewport without horizontal overflow at native 200%",
+      "Introduction actions remain readable and separated",
+      "Breadcrumb prose wraps in Sans and machine captions retain Mono"
     ],
     "screenshots": [
-      "native-200-loading.png",
-      "native-200-dark-code.png",
-      "native-200-rtl.png"
+      ".cache/standard-design-review/introduce-200.png",
+      ".cache/standard-design-review/breadcrumb-200.png"
     ],
-    "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066"
+    "sourceHash": "acc5339d7c080b5ba459869e0a2ec8c271ef13759630167237c250d298294c73"
   },
   "historicalEvidence": {
     "scope": "Preserved earlier implementation evidence; not rerun or used to accept the current source. No current speedup claim.",

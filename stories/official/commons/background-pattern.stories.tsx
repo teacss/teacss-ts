@@ -50,36 +50,43 @@ const rows = [
   })),
   specimenRow("Color inputs", [
     {
+      captionKind: "text",
       caption: "One ink — Set the primary ink in className; the second ink follows it when omitted.",
       node: <div className={`bg-pattern-checkerboard-grid $bg-pattern-primary-color:$color-neutral-500 ${SURFACE}`} />,
     },
     {
+      captionKind: "text",
       caption: "Two inks — Primary paints the grid; neutral paints the checkerboard. Change either toolbar palette to compare.",
       node: <div className={`bg-pattern-checkerboard-grid $bg-pattern-primary-color:$color-primary-900 $bg-pattern-neutral-color:$color-neutral-500 ${SURFACE}`} />,
     },
   ]),
   specimenRow("Tile size", [
     {
+      captionKind: "text",
       caption: "24px graph paper — bg-size changes the tile spacing; 1px strokes stay at the tile center. Repeating-gradient periods stay inside their color stops.",
       node: <div className={`bg-pattern-graph-paper bg-size:[24px_24px] $bg-pattern-primary-color:$color-neutral-600 ${SURFACE}`} />,
     },
   ]),
   specimenRow("Responsive changes", [
     {
+      captionKind: "text",
       caption: "Swap the pattern — Below 1024px: graph paper. At md: dots. Resize the preview across 1024px and back to restore the grid.",
       node: <div className={`bg-pattern-graph-paper bg-pattern-dot-grid@md $bg-pattern-primary-color:$color-neutral-600 ${SURFACE}`} />,
     },
     {
+      captionKind: "text",
       caption: "Reset the old tile — At md, diagonal only replaces the image. bg-size:auto@md clears the grid tile; both restore below 1024px.",
       node: <div className={`bg-pattern-graph-paper bg-pattern-diagonal@md bg-size:auto@md $bg-pattern-primary-color:$color-neutral-600 ${SURFACE}`} />,
     },
     {
+      captionKind: "text",
       caption: "Turn the pattern off — At md, bg-image:none removes every image layer and bg-size:auto clears the tile. The surface stays visible.",
       node: <div className={`bg-pattern-graph-paper bg-image:none@md bg-size:auto@md $bg-pattern-primary-color:$color-neutral-600 ${SURFACE}`} />,
     },
   ]),
   specimenRow("Ruled paper and readable content", [
     {
+      captionKind: "text",
       caption: "A transparent line grid — Official supplies the rules. This example supplies a flat surface; Aster’s line-grid also owns a shaded background gradient.",
       node: (
         <section className={`bg-pattern-line-grid $bg-pattern-primary-color:[color-mix(in_oklab,var(--color-neutral-700)_25%,transparent)] ${SURFACE}`}>

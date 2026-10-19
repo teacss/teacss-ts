@@ -135,6 +135,12 @@ Firefox 155 on macOS dispatches keyboard clicks without that visual state.
 Keyboard activation remains required in every engine; active colors are checked
 when the state exists, alongside unconditional pointer and emitted-selector checks.
 
+The Storybook polish check also exercises the actual introduction, installation,
+breadcrumb and sheet pages. It checks prose and code fonts, material borders in
+both surface styles, the introduction's primary-900 action and pressed state,
+and sheet scrims and shadows. Keep these page checks alongside the core fixtures:
+authored utilities can override a correct Official component.
+
 Native fixtures explicitly restore trigger focus on Escape/close because pointer focus
 differs across engines. They are adapter samples, not a framework runtime test.
 

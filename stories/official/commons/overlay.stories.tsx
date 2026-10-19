@@ -57,6 +57,7 @@ function NativeContent() {
 const rows = [
   specimenRow("overlay-content", [
     {
+      captionKind: "text",
       caption: "Native Popover — outer popover-content p:0 gap:0; inner overlay-content. Escape closes and returns focus.",
       node: <NativeContent />,
     },

@@ -79,6 +79,7 @@ const rows = [
   ]),
   specimenRow("DOM order", [
     {
+      captionKind: "text",
       caption: "DOM order — The side region can follow the main region.",
       node: (
         <div className={`frame ${SHELL} w:[34rem] max-w:100%`}>
@@ -123,6 +124,7 @@ const rows = [
   ]),
   specimenRow("no baked-in ramp", [
     {
+      captionKind: "text",
       caption: "consumer disclosure — The trigger controls whether the side region is present.",
       node: <ToggleableFrame />,
     },

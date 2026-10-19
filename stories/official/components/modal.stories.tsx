@@ -65,6 +65,7 @@ const rows = [
   ]),
   specimenRow("parts, flattened", [
     {
+      captionKind: "code",
       caption: "modal-header · modal-title · modal-body · modal-footer",
       node: (
         <div className={`modal ${FLATTENED} ${SURFACE} max-w:[28rem]`}>

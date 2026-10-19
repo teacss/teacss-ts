@@ -29,6 +29,7 @@ const rows = [
   ]),
   specimenRow("state", [
     {
+      captionKind: "text",
       caption: "disabled · disabled and checked — Native disabled switch states",
       node: (
         <>
@@ -58,6 +59,7 @@ const rows = [
   ]),
   specimenRow("direction", [
     {
+      captionKind: "text",
       caption: "checked in LTR and RTL — The thumb follows logical direction without layout animation",
       node: (
         <>

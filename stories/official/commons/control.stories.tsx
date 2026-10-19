@@ -65,6 +65,7 @@ const rows = [
   ]),
   specimenRow("control-icon", [
     {
+      captionKind: "text",
       caption: "the escape hatch — :where() keeps the base size at 0-0-0, so a w:/h: utility on the svg wins",
       node: (
         <div className="stack-row flex-wrap:wrap max-w:100% gap:4">

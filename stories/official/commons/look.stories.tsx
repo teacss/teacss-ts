@@ -89,6 +89,7 @@ const rows = [
       node: <FadeDemo />,
     },
     {
+      captionKind: "code",
       caption: "look-faded",
       node: <span className={`look-faded p:2 rd:2x border-width:1 ${tone.outline}`}>look-faded (invisible)</span>,
     },

@@ -26,6 +26,7 @@ const rows = [
       ),
     },
     {
+      captionKind: "text",
       caption: "disabled fieldset — The reset preserves native disabled inheritance.",
       node: (
         <fieldset className="reset-fieldset w:[16rem] max-w:100%" disabled>
@@ -42,6 +43,7 @@ const rows = [
   ]),
   specimenRow("profiles", [
     {
+      captionKind: "code",
       caption: "reset-heading · reset-list · reset-button · reset-select · reset-textarea · reset-input · reset-checkbox · reset-radio",
       node: (
         <div className="stack-column gap:2 w:[24rem] max-w:100%">

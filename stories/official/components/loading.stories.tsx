@@ -15,6 +15,7 @@ const rows = [
       ),
     },
     {
+      captionKind: "text",
       caption: "muted tone — appearance remains consumer-owned",
       node: (
         <span aria-label="Loading" className="loading-shell" role="status">

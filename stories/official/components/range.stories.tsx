@@ -21,6 +21,7 @@ const rows = [
       ),
     },
     {
+      captionKind: "text",
       caption: "constant target — Height stays stable across breakpoints.",
       node: <input aria-label="Cross-axis size is constant across breakpoints" className={`range ${ACCENT} w:[18rem]`} defaultValue={70} type="range" />,
     },

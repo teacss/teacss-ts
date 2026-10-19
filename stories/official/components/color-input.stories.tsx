@@ -28,6 +28,7 @@ const rows = [
   specimenRow("color-input", [{ caption: "color-input — native picker, consumer-owned surface and value", node: <ColorInputDemo /> }]),
   specimenRow("size and state", [
     {
+      captionKind: "text",
       caption: "default · resized · disabled — native focus and unavailable state remain intact",
       node: (
         <>
@@ -40,6 +41,7 @@ const rows = [
   ]),
   specimenRow("direction", [
     {
+      captionKind: "text",
       caption: "RTL — a labelled native color input without physical placement rules",
       node: (
         <label className={`stack-row gap:3 ${tone.text}`} dir="rtl" lang="ar">

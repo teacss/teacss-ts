@@ -13,6 +13,7 @@ const ACTION = "btn aspect-ratio:square p-x:0 border-color:transparent";
 const rows = [
   specimenRow("list composition", [
     {
+      captionKind: "code",
       caption: "list · list-row · list-media · list-content · list-title · list-description",
       node: (
         <ul className={`list ${SURFACE} w:[26rem] max-w:100%`}>

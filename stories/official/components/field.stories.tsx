@@ -46,6 +46,7 @@ const rows = [
   ]),
   specimenRow("composition", [
     {
+      captionKind: "code",
       caption: "field · field-label · input · field-hint",
       node: (
         <div className="field w:[20rem] max-w:100%">
@@ -280,6 +281,7 @@ const rows = [
   ]),
   specimenRow("row of fields", [
     {
+      captionKind: "text",
       caption: "wrapped row — fields keep min-inline-size:0 so they shrink instead of overflowing",
       node: (
         <div className="stack-row flex-wrap:wrap gap:2 min-inline-size:0 w:[26rem] max-w:100%">

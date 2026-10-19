@@ -23,7 +23,7 @@ type GuideSummaryItem = {
 const inlineCodeClassName = "font-family:mono@_code font-size:[0.9em]@_code bg-color:neutral-200@_code p-block:[1px]@_code p-inline:1@_code rd:1x@_code white-space:normal@_code overflow-wrap:anywhere@_code";
 const pageClassName = "box-sizing:border-box box-sizing:border-box@_* w:100% min-w:0 font-family:sans font-family:mono@_code text-color:neutral-950";
 const headerClassName = "d:grid gap:4 p-u:0 p-inline:0 p-n:4 border-n-width:1 border-n-style:solid border-n-color:neutral-500";
-const eyebrowClassName = "m:0 font-family:mono font-size:1x line-height:2x font-weight:6x text-color:primary-900";
+const eyebrowClassName = "m:0 font-family:sans font-size:1x line-height:2x font-weight:6x text-color:primary-900";
 const titleClassName = "m:0 font-size:5x font-weight:6x letter-spacing:0 line-height:4x text-color:neutral-950 overflow-wrap:anywhere";
 const leadClassName = `m:0 max-w:[70ch] font-size:3x font-size:2x@sm line-height:4x line-height:3x@sm text-color:neutral-900 ${inlineCodeClassName}`;
 const strongClassName = "text-color:neutral-950 font-weight:6x";
@@ -32,22 +32,22 @@ const summaryClassName = "d:grid grid-columns:[minmax(0,1fr)]@max-[860px] gap:4 
 const summaryColumnClassNames = { adaptive: "grid-columns:[repeat(auto-fit,minmax(145px,1fr))]", four: "grid-columns:[repeat(4,minmax(0,1fr))]" } as const;
 const summaryItemBaseClassName = "min-w:0 border-u-width:1 border-u-style:solid p-u:4";
 const summaryAccentClassName = "border-u-color:neutral-500";
-const summaryLabelClassName = "d:block m-u:0 m-inline:0 m-n:1 font-family:mono font-size:1x line-height:2x font-weight:6x text-color:neutral-900";
+const summaryLabelClassName = "d:block m-u:0 m-inline:0 m-n:1 font-family:sans font-size:1x line-height:2x font-weight:6x text-color:neutral-900";
 const summaryValueClassName = "d:block m:0 font-size:3x line-height:[calc(var(--spacing)*5.5)] font-weight:6x text-color:neutral-950";
 const summaryCopyClassName = `m-u:2 m-inline:0 m-n:0 font-size:3x font-size:2x@sm line-height:4x line-height:3x@sm text-color:neutral-900 ${inlineCodeClassName}`;
 const stepBaseClassName = "d:grid grid-columns:[32px_minmax(0,1fr)] grid-columns:[minmax(0,1fr)]@max-[620px] gap:[0_16px] gap:3@max-[620px] p-block:4 border-u-style:solid border-u-color:neutral-500";
-const stepNumberClassName = "w:8 h:8 d:grid pli:center rd:1x font-family:mono font-size:2x line-height:2x font-weight:6x text-color:neutral-950 bg-color:neutral-200";
+const stepNumberClassName = "w:8 h:8 d:grid pli:center rd:1x font-family:sans font-size:2x line-height:2x font-weight:6x text-color:neutral-950 bg-color:neutral-200";
 const stepBodyClassName = "min-w:0 d:grid gap:4";
 const stepTitleClassName = "m:0 font-size:3x font-weight:6x letter-spacing:0 line-height:[calc(var(--spacing)*5.5)] text-color:neutral-950 overflow-wrap:anywhere";
 const paragraphClassName = `m:0 max-w:[72ch] font-size:3x font-size:2x@sm line-height:4x line-height:3x@sm text-color:neutral-950 ${inlineCodeClassName}`;
-const sectionLabelClassName = "m-u:1 m-inline:0 m-n:0 font-family:mono font-size:1x line-height:2x font-weight:6x text-color:neutral-900";
-const codeClassName = "m:0 max-w:100% overflow-x:auto rd:4x bg-color:neutral-100 text-color:neutral-950 p:4 font-family:mono font-size:2x line-height:2x white-space:pre";
+const sectionLabelClassName = "m-u:1 m-inline:0 m-n:0 font-family:sans font-size:1x line-height:2x font-weight:6x text-color:neutral-900";
+const codeClassName = "material-sunken m:0 max-w:100% overflow-x:auto text-color:neutral-950 p:4";
 const gridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(230px,1fr))] grid-columns:[minmax(0,1fr)]@max-[620px] gap:4 m:0";
-const cardClassName = "min-w:0 rd:4x bg-color:neutral-100 p:4";
+const cardClassName = "material-surface min-w:0 p:4";
 const cardTitleClassName = "m-u:0 m-inline:0 m-n:2 font-size:3x line-height:[calc(var(--spacing)*5.5)] font-weight:6x letter-spacing:0 text-color:neutral-950";
 const cardTextClassName = `m:0 font-size:3x font-size:2x@sm line-height:4x line-height:3x@sm text-color:neutral-900 ${inlineCodeClassName}`;
 const choiceGridClassName = "d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[860px] gap:4";
-const choiceClassName = "d:grid alc:start gap:3 min-w:0 rd:4x bg-color:neutral-100 p:4";
+const choiceClassName = "material-surface d:grid alc:start gap:3 min-w:0 p:4";
 const choiceTitleClassName = "m:0 font-size:3x line-height:[calc(var(--spacing)*5.5)] font-weight:6x text-color:neutral-950";
 const choiceCopyClassName = `m:0 font-size:3x font-size:2x@sm line-height:4x line-height:3x@sm text-color:neutral-900 ${inlineCodeClassName}`;
 const splitClassName = "d:grid grid-columns:[minmax(0,0.85fr)_minmax(0,1.15fr)] grid-columns:[minmax(0,1fr)]@max-[860px] gap:4 ali:start";
@@ -114,7 +114,7 @@ export const GuideCode = ({ children, language = "auto" }: { children: string; l
     <div className="d:flex juc:end m-n:2">
       <CopyButton text={children} label="Copy code" />
     </div>
-    <pre className="m:0 font-family:inherit white-space:inherit">
+    <pre className="m:0 font-family:mono font-size:2x line-height:2x white-space:pre">
       <code>
         <HighlightedCode code={children} language={language} />
       </code>

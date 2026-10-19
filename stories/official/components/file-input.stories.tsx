@@ -47,6 +47,7 @@ const rows = [
       node: <DropzoneDemo />,
     },
     {
+      captionKind: "text",
       caption: "disabled nested input — unavailable dropzone state",
       node: (
         <label className={`dropzone border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[24rem] max-w:100%`}>

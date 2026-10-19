@@ -36,6 +36,7 @@ const rows = [
   ),
   specimenRow("btn--large", [
     {
+      captionKind: "text",
       caption: "Marketing call to action — 48px minimum height, 18px label and 24px inline padding. Keep application labels at 1x–3x.",
       node: (
         <button className="btn btn--primary btn--large" type="button">
@@ -47,7 +48,7 @@ const rows = [
   {
     label: "btn-spinner",
     specimens: [
-      <Specimen key="loading" caption="Loading — busy immediately; keep the label visible for 500ms before mounting the spinner. Try fast, slow and failed requests." code={loadingSource}>
+      <Specimen key="loading" captionKind="text" caption="Loading — busy immediately; keep the label visible for 500ms before mounting the spinner. Try fast, slow and failed requests." code={loadingSource}>
         <ButtonLoading />
       </Specimen>,
     ],

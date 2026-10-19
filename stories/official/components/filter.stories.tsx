@@ -54,10 +54,12 @@ const rows = [
       ),
     },
     {
+      captionKind: "text",
       caption: "button chips — pressed state selects one option and reveals reset",
       node: <ButtonFilter />,
     },
     {
+      captionKind: "text",
       caption: "focus guard — keyboard focus reveals every option",
       node: (
         <div className="stack-column gap:2">
@@ -95,6 +97,7 @@ const rows = [
   ]),
   specimenRow("multi-select", [
     {
+      captionKind: "text",
       caption: "checkbox filter — every multi-select option stays visible",
       node: (
         <form>

@@ -58,6 +58,7 @@ const rows = [
   ]),
   specimenRow("state", [
     {
+      captionKind: "text",
       caption: "native state — Selection and availability come from native attributes.",
       node: (
         <>
@@ -68,6 +69,7 @@ const rows = [
       ),
     },
     {
+      captionKind: "text",
       caption: "ARIA radio group — Custom buttons use roving focus and arrow keys.",
       node: <AriaRadios />,
     },

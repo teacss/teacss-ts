@@ -10,6 +10,7 @@ const CURRENT = `${LINK} border-color:transparent bg-color:primary-200 text-colo
 const rows = [
   specimenRow("pagination", [
     {
+      captionKind: "code",
       caption: "pagination · pagination-list · pagination-item · pagination-link · pagination-ellipsis · pagination-ellipsis-label",
       node: (
         <nav aria-label="Search result pages" className="pagination">

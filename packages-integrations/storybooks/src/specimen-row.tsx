@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Specimen } from "./Specimen";
+import { Specimen, type SpecimenProps } from "./Specimen";
 import { isBareSnippet, specimenCode } from "./specimen-code";
 import type { VariantGridRow } from "./VariantGrid";
 
@@ -11,7 +11,7 @@ export interface SpecimenRowOptions {
 }
 
 /** Creates one free-form row of optionally captioned specimens. */
-export function specimenRow(label: string, specimens: { caption?: string; node: ReactNode }[], options: SpecimenRowOptions = {}): VariantGridRow {
+export function specimenRow(label: string, specimens: (Pick<SpecimenProps, "caption" | "captionKind"> & { node: ReactNode })[], options: SpecimenRowOptions = {}): VariantGridRow {
   const { code = true, stacked = code } = options;
   const snippets = code ? specimens.map((specimen) => specimenCode(specimen.node)) : [];
   const documented = snippets.some((snippet) => !isBareSnippet(snippet));
@@ -24,7 +24,7 @@ export function specimenRow(label: string, specimens: { caption?: string; node: 
       const example = documented && !isBareSnippet(snippet) ? snippet : undefined;
 
       return (
-        <Specimen caption={specimen.caption} code={example} framed={code} key={specimen.caption ?? index}>
+        <Specimen caption={specimen.caption} captionKind={specimen.captionKind} code={example} framed={code} key={specimen.caption ?? index}>
           {specimen.node}
         </Specimen>
       );

@@ -2,8 +2,10 @@ import type { ReactElement, ReactNode } from "react";
 import { CodePanel } from "./CodePanel";
 
 export interface SpecimenProps {
-  /** Caption above the demo. The first ` — ` separates its value from its description. */
+  /** Plain caption, or a code value and description separated by the first ` — `. */
   caption?: string;
+  /** Override the delimiter convention for prose or a standalone code value. */
+  captionKind?: "code" | "text";
   children?: ReactNode;
   /** Example snippet shown under the demo. Implies a framed specimen. */
   code?: string;
@@ -11,19 +13,19 @@ export interface SpecimenProps {
   framed?: boolean;
 }
 
-export function Specimen({ caption, children, code, framed = false }: SpecimenProps): ReactElement {
+export function Specimen({ caption, captionKind, children, code, framed = false }: SpecimenProps): ReactElement {
   const carded = framed || code !== undefined;
-  // Only the first separator divides the value from the description.
-  const [value, ...rest] = caption?.split(" — ") ?? [];
-  const description = rest.join(" — ");
+  const codeCaption = captionKind ? captionKind === "code" : caption?.includes(" — ");
+  const [value, ...rest] = codeCaption ? (caption?.split(" — ") ?? []) : [];
+  const description = codeCaption ? rest.join(" — ") : caption;
 
   return (
     <div className="d:flex flex-direction:column gap:2 ali:start min-w:0 max-w:100%">
-      <div className={carded ? "d:flex flex-direction:column als:stretch min-w:0 max-w:100% rd:4x bg-color:neutral-100" : "d:flex flex-direction:column gap:2 ali:start min-w:0 max-w:100% als:stretch"}>
-        {value && (
+      <div className={carded ? "d:flex flex-direction:column als:stretch min-w:0 max-w:100% material-surface" : "d:flex flex-direction:column gap:2 ali:start min-w:0 max-w:100% als:stretch"}>
+        {caption && (
           <p className={`d:flex flex-wrap:wrap gap:1 ali:baseline m:0 min-w:0 ${carded ? "border-b-width:1 border-color:neutral-500 p:4" : ""}`}>
-            <span className={`rd:1x p-y:0.5 p-x:1.5 text-color:neutral-950 font-family:mono font-size:1x line-height:2x overflow-wrap:anywhere ${carded ? "bg-color:neutral-200" : "bg-color:neutral-150"}`}>{value}</span>
-            {description && <span className="text-color:neutral-900 font-size:3x font-size:2x@sm line-height:4x line-height:3x@sm overflow-wrap:anywhere">{description}</span>}
+            {value && <span className={`rd:1x p-y:0.5 p-x:1.5 text-color:neutral-950 font-family:mono font-size:1x line-height:2x overflow-wrap:anywhere ${carded ? "bg-color:neutral-200" : "bg-color:neutral-150"}`}>{value}</span>}
+            {description && <span className="font-family:sans text-color:neutral-900 font-size:3x font-size:2x@sm line-height:4x line-height:3x@sm overflow-wrap:anywhere">{description}</span>}
           </p>
         )}
         <div className={`d:flex flex-wrap:wrap ali:center min-h:7 min-w:0 ${carded ? "gap:4 juc:center p:4" : "gap:2 als:stretch"}`}>{children}</div>

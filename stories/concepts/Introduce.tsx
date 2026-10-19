@@ -27,10 +27,10 @@ export function Introduce() {
           <GuideW3cLink href="https://www.w3.org/TR/css-syntax-3/">W3C CSS Syntax specification</GuideW3cLink>.
         </GuideLead>
         <div className="d:flex flex-wrap:wrap ali:center gap:3 m-t:2">
-          <StoryLink storyId="concepts-installation--installation" className="d:inline-flex ali:center gap:3 p-y:3 p-x:5 rd:3x bg-color:primary-800 text-color:primary-000 bg-color:primary-850@hover decoration-line:none font-size:2x font-weight:6x outline-offset:4">
+          <StoryLink storyId="concepts-installation--installation" className="btn btn--primary gap:3 p-y:3 p-x:5">
             Get started <span aria-hidden="true">→</span>
           </StoryLink>
-          <StoryLink storyId="concepts-syntax--syntax" className="d:inline-flex ali:center p-y:3 p-x:5 rd:3x border-width:1 border-color:neutral-500 text-color:neutral-950 bg-color:neutral-150@hover decoration-line:none font-size:2x font-weight:6x outline-offset:4">
+          <StoryLink storyId="concepts-syntax--syntax" className="btn btn--outline@surface-hairline btn--neutral@surface-layered p-y:3 p-x:5">
             Read the syntax
           </StoryLink>
         </div>

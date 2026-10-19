@@ -26,7 +26,7 @@ const rows = [
     names.map((name) =>
       specimenRow(name, [
         {
-          caption: `${name} · fixed size, role leading, and strong emphasis`,
+          caption: `${name} — fixed size, role leading, and strong emphasis`,
           node: (
             <div className={`${FRAME} w:[26rem]`}>
               <p className={`${name} m:0`}>

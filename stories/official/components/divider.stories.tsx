@@ -11,6 +11,7 @@ const LONG_LABEL_RULE = "divider gap:2 min-w:2@::before min-w:2@::after";
 const rows = [
   specimenRow("divider", [
     {
+      captionKind: "text",
       caption: "labelled and empty — gap:4 only appears when a child element exists, so generated whitespace cannot break a bare rule",
       node: (
         <div className="stack-column gap:2 w:[22rem] max-w:100%">

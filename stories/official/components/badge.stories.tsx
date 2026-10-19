@@ -30,6 +30,7 @@ const rows = [
   ]),
   specimenRow("icon", [
     {
+      captionKind: "text",
       caption: "the svg slot is inlined at badge scale — 3.5 dropping to 3 at @sm, not the 4.5/4 control-icon uses, and pointer-events:none so the glyph is never the hit target",
       node: (
         <span className={`badge ${SOFT}`}>
@@ -62,6 +63,7 @@ const rows = [
       ),
     },
     {
+      captionKind: "text",
       caption: "in a squeezed row — the label truncates, the badge does not",
       node: (
         <div className="stack-row gap:2 w:[15rem] max-w:100% border-width:1 border-color:neutral-500 rd:4x p:3">

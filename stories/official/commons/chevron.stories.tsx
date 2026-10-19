@@ -6,6 +6,7 @@ import learningRules from "../rules.generated/commons-chevron.json";
 const rows = [
   specimenRow("directions", [
     {
+      captionKind: "code",
       caption: "chevron-up · chevron-down · chevron-left · chevron-right",
       node: (
         <div className="stack-row gap:4">
