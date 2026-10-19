@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { ReactElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import type { SpecimenProps } from "./Specimen";
 import { specimenRow } from "./specimen-row";
 
@@ -8,6 +9,21 @@ function PrivateDemo() {
 }
 
 describe("specimenRow", () => {
+  test("preserves the caption kind when composing a row", () => {
+    const row = specimenRow(
+      "captions",
+      [
+        { caption: "sheet--inline-end", captionKind: "code", node: <button type="button">Open sheet</button> },
+        { caption: "Loading — wait before showing the spinner", captionKind: "text", node: <button type="button">Save</button> },
+      ],
+      { code: false },
+    );
+    const [code, prose] = row.specimens as ReactElement<SpecimenProps>[];
+    expect(renderToStaticMarkup(code)).toContain("font-family:mono");
+    expect(renderToStaticMarkup(prose)).not.toContain("font-family:mono");
+    expect(renderToStaticMarkup(prose)).toContain("Loading — wait before showing the spinner");
+  });
+
   test("does not present a private helper as a consumer-ready snippet", () => {
     const row = specimenRow("mixed", [{ node: <PrivateDemo /> }, { node: <button type="button">Save</button> }]);
     const [privateSpecimen, hostSpecimen] = row.specimens as ReactElement<SpecimenProps>[];
