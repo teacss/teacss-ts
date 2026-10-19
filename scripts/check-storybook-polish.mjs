@@ -37,6 +37,54 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
     assert.equal(await workbench.locator("[data-learning-token]").innerText(), "p:4");
     assert.equal(await workbench.locator("[data-learning-measurement] dt").innerText(), "padding");
     assert.equal(await workbench.locator("[data-learning-measurement] dd").innerText(), "16px");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const appearance of ["light", "dark"]) {
+      for (const surface of ["hairline", "layered"]) {
+        const actual = await page.evaluate(
+          ({ appearance, surface }) => {
+            const root = document.documentElement;
+            root.setAttribute("data-css-appearance", appearance);
+            root.setAttribute("data-css-surface", surface);
+            const color = (step) => {
+              const probe = document.createElement("span");
+              probe.style.backgroundColor = `var(--color-neutral-${step})`;
+              document.body.append(probe);
+              const value = getComputedStyle(probe).backgroundColor;
+              probe.remove();
+              return value;
+            };
+            const shell = getComputedStyle(document.querySelector("[data-site-section]"));
+            const panel = getComputedStyle(document.querySelector("[data-learning-workbench]"));
+            const actions = [...document.querySelectorAll("[data-learning-actions] button")].map((button) => {
+              const style = getComputedStyle(button);
+              return { background: style.backgroundColor, border: style.borderTopColor };
+            });
+            return {
+              page: shell.backgroundColor,
+              panel: panel.backgroundColor,
+              border: panel.borderTopColor,
+              borderWidth: panel.borderTopWidth,
+              actions,
+              colors: Object.fromEntries([100, 150, 200, 500, 600].map((step) => [step, color(step)])),
+            };
+          },
+          { appearance, surface },
+        );
+        assert.equal(actual.page, actual.colors[surface === "hairline" ? 100 : 150], `${appearance} ${surface}: page material`);
+        assert.equal(actual.panel, actual.colors[100], `${appearance} ${surface}: panel material`);
+        assert.equal(actual.borderWidth, "1px", "Surface styles preserve panel geometry");
+        assert.equal(actual.border, surface === "hairline" ? actual.colors[500] : "rgba(0, 0, 0, 0)");
+        for (const action of actual.actions) {
+          assert.equal(action.background, surface === "hairline" ? "rgba(0, 0, 0, 0)" : actual.colors[200]);
+          assert.equal(action.border, surface === "hairline" ? actual.colors[600] : "rgba(0, 0, 0, 0)");
+        }
+      }
+    }
+    await page.evaluate(() => {
+      document.documentElement.setAttribute("data-css-appearance", "light");
+      document.documentElement.removeAttribute("data-css-surface");
+    });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     const listing = workbench.locator('[aria-label="Code listing"]');
     const disclosure = workbench.locator("[data-code-disclosure]");
     assert.equal(await disclosure.getAttribute("aria-expanded"), "false");
@@ -153,6 +201,8 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
         "manual link selection",
         "reset including unchanged defaults",
         "computed color follows globals",
+        "hairline and layered page/panel materials in both appearances",
+        "ordinary action variants follow the surface style",
         "physical edge",
         "logical RTL and writing mode",
         "390/320 dark blue palette across five pages",

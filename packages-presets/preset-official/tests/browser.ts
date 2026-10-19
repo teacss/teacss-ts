@@ -160,8 +160,8 @@ async function checkBrowser() {
   check("outer dropdown aligns to end/top", style("outer-panel").insetInlineEnd === "0px" && Number.parseFloat(style("outer-panel").top) < 0);
   check("nested dropdown keeps default alignment", style("inner-panel").insetInlineStart === "0px" && Number.parseFloat(style("inner-panel").top) >= 0);
   check("conditional utility overrides modifier", style("card").flexDirection === "column");
-  check("RTL inline-end sheet exits outward", element("sheet-end").getBoundingClientRect().right <= 0);
-  check("RTL inline-start sheet exits outward", element("sheet-start").getBoundingClientRect().left >= innerWidth);
+  check("RTL inline-end sheet offsets 4px outward", Number.parseFloat(style("sheet-end").translate) === -4);
+  check("RTL inline-start sheet offsets 4px outward", Number.parseFloat(style("sheet-start").translate) === 4);
   check("RTL open sheet stays in place", Number.parseFloat(style("sheet-open").translate) === 0 && element("sheet-open").getBoundingClientRect().left === 0);
   element("dropzone-input").focus();
   check("hidden file input exposes wrapper focus", element("dropzone-input").matches(":focus-visible") && style("dropzone").outlineStyle === "auto");

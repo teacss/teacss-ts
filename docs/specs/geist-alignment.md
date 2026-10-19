@@ -232,3 +232,10 @@ prose 改名 article。Q3同意。Q4同意，Q5同意。"）。
 | A9 | `look-faded-down` 位移 4px，`modal--motion` 150ms；`navbar-brand`、`pagination-link` 按下不缩放。 |
 | A10 | `site-cross` 在交点居中，颜色与线一致，两种模式可见。 |
 | A11 | `bun run verify`、`bun run check:browser` 通过；Skill 链接与示例检查通过；升级指南含 §9 列出的各小节。 |
+
+
+## 后续规范补齐
+
+加载延迟、无悬停按下反馈、sheet 与图标默认动效、Storybook 外壳及示例语义见
+[Standard design follow-through](standard-design-follow-through.md)。它细化本规格的默认行为；
+primary-900 对比度方案和 `btn--large` 几何保持不变。

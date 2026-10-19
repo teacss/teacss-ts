@@ -82,3 +82,12 @@ describe("Official numbered typography", () => {
     }
   });
 });
+
+it("keeps stat values within the application heading scale with tabular figures", async () => {
+  const { css } = await (await generatorPromise).generate("stat-value", { preflights: false });
+  expect(declarations(css)).toContainEqual(["font-size", "var(--font-size-6x)", false]);
+  expect(declarations(css)).toContainEqual(["line-height", "1.875rem", false]);
+  expect(declarations(css)).toContainEqual(["font-variant-numeric", "tabular-nums", false]);
+  expect(css).not.toContain("@media");
+  expect(css).not.toContain("font-family-mono");
+});

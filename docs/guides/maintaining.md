@@ -130,6 +130,11 @@ Storybook's four roots default to expanded via `collapsedRoots: []`; only roots
 are expanded. Follow the [gallery verification](storybook-gallery.md#official-pattern-comparisons-and-navigation)
 for both development and static manager/preview checks, including manual collapse
 surviving globals updates and full reload restoring defaults.
+The Official button matrix separately probes native held-Space `:active` support.
+Firefox 155 on macOS dispatches keyboard clicks without that visual state.
+Keyboard activation remains required in every engine; active colors are checked
+when the state exists, alongside unconditional pointer and emitted-selector checks.
+
 Native fixtures explicitly restore trigger focus on Escape/close because pointer focus
 differs across engines. They are adapter samples, not a framework runtime test.
 

@@ -331,10 +331,18 @@ matching material. Official never chooses a physical palette.
 
 Buttons compose one of `btn--primary`, `btn--outline`, `btn--neutral`,
 `btn--minimal`, `btn--general`, `btn--success`, `btn--warning` or `btn--failure`.
-`btn--large` sets a 48px minimum height. Text contrast is at least 4.5:1 in both modes
+`btn--large` sets a 48px minimum height and an 18px marketing label. Text contrast is at least 4.5:1 in both modes
 with every built-in primary choice and default neutral and state palettes. Hover changes over 100ms; pressed feedback applies
 immediately without scaling. Loading buttons wrap content in a plain span
-beside `btn-spinner`; busy state preserves width. `site-cross` is a decorative
+and set busy semantics immediately. Applications prevent duplicate activation
+and mount `btn-spinner` after about 500ms if still pending. Busy without a
+spinner keeps the label visible; a direct spinner child triggers label opacity
+and preserves width. Applications own completion/error feedback and cleanup.
+State variants use role-950 on active independently of hover. Default icon
+crossfades use opacity only for 150ms; sheets use 150ms and 4px entry offsets.
+`stat-value` uses 24px Sans with tabular figures. Application roles stay within
+label/prose 1x–3x and heading 3x–6x; docs permit prose 2x–4x and heading 3x–7x.
+Marketing permits all steps and monospace display headings. `site-cross` is a decorative
 9px cross that inherits its parent grid's border color.
 
 See the [Official reference](../../packages-presets/preset-official/README.md).

@@ -68,14 +68,26 @@ unknown values use hairline; descendants cannot switch it. Use
 
 Compose `btn` with `btn--primary`, `btn--outline`, `btn--neutral`, `btn--minimal`,
 or one of `btn--general`, `btn--success`, `btn--warning`, `btn--failure`.
-`btn--large` adds a 48px minimum height. Variants keep at least 4.5:1 text
+`btn--large` adds a 48px minimum height and an 18px marketing label.
+Application labels stay within 1x–3x; enlarge the hit area separately.
+Variants keep at least 4.5:1 text
 contrast in both modes with every built-in primary choice and default neutral
 and state palettes. Pressed feedback does not scale; hover transitions take 100ms.
 
-Loading buttons wrap content in a plain `span` beside `btn-spinner`.
-`aria-busy="true"` hides the content with opacity and reveals the centred
-spinner without changing width. Supply the spinner glyph and disabled behavior.
-`look-faded-down` now moves 4px, and `modal--motion` takes 150ms.
+Loading buttons keep content in a plain `span`. Mark busy and prevent duplicate
+activation immediately, then mount `btn-spinner` after about 500ms only if the
+request remains pending. Busy without a spinner leaves the label visible;
+busy with a direct spinner child hides it with opacity and preserves width.
+Applications own the delay, completion/error feedback and unmount cleanup.
+Existing busy markup with a spinner still displays it immediately.
+
+Primary retains the `primary-900` contrast solution. State variants now use
+`950` when pressed even without hover. Match ordinary buttons to the surface
+style, use minimal Cancel actions, and explain state and disabled actions in
+nearby text. `stat-value` now uses 24px at all widths. `icon-crossfade` now
+transitions opacity only over 150ms; remove blur and scale poses from default
+icon swaps. `sheet-motion` takes 150ms and all sheet directions enter from a
+4px offset. `look-faded-down` also moves 4px; `modal--motion` takes 150ms.
 
 ## 从 0.7.2 升级到 0.8.0
 

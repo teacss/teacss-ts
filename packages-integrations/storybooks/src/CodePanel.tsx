@@ -14,7 +14,7 @@ export interface CodePanelProps {
 }
 
 const CONTROL =
-  "min-h:9 min-h:8@sm p-block:1 p-inline:3 border-width:1 border-color:neutral-600 border-color:neutral-700@hover rd:2x bg-color:neutral-200 bg-color:neutral-300@hover text-color:neutral-950 font-size:3x font-size:2x@sm line-height:3x line-height:2x@sm cursor:pointer outline-color:focused-900@focus-visible outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2";
+  "min-h:9 min-h:8@sm p-block:1 p-inline:3 border-width:1 rd:2x btn--outline@surface-hairline btn--neutral@surface-layered font-size:3x font-size:2x@sm line-height:3x line-height:2x@sm cursor:pointer outline-color:focused-900@focus-visible outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2";
 
 const VEIL = "bg-color:[color-mix(in_oklab,var(--color-neutral-100)_45%,transparent)] bg-image:[linear-gradient(to_top,var(--color-neutral-100)_30%,color-mix(in_oklab,var(--color-neutral-100)_60%,transparent))]";
 

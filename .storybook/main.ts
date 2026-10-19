@@ -9,6 +9,14 @@ import { parseDirectStandardStoryExports } from "../stories/standard/_vocab/stan
 // Node loads this file directly; a named JSON import needs attributes it rejects.
 const { version } = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8")) as { version: string };
 
+const fontManifest = JSON.parse(await readFile(new URL("../packages-presets/preset-standard/fonts/manifest.json", import.meta.url), "utf8")) as {
+  assets: Record<string, { family?: "sans" | "mono"; style?: string; weight?: string; unicodeRange?: string }>;
+};
+const managerFontFaces = Object.entries(fontManifest.assets)
+  .filter(([, asset]) => asset.family)
+  .map(([file, face]) => `@font-face{font-family:"Geist ${face.family === "sans" ? "Sans" : "Mono"}";src:url("./teacss-fonts/${file}") format("woff2");font-style:${face.style};font-weight:${face.weight};font-display:swap;unicode-range:${face.unicodeRange};}`)
+  .join("\n");
+
 const storybookAliases = [
   // Bun renders these stories for audits and tests, so keep the CSS import
   // physical there and resolve it to generated utilities only in Vite.
@@ -112,7 +120,10 @@ const config: StorybookConfig = {
 
   stories: ["../stories/**/*.stories.tsx"],
 
-  staticDirs: [{ from: "../stories/standard/fonts/fixtures/licenses", to: "/font-fixture-licenses" }],
+  staticDirs: [
+    { from: "../stories/standard/fonts/fixtures/licenses", to: "/font-fixture-licenses" },
+    { from: "../packages-presets/preset-standard/fonts", to: "/teacss-fonts" },
+  ],
 
   addons: ["@storybook/addon-themes", "@storybook/addon-docs"],
 
@@ -134,6 +145,7 @@ const config: StorybookConfig = {
   managerHead: (head) => `
     ${head}${legacyStoryRedirectScript}
     <style>
+      ${managerFontFaces}
       /* Keep Storybook's native brand link and center its workspace version. */
       #storybook-sidebar-region a[title^="TeaCSS v"] {
         display: inline-flex;

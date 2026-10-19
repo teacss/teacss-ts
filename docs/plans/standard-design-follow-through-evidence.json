@@ -1,0 +1,1554 @@
+{
+  "date": "2026-10-19",
+  "base": "164944d9f5e952ea1913ba5bb6785a6b515c2191",
+  "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
+  "scope": "Standard design follow-through; no publication",
+  "verify": {
+    "command": "bun run verify",
+    "tests": 12700,
+    "assertions": 45764,
+    "files": 477,
+    "passed": true
+  },
+  "generated": {
+    "command": "bun run check:generated",
+    "passed": true
+  },
+  "browserCommand": "bun run check:browser",
+  "standard": [
+    {
+      "name": "chromium",
+      "version": "153.0.8010.12",
+      "routes": 61,
+      "assertions": 8572
+    },
+    {
+      "name": "firefox",
+      "version": "155.0",
+      "routes": 61,
+      "assertions": 8572
+    },
+    {
+      "name": "webkit",
+      "version": "26.6",
+      "routes": 61,
+      "assertions": 8572
+    }
+  ],
+  "spacing": [
+    {
+      "name": "chromium",
+      "version": "153.0.8010.12",
+      "routes": 12,
+      "assertions": 8652
+    },
+    {
+      "name": "firefox",
+      "version": "155.0",
+      "routes": 12,
+      "assertions": 8652
+    },
+    {
+      "name": "webkit",
+      "version": "26.6",
+      "routes": 12,
+      "assertions": 8652
+    }
+  ],
+  "regressions": [
+    {
+      "name": "chromium",
+      "version": "153.0.8010.12",
+      "routes": 4,
+      "assertions": 1888
+    },
+    {
+      "name": "firefox",
+      "version": "155.0",
+      "routes": 4,
+      "assertions": 1872
+    },
+    {
+      "name": "webkit",
+      "version": "26.6",
+      "routes": 4,
+      "assertions": 1904
+    }
+  ],
+  "official": [
+    {
+      "name": "chromium",
+      "version": "153.0.8010.12",
+      "routes": 87,
+      "assertions": 18894,
+      "geistContrast": {
+        "palettes": 32,
+        "samples": 2008,
+        "minimum": 4.63739720644886,
+        "primaryMinimum": 4.63739720644886
+      },
+      "keyboardActivation": {
+        "nativeHeldSpaceActive": true,
+        "nativeSpaceClicks": 1,
+        "officialChecks": 380,
+        "baselineStyleChecks": 0
+      }
+    },
+    {
+      "name": "firefox",
+      "version": "155.0",
+      "routes": 87,
+      "assertions": 18894,
+      "geistContrast": {
+        "palettes": 32,
+        "samples": 2008,
+        "minimum": 4.63739720644886,
+        "primaryMinimum": 4.63739720644886
+      },
+      "keyboardActivation": {
+        "nativeHeldSpaceActive": false,
+        "nativeSpaceClicks": 1,
+        "officialChecks": 380,
+        "baselineStyleChecks": 380
+      }
+    },
+    {
+      "name": "webkit",
+      "version": "26.6",
+      "routes": 87,
+      "assertions": 18888,
+      "geistContrast": {
+        "palettes": 32,
+        "samples": 2008,
+        "minimum": 4.63739720644886,
+        "primaryMinimum": 4.63739720644886
+      },
+      "keyboardActivation": {
+        "nativeHeldSpaceActive": true,
+        "nativeSpaceClicks": 1,
+        "officialChecks": 380,
+        "baselineStyleChecks": 0
+      }
+    }
+  ],
+  "authoredEasing": [
+    {
+      "name": "chromium",
+      "version": "153.0.8010.12",
+      "assertions": 336
+    },
+    {
+      "name": "firefox",
+      "version": "155.0",
+      "assertions": 336
+    },
+    {
+      "name": "webkit",
+      "version": "26.6",
+      "assertions": 336
+    }
+  ],
+  "loading": {
+    "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066",
+    "time": "2026-10-19T06:21:09.526Z",
+    "passed": true,
+    "engines": [
+      {
+        "name": "chromium",
+        "version": "153.0.8010.12",
+        "passed": true,
+        "checks": [
+          "Synchronous duplicate pointer/keyboard guard and immediate busy/disabled state retain focus and visible label",
+          "499ms fast completion clears the timer without mounting a spinner or changing width",
+          "Spinner mounts at 500ms while the ordinary label stays in flow, accessible and width-stable",
+          "Failure permits retry and successful retry preserves width",
+          "Unmount aborts and clears timers; late resolve/reject cannot overwrite a new request",
+          "Complete copied demo handles fast success with no page errors"
+        ]
+      },
+      {
+        "name": "firefox",
+        "version": "155.0",
+        "passed": true,
+        "checks": [
+          "Synchronous duplicate pointer/keyboard guard and immediate busy/disabled state retain focus and visible label",
+          "499ms fast completion clears the timer without mounting a spinner or changing width",
+          "Spinner mounts at 500ms while the ordinary label stays in flow, accessible and width-stable",
+          "Failure permits retry and successful retry preserves width",
+          "Unmount aborts and clears timers; late resolve/reject cannot overwrite a new request",
+          "Complete copied demo handles fast success with no page errors"
+        ]
+      },
+      {
+        "name": "webkit",
+        "version": "26.6",
+        "passed": true,
+        "checks": [
+          "Synchronous duplicate pointer/keyboard guard and immediate busy/disabled state retain focus and visible label",
+          "499ms fast completion clears the timer without mounting a spinner or changing width",
+          "Spinner mounts at 500ms while the ordinary label stays in flow, accessible and width-stable",
+          "Failure permits retry and successful retry preserves width",
+          "Unmount aborts and clears timers; late resolve/reject cannot overwrite a new request",
+          "Complete copied demo handles fast success with no page errors"
+        ]
+      }
+    ]
+  },
+  "fonts": {
+    "passed": true,
+    "hosts": ["vite", "astro", "rsbuild", "bun", "postcss", "cli"],
+    "engines": [
+      {
+        "name": "chromium",
+        "version": "153.0.8010.12",
+        "hosts": [
+          {
+            "host": "vite",
+            "requests": 4,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "host": "astro",
+            "requests": 4,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "host": "rsbuild",
+            "requests": 4,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "host": "bun",
+            "requests": 4,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "host": "postcss",
+            "requests": 4,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "host": "cli",
+            "requests": 4,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "host": "embedded",
+            "requests": 0,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "firefox",
+        "version": "155.0",
+        "hosts": [
+          {
+            "host": "vite",
+            "requests": 4,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "host": "astro",
+            "requests": 4,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "host": "rsbuild",
+            "requests": 4,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "host": "bun",
+            "requests": 4,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "host": "postcss",
+            "requests": 4,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "host": "cli",
+            "requests": 4,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "host": "embedded",
+            "requests": 0,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "webkit",
+        "version": "26.6",
+        "hosts": [
+          {
+            "host": "vite",
+            "requests": 4,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "host": "astro",
+            "requests": 4,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "host": "rsbuild",
+            "requests": 4,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "host": "bun",
+            "requests": 4,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "host": "postcss",
+            "requests": 4,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "host": "cli",
+            "requests": 4,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "host": "embedded",
+            "requests": 0,
+            "loaded": [
+              {
+                "family": "Geist Sans",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "Hello",
+                "count": 1,
+                "loaded": true
+              },
+              {
+                "family": "Geist Mono",
+                "text": "\u0100",
+                "count": 1,
+                "loaded": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "storybook": {
+    "fullAcceptance": "../../.storybook/acceptance.json",
+    "environments": {
+      "dev": [
+        {
+          "engine": "chromium",
+          "version": "153.0.8010.12",
+          "pages": 544,
+          "scenes": 829,
+          "sharedChecks": [
+            {
+              "name": "padding real effect, code, reset and reference application",
+              "status": "passed"
+            },
+            {
+              "name": "generated Inset moves within its copied positioning context",
+              "status": "passed"
+            },
+            {
+              "name": "workbench container boundary keeps one control tree in reading order",
+              "status": "passed"
+            },
+            {
+              "name": "default code teaser exposes five full lines and part of the sixth",
+              "status": "passed"
+            },
+            {
+              "name": "invalid URL args and logical spacing context",
+              "status": "passed"
+            },
+            {
+              "name": "narrow viewport has no page overflow",
+              "status": "passed"
+            },
+            {
+              "name": "manager native Controls and dynamic Code",
+              "status": "passed"
+            },
+            {
+              "name": "sharing restores args, boolean types and registered globals",
+              "status": "passed"
+            },
+            {
+              "name": "persistent reference selection and keyboard return",
+              "status": "passed"
+            },
+            {
+              "name": "icon current rule and rejected clipboard feedback",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "engine": "firefox",
+          "version": "155.0",
+          "pages": 544,
+          "scenes": 829,
+          "sharedChecks": [
+            {
+              "name": "padding real effect, code, reset and reference application",
+              "status": "passed"
+            },
+            {
+              "name": "generated Inset moves within its copied positioning context",
+              "status": "passed"
+            },
+            {
+              "name": "workbench container boundary keeps one control tree in reading order",
+              "status": "passed"
+            },
+            {
+              "name": "default code teaser exposes five full lines and part of the sixth",
+              "status": "passed"
+            },
+            {
+              "name": "invalid URL args and logical spacing context",
+              "status": "passed"
+            },
+            {
+              "name": "narrow viewport has no page overflow",
+              "status": "passed"
+            },
+            {
+              "name": "manager native Controls and dynamic Code",
+              "status": "passed"
+            },
+            {
+              "name": "sharing restores args, boolean types and registered globals",
+              "status": "passed"
+            },
+            {
+              "name": "persistent reference selection and keyboard return",
+              "status": "passed"
+            },
+            {
+              "name": "icon current rule and rejected clipboard feedback",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "engine": "webkit",
+          "version": "26.6",
+          "pages": 544,
+          "scenes": 829,
+          "sharedChecks": [
+            {
+              "name": "padding real effect, code, reset and reference application",
+              "status": "passed"
+            },
+            {
+              "name": "generated Inset moves within its copied positioning context",
+              "status": "passed"
+            },
+            {
+              "name": "workbench container boundary keeps one control tree in reading order",
+              "status": "passed"
+            },
+            {
+              "name": "default code teaser exposes five full lines and part of the sixth",
+              "status": "passed"
+            },
+            {
+              "name": "invalid URL args and logical spacing context",
+              "status": "passed"
+            },
+            {
+              "name": "narrow viewport has no page overflow",
+              "status": "passed"
+            },
+            {
+              "name": "manager native Controls and dynamic Code",
+              "status": "passed"
+            },
+            {
+              "name": "sharing restores args, boolean types and registered globals",
+              "status": "passed"
+            },
+            {
+              "name": "persistent reference selection and keyboard return",
+              "status": "passed"
+            },
+            {
+              "name": "icon current rule and rejected clipboard feedback",
+              "status": "passed"
+            }
+          ]
+        }
+      ],
+      "static": [
+        {
+          "engine": "chromium",
+          "version": "153.0.8010.12",
+          "pages": 544,
+          "scenes": 829,
+          "sharedChecks": [
+            {
+              "name": "padding real effect, code, reset and reference application",
+              "status": "passed"
+            },
+            {
+              "name": "generated Inset moves within its copied positioning context",
+              "status": "passed"
+            },
+            {
+              "name": "workbench container boundary keeps one control tree in reading order",
+              "status": "passed"
+            },
+            {
+              "name": "default code teaser exposes five full lines and part of the sixth",
+              "status": "passed"
+            },
+            {
+              "name": "invalid URL args and logical spacing context",
+              "status": "passed"
+            },
+            {
+              "name": "narrow viewport has no page overflow",
+              "status": "passed"
+            },
+            {
+              "name": "manager native Controls and dynamic Code",
+              "status": "passed"
+            },
+            {
+              "name": "sharing restores args, boolean types and registered globals",
+              "status": "passed"
+            },
+            {
+              "name": "persistent reference selection and keyboard return",
+              "status": "passed"
+            },
+            {
+              "name": "icon current rule and rejected clipboard feedback",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "engine": "firefox",
+          "version": "155.0",
+          "pages": 544,
+          "scenes": 829,
+          "sharedChecks": [
+            {
+              "name": "padding real effect, code, reset and reference application",
+              "status": "passed"
+            },
+            {
+              "name": "generated Inset moves within its copied positioning context",
+              "status": "passed"
+            },
+            {
+              "name": "workbench container boundary keeps one control tree in reading order",
+              "status": "passed"
+            },
+            {
+              "name": "default code teaser exposes five full lines and part of the sixth",
+              "status": "passed"
+            },
+            {
+              "name": "invalid URL args and logical spacing context",
+              "status": "passed"
+            },
+            {
+              "name": "narrow viewport has no page overflow",
+              "status": "passed"
+            },
+            {
+              "name": "manager native Controls and dynamic Code",
+              "status": "passed"
+            },
+            {
+              "name": "sharing restores args, boolean types and registered globals",
+              "status": "passed"
+            },
+            {
+              "name": "persistent reference selection and keyboard return",
+              "status": "passed"
+            },
+            {
+              "name": "icon current rule and rejected clipboard feedback",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "engine": "webkit",
+          "version": "26.6",
+          "pages": 544,
+          "scenes": 829,
+          "sharedChecks": [
+            {
+              "name": "padding real effect, code, reset and reference application",
+              "status": "passed"
+            },
+            {
+              "name": "generated Inset moves within its copied positioning context",
+              "status": "passed"
+            },
+            {
+              "name": "workbench container boundary keeps one control tree in reading order",
+              "status": "passed"
+            },
+            {
+              "name": "default code teaser exposes five full lines and part of the sixth",
+              "status": "passed"
+            },
+            {
+              "name": "invalid URL args and logical spacing context",
+              "status": "passed"
+            },
+            {
+              "name": "narrow viewport has no page overflow",
+              "status": "passed"
+            },
+            {
+              "name": "manager native Controls and dynamic Code",
+              "status": "passed"
+            },
+            {
+              "name": "sharing restores args, boolean types and registered globals",
+              "status": "passed"
+            },
+            {
+              "name": "persistent reference selection and keyboard return",
+              "status": "passed"
+            },
+            {
+              "name": "icon current rule and rejected clipboard feedback",
+              "status": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "gates": {
+      "navigation-3110": [
+        {
+          "engine": "chromium",
+          "version": "153.0.8010.12",
+          "status": "passed",
+          "checks": 10
+        },
+        {
+          "engine": "firefox",
+          "version": "155.0",
+          "status": "passed",
+          "checks": 10
+        },
+        {
+          "engine": "webkit",
+          "version": "26.6",
+          "status": "passed",
+          "checks": 10
+        }
+      ],
+      "polish-3110": [
+        {
+          "engine": "chromium",
+          "version": "153.0.8010.12",
+          "status": "passed",
+          "checks": 13,
+          "denseChecks": 47
+        },
+        {
+          "engine": "firefox",
+          "version": "155.0",
+          "status": "passed",
+          "checks": 13,
+          "denseChecks": 47
+        },
+        {
+          "engine": "webkit",
+          "version": "26.6",
+          "status": "passed",
+          "checks": 13,
+          "denseChecks": 47
+        }
+      ],
+      "contextual-dev": [
+        {
+          "engine": "chromium",
+          "version": "153.0.8010.12",
+          "checks": 8,
+          "cases": [
+            {
+              "id": "CTX-02",
+              "title": "Flex direction, writing context and parent prerequisites",
+              "status": "passed",
+              "assertions": 35
+            },
+            {
+              "id": "CTX-03",
+              "title": "Real pointer hover ownership and native keyboard focus",
+              "status": "passed",
+              "assertions": 6
+            },
+            {
+              "id": "CTX-04",
+              "title": "Keyboard ancestor state and AND media conditions",
+              "status": "passed",
+              "assertions": 5
+            },
+            {
+              "id": "CTX-05",
+              "title": "Isolated root language and theme context",
+              "status": "passed",
+              "assertions": 15
+            },
+            {
+              "id": "CTX-06",
+              "title": "Named, inclusive-range and exact viewport boundaries",
+              "status": "passed",
+              "assertions": 21
+            },
+            {
+              "id": "CTX-07",
+              "title": "Container content box, narrow constraints and automatic recovery",
+              "status": "passed",
+              "assertions": 5
+            },
+            {
+              "id": "CTX-08",
+              "title": "Duration, CSS keyframes, pause/replay and reduced motion",
+              "status": "passed",
+              "assertions": 21
+            },
+            {
+              "id": "I06-C",
+              "title": "Copied contextual usage works in independent consumer documents",
+              "status": "passed",
+              "assertions": 16
+            }
+          ]
+        },
+        {
+          "engine": "firefox",
+          "version": "155.0",
+          "checks": 8,
+          "cases": [
+            {
+              "id": "CTX-02",
+              "title": "Flex direction, writing context and parent prerequisites",
+              "status": "passed",
+              "assertions": 35
+            },
+            {
+              "id": "CTX-03",
+              "title": "Real pointer hover ownership and native keyboard focus",
+              "status": "passed",
+              "assertions": 6
+            },
+            {
+              "id": "CTX-04",
+              "title": "Keyboard ancestor state and AND media conditions",
+              "status": "passed",
+              "assertions": 5
+            },
+            {
+              "id": "CTX-05",
+              "title": "Isolated root language and theme context",
+              "status": "passed",
+              "assertions": 15
+            },
+            {
+              "id": "CTX-06",
+              "title": "Named, inclusive-range and exact viewport boundaries",
+              "status": "passed",
+              "assertions": 21
+            },
+            {
+              "id": "CTX-07",
+              "title": "Container content box, narrow constraints and automatic recovery",
+              "status": "passed",
+              "assertions": 5
+            },
+            {
+              "id": "CTX-08",
+              "title": "Duration, CSS keyframes, pause/replay and reduced motion",
+              "status": "passed",
+              "assertions": 20
+            },
+            {
+              "id": "I06-C",
+              "title": "Copied contextual usage works in independent consumer documents",
+              "status": "passed",
+              "assertions": 16
+            }
+          ]
+        },
+        {
+          "engine": "webkit",
+          "version": "26.6",
+          "checks": 8,
+          "cases": [
+            {
+              "id": "CTX-02",
+              "title": "Flex direction, writing context and parent prerequisites",
+              "status": "passed",
+              "assertions": 35
+            },
+            {
+              "id": "CTX-03",
+              "title": "Real pointer hover ownership and native keyboard focus",
+              "status": "passed",
+              "assertions": 6
+            },
+            {
+              "id": "CTX-04",
+              "title": "Keyboard ancestor state and AND media conditions",
+              "status": "passed",
+              "assertions": 5
+            },
+            {
+              "id": "CTX-05",
+              "title": "Isolated root language and theme context",
+              "status": "passed",
+              "assertions": 15
+            },
+            {
+              "id": "CTX-06",
+              "title": "Named, inclusive-range and exact viewport boundaries",
+              "status": "passed",
+              "assertions": 21
+            },
+            {
+              "id": "CTX-07",
+              "title": "Container content box, narrow constraints and automatic recovery",
+              "status": "passed",
+              "assertions": 5
+            },
+            {
+              "id": "CTX-08",
+              "title": "Duration, CSS keyframes, pause/replay and reduced motion",
+              "status": "passed",
+              "assertions": 21
+            },
+            {
+              "id": "I06-C",
+              "title": "Copied contextual usage works in independent consumer documents",
+              "status": "passed",
+              "assertions": 16
+            }
+          ]
+        }
+      ],
+      "sections-dev": [
+        {
+          "name": "chromium",
+          "version": "153.0.8010.12",
+          "checks": 76
+        },
+        {
+          "name": "firefox",
+          "version": "155.0",
+          "checks": 76
+        },
+        {
+          "name": "webkit",
+          "version": "26.6",
+          "checks": 76
+        }
+      ],
+      "navigation-3111": [
+        {
+          "engine": "chromium",
+          "version": "153.0.8010.12",
+          "status": "passed",
+          "checks": 10
+        },
+        {
+          "engine": "firefox",
+          "version": "155.0",
+          "status": "passed",
+          "checks": 10
+        },
+        {
+          "engine": "webkit",
+          "version": "26.6",
+          "status": "passed",
+          "checks": 10
+        }
+      ],
+      "polish-3111": [
+        {
+          "engine": "chromium",
+          "version": "153.0.8010.12",
+          "status": "passed",
+          "checks": 13,
+          "denseChecks": 47
+        },
+        {
+          "engine": "firefox",
+          "version": "155.0",
+          "status": "passed",
+          "checks": 13,
+          "denseChecks": 47
+        },
+        {
+          "engine": "webkit",
+          "version": "26.6",
+          "status": "passed",
+          "checks": 13,
+          "denseChecks": 47
+        }
+      ],
+      "contextual-static": [
+        {
+          "engine": "chromium",
+          "version": "153.0.8010.12",
+          "checks": 8,
+          "cases": [
+            {
+              "id": "CTX-02",
+              "title": "Flex direction, writing context and parent prerequisites",
+              "status": "passed",
+              "assertions": 35
+            },
+            {
+              "id": "CTX-03",
+              "title": "Real pointer hover ownership and native keyboard focus",
+              "status": "passed",
+              "assertions": 6
+            },
+            {
+              "id": "CTX-04",
+              "title": "Keyboard ancestor state and AND media conditions",
+              "status": "passed",
+              "assertions": 5
+            },
+            {
+              "id": "CTX-05",
+              "title": "Isolated root language and theme context",
+              "status": "passed",
+              "assertions": 15
+            },
+            {
+              "id": "CTX-06",
+              "title": "Named, inclusive-range and exact viewport boundaries",
+              "status": "passed",
+              "assertions": 21
+            },
+            {
+              "id": "CTX-07",
+              "title": "Container content box, narrow constraints and automatic recovery",
+              "status": "passed",
+              "assertions": 5
+            },
+            {
+              "id": "CTX-08",
+              "title": "Duration, CSS keyframes, pause/replay and reduced motion",
+              "status": "passed",
+              "assertions": 21
+            },
+            {
+              "id": "I06-C",
+              "title": "Copied contextual usage works in independent consumer documents",
+              "status": "passed",
+              "assertions": 16
+            }
+          ]
+        },
+        {
+          "engine": "firefox",
+          "version": "155.0",
+          "checks": 8,
+          "cases": [
+            {
+              "id": "CTX-02",
+              "title": "Flex direction, writing context and parent prerequisites",
+              "status": "passed",
+              "assertions": 35
+            },
+            {
+              "id": "CTX-03",
+              "title": "Real pointer hover ownership and native keyboard focus",
+              "status": "passed",
+              "assertions": 6
+            },
+            {
+              "id": "CTX-04",
+              "title": "Keyboard ancestor state and AND media conditions",
+              "status": "passed",
+              "assertions": 5
+            },
+            {
+              "id": "CTX-05",
+              "title": "Isolated root language and theme context",
+              "status": "passed",
+              "assertions": 15
+            },
+            {
+              "id": "CTX-06",
+              "title": "Named, inclusive-range and exact viewport boundaries",
+              "status": "passed",
+              "assertions": 21
+            },
+            {
+              "id": "CTX-07",
+              "title": "Container content box, narrow constraints and automatic recovery",
+              "status": "passed",
+              "assertions": 5
+            },
+            {
+              "id": "CTX-08",
+              "title": "Duration, CSS keyframes, pause/replay and reduced motion",
+              "status": "passed",
+              "assertions": 20
+            },
+            {
+              "id": "I06-C",
+              "title": "Copied contextual usage works in independent consumer documents",
+              "status": "passed",
+              "assertions": 16
+            }
+          ]
+        },
+        {
+          "engine": "webkit",
+          "version": "26.6",
+          "checks": 8,
+          "cases": [
+            {
+              "id": "CTX-02",
+              "title": "Flex direction, writing context and parent prerequisites",
+              "status": "passed",
+              "assertions": 35
+            },
+            {
+              "id": "CTX-03",
+              "title": "Real pointer hover ownership and native keyboard focus",
+              "status": "passed",
+              "assertions": 6
+            },
+            {
+              "id": "CTX-04",
+              "title": "Keyboard ancestor state and AND media conditions",
+              "status": "passed",
+              "assertions": 5
+            },
+            {
+              "id": "CTX-05",
+              "title": "Isolated root language and theme context",
+              "status": "passed",
+              "assertions": 15
+            },
+            {
+              "id": "CTX-06",
+              "title": "Named, inclusive-range and exact viewport boundaries",
+              "status": "passed",
+              "assertions": 21
+            },
+            {
+              "id": "CTX-07",
+              "title": "Container content box, narrow constraints and automatic recovery",
+              "status": "passed",
+              "assertions": 5
+            },
+            {
+              "id": "CTX-08",
+              "title": "Duration, CSS keyframes, pause/replay and reduced motion",
+              "status": "passed",
+              "assertions": 21
+            },
+            {
+              "id": "I06-C",
+              "title": "Copied contextual usage works in independent consumer documents",
+              "status": "passed",
+              "assertions": 16
+            }
+          ]
+        }
+      ],
+      "sections-static": [
+        {
+          "name": "chromium",
+          "version": "153.0.8010.12",
+          "checks": 76
+        },
+        {
+          "name": "firefox",
+          "version": "155.0",
+          "checks": 76
+        },
+        {
+          "name": "webkit",
+          "version": "26.6",
+          "checks": 76
+        }
+      ]
+    }
+  },
+  "nativeZoom": {
+    "time": "2026-10-19T06:21:52.831Z",
+    "url": "http://localhost:3111/",
+    "passed": true,
+    "zoom": "native 200%",
+    "method": "Chrome native UI via CUA: Command+0 then five Command+= steps; AX confirmed Zoom: 200%. Restored Command+0; devicePixelRatio returned 2. No CSS zoom or device emulation.",
+    "pages": ["official-components--btn/loading", "official-components--btn/large", "official-components--btn/loading dark code", "standard-spacing--padding/logical RTL"],
+    "checks": [
+      {
+        "dpr": 4,
+        "height": 32,
+        "innerWidth": 822,
+        "name": "loading at native 200%",
+        "scrollWidth": 822,
+        "width": 117.359375
+      },
+      {
+        "busy": "false",
+        "name": "loading completion",
+        "status": "Changes saved.",
+        "width": 117.359375
+      },
+      {
+        "fontSize": "18px",
+        "height": 48,
+        "innerWidth": 822,
+        "name": "marketing large at 200%",
+        "scrollWidth": 822
+      },
+      {
+        "appearance": "dark",
+        "code": true,
+        "innerWidth": 822,
+        "name": "dark complete copyable code at 200%",
+        "scrollWidth": 822
+      },
+      {
+        "name": "RTL logical padding at native 200%",
+        "left": "0px",
+        "right": "16px",
+        "innerWidth": 822,
+        "scrollWidth": 822
+      },
+      {
+        "name": "native zoom restored",
+        "dpr": 2,
+        "innerWidth": 1644
+      },
+      {
+        "name": "Final runner revision: native 200% RTL recheck",
+        "dpr": 4,
+        "innerWidth": 822,
+        "scrollWidth": 822,
+        "paddingLeft": "0px",
+        "paddingRight": "16px",
+        "restoredDpr": 2
+      },
+      {
+        "name": "Final frozen source: dark complete loading code at native 200%",
+        "code": true,
+        "dpr": 4,
+        "innerWidth": 822,
+        "scrollWidth": 822,
+        "restoredDpr": 2
+      }
+    ],
+    "screenshots": ["native-200-loading.png", "native-200-dark-code.png", "native-200-rtl.png"],
+    "sourceHash": "fb53f4edcb6f8b8aae458daded68c977fbbc905ac0877c070e205e0956b57066"
+  },
+  "limits": [
+    "Firefox native buttons do not expose held-Space :active in this environment; the native probe and keyboard click checks pass, while pointer pressed colors and emitted selectors remain unconditional.",
+    "WebKit does not emulate forced-colors; system outline checked where supported.",
+    "Existing Firefox calculated steps clamping discrepancy remains reported separately; valid syntax unchanged.",
+    "Logical sheet motion retains horizontal LTR/RTL mapping; no new vertical-writing motion support claimed."
+  ],
+  "publication": false
+}

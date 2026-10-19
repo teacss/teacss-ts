@@ -61,11 +61,7 @@ describe("popover placement", () => {
 
 describe("physical sheet edges", () => {
   const physical = { s: "l", e: "r", u: "t", n: "b" } as const;
-  // The logical edges slide with an inline look that mirrors in RTL; in LTR it
-  // is the plain physical translate.
-  const ltrLook = { "look-offscreen-inline-end": "translate-x:100%", "look-offscreen-inline-start": "translate-x:-100%" } as const;
-  const expandLook = (token: string) => token.replace(/^look-offscreen-inline-(?:end|start)/u, (look) => ltrLook[look as keyof typeof ltrLook]);
-  const toPhysical = (token: string) => expandLook(token).replace(/^(i|border|p)-([sneu])([:-])/u, (_match, prefix: string, edge: keyof typeof physical, rest: string) => `${prefix}-${physical[edge]}${rest}`);
+  const toPhysical = (token: string) => token.replace(/^(i|border|p)-([sneu])([:-])/u, (_match, prefix: string, edge: keyof typeof physical, rest: string) => `${prefix}-${physical[edge]}${rest}`);
   const pairs = [
     ["sheet--top", "sheet--block-start"],
     ["sheet--right", "sheet--inline-end"],

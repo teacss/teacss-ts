@@ -43,7 +43,7 @@ function LiveModal() {
             </p>
           </div>
           <div className="modal-footer pos:static@!sm bg-color:neutral-100">
-            <button className={`${ACTION} border-color:neutral-500`} formNoValidate type="submit" value="cancel">
+            <button className={`${ACTION} btn--minimal`} formNoValidate type="submit" value="cancel">
               Cancel
             </button>
             <button className={`${ACTION} btn--failure`} type="submit" value="delete">
@@ -83,7 +83,7 @@ const rows = [
               </p>
             </div>
             <div className="modal-footer pos:static@!sm bg-color:neutral-100">
-              <button className={`${ACTION} border-color:neutral-500`} formNoValidate type="submit" value="cancel">
+              <button className={`${ACTION} btn--minimal`} formNoValidate type="submit" value="cancel">
                 Cancel
               </button>
               <button className={`${ACTION} btn--failure`} type="submit" value="delete">
@@ -101,11 +101,11 @@ const rows = [
       node: (
         <div className={`modal ${FLATTENED} ${SURFACE} max-w:[28rem]`}>
           <div className="modal-footer pos:static@!sm bg-color:neutral-100">
-            <button className={`${ACTION} border-color:neutral-500`} type="button">
+            <button className={`${ACTION} btn--minimal`} type="button">
               Cancel
             </button>
             <button className={`${ACTION} btn--primary`} type="button">
-              Confirm
+              Save changes
             </button>
           </div>
         </div>

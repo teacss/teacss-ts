@@ -50,16 +50,12 @@ html {
 }
 ```
 
-Geist Sans supports tabular digits but not a slashed-zero toggle. Geist Mono
-already has equal-width digits and a slashed zero.
+See [typography](design.md#typography) for figure features.
 
 ### Materials and root style
 
-The materials are `material-surface`, `material-sunken`, `material-tooltip`,
-`material-menu`, `material-dialog` and `material-fullscreen`. They supply role
-fills, a 1px border, radius and elevation. They set no text color or hover state.
-Components compose their material, so remove obsolete hand-written fill and
-border overrides unless they are intentional.
+Components now compose one of six [materials](presets.md#materials). Remove
+obsolete fill and border overrides; materials do not choose text or hover colors.
 
 Set `data-css-surface="hairline"` or `"layered"` on `<html>`. Missing, empty and
 unknown values use hairline; descendants cannot switch it. Use
@@ -67,16 +63,19 @@ unknown values use hairline; descendants cannot switch it. Use
 
 ### Buttons and motion
 
-Compose `btn` with `btn--primary`, `btn--outline`, `btn--neutral`, `btn--minimal`,
-or one of `btn--general`, `btn--success`, `btn--warning`, `btn--failure`.
-`btn--large` adds a 48px minimum height. Variants keep at least 4.5:1 text
-contrast in both modes with every built-in primary choice and default neutral
-and state palettes. Pressed feedback does not scale; hover transitions take 100ms.
+Use the eight [button variants](presets.md#button-variants) and their
+[context rules](design.md#buttons). Primary keeps 900/950 and neutral-100 text;
+all built-in palettes retain 4.5:1. State variants now press to 950 without
+hover. `btn--large` keeps its 48px target and 18px marketing label.
 
-Loading buttons wrap content in a plain `span` beside `btn-spinner`.
-`aria-busy="true"` hides the content with opacity and reveals the centred
-spinner without changing width. Supply the spinner glyph and disabled behavior.
-`look-faded-down` now moves 4px, and `modal--motion` takes 150ms.
+Loading keeps a plain label span. Set busy and block duplicates immediately;
+mount `btn-spinner` only after about 500ms if still pending. Busy without a
+spinner now leaves the label visible; existing busy+spinner markup still shows
+it immediately. Applications own settlement and unmount cleanup.
+
+`stat-value` is now 24px. `icon-crossfade` is opacity-only, 150ms; remove blur
+and scale poses. Sheets enter from 4px in 150ms. `look-faded-down` also moves
+4px; `modal--motion` takes 150ms. See [type allowances](design.md#typography).
 
 ## Easing validation corrections
 

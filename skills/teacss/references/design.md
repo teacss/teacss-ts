@@ -45,14 +45,35 @@ change data colors. Modes change values, never steps.
 | Mode and font | Global appearance and font | Same globals, no report override |
 | Signal and controls | Primary for action/selection; controls allowed | No primary, controls or compact |
 | Density and numbers | Official 32px table; compact controls optional; tabular/end-aligned numbers | Same table and units; no compact |
-| Charts and surface | Shared dictionary; neutral-150 page, neutral-100 panels | Direct name/value labels; one neutral-100 page, whitespace and neutral-500 section lines |
+| Charts and surface | Shared dictionary; page follows the root surface style, panels use `material-surface` | Direct name/value labels; one neutral-100 page, whitespace and neutral-500 section lines |
 
 Use `article-hans` for report paragraphs, keep tables outside prose, and use
 `heading-6x font-variant-numeric:tabular-nums` for KPIs. Report pages have no
 rounded shell, shadows or surface shortcuts; table/chart frames may use `rd:4x`.
 See the [report pattern](patterns.md#report).
 
+## Buttons
+
+Use one `primary` action per view. Ordinary groups use `outline` in hairline
+or `neutral` in layered surfaces, never both. Use `minimal` for Cancel/toolbars.
+State actions need nearby same-state text explaining the consequence: `failure`
+for destruction, `warning` to proceed despite a warning, `success` for approval,
+`general` for information. Keep one per group without primary, except an
+approve/reject pair. Use sentence-case verb-and-object labels and show why a
+disabled action is impossible. Follow the [loading lifecycle](presets.md#button-variants).
+
 ## Typography
+
+| Screen | Label | Prose | Heading |
+| --- | --- | --- | --- |
+| Application UI | 1x–3x | 1x–3x | 3x–6x |
+| Documentation and long-form reading | 1x–3x for controls | 2x–4x | 3x–7x |
+| Marketing | All | All | All |
+
+Mono headings belong to marketing. Prices and key figures use Sans with tabular
+digits; `stat-value` is 24px at a 16px root. `btn--large` has an 18px marketing
+label; application hit areas grow without exceeding label 3x.
+
 
 - Use the [density table](standard.md#density) for data-dense screens; otherwise
   prefer [Official typography roles](presets.md#typography) when their metrics fit.

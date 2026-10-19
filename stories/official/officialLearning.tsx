@@ -1,4 +1,4 @@
-import { type LearningArgs, type LearningDefinition, LearningSession, LearningWorkbench, learningStoryParameters, useLearning } from "@teacss/storybooks/learning";
+import { type LearningArgs, type LearningDefinition, type LearningScene, LearningSession, LearningWorkbench, learningStoryParameters, useLearning } from "@teacss/storybooks/learning";
 import { isValidElement, type ReactNode } from "react";
 import { Specimen, type SpecimenProps } from "../../packages-integrations/storybooks/src/Specimen";
 import { specimenCode } from "../../packages-integrations/storybooks/src/specimen-code";
@@ -49,7 +49,7 @@ function OfficialContent({ rows, keys, title }: { rows: VariantGridRow[]; keys: 
 }
 
 /** Explicit scene keys live in each story; rows and React nodes never become Args. */
-export function officialStory(id: string, rows: VariantGridRow[], keys: readonly (string | null)[], rules: Record<string, string>, title: string) {
+export function officialStory(id: string, rows: VariantGridRow[], keys: readonly (string | null)[], rules: Record<string, string>, title: string, overrides: Record<string, Partial<Pick<LearningScene, "code" | "tokens">>> = {}) {
   const specimens = rows.flatMap((row) => row.specimens);
   if (specimens.length !== keys.length) throw new Error(`Official scene manifest is stale: ${id}`);
   const scenes: LearningDefinition["scenes"] = {};
@@ -57,9 +57,10 @@ export function officialStory(id: string, rows: VariantGridRow[], keys: readonly
     const key = keys[index];
     if (key === null) return;
     const specimen = officialSpecimen(node);
-    const code = specimen?.code ? portableOfficialCode(specimenCode(specimen.children, { preserveLayout: true })) : undefined;
+    const override = key ? overrides[key] : undefined;
+    const code = override?.code ?? (specimen?.code ? portableOfficialCode(specimenCode(specimen.children, { preserveLayout: true })) : undefined);
     if (!specimen || !code || !key || scenes[key]) throw new Error(`Invalid Official scene ${id}/${key}`);
-    scenes[key] = { label: key.replaceAll("-", " "), note: specimen.caption ?? title, defaults: {}, render: () => specimen.children, tokens: () => [...new Set(officialTokens(specimen.children))], code: () => code };
+    scenes[key] = { label: key.replaceAll("-", " "), note: specimen.caption ?? title, defaults: {}, render: () => specimen.children, tokens: () => [...new Set(officialTokens(specimen.children))], code: typeof code === "function" ? code : () => code, ...override };
   });
   const defaultScene = Object.keys(scenes)[0];
   if (!defaultScene) return { parameters: { teacssLearning: { controls: false, code: false, interactions: false }, controls: { disable: true }, docs: { codePanel: false } }, render: () => <VariantGrid rows={rows} title={title} /> };

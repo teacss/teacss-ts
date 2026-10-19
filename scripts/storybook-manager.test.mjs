@@ -1,8 +1,24 @@
 import { describe, expect, it } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { categories } from "../stories/standard/_vocab/categories.ts";
 
 describe("Storybook manager config", () => {
+  it("delivers both bundled Geist subsets from base-relative manager URLs", async () => {
+    const { default: config } = await import("../.storybook/main.ts");
+    const head = await config.managerHead("");
+    const faces = [...head.matchAll(/@font-face\{font-family:"Geist (Sans|Mono)";src:url\("([^"]+)"\)[^}]+\}/g)];
+    expect(faces).toHaveLength(4);
+    for (const [, family, path] of faces) {
+      expect(["Sans", "Mono"]).toContain(family);
+      const url = new URL(path, "https://example.com/library/index.html");
+      expect(url.pathname.startsWith("/library/teacss-fonts/")).toBe(true);
+      const directory = config.staticDirs.find((entry) => typeof entry === "object" && entry.to === "/teacss-fonts");
+      const bytes = readFileSync(resolve(".storybook", directory.from, url.pathname.split("/").at(-1)));
+      expect(bytes.subarray(0, 4).toString()).toBe("wOF2");
+    }
+  });
+
   it("starts with every native root expanded", () => {
     const source = readFileSync(".storybook/manager.ts", "utf8");
 

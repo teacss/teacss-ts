@@ -56,6 +56,15 @@ const removed = new Set<string>([
   "text-label",
 ]);
 const changed = new Set<string>([
+  "icon-crossfade",
+  "sheet-motion",
+  "sheet--block-start",
+  "sheet--block-end",
+  "sheet--top",
+  "sheet--right",
+  "sheet--bottom",
+  "sheet--left",
+  "stat-value",
   // v08 §2.1: the focus proxy now draws look-ring, which adds outline-width:2.
   "dropzone",
   "swap",

@@ -5,6 +5,7 @@ Plans track execution and verification. Approved behavior belongs in
 
 | Plan | Status |
 | --- | --- |
+| [Standard design follow-through](standard-design-follow-through.md) | Done 2026-10-19; design gaps, docs and Skill synchronized. Three-browser dev/static acceptance and full verification: [evidence](standard-design-follow-through-evidence.json). Not published. |
 | [Geist alignment](geist-alignment.md) | Implementation complete 2026-10-19. [Final evidence](geist-alignment-evidence.json), [independent review](geist-alignment-review.md), [font measurements](geist-font-evidence.md) and [decision log](geist-alignment-decisions.tsv). T9b npm/Marketplace publication and downstream notifications remain outside this delivery. |
 | [Dense Storybook presentation](storybook-dense-presentation.md) | Delivered via [PR #852](https://github.com/teacss/teacss-ts/pull/852): dense chrome, real Inset context and keyboard repairs; 544 pages/764 scenes pass in development and static builds across three engines. Released in 0.8.0. |
 | [Data semantics across surfaces](data-semantics-across-surfaces.md) | Implemented from `20e75920`: T1–T7 and DS00a–DS06 pass, including bare verify/browser and development/static Storybook in three engines. Released in 0.8.0. Delivery checkpoints in the [decision log](data-semantics-decisions.tsv); retained reports in the [evidence archive](data-semantics-evidence.json). |

@@ -5,6 +5,7 @@ import { GLOBALS_UPDATED } from "storybook/internal/core-events";
 import { type API, addons, type HashEntry, types, useGlobals, useStorybookApi } from "storybook/manager-api";
 import { create, type ThemeVars } from "storybook/theming";
 import { version } from "../package.json";
+import { fontFamily } from "../packages-presets/preset-standard/src/themes/typography";
 
 type StorybookGlobals = {
   theme?: unknown;
@@ -62,11 +63,6 @@ const AppearanceToggle = () => {
   );
 };
 
-const fonts = {
-  base: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-  code: 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace',
-};
-
 // The manager has its own document; mirror TeaCSS's ink/gray palettes here.
 const managerThemes = {
   light: create({
@@ -81,8 +77,8 @@ const managerThemes = {
     appPreviewBg: "#fcfcfc",
     appBorderColor: "#d9d9d9",
     appBorderRadius: 4,
-    fontBase: fonts.base,
-    fontCode: fonts.code,
+    fontBase: fontFamily.sans,
+    fontCode: fontFamily.mono,
     textColor: "#202020",
     textInverseColor: "#fcfcfc",
     textMutedColor: "#646464",
@@ -111,8 +107,8 @@ const managerThemes = {
     appPreviewBg: "#111111",
     appBorderColor: "#3a3a3a",
     appBorderRadius: 4,
-    fontBase: fonts.base,
-    fontCode: fonts.code,
+    fontBase: fontFamily.sans,
+    fontCode: fontFamily.mono,
     textColor: "#eeeeee",
     textInverseColor: "#111111",
     textMutedColor: "#b4b4b4",

@@ -24,7 +24,7 @@ test("button variants own role colors and instant color-only press feedback", as
 test("loading keeps its content in flow and positions the spinner independently", async () => {
   const { css, matched } = await generator.generate("btn btn-spinner", { preflights: false });
   expect(matched).toEqual(new Set(["btn", "btn-spinner"]));
-  expect(css).toContain("[aria-busy=true]>:not(.btn-spinner)");
+  expect(css).toContain("[aria-busy=true]:has(>.btn-spinner)>:not(.btn-spinner)");
   expect(css).toContain("opacity:0");
   expect(css).toContain("position:absolute");
   expect(css).toContain("visibility:hidden");

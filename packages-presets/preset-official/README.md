@@ -196,18 +196,28 @@ with every built-in primary choice and default neutral and state palettes.
 | `btn--outline` | transparent | neutral-950 | neutral-600 | neutral-200 fill, neutral-700 border | neutral-300 fill |
 | `btn--neutral` | neutral-200 | neutral-950 | transparent | neutral-300 | neutral-400 |
 | `btn--minimal` | transparent | neutral-950 | transparent | neutral-200 | neutral-300 |
-| `btn--general`, `btn--success`, `btn--warning`, `btn--failure` | role-900 | neutral-100 | transparent | role-950 | inset-shadow:1x |
+| `btn--general`, `btn--success`, `btn--warning`, `btn--failure` | role-900 | neutral-100 | transparent | role-950 | role-950, inset-shadow:1x |
 
 Hover colors change over 100ms only on hover-capable devices. Pressed feedback
 applies immediately without scaling. Focus uses `look-ring` and `focused-900`.
-`btn--large` sets a 48px minimum height, 24px inline padding and `label-4x`.
+`btn--large` sets a 48px minimum height, 24px inline padding and `label-4x`
+for marketing. Application labels stay within 1x–3x; enlarge hit areas separately.
 Ordinary controls retain their small-screen 16px text.
 
-For loading, wrap all non-spinner content in a plain `span` and put a
-`btn-spinner` beside it. `aria-busy="true"` hides the content with opacity,
-so width stays fixed, and reveals the centred spinner. Supply its glyph and
-accessible busy text. `aria-busy` does not disable an action; use native
+Use one primary action per view. Ordinary actions use outline in hairline and
+neutral in layered surfaces; do not mix them in a group. Use minimal for Cancel.
+State actions require nearby text explaining the same state and consequence,
+without a primary beside them. Show why a disabled action is impossible.
+
+For loading, keep content in a plain `span`. Mark busy and block duplicate
+activation immediately, then mount a direct `btn-spinner` child after about
+500ms only if still pending. Busy without a spinner keeps the label visible;
+busy with a spinner hides it with opacity and reveals the centred spinner,
+preserving width. Applications own timing, completion/error feedback and cleanup.
+Supply an accessible status. `aria-busy` does not disable an action; use native
 `disabled` or implement `aria-disabled` behavior in the controller.
+
+The following markup shows the pending state after the delay:
 
 ```html
 <button class="btn btn--primary" aria-busy="true" disabled>
@@ -422,9 +432,9 @@ Keep a native `fieldset` and `legend`: group naming, disabled inheritance and fo
 behavior remain native. This is a visual reset, not a form-value reset; style the
 legend and spacing between controls separately.
 
-`icon-crossfade` supplies a non-shrinking, non-interactive icon layer with 300ms
-opacity/filter/scale transitions only under `motion-safe`. Consumers supply icon size,
-stacking and state values; gate scale poses with `@motion-safe` too. Put accessible
+`icon-crossfade` supplies a non-shrinking, non-interactive icon layer with a 150ms
+opacity-only transition under `motion-safe`. Consumers supply icon size,
+stacking and opacity values, without blur or scale. Put accessible
 names/state on the controlling button and hide decorative icon stacks from AT.
 It does not read copied/error/theme attributes or replace the existing `swap` API.
 
@@ -438,7 +448,8 @@ Runtime-mode consumers own dismissal and focus return; native mode uses the
 Popover API. The base `dropdown-panel` remains independent of both modes.
 
 `sheet-motion` is a standalone `[open]` transition fragment, already included by
-`sheet`. It does not impose display, placement, slide direction, focus or backdrop.
+`sheet`. The transition takes 150ms; direction modifiers add a 4px entry offset.
+It does not impose display, placement, slide direction, focus or backdrop.
 Use native dialog state; setting opacity does not make closed content inert.
 `sheet sheet--safe-area` opts into physical four-edge `max(2rem, env(...))`
 padding. It preserves logical placement and requires the base on the same element.

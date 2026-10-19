@@ -1,4 +1,27 @@
 export async function checkGeist(page, fixture, result, check) {
+  // Measure native keyboard styling independently of TeaCSS. Some platforms
+  // activate buttons on Space release without exposing a held-key :active state.
+  const native = await page.context().browser().newPage();
+  try {
+    await native.setContent('<!doctype html><button type="button">Native keyboard probe</button>');
+    const button = native.getByRole("button", { name: "Native keyboard probe" });
+    await button.evaluate((node) => {
+      node.dataset.clicks = "0";
+      node.addEventListener("click", () => {
+        node.dataset.clicks = String(Number(node.dataset.clicks) + 1);
+      });
+    });
+    await native.mouse.move(0, 0);
+    await button.focus();
+    await native.keyboard.down("Space");
+    const held = await button.evaluate((node) => ({ focused: document.activeElement === node, active: node.matches(":active"), hover: node.matches(":hover") }));
+    await native.keyboard.up("Space");
+    const clicks = await button.evaluate((node) => Number(node.dataset.clicks));
+    check("native keyboard probe receives focused non-hover Space activation exactly once", held.focused && !held.hover && clicks === 1, { ...held, clicks });
+    result.keyboardActivation = { nativeHeldSpaceActive: held.active, nativeSpaceClicks: clicks, officialChecks: 0, baselineStyleChecks: 0 };
+  } finally {
+    await native.close();
+  }
   const verifyContrast = (label, entry) => {
     result.geistContrast ??= { palettes: fixture.palettes.length, samples: 0, minimum: Number.POSITIVE_INFINITY, primaryMinimum: Number.POSITIVE_INFINITY };
     result.geistContrast.samples++;
@@ -11,6 +34,9 @@ export async function checkGeist(page, fixture, result, check) {
       const s = getComputedStyle(node);
       const r = node.getBoundingClientRect();
       return {
+        active: node.matches(":active"),
+        focused: document.activeElement === node,
+        hover: node.matches(":hover"),
         background: s.backgroundColor,
         color: s.color,
         border: s.borderTopColor,
@@ -22,6 +48,8 @@ export async function checkGeist(page, fixture, result, check) {
         fontSize: s.fontSize,
         lineHeight: s.lineHeight,
         fontWeight: s.fontWeight,
+        numeric: s.fontVariantNumeric,
+        transitionProperty: s.transitionProperty,
         padding: s.paddingInlineStart,
         scale: s.scale,
         transition: s.transitionDuration,
@@ -76,6 +104,14 @@ export async function checkGeist(page, fixture, result, check) {
   for (const route of fixture.routes) {
     await page.goto(new URL(route, fixture.url).href);
     await page.setViewportSize({ width: 900, height: 1100 });
+    await page.locator("#buttons").evaluate((root) => {
+      for (const node of root.children) {
+        node.dataset.clicks = "0";
+        node.addEventListener("click", () => {
+          node.dataset.clicks = String(Number(node.dataset.clicks) + 1);
+        });
+      }
+    });
     for (const mode of ["light", "dark"]) {
       for (const surface of ["hairline", "layered"]) {
         await page.evaluate(
@@ -124,6 +160,25 @@ export async function checkGeist(page, fixture, result, check) {
             const button = page.locator(`#btn-${variant}`);
             const normal = await read(`btn-${variant}`);
             check(`${variant} normal color step`, normal.background === (await roleColor(buttonSteps[variant][0])), normal);
+            await page.mouse.move(0, 0);
+            await button.focus();
+            const clicksBefore = await button.evaluate((node) => Number(node.dataset.clicks));
+            await page.keyboard.down("Space");
+            const keyboardActive = await read(`btn-${variant}`);
+            check(`${variant} keyboard press retains focus without hover`, keyboardActive.focused && !keyboardActive.hover, keyboardActive);
+            if (result.keyboardActivation.nativeHeldSpaceActive || keyboardActive.active) {
+              check(`${variant} keyboard press uses active step without hover`, keyboardActive.active && keyboardActive.background === (await roleColor(buttonSteps[variant][2])) && keyboardActive.transition === "0s", keyboardActive);
+            } else {
+              check(`${variant} keyboard press preserves baseline styling when native held-Space active is unavailable`, keyboardActive.background === normal.background && keyboardActive.color === normal.color && keyboardActive.shadow === normal.shadow && keyboardActive.transition === normal.transition, {
+                normal,
+                keyboardActive,
+              });
+              result.keyboardActivation.baselineStyleChecks++;
+            }
+            await page.keyboard.up("Space");
+            const clicksAfter = await button.evaluate((node) => Number(node.dataset.clicks));
+            check(`${variant} keyboard release activates exactly once`, clicksAfter - clicksBefore === 1, { clicksBefore, clicksAfter });
+            result.keyboardActivation.officialChecks++;
             await button.hover();
             await page.waitForFunction((id) => document.getElementById(id).getAnimations().length === 0, `btn-${variant}`);
             const hover = (await contrast()).find((entry) => entry.id === `btn-${variant}`);
@@ -145,8 +200,16 @@ export async function checkGeist(page, fixture, result, check) {
     for (const width of [375, 900]) {
       await page.setViewportSize({ width, height: 1100 });
       for (const id of ["btn-primary", "input", "select", "textarea"]) check(`${id} mobile text at ${width}`, (await read(id)).fontSize === (width < 768 ? "16px" : "14px"));
+      const stat = await read("stat");
+      check(`stat value stays at the 24px application heading size at ${width}`, stat.fontSize === "24px" && stat.lineHeight === "30px" && stat.numeric === "tabular-nums", stat);
       const large = await read("large");
       check("large geometry", large.height === 48 && large.fontSize === "18px" && large.padding === "24px", large);
+      const pendingBefore = await read("pending");
+      await page.locator("#pending").evaluate((node) => node.setAttribute("aria-busy", "true"));
+      const pendingAfter = await read("pending");
+      const pendingOpacity = await page.locator("#pending>span").evaluate((node) => getComputedStyle(node).opacity);
+      check("busy button without a spinner keeps its label and size", pendingOpacity === "1" && pendingBefore.width === pendingAfter.width && pendingBefore.height === pendingAfter.height, { pendingBefore, pendingAfter, pendingOpacity });
+      await page.locator("#pending").evaluate((node) => node.removeAttribute("aria-busy"));
       const before = await read("loading");
       await page.locator("#loading").evaluate((node) => node.setAttribute("aria-busy", "true"));
       const after = await read("loading");
@@ -212,6 +275,29 @@ export async function checkGeist(page, fixture, result, check) {
     }
     const motion = await page.evaluate(() => ({ translate: getComputedStyle(document.getElementById("fade")).translate, duration: getComputedStyle(document.getElementById("modal")).transitionDuration }));
     check("overlay entry uses 4px and 150ms", motion.translate === "0px 4px" && motion.duration.split(", ").every((value) => value === "0.15s"), motion);
+    for (const direction of ["ltr", "rtl"]) {
+      const sheets = await page.evaluate(async (direction) => {
+        const nodes = [...document.querySelectorAll('[id^="sheet-"]')];
+        const readSheet = (node) => {
+          const s = getComputedStyle(node);
+          return { id: node.id, translate: s.translate, opacity: s.opacity, duration: s.transitionDuration };
+        };
+        for (const node of nodes) {
+          node.dir = direction;
+          node.removeAttribute("open");
+        }
+        await Promise.all(nodes.flatMap((node) => node.getAnimations().map((animation) => animation.finished)));
+        const closed = nodes.map(readSheet);
+        for (const node of nodes) node.setAttribute("open", "");
+        await Promise.all(nodes.flatMap((node) => node.getAnimations().map((animation) => animation.finished)));
+        return { closed, open: nodes.map(readSheet) };
+      }, direction);
+      const offsets = { "block-start": "0px -4px", "block-end": "0px 4px", "inline-start": direction === "rtl" ? "4px" : "-4px", "inline-end": direction === "rtl" ? "-4px" : "4px", top: "0px -4px", bottom: "0px 4px", left: "-4px", right: "4px" };
+      for (const sheet of sheets.closed) check(`${direction} ${sheet.id} exits by 4px with opacity`, sheet.translate === offsets[sheet.id.slice(6)] && sheet.opacity === "0", sheet);
+      for (const sheet of sheets.open) check(`${direction} ${sheet.id} opens in place in 150ms`, sheet.translate === "0px" && sheet.opacity === "1" && sheet.duration.split(", ").every((value) => value === "0.15s"), sheet);
+    }
+    const crossfade = await read("crossfade");
+    check("icon crossfade animates only opacity in 150ms", crossfade.transitionProperty === "opacity" && crossfade.transition === "0.15s", crossfade);
     await page.locator("#atomic-button").hover();
     await page.mouse.down();
     const atomicButton = await read("atomic-button");
@@ -221,6 +307,7 @@ export async function checkGeist(page, fixture, result, check) {
     check("atomic typography overrides role geometry", override.fontSize === "20px" && override.fontWeight === "400" && override.lineHeight === "30px", override);
     await page.emulateMedia({ reducedMotion: "reduce" });
     check("reduced motion stops button transitions", (await read("btn-primary")).transition === "0s");
+    check("reduced motion stops icon crossfade", (await read("crossfade")).transition === "0s");
     await page.emulateMedia({ reducedMotion: "no-preference" });
     result.routes.push(`geist ${route}`);
   }

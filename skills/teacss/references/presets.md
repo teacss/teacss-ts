@@ -6,11 +6,9 @@ structural shortcuts described here.
 
 ## Structural shortcuts
 
-Official is an optional catalogue of structural shortcuts: component classes
-such as `btn`, `card` and `table`, layout commons such as `stack-row`, state
-looks and background patterns. A shortcut sets layout, sizing, geometry, type
-metrics, interaction mechanics and motion. Materials and button variants use
-role steps; physical palettes remain owned by the CSS entry and `<html>`.
+Official provides components (`btn`, `card`), layout (`stack-row`), state looks
+and patterns. Materials and button variants use role steps; the CSS entry and
+`<html>` own physical palettes.
 
 ```css
 @presets "standard,icons,official";
@@ -35,27 +33,19 @@ role steps; physical palettes remain owned by the CSS entry and `<html>`.
   `input opacity:100@disabled`. Some modifiers use a compound selector
   (`.card.card--side`); match it with an arbitrary condition:
   `card card--side flex-direction:column@[.card&]`.
-- Standard's preflight gives the `hidden` attribute `display:none!important`,
-  so it wins over ordinary display rules, including shortcuts; only another
-  important declaration competes. Remove `hidden` to restore the component's
-  state. A hidden `modal` or `sheet` stops its motion at once, and removing
-  `hidden` does not open a closed dialog or popover. `modal` and `sheet` hide
-  only a closed native `dialog`; a framework `div` overlay needs its own
-  visibility state.
-- Official is CSS only. It adds no ARIA roles, keyboard behavior, labels or
-  JavaScript, and no shared recipe: each framework writes its own recipes, DOM
-  and controllers over these class names. Keep native focus and disabled
-  semantics; a read-only control still submits its value.
+- Preflight gives `[hidden]` `display:none!important`; only another important
+  declaration competes. Hidden overlays stop motion immediately. Removing it
+  restores state but does not open closed dialogs or popovers. `modal` and
+  `sheet` hide closed native dialogs; framework overlays own visibility.
+- Official is CSS-only: frameworks own recipes, DOM, ARIA, labels and controllers.
+  Preserve native focus and disabled semantics; read-only controls still submit.
 
 ### Naming
 
 Classes follow `block`, `block-part`, `block--modifier`: `card`, `card-body`,
-`card--side`. Where a part must be a direct child of its block, the
-[required structure](#required-structure) table says so. A modifier always
-accompanies its base or part and uses whole words:
-`carousel--vertical`, `tooltip-content--inline-start`. Families are singular;
-collections end in `-group`: `avatar-group`, `stat-group`, `kbd-group`,
-`tab-group`, `step-group`.
+`card--side`. Follow [required structure](#required-structure) for direct children.
+Modifiers accompany their base and use whole words (`carousel--vertical`).
+Families are singular; collections end in `-group` (`avatar-group`, `tab-group`).
 
 Direction modifiers on Steps, Timeline and Toolbar change the root and its
 direct parts together and accept conditions: `step-group step-group--vertical@md`.
@@ -111,8 +101,8 @@ Use `bg-color:neutral-100 bg-color:neutral-150@surface-layered` on the page.
 | `material-dialog` | neutral-100 | transparent; neutral-500 in dark | 5x | 4x |
 | `material-fullscreen` | neutral-100 | transparent; neutral-500 in dark | 6x | 6x |
 
-All six keep a 1px border, including transparent borders, and a visible border
-in forced colors. Materials set no text color, padding, layout or hover state.
+All keep a 1px border, visible in forced colors, with no text color, padding,
+layout or hover state.
 Interactive cards can add `border-color:neutral-600@hover@hover-hover`.
 Cards, stat groups, timeline boxes, calendars, dropzones and alerts use surface;
 toolbars and code mockups use sunken. Dropdowns and popovers use menu, modals
@@ -127,11 +117,18 @@ Variants keep text contrast at least 4.5:1 in both modes, including hover and
 active, with every built-in primary choice and the default neutral and state palettes. Hover takes 100ms on hover-capable devices;
 pressed feedback applies immediately without scaling. Focus uses `look-ring` and
 `focused-900`. `btn--large` adds a 48px minimum height, 24px inline padding
-and `label-4x`.
+and `label-4x` for marketing. For application UI, keep label steps 1x–3x
+and enlarge the hit area separately. Follow the [button usage rules](design.md#buttons).
 
-For loading, wrap content in a plain `span` beside `btn-spinner`. Busy state
-hides content with opacity to preserve width and reveals the centred spinner.
-Supply its glyph, accessible busy text and disabled behavior.
+Keep loading labels in a plain `span`. Set busy and block duplicate
+activation immediately. Mount a direct `btn-spinner` child after about 500ms
+only if still pending. Busy without a spinner keeps the label visible; with
+one, opacity hides the label and reveals the centred spinner without changing
+width. Applications own timing, completion/error status and unmount cleanup.
+Supply the glyph and accessible status. `aria-disabled` preserves focus but
+requires an activation guard; native `disabled` blocks activation.
+
+Pending markup after the delay:
 
 ```html
 <button class="btn btn--primary" aria-busy="true" disabled>
@@ -280,7 +277,8 @@ Check contrast, clipping and forced colors for every custom control.
   The material supplies the background. In a sheet, a static footer clears those footer insets,
   margins and block-end padding at both widths.
 - `sheet` includes `sheet-motion`, a standalone fragment that adds only the
-  `[open]` transition. Use native dialog state; opacity does not hide accessible
+  150ms `[open]` transition. Direction modifiers enter from a 4px offset.
+  Use native dialog state; opacity does not hide accessible
   content. `sheet--safe-area` pads all four physical edges by at least 2rem.
   `sheet--top`, `--right`, `--bottom` and `--left` (0.6.9+) are physical and never
   mirror; `sheet--block-start` and the other logical sides follow text flow.
@@ -288,9 +286,9 @@ Check contrast, clipping and forced colors for every custom control.
   `collapse-motion` on a native `details` animates `::details-content` when the
   browser supports height interpolation and motion is not reduced; do not
   combine it with the grid-based `collapse` or with `collapse-folds`.
-- `icon-crossfade` transitions opacity, filter and scale over 300ms under
-  `@motion-safe`. Supply size, stacking, state and labels; hide the decorative
-  stack from assistive technology and gate scale poses with `@motion-safe` too.
+- `icon-crossfade` transitions only opacity over 150ms under `@motion-safe`.
+  Supply size, stacking, state and labels; hide the decorative stack from
+  assistive technology. Do not add blur or scale poses to the default swap.
 - Built-in durations: checkbox marks fade over 100ms with no delay; `swap` fades
   over 150ms, and `swap--rotate` or `swap--scale` move over 300ms; `filter`
   options fade over 150ms, skipped on keyboard focus. Reduced motion disables

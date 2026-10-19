@@ -181,9 +181,14 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
     const scenes = ["solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "press-color", "large", "loading"];
     for (const scene of scenes) {
       await workbench.getByRole("combobox", { name: "Scenario", exact: true }).selectOption(scene);
+      await poll(
+        () => workbench.getAttribute("data-learning-scene"),
+        (value) => value === scene,
+        `btn ${scene}: committed scenario`,
+      );
       const code = await workbench.locator('[aria-label="Code listing"]').textContent();
       check(`btn ${scene}: current consumption code`, code.trim().length > 5 && !/on\w+=\{(?:blockActivation|on\w+|closeDropdownOnEscape)\}/u.test(code));
-      if (scene === "disabled") check("Native disabled button cannot activate", await workbench.getByRole("button", { name: "Disabled", exact: true }).isDisabled());
+      if (scene === "disabled") check("Native disabled button cannot activate", await workbench.getByRole("button", { name: "Upload file", exact: true }).isDisabled());
       if (scene === "aria-disabled") {
         await page.evaluate(() => {
           window.__activation = [];
@@ -191,21 +196,53 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
             if (event.target instanceof Element && event.target.closest('[aria-disabled="true"]')) window.__activation.push(event.defaultPrevented);
           });
         });
-        const button = workbench.getByRole("button", { name: "Aria-disabled", exact: true });
+        const button = workbench.getByRole("button", { name: "Publish page", exact: true });
         await button.focus();
         await page.keyboard.press("Space");
         check("ARIA-disabled keyboard activation is prevented", (await page.evaluate(() => window.__activation)).includes(true));
       }
       const saveButtons = page.getByRole("button", { name: "Save changes", exact: true });
-      check(`btn ${scene}: only one ordinary Save changes specimen`, (await saveButtons.and(page.locator("button:not([aria-busy])")).count()) === 1);
-      check(`btn ${scene}: only one loading Save changes specimen`, (await saveButtons.and(page.locator('button[aria-busy="true"]')).count()) === 1);
+      check(`btn ${scene}: each Save changes specimen appears once`, (await saveButtons.count()) === 2);
       if (scene === "loading") {
         const loading = workbench.getByRole("button", { name: "Save changes", exact: true });
-        check(
-          "Loading content uses an ordinary span beside the hidden-accessibility spinner",
-          await loading.evaluate((node) => node.children.length === 2 && node.children[0].tagName === "SPAN" && !node.children[0].className && node.children[1].classList.contains("btn-spinner") && node.children[1].getAttribute("aria-hidden") === "true"),
-        );
+        check("Loading begins with an available labelled action", await loading.evaluate((node) => node.children.length === 1 && node.children[0].tagName === "SPAN" && !node.children[0].className && node.getAttribute("aria-busy") === "false"));
+        check("Loading code includes a complete component and its imports", code.includes('from "react"') && code.includes("export function ButtonLoading") && code.includes("export function SaveChanges"), code);
+        await workbench.getByRole("combobox", { name: "Simulated response" }).selectOption("fast");
+        await loading.click();
+        await workbench.getByRole("status").filter({ hasText: "Changes saved." }).waitFor();
+        check("Fast loading example completes without a spinner", (await loading.locator(".btn-spinner").count()) === 0);
       }
+    }
+  });
+
+  await run("Compact ordinary action follows the root surface style", async () => {
+    await open("official-components--btn", { scene: "compact" });
+    await page.mouse.move(0, 0);
+    const button = page.locator("[data-learning-workbench]").getByRole("button", { name: "Edit selection", exact: true });
+    const previous = await page.locator("html").getAttribute("data-css-surface");
+    try {
+      for (const surface of ["hairline", "layered"]) {
+        await page.evaluate((value) => document.documentElement.setAttribute("data-css-surface", value), surface);
+        const styles = await poll(
+          () =>
+            button.evaluate((node) => {
+              const css = getComputedStyle(node);
+              const probe = document.createElement("span");
+              probe.style.backgroundColor = "var(--color-neutral-200)";
+              probe.style.borderColor = "var(--color-neutral-600)";
+              document.body.append(probe);
+              const expected = getComputedStyle(probe);
+              const result = { background: css.backgroundColor, border: css.borderTopColor, height: node.getBoundingClientRect().height, neutralFill: expected.backgroundColor, neutralBorder: expected.borderTopColor };
+              probe.remove();
+              return result;
+            }),
+          (value) => (surface === "hairline" ? value.background === "rgba(0, 0, 0, 0)" && value.border === value.neutralBorder : value.background === value.neutralFill && value.border === "rgba(0, 0, 0, 0)"),
+          `compact ${surface} computed style`,
+        );
+        check(`Compact ${surface}: ordinary action uses the matching fill and boundary`, styles.height === 24, styles);
+      }
+    } finally {
+      await page.evaluate((value) => (value === null ? document.documentElement.removeAttribute("data-css-surface") : document.documentElement.setAttribute("data-css-surface", value)), previous);
     }
   });
 
@@ -320,16 +357,16 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
   await run("Independent copied-code consumer", async () => {
     const host = await context.newPage();
     await host.setContent(`<html><head><style>${consumer.css}</style></head><body><div id="app"></div><script type="module">${consumer.script.replaceAll("</script", "<\\/script")}</script></body></html>`);
-    await host.getByRole("button", { name: "Disabled", exact: true }).waitFor();
+    await host.getByRole("button", { name: "Upload file", exact: true }).waitFor();
     check("Independent consumer: exact copied code has no private callback", !/on\w+=\{(?:blockActivation|on\w+)\}/u.test(consumer.code));
-    check("Independent consumer: native disabled is effective", await host.getByRole("button", { name: "Disabled", exact: true }).isDisabled());
+    check("Independent consumer: native disabled is effective", await host.getByRole("button", { name: "Upload file", exact: true }).isDisabled());
     await host.evaluate(() => {
       window.__blocked = false;
       document.addEventListener("click", (event) => {
         if (event.target instanceof Element && event.target.closest('[aria-disabled="true"]')) window.__blocked = event.defaultPrevented;
       });
     });
-    await host.getByRole("button", { name: "Aria-disabled", exact: true }).focus();
+    await host.getByRole("button", { name: "Publish page", exact: true }).focus();
     await host.keyboard.press("Space");
     check("Independent consumer: copied ARIA-disabled handler blocks keyboard", await host.evaluate(() => window.__blocked));
     const styles = await host.locator('[role="img"]').evaluateAll((nodes) =>

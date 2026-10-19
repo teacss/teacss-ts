@@ -174,14 +174,21 @@ for (const engine of requestedEngines) {
       await page.goto(previewUrl("standard-spacing--inset"));
       const workbench = page.locator("[data-learning-workbench]");
       for (const width of [759, 760]) {
-        await workbench.evaluate((element, width) => {
-          element.style.width = `${width}px`;
-        }, width);
-        const bounds = await workbench.evaluate((element) => {
+        const bounds = await workbench.evaluate((element, width) => {
+          const style = getComputedStyle(element);
+          const inset = ["paddingLeft", "paddingRight", "borderLeftWidth", "borderRightWidth"].reduce((sum, property) => sum + Number.parseFloat(style[property]), 0);
+          element.style.width = `${width + (style.boxSizing === "border-box" ? inset : 0)}px`;
           const inspector = element.querySelector("[data-learning-inspector]");
           const output = element.querySelector("[data-learning-output]");
-          return { inspector: inspector.getBoundingClientRect().toJSON(), output: output.getBoundingClientRect().toJSON(), follows: Boolean(inspector.compareDocumentPosition(output) & Node.DOCUMENT_POSITION_FOLLOWING), controls: element.querySelectorAll('select[aria-label="Example value"]').length };
-        });
+          return {
+            contentWidth: element.getBoundingClientRect().width - inset,
+            inspector: inspector.getBoundingClientRect().toJSON(),
+            output: output.getBoundingClientRect().toJSON(),
+            follows: Boolean(inspector.compareDocumentPosition(output) & Node.DOCUMENT_POSITION_FOLLOWING),
+            controls: element.querySelectorAll('select[aria-label="Example value"]').length,
+          };
+        }, width);
+        assert.equal(bounds.contentWidth, width);
         assert.equal(bounds.controls, 1);
         assert.equal(bounds.follows, true);
         assert.equal(bounds.inspector.y === bounds.output.y, width >= 760);

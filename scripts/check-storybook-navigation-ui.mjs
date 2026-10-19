@@ -16,6 +16,21 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
     await page.goto(url.href);
     const frame = page.frameLocator("#storybook-preview-iframe");
     await frame.getByRole("combobox", { name: "Spacing value", exact: true }).waitFor();
+    const fonts = await page.evaluate(async () => {
+      const loaded = [];
+      for (const family of ["Geist Sans", "Geist Mono"]) {
+        for (const text of ["Hello 0123", "Ā"]) {
+          const faces = await document.fonts.load(`16px "${family}"`, text);
+          loaded.push({ family, text, loaded: faces.length > 0 && faces.every((face) => face.status === "loaded") });
+        }
+      }
+      return { loaded, sidebar: getComputedStyle(document.querySelector("#storybook-sidebar-region")).fontFamily };
+    });
+    assert.ok(
+      fonts.loaded.every((face) => face.loaded),
+      `Manager loads bundled Latin and Latin Extended faces: ${JSON.stringify(fonts.loaded)}`,
+    );
+    assert.match(fonts.sidebar, /^['"]?Geist Sans['"]?(?:,|$)/, "Manager navigation uses the preview's sans face");
     const roots = page.locator('[data-nodetype="root"]');
     assert.deepEqual(await roots.evaluateAll((xs) => xs.map((x) => x.id)), ["concepts", "standard", "official", "icons"]);
     assert.deepEqual(await roots.locator('button[data-action="collapse-root"]').evaluateAll((xs) => xs.map((x) => x.getAttribute("aria-expanded"))), ["true", "true", "true", "true"]);
@@ -41,6 +56,18 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
     await frame.getByRole("heading", { name: "padding", exact: true }).waitFor();
     await page.getByRole("button", { name: "Go to TeaCSS introduction", exact: true }).click();
     await frame.getByRole("heading", { name: "introduce", exact: true }).first().waitFor();
+    await frame.locator("html").evaluate((root) => root.setAttribute("data-css-primary", "blue"));
+    const breadcrumb = frame.getByRole("navigation", { name: "Breadcrumb", exact: true }).getByRole("link", { name: "Library", exact: true });
+    await breadcrumb.hover();
+    const hover = await breadcrumb.evaluate((element) => {
+      const probe = document.createElement("span");
+      probe.style.color = "var(--color-neutral-950)";
+      document.body.append(probe);
+      const neutral = getComputedStyle(probe).color;
+      probe.remove();
+      return { actual: getComputedStyle(element).color, neutral };
+    });
+    assert.equal(hover.actual, hover.neutral, "Ordinary navigation hover stays neutral with a colored primary palette");
     const errors = [];
     const preview = await context.newPage();
     preview.on("pageerror", (e) => errors.push(e.message));
@@ -58,7 +85,7 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
       engine,
       version: browser.version(),
       status: "passed",
-      checks: ["root order", "initial expansion", "collapse preference across globals", "panel preference across globals", "search keyboard selection", "back", "home", "theme resize"],
+      checks: ["bundled manager Geist sans/mono subsets", "neutral breadcrumb hover", "root order", "initial expansion", "collapse preference across globals", "panel preference across globals", "search keyboard selection", "back", "home", "theme resize"],
     });
     await context.close();
   } finally {

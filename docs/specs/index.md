@@ -10,6 +10,7 @@ covers the appearance attribute rename and ink/gray role defaults. Current usage
 
 | Spec | Status |
 | --- | --- |
+| [Standard design follow-through](standard-design-follow-through.md) | Done 2026-10-19; design gaps, docs and Skill synchronized. Three-browser dev/static acceptance and full verification: [evidence](../plans/standard-design-follow-through-evidence.json). Not published. |
 | [Geist alignment](geist-alignment.md) | Done 2026-10-19: radius, surface style, materials, 54 typography roles, bundled Geist fonts across six hosts, button variants, motion and `site-cross`. Three-browser and Storybook dev/static acceptance: [evidence](../plans/geist-alignment-evidence.json). External release remains separate in the [plan](../plans/geist-alignment.md). |
 
 ## 0.8.2 — released

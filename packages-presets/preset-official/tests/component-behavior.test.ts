@@ -256,21 +256,21 @@ describe("component selector behavior", () => {
 
   it("reverses inline-end sheet entry and exit in RTL without displacing the open sheet", async () => {
     expect(await declarations("sheet--inline-end", "--T-translate-x")).toEqual([
-      ".sheet--inline-end{--T-translate-x:100%}",
-      ".sheet--inline-end:where(:dir(rtl)){--T-translate-x:-100%}",
+      ".sheet--inline-end{--T-translate-x:calc(var(--spacing) * 1)}",
+      ".sheet--inline-end:where(:dir(rtl)){--T-translate-x:calc(var(--spacing) * -1)}",
       ".sheet--inline-end[open]{--T-translate-x:calc(var(--spacing) * 0)}",
-      "@starting-style .sheet--inline-end[open]{--T-translate-x:100%}",
-      "@starting-style .sheet--inline-end:where(:dir(rtl))[open]{--T-translate-x:-100%}",
+      "@starting-style .sheet--inline-end[open]{--T-translate-x:calc(var(--spacing) * 1)}",
+      "@starting-style .sheet--inline-end:where(:dir(rtl))[open]{--T-translate-x:calc(var(--spacing) * -1)}",
     ]);
   });
 
   it("reverses inline-start sheet entry and exit in RTL without displacing the open sheet", async () => {
     expect(await declarations("sheet--inline-start", "--T-translate-x")).toEqual([
-      ".sheet--inline-start{--T-translate-x:-100%}",
-      ".sheet--inline-start:where(:dir(rtl)){--T-translate-x:100%}",
+      ".sheet--inline-start{--T-translate-x:calc(var(--spacing) * -1)}",
+      ".sheet--inline-start:where(:dir(rtl)){--T-translate-x:calc(var(--spacing) * 1)}",
       ".sheet--inline-start[open]{--T-translate-x:calc(var(--spacing) * 0)}",
-      "@starting-style .sheet--inline-start[open]{--T-translate-x:-100%}",
-      "@starting-style .sheet--inline-start:where(:dir(rtl))[open]{--T-translate-x:100%}",
+      "@starting-style .sheet--inline-start[open]{--T-translate-x:calc(var(--spacing) * -1)}",
+      "@starting-style .sheet--inline-start:where(:dir(rtl))[open]{--T-translate-x:calc(var(--spacing) * 1)}",
     ]);
   });
 
@@ -294,4 +294,10 @@ describe("component selector behavior", () => {
     expect(await declarations("dropdown--top", "margin-top")).toEqual([".dropdown--top>.dropdown-content{margin-top:0}"]);
     expect(await declarations("dropdown--top", "margin-bottom")).toEqual([".dropdown--top>.dropdown-content{margin-bottom:calc(var(--spacing)*1)}"]);
   });
+});
+
+it("state buttons use the pressed role step with and without hover capability", async () => {
+  for (const role of ["general", "success", "warning", "failure"]) {
+    expect(await declarations(`btn--${role}`, "background-color")).toEqual([`.btn--${role}{background-color:var(--color-${role}-900)}`, `.btn--${role}:active{background-color:var(--color-${role}-950)}`, `@media (hover:hover) .btn--${role}:active,.btn--${role}:hover{background-color:var(--color-${role}-950)}`]);
+  }
 });

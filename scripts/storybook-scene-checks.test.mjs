@@ -91,6 +91,51 @@ for (const mode of ["missing", "duplicate", "noop", "args", "code", "css", "toke
   }, 15000);
 }
 
+for (const mode of ["generated-ids", "controlled-select", "both", "broken-reference", "miswired-reference", "reordered-references", "duplicate-id", "wrong-selection", "stale-selected-attribute", "static-id"]) {
+  it(`compares ${mode} preview semantics`, async () => {
+    await fixture(
+      "working",
+      async (page, fixtureRow) => {
+        const preview = '<button aria-describedby="_R_2_ _R_3_">Load</button><p id="_R_2_">Status</p><p id="_R_3_">Details</p><select aria-label="Speed"><option value="fast">Fast</option><option value="slow" selected="">Slow</option></select><span id="fixed-id">Fixed</span>';
+        const scene = { ...fixtureRow.scenes[0], expected: { ...fixtureRow.scenes[0].expected, preview } };
+        await page.evaluate(
+          ({ preview, mode }) => {
+            const example = document.querySelector("[data-learning-preview]");
+            example.querySelectorAll("[data-learning-target], [data-learning-observation]").forEach((node) => node.remove());
+            example.insertAdjacentHTML("beforeend", preview);
+            if (mode !== "controlled-select") {
+              example.querySelectorAll("[id]").forEach((node) => {
+                node.id = node.id.replace("_R_2_", "_r_u_").replace("_R_3_", "_r_v_");
+              });
+              example.querySelector("button").setAttribute("aria-describedby", "_r_u_ _r_v_");
+            }
+            if (mode !== "generated-ids") {
+              if (mode !== "stale-selected-attribute") example.querySelector("option[selected]").removeAttribute("selected");
+              example.querySelector("select").value = mode === "wrong-selection" || mode === "stale-selected-attribute" ? "fast" : "slow";
+            }
+            if (mode === "broken-reference") example.querySelector("button").setAttribute("aria-describedby", "_r_t_ _r_v_");
+            if (mode === "miswired-reference") example.querySelector("button").setAttribute("aria-describedby", "_r_v_ _r_v_");
+            if (mode === "reordered-references") example.querySelector("button").setAttribute("aria-describedby", "_r_v_ _r_u_");
+            if (mode === "duplicate-id") example.querySelectorAll("p")[1].id = "_r_u_";
+            if (mode === "static-id") example.querySelector("#fixed-id").id = "changed-id";
+          },
+          { preview, mode },
+        );
+        const result = await verifyLearningScenes(page, { ...fixtureRow, scenes: [scene] }, { timeout: 250 }).then(
+          (scenes) => ({ scenes }),
+          (error) => ({ error }),
+        );
+        if (["generated-ids", "controlled-select", "both"].includes(mode)) expect(result.scenes).toEqual(["one"]);
+        else {
+          expect(result.error).toBeInstanceOf(Error);
+          expect(result.error.actual.previewMismatch).not.toEqual(null);
+        }
+      },
+      true,
+    );
+  }, 15000);
+}
+
 for (const mode of ["working", "wrong-rule", "missing-class"]) {
   it(`checks ${mode} loaded icon evidence`, async () => {
     const page = await browser.newPage();

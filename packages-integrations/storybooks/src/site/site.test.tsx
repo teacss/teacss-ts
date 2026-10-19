@@ -103,6 +103,19 @@ describe("documentation site navigation", () => {
     expect(new URL(href ?? "", "https://example.com/library/").searchParams.get("globals")).toBe("theme:dark;primary:lime");
   });
 
+  it("uses hairline page and material reading cards, with a layered page opt-in", () => {
+    const html = renderStoryNode(
+      <SiteFrame id="concepts-syntax--syntax" title="concepts/syntax" name="syntax">
+        <h1>syntax</h1>
+      </SiteFrame>,
+    );
+    const shell = html.match(/<div class="([^"]*)" data-site-section="concepts"/)?.[1] ?? "";
+    expect(shell.split(" ")).toContain("bg-color:neutral-100");
+    expect(shell.split(" ")).toContain("bg-color:neutral-150@surface-layered");
+    expect(html.match(/class="[^"]*material-surface[^"]*"/g)).toHaveLength(2);
+    expect(html).not.toContain("primary-900@hover");
+  });
+
   it("passes unknown roots through without adding site chrome", () => {
     const html = renderStoryNode(
       <SiteFrame id="custom--example" title="custom/example" name="example">

@@ -2,12 +2,13 @@ import { describe, expect, it } from "bun:test";
 import { type LearningDefinition, learningCode, learningCss, normalizeLearningArgs } from "@teacss/storybooks/learning";
 import { renderStoryNode } from "@teacss/storybooks/testing";
 import { Glob } from "bun";
+import { Specimen } from "../../packages-integrations/storybooks/src/Specimen";
 import { Media } from "./commons/media.stories";
 import { Btn } from "./components/btn.stories";
 import { Dropdown } from "./components/dropdown.stories";
 import { Prose } from "./components/prose.stories";
 import { Range } from "./components/range.stories";
-import { portableOfficialCode } from "./officialLearning";
+import { officialStory, portableOfficialCode } from "./officialLearning";
 
 const pages = [...new Glob("{commons,components}/*.stories.tsx").scanSync({ cwd: import.meta.dir, absolute: true })].sort();
 
@@ -67,7 +68,7 @@ describe("Official in-page learning", () => {
     ]);
     const page = Btn.meta.input.render?.({ scene: "disabled" }, {} as never);
     const html = renderStoryNode(page);
-    expect(html.match(/>Disabled<\/button>/gu)).toHaveLength(1);
+    expect(html.match(/>Upload file<\/button>/gu)).toHaveLength(1);
     expect(html).toContain("Save changes");
     expect(html).toContain("This example is shown in Try it above.");
     expect(html).toContain('data-learning-workbench="official-components--btn"');
@@ -76,6 +77,39 @@ describe("Official in-page learning", () => {
     expect(disabledCode).toContain("event.preventDefault()");
     expect(disabledCode).not.toContain("blockActivation");
     expect(learningCode(definition, { scene: "labelled-icon" })).toContain('import { SettingsIcon } from "lucide-react"');
+  });
+
+  it("honors a complete scene source before rejecting a private component", () => {
+    function LocalExample() {
+      return <button type="button">Save draft</button>;
+    }
+    const source = 'export function LocalExample() { return <button type="button">Save draft</button>; }';
+    const story = officialStory(
+      "test--source",
+      [
+        {
+          label: "live",
+          specimens: [
+            <Specimen code={source}>
+              <LocalExample />
+            </Specimen>,
+          ],
+        },
+      ],
+      ["live"],
+      {},
+      "live",
+      { live: { code: () => source, tokens: () => [] } },
+    );
+    expect("learning" in story.parameters).toBe(true);
+    if ("learning" in story.parameters) expect(learningCode(story.parameters.learning, { scene: "live" })).toBe(source);
+  });
+
+  it("starts the loading example with an available action and no spinner", () => {
+    const definition = Btn.meta.input.parameters?.learning as LearningDefinition;
+    const html = renderStoryNode(definition.scenes.loading.render({}));
+    expect(html).not.toContain('aria-busy="true"');
+    expect(html).not.toContain('class="btn-spinner"');
   });
 
   it("does not advertise an unimportable private component as consumer code", () => {

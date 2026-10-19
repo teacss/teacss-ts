@@ -6,10 +6,12 @@ import { BUILTIN_ROLE_PALETTES } from "../../preset-standard/src/role-palettes";
 import { presetOfficial } from "../src";
 
 const materials = ["surface", "sunken", "tooltip", "menu", "dialog", "fullscreen"];
+const sheetSides = ["block-start", "block-end", "inline-start", "inline-end", "top", "bottom", "left", "right"];
 const variants = ["primary", "outline", "neutral", "minimal", "general", "success", "warning", "failure"];
 const markup = `
 <div id="materials">${materials.map((name) => `<div id="material-${name}" class="material-${name} p:4 m:4">${name}</div>`).join("")}</div>
 <div id="buttons">${variants.map((name) => `<button id="btn-${name}" class="btn btn--${name}" type="button"><span>${name}</span></button>`).join("")}</div>
+<button id="pending" class="btn btn--primary" type="button"><span>Save changes</span></button>
 <button id="loading" class="btn btn--primary" type="button"><span>Save changes</span><span class="btn-spinner" aria-hidden="true">◌</span></button>
 <button id="atomic-button" class="btn btn--outline bg-color:neutral-400@active" type="button">Override state</button>
 <button id="large" class="btn btn--primary btn--large" type="button">Large</button>
@@ -18,6 +20,8 @@ const markup = `
 <input id="input" class="input" aria-label="Input"><select id="select" class="select" aria-label="Select"><option>Option</option></select><textarea id="textarea" class="textarea" aria-label="Text"></textarea>
 <a id="brand" class="navbar-brand" href="#grid">Brand</a><a id="pagination" class="pagination-link" href="#grid">1</a>
 <div id="grid" class="site-grid grid-columns:2 grid-rows:2 w:80 h:40"><div id="grid-cell" class="site-cell">First</div><div class="site-cell">Second</div><div class="site-cell">Third</div><div class="site-cell">Fourth</div><span id="cross" class="site-cross i-t:50% i-s:50%" aria-hidden="true"></span></div>
+<div id="stat" class="stat-value">123,456</div><span id="crossfade" class="icon-crossfade" aria-hidden="true"></span>
+<div style="visibility:hidden;pointer-events:none">${sheetSides.map((side) => `<div id="sheet-${side}" class="sheet sheet--${side}">Sheet</div>`).join("")}</div>
 <div id="fade" class="look-faded-down"></div><dialog id="modal" class="modal modal--motion" open>Dialog</dialog>
 <div id="role" class="prose-3x-mono"><strong>Strong</strong></div><div id="override" class="heading-4x font-size:5x line-height:6x font-weight:4x">Override</div>
 `;
