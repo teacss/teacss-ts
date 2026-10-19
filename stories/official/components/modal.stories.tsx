@@ -30,7 +30,7 @@ function LiveModal() {
           <h2 className="modal-title" id="modal-demo-title">
             Delete workspace
           </h2>
-          <p className={`text-description ${tone.text}`}>This cannot be undone. Everything in the workspace goes with it.</p>
+          <p className={`prose-2x m:0 ${tone.text}`}>This cannot be undone. Everything in the workspace goes with it.</p>
         </div>
         <form method="dialog" className="stack-column gap:8">
           <div className="modal-body field">
@@ -38,7 +38,7 @@ function LiveModal() {
               Workspace name
             </label>
             <input aria-describedby="workspace-name-hint" className={`field-base ${tone.input}`} id="workspace-name" pattern="Teasim" required />
-            <p className={`m:0 text-caption ${tone.muted}`} id="workspace-name-hint">
+            <p className={`m:0 label-1x ${tone.muted}`} id="workspace-name-hint">
               Enter “Teasim” to confirm.
             </p>
           </div>
@@ -46,7 +46,7 @@ function LiveModal() {
             <button className={`${ACTION} border-color:neutral-500`} formNoValidate type="submit" value="cancel">
               Cancel
             </button>
-            <button className={`${ACTION} bg-color:failure-900 bg-color:failure-950@hover text-color:neutral-100 border-color:transparent`} type="submit" value="delete">
+            <button className={`${ACTION} btn--failure`} type="submit" value="delete">
               Delete workspace
             </button>
           </div>
@@ -70,7 +70,7 @@ const rows = [
         <div className={`modal ${FLATTENED} ${SURFACE} max-w:[28rem]`}>
           <div className="modal-header">
             <h2 className="modal-title">Delete workspace</h2>
-            <p className={`text-description ${tone.text}`}>This cannot be undone.</p>
+            <p className={`prose-2x m:0 ${tone.text}`}>This cannot be undone.</p>
           </div>
           <form method="dialog" className="stack-column gap:8">
             <div className="modal-body field">
@@ -78,7 +78,7 @@ const rows = [
                 Workspace name
               </label>
               <input aria-describedby="flattened-workspace-name-hint" className={`field-base ${tone.input}`} id="flattened-workspace-name" pattern="Teasim" required />
-              <p className={`m:0 text-caption ${tone.muted}`} id="flattened-workspace-name-hint">
+              <p className={`m:0 label-1x ${tone.muted}`} id="flattened-workspace-name-hint">
                 Enter “Teasim” to confirm.
               </p>
             </div>
@@ -86,7 +86,7 @@ const rows = [
               <button className={`${ACTION} border-color:neutral-500`} formNoValidate type="submit" value="cancel">
                 Cancel
               </button>
-              <button className={`${ACTION} bg-color:failure-900 bg-color:failure-950@hover text-color:neutral-100 border-color:transparent`} type="submit" value="delete">
+              <button className={`${ACTION} btn--failure`} type="submit" value="delete">
                 Delete workspace
               </button>
             </div>
@@ -104,7 +104,7 @@ const rows = [
             <button className={`${ACTION} border-color:neutral-500`} type="button">
               Cancel
             </button>
-            <button className={`${ACTION} bg-color:primary-800 text-color:primary-000 border-color:transparent`} type="button">
+            <button className={`${ACTION} btn--primary`} type="button">
               Confirm
             </button>
           </div>

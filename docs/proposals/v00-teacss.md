@@ -3,7 +3,8 @@
 This contract describes the verified repository implementation, pre-1.0.
 Published packages are **0.8.4**, including the v07–v12 changes below, from
 `a0d9783f` to npm and the VS Code Marketplace on 2026-10-15. 0.8.3 was skipped.
-Migration guidance is in the [0.8 upgrade guide](../guides/upgrading-to-0-8.md).
+The repository includes the 0.8.5 Geist alignment described below; package
+publication is a separate release step. Migration guidance is in the [0.8 upgrade guide](../guides/upgrading-to-0-8.md).
 
 TeaCSS generates CSS from a CSS entry and source tokens. `cn` and `recipe`
 compose class strings at runtime. This document records system boundaries and
@@ -248,10 +249,14 @@ and the private merge policy. Accepted prefixes/values are documented in the
   and ink's mode-flipping `100`. A family without `000` resolves to white; role
   variables carry the same fallback. `--spacing` defaults to `0.25rem` and
   `--scaling` no longer exists. Standard `sans`/`mono` add simplified Chinese
-  fallbacks after IBM Plex.
+  fallbacks after Geist.
 - Global spacing, radius, typography and shadow scales stay independent of palette
   selection. A scale's `DEFAULT` key uses its unsuffixed variable. Radius utilities
-  use `rd:*`.
+  use `rd:*`. Steps 7x/8x/9x are 1.5/2/3rem; steps 1x–6x are unchanged.
+- Standard bundles variable Geist Sans and Geist Mono Latin and Latin Extended
+  subsets with unicode ranges and swap display. Stack use emits its faces;
+  the default reset uses both stacks. Variable overrides retain the declarations.
+  Local fallback faces have measured metric overrides.
 - Shorthands precede their component overrides in generated CSS. Named shadows
   share global geometry while color components resolve on the styled element;
   explicit whole-property values replace the composed surface.
@@ -279,11 +284,12 @@ for property composition, reset and scale details.
 
 ### Official and Icons
 
-Official supplies structural shortcuts and prose rules, with **no theme tokens or
+Official supplies structural shortcuts and article rules, with **no theme tokens or
 semantic color aliases**. Components use Standard role steps directly. Applications
-own content, colors, accessibility, state and JavaScript behavior. Owned parts
+own content, physical palette choices, color overrides, accessibility, state
+and JavaScript behavior. Owned parts
 read their direct component; modifiers use descriptive `--` names and logical
-directions. Install the complete preset to retain prose rules.
+directions. Install the complete preset to retain article rules.
 
 Official filter uses `data-filter-mode`; `data-css-appearance` is reserved for Standard.
 Skeleton radius is independent of sibling position. Avatar image/fallback and
@@ -297,11 +303,11 @@ each component's required markup, modifiers and interaction limits.
 
 Astro and React reuse CSS through Official shortcuts and Standard utilities;
 each framework owns its recipes, variants, DOM, colors and controllers. TeaCSS
-provides no cross-framework recipe. The opt-in `focus-shadow` / `focus-shadow-flat`
+provides no cross-framework recipe. The opt-in `look-ring-shadow@focus-visible` / `look-ring-shadow-flat@focus-visible`
 modes use only own-element `:focus-visible`, preserve elevation and restore a
 system `Highlight` outline in forced colors. Their 2px rings and 1px/0px gaps are
 fixed geometry; spaced mode's white fallback requires an explicit matching gap
-color on nonwhite surfaces. `focus-shadow-within` applies the 1px-gap ring on
+color on nonwhite surfaces. `look-ring-shadow@focus-within` applies the 1px-gap ring on
 `:focus-within`, including pointer focus. Existing native focus defaults remain unchanged.
 Popover placement modifiers resolve `self-` position-area keywords against the
 popover's own direction and keep margin only on the placement axis, so start/end
@@ -312,12 +318,26 @@ mirror; the logical sheet sides follow writing direction.
 Use it on inner content with one padding owner; existing Popover/Dropdown
 visibility, positioning and runtime contracts remain independent.
 
-Official commons typography includes `text-1x…9x` and `heading-1x…9x`. Each sets
-font size, letter spacing and line height; numbered headings reuse the same size
-and tracking with distinct leading at steps 2–5. The 2/3 heading line heights
-derive from `--spacing` using factors 4.5/5.5; other values reference existing
-Standard scales. Conditions and explicit metric utilities compose normally.
-See the [numbered typography specification](../specs/official-typography-scales.md).
+Official has 54 typography roles: `label-Nx`, `prose-Nx`, `heading-Nx`, each
+with a `-mono` variant for N = 1…9. Labels and prose use weight 400 with strong
+600; headings use 600 with strong 700. Mono sizes match Sans. Roles have no
+implicit breakpoints; controls retain their small-screen 16px text. `article`,
+`article-hans` and `article-hant` style long-form descendants.
+
+Six `material-*` classes cover surface, sunken, tooltip, menu, dialog and
+fullscreen treatments. They use role steps, a 1px border, and distinct radius
+and elevation. They set no text color or hover state. Components compose the
+matching material. Official never chooses a physical palette.
+
+Buttons compose one of `btn--primary`, `btn--outline`, `btn--neutral`,
+`btn--minimal`, `btn--general`, `btn--success`, `btn--warning` or `btn--failure`.
+`btn--large` sets a 48px minimum height. Text contrast is at least 4.5:1 in both modes
+with every built-in primary choice and default neutral and state palettes. Hover changes over 100ms; pressed feedback applies
+immediately without scaling. Loading buttons wrap content in a plain span
+beside `btn-spinner`; busy state preserves width. `site-cross` is a decorative
+9px cross that inherits its parent grid's border color.
+
+See the [Official reference](../../packages-presets/preset-official/README.md).
 
 Official includes twelve opt-in `bg-pattern-*` shortcuts, published in 0.6.7.
 They set transparent background images and, where needed, fixed pixel sizes;
@@ -335,6 +355,14 @@ other collections require programmatic configuration. Kebab-case and correspondi
 camelCase icon names resolve. See [Icons](../../packages-presets/preset-icons/README.md).
 
 ## DOM context
+
+### Surface style
+
+`data-css-surface` on `<html>` selects `hairline` or `layered`. Missing, empty
+and unknown values use hairline; descendant attributes have no effect.
+`@surface-hairline` and `@surface-layered` are independent of appearance.
+Hairline pages use neutral-100 and bordered panels; layered pages use
+neutral-150 with neutral-100 panels. Applications set the page background.
 
 ### Seven color roles
 
@@ -361,7 +389,8 @@ tertiary text and icons, 900/950 text. Signal roles appear only in fixed forms:
 
 | Role | Form | Steps |
 | --- | --- | --- |
-| primary | Brand face (one primary button per view) | `800` + `000` text, `850` hovered |
+| primary | Brand face for graphics | `800` + `000` text, `850` hovered |
+| primary | Main action | `btn--primary`, using `900` + `neutral-100` text and `950` feedback |
 | primary | Value: link, icon, indicator, checked fill, progress | `900`, marks `neutral-100` |
 | primary | Selection: row, chip, current page | `200`, `300` hovered, text `950` |
 | focused | Focus ring | `900` |
@@ -410,7 +439,7 @@ chart-variable group is added.
 Reports follow global mode and fonts: one neutral-100 surface, max-w:5c, p:6 and
 gap:6; section dividers use neutral-500. They contain no primary, controls,
 compact, local mode overrides, surface presets or shadows. Long text uses
-prose-hans; tables remain outside prose with numeric alignment and tabular nums.
+article-hans; tables remain outside prose with numeric alignment and tabular nums.
 KPI uses heading-6x; chart series carry names and values directly. The shared
 Storybook density/report sample follows these [usage rules](../specs/data-semantics-across-surfaces.md).
 
@@ -502,7 +531,7 @@ These relation markers do not select colors or the global scheme.
 
 Import `cn`, `recipe`, `omitAttributes`, and their types directly from
 `@teacss/classes`. `teacss` does not re-export them. The runtime has fixed
-Standard + Icons semantics and one keyword group for Official's eighteen numbered
+Standard + Icons semantics and one keyword group for Official's 54 numbered
 typography names; no external merger, conflict tables or injected recipe merger
 are supported. It composes strings without generating CSS or validating values.
 
@@ -513,8 +542,8 @@ cn("p:2", "p-x:4!");                   // "p:2 p-x:4!"
 cn("p:4", "p:invalid");                 // "p:invalid"
 cn("icon:bad icon:other icon:bad");     // "icon:bad"
 cn("p:1@lang-zh-CN", "p:2@lang-zh-cn"); // "p:2@lang-zh-cn"
-cn("text-3x", "heading-5x");           // "heading-5x"
-cn("text-3x!", "heading-5x");          // "text-3x!"
+cn("label-3x", "heading-5x");           // "heading-5x"
+cn("label-3x!", "heading-5x");          // "label-3x!"
 ```
 
 - Only identical ordered conditions compete; language-tag payloads alone ignore
@@ -527,9 +556,9 @@ cn("text-3x!", "heading-5x");          // "text-3x!"
   pairs; a later single-axis token after a place token is kept.
 - `animation-composition:` is independent of `animation:` and survives either
   argument order, including important animation declarations.
-- The exact bare names `text-1x…9x` and `heading-1x…9x` share one fixed keyword
+- The exact bare names `label-Nx`, `prose-Nx` and `heading-Nx` (N = 1…9), including `-mono`, share one fixed keyword
   group in `cn` and recipes, independently of enabled presets. Identical ordered
-  conditions compete across both families: important wins over ordinary in
+  conditions compete across all three families: important wins over ordinary in
   either order, otherwise the last token wins. Atomic `font-size:`,
   `letter-spacing:` and `line-height:` remain independent and are retained in
   either order, even when all three accompany a numbered token.

@@ -3,7 +3,7 @@
 // both appearances (docs/specs/official-dense-table-form.md §3).
 import { browserStyles } from "./browser-styles";
 
-const surfaces = ["surface-popup", "surface-overlay", "dropdown-panel", "popover-content", "modal"];
+const surfaces = ["material-menu", "material-dialog", "dropdown-panel", "popover-content", "modal"];
 const markup = surfaces.map((name) => `<div class="bg-color:neutral-150 p:16 w:[22rem]"><div data-surface="${name}" class="${name} pos:static d:block m:0 w:[12rem] h:16 max-w:none max-h:none bg-color:neutral-100 border-color:neutral-500"></div></div>`).join("\n");
 
 const pages = await browserStyles(markup);

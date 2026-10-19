@@ -1,4 +1,4 @@
-import { controlBlock, controlInline, controlSize, controlText, nativeControlDisabled } from "../commons/control";
+import { controlBlock, controlInline, controlSize, nativeControlDisabled, responsiveControlText } from "../commons/control";
 import type { CustomShortcut } from "../types";
 
 export const tabsShortcuts: CustomShortcut[] = [
@@ -10,7 +10,7 @@ export const tabsShortcuts: CustomShortcut[] = [
     [
       "control-icon",
       ...nativeControlDisabled,
-      ...controlText,
+      ...responsiveControlText,
       "font-weight:5x",
       "center-flex-inline",
       "pos:relative",

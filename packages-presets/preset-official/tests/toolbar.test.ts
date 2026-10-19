@@ -6,7 +6,7 @@ import { presetOfficial } from "../src";
 
 const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>, presetOfficial()] });
 
-test("toolbar confines horizontal overflow and leaves palette and focus to consumers", async () => {
+test("toolbar confines horizontal overflow on its sunken surface and leaves focus to consumers", async () => {
   const { css, matched } = await generator.generate("toolbar", { preflights: false });
   expect(matched.has("toolbar")).toEqual(true);
   expect(css.includes("display:flex")).toEqual(true);
@@ -14,8 +14,8 @@ test("toolbar confines horizontal overflow and leaves palette and focus to consu
   expect(css.includes("min-inline-size:calc(var(--spacing) * 0)")).toEqual(true);
   expect(css.includes("overflow-x:auto")).toEqual(true);
   expect(css.includes("scroll-padding:calc(var(--spacing) * 1)")).toEqual(true);
-  expect(css.includes("border-color:")).toEqual(false);
-  expect(css.includes("background-color:")).toEqual(false);
+  expect(css).toContain("border-color:transparent");
+  expect(css).toContain("background-color:var(--color-neutral-150)");
   expect(css.includes("outline:none")).toEqual(false);
 });
 

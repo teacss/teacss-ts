@@ -38,16 +38,16 @@ describe("Commons output", () => {
     expect(declarations(css, ".center-flex-inline", "display")).toEqual(["inline-flex"]);
   });
 
-  it("keeps surface structure free of palette choices", async () => {
+  it("composes role surfaces without setting foreground ink", async () => {
     const generator = await generatorPromise;
-    const { css } = await generator.generate("surface-card surface-panel surface-popup surface-overlay", { preflights: false });
-    for (const name of ["surface-card", "surface-panel", "surface-popup", "surface-overlay"]) {
+    const { css } = await generator.generate("material-surface material-surface material-menu material-dialog", { preflights: false });
+    for (const name of ["material-surface", "material-surface", "material-menu", "material-dialog"]) {
       expect(declarations(css, `.${name}`, "border-width")).toEqual(["1px"]);
-      expect(declarations(css, `.${name}`, "background-color")).toEqual([]);
+      expect(declarations(css, `.${name}`, "background-color")).toEqual(["var(--color-neutral-100)"]);
       expect(declarations(css, `.${name}`, "color")).toEqual([]);
     }
-    expect(declarations(css, ".surface-popup", "box-shadow").length).toBeGreaterThan(0);
-    expect(declarations(css, ".surface-overlay", "box-shadow").length).toBeGreaterThan(0);
+    expect(declarations(css, ".material-menu", "box-shadow").length).toBeGreaterThan(0);
+    expect(declarations(css, ".material-dialog", "box-shadow").length).toBeGreaterThan(0);
   });
   it("gives a skeleton one radius regardless of its sibling position", async () => {
     const generator = await generatorPromise;

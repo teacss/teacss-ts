@@ -5,8 +5,10 @@
   "font-size:3x": "/* layer: utilities */\n.font-size\\:3x{font-size:var(--font-size-3x);}",
   "font-weight:5x": "/* layer: utilities */\n.font-weight\\:5x{font-weight:var(--font-weight-5x);}",
   "h:6": "/* layer: utilities */\n.h\\:6{height:calc(var(--spacing) * 6);}",
+  "m:0": "/* layer: utilities */\n.m\\:0{margin:0;}",
   "max-w:[26rem]": "/* layer: utilities */\n.max-w\\:\\[26rem\\]{max-width:26rem;}",
   "p:3": "/* layer: utilities */\n.p\\:3{padding:calc(var(--spacing) * 3);}",
+  "prose-2x": "/* layer: shortcuts */\n.prose-2x{font-size:var(--font-size-2x);font-weight:var(--font-weight-4x);}\n:where(.prose-2x) strong{font-weight:var(--font-weight-6x);}\n.prose-2x{line-height:1.375rem;letter-spacing:var(--letter-spacing-2x);}",
   "rd:4x": "/* layer: utilities */\n.rd\\:4x{border-radius:var(--radius-4x);}",
   "swap": "/* layer: shortcuts */\n:where(.swap) > input{padding:0;margin:0;width:calc(var(--spacing) * 0);height:calc(var(--spacing) * 0);}\n.swap{display:inline-grid;position:relative;flex-shrink:0;}\n:where(.swap) > *{grid-column-start:1;grid-row-start:1;}\n.swap{place-content:center;vertical-align:middle;}\n:where(.swap) > input{border-width:0px;}\n.swap:has(>:is(input,textarea,select):focus-visible){outline-style:auto;outline-width:2px;outline-offset:2px;}\n:where(.swap) > *{transition-property:opacity,rotate,scale;transition-duration:150ms;transition-timing-function:cubic-bezier(0.2,0,0,1);}\n:where(.swap) > input{appearance:none;}\n.swap{cursor:pointer;--teacss-official-swap-on-rotate:initial;--teacss-official-swap-off-rotate:initial;--teacss-official-swap-on-scale:initial;--teacss-official-swap-off-scale:initial;}\n@media (prefers-reduced-motion: reduce){\n:where(.swap) > *{transition:none;}\n}",
   "swap--rotate": "/* layer: shortcuts */\n@media (prefers-reduced-motion: no-preference){\n:where(.swap--rotate)>.swap-on{rotate:var(--teacss-official-swap-on-rotate,45deg);}\n:where(.swap--rotate)>.swap-off{rotate:var(--teacss-official-swap-off-rotate,none);}\n.swap--rotate>input:is(:checked,:indeterminate)~.swap-on{rotate:0deg;}\n.swap--rotate>input:is(:checked,:indeterminate)~.swap-off{rotate:-45deg;}\n.swap--rotate> *{transition-duration:300ms;}\n}",
@@ -14,6 +16,5 @@
   "swap-off": "/* layer: shortcuts */\n.swap-off{opacity:100%;}\n.swap>input:checked ~ .swap-off,\n.swap>input:indeterminate ~ .swap-off{opacity:0%;}\n.swap-off{pointer-events:none;}\n.swap>input:checked ~ .swap-off,\n.swap>input:indeterminate ~ .swap-off{user-select:none;}",
   "swap-on": "/* layer: shortcuts */\n.swap-on{opacity:0%;}\n.swap>input:checked ~ .swap-on{opacity:100%;}\n.swap>input:indeterminate ~ .swap-on{opacity:0%;}\n.swap-on{pointer-events:none;user-select:none;}\n.swap>input:checked ~ .swap-on{user-select:auto;}\n.swap>input:indeterminate ~ .swap-on{user-select:none;}",
   "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",
-  "text-description": "/* layer: shortcuts */\n.text-description{margin:0;font-size:var(--font-size-3x);line-height:var(--line-height-4x);}\n@media (min-width: 768px){\n.text-description{font-size:var(--font-size-2x);line-height:var(--line-height-3x);}\n}",
   "w:6": "/* layer: utilities */\n.w\\:6{width:calc(var(--spacing) * 6);}"
 }

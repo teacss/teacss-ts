@@ -4,8 +4,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-toolbar.json";
 
-const SURFACE = "border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
-const CONTROL = `btn ${SURFACE} bg-color:neutral-150@aria-pressed decoration-line:underline@aria-pressed p-x:1@max-sm`;
+const CONTROL = `btn btn--outline bg-color:neutral-150@aria-pressed decoration-line:underline@aria-pressed p-x:1@max-sm`;
 
 function Formatting({ title, vertical = false, rtl = false, narrow = false }: { title: string; vertical?: boolean; rtl?: boolean; narrow?: boolean }) {
   const [bold, setBold] = useState(false);
@@ -15,7 +14,7 @@ function Formatting({ title, vertical = false, rtl = false, narrow = false }: { 
   return (
     <fieldset className={`m:0 p:0 border-width:0 min-inline-size:0 max-w:100% ${narrow ? "w:[14rem]" : "w:[24rem]"}`} dir={rtl ? "rtl" : "ltr"} lang={rtl ? "ar" : "en"}>
       <legend className="sr-only">{title}</legend>
-      <div className={`toolbar ${vertical ? "toolbar--vertical" : ""} ${SURFACE}`} onFocusCapture={(event) => event.target.scrollIntoView({ block: "nearest", inline: "nearest" })}>
+      <div className={`toolbar ${vertical ? "toolbar--vertical" : ""} text-color:neutral-950`} onFocusCapture={(event) => event.target.scrollIntoView({ block: "nearest", inline: "nearest" })}>
         <div className={`toolbar-group ${vertical ? "flex-wrap:wrap" : ""}`}>
           <button aria-pressed={bold} className={CONTROL} onClick={() => setBold(!bold)} type="button">
             {rtl ? "عريض" : "Bold"}
@@ -63,10 +62,10 @@ const rows = [
     {
       caption: "toolbar-separator — Only the directly owning toolbar selects the rule axis; a nested horizontal toolbar keeps its vertical rule.",
       node: (
-        <div className={`toolbar toolbar--vertical max-w:100% ${SURFACE}`}>
+        <div className={`toolbar toolbar--vertical max-w:100% text-color:neutral-950`}>
           <Formatting title="Nested formatting" />
           <span aria-hidden="true" className="toolbar-separator border-color:neutral-500" />
-          <p className="m:0 p:2 text-caption">Outer vertical container</p>
+          <p className="m:0 p:2 label-1x">Outer vertical container</p>
         </div>
       ),
     },

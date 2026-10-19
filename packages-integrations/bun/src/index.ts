@@ -1,13 +1,14 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { existsSync, type Stats, watch as watchFileSystem } from "node:fs";
-import { readFile, stat } from "node:fs/promises";
-import { dirname, isAbsolute, resolve } from "node:path";
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { dirname, isAbsolute, join, resolve } from "node:path";
 import process from "node:process";
 import { entryDiscoveryFiles } from "@teacss/config";
 import { createSourceDeclarationCheck, planSourceWatches, probeSourceDeclarations, type SourceDeclarationProbe, SourceWatchRegistry, type SourceWatchTarget, scanSourceFiles, sourceDeclarationStateOf, sourceDeclarationWatchTargets, sourceWatchTargets } from "@teacss/config/internal/source-scan";
 import type { UserConfig, UserConfigDefaults } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
 import { applyTransformerPipeline, createContext, defaultFilesystemGlobs } from "@teacss/runtime";
+import { type BundledAsset, bundledAssetName, rewriteBundledAssets } from "@teacss/runtime/internal/bundled-assets";
 import { DEFAULT_SOURCE_IGNORE, generateSources, readSourceFile } from "@teacss/runtime/source-generation";
 import type { BuildConfig, BuildOutput, BunPlugin } from "bun";
 import { buildConfigForWatch } from "./watch-runtime";
@@ -54,6 +55,38 @@ export function pluginTeacss(configOrPath?: UserConfig<object> | string, default
       const pendingLoads = new Set<Promise<unknown>>();
       const transformedModules = new Set<string>();
       let initialBuild = true;
+      const fonts = new Map<string, BundledAsset>();
+      async function externalizeFonts(css: string): Promise<string> {
+        if (!build.config.outdir) return css;
+        return (
+          await rewriteBundledAssets(css, (asset) => {
+            fonts.set(asset.digest, asset);
+            return `./teacss-fonts/${bundledAssetName(asset)}`;
+          })
+        ).toString();
+      }
+      if (build.config.outdir) {
+        build.onResolve({ filter: /^\.\/teacss-fonts\/teacss-[a-f0-9]{64}\.woff2$/ }, (args) => {
+          const name = args.path.slice("./teacss-fonts/".length);
+          if ([...fonts.values()].some((asset) => bundledAssetName(asset) === name)) return { path: args.path, external: true };
+        });
+        // Bun inlines CSS font imports, including file-loader results. Keep
+        // its native hashes and references by externalizing before compilation.
+        build.onEnd(async (result) => {
+          if (!result.success) return;
+          for (const output of result.outputs) {
+            if (!output.path.endsWith(".css")) continue;
+            const css = await output.text();
+            const directory = join(dirname(output.path), "teacss-fonts");
+            for (const asset of fonts.values()) {
+              const name = bundledAssetName(asset);
+              if (!css.includes(`teacss-fonts/${name}`)) continue;
+              await mkdir(directory, { recursive: true });
+              await writeFile(join(directory, name), asset.bytes);
+            }
+          }
+        });
+      }
 
       function scanRoot(): string {
         const entry = ctx.getConfigFileList()[0];
@@ -77,6 +110,7 @@ export function pluginTeacss(configOrPath?: UserConfig<object> | string, default
         }
 
         await Promise.allSettled(pendingLoads);
+        fonts.clear();
         for (const id of transformedModules) await ctx.extract("", id);
         transformedModules.clear();
         await ctx.reloadConfig();
@@ -91,7 +125,7 @@ export function pluginTeacss(configOrPath?: UserConfig<object> | string, default
           const files = await scanSourceFiles(globs, { cwd: scanRoot(), ignore, expandDirectories: true });
           const sources = files.map(readSourceFile);
           const { css } = await generateSources(ctx.generator, files, sources, { minify: false });
-          return { contents: css, loader: "css" as const };
+          return { contents: await externalizeFonts(css), loader: "css" as const };
         }),
       );
 
@@ -101,7 +135,7 @@ export function pluginTeacss(configOrPath?: UserConfig<object> | string, default
           const code = await readFile(args.path, "utf8");
           transformedModules.add(args.path);
           const transformed = await applyTransformerPipeline(ctx, code, args.path);
-          return { contents: transformed?.code ?? code, loader: "css" as const };
+          return { contents: await externalizeFonts(transformed?.code ?? code), loader: "css" as const };
         }),
       );
     },

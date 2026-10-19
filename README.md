@@ -78,7 +78,8 @@ The recommended starting set includes all three. Remove any the project does not
 ```
 
 Official does not enable Standard automatically.
-Official adds structural components; Standard supplies the seven role palettes
+Official adds structural components, materials, typography roles and button variants.
+Materials and variants use role steps; Standard supplies the seven role palettes
 and non-color scales. See [Presets](skills/teacss/references/presets.md)
 for components, imports, and options.
 
@@ -107,6 +108,11 @@ action or judgement and visible words. Share meanings, numbers and series order
 across workbench, analysis and report; report follows the same mode/font and
 uses direct chart labels without primary controls or compact density.
 See [report patterns](skills/teacss/references/patterns.md#report) and [role configuration](skills/teacss/references/setup.md#global-role-palettes-and-color-scheme).
+
+Standard bundles Geist Sans and Geist Mono with Latin and Latin Extended subsets.
+Official uses `label-Nx`, `prose-Nx` and `heading-Nx`, including `-mono` variants.
+Select `data-css-surface="hairline"` or `"layered"` on html for the global panel
+style. See [materials and buttons](skills/teacss/references/presets.md#materials).
 
 Standard includes a default element reset for headings, links, lists, media,
 tables, and control typography. See [Preflight](skills/teacss/references/standard.md#preflight)
@@ -144,7 +150,7 @@ come only from `@teacss/classes`.
   and behavior.
 - [Upgrade from 0.5.2 to 0.6.9](docs/guides/upgrading-to-0-6.md): dependencies, Classes, configuration, colors, and verification.
 - [Upgrade from 0.6.9 to 0.7.2](docs/guides/upgrading-to-0-7.md): alignment shorthands, `logo` icons, the Yiplex `lime`, the data-dense color and layout profiles, and the removal of `--scaling`.
-- [Upgrade to 0.8.x](docs/guides/upgrading-to-0-8.md): state looks, density context, dense tables, radius rules, `@custom` color aliases and the site-bound focus color in 0.8.0; the Astro `pluginTeacss` rename and the removed exports in 0.8.2.
+- [Upgrade to 0.8.x](docs/guides/upgrading-to-0-8.md): state looks, density context, dense tables, radius rules, `@custom` color aliases and the site-bound focus color in 0.8.0; the Astro `pluginTeacss` rename and the removed exports in 0.8.2; Geist fonts, typography roles, materials and buttons in 0.8.5.
 - [Guides](docs/guides/index.md): repository and release workflows.
 - [Design knowledge](docs/knowledge/index.md): reusable findings for future design.
 - Package READMEs: package-specific APIs, exports, and examples.

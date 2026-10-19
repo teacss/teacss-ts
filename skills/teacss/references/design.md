@@ -12,15 +12,15 @@ state, each only in its allowed forms.
 
 | Role | Example |
 | --- | --- |
-| Page | `bg-color:neutral-150 text-color:neutral-950` |
-| Panel | `bg-color:neutral-100 rd:4x` (no border; a lighter surface rises) |
+| Page | `bg-color:neutral-100 bg-color:neutral-150@surface-layered text-color:neutral-950` |
+| Panel | `material-surface` |
 | Control | `bg-color:neutral-100 border-color:neutral-600 border-color:neutral-700@hover` |
 | Secondary / tertiary text | `text-color:neutral-900` / `text-color:neutral-800` |
 | Interactive fill | `bg-color:neutral-200 bg-color:neutral-300@hover bg-color:neutral-400@active` |
-| Primary action | `bg-color:primary-800 text-color:primary-000 bg-color:primary-850@hover` (3:1; `primary-900` + `neutral-100` for 4.5:1) |
+| Primary action | `btn btn--primary` (at least 4.5:1) |
 | Selected | `bg-color:primary-200 bg-color:primary-300@hover` |
 | Status | `bg-color:failure-200 text-color:failure-950`, plus text that names the status. |
-| Destructive | `bg-color:failure-900 text-color:neutral-100 bg-color:failure-950@hover` |
+| Destructive | `btn btn--failure` |
 | Scrim | `bg-color:neutral-950/32`; tint follows palette and mode. |
 
 Prefer explicit text colors over parent opacity, which fades the whole subtree.
@@ -47,7 +47,7 @@ change data colors. Modes change values, never steps.
 | Density and numbers | Official 32px table; compact controls optional; tabular/end-aligned numbers | Same table and units; no compact |
 | Charts and surface | Shared dictionary; neutral-150 page, neutral-100 panels | Direct name/value labels; one neutral-100 page, whitespace and neutral-500 section lines |
 
-Use `prose-hans` for report paragraphs, keep tables outside prose, and use
+Use `article-hans` for report paragraphs, keep tables outside prose, and use
 `heading-6x font-variant-numeric:tabular-nums` for KPIs. Report pages have no
 rounded shell, shadows or surface shortcuts; table/chart frames may use `rd:4x`.
 See the [report pattern](patterns.md#report).
@@ -55,7 +55,7 @@ See the [report pattern](patterns.md#report).
 ## Typography
 
 - Use the [density table](standard.md#density) for data-dense screens; otherwise
-  prefer [Official text/heading scales](presets.md#typography) when their metrics fit.
+  prefer [Official typography roles](presets.md#typography) when their metrics fit.
   Named/`x` line heights are lengths; bare numbers are multipliers.
 - Preflight resets headings; HTML levels express meaning.
 - Prose: `max-w:[65ch]`; headings: `text-wrap:balance`; paragraphs: `text-wrap:pretty`.
@@ -63,11 +63,18 @@ See the [report pattern](patterns.md#report).
 - Truncate with constrained width, `overflow:hidden text-overflow:ellipsis
   white-space:nowrap` and flex `min-w:0`; use `line-clamp:2` for multiple lines.
   Keep full text accessible.
-- Use `font-variant-numeric:tabular-nums` for aligned numbers, `slashed-zero` for
-  identifiers, `letter-spacing:wide` for uppercase labels.
+- Use `font-variant-numeric:tabular-nums` for aligned numbers. Geist Sans has no
+  slashed-zero feature; Geist Mono has a slashed zero by default.
+  Use `letter-spacing:wide` for uppercase labels.
 - Families: `sans`, `classic` (serif), `mono`; register fonts with `--font-family-<name>`.
 
 ## Surfaces
+
+Set one root `data-css-surface` style for the product. Default `hairline` uses
+neutral-100 pages and bordered panels. `layered` uses neutral-150 pages and
+neutral-100 panels with transparent borders. Use the six
+[materials](presets.md#materials) for panels and overlays; controls keep their
+own styling. Materials do not choose text colors or hover behavior.
 
 ### Radius in enterprise software
 
@@ -90,9 +97,9 @@ Rules:
   between them, outer = inner + padding + border: an `rd:2x` row in an `rd:4x`
   panel with `p:1`. Past 8px, each layer keeps its own class (a dialog with
   `p:6` is still `rd:4x`; its buttons are still `rd:2x`).
-- **No larger corners in the app.** `rd:5x` (12px) and up belong to marketing
-  and landing pages, never to tables, forms, panels, dialogs or toolbars. A 12px
-  or 16px card around a data table reads as a consumer app.
+- **Larger corners.** `rd:5x` (12px) and up belong to marketing and landing
+  pages. The explicit exception is `material-fullscreen` at `rd:6x`; ordinary
+  tables, forms, panels, dialogs and toolbars retain their smaller corners.
 - **Square what touches an edge.** A panel docked to the viewport or another
   panel, a table inside a card that clips it (`overflow:hidden`), and the inner
   sides of joined controls (`join`) have no radius on the touching side.
@@ -137,22 +144,18 @@ rows: `d:grid grid-columns:[repeat(auto-fit,_minmax(min(100%,16rem),_1fr))] gap:
 
 ## Motion
 
-Choose transition properties explicitly, e.g. `transition-property:[opacity,_scale]`.
-Named sets include `colors`, `opacity`, `shadow`, and `transform`.
-Bare durations are milliseconds; scale values are percentages:
-`transition-duration:150 transition-timing:smooth scale:105`.
-See [composition](composition.md) for animation and easing definitions.
+Use color changes for presses with no transition. Hover can change one color
+step over 100ms. Entry and overlay transitions use opacity with 4px movement
+over 150ms; no blur or scaling from a trigger. Icon switches crossfade only.
+Reserve staggered entry for marketing page heroes. The animation vocabulary
+remains available for illustrations; see [composition](composition.md).
 
 ```html
-<div class="animation:fade-in-up animation-duration:200 animation-timing:decelerate
-            animation-fill:both animation:none@motion-reduce">...</div>
+<div class="transition-overlay opacity:0@starting translate-y:1@starting">...</div>
 ```
 
-For entry transitions, use `opacity:0@starting translate-y:1@starting`.
-Remove nonessential motion with `animation:none@motion-reduce`,
-`transition-property:none@motion-reduce`, or `scale:100@motion-reduce`; state
-must stay understandable. Measure layout/filter animation before adding
-`will-change`.
+Use `transition:none@motion-reduce` and `animation:none@motion-reduce` for
+nonessential motion. State must remain understandable without motion.
 
 ## Accessibility
 

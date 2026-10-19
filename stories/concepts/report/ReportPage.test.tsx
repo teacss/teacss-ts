@@ -3,7 +3,7 @@ import { renderDemo } from "@teacss/storybooks/testing";
 import { assets, categories, totalArea } from "../data/portfolio";
 import { ReportPage } from "./ReportPage";
 
-test("report shares the assets and meaning order while keeping tables outside prose", () => {
+test("report shares the assets and meaning order while keeping tables outside article", () => {
   const html = renderDemo(ReportPage);
   expect(html.match(/data-report-kpi=/g) ?? []).toHaveLength(3);
   expect(html).toContain(totalArea.toLocaleString("en-US"));

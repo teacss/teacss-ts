@@ -1,4 +1,4 @@
-import { specimenRow, tone } from "@teacss/storybooks";
+import { specimenRow } from "@teacss/storybooks";
 import { MenuIcon, XIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import preview from "#.storybook/preview";
@@ -37,7 +37,7 @@ function TriStateSwap() {
       <fieldset className="stack-row flex-wrap:wrap gap:1 border-width:0 m:0 p:0">
         <legend className="sr-only">Set sort direction</legend>
         {(["off", "on", "mixed"] as const).map((option) => (
-          <button aria-pressed={state === option} className={`btn ${tone.outline}`} key={option} onClick={() => setState(option)} type="button">
+          <button aria-pressed={state === option} className={`btn btn--outline`} key={option} onClick={() => setState(option)} type="button">
             {STATE_LABELS[option]}
           </button>
         ))}
@@ -55,7 +55,7 @@ function ActiveSwap() {
         <MenuIcon aria-hidden="true" className="swap-off w:6 h:6" />
         <XIcon aria-hidden="true" className="swap-on w:6 h:6" />
       </span>
-      <button aria-pressed={active} className={`btn ${tone.outline}`} onClick={() => setActive(!active)} type="button">
+      <button aria-pressed={active} className={`btn btn--outline`} onClick={() => setActive(!active)} type="button">
         Toggle the class
       </button>
     </div>
@@ -81,7 +81,7 @@ const rows = [
     {
       caption: "swap inline — Aligns with surrounding text without changing line height",
       node: (
-        <p className="text-description text-color:neutral-950 max-w:[26rem]">
+        <p className="prose-2x m:0 text-color:neutral-950 max-w:[26rem]">
           Notifications are{" "}
           <label className="swap font-weight:5x">
             <input aria-label="Notifications enabled" type="checkbox" />

@@ -45,7 +45,7 @@ tools; it does not change Vite's pipeline filter. Keep complete class tokens
 in the source, including markup strings assigned to `innerHTML`.
 
 ```html
-<button class="p:4 bg-color:primary-800 text-color:primary-000 bg-color:primary-850@hover">
+<button class="btn btn--primary">
   Submit
 </button>
 ```

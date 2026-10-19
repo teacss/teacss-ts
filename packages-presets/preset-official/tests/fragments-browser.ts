@@ -56,8 +56,8 @@ const markup = `<main class="stack-column gap:4 p:4">
     <label id="proxy" class="look-ring@[&:has(>:is(input,textarea,select):focus-visible)]"><input id="proxy-input" class="sr-only" type="checkbox">Existing proxy</label>
   </section>
   <section id="integration" class="stack-column gap:4">
-    <article data-framework="astro" class="surface-card p:4" style="background:#fff;color:#171717"><h2>Local Astro card</h2><button class="btn look-ring-shadow-flat@focus-visible" style="background:#185abc;color:white">Astro button</button><div class="progress"><div class="progress-indicator" style="inline-size:40%"></div></div></article>
-    <div data-framework="react" class="surface-card p:4" style="background:#171717;color:white"><strong>Local React card</strong><div><button class="btn look-ring-shadow-flat@focus-visible" style="background:#9ecbff;color:#171717">React button</button></div><div class="progress"><span class="progress-indicator" style="inline-size:40%"></span></div></div>
+    <article data-framework="astro" class="material-surface p:4" style="background:#fff;color:#171717"><h2>Local Astro card</h2><button class="btn look-ring-shadow-flat@focus-visible" style="background:#185abc;color:white">Astro button</button><div class="progress"><div class="progress-indicator" style="inline-size:40%"></div></div></article>
+    <div data-framework="react" class="material-surface p:4" style="background:#171717;color:white"><strong>Local React card</strong><div><button class="btn look-ring-shadow-flat@focus-visible" style="background:#9ecbff;color:#171717">React button</button></div><div class="progress"><span class="progress-indicator" style="inline-size:40%"></span></div></div>
   </section>
   <pre id="results"></pre>
 </main>`;
@@ -67,12 +67,14 @@ function checkBrowser() {
   const rect = (id: string) => node(id).getBoundingClientRect();
   const style = (id: string, pseudo?: string) => getComputedStyle(node(id), pseudo);
   const near = (a: number, b: number) => Math.abs(a - b) < 1;
+  const precedes = (end: number, start: number) => end <= start || Math.abs(end - start) < 0.001;
   const checks = {
     noPageOverflow: document.documentElement.scrollWidth === innerWidth,
     gridEnabled: style("ltr").display === "grid",
     legacyUnchanged: style("legacy").display === "flex" && style("legacy").height === (innerWidth >= 768 ? "32px" : "36px"),
-    ltrEdges: rect("ltr-start").right <= rect("ltr-input").left && rect("ltr-end").left >= rect("ltr-input").right,
-    rtlEdges: rect("rtl-start").left >= rect("rtl-input").right && rect("rtl-end").right <= rect("rtl-input").left,
+    ltrEdges: precedes(rect("ltr-start").right, rect("ltr-input").left) && precedes(rect("ltr-input").right, rect("ltr-end").left),
+    rtlEdges: precedes(rect("rtl-input").right, rect("rtl-start").left) && precedes(rect("rtl-end").right, rect("rtl-input").left),
+    logicalColumnOrder: ["ltr", "rtl"].every((direction) => ["start", "input", "end"].every((part, index) => style(`${direction}-${part}`).gridColumnStart === String(index + 1))),
     fullWidthRows: near(rect("ltr-top").width, rect("ltr").width - 2) && near(rect("ltr-bottom").width, rect("ltr-top").width),
     verticalOrder: rect("ltr-top").bottom <= rect("ltr-input").top && rect("ltr-input").bottom <= rect("ltr-bottom").top,
     oneDivider: style("ltr-start").borderRightWidth === "1px" && style("ltr-start").borderLeftWidth === "0px" && style("ltr-top").borderBottomWidth === "1px",

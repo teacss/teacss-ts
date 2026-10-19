@@ -321,3 +321,9 @@ Negate only a representable subject or query:
 
 Do not negate group/peer/in contexts, mode/direction contexts, targets,
 pseudo-elements, or `@starting`; unsupported negations remain unmatched.
+
+## Surface style
+
+`@surface-hairline` and `@surface-layered` read only `<html data-css-surface>`.
+Missing, empty or unknown values select hairline. Descendant attributes have no
+effect. The axis combines independently with `@dark` and `@light`.

@@ -1,6 +1,6 @@
 {
   "name": "@teacss/workspace",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "private": true,
   "description": "Workspace for the TeaCSS packages.",
   "homepage": "https://css.teasim.com",
@@ -25,7 +25,7 @@
     "bench:recipes": "bun packages-engine/classes/bench/recipe.bench.ts",
     "build": "node scripts/build.mjs",
     "build:docs": "node scripts/build.mjs --projects=@teacss/vite,@teacss/classes,@teacss/preset-official,@teacss/preset-icons",
-    "check:browser": "node scripts/check-browser.mjs && node scripts/check-official-browser.mjs && node scripts/check-authored-easing-browser.mjs",
+    "check:browser": "node scripts/check-browser.mjs && node scripts/check-official-browser.mjs && node scripts/check-authored-easing-browser.mjs && node scripts/check-fonts-browser.mjs",
     "check:examples": "node scripts/check-examples.mjs",
     "check:generated": "bun run scripts/gen-vocab.mjs --check && bun run scripts/gen-syntax.mjs --check && bun run scripts/gen-teacss-skill-references.mjs --check && bun run gen:merge --check && bun run gen:learning --check && bun run gen:storybook-icons --check && bun run gen:storybook-coverage --check",
     "check:packaging": "bun scripts/check-packaging.mjs",

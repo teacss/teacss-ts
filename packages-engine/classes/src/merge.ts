@@ -30,7 +30,7 @@ for (let group = 0; group < dimensionFamilies.length; group++) {
 }
 const unsafeFragment = /[{}[\]()\\'"\x60]|\/\*/;
 const namedLanguage = /^!?lang-[a-zA-Z]+(?:-[a-zA-Z0-9]+)*$/;
-const numberedTypography = /^(?:text|heading)-[1-9]x$/;
+const numberedTypography = /^(?:label|prose|heading)-[1-9]x(?:-mono)?$/;
 const stateCount = prefixes.length * 2;
 const MAX_SCRATCH = 4096; // Power of two, matching shared scratch growth.
 

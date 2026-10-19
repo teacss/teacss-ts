@@ -3,6 +3,7 @@ import { defineConfig } from "tsdown";
 export default defineConfig({
   entry: {
     index: "src/index.ts",
+    "internal/bundled-assets": "src/internal/bundled-assets.ts",
     "source-generation": "src/generation.ts",
   },
   deps: {

@@ -34,7 +34,7 @@ function HoverTooltip() {
         if (!event.currentTarget.matches(":focus-within")) setOpen(false);
       }}
     >
-      <button aria-describedby={open ? id : undefined} className={`btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm ${tone.outline}`} type="button">
+      <button aria-describedby={open ? id : undefined} className={`btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm btn--outline`} type="button">
         Hover or focus me
       </button>
       <span className={`tooltip-content tooltip-content--top tooltip-content--motion look-shown@data-open i-b:100% ${BUBBLE}`} data-open={open ? "" : undefined} id={id} role="tooltip">
@@ -62,7 +62,7 @@ function StaticTooltip({ hidden, id, label, labelLang, message, placement }: { h
     >
       <Canvas className={SLOT}>
         <span className="tooltip">
-          <span aria-describedby={hidden ? undefined : id} className={`text-label ${tone.text}`} lang={labelLang}>
+          <span aria-describedby={hidden ? undefined : id} className={`label-2x font-weight:5x ${tone.text}`} lang={labelLang}>
             {label}
           </span>
           <span className={`tooltip-content max-w:[min(16rem,calc(100cqi_-_2rem))] ${placement} ${BUBBLE}`} hidden={hidden || undefined} id={id} role="tooltip">

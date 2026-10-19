@@ -94,7 +94,7 @@ Quoted whitespace-separated lists accumulate; their tokens must still match.
 
 ```css
 .button {
-  @apply d:inline-flex p:4 bg-color:primary-800 text-color:primary-000 bg-color:primary-850@hover;
+  @apply d:inline-flex p:4 bg-color:primary-900 text-color:neutral-100 bg-color:primary-950@hover;
 }
 ```
 

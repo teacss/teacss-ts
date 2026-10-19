@@ -19,7 +19,7 @@ function ViewSwitcher() {
       <div className={GROUP}>
         <span hidden>Hidden prefix</span>
         {VIEW_OPTIONS.map((option) => (
-          <button aria-pressed={selected === option} className={`${ACTION} decoration-line:underline@aria-pressed ${selected === option ? tone.solid : tone.card}`} key={option} onClick={() => setSelected(option)} type="button">
+          <button aria-pressed={selected === option} className={`${ACTION} decoration-line:underline@aria-pressed ${selected === option ? "btn--primary" : "btn--outline"}`} key={option} onClick={() => setSelected(option)} type="button">
             {option}
           </button>
         ))}
@@ -38,7 +38,7 @@ const rows = [
       caption: "one visible child keeps its complete radius",
       node: (
         <div className="join max-w:100%">
-          <button className={`${ACTION} ${tone.card}`} type="button">
+          <button className={`${ACTION} ${tone.text}`} type="button">
             Open details
           </button>
         </div>
@@ -55,7 +55,7 @@ const rows = [
           </label>
           <div className={`${GROUP} w:100%`}>
             <input className={`input ${tone.input} flex:1 w:100%@container-max-[14rem] flex:auto@container-max-[14rem]`} id="join-project-search" placeholder="Repository name" type="search" />
-            <button className={`${ACTION} ${tone.solid}`} type="button">
+            <button className={`${ACTION} btn--primary`} type="button">
               Search
             </button>
           </div>
@@ -72,7 +72,7 @@ const rows = [
             Amount
           </label>
           <div className={GROUP}>
-            <span className={`join-text ${tone.card}`}>USD</span>
+            <span className={`join-text ${tone.text}`}>USD</span>
             <span aria-hidden="true" className="join-separator bg-color:neutral-500" />
             <input className={`input ${tone.input} w:[10rem] max-w:100% w:100%@container-max-[14rem]`} defaultValue="125.00" id="join-amount" inputMode="decimal" />
           </div>
@@ -85,13 +85,13 @@ const rows = [
       caption: "join--block — vertically welded actions",
       node: (
         <div className="join join--block w:[12rem] max-w:100%">
-          <button className={`${ACTION} ${tone.card}`} type="button">
+          <button className={`${ACTION} ${tone.text}`} type="button">
             Duplicate
           </button>
-          <button className={`${ACTION} ${tone.card}`} type="button">
+          <button className={`${ACTION} ${tone.text}`} type="button">
             Move
           </button>
-          <button className={`${ACTION} ${tone.card}`} type="button">
+          <button className={`${ACTION} ${tone.text}`} type="button">
             Share
           </button>
         </div>
@@ -102,13 +102,13 @@ const rows = [
       node: (
         <div className="w:[26rem] max-w:100% container-type:inline-size">
           <div className={`${GROUP} join--block@md w:[12rem]@md`}>
-            <button className={`${ACTION} ${tone.card}`} type="button">
+            <button className={`${ACTION} ${tone.text}`} type="button">
               Duplicate
             </button>
-            <button className={`${ACTION} ${tone.card}`} type="button">
+            <button className={`${ACTION} ${tone.text}`} type="button">
               Move
             </button>
-            <button className={`${ACTION} ${tone.card}`} type="button">
+            <button className={`${ACTION} ${tone.text}`} type="button">
               Share
             </button>
           </div>
@@ -128,7 +128,7 @@ const rows = [
             <span className="stack-row flex:1 flex:auto@container-max-[14rem]">
               <input className={`input ${tone.input} w:100%`} id="join-project-name" placeholder="Acme" />
             </span>
-            <button className={`${ACTION} ${tone.solid}`} type="button">
+            <button className={`${ACTION} btn--primary`} type="button">
               Save
             </button>
           </div>

@@ -41,9 +41,30 @@ describe("Official in-page learning", () => {
     expect(scenes).toBeGreaterThan(250);
   });
 
-  it("keeps the ten button specimens without duplicating the active DOM", () => {
+  it("keeps the button specimens without duplicating the active DOM", () => {
     const definition = Btn.meta.input.parameters?.learning as LearningDefinition;
-    expect(Object.keys(definition.scenes)).toEqual(["solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "look-pressed", "compact"]);
+    expect(Object.keys(definition.scenes)).toEqual([
+      "btn--primary",
+      "btn--outline",
+      "btn--neutral",
+      "btn--minimal",
+      "btn--general",
+      "btn--success",
+      "btn--warning",
+      "btn--failure",
+      "large",
+      "loading",
+      "solid-button",
+      "outline-button",
+      "anchor",
+      "labelled-icon",
+      "icon-only",
+      "pressed",
+      "disabled",
+      "aria-disabled",
+      "press-color",
+      "compact",
+    ]);
     const page = Btn.meta.input.render?.({ scene: "disabled" }, {} as never);
     const html = renderStoryNode(page);
     expect(html.match(/>Disabled<\/button>/gu)).toHaveLength(1);
@@ -64,7 +85,7 @@ describe("Official in-page learning", () => {
     expect(portableOfficialCode("<button onClick={missingHandler}>Action</button>")).toBeUndefined();
   });
 
-  it("keeps nested prose demos from mounting extra active workbenches", () => {
+  it("keeps nested article demos from mounting extra active workbenches", () => {
     const page = Prose.meta.input.render?.({}, {} as never);
     const html = renderStoryNode(page);
     expect(html.match(/data-learning-workbench=/gu)).toHaveLength(1);

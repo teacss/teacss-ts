@@ -4,8 +4,8 @@ import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-navbar.json";
 
 const BAR = "border-width:1 border-color:neutral-500 rd:4x bg-color:neutral-100 text-color:neutral-950";
-const LINK = "text-color:neutral-900 text-control";
-const CURRENT = "text-color:neutral-950 text-label";
+const LINK = "text-color:neutral-900 label-2x";
+const CURRENT = "text-color:neutral-950 label-2x font-weight:5x";
 const BRAND = "navbar-brand text-color:neutral-950";
 const BRAND_TEXT = "font-weight:6x text-color:neutral-950";
 const CLIP = "min-w:0 text-truncate";
@@ -35,7 +35,7 @@ const rows = [
               </a>
             </div>
             <div className={END}>
-              <a className={`${ACTION} bg-color:primary-800 text-color:primary-000 border-color:transparent`} href="#navbar-sign-in">
+              <a className={`${ACTION} btn--primary`} href="#navbar-sign-in">
                 Sign in
               </a>
             </div>

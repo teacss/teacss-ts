@@ -15,6 +15,7 @@
   "gap:2": "/* layer: utilities */\n.gap\\:2{gap:calc(var(--spacing) * 2);}",
   "gap:3": "/* layer: utilities */\n.gap\\:3{gap:calc(var(--spacing) * 3);}",
   "juc:space-between": "/* layer: utilities */\n.juc\\:space-between{justify-content:space-between;}",
+  "label-1x": "/* layer: shortcuts */\n.label-1x{font-size:var(--font-size-1x);font-weight:var(--font-weight-4x);}\n:where(.label-1x) strong{font-weight:var(--font-weight-6x);}\n.label-1x{line-height:1rem;letter-spacing:var(--letter-spacing-1x);}",
   "look-ring@focus-visible": "/* layer: shortcuts */\n.look-ring\\@focus-visible:focus-visible{outline-style:auto;outline-width:2px;outline-offset:2px;}",
   "m-t:3": "/* layer: utilities */\n.m-t\\:3{margin-top:calc(var(--spacing) * 3);}",
   "max-w:100%": "/* layer: utilities */\n.max-w\\:100\\%{max-width:100%;}",
@@ -26,7 +27,6 @@
   "rd:0": "/* layer: utilities */\n.rd\\:0{border-radius:0;}",
   "stack-column": "/* layer: shortcuts */\n.stack-column{display:flex;flex-direction:column;}",
   "stack-row": "/* layer: shortcuts */\n.stack-row{display:flex;flex-direction:row;align-items:center;}",
-  "text-caption": "/* layer: shortcuts */\n.text-caption{font-size:var(--font-size-1x);line-height:var(--line-height-2x);}",
   "text-color:neutral-900": "/* layer: utilities */\n.text-color\\:neutral-900{color:var(--color-neutral-900);}",
   "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",
   "w:[22rem]": "/* layer: utilities */\n.w\\:\\[22rem\\]{width:22rem;}"

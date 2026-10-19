@@ -21,6 +21,7 @@ function harness(plugin: ReturnType<typeof pluginTeacss>, addDependency: (file: 
   plugin.setup({
     modifyRsbuildConfig() {},
     modifyBundlerChain() {},
+    modifyRspackConfig() {},
     transform: (options: { test?: RegExp | RegExp[] }, fn: typeof handler) => {
       transformTest = options.test;
       handler = fn;
@@ -360,7 +361,7 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
   });
 
   it("keeps the last good package preset while its built entry is replaced", () => {
-    const moduleUrl = pathToFileURL(join(import.meta.dir, "plugin.ts")).href;
+    const moduleUrl = pathToFileURL(join(import.meta.dir, "../dist/index.js")).href;
     const script = `
       import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
       import { tmpdir } from "node:os";
@@ -391,7 +392,8 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
 
         pluginTeacss().setup({
           modifyRsbuildConfig() {},
-    modifyBundlerChain() {},
+          modifyBundlerChain() {},
+          modifyRspackConfig() {},
           transform(_options, handler) {
             transform = handler;
           },
@@ -1019,6 +1021,7 @@ describe("@teacss/rsbuild direction preservation", () => {
     pluginTeacss().setup({
       modifyRsbuildConfig: (fn: typeof configure) => (configure = fn),
       modifyBundlerChain() {},
+      modifyRspackConfig() {},
       onBeforeEnvironmentCompile() {},
       transform() {},
     } as any);

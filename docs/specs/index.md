@@ -6,11 +6,11 @@ TeaCSS 0.8.4 is published to npm and the VS Code Marketplace from `a0d9783f`; 0.
 covers the appearance attribute rename and ink/gray role defaults. Current usage belongs in the
 [v0 contract](../proposals/v00-teacss.md).
 
-## 0.8.5 — planned
+## 0.8.5 — implemented; publication pending
 
 | Spec | Status |
 | --- | --- |
-| [Geist alignment](geist-alignment.md) | Accepted 2026-10-19 (Q0–Q6 answered; no font opt-out; url() handling settled by the T1 prototype) from [proposal v13](../proposals/v13-geist-alignment.md): radius, surface style, materials, typography roles, Geist fonts, button variants, motion, `site-cross`. Not implemented. Plan: [geist-alignment](../plans/geist-alignment.md). |
+| [Geist alignment](geist-alignment.md) | Done 2026-10-19: radius, surface style, materials, 54 typography roles, bundled Geist fonts across six hosts, button variants, motion and `site-cross`. Three-browser and Storybook dev/static acceptance: [evidence](../plans/geist-alignment-evidence.json). External release remains separate in the [plan](../plans/geist-alignment.md). |
 
 ## 0.8.2 — released
 

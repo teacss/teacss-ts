@@ -22,8 +22,8 @@ describe("Chinese article demos", () => {
     for (const variant of variants) {
       const html = renderStoryNode(<ProseChineseDemo variant={variant} />);
 
-      expect(html.includes(`class="prose-${variant}"`)).toEqual(true);
-      expect(html.includes(`class="prose-${variant} writing-mode:vertical-rl"`)).toEqual(true);
+      expect(html.includes(`class="article-${variant}"`)).toEqual(true);
+      expect(html.includes(`class="article-${variant} writing-mode:vertical-rl"`)).toEqual(true);
       // Two samples on the page, and no leaf of its own for the turned one.
       expect(articles(html).filter((article) => article.includes(`data-article-chinese="${variant}"`)).length).toEqual(2);
     }

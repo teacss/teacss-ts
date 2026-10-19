@@ -3,7 +3,7 @@
 Typed class composition and vocabulary-aware conflict resolution.
 
 This package owns the fixed `cn` and `recipe` runtime for Standard, Icons and
-Official's eighteen numbered typography names.
+Official's 54 numbered typography names.
 The `teacss` development tool does not re-export these helpers. Classes do not
 generate CSS or validate utility values; merger plugins and custom conflict
 configuration are not supported.
@@ -129,21 +129,21 @@ groups stay independent. Other properties keep pairwise coverage:
 
 All `icon:value` declarations merge by the `icon` prefix without validating
 the value: the last icon wins under identical ordered conditions and importance.
-Unknown declarations also merge by prefix. The eighteen exact bare names
-`text-1x` through `text-9x` and `heading-1x` through `heading-9x` share one fixed
+Unknown declarations also merge by prefix. The 54 exact bare names
+`label-Nx`, `prose-Nx` and `heading-Nx` (N = 1…9), including `-mono`, share one fixed
 keyword group. Within identical ordered conditions, the last token at equal
-importance wins across both families; an important token wins over an ordinary
+importance wins across all three families; an important token wins over an ordinary
 one in either order. Other bare names, including `icon`, retain separate keyword
 identities. Custom CSS rules and shortcuts remain available to the generator;
 their cross-prefix conflicts are not inferred by classes.
 
 ```ts
-cn("text-3x", "text-5x"); // "text-5x"
-cn("text-3x", "heading-5x"); // "heading-5x"
-cn("text-3x!", "heading-5x"); // "text-3x!"
-cn("text-3x@sm", "heading-5x@sm"); // "heading-5x@sm"
-cn("text-3x", "heading-5x@sm"); // "text-3x heading-5x@sm"
-cn("text-3x", "font-size:5x"); // "text-3x font-size:5x"
+cn("label-3x", "label-5x"); // "label-5x"
+cn("label-3x", "heading-5x"); // "heading-5x"
+cn("label-3x!", "heading-5x"); // "label-3x!"
+cn("label-3x@sm", "heading-5x@sm"); // "heading-5x@sm"
+cn("label-3x", "heading-5x@sm"); // "label-3x heading-5x@sm"
+cn("label-3x", "font-size:5x"); // "label-3x font-size:5x"
 ```
 
 Recipes apply the same typography group to defaults, variants, compounds and
@@ -152,7 +152,7 @@ generation still requires the relevant presets. Classes does not expand
 shortcuts: atomic `font-size:`, `letter-spacing:` and `line-height:` declarations
 are retained alongside numbered typography in either order, even when all three
 are supplied. Their CSS layers, conditions and importance determine overrides.
-Semantic names such as `text-body`, out-of-range steps and colon declarations
+Other bare names such as `article`, out-of-range steps and colon declarations
 are outside the numbered group.
 
 Keep original fragments until one final merge. A survivor string loses sequence

@@ -6,7 +6,7 @@ import learningRules from "../rules.generated/components-collapse.json";
 
 /** Collapse composes native open; component-managed state attaches the open looks to its own trigger. */
 const SURFACE = "border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
-const BODY = "text-caption text-color:neutral-900";
+const BODY = "label-1x text-color:neutral-900";
 
 function DataOpenCollapse() {
   const contentId = useId();

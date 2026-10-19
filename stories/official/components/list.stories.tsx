@@ -56,8 +56,8 @@ const rows = [
             <div className="list-content">
               <h3 className="list-title">Release 4.2</h3>
             </div>
-            <span className={`text-caption ${tone.muted}`}>2 hours ago</span>
-            <p className={`list-col-wrap m:0 text-caption ${tone.muted}`}>The description starts on its own row.</p>
+            <span className={`label-1x ${tone.muted}`}>2 hours ago</span>
+            <p className={`list-col-wrap m:0 label-1x ${tone.muted}`}>The description starts on its own row.</p>
           </li>
         </ul>
       ),

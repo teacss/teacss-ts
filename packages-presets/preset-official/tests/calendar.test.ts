@@ -19,5 +19,6 @@ test("calendar supplies month geometry without inheriting data-table cell stylin
   expect(css.includes("outline:none")).toEqual(false);
   expect(css.includes("data-selected")).toEqual(false);
   expect(css.includes("data-today")).toEqual(false);
-  expect(css.includes("--color-")).toEqual(false);
+  expect(css).toContain("background-color:var(--color-neutral-100)");
+  expect(css).toContain("border-color:var(--color-neutral-500)");
 });

@@ -10,6 +10,8 @@
   "gap:4": "/* layer: utilities */\n.gap\\:4{gap:calc(var(--spacing) * 4);}",
   "grid-auto-flow:column@container-min-[26rem]": "/* layer: utilities */\n@container (min-width: 26rem){\n.grid-auto-flow\\:column\\@container-min-\\[26rem\\]{grid-auto-flow:column;}\n}",
   "juc:center": "/* layer: utilities */\n.juc\\:center{justify-content:center;}",
+  "label-1x": "/* layer: shortcuts */\n.label-1x{font-size:var(--font-size-1x);font-weight:var(--font-weight-4x);}\n:where(.label-1x) strong{font-weight:var(--font-weight-6x);}\n.label-1x{line-height:1rem;letter-spacing:var(--letter-spacing-1x);}",
+  "label-2x": "/* layer: shortcuts */\n.label-2x{font-size:var(--font-size-2x);font-weight:var(--font-weight-4x);}\n:where(.label-2x) strong{font-weight:var(--font-weight-6x);}\n.label-2x{line-height:1.25rem;letter-spacing:var(--letter-spacing-2x);}",
   "m:0": "/* layer: utilities */\n.m\\:0{margin:0;}",
   "max-w:100%": "/* layer: utilities */\n.max-w\\:100\\%{max-width:100%;}",
   "overflow-wrap:anywhere": "/* layer: utilities */\n.overflow-wrap\\:anywhere{overflow-wrap:anywhere;}",
@@ -17,9 +19,7 @@
   "p:6": "/* layer: utilities */\n.p\\:6{padding:calc(var(--spacing) * 6);}",
   "rd:4x": "/* layer: utilities */\n.rd\\:4x{border-radius:var(--radius-4x);}",
   "stack-row": "/* layer: shortcuts */\n.stack-row{display:flex;flex-direction:row;align-items:center;}",
-  "text-caption": "/* layer: shortcuts */\n.text-caption{font-size:var(--font-size-1x);line-height:var(--line-height-2x);}",
   "text-color:neutral-900": "/* layer: utilities */\n.text-color\\:neutral-900{color:var(--color-neutral-900);}",
   "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",
-  "text-control": "/* layer: shortcuts */\n.text-control{font-size:var(--font-size-3x);line-height:var(--line-height-3x);}\n@media (min-width: 768px){\n.text-control{font-size:var(--font-size-2x);line-height:var(--line-height-2x);}\n}",
   "w:[30rem]": "/* layer: utilities */\n.w\\:\\[30rem\\]{width:30rem;}"
 }

@@ -12,7 +12,7 @@ describe("Official state looks", () => {
   it("expands each look", async () => {
     expect(await css("look-dimmed")).toEqual(".look-dimmed{opacity:64%;}");
     expect(await css("look-faded")).toEqual(".look-faded{opacity:0%;}");
-    expect(await css("look-faded-down")).toContain(".look-faded-down{opacity:0%;--T-translate-y:calc(var(--spacing) * 2);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);}");
+    expect(await css("look-faded-down")).toContain(".look-faded-down{opacity:0%;--T-translate-y:calc(var(--spacing) * 1);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);}");
     expect(await css("look-pressed")).toEqual(".look-pressed{scale:96%;}@media (prefers-reduced-motion: reduce){.look-pressed{scale:none;}}");
   });
 

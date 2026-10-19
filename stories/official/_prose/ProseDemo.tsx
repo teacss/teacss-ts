@@ -9,17 +9,17 @@ export function ProseDemo(): ReactNode {
       title="Complete semantic content"
       intro={
         <>
-          The Official preset supplies <code>prose</code> with zero-specificity descendant selectors. It sets a readable root scale and measure; ordinary utilities customize layout, colors and individual elements. Its selector model follows{" "}
+          The Official preset supplies <code>article</code> with zero-specificity descendant selectors. It sets a readable root scale and measure; ordinary utilities customize layout, colors and individual elements. Its selector model follows{" "}
           <a href="https://www.w3.org/TR/selectors-4/#zero-matches" target="_blank" rel="noreferrer" className="text-color:neutral-950 decoration-line:underline">
             W3C Selectors Level 4
           </a>
           .
         </>
       }
-      examplesNote="A complete editorial specimen. Colors on code, borders and captions are consumer-owned utilities, not prose defaults."
+      examplesNote="A complete editorial specimen. Colors on code, borders and captions are consumer-owned utilities, not article defaults."
     >
       <div className="p-y:4x p-x:[min(1rem,4%)] bg-color:neutral-100 text-color:neutral-950">
-        <article data-article-template="" className="prose">
+        <article data-article-template="" className="article">
           <p>
             <strong>Field notes</strong> · 7 min read
           </p>
@@ -49,7 +49,7 @@ export function ProseDemo(): ReactNode {
           </ul>
           {/* biome-ignore lint/a11y/noNoninteractiveTabindex lint/a11y/useSemanticElements: preserve preformatted code semantics while naming its keyboard-scrollable region. */}
           <pre aria-label="Article markup example" className="bg-color:neutral-200 look-ring@focus-visible" role="region" tabIndex={0}>
-            <code>{`<article class="prose">
+            <code>{`<article class="article">
   <h1>Article title</h1>
   <p>Opening paragraph…</p>
 </article>`}</code>

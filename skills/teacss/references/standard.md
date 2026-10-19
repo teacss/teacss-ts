@@ -18,7 +18,7 @@ The default named scales at the default `--spacing: 0.25rem` are:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | spacing (rem) | .25 | .5 | .75 | 1 | 1.5 | 2 | 2.5 | 3 | 4 |
 | container `1c…9c` (rem) | 16 | 20 | 28 | 42 | 48 | 56 | 64 | 72 | 80 |
-| radius (px) | 3 | 4 | 6 | 8 | 12 | 16 | 20 | 24 | 32 |
+| radius (px) | 3 | 4 | 6 | 8 | 12 | 16 | 24 | 32 | 48 |
 | font size (rem) | .75 | .875 | 1 | 1.125 | 1.25 | 1.5 | 1.75 | 2.25 | 3.75 |
 | font weight | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 |
 | line height (rem) | 1 | 1.25 | 1.5 | 1.625 | 1.75 | 1.875 | 2.25 | 2.5 | 3.75 |
@@ -43,6 +43,30 @@ Numeric values are prefix-specific:
 CSS-wide keywords where supported: `inherit`, `initial`, `revert`,
 `revert-layer`, and `unset`.
 
+## Fonts
+
+Standard bundles variable Geist Sans and Geist Mono from `geist@1.7.2` under
+SIL OFL 1.1. Each has Latin and Latin Extended WOFF2 subsets, `unicode-range`
+and `font-display:swap`. Chinese and system fallbacks remain in the stacks;
+`classic` retains IBM Plex Serif. Measured local fallback faces use metric
+overrides. These reduce metric differences without guaranteeing equal widths.
+
+Generated use of a stack emits its font faces. The default reset uses both
+Sans and Mono, including code elements. A context without the reset that uses
+only Sans does not emit Mono. Overriding `--font-family-sans` or
+`--font-family-mono` changes the chosen font but retains the bundled declarations;
+there is no font opt-out. For example:
+
+```css
+html {
+  --font-family-sans: Arial, sans-serif;
+  --font-family-mono: Consolas, monospace;
+}
+```
+
+Geist Sans supports `tabular-nums`, but has no `slashed-zero` feature. Geist Mono
+already has equal-width digits and a slashed zero; neither feature needs a toggle.
+
 ## Density
 
 Dense rows, controls and gaps use 4px multiples (excluding 1px lines).
@@ -50,12 +74,12 @@ Density is an explicit class: one table can be compact inside a comfortable page
 
 | Use | Write | Desktop (≥ `sm`) |
 | --- | --- | --- |
-| Controls, lists | `text-control` | 14 / 20 |
+| Controls, lists | `label-2x` | 14 / 20 |
 | Table cells | Official `table` (`font-size:2x line-height:2x`) | 14 / 20 |
-| Paragraphs | `text-body` | 14 / 24 |
-| Labels, captions, table headers | `text-caption` | 12 / 20 |
-| Badges, kbd | `text-dense` | 12 / 16 |
-| Page / panel title | `heading-5x` / `heading-3x`, `font-weight:6x` | 20 / 26, 16 / 22 |
+| Paragraphs | `prose-2x` | 14 / 22 |
+| Labels, captions, table headers | `label-1x` | 12 / 16 |
+| Badges, kbd | `label-1x` | 12 / 16 |
+| Page / panel title | `heading-5x` / `heading-3x`, `font-weight:6x` | 20 / 28, 16 / 24 |
 | Key figure | `heading-6x font-variant-numeric:tabular-nums` | 24 / 30 |
 
 | Spacing | Write | px |
@@ -153,7 +177,7 @@ Blueprint: neutral uses every step, signal roles only fixed forms.
 
 | Form | Write | Where |
 | --- | --- | --- |
-| Brand face | `bg-color:primary-800 text-color:primary-000 bg-color:primary-850@hover` | the primary button; one per view |
+| Brand face | `bg-color:primary-800 text-color:primary-000 bg-color:primary-850@hover` | brand graphics; use `btn--primary` for actions |
 | Value | `primary-900`; marks on it `neutral-100` | link, icon, tab indicator, checked checkbox/switch/radio fill, progress, meter, key figure |
 | Selection | `bg-color:primary-200`, `primary-300` hovered; text `neutral-950`, or `primary-950` on chips | selected row/cell, selected chip, current page, current nav item |
 | Focus | `outline-color:focused-900`; `focused-950` on reduced-opacity parts or over artwork | keyboard focus, including the current table row |
@@ -195,17 +219,11 @@ standard face (`primary-900` + `neutral-100`) instead.
 
 ### Surfaces
 
-| Layer | Write |
-| --- | --- |
-| Page | `bg-color:neutral-150` |
-| Panel, table, form | `bg-color:neutral-100`, no border; corners with `rd:*` |
-| Sunken (code, read-only) | `bg-color:neutral-150` |
-| Overlay | `bg-color:neutral-100 shadow:4x`, no colored border |
-| Header, toolbar | `bg-color:neutral-150 border-b-width:1 border-b-color:neutral-500` |
-| Row | `bg-color:neutral-300@hover`; selected `bg-color:primary-200@aria-selected bg-color:primary-300@aria-selected@hover` |
-
-Panels rise by lightness, not borders. Sparse pages may keep bordered cards
-(`border-color:neutral-500`).
+Choose the product's style on `<html data-css-surface="hairline">` or
+`"layered"`; hairline is the default. Pages use
+`bg-color:neutral-100 bg-color:neutral-150@surface-layered`. Official
+[materials](presets.md#materials) supply the matching panel and overlay fills,
+borders and elevation. Controls retain their own colors and radii.
 
 ### Dark mode
 
@@ -291,7 +309,7 @@ Mode conditions use the global html scheme for every final styled child.
 The reset supplies border-box sizing, zero spacing and zero-width solid borders.
 
 - Headings inherit size/weight, links inherit color/decoration, and lists lose
-  markers. Use Official's `prose` for long-form content. Marker-free lists need
+  markers. Use Official's `article` for long-form content. Marker-free lists need
   `role="list"` for Safari/VoiceOver.
 - Media is block; images/videos fit. Typography, tables, rules, and control text
   are normalized. Fieldsets can shrink; size their children separately.

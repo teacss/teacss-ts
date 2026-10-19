@@ -28,7 +28,7 @@ function LivePopover() {
   return (
     <div className="stack-column gap:3 w:100%">
       <div className="stack-row flex-wrap:wrap gap:3">
-        <label className="stack-column gap:1 text-label text-color:neutral-950" htmlFor="popover-placement">
+        <label className="stack-column gap:1 label-2x font-weight:5x text-color:neutral-950" htmlFor="popover-placement">
           Placement
           <select className={`select ${tone.input}`} id="popover-placement" onChange={(event) => setPlacement(PLACEMENTS.find((item) => item === event.currentTarget.value) ?? PLACEMENTS[6])} value={placement}>
             {PLACEMENTS.map((item) => (
@@ -38,7 +38,7 @@ function LivePopover() {
             ))}
           </select>
         </label>
-        <label className="stack-column gap:1 text-label text-color:neutral-950" htmlFor="popover-direction">
+        <label className="stack-column gap:1 label-2x font-weight:5x text-color:neutral-950" htmlFor="popover-direction">
           Direction
           <select className={`select ${tone.input}`} id="popover-direction" onChange={(event) => setDirection(event.currentTarget.value === "rtl" ? "rtl" : "ltr")} value={direction}>
             <option value="ltr">LTR</option>
@@ -48,7 +48,7 @@ function LivePopover() {
       </div>
       <div className="d:grid pli:center min-h:[16rem] w:100% border-width:1 border-color:neutral-500 rd:4x bg-color:neutral-150" dir={direction}>
         <div className="popover">
-          <button aria-controls="popover-demo" aria-haspopup="dialog" className={`btn ${tone.outline}`} popoverTarget="popover-demo" type="button">
+          <button aria-controls="popover-demo" aria-haspopup="dialog" className={`btn btn--outline`} popoverTarget="popover-demo" type="button">
             Open popover
           </button>
           <div
@@ -70,13 +70,13 @@ function LivePopover() {
                 This native popover keeps light dismissal and Escape behavior in the browser.
               </p>
             </div>
-            <button className={`btn ${tone.outline}`} popoverTarget="popover-demo" popoverTargetAction="hide" ref={closeButton} type="button">
+            <button className={`btn btn--outline`} popoverTarget="popover-demo" popoverTargetAction="hide" ref={closeButton} type="button">
               Close
             </button>
           </div>
         </div>
       </div>
-      <p className="text-description text-color:neutral-900">Resize the viewport to see collision flipping and the viewport fallback.</p>
+      <p className="prose-2x m:0 text-color:neutral-900">Resize the viewport to see collision flipping and the viewport fallback.</p>
     </div>
   );
 }

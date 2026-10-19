@@ -13,6 +13,7 @@
   "gap:2": "/* layer: utilities */\n.gap\\:2{gap:calc(var(--spacing) * 2);}",
   "gap:3": "/* layer: utilities */\n.gap\\:3{gap:calc(var(--spacing) * 3);}",
   "h:16": "/* layer: utilities */\n.h\\:16{height:calc(var(--spacing) * 16);}",
+  "label-1x": "/* layer: shortcuts */\n.label-1x{font-size:var(--font-size-1x);font-weight:var(--font-weight-4x);}\n:where(.label-1x) strong{font-weight:var(--font-weight-6x);}\n.label-1x{line-height:1rem;letter-spacing:var(--letter-spacing-1x);}",
   "max-w:100%": "/* layer: utilities */\n.max-w\\:100\\%{max-width:100%;}",
   "min-w:0": "/* layer: utilities */\n.min-w\\:0{min-width:calc(var(--spacing) * 0);}",
   "overflow-wrap:anywhere": "/* layer: utilities */\n.overflow-wrap\\:anywhere{overflow-wrap:anywhere;}",
@@ -21,9 +22,7 @@
   "rd:4x": "/* layer: utilities */\n.rd\\:4x{border-radius:var(--radius-4x);}",
   "shadow-outline-color:neutral-100@[&_>_.avatar]": "/* layer: utilities */\n.shadow-outline-color\\:neutral-100\\@\\[\\&_\\>_\\.avatar\\] > .avatar{--T-shadow-outline-color:var(--color-neutral-100);}",
   "stack-row": "/* layer: shortcuts */\n.stack-row{display:flex;flex-direction:row;align-items:center;}",
-  "text-caption": "/* layer: shortcuts */\n.text-caption{font-size:var(--font-size-1x);line-height:var(--line-height-2x);}",
   "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",
-  "text-dense": "/* layer: shortcuts */\n.text-dense{font-size:var(--font-size-2x);line-height:var(--line-height-2x);}\n@media (min-width: 768px){\n.text-dense{font-size:var(--font-size-1x);line-height:var(--line-height-1x);}\n}",
   "w:12": "/* layer: utilities */\n.w\\:12{width:calc(var(--spacing) * 12);}",
   "w:[16rem]": "/* layer: utilities */\n.w\\:\\[16rem\\]{width:16rem;}"
 }

@@ -7,7 +7,7 @@ export const lookShortcuts: CustomShortcut[] = [
   ["look-dimmed", ["opacity:64"]],
   ["look-pressed", ["scale:96", "scale:none@motion-reduce"]],
   ["look-faded", ["opacity:0"]],
-  ["look-faded-down", ["opacity:0", "translate-y:2"]],
+  ["look-faded-down", ["opacity:0", "translate-y:1"]],
   ["look-shown", ["vis:visible", "opacity:100", "pointer-events:auto"]],
   ["look-offscreen-block-start", ["translate-y:-100%"]],
   ["look-offscreen-block-end", ["translate-y:100%"]],

@@ -2,13 +2,13 @@ import type { ControlSymbolsValue, CSSObject, CSSValueInput, Rule, VariantHandle
 import { symbols } from "@teacss/core";
 import type { Theme } from "@teacss/preset-standard";
 
-interface ProseStyle {
+interface ArticleStyle {
   readonly order: number;
   readonly target: string;
   readonly declarations: CSSObject;
 }
 
-const proseStyles: readonly ProseStyle[] = [
+const articleStyles: readonly ArticleStyle[] = [
   {
     order: 10,
     target: ":is(h1, h2, h3, h4, h5, h6)",
@@ -181,7 +181,7 @@ const proseStyles: readonly ProseStyle[] = [
  * Typography Chinese wants, whichever direction it runs.
  *
  * Direction is not a variant here: `writing-mode` is an ordinary property, so
- * `prose-hans writing-mode:vertical-rl` composes the two axes rather than
+ * `article-hans writing-mode:vertical-rl` composes the two axes rather than
  * multiplying the vocabulary. That works because every entry below reads the same
  * in both flows: `text-justify` lands along whichever axis text runs on, and
  * pinning `pre` to `horizontal-tb` restates the initial value until the article
@@ -198,7 +198,7 @@ const proseStyles: readonly ProseStyle[] = [
  * same element still wins; these only move the baseline. Orders sit above the
  * shared table so a variant's declaration lands after the block it refines.
  */
-const chineseStyles: readonly ProseStyle[] = [
+const chineseStyles: readonly ArticleStyle[] = [
   {
     order: 60,
     target: ":is(p, li, dd, dt, blockquote, figcaption, caption, th, td)",
@@ -354,11 +354,11 @@ function hasPseudoElement(selector: string): boolean {
   return false;
 }
 
-function scopeProseTarget(anchor: string, target: string): string {
+function scopeArticleTarget(anchor: string, target: string): string {
   return `:where(${anchor} ${target})${exclusionGuard}`;
 }
 
-function proseTargetVariant(target: string): VariantHandler {
+function articleTargetVariant(target: string): VariantHandler {
   return {
     order: Number.NEGATIVE_INFINITY,
     handle(input, next): VariantHandlerContext {
@@ -369,25 +369,25 @@ function proseTargetVariant(target: string): VariantHandler {
       return {
         ...resolved,
         prefix: "",
-        selector: scopeProseTarget(`${resolved.prefix}${resolved.selector}`, target),
+        selector: scopeArticleTarget(`${resolved.prefix}${resolved.selector}`, target),
         pseudo: "",
       };
     },
   };
 }
 
-function proseStyleBlock(style: ProseStyle): CSSValueInput {
+function articleStyleBlock(style: ArticleStyle): CSSValueInput {
   const block: CSSObject & Partial<ControlSymbolsValue> = {
     ...style.declarations,
-    [symbols.variants]: (handlers) => [proseTargetVariant(style.target), ...handlers],
+    [symbols.variants]: (handlers) => [articleTargetVariant(style.target), ...handlers],
     [symbols.sort]: style.order,
   };
   return block;
 }
 
-interface ProseVariant {
+interface ArticleVariant {
   /** Descendant styles, in emission order. */
-  readonly styles: readonly ProseStyle[];
+  readonly styles: readonly ArticleStyle[];
   /**
    * Declarations for the article scope itself. Only a variant that changes an
    * inherited property needs these — a face and a glyph set cannot be set per
@@ -428,30 +428,30 @@ const traditionalScope: CSSObject = {
   "font-variant-east-asian": "traditional",
 };
 
-const chineseProseStyles: readonly ProseStyle[] = [...proseStyles, ...chineseStyles];
+const chineseArticleStyles: readonly ArticleStyle[] = [...articleStyles, ...chineseStyles];
 
 /**
  * Script is the only axis the variants name. Direction is an ordinary property,
- * so `prose-hans writing-mode:vertical-rl` turns the flow by composition
+ * so `article-hans writing-mode:vertical-rl` turns the flow by composition
  * instead of doubling the vocabulary — and the shared table is logical
  * throughout, so its axes turn with it.
  */
-const proseVariants: Readonly<Record<string, ProseVariant>> = {
-  base: { styles: proseStyles },
-  hans: { styles: chineseProseStyles, scope: { ...simplifiedScope, ...readingMeasure } },
-  hant: { styles: chineseProseStyles, scope: { ...traditionalScope, ...readingMeasure } },
+const articleVariants: Readonly<Record<string, ArticleVariant>> = {
+  base: { styles: articleStyles },
+  hans: { styles: chineseArticleStyles, scope: { ...simplifiedScope, ...readingMeasure } },
+  hant: { styles: chineseArticleStyles, scope: { ...traditionalScope, ...readingMeasure } },
 };
 
-const proseVariantNames = Object.keys(proseVariants);
+const articleVariantNames = Object.keys(articleVariants);
 
-export const proseRule: Rule<Theme> = [
-  new RegExp(`^prose-content:(${proseVariantNames.join("|")})$`),
+export const articleRule: Rule<Theme> = [
+  new RegExp(`^article-content:(${articleVariantNames.join("|")})$`),
   ([, name]) => {
-    const variant = proseVariants[name];
+    const variant = articleVariants[name];
     if (!variant) return;
-    const blocks: CSSValueInput[] = variant.styles.map(proseStyleBlock);
+    const blocks: CSSValueInput[] = variant.styles.map(articleStyleBlock);
     blocks.unshift(
-      proseStyleBlock({
+      articleStyleBlock({
         order: Number.NEGATIVE_INFINITY,
         target: "",
         declarations: {
@@ -464,7 +464,7 @@ export const proseRule: Rule<Theme> = [
         },
       }),
     );
-    if (variant.scope) blocks.push(proseStyleBlock({ order: 1, target: "", declarations: variant.scope }));
+    if (variant.scope) blocks.push(articleStyleBlock({ order: 1, target: "", declarations: variant.scope }));
     return blocks;
   },
   { internal: true, noMerge: true },

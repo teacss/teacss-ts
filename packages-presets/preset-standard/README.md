@@ -72,7 +72,7 @@ Selecting `@presets "standard"` also normalizes headings, links, lists, media,
 tables, horizontal rules, code typography, and form-control typography. Headings
 inherit size and weight; links inherit color and decoration; lists lose their
 markers; images and videos fit their container without losing aspect ratio.
-Use utilities or Official's `prose` family to author their visible presentation.
+Use utilities or Official's `article` family to author their visible presentation.
 
 Small text, sub/sup, titled abbreviations, and progress have consistent baselines.
 Dialogs and popovers retain native auto-margin centering after the universal
@@ -220,7 +220,8 @@ recompute inherited root spacing. `--T-radius-factor` (default `1`) is the only
 shape knob. Data-dense screens use explicit density classes, not multipliers;
 see the Skill's density rules.
 
-The default `sans` stack is IBM Plex Sans followed by PingFang SC, Hiragino Sans GB,
+The default `sans` stack is Geist Sans, its measured local fallback, then
+PingFang SC, Hiragino Sans GB,
 Microsoft YaHei, Source Han Sans SC and Noto Sans CJK SC; `mono` ends with PingFang SC,
 Microsoft YaHei and Noto Sans CJK SC before `monospace`.
 
@@ -377,5 +378,29 @@ remain available for overrides. Config owns validation and editor source ranges.
 State needs an action or judgement and text. Category uses a fixed dictionary
 name/order; quantity uses a sequential meaning, direction a site-defined pair.
 Reports share those meanings, numbers, units, global mode and font. They use one
-neutral-100 surface, neutral-500 section lines, prose-hans paragraphs, 32px tables
+neutral-100 surface, neutral-500 section lines, article-hans paragraphs, 32px tables
 outside prose and directly labelled charts, without primary, controls or compact.
+
+## Bundled fonts
+
+Standard bundles variable Geist Sans and Geist Mono from `geist@1.7.2` under
+SIL OFL 1.1. Each has Latin and Latin Extended WOFF2 subsets, `unicode-range`
+and `font-display:swap`. Chinese and system fallbacks remain in the stacks;
+`classic` retains IBM Plex Serif. Measured local fallback faces use metric
+overrides. These reduce metric differences without guaranteeing equal widths.
+
+Generated use of a stack emits its font faces. The default reset uses both
+Sans and Mono, including code elements. A context without the reset that uses
+only Sans does not emit Mono. Overriding `--font-family-sans` or
+`--font-family-mono` changes the chosen font but retains the bundled declarations;
+there is no font opt-out. For example:
+
+```css
+html {
+  --font-family-sans: Arial, sans-serif;
+  --font-family-mono: Consolas, monospace;
+}
+```
+
+Geist Sans supports `tabular-nums`, but has no `slashed-zero` feature. Geist Mono
+already has equal-width digits and a slashed zero; neither feature needs a toggle.

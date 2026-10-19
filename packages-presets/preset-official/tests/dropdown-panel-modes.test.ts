@@ -33,5 +33,5 @@ test("placement-free base stays independent of both visibility modes", async () 
   expect(css.includes("position:")).toEqual(false);
   expect(css.includes("border-width:1px")).toEqual(true);
   expect(css.includes("overscroll-behavior:contain")).toEqual(true);
-  expect(css.includes("border-color:")).toEqual(false);
+  expect(css).toContain("border-color:var(--color-neutral-500)");
 });

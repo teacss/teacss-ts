@@ -29,5 +29,5 @@ export const dockShortcuts: CustomShortcut[] = [
     ],
   ],
   ["dock-item--current", ["font-weight:5x"]],
-  ["dock-label", ["text-caption", "max-w:100%", "overflow-wrap:anywhere", "text-align:center"]],
+  ["dock-label", ["label-1x", "max-w:100%", "overflow-wrap:anywhere", "text-align:center"]],
 ];

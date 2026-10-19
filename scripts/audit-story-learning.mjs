@@ -37,7 +37,7 @@ const companionStories = [
     profile: "reference",
     requiresExplainedCoreGroups: false,
     requiresTokenReference: false,
-    requiredText: ["prose", "prose-hans", "prose-hant", "prose-hans writing-mode:vertical-rl", "prose-hant writing-mode:vertical-rl", "论语·学而篇第一", "論語·學而篇第一", "text-autospace", "data-teacss-article-exclude", "<table", "<video"],
+    requiredText: ["article", "article-hans", "article-hant", "article-hans writing-mode:vertical-rl", "article-hant writing-mode:vertical-rl", "论语·学而篇第一", "論語·學而篇第一", "text-autospace", "data-teacss-article-exclude", "<table", "<video"],
     minimumMarkers: [
       { marker: 'data-article-template=""', count: 5 },
       { marker: 'data-article-chinese="hans"', count: 2 },

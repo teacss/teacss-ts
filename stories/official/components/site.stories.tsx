@@ -5,10 +5,22 @@ import learningRules from "../rules.generated/components-site.json";
 
 const LINES = "border-color:neutral-500 border-color:neutral-500@::before border-color:neutral-500@::after";
 const SURFACE = "bg-color:neutral-100 text-color:neutral-950";
-const COPY = "m:0 text-description text-color:neutral-950 overflow-wrap:anywhere";
+const COPY = "prose-2x m:0 text-color:neutral-950 overflow-wrap:anywhere";
 const TITLE = "m:0 font-size:4x line-height:4x font-size:3x@container-max-[10rem] font-weight:6x overflow-wrap:anywhere";
 
 const rows = [
+  specimenRow("site-cross", [
+    {
+      caption: "Decorative 9px crosses sit at grid intersections and inherit the line color. Use site frames on marketing and documentation landing pages.",
+      node: (
+        <div className="site-grid grid-columns:2 w:80 max-w:100% border-color:neutral-500">
+          <div className="site-cell">First</div>
+          <div className="site-cell">Second</div>
+          <span className="site-cross i-t:0 i-s:50%" aria-hidden="true" />
+        </div>
+      ),
+    },
+  ]),
   specimenRow("site composition", [
     {
       caption: "site · site-main · site-section · site-content — One shared frame for navigation, sections and footer.",
@@ -18,7 +30,7 @@ const rows = [
             <div className={`site-content ${LINES}`}>
               <nav aria-label="Site example" className="navbar flex-wrap:wrap gap:3 p-x:6 p-x:1@container-max-[18rem] overflow-wrap:anywhere">
                 <span className="font-weight:6x">Fieldnotes</span>
-                <a className="m-s:auto text-control" href="#site-principles">
+                <a className="m-s:auto label-2x" href="#site-principles">
                   Our approach
                 </a>
               </nav>
@@ -29,7 +41,7 @@ const rows = [
               <div className={`site-content ${LINES}`}>
                 <div className="hero p:6 p-x:1@container-max-[18rem]">
                   <div className="stack-column ali:center gap:5 text-align:center w:100% max-w:[32rem] min-inline-size:0">
-                    <p className="m:0 text-caption text-color:neutral-900">A shared foundation</p>
+                    <p className="m:0 label-1x text-color:neutral-900">A shared foundation</p>
                     <h2 className="m:0 font-size:3x line-height:1.5 font-size:4x@container-min-[10rem] font-size:6x@container-min-[18rem] font-weight:6x overflow-wrap:anywhere" id="site-welcome">
                       Space to build something lasting.
                     </h2>
@@ -52,15 +64,15 @@ const rows = [
                 </div>
                 <div className="site-grid grid-columns:[repeat(2,minmax(0,1fr))]@container-min-[18rem] border-color:neutral-500">
                   <div className="site-cell p-x:1@container-max-[18rem] overflow-wrap:anywhere border-color:neutral-500">
-                    <h4 className="m:0 text-body font-weight:6x">Shared edges</h4>
+                    <h4 className="m:0 prose-2x font-weight:6x">Shared edges</h4>
                     <p className={COPY}>The header, introduction and footer follow the same content width.</p>
                   </div>
                   <div className="site-cell p-x:1@container-max-[18rem] overflow-wrap:anywhere border-color:neutral-500">
-                    <h4 className="m:0 text-body font-weight:6x">Natural height</h4>
+                    <h4 className="m:0 prose-2x font-weight:6x">Natural height</h4>
                     <p className={COPY}>Minimum heights set the rhythm. More content simply makes more room.</p>
                   </div>
                   <div className="site-cell p-x:1@container-max-[18rem] overflow-wrap:anywhere border-color:neutral-500">
-                    <h4 className="m:0 text-body font-weight:6x">Your composition</h4>
+                    <h4 className="m:0 prose-2x font-weight:6x">Your composition</h4>
                     <p className={COPY}>Choose columns, type and colour with standard utilities. An incomplete row keeps its own edges.</p>
                   </div>
                 </div>
@@ -125,7 +137,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--site", rows, ["site-site-main-site-section-site-content", "site-content-width-site-gutter", "site-intro-site-rule"], learningRules, "site"),
+  ...officialStory("official-components--site", rows, ["site-cross", "site-site-main-site-section-site-content", "site-content-width-site-gutter", "site-intro-site-rule"], learningRules, "site"),
 });
 
 export const Site = meta.story({ name: "site" });

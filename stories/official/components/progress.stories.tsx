@@ -16,13 +16,13 @@ function LiveProgress() {
     <div className="stack-column gap:2 w:[18rem] max-w:100%">
       <progress aria-label="Upload progress" className={`progress ${PRIMARY}`} id="upload-progress" max={100} value={value} />
       <div className="stack-row flex-wrap:wrap gap:2">
-        <button aria-label="Decrease progress by 30%" className={`btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm ${tone.outline}`} onClick={() => setValue((current) => Math.max(0, current - 30))} type="button">
+        <button aria-label="Decrease progress by 30%" className={`btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm btn--outline`} onClick={() => setValue((current) => Math.max(0, current - 30))} type="button">
           Decrease 30%
         </button>
-        <button aria-label="Increase progress by 30%" className={`btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm ${tone.outline}`} onClick={() => setValue((current) => Math.min(100, current + 30))} type="button">
+        <button aria-label="Increase progress by 30%" className={`btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm btn--outline`} onClick={() => setValue((current) => Math.min(100, current + 30))} type="button">
           Increase 30%
         </button>
-        <output aria-live="polite" className={`text-caption font-variant-numeric:tabular-nums ${tone.muted}`} htmlFor="upload-progress">
+        <output aria-live="polite" className={`label-1x font-variant-numeric:tabular-nums ${tone.muted}`} htmlFor="upload-progress">
           {value}%
         </output>
       </div>
@@ -59,7 +59,7 @@ const rows = [
       node: (
         <div className="stack-column gap:2 w:[18rem] max-w:100%">
           <progress aria-label="Storage used" className={`progress ${DANGER}`} max={100} value={92} />
-          <p className={`m:0 text-caption ${tone.muted}`}>The same geometry, a different palette, written on the element.</p>
+          <p className={`m:0 label-1x ${tone.muted}`}>The same geometry, a different palette, written on the element.</p>
         </div>
       ),
     },

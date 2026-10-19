@@ -10,6 +10,7 @@ import type { GenerateResult, TeacssGenerator } from "@teacss/core";
 import { createGenerator } from "@teacss/core";
 import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
 import { defaultFilesystemGlobs } from "@teacss/runtime";
+import { writeBundledAssets } from "@teacss/runtime/internal/bundled-assets";
 import type { AtRule, Result, Root } from "postcss";
 import postcss from "postcss";
 import { isDynamicPattern } from "tinyglobby";
@@ -131,6 +132,20 @@ function replaceTeacssAtRules(root: Root, generation: GenerateResult, directiveN
     replaceRuleWithCss(rule, generation.getLayers(layers) || "");
     for (const layer of layers) emittedLayers.add(layer);
   });
+}
+
+async function materializeFonts(root: Root, result: Result, cwd: string): Promise<void> {
+  if (!result.opts.to) return;
+  const outputFile = resolve(cwd, result.opts.to);
+  const declarations: Promise<void>[] = [];
+  root.walkDecls((declaration) => {
+    declarations.push(
+      writeBundledAssets(declaration.value, outputFile, "value").then((value) => {
+        declaration.value = value;
+      }),
+    );
+  });
+  await Promise.all(declarations);
 }
 
 export function createPlugin(options: TeacssPostcssPluginOptions) {
@@ -310,7 +325,10 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
       }
     });
 
-    if (!isTarget) return;
+    if (!isTarget) {
+      await materializeFonts(root, result, cwd);
+      return;
+    }
 
     const dependencyFiles = new Set<string>();
     const dependencyDirectories = new Set<string>();
@@ -362,6 +380,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     removeEntryDirectives(root);
 
     if (!isScanTarget) {
+      await materializeFonts(root, result, cwd);
       if (result.opts.from) addDependency(from);
       return;
     }
@@ -443,5 +462,6 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
       state.fileClassMap = fileClassMap;
     }
     replaceTeacssAtRules(root, generation, directiveMap.teacss);
+    await materializeFonts(root, result, cwd);
   };
 }

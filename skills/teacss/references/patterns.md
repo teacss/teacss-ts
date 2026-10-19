@@ -1,6 +1,6 @@
 # Component Patterns
 
-Copyable Standard-only examples; adapt tokens and give each instance unique IDs.
+Examples use Standard and Official; adapt tokens and give each instance unique IDs.
 Supply native semantics, handlers, and any widget keyboard behavior. For styling
 choices, see [design decisions](design.md); for ready-made structures, see
 [Official shortcuts](presets.md).
@@ -56,24 +56,18 @@ document.documentElement.lang = resolveLanguage("zh-cn"); // zh-CN
 import { recipe, type ClassProp, type VariantProps } from "@teacss/classes";
 
 export const button = recipe({
-  defaults: [
-    "d:inline-flex ali:center juc:center gap:2 rd:2x font-weight:5x text-wrap:nowrap",
-    "transition-property:colors transition-duration:150 transition-timing:smooth",
-    "transition-property:none@motion-reduce",
-    "outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2 outline-color:focused-900",
-    "opacity:60@disabled cursor:not-allowed@disabled",
-  ].join(" "),
+  defaults: "btn",
   variants: {
     tone: {
-      primary: "bg-color:primary-800 bg-color:primary-850@hover text-color:primary-000",
-      subtle: "bg-color:neutral-200 bg-color:neutral-300@hover text-color:neutral-950",
-      ghost: "bg-color:transparent bg-color:neutral-200@hover text-color:neutral-950",
-      danger: "bg-color:failure-900 bg-color:failure-950@hover text-color:neutral-100",
+      primary: "btn--primary",
+      subtle: "btn--neutral",
+      ghost: "btn--minimal",
+      danger: "btn--failure",
     },
     size: {
-      compact: "min-block-size:6 p-block:0 p-inline:2 font-size:2x line-height:2x",
-      md: "min-block-size:8 p-block:1 p-inline:3 font-size:2x line-height:2x",
-      touch: "min-block-size:9 p-block:1 p-inline:3 font-size:3x line-height:3x",
+      compact: "compact",
+      md: "",
+      large: "btn--large",
     },
   },
   defaultVariants: { tone: "primary", size: "md" },
@@ -120,13 +114,11 @@ and associate it with the field when invalid.
 ## Card
 
 ```html
-<article class="d:flex flex-direction:column gap:4 p:4 rd:4x bg-color:neutral-150
-                border-width:1 border-color:neutral-500
-                shadow:2x">
+<article class="material-surface d:flex flex-direction:column gap:4 p:4">
   <h3 class="font-size:4x line-height:4x font-weight:6x">Title</h3>
   <p class="font-size:3x line-height:3x max-w:[65ch]">Body copy.</p>
   <footer class="d:flex flex-direction:row ali:center gap:2 juc:end">
-    <button type="button" class="rd:2x p-inline:3 p-block:1 min-block-size:8">Cancel</button>
+    <button type="button" class="btn btn--neutral">Cancel</button>
   </footer>
 </article>
 ```
@@ -140,7 +132,7 @@ navigable card, use a link that excludes buttons and other interactive controls.
 <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description"
         class="m:auto w:[calc(100%_-_2rem)] max-w:3c max-h:[85dvh]
                overflow-y:auto overscroll-behavior:contain
-               p:6 rd:4x bg-color:neutral-150 shadow:5x bg-color:neutral-950/50@::backdrop">
+               p:6 material-dialog bg-color:neutral-950/50@::backdrop">
   <div class="d:flex flex-direction:column gap:5x">
     <h2 id="delete-title" class="font-size:6x line-height:6x letter-spacing:6x font-weight:6x">
       Delete project
@@ -160,7 +152,7 @@ focus return. This example focuses Cancel; wire the destructive action separatel
 ## Menu
 
 ```html
-<div class="d:flex flex-direction:column p:1 rd:4x bg-color:neutral-100 shadow:4x border-width:1 border-color:neutral-500">
+<div class="material-menu d:flex flex-direction:column p:1">
   <button type="button" class="d:flex flex-direction:row ali:center gap:2 w:100% p-inline:3 p-block:1 min-block-size:8 rd:2x text-align:start
                  bg-color:neutral-200@hover
                  outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:[-2px] outline-color:focused-900
@@ -180,7 +172,7 @@ menu-item semantics, arrow navigation, dismissal, and focus return. Display
 ```html
 <table class="w:100% font-size:2x line-height:2x">
   <thead class="pos:sticky i-u:0 bg-color:neutral-150 z-index:10">
-    <tr class="text-caption text-color:neutral-900">
+    <tr class="label-1x text-color:neutral-900">
       <th class="p-y:1.5 p-x:3 font-weight:5x text-align:start">Name</th>
       <th class="p-y:1.5 p-x:3 font-weight:5x text-align:end">Amount</th>
     </tr>
@@ -223,7 +215,7 @@ the report and the workbench:
 <article class="d:grid gap:6 max-w:5c m-x:auto p:6 bg-color:neutral-100 text-color:neutral-950">
   <header>
     <h1 class="heading-5x font-weight:6x">Portfolio report</h1>
-    <div class="prose-hans"><p>Summary and judgement with their supporting figures.</p></div>
+    <div class="article-hans"><p>Summary and judgement with their supporting figures.</p></div>
   </header>
   <section class="d:grid gap:3 border-u-width:1 border-color:neutral-500 p-u:6">
     <h2 class="heading-3x">Key figures</h2>

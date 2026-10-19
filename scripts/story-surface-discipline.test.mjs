@@ -7,7 +7,7 @@ import { COLOR_STEPS, ROLE_DEFAULTS } from "../packages-presets/preset-standard/
 const families = Object.keys(colors).filter((name) => !Object.hasOwn(ROLE_DEFAULTS, name));
 const physical = new RegExp(`(?:^|:|\\$color-|--color-)(?:${families.join("|")})-(?:${COLOR_STEPS.join("|")})(?=[/@!\\]]|$)`);
 const controls = new Set(["btn", "input", "select", "tab", "pagination", "toolbar", "compact"]);
-const shortcut = /^(?:badge|status|table(?:-[a-z-]+)?|prose(?:-[a-z]+)?|text-(?:control|body|caption|dense|\dx)|heading-\dx|look-[a-z-]+)$/;
+const shortcut = /^(?:badge|status|table(?:-[a-z-]+)?|article(?:-hans|-hant)?|(?:label|prose|heading)-[1-9]x(?:-mono)?|material-[a-z]+|look-[a-z-]+)$/;
 
 /** Inspect complete tokens in literals, arrays and static template fragments, never JSX prose. */
 export function surfaceViolations(source, file = "sample.tsx", report = false) {

@@ -14,7 +14,7 @@ const rows = [
           <span aria-hidden="true" className={`${BOX} w:100%`}>
             <span>Placeholder dimensions</span>
           </span>
-          <p className={`text-caption m:0 ${tone.muted}`}>Loading preview…</p>
+          <p className={`label-1x m:0 ${tone.muted}`}>Loading preview…</p>
         </div>
       ),
     },

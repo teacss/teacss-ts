@@ -15,14 +15,14 @@ const standardPresetReadme = readFileSync(new URL("../packages-presets/preset-st
 const standardReference = readFileSync(new URL("../skills/teacss/references/standard.md", import.meta.url), "utf8");
 const propertyIndex = readFileSync(new URL("../skills/teacss/references/properties/index.md", import.meta.url), "utf8");
 
-describe("prose shortcut autocomplete", () => {
-  it("suggests all three public prose classes without leaking internal rules", async () => {
+describe("article shortcut autocomplete", () => {
+  it("suggests all three public article classes without leaking internal rules", async () => {
     const generator = await createGenerator({ presets: [presetOfficial()] });
     const autocomplete = createAutocomplete(generator);
 
-    expect(await autocomplete.suggest("prose")).toEqual(["prose", "prose-hans", "prose-hant"]);
+    expect(await autocomplete.suggest("article")).toEqual(["article", "article-hans", "article-hant"]);
     expect(await autocomplete.suggest("article:")).toEqual([]);
-    expect([...(await autocomplete.enumerate())].filter((token) => token.startsWith("prose"))).toEqual(["prose", "prose-hans", "prose-hant"]);
+    expect([...(await autocomplete.enumerate())].filter((token) => token.startsWith("article"))).toEqual(["article", "article-hans", "article-hant"]);
   });
 });
 

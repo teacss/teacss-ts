@@ -62,9 +62,9 @@ TeaCSS 自带的三个预设不受影响。
 | 表面 | 内容 |
 | --- | --- |
 | 语法 | `(property:value \| shortcut)[!](@condition)*`；`[...]` 任意值、`_` 表示空格；`$name`、`$name\|fallback`；`$name:value`；`{...}@cond` 分组，最多嵌套五层 |
-| 条件族 | 状态（`@hover` 等）、断点 `@xs` 至 `@xl` 与 `@max-*`、容器 `@container-sm` 至 `@container-2xl`、`@lang-<tag>`、`@group-*` `@peer-*` `@in-*`、`@dark` `@light`、主体与目标选择器、任意选择器与 at-rule |
+| 条件族 | 状态（`@hover` 等）、断点 `@xs` 至 `@xl` 与 `@max-*`、容器 `@container-sm` 至 `@container-2xl`、`@lang-<tag>`、`@group-*` `@peer-*` `@in-*`、`@dark` `@light`、`@surface-hairline` `@surface-layered`、主体与目标选择器、任意选择器与 at-rule |
 | Standard 词表 | 生成类名 25,048 个（去重 24,484 个），由 `gen-vocab.test.mjs` 的数量与 SHA-256 固定；间距步 `1x` 至 `9x`；色系 12 级加 `000` |
-| Official 词表 | 434 个名字（组件、部件、修饰、`look-*` 外观），`compact` 密度上下文 |
+| Official 词表 | 组件、部件、修饰、`look-*` 外观、`compact` 密度上下文；0.8.5 包含 54 个 `label/prose/heading` 排版角色、`article` 族、六个 `material-*`、按钮变体与 `site-cross`。精确数量由生成词表测试固定 |
 | Icons | 五个内置集合 `carbon` `crypto` `flagpack` `logo` `lucide`，写法 `icon:<collection>-<name>` |
 
 ### 稳定：DOM 上下文与 CSS 变量
@@ -72,7 +72,7 @@ TeaCSS 自带的三个预设不受影响。
 | 表面 | 内容 |
 | --- | --- |
 | 七个角色 | `primary` `neutral` `focused` `success` `warning` `failure` `general`，类名写 `<role>-<step>` |
-| html 属性 | `data-css-primary` `data-css-neutral` `data-css-success` `data-css-warning` `data-css-failure` `data-css-general` `data-css-appearance` |
+| html 属性 | `data-css-primary` `data-css-neutral` `data-css-success` `data-css-warning` `data-css-failure` `data-css-general` `data-css-appearance` `data-css-surface`（`hairline`、`layered`） |
 | 结构标记 | `data-css-group`、`data-css-peer` |
 | CSS 变量 | `--color-<role\|family>-<step>`、`--spacing`、`--shadow-ambient` |
 | 层 | `LAYER_*` 常量对应的层名 |

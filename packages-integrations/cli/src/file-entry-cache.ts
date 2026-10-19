@@ -1,5 +1,6 @@
 import { SKIP_END_COMMENT, SKIP_START_COMMENT } from "@teacss/core";
 import { applyTransformerPipeline, type createContext } from "@teacss/runtime";
+import { writeBundledAssets } from "@teacss/runtime/internal/bundled-assets";
 import type { FileEntryItem } from "./types";
 
 type CliContext = ReturnType<typeof createContext>;
@@ -78,8 +79,9 @@ async function transformFileInput(ctx: CliContext, source: FileEntryItem): Promi
   const code = source.code;
   const revision = source.cacheRevision ?? 0;
   const transformsResult = await applyTransformerPipeline(ctx, code, source.id);
-  const transformedCode = transformsResult?.code;
-  const input = stripSkippedCode(transformedCode ?? code);
+  const transformed = transformsResult?.code;
+  const input = stripSkippedCode(transformed ?? code);
+  const transformedCode = source.rewrite && source.id.endsWith(".css") && transformed !== undefined ? await writeBundledAssets(transformed, source.id) : transformed;
 
   const isCurrent = source.code === code && (source.cacheRevision ?? 0) === revision;
   if (isCurrent) {

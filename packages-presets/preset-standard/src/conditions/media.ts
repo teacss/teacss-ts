@@ -15,11 +15,11 @@
 
 import { type ConditionResolver, type ParsedCondition, type ResolvedCondition } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
-import { modeConditionSuffix } from "../context";
+import { modeConditionSuffix, surfaceConditionSuffix } from "../context";
 import type { ModeSelectors } from "../types";
-import { DIRECTIONS, MEDIA_FEATURES } from "./vocabulary";
+import { DIRECTIONS, MEDIA_FEATURES, ROOT_CONDITION_AXES } from "./vocabulary";
 
-export { DIRECTIONS, MEDIA_FEATURES } from "./vocabulary";
+export { DIRECTIONS, MEDIA_FEATURES, ROOT_CONDITION_AXES } from "./vocabulary";
 
 export interface MediaConditionOptions {
   /**
@@ -36,14 +36,15 @@ export function createMediaConditionResolver(options: MediaConditionOptions = {}
     if (cond.kind !== "named") return undefined;
     const value = cond.value;
 
-    if (value === "dark" || value === "light") {
-      const modes = context.conditions.filter((condition) => condition.kind === "named" && (condition.value === "dark" || condition.value === "light"));
+    if (value === "dark" || value === "light" || value === "surface-hairline" || value === "surface-layered") {
+      const axis = ROOT_CONDITION_AXES[value];
+      const axisConditions = context.conditions.filter((condition) => condition.kind === "named" && getOwn(ROOT_CONDITION_AXES, condition.value) === axis);
       // Core probes a cloned positive condition to reserve unsupported negations.
-      if (modes.includes(cond) && modes[0] !== cond) return {};
-      if (modes.some((condition) => condition.value !== value)) return { combinator: ":not(*)" };
+      if (axisConditions.includes(cond) && axisConditions[0] !== cond) return {};
+      if (axisConditions.some((condition) => condition.value !== value)) return { combinator: ":not(*)" };
       // The final-target slot follows arbitrary selector wrappers and precedes
       // pseudo-elements. A subject suffix could be swallowed by :where() or :not().
-      return { combinator: modeConditionSuffix(value, options.modeSelectors) };
+      return { combinator: value === "dark" || value === "light" ? modeConditionSuffix(value, options.modeSelectors) : surfaceConditionSuffix(value) };
     }
 
     const feature = getOwn(MEDIA_FEATURES, value);

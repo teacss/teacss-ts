@@ -1,7 +1,7 @@
 import type { CustomShortcut } from "../types";
 
 export const listShortcuts: CustomShortcut[] = [
-  ["list", ["plain-list", "text-body", "stack-column", "min-inline-size:0"]],
+  ["list", ["plain-list", "prose-2x", "stack-column", "min-inline-size:0"]],
   ["list-row", ["stack-row", "flex-wrap:wrap", "gap:4", "min-inline-size:0", "p:4", "rd:2x", "pos:relative"]],
   ["list-content", ["stack-column", "flex:[1_1_12ch]", "content-wrap", "gap:1.5"]],
   ["list-media", ["center-flex", "flex-shrink:0", "gap:2"]],

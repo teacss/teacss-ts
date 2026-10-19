@@ -201,10 +201,10 @@ describe("Storybook preview config", () => {
     const learningAuditSource = readFileSync("scripts/audit-story-learning.mjs", "utf8");
     expect(previewSource.includes('"articles",')).toEqual(false);
     expect(storySource.includes('title: "official/components"')).toEqual(true);
-    expect(storySource.includes('specimenRow("prose-hans"')).toEqual(true);
-    expect(storySource.includes('specimenRow("prose-hant"')).toEqual(true);
-    expect(chineseDemoSource.includes('"prose-hans writing-mode:vertical-rl"')).toEqual(true);
-    expect(chineseDemoSource.includes('"prose-hant writing-mode:vertical-rl"')).toEqual(true);
+    expect(storySource.includes('specimenRow("article-hans"')).toEqual(true);
+    expect(storySource.includes('specimenRow("article-hant"')).toEqual(true);
+    expect(chineseDemoSource.includes('"article-hans writing-mode:vertical-rl"')).toEqual(true);
+    expect(chineseDemoSource.includes('"article-hant writing-mode:vertical-rl"')).toEqual(true);
     expect(learningAuditSource.includes('storyPath: "stories/official/components/prose.stories.tsx"')).toEqual(true);
     expect(existsSync("stories/articles/articles.stories.tsx")).toEqual(false);
   });

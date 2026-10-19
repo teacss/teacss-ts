@@ -3,7 +3,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-status.json";
 
-const LABEL = "text-caption text-color:neutral-900";
+const LABEL = "label-1x text-color:neutral-900";
 const DOT = "status bg-color:CanvasText@forced-colors";
 
 function StatusLabel({ label, className }: { label: string; className: string }) {
@@ -70,7 +70,7 @@ const rows = [
       node: (
         <span className="stack-row-inline gap:2">
           <span className="pos:relative d:inline-block">
-            <span className="avatar bg-color:neutral-150 text-color:neutral-950 text-dense">AL</span>
+            <span className="avatar bg-color:neutral-150 text-color:neutral-950 label-1x">AL</span>
             <span aria-hidden="true" className={`${DOT} w:3 h:3 pos:absolute i-b:0 i-e:0 border-width:2 border-color:neutral-100 bg-color:success-900`} />
           </span>
           <span className={LABEL}>Online</span>

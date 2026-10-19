@@ -63,7 +63,7 @@ const markup = `
     <input id="rating-checked" type="radio" name="rating" aria-label="One" checked>
     <input id="rating-unchecked" type="radio" name="rating" aria-label="Two" class="content:empty@::before d:block@::before w:100%@::before h:100%@::before bg-color:current@::before clip-path:[circle(40%)]@::before d:none@forced-colors@::before">
   </div>
-  <article class="prose"><ul id="prose-ul"><li>Unordered</li></ul><ol id="prose-ol"><li>Ordered</li></ol><a id="prose-link" href="#results">Read results</a></article>
+  <article class="article"><ul id="prose-ul"><li>Unordered</li></ul><ol id="prose-ol"><li>Ordered</li></ol><a id="prose-link" href="#results">Read results</a></article>
 </section>
 <section style="display:block">
   <h2>Radius inheritance (inspect the native 60% fill in each engine)</h2>
@@ -178,9 +178,9 @@ async function checkBrowser() {
   if (forcedColors) check("rating restores native controls", style("rating-checked").appearance === "auto" && style("rating-unchecked", "::before").display === "none");
   element("rating-unchecked").focus();
   check("rating focus is not faded or clipped", style("rating-unchecked").opacity === "1" && style("rating-unchecked").clipPath === "none" && style("rating-unchecked").outlineStyle === "auto");
-  check("prose restores unordered markers", style("prose-ul").listStyleType === "disc");
-  check("prose restores ordered markers", style("prose-ol").listStyleType === "decimal");
-  check("prose restores link underlines", style("prose-link").textDecorationLine === "underline");
+  check("article restores unordered markers", style("prose-ul").listStyleType === "disc");
+  check("article restores ordered markers", style("prose-ol").listStyleType === "decimal");
+  check("article restores link underlines", style("prose-link").textDecorationLine === "underline");
   const smallRadius = style("radius-one-reference").borderTopLeftRadius;
   const largeRadius = style("radius-four-reference").borderTopLeftRadius;
   check(

@@ -20,7 +20,7 @@ function LiveFab() {
 
   return (
     <>
-      <button aria-controls={actionsId} aria-expanded={shown} className={`${ACTION} ${tone.card}`} onClick={() => setShown((visible) => !visible)} ref={trigger} type="button">
+      <button aria-controls={actionsId} aria-expanded={shown} className={`${ACTION} ${tone.text}`} onClick={() => setShown((visible) => !visible)} ref={trigger} type="button">
         {shown ? "Hide quick actions" : "Show quick actions"}
       </button>
       <fieldset
@@ -34,13 +34,13 @@ function LiveFab() {
         }}
       >
         <legend className="sr-only">Quick actions</legend>
-        <button aria-label="Create item" className={`btn aspect-ratio:square p-x:0 rd:9999px ${tone.solid}`} type="button">
+        <button aria-label="Create item" className={`btn aspect-ratio:square p-x:0 rd:9999px btn--primary`} type="button">
           <PlusIcon />
         </button>
-        <button aria-label="Edit" className={`btn aspect-ratio:square p-x:0 rd:9999px ${tone.card}`} type="button">
+        <button aria-label="Edit" className={`btn aspect-ratio:square p-x:0 rd:9999px ${tone.text}`} type="button">
           <PencilIcon />
         </button>
-        <button aria-label="Close quick actions" className={`btn aspect-ratio:square p-x:0 rd:9999px ${tone.card}`} onClick={close} type="button">
+        <button aria-label="Close quick actions" className={`btn aspect-ratio:square p-x:0 rd:9999px ${tone.text}`} onClick={close} type="button">
           <XIcon />
         </button>
       </fieldset>
@@ -61,10 +61,10 @@ const rows = [
       node: (
         <div className={`${FRAME} w:[18rem] h:[13rem]`}>
           <div className="fab pos:absolute">
-            <button aria-label="New item" className={`btn aspect-ratio:square p-x:0 rd:9999px ${tone.solid}`} type="button">
+            <button aria-label="New item" className={`btn aspect-ratio:square p-x:0 rd:9999px btn--primary`} type="button">
               <PlusIcon />
             </button>
-            <button aria-label="Edit" className={`btn aspect-ratio:square p-x:0 rd:9999px ${tone.card}`} type="button">
+            <button aria-label="Edit" className={`btn aspect-ratio:square p-x:0 rd:9999px ${tone.text}`} type="button">
               <PencilIcon />
             </button>
           </div>
@@ -78,11 +78,11 @@ const rows = [
       node: (
         <div className={`${FRAME} w:[18rem] min-h:[8rem]`}>
           <div className="fab pos:absolute" hidden>
-            <button aria-label="Hidden example action" className={`btn aspect-ratio:square p-x:0 rd:9999px ${tone.solid}`} type="button">
+            <button aria-label="Hidden example action" className={`btn aspect-ratio:square p-x:0 rd:9999px btn--primary`} type="button">
               <PlusIcon />
             </button>
           </div>
-          <span className="text-caption">The hidden FAB paints no overlay.</span>
+          <span className="label-1x">The hidden FAB paints no overlay.</span>
         </div>
       ),
     },
@@ -96,11 +96,11 @@ const rows = [
           <div className={`${FRAME} w:[22rem] min-w:[22rem] h:[13rem]`}>
             <p className="m:0">Drag across this text, including the strip to the left of the round button. The column covers it, the gap between the actions covers it, and neither takes the pointer.</p>
             <div className="fab pos:absolute">
-              <button aria-label="New item" className={`btn aspect-ratio:square p-x:0 rd:9999px ${tone.solid}`} type="button">
+              <button aria-label="New item" className={`btn aspect-ratio:square p-x:0 rd:9999px btn--primary`} type="button">
                 <PlusIcon />
               </button>
               <button
-                className={`${ACTION} max-w:100cqi ${tone.card}`}
+                className={`${ACTION} max-w:100cqi ${tone.text}`}
                 onFocus={specimenHandler((event: FocusEvent<HTMLButtonElement>) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" }), '(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })')}
                 type="button"
               >

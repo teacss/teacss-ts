@@ -29,7 +29,7 @@ const rows = [
     {
       caption: "btn · loading — a decorative spinner beside the persistent action label",
       node: (
-        <button className={`btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm ${tone.outline}`} disabled type="button">
+        <button className={`btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm btn--outline`} disabled type="button">
           <span aria-hidden="true" className="loading">
             <LoaderCircleIcon className="d:block w:100% h:100%" />
           </span>
@@ -40,7 +40,7 @@ const rows = [
     {
       caption: "inline loading aligns with surrounding text",
       node: (
-        <p className="text-description text-color:neutral-950">
+        <p className="prose-2x m:0 text-color:neutral-950">
           Building the index{" "}
           <span aria-hidden="true" className={`loading ${tone.accent}`}>
             <LoaderCircleIcon className="d:block w:100% h:100%" />

@@ -14,9 +14,9 @@ function renderStepItem({ body, current, currentLabel = "Current", index, label 
         <span className={`step-marker ${current ? tone.solid : UPCOMING_MARKER}`}>{index}</span>
         <div className="step-content">
           <strong className="step-title text-color:neutral-950">
-            {label} {current && <span className="text-caption font-weight:4x">({currentLabel})</span>}
+            {label} {current && <span className="label-1x font-weight:4x">({currentLabel})</span>}
           </strong>
-          <p className="text-caption text-color:neutral-900">{body}</p>
+          <p className="label-1x text-color:neutral-900">{body}</p>
         </div>
       </div>
     </li>

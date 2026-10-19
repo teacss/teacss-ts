@@ -1,0 +1,47 @@
+import { resolveEntryConfig } from "@teacss/config";
+import { createGenerator } from "@teacss/core";
+import { presetStandard } from "@teacss/preset-standard";
+import { transform } from "lightningcss";
+import { BUILTIN_ROLE_PALETTES } from "../../preset-standard/src/role-palettes";
+import { presetOfficial } from "../src";
+
+const materials = ["surface", "sunken", "tooltip", "menu", "dialog", "fullscreen"];
+const variants = ["primary", "outline", "neutral", "minimal", "general", "success", "warning", "failure"];
+const markup = `
+<div id="materials">${materials.map((name) => `<div id="material-${name}" class="material-${name} p:4 m:4">${name}</div>`).join("")}</div>
+<div id="buttons">${variants.map((name) => `<button id="btn-${name}" class="btn btn--${name}" type="button"><span>${name}</span></button>`).join("")}</div>
+<button id="loading" class="btn btn--primary" type="button"><span>Save changes</span><span class="btn-spinner" aria-hidden="true">◌</span></button>
+<button id="atomic-button" class="btn btn--outline bg-color:neutral-400@active" type="button">Override state</button>
+<button id="large" class="btn btn--primary btn--large" type="button">Large</button>
+<button id="disabled" class="btn btn--primary" type="button" disabled>Disabled</button>
+<button id="aria-disabled" class="btn btn--primary" type="button" aria-disabled="true">Unavailable</button>
+<input id="input" class="input" aria-label="Input"><select id="select" class="select" aria-label="Select"><option>Option</option></select><textarea id="textarea" class="textarea" aria-label="Text"></textarea>
+<a id="brand" class="navbar-brand" href="#grid">Brand</a><a id="pagination" class="pagination-link" href="#grid">1</a>
+<div id="grid" class="site-grid grid-columns:2 grid-rows:2 w:80 h:40"><div id="grid-cell" class="site-cell">First</div><div class="site-cell">Second</div><div class="site-cell">Third</div><div class="site-cell">Fourth</div><span id="cross" class="site-cross i-t:50% i-s:50%" aria-hidden="true"></span></div>
+<div id="fade" class="look-faded-down"></div><dialog id="modal" class="modal modal--motion" open>Dialog</dialog>
+<div id="role" class="prose-3x-mono"><strong>Strong</strong></div><div id="override" class="heading-4x font-size:5x line-height:6x font-weight:4x">Override</div>
+`;
+const { config } = await resolveEntryConfig(`@presets "standard"; @primary "${BUILTIN_ROLE_PALETTES.join(",")}";`, import.meta.dir);
+const pages = new Map<string, string>();
+for (const preflight of [true, "on-demand"] as const) {
+  for (const layers of [false, true]) {
+    const generator = await createGenerator({ ...config, presets: [presetStandard({ preflight }), ...config.presets!, presetOfficial()], outputToCssLayers: layers } as never);
+    const { css } = await generator.generate(markup + " bg-color:neutral-100 bg-color:neutral-150@surface-layered text-color:neutral-950");
+    for (const minify of [false, true]) {
+      const route = `?preflight=${preflight}&layers=${Number(layers)}&minify=${Number(minify)}`;
+      pages.set(route, minify ? transform({ filename: "geist.css", code: Buffer.from(css), minify: true }).code.toString() : css);
+    }
+  }
+}
+const server = Bun.serve({
+  hostname: "127.0.0.1",
+  port: 0,
+  fetch(request) {
+    const route = new URL(request.url).search;
+    return new Response(
+      `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Geist alignment</title><style>${pages.get(route)}body{padding:24px}#materials{display:flex;flex-wrap:wrap}#buttons{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}#modal{position:static;margin:20px 0}#grid{margin:20px}#materials>div{min-width:120px}</style><body class="bg-color:neutral-100 bg-color:neutral-150@surface-layered text-color:neutral-950">${markup}</body></html>`,
+      { headers: { "content-type": "text/html" } },
+    );
+  },
+});
+console.log(JSON.stringify({ teacssBrowserFixture: "geist", url: server.url.href, routes: [...pages.keys()], materials, variants, palettes: BUILTIN_ROLE_PALETTES }));

@@ -1,6 +1,6 @@
 {
   "name": "@teacss/runtime",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "description": "Build-pipeline runtime for TeaCSS (context, content extraction, transformers, layers).",
   "homepage": "https://css.teasim.com",
   "funding": "https://github.com/sponsors/billgo",
@@ -10,6 +10,7 @@
   "type": "module",
   "exports": {
     ".": "./dist/index.js",
+    "./internal/bundled-assets": "./dist/internal/bundled-assets.js",
     "./source-generation": "./dist/source-generation.js",
     "./package.json": "./package.json"
   },
@@ -26,6 +27,7 @@
     "@jridgewell/remapping": "catalog:",
     "@teacss/config": "workspace:*",
     "@teacss/core": "workspace:*",
+    "css-tree": "catalog:",
     "magic-string": "catalog:",
     "unplugin-utils": "catalog:"
   },

@@ -4,8 +4,8 @@ import { AnalectsContent } from "./AnalectsContent";
 import { AnalectsTraditional } from "./AnalectsTraditional";
 
 // Written out rather than interpolated so the source scan sees the tokens.
-const scopeClasses = { hans: "prose-hans", hant: "prose-hant" } as const;
-const verticalClasses = { hans: "prose-hans writing-mode:vertical-rl", hant: "prose-hant writing-mode:vertical-rl" } as const;
+const scopeClasses = { hans: "article-hans", hant: "article-hant" } as const;
+const verticalClasses = { hans: "article-hans writing-mode:vertical-rl", hant: "article-hant writing-mode:vertical-rl" } as const;
 
 const sampleLabelClassName = "d:block m:0 m-b:2x font-family:mono font-size:[12.5px] text-color:primary-900 overflow-wrap:anywhere";
 const sampleNoteClassName = "m:0 m-b:2x font-size:[12.5px] line-height:[1.5] text-color:neutral-950";
@@ -25,10 +25,10 @@ export function ProseChineseDemo({ variant }: { variant: "hans" | "hant" }): Rea
 
   return (
     <DemoCanvas
-      title={`prose-${variant}`}
+      title={`article-${variant}`}
       intro={
         <>
-          <code>prose-{variant}</code> includes the semantic coverage of <code>prose</code> and adds what Han text needs: the spacing between Han and Latin that{" "}
+          <code>article-{variant}</code> includes the semantic coverage of <code>article</code> and adds what Han text needs: the spacing between Han and Latin that{" "}
           <a href="https://www.w3.org/TR/css-text-4/#text-autospace-property" target="_blank" rel="noreferrer" className="text-color:neutral-950 decoration-line:underline">
             W3C CSS Text 4 text-autospace
           </a>{" "}

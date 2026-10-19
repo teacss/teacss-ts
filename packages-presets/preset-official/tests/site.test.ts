@@ -51,6 +51,7 @@ describe("site shortcuts", () => {
   it("assigns shared grid borders to one owner without fixing column count", async () => {
     expect(await declarations("site-grid", "grid-template-columns")).toEqual([".site-grid{grid-template-columns:minmax(0,1fr)}"]);
     expect(await declarations("site-cell", "border-inline-start-width")).toEqual([]);
+    expect(await declarations("site-cell", "border-color")).toEqual([".site-cell{border-color:inherit}"]);
     expect(await declarations("site-cell", "border-inline-end-width")).toEqual([".site-cell{border-inline-end-width:1px}"]);
     expect(await declarations("site-cell", "border-bottom-width")).toEqual([".site-cell{border-bottom-width:1px}"]);
     expect(await declarations("site-grid", "margin-bottom")).toEqual([":where(.site-section>.site-content)>.site-grid:last-child{margin-bottom:-1px}"]);

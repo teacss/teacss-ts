@@ -1,4 +1,4 @@
-import { controlInline, controlSize, controlText, nativeControlDisabled, nativePressScale } from "../commons/control";
+import { controlInline, controlSize, nativeControlDisabled, responsiveControlText } from "../commons/control";
 import type { CustomShortcut } from "../types";
 
 export const paginationShortcuts: CustomShortcut[] = [
@@ -10,9 +10,9 @@ export const paginationShortcuts: CustomShortcut[] = [
     [
       "center-flex-inline",
       ...nativeControlDisabled,
-      ...controlText,
+      ...responsiveControlText,
       "font-weight:5x",
-      ...nativePressScale,
+      "bg-color:neutral-300@active",
       ...controlSize("h", 9, 8),
       ...controlSize("min-w", 9, 8),
       controlInline("p-x", 2.5),

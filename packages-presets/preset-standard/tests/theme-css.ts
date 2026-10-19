@@ -10,16 +10,19 @@ export function themeRegions(input: string | null | undefined) {
     if (!node.loc) throw new Error("Missing CSS source position");
     return css.slice(node.loc.start.offset, node.loc.end.offset);
   };
-  return ast.children.toArray().map((node) => {
-    if (node.type !== "Rule" || node.prelude.type !== "SelectorList") throw new Error("Expected an ordinary theme rule");
-    const selectors = node.prelude.children.toArray();
-    const selector = selectors[0];
-    const parts = selector?.type === "Selector" ? selector.children.toArray() : [];
-    const where = parts[0];
-    const roots = where?.type === "PseudoClassSelector" && where.name === "where" ? where.children?.first : undefined;
-    if (selectors.length !== 1 || parts.length !== 1 || roots?.type !== "SelectorList") throw new Error("Expected one zero-specificity selector");
-    return { roots: roots.children.toArray().map(source), body: source(node.block).slice(1, -1) };
-  });
+  return ast.children
+    .toArray()
+    .filter((node) => !(node.type === "Atrule" && node.name === "font-face"))
+    .map((node) => {
+      if (node.type !== "Rule" || node.prelude.type !== "SelectorList") throw new Error("Expected an ordinary theme rule");
+      const selectors = node.prelude.children.toArray();
+      const selector = selectors[0];
+      const parts = selector?.type === "Selector" ? selector.children.toArray() : [];
+      const where = parts[0];
+      const roots = where?.type === "PseudoClassSelector" && where.name === "where" ? where.children?.first : undefined;
+      if (selectors.length !== 1 || parts.length !== 1 || roots?.type !== "SelectorList") throw new Error("Expected one zero-specificity selector");
+      return { roots: roots.children.toArray().map(source), body: source(node.block).slice(1, -1) };
+    });
 }
 
 export function themeBodies(css: string | null | undefined): string[] {

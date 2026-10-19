@@ -1,6 +1,6 @@
 {
   "name": "@teacss/preset-standard",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "description": "The standard utility vocabulary for TeaCSS — spacing, sizing, color, layout, typography, and more.",
   "homepage": "https://css.teasim.com",
   "funding": "https://github.com/sponsors/billgo",
@@ -16,10 +16,11 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
+    "fonts",
     "README.md"
   ],
   "scripts": {
-    "build": "bunx rimraf dist && bunx tsdown --config tsdown.config.mts",
+    "build": "node scripts/generate-fonts.mjs --check && bunx rimraf dist && bunx tsdown --config tsdown.config.mts",
     "dev": "tsdown --watch"
   },
   "dependencies": {

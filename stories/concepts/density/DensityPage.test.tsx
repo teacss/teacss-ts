@@ -17,10 +17,10 @@ describe("DensityPage", () => {
     for (const row of ["default", "striped", "selected"]) expect(html).toContain(`data-density-row="${row}"`);
     expect(html).toContain("bg-color:primary-200 bg-color:primary-300@hover");
     expect(html).not.toContain("primary-400");
-    expect(html).toContain("bg-color:primary-800 bg-color:primary-850@hover text-color:primary-000");
-    expect(html).toContain("bg-color:primary-900 bg-color:primary-950@hover text-color:neutral-100");
-    expect(html).toContain("bg-color:failure-900 bg-color:failure-950@hover text-color:neutral-100");
-    expect((html.match(/bg-color:primary-800 /g) ?? []).length).toEqual(1);
+    expect(html).toContain("btn--primary");
+    expect(html).toContain("btn--success");
+    expect(html).toContain("btn--failure");
+    expect((html.match(/btn--primary/g) ?? []).length).toEqual(1);
     expect(html).toContain('aria-label="Filter assets"');
     expect(html).toContain('class="table border-color:neutral-500');
     expect(html).toContain("table border-color:neutral-500");

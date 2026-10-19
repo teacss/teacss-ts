@@ -10,8 +10,8 @@ const affixDefaults = { "--teacss-official-affix-area": "auto", "--teacss-offici
 
 export const fieldShortcuts: CustomShortcut[] = [
   ["field", ["stack-column", "ali:start", "gap:2", "min-inline-size:0"]],
-  ["field-label", ["text-label"]],
-  ["field-hint", ["text-dense", "line-height:3x", "line-height:2x@sm", "m:0"]],
+  ["field-label", ["label-2x", "font-weight:5x"]],
+  ["field-hint", ["label-1x", "line-height:3x", "line-height:2x@sm", "m:0"]],
   ["input", ["field-base"]],
   ["textarea", ["field-base", "min-block-size:20", "min-block-size:20@sm", "p-block:1.5", "line-height:4x", "line-height:3x@sm", "resize:vertical@[:where(&)]"]],
   ["field-group", ["d:grid", "gap:4", "min-inline-size:0", "m:0", "p:0", "border-width:0"]],
@@ -36,12 +36,12 @@ export const fieldShortcuts: CustomShortcut[] = [
       "grid-column:[1/-1]@[.field-group&_>_.field-legend]",
     ],
   ],
-  ["field-legend", ["text-control", "font-weight:6x", "stack-row", "gap:2", "m-e:auto", "p-x:0", "p-b:2"]],
-  ["field-row", ["stack-row", "gap:2", "content-wrap", "min-h:9", "min-h:8@sm", "text-control", "cursor:pointer@[&:has(input)]"]],
+  ["field-legend", ["label-2x", "font-weight:6x", "stack-row", "gap:2", "m-e:auto", "p-x:0", "p-b:2"]],
+  ["field-row", ["stack-row", "gap:2", "content-wrap", "min-h:9", "min-h:8@sm", "label-2x", "cursor:pointer@[&:has(input)]"]],
   [
     "field-error",
     [
-      "text-dense",
+      "label-1x",
       "line-height:3x",
       "line-height:2x@sm",
       "m:0",

@@ -1,0 +1,2216 @@
+{
+  "asOf": "2026-10-19T00:00:00+00:00",
+  "environment": {
+    "python": "3.15.0 (main, Oct  9 2026, 11:16:41) [Clang 17.0.0 (clang-1700.6.4.2)]",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "fonttools": "4.67.0",
+    "brotli": "1.2.0",
+    "uharfbuzz": "0.56.3"
+  },
+  "formulas": {
+    "xHeightRatio": "glyph x yMax / unitsPerEm at wght 400; verify OS/2.sxHeight separately",
+    "monoSizeAdjust": "(Sans xHeight / Sans unitsPerEm) / (Mono xHeight / Mono unitsPerEm) * 100%",
+    "fallbackSizeAdjust": "target xHeightRatio / fallback xHeightRatio * 100%",
+    "fallbackAscentOverride": "(target hhea.ascent / target unitsPerEm) / sizeAdjustFactor * 100%",
+    "fallbackDescentOverride": "abs(target hhea.descent / target unitsPerEm) / sizeAdjustFactor * 100%",
+    "fallbackLineGapOverride": "(target hhea.lineGap / target unitsPerEm) / sizeAdjustFactor * 100%"
+  },
+  "registry": {
+    "url": "https://registry.npmjs.org/geist",
+    "snapshotSha256": "95f4524d0cc6a3c87eb2708730ddf46b49696f246c155c7930b4507388655cd9"
+  },
+  "versions": {
+    "1.7.2": {
+      "published": "2026-06-01T14:49:50.758Z",
+      "eligibleAtAsOf": true,
+      "dist": {
+        "shasum": "96f6e5d2b3305fd27eacbd5ae4dcfbc5a15e6939",
+        "tarball": "https://registry.npmjs.org/geist/-/geist-1.7.2.tgz",
+        "fileCount": 106,
+        "integrity": "sha512-Gu5lDFa3pLRyoBlBPf0QIFHVdWAnpco7fS1bJm41jyLPFoguBgiubseUN2oLXMgqZ7uxAxDoXcHMhCY/fOTTgg==",
+        "signatures": [
+          {
+            "sig": "MEQCIGDx1CnN77uvNbWe6afiP6oTQEHILEvj7+kTMdcOQ8kUAiB68LwxS8AHeqj80ARe5UgInX0hPN5xaO4WVQIWSw6mTQ==",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "attestations": {
+          "url": "https://registry.npmjs.org/-/npm/v1/attestations/geist@1.7.2",
+          "provenance": {
+            "predicateType": "https://slsa.dev/provenance/v1"
+          }
+        },
+        "unpackedSize": 7998440
+      },
+      "tarballSha256": "88cbfaca51646078f3172802643691bb8fe2df15ca4c455b1b101e49b7d469a6",
+      "license": {
+        "source": "package/LICENSE.txt",
+        "sha256": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137",
+        "declaration": "SIL OPEN FONT LICENSE"
+      },
+      "fonts": {
+        "sans": {
+          "path": "/Users/billgo/.codex/worktrees/geist-font-prototype/teacss-ts/.cache/geist-prototype/1.7.2/package/dist/fonts/geist-sans/Geist-Variable.woff2",
+          "sha256": "a369fcf5628ea2aa4e1b9e2ec6a5b3624e365bda588e1f0f2f12b564f728fbb8",
+          "bytes": 69652,
+          "collectionIndex": 0,
+          "names": {
+            "1": "Geist",
+            "2": "Regular",
+            "4": "Geist Regular",
+            "6": "Geist-Regular",
+            "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
+            "14": "https://openfontlicense.org",
+            "16": null,
+            "17": null
+          },
+          "unitsPerEm": 1000,
+          "sxHeight": 530,
+          "xBoundsByWeight": {
+            "400": [47, 0, 538, 530],
+            "600": [46.2, 0, 582, 534],
+            "700": [45.8, 0, 604, 536]
+          },
+          "xHeightRatio": 0.53,
+          "hhea": {
+            "ascent": 1005,
+            "descent": -295,
+            "lineGap": 0
+          },
+          "OS2": {
+            "typoAscender": 1005,
+            "typoDescender": -295,
+            "typoLineGap": 0,
+            "winAscent": 1088,
+            "winDescent": 262,
+            "useTypoMetrics": true
+          },
+          "axes": [
+            {
+              "tag": "wght",
+              "min": 100.0,
+              "default": 400.0,
+              "max": 900.0
+            }
+          ],
+          "featureTags": {
+            "GSUB": ["aalt", "case", "ccmp", "dlig", "dnom", "frac", "liga", "locl", "numr", "ordn", "pnum", "sinf", "ss01", "ss02", "ss03", "ss04", "ss05", "ss06", "ss07", "ss08", "ss09", "ss10", "ss11", "subs", "sups", "tnum"],
+            "GPOS": ["kern", "mark", "mkmk"]
+          },
+          "digits": {
+            "400": {
+              "default": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [653, 374, 599, 613, 615, 606, 553, 514, 604, 593]
+              },
+              "tnum": {
+                "glyphs": ["zero.tf", "one.tf", "two.tf", "three.tf", "four.tf", "five.tf", "six.tf", "seven.tf", "eight.tf", "nine.tf"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "pnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [653, 374, 599, 613, 615, 606, 553, 514, 604, 593]
+              },
+              "zero": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [653, 374, 599, 613, 615, 606, 553, 514, 604, 593]
+              },
+              "ss02": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [653, 374, 599, 613, 615, 606, 553, 514, 604, 593]
+              }
+            },
+            "600": {
+              "default": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [673, 417, 620, 637, 643, 636, 579, 530, 644, 618]
+              },
+              "tnum": {
+                "glyphs": ["zero.tf", "one.tf", "two.tf", "three.tf", "four.tf", "five.tf", "six.tf", "seven.tf", "eight.tf", "nine.tf"],
+                "advances": [624, 624, 624, 624, 624, 624, 624, 624, 624, 624]
+              },
+              "pnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [673, 417, 620, 637, 643, 636, 579, 530, 644, 618]
+              },
+              "zero": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [673, 417, 620, 637, 643, 636, 579, 530, 644, 618]
+              },
+              "ss02": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [673, 417, 620, 637, 643, 636, 579, 530, 644, 618]
+              }
+            },
+            "700": {
+              "default": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [683, 439, 630, 650, 656, 651, 593, 536, 664, 631]
+              },
+              "tnum": {
+                "glyphs": ["zero.tf", "one.tf", "two.tf", "three.tf", "four.tf", "five.tf", "six.tf", "seven.tf", "eight.tf", "nine.tf"],
+                "advances": [636, 636, 636, 636, 636, 636, 636, 636, 636, 636]
+              },
+              "pnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [683, 439, 630, 650, 656, 651, 593, 536, 664, 631]
+              },
+              "zero": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [683, 439, 630, 650, 656, 651, 593, 536, 664, 631]
+              },
+              "ss02": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [683, 439, 630, 650, 656, 651, 593, 536, 664, 631]
+              }
+            }
+          },
+          "coverage": "U+0020-007E,U+00A0-00AC,U+00AE-0113,U+0116-012B,U+012E-0137,U+0139-013E,U+0141-0148,U+014A-014D,U+0150-017E,U+018F,U+0192,U+01A0-01A1,U+01AF-01B0,U+01CD-01CE,U+01E4-01E9,U+0218-021B,U+0237,U+0259,U+02B9,U+02BC,U+02C6-02C8,U+02D8-02DD,U+0300-0304,U+0306-030C,U+0312,U+031B,U+0323,U+0326-0328,U+0335-0338,U+039B,U+03A9,U+03BB-03BC,U+03C0,U+03C9,U+0400-045F,U+0462-0463,U+046A-046B,U+0472-0475,U+0490-0493,U+0496-0497,U+049A-049B,U+04A2-04A3,U+04AE-04B3,U+04B6-04B7,U+04BA-04BB,U+04C0,U+04CF,U+04D8-04D9,U+04E2-04E3,U+04E8-04E9,U+04EE-04EF,U+0E3F,U+1E20-1E21,U+1E80-1E85,U+1E9E,U+1EA0-1EF9,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026,U+2028-2029,U+2030,U+2032-2033,U+2039-203A,U+2044,U+2070,U+2074-2079,U+2080-2089,U+20AA,U+20AC,U+20B1,U+20B4,U+20B9,U+20BD,U+2116-2117,U+2122,U+2153-2155,U+215B-215E,U+2190-2199,U+219D,U+21A9-21AA,U+21B0-21B1,U+21B3-21B5,U+21E4-21E5,U+21E7,U+2202,U+2206,U+220F,U+2211-2212,U+221A,U+221E,U+222B,U+2236,U+2248,U+2260,U+2264-2265,U+2460-2468,U+24EA,U+24FF,U+25B2-25B3,U+25B6-25B7,U+25BC-25BD,U+25C0-25C1,U+25CA-25CC,U+25CF,U+2639-263A,U+2776-277E,U+3003,U+301C,U+A78B-A78C,U+F8FF,U+FB01-FB02"
+        },
+        "mono": {
+          "path": "/Users/billgo/.codex/worktrees/geist-font-prototype/teacss-ts/.cache/geist-prototype/1.7.2/package/dist/fonts/geist-mono/GeistMono-Variable.woff2",
+          "sha256": "fba8f577f38a2bbcbe818efa6348dd58f36303a10b8737c42fefad275be563ab",
+          "bytes": 71368,
+          "collectionIndex": 0,
+          "names": {
+            "1": "Geist Mono",
+            "2": "Regular",
+            "4": "Geist Mono Regular",
+            "6": "GeistMono-Regular",
+            "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
+            "14": "https://openfontlicense.org",
+            "16": null,
+            "17": null
+          },
+          "unitsPerEm": 1000,
+          "sxHeight": 530,
+          "xBoundsByWeight": {
+            "400": [54, 0, 546, 530],
+            "600": [40.4, 0, 559.6, 534],
+            "700": [33.6, 0, 566.4, 536]
+          },
+          "xHeightRatio": 0.53,
+          "hhea": {
+            "ascent": 1005,
+            "descent": -295,
+            "lineGap": 0
+          },
+          "OS2": {
+            "typoAscender": 1005,
+            "typoDescender": -295,
+            "typoLineGap": 0,
+            "winAscent": 1088,
+            "winDescent": 394,
+            "useTypoMetrics": true
+          },
+          "axes": [
+            {
+              "tag": "wght",
+              "min": 100.0,
+              "default": 400.0,
+              "max": 900.0
+            }
+          ],
+          "featureTags": {
+            "GSUB": ["aalt", "case", "ccmp", "dnom", "frac", "locl", "numr", "ordn", "sinf", "ss01", "ss02", "ss03", "ss04", "ss06", "ss07", "ss08", "ss09", "ss10", "ss11", "subs", "sups"],
+            "GPOS": ["mark", "mkmk"]
+          },
+          "digits": {
+            "400": {
+              "default": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "tnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "pnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "zero": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "ss02": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              }
+            },
+            "600": {
+              "default": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "tnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "pnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "zero": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "ss02": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              }
+            },
+            "700": {
+              "default": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "tnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "pnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "zero": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "ss02": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              }
+            }
+          },
+          "coverage": "U+0020-007E,U+00A0-00AC,U+00AE-0113,U+0116-012B,U+012E-0131,U+0134-0137,U+0139-013E,U+0141-0148,U+014A-014D,U+0150-017E,U+018F,U+0192,U+01A0-01A1,U+01AF-01B0,U+01CD-01CE,U+01E4-01E9,U+0218-021B,U+0237,U+0259,U+02B9,U+02BC,U+02C6-02C8,U+02D8-02DD,U+0300-0304,U+0306-030C,U+0312,U+031B,U+0323,U+0326-0328,U+0335-0338,U+039B,U+03A9,U+03BB-03BC,U+03C0,U+0400-045F,U+0462-0463,U+046A-046B,U+0472-0475,U+0490-0493,U+0496-0497,U+049A-049B,U+04A2-04A3,U+04AE-04B3,U+04B6-04B7,U+04BA-04BB,U+04C0,U+04CF,U+04D8-04D9,U+04E2-04E3,U+04E8-04E9,U+04EE-04EF,U+0E3F,U+1E20-1E21,U+1E80-1E85,U+1E9E,U+1EA0-1EF9,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026,U+2028-2029,U+2030,U+2032-2033,U+2039-203A,U+2044,U+2070,U+2074-2079,U+2080-2089,U+20AA,U+20AC,U+20B1,U+20B4,U+20B9,U+20BD,U+2107,U+2116-2117,U+2122,U+2153-2155,U+215B-215E,U+2190-2199,U+219D,U+21A9-21AA,U+21B0-21B1,U+21B3-21B5,U+21E4-21E5,U+21E7,U+2202,U+2206,U+220F,U+2211-2212,U+221A,U+221E,U+222B,U+2236,U+2248,U+2260,U+2264-2265,U+2326-2327,U+232B,U+23CE,U+240B-240C,U+2423,U+2460-2468,U+24EA,U+24FF-259F,U+25B2-25B3,U+25B6-25B7,U+25BC-25BD,U+25C0-25C1,U+25CA-25CC,U+25CF,U+2776-277E,U+3003,U+301C,U+A78B-A78C,U+F8FF"
+        }
+      }
+    },
+    "1.8.1": {
+      "published": "2026-10-16T10:52:53.100Z",
+      "eligibleAtAsOf": false,
+      "dist": {
+        "shasum": "4fbeaa138f4b4dcd8ad72c036ecc314da4ccb785",
+        "tarball": "https://registry.npmjs.org/geist/-/geist-1.8.1.tgz",
+        "fileCount": 106,
+        "integrity": "sha512-oSBhuzTvwZqGAZVC4swTRo61G/JHojtEVNR3DCToU+4nUBkG48ndKNvj4Ma7zZ+OlJkYDLT66HS+hrFszkovTg==",
+        "signatures": [
+          {
+            "sig": "MEUCIQDe9HnhO3bHI1GOwKKklD95utvknyk8sVfmsGvJMyZjGgIgKWssWr6qozGr3xH/DS17f5j2xvn3CWWnZALTpChz1Eg=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          },
+          {
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+            "sig": "MEYCIQChHAdcCUIQ7chzYy6TKCwdQnEZWdb2tDWNeJSsN8MAcgIhAI1apnTWaXtw8X+lfMjvnJrsb2wYBI5C+OiRtKovsEKR"
+          }
+        ],
+        "attestations": {
+          "url": "https://registry.npmjs.org/-/npm/v1/attestations/geist@1.8.1",
+          "provenance": {
+            "predicateType": "https://slsa.dev/provenance/v1"
+          }
+        },
+        "unpackedSize": 7998648
+      },
+      "tarballSha256": "856021a8b20f88fc57b4a3e84a29b41ae4d57a1709122598dcde923178b05a2d",
+      "license": {
+        "source": "package/LICENSE.txt",
+        "sha256": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137",
+        "declaration": "SIL OPEN FONT LICENSE"
+      },
+      "fonts": {
+        "sans": {
+          "path": "/Users/billgo/.codex/worktrees/geist-font-prototype/teacss-ts/.cache/geist-prototype/1.8.1/package/dist/fonts/geist-sans/Geist-Variable.woff2",
+          "sha256": "9ce2d97863cab59a0c7522534112d6c42a4e25c0e6b2ab37766761b0f82cfbd6",
+          "bytes": 69492,
+          "collectionIndex": 0,
+          "names": {
+            "1": "Geist",
+            "2": "Regular",
+            "4": "Geist Regular",
+            "6": "Geist-Regular",
+            "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
+            "14": "https://openfontlicense.org",
+            "16": null,
+            "17": null
+          },
+          "unitsPerEm": 1000,
+          "sxHeight": 530,
+          "xBoundsByWeight": {
+            "400": [47, 0, 538, 530],
+            "600": [46.2, 0, 582, 534],
+            "700": [45.8, 0, 604, 536]
+          },
+          "xHeightRatio": 0.53,
+          "hhea": {
+            "ascent": 1005,
+            "descent": -295,
+            "lineGap": 0
+          },
+          "OS2": {
+            "typoAscender": 1005,
+            "typoDescender": -295,
+            "typoLineGap": 0,
+            "winAscent": 1088,
+            "winDescent": 262,
+            "useTypoMetrics": true
+          },
+          "axes": [
+            {
+              "tag": "wght",
+              "min": 100.0,
+              "default": 400.0,
+              "max": 900.0
+            }
+          ],
+          "featureTags": {
+            "GSUB": ["aalt", "case", "ccmp", "dlig", "dnom", "frac", "liga", "locl", "numr", "ordn", "pnum", "sinf", "ss01", "ss02", "ss03", "ss04", "ss05", "ss06", "ss07", "ss08", "ss09", "ss10", "ss11", "subs", "sups", "tnum"],
+            "GPOS": ["kern", "mark", "mkmk"]
+          },
+          "digits": {
+            "400": {
+              "default": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [653, 374, 599, 613, 615, 606, 553, 514, 604, 593]
+              },
+              "tnum": {
+                "glyphs": ["zero.tf", "one.tf", "two.tf", "three.tf", "four.tf", "five.tf", "six.tf", "seven.tf", "eight.tf", "nine.tf"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "pnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [653, 374, 599, 613, 615, 606, 553, 514, 604, 593]
+              },
+              "zero": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [653, 374, 599, 613, 615, 606, 553, 514, 604, 593]
+              },
+              "ss02": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [653, 374, 599, 613, 615, 606, 553, 514, 604, 593]
+              }
+            },
+            "600": {
+              "default": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [673, 417, 620, 637, 643, 636, 579, 530, 644, 618]
+              },
+              "tnum": {
+                "glyphs": ["zero.tf", "one.tf", "two.tf", "three.tf", "four.tf", "five.tf", "six.tf", "seven.tf", "eight.tf", "nine.tf"],
+                "advances": [624, 624, 624, 624, 624, 624, 624, 624, 624, 624]
+              },
+              "pnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [673, 417, 620, 637, 643, 636, 579, 530, 644, 618]
+              },
+              "zero": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [673, 417, 620, 637, 643, 636, 579, 530, 644, 618]
+              },
+              "ss02": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [673, 417, 620, 637, 643, 636, 579, 530, 644, 618]
+              }
+            },
+            "700": {
+              "default": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [683, 439, 630, 650, 656, 651, 593, 536, 664, 631]
+              },
+              "tnum": {
+                "glyphs": ["zero.tf", "one.tf", "two.tf", "three.tf", "four.tf", "five.tf", "six.tf", "seven.tf", "eight.tf", "nine.tf"],
+                "advances": [636, 636, 636, 636, 636, 636, 636, 636, 636, 636]
+              },
+              "pnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [683, 439, 630, 650, 656, 651, 593, 536, 664, 631]
+              },
+              "zero": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [683, 439, 630, 650, 656, 651, 593, 536, 664, 631]
+              },
+              "ss02": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [683, 439, 630, 650, 656, 651, 593, 536, 664, 631]
+              }
+            }
+          },
+          "coverage": "U+0020-007E,U+00A0-00AC,U+00AE-0113,U+0116-012B,U+012E-0137,U+0139-013E,U+0141-0148,U+014A-014D,U+0150-017E,U+018F,U+0192,U+01A0-01A1,U+01AF-01B0,U+01CD-01CE,U+01E4-01E9,U+0218-021B,U+0237,U+0259,U+02B9,U+02BC,U+02C6-02C8,U+02D8-02DD,U+0300-0304,U+0306-030C,U+0312,U+031B,U+0323,U+0326-0328,U+0335-0338,U+039B,U+03A9,U+03BB-03BC,U+03C0,U+0400-045F,U+0462-0463,U+046A-046B,U+0472-0475,U+0490-0493,U+0496-0497,U+049A-049B,U+04A2-04A3,U+04AE-04B3,U+04B6-04B7,U+04BA-04BB,U+04C0,U+04CF,U+04D8-04D9,U+04E2-04E3,U+04E8-04E9,U+04EE-04EF,U+0E3F,U+1E20-1E21,U+1E80-1E85,U+1E9E,U+1EA0-1EF9,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026,U+2028-2029,U+2030,U+2032-2033,U+2039-203A,U+2044,U+2070,U+2074-2079,U+2080-2089,U+20AA,U+20AC,U+20B1,U+20B4,U+20B9,U+20BD,U+2116-2117,U+2122,U+2126,U+2153-2155,U+215B-215E,U+2190-2199,U+219D,U+21A9-21AA,U+21B0-21B1,U+21B3-21B5,U+21E4-21E5,U+21E7,U+2202,U+2206,U+220F,U+2211-2212,U+221A,U+221E,U+222B,U+2236,U+2248,U+2260,U+2264-2265,U+2460-2468,U+24EA,U+24FF,U+25B2-25B3,U+25B6-25B7,U+25BC-25BD,U+25C0-25C1,U+25CA-25CC,U+25CF,U+2639-263A,U+2776-277E,U+3003,U+301C,U+A78B-A78C,U+F8FF,U+FB01-FB02"
+        },
+        "mono": {
+          "path": "/Users/billgo/.codex/worktrees/geist-font-prototype/teacss-ts/.cache/geist-prototype/1.8.1/package/dist/fonts/geist-mono/GeistMono-Variable.woff2",
+          "sha256": "119f3e159fc15dd77311e929d3a657a193b57a3e625234666bc43c6e2b1127f7",
+          "bytes": 71236,
+          "collectionIndex": 0,
+          "names": {
+            "1": "Geist Mono",
+            "2": "Regular",
+            "4": "Geist Mono Regular",
+            "6": "GeistMono-Regular",
+            "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
+            "14": "https://openfontlicense.org",
+            "16": null,
+            "17": null
+          },
+          "unitsPerEm": 1000,
+          "sxHeight": 530,
+          "xBoundsByWeight": {
+            "400": [54, 0, 546, 530],
+            "600": [40.4, 0, 559.6, 534],
+            "700": [33.6, 0, 566.4, 536]
+          },
+          "xHeightRatio": 0.53,
+          "hhea": {
+            "ascent": 1005,
+            "descent": -295,
+            "lineGap": 0
+          },
+          "OS2": {
+            "typoAscender": 1005,
+            "typoDescender": -295,
+            "typoLineGap": 0,
+            "winAscent": 1088,
+            "winDescent": 394,
+            "useTypoMetrics": true
+          },
+          "axes": [
+            {
+              "tag": "wght",
+              "min": 100.0,
+              "default": 400.0,
+              "max": 900.0
+            }
+          ],
+          "featureTags": {
+            "GSUB": ["aalt", "case", "ccmp", "dnom", "frac", "locl", "numr", "ordn", "sinf", "ss01", "ss02", "ss03", "ss04", "ss06", "ss07", "ss08", "ss09", "ss10", "ss11", "subs", "sups"],
+            "GPOS": ["mark", "mkmk"]
+          },
+          "digits": {
+            "400": {
+              "default": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "tnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "pnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "zero": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "ss02": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              }
+            },
+            "600": {
+              "default": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "tnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "pnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "zero": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "ss02": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              }
+            },
+            "700": {
+              "default": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "tnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "pnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "zero": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "ss02": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              }
+            }
+          },
+          "coverage": "U+0020-007E,U+00A0-00AC,U+00AE-0113,U+0116-012B,U+012E-0131,U+0134-0137,U+0139-013E,U+0141-0148,U+014A-014D,U+0150-017E,U+018F,U+0192,U+01A0-01A1,U+01AF-01B0,U+01CD-01CE,U+01E4-01E9,U+0218-021B,U+0237,U+0259,U+02B9,U+02BC,U+02C6-02C8,U+02D8-02DD,U+0300-0304,U+0306-030C,U+0312,U+031B,U+0323,U+0326-0328,U+0335-0338,U+039B,U+03A9,U+03BB-03BC,U+03C0,U+0400-045F,U+0462-0463,U+046A-046B,U+0472-0475,U+0490-0493,U+0496-0497,U+049A-049B,U+04A2-04A3,U+04AE-04B3,U+04B6-04B7,U+04BA-04BB,U+04C0,U+04CF,U+04D8-04D9,U+04E2-04E3,U+04E8-04E9,U+04EE-04EF,U+0E3F,U+1E20-1E21,U+1E80-1E85,U+1E9E,U+1EA0-1EF9,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026,U+2028-2029,U+2030,U+2032-2033,U+2039-203A,U+2044,U+2070,U+2074-2079,U+2080-2089,U+20AA,U+20AC,U+20B1,U+20B4,U+20B9,U+20BD,U+2107,U+2116-2117,U+2122,U+2153-2155,U+215B-215E,U+2190-2199,U+219D,U+21A9-21AA,U+21B0-21B1,U+21B3-21B5,U+21E4-21E5,U+21E7,U+2202,U+2206,U+220F,U+2211-2212,U+221A,U+221E,U+222B,U+2236,U+2248,U+2260,U+2264-2265,U+2326-2327,U+232B,U+23CE,U+240B-240C,U+2423,U+2460-2468,U+24EA,U+24FF-259F,U+25B2-25B3,U+25B6-25B7,U+25BC-25BD,U+25C0-25C1,U+25CA-25CC,U+25CF,U+2776-277E,U+3003,U+301C,U+A78B-A78C,U+F8FF"
+        }
+      }
+    }
+  },
+  "subsets": {
+    "sans": {
+      "latin": {
+        "definition": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD",
+        "excludeLatinOverlap": false,
+        "unicodeRange": "U+0020-007E,U+00A0-00AC,U+00AE-00FF,U+0131,U+0152-0153,U+02BC,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026,U+2028-2029,U+2030,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212",
+        "codepointCount": 222,
+        "measurement": {
+          "path": "/Users/billgo/.codex/worktrees/geist-font-prototype/teacss-ts/.cache/geist-prototype/assets/geist-sans-latin.woff2",
+          "sha256": "7e3ca49872a47f2f150ca90cc024fc9b0ec04ade959a5cefe95cd2e86cdb4cde",
+          "bytes": 31888,
+          "collectionIndex": 0,
+          "names": {
+            "1": "Geist",
+            "2": "Regular",
+            "4": "Geist Regular",
+            "6": "Geist-Regular",
+            "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
+            "14": "https://openfontlicense.org",
+            "16": null,
+            "17": null
+          },
+          "unitsPerEm": 1000,
+          "sxHeight": 530,
+          "xBoundsByWeight": {
+            "400": [47, 0, 538, 530],
+            "600": [46.2, 0, 582, 534],
+            "700": [45.8, 0, 604, 536]
+          },
+          "xHeightRatio": 0.53,
+          "hhea": {
+            "ascent": 1005,
+            "descent": -295,
+            "lineGap": 0
+          },
+          "OS2": {
+            "typoAscender": 1005,
+            "typoDescender": -295,
+            "typoLineGap": 0,
+            "winAscent": 1088,
+            "winDescent": 262,
+            "useTypoMetrics": true
+          },
+          "axes": [
+            {
+              "tag": "wght",
+              "min": 100.0,
+              "default": 400.0,
+              "max": 900.0
+            }
+          ],
+          "featureTags": {
+            "GSUB": ["aalt", "case", "ccmp", "dlig", "dnom", "frac", "liga", "locl", "numr", "ordn", "pnum", "sinf", "ss01", "ss02", "ss03", "ss04", "ss05", "ss06", "ss07", "ss08", "ss09", "ss10", "ss11", "subs", "sups", "tnum"],
+            "GPOS": ["kern"]
+          },
+          "digits": {
+            "400": {
+              "default": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [653, 374, 599, 613, 615, 606, 553, 514, 604, 593]
+              },
+              "tnum": {
+                "glyphs": ["glyph00182", "glyph00183", "glyph00184", "glyph00185", "glyph00186", "glyph00187", "glyph00188", "glyph00189", "glyph00190", "glyph00191"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "pnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [653, 374, 599, 613, 615, 606, 553, 514, 604, 593]
+              },
+              "zero": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [653, 374, 599, 613, 615, 606, 553, 514, 604, 593]
+              },
+              "ss02": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [653, 374, 599, 613, 615, 606, 553, 514, 604, 593]
+              }
+            },
+            "600": {
+              "default": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [673, 417, 620, 637, 643, 636, 579, 530, 644, 618]
+              },
+              "tnum": {
+                "glyphs": ["glyph00182", "glyph00183", "glyph00184", "glyph00185", "glyph00186", "glyph00187", "glyph00188", "glyph00189", "glyph00190", "glyph00191"],
+                "advances": [624, 624, 624, 624, 624, 624, 624, 624, 624, 624]
+              },
+              "pnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [673, 417, 620, 637, 643, 636, 579, 530, 644, 618]
+              },
+              "zero": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [673, 417, 620, 637, 643, 636, 579, 530, 644, 618]
+              },
+              "ss02": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [673, 417, 620, 637, 643, 636, 579, 530, 644, 618]
+              }
+            },
+            "700": {
+              "default": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [683, 439, 630, 650, 656, 651, 593, 536, 664, 631]
+              },
+              "tnum": {
+                "glyphs": ["glyph00182", "glyph00183", "glyph00184", "glyph00185", "glyph00186", "glyph00187", "glyph00188", "glyph00189", "glyph00190", "glyph00191"],
+                "advances": [636, 636, 636, 636, 636, 636, 636, 636, 636, 636]
+              },
+              "pnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [683, 439, 630, 650, 656, 651, 593, 536, 664, 631]
+              },
+              "zero": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [683, 439, 630, 650, 656, 651, 593, 536, 664, 631]
+              },
+              "ss02": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [683, 439, 630, 650, 656, 651, 593, 536, 664, 631]
+              }
+            }
+          },
+          "coverage": "U+0020-007E,U+00A0-00AC,U+00AE-00FF,U+0131,U+0152-0153,U+02BC,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026,U+2028-2029,U+2030,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212"
+        }
+      },
+      "latin-ext": {
+        "definition": "U+0100-02FF,U+0300-036F,U+1E00-1EFF,U+20A0-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF",
+        "excludeLatinOverlap": true,
+        "unicodeRange": "U+0100-0113,U+0116-012B,U+012E-0130,U+0132-0137,U+0139-013E,U+0141-0148,U+014A-014D,U+0150-0151,U+0154-017E,U+018F,U+0192,U+01A0-01A1,U+01AF-01B0,U+01CD-01CE,U+01E4-01E9,U+0218-021B,U+0237,U+0259,U+02B9,U+02C7-02C8,U+02D8-02D9,U+02DB,U+02DD,U+0300-0304,U+0306-030C,U+0312,U+031B,U+0323,U+0326-0328,U+0335-0338,U+1E20-1E21,U+1E80-1E85,U+1E9E,U+1EA0-1EF9,U+20AA,U+20B1,U+20B4,U+20B9,U+20BD,U+A78B-A78C",
+        "codepointCount": 269,
+        "measurement": {
+          "path": "/Users/billgo/.codex/worktrees/geist-font-prototype/teacss-ts/.cache/geist-prototype/assets/geist-sans-latin-ext.woff2",
+          "sha256": "bdfa9238fe6cd9d52f8de1ee3c0b91ea89b2d252554a63d95419bf2628cce257",
+          "bytes": 22852,
+          "collectionIndex": 0,
+          "names": {
+            "1": "Geist",
+            "2": "Regular",
+            "4": "Geist Regular",
+            "6": "Geist-Regular",
+            "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
+            "14": "https://openfontlicense.org",
+            "16": null,
+            "17": null
+          },
+          "unitsPerEm": 1000,
+          "sxHeight": 530,
+          "xBoundsByWeight": {},
+          "xHeightRatio": null,
+          "hhea": {
+            "ascent": 1005,
+            "descent": -295,
+            "lineGap": 0
+          },
+          "OS2": {
+            "typoAscender": 1005,
+            "typoDescender": -295,
+            "typoLineGap": 0,
+            "winAscent": 1088,
+            "winDescent": 262,
+            "useTypoMetrics": true
+          },
+          "axes": [
+            {
+              "tag": "wght",
+              "min": 100.0,
+              "default": 400.0,
+              "max": 900.0
+            }
+          ],
+          "featureTags": {
+            "GSUB": ["aalt", "case", "ccmp", "locl", "ss01", "ss02", "ss03", "ss04", "ss05", "ss06", "ss08"],
+            "GPOS": ["kern", "mark", "mkmk"]
+          },
+          "digits": {},
+          "coverage": "U+0100-0113,U+0116-012B,U+012E-0130,U+0132-0137,U+0139-013E,U+0141-0148,U+014A-014D,U+0150-0151,U+0154-017E,U+018F,U+0192,U+01A0-01A1,U+01AF-01B0,U+01CD-01CE,U+01E4-01E9,U+0218-021B,U+0237,U+0259,U+02B9,U+02C7-02C8,U+02D8-02D9,U+02DB,U+02DD,U+0300-0304,U+0306-030C,U+0312,U+031B,U+0323,U+0326-0328,U+0335-0338,U+1E20-1E21,U+1E80-1E85,U+1E9E,U+1EA0-1EF9,U+20AA,U+20B1,U+20B4,U+20B9,U+20BD,U+A78B-A78C"
+        }
+      },
+      "excludedSourceCodepoints": "U+039B,U+03A9,U+03BB-03BC,U+03C0,U+03C9,U+0400-045F,U+0462-0463,U+046A-046B,U+0472-0475,U+0490-0493,U+0496-0497,U+049A-049B,U+04A2-04A3,U+04AE-04B3,U+04B6-04B7,U+04BA-04BB,U+04C0,U+04CF,U+04D8-04D9,U+04E2-04E3,U+04E8-04E9,U+04EE-04EF,U+0E3F,U+2070,U+2074-2079,U+2080-2089,U+2116-2117,U+2153-2155,U+215B-215E,U+2190,U+2192,U+2194-2199,U+219D,U+21A9-21AA,U+21B0-21B1,U+21B3-21B5,U+21E4-21E5,U+21E7,U+2202,U+2206,U+220F,U+2211,U+221A,U+221E,U+222B,U+2236,U+2248,U+2260,U+2264-2265,U+2460-2468,U+24EA,U+24FF,U+25B2-25B3,U+25B6-25B7,U+25BC-25BD,U+25C0-25C1,U+25CA-25CC,U+25CF,U+2639-263A,U+2776-277E,U+3003,U+301C,U+F8FF,U+FB01-FB02"
+    },
+    "mono": {
+      "latin": {
+        "definition": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD",
+        "excludeLatinOverlap": false,
+        "unicodeRange": "U+0020-007E,U+00A0-00AC,U+00AE-00FF,U+0131,U+0152-0153,U+02BC,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026,U+2028-2029,U+2030,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212",
+        "codepointCount": 222,
+        "measurement": {
+          "path": "/Users/billgo/.codex/worktrees/geist-font-prototype/teacss-ts/.cache/geist-prototype/assets/geist-mono-latin.woff2",
+          "sha256": "a20215fb2be995bf5cc7ad68017362d6818fbee8c40cd1a54f97faf9c3f5cc4d",
+          "bytes": 34032,
+          "collectionIndex": 0,
+          "names": {
+            "1": "Geist Mono",
+            "2": "Regular",
+            "4": "Geist Mono Regular",
+            "6": "GeistMono-Regular",
+            "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
+            "14": "https://openfontlicense.org",
+            "16": null,
+            "17": null
+          },
+          "unitsPerEm": 1000,
+          "sxHeight": 530,
+          "xBoundsByWeight": {
+            "400": [54, 0, 546, 530],
+            "600": [40.4, 0, 559.6, 534],
+            "700": [33.6, 0, 566.4, 536]
+          },
+          "xHeightRatio": 0.53,
+          "hhea": {
+            "ascent": 1005,
+            "descent": -295,
+            "lineGap": 0
+          },
+          "OS2": {
+            "typoAscender": 1005,
+            "typoDescender": -295,
+            "typoLineGap": 0,
+            "winAscent": 1088,
+            "winDescent": 394,
+            "useTypoMetrics": true
+          },
+          "axes": [
+            {
+              "tag": "wght",
+              "min": 100.0,
+              "default": 400.0,
+              "max": 900.0
+            }
+          ],
+          "featureTags": {
+            "GSUB": ["aalt", "dnom", "frac", "locl", "numr", "ordn", "sinf", "ss01", "ss02", "ss03", "ss04", "ss06", "ss07", "ss08", "ss09", "ss10", "ss11", "subs", "sups"],
+            "GPOS": []
+          },
+          "digits": {
+            "400": {
+              "default": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "tnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "pnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "zero": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "ss02": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              }
+            },
+            "600": {
+              "default": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "tnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "pnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "zero": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "ss02": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              }
+            },
+            "700": {
+              "default": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "tnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "pnum": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "zero": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              },
+              "ss02": {
+                "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+                "advances": [600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+              }
+            }
+          },
+          "coverage": "U+0020-007E,U+00A0-00AC,U+00AE-00FF,U+0131,U+0152-0153,U+02BC,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026,U+2028-2029,U+2030,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212"
+        }
+      },
+      "latin-ext": {
+        "definition": "U+0100-02FF,U+0300-036F,U+1E00-1EFF,U+20A0-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF",
+        "excludeLatinOverlap": true,
+        "unicodeRange": "U+0100-0113,U+0116-012B,U+012E-0130,U+0134-0137,U+0139-013E,U+0141-0148,U+014A-014D,U+0150-0151,U+0154-017E,U+018F,U+0192,U+01A0-01A1,U+01AF-01B0,U+01CD-01CE,U+01E4-01E9,U+0218-021B,U+0237,U+0259,U+02B9,U+02C7-02C8,U+02D8-02D9,U+02DB,U+02DD,U+0300-0304,U+0306-030C,U+0312,U+031B,U+0323,U+0326-0328,U+0335-0338,U+1E20-1E21,U+1E80-1E85,U+1E9E,U+1EA0-1EF9,U+20AA,U+20B1,U+20B4,U+20B9,U+20BD,U+A78B-A78C",
+        "codepointCount": 267,
+        "measurement": {
+          "path": "/Users/billgo/.codex/worktrees/geist-font-prototype/teacss-ts/.cache/geist-prototype/assets/geist-mono-latin-ext.woff2",
+          "sha256": "0534d6669e0871a8e7277f299389acdd93836144a1f64a3879cc606a7b7f3893",
+          "bytes": 19904,
+          "collectionIndex": 0,
+          "names": {
+            "1": "Geist Mono",
+            "2": "Regular",
+            "4": "Geist Mono Regular",
+            "6": "GeistMono-Regular",
+            "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
+            "14": "https://openfontlicense.org",
+            "16": null,
+            "17": null
+          },
+          "unitsPerEm": 1000,
+          "sxHeight": 530,
+          "xBoundsByWeight": {},
+          "xHeightRatio": null,
+          "hhea": {
+            "ascent": 1005,
+            "descent": -295,
+            "lineGap": 0
+          },
+          "OS2": {
+            "typoAscender": 1005,
+            "typoDescender": -295,
+            "typoLineGap": 0,
+            "winAscent": 1088,
+            "winDescent": 394,
+            "useTypoMetrics": true
+          },
+          "axes": [
+            {
+              "tag": "wght",
+              "min": 100.0,
+              "default": 400.0,
+              "max": 900.0
+            }
+          ],
+          "featureTags": {
+            "GSUB": ["aalt", "case", "ccmp", "locl", "ss01", "ss02", "ss03", "ss04", "ss06", "ss08"],
+            "GPOS": ["mark", "mkmk"]
+          },
+          "digits": {},
+          "coverage": "U+0100-0113,U+0116-012B,U+012E-0130,U+0134-0137,U+0139-013E,U+0141-0148,U+014A-014D,U+0150-0151,U+0154-017E,U+018F,U+0192,U+01A0-01A1,U+01AF-01B0,U+01CD-01CE,U+01E4-01E9,U+0218-021B,U+0237,U+0259,U+02B9,U+02C7-02C8,U+02D8-02D9,U+02DB,U+02DD,U+0300-0304,U+0306-030C,U+0312,U+031B,U+0323,U+0326-0328,U+0335-0338,U+1E20-1E21,U+1E80-1E85,U+1E9E,U+1EA0-1EF9,U+20AA,U+20B1,U+20B4,U+20B9,U+20BD,U+A78B-A78C"
+        }
+      },
+      "excludedSourceCodepoints": "U+039B,U+03A9,U+03BB-03BC,U+03C0,U+0400-045F,U+0462-0463,U+046A-046B,U+0472-0475,U+0490-0493,U+0496-0497,U+049A-049B,U+04A2-04A3,U+04AE-04B3,U+04B6-04B7,U+04BA-04BB,U+04C0,U+04CF,U+04D8-04D9,U+04E2-04E3,U+04E8-04E9,U+04EE-04EF,U+0E3F,U+2070,U+2074-2079,U+2080-2089,U+2107,U+2116-2117,U+2153-2155,U+215B-215E,U+2190,U+2192,U+2194-2199,U+219D,U+21A9-21AA,U+21B0-21B1,U+21B3-21B5,U+21E4-21E5,U+21E7,U+2202,U+2206,U+220F,U+2211,U+221A,U+221E,U+222B,U+2236,U+2248,U+2260,U+2264-2265,U+2326-2327,U+232B,U+23CE,U+240B-240C,U+2423,U+2460-2468,U+24EA,U+24FF-259F,U+25B2-25B3,U+25B6-25B7,U+25BC-25BD,U+25C0-25C1,U+25CA-25CC,U+25CF,U+2776-277E,U+3003,U+301C,U+F8FF"
+    }
+  },
+  "localFallbacks": {
+    "SF Pro": {
+      "path": "/System/Library/Fonts/SFNS.ttf",
+      "sha256": "44890958f3e0b997028121ed7c7a789f3f5cce227c7a93ce8f86ec0db26da571",
+      "bytes": 7872432,
+      "collectionIndex": 0,
+      "names": {
+        "1": "System Font",
+        "2": "Regular",
+        "4": "System Font",
+        "6": ".SFNS-Regular",
+        "13": "Copyright \u00a9 2015-2026 Apple Inc. All rights reserved. Your use of the San Francisco font is subject to the terms of the applicable OS Software License Agreement.",
+        "14": null,
+        "16": null,
+        "17": "Regular"
+      },
+      "unitsPerEm": 2048,
+      "sxHeight": 1040,
+      "xBoundsByWeight": {
+        "400": [32, 0, 927, 1040],
+        "600": [25, 0, 1015.3333333333334, 1061.3333333333333],
+        "700": [21.5, 0, 1059.5, 1072]
+      },
+      "xHeightRatio": 0.5078125,
+      "hhea": {
+        "ascent": 1980,
+        "descent": -432,
+        "lineGap": 0
+      },
+      "OS2": {
+        "typoAscender": 1980,
+        "typoDescender": -432,
+        "typoLineGap": 0,
+        "winAscent": 1980,
+        "winDescent": 432,
+        "useTypoMetrics": false
+      },
+      "axes": [
+        {
+          "tag": "wdth",
+          "min": 30.0,
+          "default": 100.0,
+          "max": 150.0
+        },
+        {
+          "tag": "opsz",
+          "min": 17.0,
+          "default": 28.0,
+          "max": 96.0
+        },
+        {
+          "tag": "GRAD",
+          "min": 400.0,
+          "default": 400.0,
+          "max": 1000.0
+        },
+        {
+          "tag": "wght",
+          "min": 1.0,
+          "default": 400.0,
+          "max": 1000.0
+        }
+      ],
+      "featureTags": {
+        "GSUB": [
+          "THEX",
+          "appl",
+          "c2sc",
+          "calt",
+          "case",
+          "ccmp",
+          "cv01",
+          "cv02",
+          "cv03",
+          "cv04",
+          "cv05",
+          "cv06",
+          "cv07",
+          "cv08",
+          "cv09",
+          "cv10",
+          "cv11",
+          "cv12",
+          "cv13",
+          "dnom",
+          "frac",
+          "liga",
+          "locl",
+          "numr",
+          "ordn",
+          "pnum",
+          "rlig",
+          "rtlm",
+          "smcp",
+          "ss01",
+          "ss02",
+          "ss03",
+          "ss04",
+          "ss06",
+          "ss07",
+          "ss09",
+          "subs",
+          "sups",
+          "tnum"
+        ],
+        "GPOS": ["kern", "ss09"]
+      },
+      "digits": {
+        "400": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1222, 908, 1159, 1212, 1238, 1198, 1264, 1120, 1228, 1264]
+          },
+          "tnum": {
+            "glyphs": ["zero.tnum", "one.tnum", "two.tnum", "three.tnum", "four.tnum", "five.tnum", "six.tnum", "seven.tnum", "eight.tnum", "nine.tnum"],
+            "advances": [1238, 1238, 1238, 1238, 1238, 1238, 1238, 1238, 1238, 1238]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1222, 908, 1159, 1212, 1238, 1198, 1264, 1120, 1228, 1264]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1222, 908, 1159, 1212, 1238, 1198, 1264, 1120, 1228, 1264]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four.1", "five", "six", "seven", "eight", "nine"],
+            "advances": [1222, 908, 1159, 1212, 1219, 1198, 1264, 1120, 1228, 1264]
+          }
+        },
+        "600": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1296, 958, 1210, 1264, 1297, 1253, 1312, 1154, 1295, 1312]
+          },
+          "tnum": {
+            "glyphs": ["zero.tnum", "one.tnum", "two.tnum", "three.tnum", "four.tnum", "five.tnum", "six.tnum", "seven.tnum", "eight.tnum", "nine.tnum"],
+            "advances": [1296, 1296, 1296, 1296, 1296, 1296, 1296, 1296, 1296, 1296]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1296, 958, 1210, 1264, 1297, 1253, 1312, 1154, 1295, 1312]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1296, 958, 1210, 1264, 1297, 1253, 1312, 1154, 1295, 1312]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four.1", "five", "six", "seven", "eight", "nine"],
+            "advances": [1296, 958, 1210, 1264, 1274, 1253, 1312, 1154, 1295, 1312]
+          }
+        },
+        "700": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1333, 983, 1235, 1290, 1326, 1280, 1336, 1172, 1329, 1336]
+          },
+          "tnum": {
+            "glyphs": ["zero.tnum", "one.tnum", "two.tnum", "three.tnum", "four.tnum", "five.tnum", "six.tnum", "seven.tnum", "eight.tnum", "nine.tnum"],
+            "advances": [1325, 1325, 1325, 1325, 1325, 1325, 1325, 1325, 1325, 1325]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1333, 983, 1235, 1290, 1326, 1280, 1336, 1172, 1329, 1336]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1333, 983, 1235, 1290, 1326, 1280, 1336, 1172, 1329, 1336]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four.1", "five", "six", "seven", "eight", "nine"],
+            "advances": [1333, 983, 1235, 1290, 1302, 1280, 1336, 1172, 1329, 1336]
+          }
+        }
+      },
+      "coverage": "U+0020-007E,U+00A0-00AC,U+00AE-0148,U+014A-017F,U+0181,U+018A,U+018E-0192,U+0194,U+0197-0199,U+019B,U+019F-01A1,U+01A9,U+01AF-01B0,U+01B3-01B4,U+01B7,U+01C0-01ED,U+01F0-01F5,U+01F8-021B,U+021E-021F,U+0226-0233,U+0237,U+023A-023C,U+0242,U+0250-02B2,U+02B4,U+02B7-02BC,U+02BE-02C0,U+02C6-02C8,U+02CC,U+02D0-02D1,U+02D8-02DE,U+02E0,U+02E4,U+0300-0304,U+0306-030C,U+030F,U+0311,U+0313,U+0315,U+0318-0320,U+0323-032A,U+032C-0332,U+0334-033D,U+035C-035F,U+0361,U+037E,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03CE,U+03DC-03DD,U+0400-045F,U+0462-0463,U+0472-0477,U+048A-04FF,U+0510-0513,U+051C-051D,U+0524-0527,U+052E-052F,U+0E3F,U+16AB,U+1D00-1D01,U+1D04-1D07,U+1D0A-1D0F,U+1D18-1D1C,U+1D20-1D22,U+1D26-1D2B,U+1D70,U+1D7B,U+1DBB,U+1DBF,U+1E00-1E99,U+1E9E,U+1EA0-1EF9,U+1FBF,U+1FFE,U+2000-200D,U+2010-2014,U+2016,U+2018-201A,U+201C-201E,U+2020-2023,U+2026,U+2028-2029,U+202F-2030,U+2032-2034,U+2038-203A,U+203D,U+203F,U+2041-2044,U+2053-2054,U+205F-2060,U+2070-2071,U+2074-208E,U+2090-2093,U+2095-209C,U+20A1-20AE,U+20B1-20B5,U+20B8-20BA,U+20BC-20BF,U+20C1,U+20DD-20DE,U+2100-2101,U+2103-2106,U+2109,U+2116-2117,U+2120,U+2122,U+2126,U+212A-212B,U+2144,U+2150-215E,U+2160-217F,U+2183-2184,U+2189,U+2190-2194,U+2196-2199,U+21BA-21BB,U+21C5,U+21E7,U+21EA,U+2202,U+2206-2207,U+220F,U+2211-2212,U+2217-221B,U+221E,U+222B,U+223C,U+2248,U+2260-2261,U+2264-2265,U+2295-2297,U+229C-229D,U+22C5,U+2300,U+2303,U+2305,U+2318,U+2325-2327,U+232B,U+2387,U+238B,U+23CE-23CF,U+23FB-23FE,U+2460-2468,U+2472,U+24B6-24CF,U+24EA,U+24F3,U+24FF,U+2502,U+25A0-25A1,U+25B2-25B4,U+25B6-25B8,U+25BC-25BE,U+25C0-25C2,U+25CA-25CB,U+25CF,U+25E6,U+2605-2606,U+2611-2612,U+263E,U+2660-2667,U+266D-266F,U+26A0,U+26AC,U+2708,U+2713,U+2717,U+275B-275E,U+2776-277E,U+2780-2788,U+278A-2792,U+27A4,U+2912-2913,U+2934-2937,U+2981,U+2B58,U+2C62,U+2C65,U+2C71,U+2E3A-2E3B,U+3003,U+A730-A731,U+A789,U+A78B-A78C,U+A7AF,U+F6D5-F6D8,U+F765,U+F798-F79B,U+F79E,U+F860-F861,U+F8FF,U+FB01-FB02,U+FFFC-FFFD,U+1F10B-1F10C,U+1F130-1F149,U+1F150-1F16B,U+1F170-1F189,U+100BB7"
+    },
+    "SF Mono": {
+      "path": "/System/Library/Fonts/SFNSMono.ttf",
+      "sha256": "fc99d1608690ab5f2e1f78af9fbd4ef9ffef61f3eef36ceeea3ac3c844e652d4",
+      "bytes": 218796,
+      "collectionIndex": 0,
+      "names": {
+        "1": ".SF NS Mono",
+        "2": "Light",
+        "4": ".SF NS Mono Light",
+        "6": ".SFNSMono-Light",
+        "13": "This SF Mono Font (the \u201cApple Font\u201d) is licensed to you by Apple Inc. (\u201cApple\u201d) in consideration of your agreement to the following terms. If you do not agree with these terms, do not use the Apple Font.\n\nYou may use the Apple Font solely in conjunction with Apple-branded applications, including, but not limited to, Xcode, Terminal.app and Console.app. You may not embed or use the Apple Font in or with any other software applications or programs or other products and you may not use the Apple Font to create, develop, display or otherwise distribute any content, documentation, artwork or any other work product.\n\nYou may use the Apple Font only for the purposes described in this License or as otherwise expressly permitted by Apple in writing.",
+        "14": "http://www.apple.com/",
+        "16": null,
+        "17": null
+      },
+      "unitsPerEm": 2048,
+      "sxHeight": 1077,
+      "xBoundsByWeight": {
+        "400": [159.33799571593184, 0, 1107.4880042461562, 1083.2640013648358],
+        "600": [122.00279742955911, 0, 1144.4928025476936, 1095.1584008189016],
+        "700": [103.33519828637274, 0, 1162.9952016984623, 1101.1056005459343]
+      },
+      "xHeightRatio": 0.5289375006664238,
+      "hhea": {
+        "ascent": 1980,
+        "descent": -432,
+        "lineGap": 0
+      },
+      "OS2": {
+        "typoAscender": 1980,
+        "typoDescender": -432,
+        "typoLineGap": 0,
+        "winAscent": 1980,
+        "winDescent": 432,
+        "useTypoMetrics": false
+      },
+      "axes": [
+        {
+          "tag": "YAXS",
+          "min": 294.673095703125,
+          "default": 294.673095703125,
+          "max": 900.0
+        },
+        {
+          "tag": "wght",
+          "min": 294.673095703125,
+          "default": 294.673095703125,
+          "max": 900.0
+        }
+      ],
+      "featureTags": {
+        "GSUB": ["c2sc", "ccmp", "locl", "smcp", "ss03", "ss04"]
+      },
+      "digits": {
+        "400": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266]
+          }
+        },
+        "600": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266]
+          }
+        },
+        "700": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266, 1266]
+          }
+        }
+      },
+      "coverage": "U+0020-007E,U+00A0-00AC,U+00AE-0137,U+0139-0148,U+014C-017E,U+0190,U+0192,U+01A0-01A1,U+01AF-01B0,U+01B3-01B4,U+01C4-01DC,U+01DE-01E3,U+01E6-01ED,U+01F1-01F5,U+01F8-021B,U+021E-021F,U+0226-0233,U+0237,U+025B,U+02BC,U+02C6-02C7,U+02D8-02DD,U+0300-0304,U+0306-030C,U+030F,U+0311,U+031B,U+0323-0328,U+032D-032E,U+0330-0331,U+037E,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03CE,U+0400-045F,U+0462-0463,U+0472-0475,U+048A-04FF,U+0510-0513,U+051C-051D,U+0524-0527,U+052E-052F,U+0E3F,U+1E00-1E99,U+1E9E,U+1EA0-1EF9,U+2010-2014,U+2018-201A,U+201C-201E,U+2020-2023,U+2026,U+2030,U+2032-2034,U+2039-203A,U+2043-2044,U+2070-2071,U+2074-207F,U+20A1-20AE,U+20B1-20B5,U+20B8-20BA,U+20BC-20BF,U+20DD-20DE,U+2116-2117,U+2122,U+2126,U+2190-2199,U+21E7,U+2202,U+2206,U+220F,U+2211-2213,U+2219-221A,U+221E,U+222B,U+2248,U+2260,U+2264-2265,U+2303,U+2318,U+2325-2327,U+232B,U+23CE,U+2423,U+2460-2468,U+24EA,U+24FF-25A1,U+25B2,U+25B4,U+25B6,U+25B8,U+25BC,U+25BE,U+25C0,U+25C2,U+25CA-25CB,U+25CF,U+25E6,U+2713,U+2717,U+275B-275E,U+278A-2792,U+2934-2937,U+F6D5-F6D8,U+F8FF,U+FB01-FB02"
+    },
+    "Arial": {
+      "path": "/System/Library/Fonts/Supplemental/Arial.ttf",
+      "sha256": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+      "bytes": 773236,
+      "collectionIndex": 0,
+      "names": {
+        "1": "Arial",
+        "2": "Regular",
+        "4": "Arial",
+        "6": "ArialMT",
+        "13": "You may use this font to display and print content as permitted by the license terms for the product in which this font is included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content.",
+        "14": null,
+        "16": null,
+        "17": null
+      },
+      "unitsPerEm": 2048,
+      "sxHeight": 1062,
+      "xBoundsByWeight": {
+        "400": [15, 0, 1009, 1062],
+        "600": [15, 0, 1009, 1062],
+        "700": [15, 0, 1009, 1062]
+      },
+      "xHeightRatio": 0.5185546875,
+      "hhea": {
+        "ascent": 1854,
+        "descent": -434,
+        "lineGap": 67
+      },
+      "OS2": {
+        "typoAscender": 1491,
+        "typoDescender": -431,
+        "typoLineGap": 307,
+        "winAscent": 1854,
+        "winDescent": 434,
+        "useTypoMetrics": false
+      },
+      "axes": [],
+      "featureTags": {
+        "GSUB": ["ccmp", "dlig", "fina", "init", "isol", "liga", "locl", "medi", "rlig"],
+        "GPOS": ["kern", "mark", "mkmk"]
+      },
+      "digits": {
+        "400": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          }
+        },
+        "600": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          }
+        },
+        "700": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          }
+        }
+      },
+      "coverage": "U+0020-007E,U+00A0-036F,U+0374-0375,U+037A-037E,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03CE,U+03D0-0486,U+0488-0513,U+0591-05C7,U+05D0-05EA,U+05F0-05F4,U+0600-0603,U+060B-0615,U+061B,U+061E-061F,U+0621-063A,U+0640-065E,U+0660-06FF,U+0750-076D,U+1D00-1DCA,U+1DFE-1E9B,U+1EA0-1EF9,U+1F00-1F15,U+1F18-1F1D,U+1F20-1F45,U+1F48-1F4D,U+1F50-1F57,U+1F59,U+1F5B,U+1F5D,U+1F5F-1F7D,U+1F80-1FB4,U+1FB6-1FC4,U+1FC6-1FD3,U+1FD6-1FDB,U+1FDD-1FEF,U+1FF2-1FF4,U+1FF6-1FFE,U+2000-200F,U+2012-2022,U+2026,U+202A-202E,U+2030,U+2032-2034,U+2039-203A,U+203C,U+203E,U+2044,U+205E,U+206A-206F,U+207F,U+2090-2094,U+20A0-20B5,U+2105,U+2113,U+2116-2117,U+2122,U+2126,U+212E,U+214D-214E,U+2153-2154,U+215B-215E,U+2184,U+2190-2195,U+21A8,U+2202,U+2206,U+220F,U+2211-2212,U+2215,U+2219-221A,U+221E-221F,U+2229,U+222B,U+2248,U+2260-2261,U+2264-2265,U+2302,U+2310,U+2320-2321,U+2500,U+2502,U+250C,U+2510,U+2514,U+2518,U+251C,U+2524,U+252C,U+2534,U+253C,U+2550-256C,U+2580,U+2584,U+2588,U+258C,U+2590-2593,U+25A0-25A1,U+25AA-25AC,U+25B2,U+25BA,U+25BC,U+25C4,U+25CA-25CC,U+25CF,U+25D8-25D9,U+25E6,U+263A-263C,U+2640,U+2642,U+2660,U+2663,U+2665-2666,U+266A-266B,U+266F,U+2C60-2C6C,U+2C74-2C77,U+2E17,U+A717-A71A,U+A720-A721,U+FB01-FB02,U+FB1D-FB36,U+FB38-FB3C,U+FB3E,U+FB40-FB41,U+FB43-FB44,U+FB46-FBB1,U+FBD3-FBE9,U+FBFC-FBFF,U+FC5E-FC62,U+FD3E-FD3F,U+FDF2,U+FDFC,U+FE20-FE23,U+FE80-FEFC,U+FFFC"
+    },
+    "Roboto Local": {
+      "path": "/Users/billgo/Library/Fonts/Roboto-Regular.ttf",
+      "sha256": "dbd285b518e398832f6f4a736109c355ce25a49546bfce41bab256c9ef7e56eb",
+      "bytes": 146004,
+      "collectionIndex": 0,
+      "names": {
+        "1": "Roboto",
+        "2": "Regular",
+        "4": "Roboto Regular",
+        "6": "Roboto-Regular",
+        "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
+        "14": "https://openfontlicense.org",
+        "16": null,
+        "17": null
+      },
+      "unitsPerEm": 2048,
+      "sxHeight": 1082,
+      "xBoundsByWeight": {
+        "400": [42, 0, 971, 1082],
+        "600": [42, 0, 971, 1082],
+        "700": [42, 0, 971, 1082]
+      },
+      "xHeightRatio": 0.5283203125,
+      "hhea": {
+        "ascent": 1900,
+        "descent": -500,
+        "lineGap": 0
+      },
+      "OS2": {
+        "typoAscender": 1536,
+        "typoDescender": -512,
+        "typoLineGap": 102,
+        "winAscent": 1946,
+        "winDescent": 512,
+        "useTypoMetrics": false
+      },
+      "axes": [],
+      "featureTags": {
+        "GSUB": ["c2sc", "ccmp", "dlig", "dnom", "frac", "liga", "lnum", "locl", "numr", "onum", "pnum", "smcp", "ss01", "ss02", "ss03", "ss04", "ss05", "ss06", "ss07", "subs", "sups", "tnum"],
+        "GPOS": ["cpsp", "kern"]
+      },
+      "digits": {
+        "400": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "glyph00629", "seven", "glyph00631", "nine"],
+            "advances": [1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151]
+          },
+          "pnum": {
+            "glyphs": ["glyph01199", "glyph00651", "glyph01192", "glyph01193", "glyph01194", "glyph01195", "glyph01196", "glyph00640", "glyph01197", "glyph01198"],
+            "advances": [1191, 889, 1151, 1151, 1151, 1151, 1171, 1057, 1191, 1171]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151]
+          }
+        },
+        "600": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "glyph00629", "seven", "glyph00631", "nine"],
+            "advances": [1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151]
+          },
+          "pnum": {
+            "glyphs": ["glyph01199", "glyph00651", "glyph01192", "glyph01193", "glyph01194", "glyph01195", "glyph01196", "glyph00640", "glyph01197", "glyph01198"],
+            "advances": [1191, 889, 1151, 1151, 1151, 1151, 1171, 1057, 1191, 1171]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151]
+          }
+        },
+        "700": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "glyph00629", "seven", "glyph00631", "nine"],
+            "advances": [1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151]
+          },
+          "pnum": {
+            "glyphs": ["glyph01199", "glyph00651", "glyph01192", "glyph01193", "glyph01194", "glyph01195", "glyph01196", "glyph00640", "glyph01197", "glyph01198"],
+            "advances": [1191, 889, 1151, 1151, 1151, 1151, 1171, 1057, 1191, 1171]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151]
+          }
+        }
+      },
+      "coverage": "U+0000,U+0002,U+000D,U+0020-007E,U+00A0-017F,U+018F,U+0192,U+01A0-01A1,U+01AF-01B0,U+01F0,U+01FA-01FF,U+0218-021B,U+0237,U+0259,U+02BC,U+02C6-02C7,U+02C9,U+02D8-02DD,U+02F3,U+0300-0301,U+0303,U+0309,U+030F,U+0323,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03CE,U+03D1-03D2,U+03D6,U+0400-0486,U+0488-0513,U+1E00-1E01,U+1E3E-1E3F,U+1E80-1E85,U+1EA0-1EF9,U+1F4D,U+2000-200B,U+2010-2011,U+2013-2015,U+2017-201E,U+2020-2022,U+2025-2027,U+2030,U+2032-2033,U+2039-203A,U+203C,U+2044,U+2070,U+2074-208E,U+20A3-20A4,U+20A6-20AC,U+20B1,U+20B9-20BA,U+20BC-20BD,U+2105,U+2113,U+2116,U+2122,U+2126,U+212E,U+215B-215E,U+2202,U+2206,U+220F,U+2211-2212,U+221A,U+221E,U+222B,U+2248,U+2260,U+2264-2265,U+25CA,U+EE01-EE02,U+F6C3,U+FB01-FB04,U+FEFF,U+FFFC-FFFD"
+    },
+    "Arial Bold": {
+      "path": "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+      "sha256": "d72db21f9242aedd6b917d8549ad5921766b24d5f8d0becfda2ff4c620b3c2e0",
+      "bytes": 750984,
+      "collectionIndex": 0,
+      "names": {
+        "1": "Arial",
+        "2": "Bold",
+        "4": "Arial Bold",
+        "6": "Arial-BoldMT",
+        "13": "You may use this font to display and print content as permitted by the license terms for the product in which this font is included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content.",
+        "14": null,
+        "16": null,
+        "17": null
+      },
+      "unitsPerEm": 2048,
+      "sxHeight": 1062,
+      "xBoundsByWeight": {
+        "400": [12, 0, 1120, 1062],
+        "600": [12, 0, 1120, 1062],
+        "700": [12, 0, 1120, 1062]
+      },
+      "xHeightRatio": 0.5185546875,
+      "hhea": {
+        "ascent": 1854,
+        "descent": -434,
+        "lineGap": 67
+      },
+      "OS2": {
+        "typoAscender": 1491,
+        "typoDescender": -431,
+        "typoLineGap": 307,
+        "winAscent": 1854,
+        "winDescent": 434,
+        "useTypoMetrics": false
+      },
+      "axes": [],
+      "featureTags": {
+        "GSUB": ["ccmp", "dlig", "fina", "init", "isol", "liga", "locl", "medi", "rlig"],
+        "GPOS": ["kern", "mark", "mkmk"]
+      },
+      "digits": {
+        "400": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          }
+        },
+        "600": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          }
+        },
+        "700": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139, 1139]
+          }
+        }
+      },
+      "coverage": "U+0020-007E,U+00A0-036F,U+0374-0375,U+037A-037E,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03CE,U+03D0-0486,U+0488-0513,U+0591-05C7,U+05D0-05EA,U+05F0-05F4,U+0600-0603,U+060B-0615,U+061B,U+061E-061F,U+0621-063A,U+0640-065E,U+0660-06FF,U+0750-076D,U+1D00-1DCA,U+1DFE-1E9B,U+1EA0-1EF9,U+1F00-1F15,U+1F18-1F1D,U+1F20-1F45,U+1F48-1F4D,U+1F50-1F57,U+1F59,U+1F5B,U+1F5D,U+1F5F-1F7D,U+1F80-1FB4,U+1FB6-1FC4,U+1FC6-1FD3,U+1FD6-1FDB,U+1FDD-1FEF,U+1FF2-1FF4,U+1FF6-1FFE,U+2000-200F,U+2012-2022,U+2026,U+202A-202E,U+2030,U+2032-2034,U+2039-203A,U+203C,U+203E,U+2044,U+205E,U+206A-206F,U+207F,U+2090-2094,U+20A0-20B5,U+2105,U+2113,U+2116-2117,U+2122,U+2126,U+212E,U+214D-214E,U+2153-2154,U+215B-215E,U+2184,U+2190-2195,U+21A8,U+2202,U+2206,U+220F,U+2211-2212,U+2215,U+2219-221A,U+221E-221F,U+2229,U+222B,U+2248,U+2260-2261,U+2264-2265,U+2302,U+2310,U+2320-2321,U+2500,U+2502,U+250C,U+2510,U+2514,U+2518,U+251C,U+2524,U+252C,U+2534,U+253C,U+2550-256C,U+2580,U+2584,U+2588,U+258C,U+2590-2593,U+25A0-25A1,U+25AA-25AC,U+25B2,U+25BA,U+25BC,U+25C4,U+25CA-25CC,U+25CF,U+25D8-25D9,U+25E6,U+263A-263C,U+2640,U+2642,U+2660,U+2663,U+2665-2666,U+266A-266B,U+266F,U+2C60-2C6C,U+2C74-2C77,U+2E17,U+A717-A71A,U+A720-A721,U+FB01-FB02,U+FB1D-FB36,U+FB38-FB3C,U+FB3E,U+FB40-FB41,U+FB43-FB44,U+FB46-FBB1,U+FBD3-FBE9,U+FBFC-FBFF,U+FC5E-FC62,U+FD3E-FD3F,U+FDF2,U+FDFC,U+FE20-FE23,U+FE80-FEFC,U+FFFC"
+    },
+    "Menlo": {
+      "path": "/System/Library/Fonts/Menlo.ttc",
+      "sha256": "f2d400484a6aace67980730ec0a9ef24ce9e535a2604f118e6fdc2510021b85f",
+      "bytes": 2134132,
+      "collectionIndex": 0,
+      "names": {
+        "1": "Menlo",
+        "2": "Regular",
+        "4": "Menlo Regular",
+        "6": "Menlo-Regular",
+        "13": null,
+        "14": null,
+        "16": null,
+        "17": null
+      },
+      "unitsPerEm": 2048,
+      "sxHeight": 1120,
+      "xBoundsByWeight": {
+        "400": [76, 0, 1157, 1120],
+        "600": [76, 0, 1157, 1120],
+        "700": [76, 0, 1157, 1120]
+      },
+      "xHeightRatio": 0.546875,
+      "hhea": {
+        "ascent": 1901,
+        "descent": -483,
+        "lineGap": 0
+      },
+      "OS2": {
+        "typoAscender": 1556,
+        "typoDescender": -492,
+        "typoLineGap": 410,
+        "winAscent": 1901,
+        "winDescent": 483,
+        "useTypoMetrics": false
+      },
+      "axes": [],
+      "featureTags": {},
+      "digits": {
+        "400": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233]
+          }
+        },
+        "600": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233]
+          }
+        },
+        "700": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233, 1233]
+          }
+        }
+      },
+      "coverage": "U+0020-007E,U+00A0-01C3,U+01CD-01E3,U+01E6-01F0,U+01F4-01F6,U+01F8-01F9,U+01FC-0221,U+0224-0241,U+0244-0245,U+024C-024D,U+0250-02B9,U+02BB-02C1,U+02C6-02C9,U+02CC-02CD,U+02D0-02D3,U+02D6-02DE,U+02E0-02E9,U+02EE,U+02F3,U+0300-033F,U+0343,U+0358,U+0361,U+0374-0375,U+037A,U+037E,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03CE,U+03D0-03E1,U+03F0-045F,U+0472-0473,U+0490-049B,U+04A2-04A3,U+04AA-04B3,U+04BA-04BB,U+04C0-04C4,U+04C7-04C8,U+04CB-04CC,U+04CF-04F9,U+0510-0511,U+051A-051D,U+10D0-10FC,U+1C90-1CBA,U+1D02,U+1D08-1D09,U+1D14,U+1D16-1D17,U+1D1D-1D1F,U+1D2C-1D2E,U+1D30-1D3C,U+1D3E-1D5B,U+1D62-1D65,U+1D77-1D78,U+1D7B,U+1D85,U+1D9B-1DB7,U+1DB9-1DBF,U+1E00-1E13,U+1E18-1E2D,U+1E30-1E4B,U+1E54-1E63,U+1E68-1E77,U+1E7C-1E99,U+1E9B,U+1E9F-1EA1,U+1EAC-1EAD,U+1EB0-1EB1,U+1EB6-1EB9,U+1EBC-1EBD,U+1EC6-1EC7,U+1ECA-1ECD,U+1ED8-1EDD,U+1EE0-1EE5,U+1EE8-1EEB,U+1EEE-1EF5,U+1EF8-1EF9,U+1F00-1F15,U+1F18-1F1D,U+1F20-1F45,U+1F48-1F4D,U+1F50-1F57,U+1F59,U+1F5B,U+1F5D,U+1F5F-1F7D,U+1F80-1FB4,U+1FB6-1FC4,U+1FC6-1FD3,U+1FD6-1FDB,U+1FDD-1FEF,U+1FF2-1FF4,U+1FF6-1FFE,U+2000-200A,U+2010-2015,U+2017-2023,U+2026,U+202F-2037,U+2039-203A,U+203C-203E,U+2045-2049,U+205F,U+2070-2071,U+2074-208E,U+2090-2094,U+20A0-20B5,U+2102,U+2105,U+210D,U+2115-2117,U+2119-211A,U+211D,U+2122,U+2124,U+2126,U+212A-212B,U+212E,U+2153-215F,U+2190-220D,U+220F,U+2211-2213,U+2215,U+2217-2220,U+2227-222D,U+2238-223D,U+2241-2269,U+226D-228B,U+228F-2292,U+2295-22A1,U+22C5-22C6,U+22CD,U+22DA-22E9,U+22EF,U+2300-2306,U+2308-2315,U+2318-2319,U+231C-2321,U+2325-2328,U+232B,U+2335,U+2337-233E,U+2341-2344,U+2347-2349,U+234B-234D,U+2350,U+2352-2354,U+2357-235C,U+235E-2360,U+2363-2365,U+2368-2369,U+236B-2370,U+2373-237A,U+237D,U+2380-2383,U+2388-238B,U+2395,U+239B-23AE,U+23CE-23CF,U+2423,U+2500-262F,U+2638-268B,U+2690-269C,U+26A0-26A1,U+26B0-26B1,U+2701-2704,U+2706-2709,U+270C-2727,U+2729-274B,U+274D,U+274F-2752,U+2756,U+2758-275E,U+2761-2775,U+2794,U+2798-27AF,U+27B1-27BE,U+27C5-27C6,U+27E0,U+27E8-27E9,U+29EB,U+29FA-29FB,U+2A2F,U+2B12-2B1A,U+2C64,U+2C6E-2C6F,U+2C75-2C77,U+2C79-2C7A,U+2C7C-2C7D,U+2E18,U+2E2E,U+A708-A716,U+A71B-A71F,U+A789-A78C,U+F6C5,U+FB01-FB02,U+FEFF,U+FFF9-FFFD"
+    },
+    "Monaco": {
+      "path": "/System/Library/Fonts/Monaco.ttf",
+      "sha256": "c6e990f6429fae28eb85321375dd335252f1122aa64c19fec553619a140724ef",
+      "bytes": 529148,
+      "collectionIndex": 0,
+      "names": {
+        "1": "Monaco",
+        "2": "Regular",
+        "4": "Monaco",
+        "6": "Monaco",
+        "13": null,
+        "14": null,
+        "16": null,
+        "17": null
+      },
+      "unitsPerEm": 2048,
+      "sxHeight": 1117,
+      "xBoundsByWeight": {
+        "400": [56, 0, 1181, 1117],
+        "600": [56, 0, 1181, 1117],
+        "700": [56, 0, 1181, 1117]
+      },
+      "xHeightRatio": 0.54541015625,
+      "hhea": {
+        "ascent": 2048,
+        "descent": -512,
+        "lineGap": 171
+      },
+      "OS2": {
+        "typoAscender": 2048,
+        "typoDescender": -512,
+        "typoLineGap": 171,
+        "winAscent": 2504,
+        "winDescent": 862,
+        "useTypoMetrics": false
+      },
+      "axes": [],
+      "featureTags": {},
+      "digits": {
+        "400": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          }
+        },
+        "600": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          }
+        },
+        "700": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          }
+        }
+      },
+      "coverage": "U+0000,U+0008-000A,U+000D,U+001D,U+0020-007E,U+00A0-0180,U+0182-0186,U+0189,U+018B-018C,U+018E-0192,U+0196-0197,U+0199-019A,U+019C-01A1,U+01A5,U+01A7-01A9,U+01AB,U+01AD-01B1,U+01B5-01B9,U+01BB,U+01C0-01F5,U+01F8-021B,U+021E-0220,U+0222,U+0224-0233,U+0237-023E,U+0241,U+0251-0254,U+0256-025D,U+025F-0262,U+0265-026B,U+026D-0276,U+0278-0285,U+0287-028A,U+028C-028F,U+0292,U+0294-0299,U+029C,U+029E-02A3,U+02A6-02A7,U+02A9-02DF,U+02E1-036F,U+0374,U+037E,U+0385,U+0387,U+0391-03A1,U+03A3-03A9,U+03C0,U+0400-045F,U+0462-0463,U+0466-0467,U+046A-046B,U+0470-0477,U+0490-0493,U+0496-04A5,U+04AA-04B3,U+04B6-04BB,U+04C0-04C2,U+04C5-04C6,U+04C9-04CA,U+04D0-04DF,U+04E2-04F5,U+04F8-04F9,U+1D00-1D07,U+1D09-1D23,U+1D26-1D42,U+1D45-1D4A,U+1D4D-1D5B,U+1D62-1D65,U+1D6B-1D78,U+1D7A-1D7F,U+1E00-1E9B,U+1EA0-1EF9,U+2000-2063,U+206A-2071,U+2074-208E,U+20A0-20A9,U+20AB-20AE,U+20B1-20B5,U+2100-2101,U+2103,U+2105-2106,U+2109,U+2116-2117,U+211E,U+2120-2122,U+2126-2127,U+2129-212B,U+212F,U+2132,U+213A-213B,U+2141-2144,U+214B,U+215F-2160,U+2164,U+2169,U+216C-2170,U+2174,U+2179,U+217C-217F,U+2192-2193,U+2202,U+2206-2207,U+220F-221A,U+221D-221E,U+2223,U+2227-222C,U+2234-2237,U+223C-223D,U+2240,U+2242-2243,U+2245,U+2248,U+2260-2261,U+2264-2265,U+2282-2289,U+23BA-23BD,U+2409-240D,U+2424,U+2500,U+2502,U+250C,U+2510,U+2514,U+2518,U+251C,U+2524,U+252C,U+2534,U+253C,U+2588,U+2592,U+25C6,U+25CA,U+A700-A716,U+F87F,U+F8FF,U+FB01-FB02"
+    },
+    "Courier New": {
+      "path": "/System/Library/Fonts/Supplemental/Courier New.ttf",
+      "sha256": "c886ca3172d8ce9189976992d145ec090500a4ff516ecb9d4df56b1a78336247",
+      "bytes": 684624,
+      "collectionIndex": 0,
+      "names": {
+        "1": "Courier New",
+        "2": "Regular",
+        "4": "Courier New",
+        "6": "CourierNewPSMT",
+        "13": "You may use this font as permitted by the EULA for the product in which this font is included to display and print content.  You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content.",
+        "14": null,
+        "16": null,
+        "17": null
+      },
+      "unitsPerEm": 2048,
+      "sxHeight": 866,
+      "xBoundsByWeight": {
+        "400": [101, 0, 1130, 866],
+        "600": [101, 0, 1130, 866],
+        "700": [101, 0, 1130, 866]
+      },
+      "xHeightRatio": 0.4228515625,
+      "hhea": {
+        "ascent": 1705,
+        "descent": -615,
+        "lineGap": 0
+      },
+      "OS2": {
+        "typoAscender": 1255,
+        "typoDescender": -386,
+        "typoLineGap": 0,
+        "winAscent": 1705,
+        "winDescent": 615,
+        "useTypoMetrics": false
+      },
+      "axes": [],
+      "featureTags": {
+        "GSUB": ["ccmp", "dlig", "fina", "init", "isol", "liga", "locl", "medi", "rlig"],
+        "GPOS": ["mark", "mkmk"]
+      },
+      "digits": {
+        "400": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          }
+        },
+        "600": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          }
+        },
+        "700": {
+          "default": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "tnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "pnum": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "zero": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          },
+          "ss02": {
+            "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+            "advances": [1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229, 1229]
+          }
+        }
+      },
+      "coverage": "U+0020-007E,U+00A0-0236,U+0238-0241,U+0250-02E4,U+02EC-036F,U+0374-0375,U+037A,U+037E,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03CE,U+03D0-0486,U+0488-04CE,U+04D0-04F9,U+0500-050F,U+0591-05C7,U+05D0-05EA,U+05F0-05F4,U+0600-0603,U+060B-0615,U+061B,U+061E-061F,U+0621-063A,U+0640-065E,U+0660-06FF,U+0750-076D,U+1D00-1DC3,U+1E00-1E95,U+1E97-1E9B,U+1EA0-1EF9,U+1F00-1F15,U+1F18-1F1D,U+1F20-1F45,U+1F48-1F4D,U+1F50-1F57,U+1F59,U+1F5B,U+1F5D,U+1F5F-1F7D,U+1F80-1FB4,U+1FB6-1FC4,U+1FC6-1FD3,U+1FD6-1FDB,U+1FDD-1FEF,U+1FF2-1FF4,U+1FF6-1FFE,U+200C-200F,U+2012-2015,U+2017-2022,U+2026,U+2030,U+2032-2034,U+2039-203A,U+203C,U+203E,U+2044,U+205E,U+207F,U+2090-2094,U+20A0-20B5,U+2105,U+2113,U+2116,U+2122,U+2126,U+212E,U+2153-2154,U+215B-215E,U+2190-2195,U+21A8,U+2202,U+2206,U+220F,U+2211-2212,U+2215,U+2219-221A,U+221E-221F,U+2229,U+222B,U+2248,U+2260-2261,U+2264-2265,U+2302,U+2310,U+2320-2321,U+2500,U+2502,U+250C,U+2510,U+2514,U+2518,U+251C,U+2524,U+252C,U+2534,U+253C,U+2550-256C,U+2580,U+2584,U+2588,U+258C,U+2590-2593,U+25A0-25A1,U+25AA-25AC,U+25B2,U+25BA,U+25BC,U+25C4,U+25CA-25CC,U+25CF,U+25D8-25D9,U+25E6,U+263A-263C,U+2640,U+2642,U+2660,U+2663,U+2665-2666,U+266A-266B,U+266F,U+2E17,U+FB01-FB02,U+FB1D-FB36,U+FB38-FB3C,U+FB3E,U+FB40-FB41,U+FB43-FB44,U+FB46-FBB1,U+FBD3-FBE9,U+FBFC-FBFF,U+FC08-FC09,U+FC0E,U+FC12,U+FC31-FC32,U+FC3F-FC44,U+FC4E-FC4F,U+FC58-FC59,U+FC5E-FC62,U+FC6A,U+FC6D-FC70,U+FC73-FC75,U+FC8E-FC8F,U+FC91,U+FC94,U+FC9C-FCA6,U+FCA8,U+FCAA,U+FCAC,U+FCB0,U+FCC9-FCD6,U+FCD8,U+FCDA-FCDD,U+FD30,U+FD3C-FD3F,U+FD88,U+FDF2,U+FDFC,U+FE20-FE23,U+FE80-FEFC,U+FEFF,U+FFFC"
+    }
+  },
+  "openFallbacks": {
+    "Roboto": {
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/1c627bfa375fc51cf86fabeca4f6e08a95f0aa5c/ofl/roboto/Roboto%5Bwdth%2Cwght%5D.ttf",
+      "commit": "1c627bfa375fc51cf86fabeca4f6e08a95f0aa5c",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/1c627bfa375fc51cf86fabeca4f6e08a95f0aa5c/ofl/roboto/OFL.txt",
+      "licenseSha256": "061402327a96aadb0bfb694a960ed289ecd38d383e396243831ab81feb109c41",
+      "measurement": {
+        "path": "/Users/billgo/.codex/worktrees/geist-font-prototype/teacss-ts/.cache/geist-prototype/open-fallbacks/Roboto[wdth,wght].ttf",
+        "sha256": "d7598e12c5dbef095ff8272cfc55da0250bd07fbdecbac8a530b9b277872a134",
+        "bytes": 488584,
+        "collectionIndex": 0,
+        "names": {
+          "1": "Roboto",
+          "2": "Regular",
+          "4": "Roboto Regular",
+          "6": "Roboto-Regular",
+          "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
+          "14": "https://openfontlicense.org",
+          "16": null,
+          "17": null
+        },
+        "unitsPerEm": 2048,
+        "sxHeight": 1082,
+        "xBoundsByWeight": {
+          "400": [42, 0, 971, 1082],
+          "600": [26.32673979809563, 0, 1014.8851285653323, 1082],
+          "700": [21.67287164058924, 0, 1027.91595940635, 1082]
+        },
+        "xHeightRatio": 0.5283203125,
+        "hhea": {
+          "ascent": 1900,
+          "descent": -500,
+          "lineGap": 0
+        },
+        "OS2": {
+          "typoAscender": 1536,
+          "typoDescender": -512,
+          "typoLineGap": 102,
+          "winAscent": 1946,
+          "winDescent": 512,
+          "useTypoMetrics": false
+        },
+        "axes": [
+          {
+            "tag": "wght",
+            "min": 100.0,
+            "default": 400.0,
+            "max": 900.0
+          },
+          {
+            "tag": "wdth",
+            "min": 75.0,
+            "default": 100.0,
+            "max": 100.0
+          }
+        ],
+        "featureTags": {
+          "GSUB": ["c2sc", "ccmp", "dlig", "dnom", "frac", "liga", "lnum", "locl", "numr", "onum", "pnum", "smcp", "ss01", "ss02", "ss03", "ss04", "ss05", "ss06", "ss07", "subs", "sups", "tnum"],
+          "GPOS": ["cpsp", "kern", "mark", "mkmk"]
+        },
+        "digits": {
+          "400": {
+            "default": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151]
+            },
+            "tnum": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "glyph00630", "seven", "glyph00632", "nine"],
+              "advances": [1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151]
+            },
+            "pnum": {
+              "glyphs": ["glyph01200", "glyph00652", "glyph01193", "glyph01194", "glyph01195", "glyph01196", "glyph01197", "glyph00641", "glyph01198", "glyph01199"],
+              "advances": [1191, 889, 1151, 1151, 1151, 1151, 1171, 1057, 1191, 1171]
+            },
+            "zero": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151]
+            },
+            "ss02": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151, 1151]
+            }
+          },
+          "600": {
+            "default": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [1170, 1170, 1170, 1170, 1170, 1170, 1170, 1170, 1170, 1170]
+            },
+            "tnum": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "glyph00630", "seven", "glyph00632", "nine"],
+              "advances": [1170, 1170, 1170, 1170, 1170, 1170, 1170, 1170, 1170, 1170]
+            },
+            "pnum": {
+              "glyphs": ["glyph01200", "glyph00652", "glyph01193", "glyph01194", "glyph01195", "glyph01196", "glyph01197", "glyph00641", "glyph01198", "glyph01199"],
+              "advances": [1210, 963, 1170, 1170, 1170, 1170, 1190, 1079, 1210, 1190]
+            },
+            "zero": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [1170, 1170, 1170, 1170, 1170, 1170, 1170, 1170, 1170, 1170]
+            },
+            "ss02": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [1170, 1170, 1170, 1170, 1170, 1170, 1170, 1170, 1170, 1170]
+            }
+          },
+          "700": {
+            "default": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [1175, 1175, 1175, 1175, 1175, 1175, 1175, 1175, 1175, 1175]
+            },
+            "tnum": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "glyph00630", "seven", "glyph00632", "nine"],
+              "advances": [1175, 1175, 1175, 1175, 1175, 1175, 1175, 1175, 1175, 1175]
+            },
+            "pnum": {
+              "glyphs": ["glyph01200", "glyph00652", "glyph01193", "glyph01194", "glyph01195", "glyph01196", "glyph01197", "glyph00641", "glyph01198", "glyph01199"],
+              "advances": [1215, 985, 1175, 1175, 1175, 1175, 1195, 1085, 1215, 1195]
+            },
+            "zero": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [1175, 1175, 1175, 1175, 1175, 1175, 1175, 1175, 1175, 1175]
+            },
+            "ss02": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [1175, 1175, 1175, 1175, 1175, 1175, 1175, 1175, 1175, 1175]
+            }
+          }
+        },
+        "coverage": "U+0000,U+0002,U+000D,U+0020-007E,U+00A0-017F,U+018F,U+0192,U+01A0-01A1,U+01AF-01B0,U+01F0,U+01FA-01FF,U+0218-021B,U+0237,U+0259,U+02BC,U+02C6-02C7,U+02C9,U+02D8-02DD,U+02F3,U+0300-0301,U+0303,U+0309,U+030F,U+0323,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03CE,U+03D1-03D2,U+03D6,U+0400-0486,U+0488-0513,U+1E00-1E01,U+1E3E-1E3F,U+1E80-1E85,U+1E9E,U+1EA0-1EF9,U+1F4D,U+2000-200B,U+2010-2011,U+2013-2015,U+2017-201E,U+2020-2022,U+2025-2027,U+2030,U+2032-2033,U+2039-203A,U+203C,U+2044,U+2070,U+2074-208E,U+20A3-20A4,U+20A6-20AC,U+20B1,U+20B9-20BA,U+20BC-20BD,U+20C1,U+2105,U+2113,U+2116,U+2122,U+2126,U+212E,U+215B-215E,U+2202,U+2206,U+220F,U+2211-2212,U+221A,U+221E,U+222B,U+2248,U+2260,U+2264-2265,U+25A0,U+25CA-25CB,U+25CF,U+EE01-EE02,U+F6C3,U+FB01-FB04,U+FEFF,U+FFFC-FFFD"
+      }
+    },
+    "Noto Sans": {
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/1c627bfa375fc51cf86fabeca4f6e08a95f0aa5c/ofl/notosans/NotoSans%5Bwdth%2Cwght%5D.ttf",
+      "commit": "1c627bfa375fc51cf86fabeca4f6e08a95f0aa5c",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/1c627bfa375fc51cf86fabeca4f6e08a95f0aa5c/ofl/notosans/OFL.txt",
+      "licenseSha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+      "measurement": {
+        "path": "/Users/billgo/.codex/worktrees/geist-font-prototype/teacss-ts/.cache/geist-prototype/open-fallbacks/NotoSans[wdth,wght].ttf",
+        "sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d",
+        "bytes": 2049096,
+        "collectionIndex": 0,
+        "names": {
+          "1": "Noto Sans",
+          "2": "Regular",
+          "4": "Noto Sans Regular",
+          "6": "NotoSans-Regular",
+          "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
+          "14": "https://openfontlicense.org",
+          "16": null,
+          "17": null
+        },
+        "unitsPerEm": 1000,
+        "sxHeight": 536,
+        "xBoundsByWeight": {
+          "400": [18, 0, 511, 536],
+          "600": [9.901861116670002, 0, 549.6218931358816, 542.2293376025615],
+          "700": [4.999999999999999, 0, 573.0029292794709, 546.0003943260826]
+        },
+        "xHeightRatio": 0.536,
+        "hhea": {
+          "ascent": 1069,
+          "descent": -293,
+          "lineGap": 0
+        },
+        "OS2": {
+          "typoAscender": 1069,
+          "typoDescender": -293,
+          "typoLineGap": 0,
+          "winAscent": 1124,
+          "winDescent": 395,
+          "useTypoMetrics": true
+        },
+        "axes": [
+          {
+            "tag": "wght",
+            "min": 100.0,
+            "default": 400.0,
+            "max": 900.0
+          },
+          {
+            "tag": "wdth",
+            "min": 62.5,
+            "default": 100.0,
+            "max": 100.0
+          }
+        ],
+        "featureTags": {
+          "GSUB": ["aalt", "abvs", "akhn", "blwf", "blws", "c2sc", "case", "ccmp", "cjct", "dnom", "frac", "half", "liga", "lnum", "locl", "nukt", "numr", "onum", "ordn", "pnum", "pres", "psts", "rkrf", "rphf", "rtlm", "salt", "sinf", "smcp", "ss03", "ss04", "ss06", "ss07", "subs", "sups", "tnum", "zero"],
+          "GPOS": ["abvm", "blwm", "dist", "kern", "mark", "mkmk"]
+        },
+        "digits": {
+          "400": {
+            "default": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [572, 572, 572, 572, 572, 572, 572, 572, 572, 572]
+            },
+            "tnum": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [572, 572, 572, 572, 572, 572, 572, 572, 572, 572]
+            },
+            "pnum": {
+              "glyphs": ["zero.lf", "one.lf", "two.lf", "three.lf", "four.lf", "five.lf", "six.lf", "seven.lf", "eight.lf", "nine.lf"],
+              "advances": [584, 441, 555, 572, 572, 572, 572, 511, 589, 572]
+            },
+            "zero": {
+              "glyphs": ["zero.slash", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [572, 572, 572, 572, 572, 572, 572, 572, 572, 572]
+            },
+            "ss02": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [572, 572, 572, 572, 572, 572, 572, 572, 572, 572]
+            }
+          },
+          "600": {
+            "default": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [572, 572, 572, 572, 572, 572, 572, 572, 572, 572]
+            },
+            "tnum": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [572, 572, 572, 572, 572, 572, 572, 572, 572, 572]
+            },
+            "pnum": {
+              "glyphs": ["zero.lf", "one.lf", "two.lf", "three.lf", "four.lf", "five.lf", "six.lf", "seven.lf", "eight.lf", "nine.lf"],
+              "advances": [596, 488, 557, 572, 578, 576, 591, 525, 593, 591]
+            },
+            "zero": {
+              "glyphs": ["zero.slash", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [572, 572, 572, 572, 572, 572, 572, 572, 572, 572]
+            },
+            "ss02": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [572, 572, 572, 572, 572, 572, 572, 572, 572, 572]
+            }
+          },
+          "700": {
+            "default": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [572, 572, 572, 572, 572, 572, 572, 572, 572, 572]
+            },
+            "tnum": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [572, 572, 572, 572, 572, 572, 572, 572, 572, 572]
+            },
+            "pnum": {
+              "glyphs": ["zero.lf", "one.lf", "two.lf", "three.lf", "four.lf", "five.lf", "six.lf", "seven.lf", "eight.lf", "nine.lf"],
+              "advances": [604, 517, 559, 572, 581, 578, 602, 534, 595, 602]
+            },
+            "zero": {
+              "glyphs": ["zero.slash", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [572, 572, 572, 572, 572, 572, 572, 572, 572, 572]
+            },
+            "ss02": {
+              "glyphs": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+              "advances": [572, 572, 572, 572, 572, 572, 572, 572, 572, 572]
+            }
+          }
+        },
+        "coverage": "U+0000,U+000D,U+0020-007E,U+00A0-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03E1,U+03F0-052F,U+0900-097F,U+10FB,U+1AB0-1AC0,U+1AC5,U+1AC7-1ACE,U+1C80-1C88,U+1D00-1DF9,U+1DFB-1F15,U+1F18-1F1D,U+1F20-1F45,U+1F48-1F4D,U+1F50-1F57,U+1F59,U+1F5B,U+1F5D,U+1F5F-1F7D,U+1F80-1FB4,U+1FB6-1FC4,U+1FC6-1FD3,U+1FD6-1FDB,U+1FDD-1FEF,U+1FF2-1FF4,U+1FF6-1FFE,U+2000-2064,U+2066-2071,U+2074-208E,U+2090-209C,U+20A0-20C0,U+20F0,U+2100-215F,U+2183-2184,U+2189,U+2212,U+25CC,U+2C60-2C7F,U+2DE0-2E5D,U+A640-A69F,U+A700-A7CA,U+A7D0-A7D1,U+A7D3,U+A7D5-A7D9,U+A7F2-A7FF,U+A8FF,U+A92E,U+AB30-AB6B,U+FB00-FB06,U+FE00,U+FE20-FE2F,U+FEFF,U+FFFC-FFFD,U+10780-10785,U+10787-107B0,U+107B2-107BA,U+1DF00-1DF1E"
+      }
+    }
+  },
+  "localUnavailable": ["Segoe UI", "Liberation Sans", "Liberation Mono", "Consolas"],
+  "monoSizeAdjustByWeight": {
+    "400": 100.0,
+    "600": 100.0,
+    "700": 100.0
+  },
+  "monoSizeAdjustPercent": 100.0,
+  "fallbackDescriptors": {
+    "SF Pro": {
+      "sizeAdjustPercent": 104.36923076923077,
+      "ascentOverridePercent": 96.29274764150942,
+      "descentOverridePercent": 28.265035377358487,
+      "lineGapOverridePercent": 0
+    },
+    "SF Mono": {
+      "sizeAdjustPercent": 100.20087426817679,
+      "ascentOverridePercent": 100.29852606976523,
+      "descentOverridePercent": 29.44086088615,
+      "lineGapOverridePercent": 0
+    },
+    "Arial": {
+      "sizeAdjustPercent": 102.20715630885122,
+      "ascentOverridePercent": 98.32970961084905,
+      "descentOverridePercent": 28.862949587264154,
+      "lineGapOverridePercent": 0
+    },
+    "Roboto Local": {
+      "sizeAdjustPercent": 100.31792975970426,
+      "ascentOverridePercent": 100.1814932193396,
+      "descentOverridePercent": 29.406507959905653,
+      "lineGapOverridePercent": 0
+    },
+    "Arial Bold": {
+      "sizeAdjustPercent": 102.20715630885122,
+      "ascentOverridePercent": 98.32970961084905,
+      "descentOverridePercent": 28.862949587264154,
+      "lineGapOverridePercent": 0
+    },
+    "Menlo": {
+      "sizeAdjustPercent": 96.91428571428573,
+      "ascentOverridePercent": 103.69988207547168,
+      "descentOverridePercent": 30.439268867924525,
+      "lineGapOverridePercent": 0
+    },
+    "Monaco": {
+      "sizeAdjustPercent": 97.17457475380485,
+      "ascentOverridePercent": 103.4221145341981,
+      "descentOverridePercent": 30.3577351120283,
+      "lineGapOverridePercent": 0
+    },
+    "Courier New": {
+      "sizeAdjustPercent": 125.33949191685913,
+      "ascentOverridePercent": 80.1822302476415,
+      "descentOverridePercent": 23.536077535377355,
+      "lineGapOverridePercent": 0
+    },
+    "Roboto": {
+      "sizeAdjustPercent": 100.31792975970426,
+      "ascentOverridePercent": 100.1814932193396,
+      "descentOverridePercent": 29.406507959905653,
+      "lineGapOverridePercent": 0
+    },
+    "Noto Sans": {
+      "sizeAdjustPercent": 98.88059701492537,
+      "ascentOverridePercent": 101.6377358490566,
+      "descentOverridePercent": 29.833962264150944,
+      "lineGapOverridePercent": 0
+    }
+  }
+}

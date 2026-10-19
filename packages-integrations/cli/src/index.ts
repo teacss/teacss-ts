@@ -5,6 +5,7 @@ import type { ResolvedConfig, UserConfig } from "@teacss/core";
 import { hash, toArray } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
 import { createContext } from "@teacss/runtime";
+import { writeBundledAssets } from "@teacss/runtime/internal/bundled-assets";
 import { cyan, dim, green } from "colorette";
 import { consola, createConsola } from "consola";
 import { basename, dirname, normalize, relative, resolve } from "pathe";
@@ -577,7 +578,7 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
   const outFileResolved = resolve(options.cwd, outFile);
   const dir = dirname(outFileResolved);
   if (!existsSync(dir)) await fs.mkdir(dir, { recursive: true });
-  await fs.writeFile(outFileResolved, finalCss, "utf-8");
+  await fs.writeFile(outFileResolved, await writeBundledAssets(finalCss, outFileResolved), "utf-8");
 
   if (!options.watch) {
     const duration = (performance.now() - start).toFixed(2);

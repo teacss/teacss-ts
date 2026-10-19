@@ -1,4 +1,4 @@
-import { Canvas, specimenHandler, specimenRow, tone } from "@teacss/storybooks";
+import { Canvas, specimenHandler, specimenRow } from "@teacss/storybooks";
 import { type KeyboardEvent, useRef, useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
@@ -29,7 +29,7 @@ function FloatingPanel() {
         }
       }}
     >
-      <button aria-controls="dropdown-floating-example" aria-expanded={open} className={`${TRIGGER} ${tone.outline}`} onClick={() => setOpen(!open)} ref={trigger} type="button">
+      <button aria-controls="dropdown-floating-example" aria-expanded={open} className={`${TRIGGER} btn--outline`} onClick={() => setOpen(!open)} ref={trigger} type="button">
         Toggle floating panel
       </button>
       <section aria-label="Floating panel" className={`dropdown-panel dropdown-panel--floating ${PANEL}`} hidden={!open} id="dropdown-floating-example">
@@ -67,7 +67,7 @@ function LiveDropdown() {
   return (
     <Canvas className={`${SLOT} juc:start`}>
       <details className={ROOT} onKeyDown={closeDropdownOnEscape}>
-        <summary className={`${TRIGGER} ${tone.outline}`}>Project actions</summary>
+        <summary className={`${TRIGGER} btn--outline`}>Project actions</summary>
         <div className={`dropdown-content stack-column gap:1 ${PANEL}`}>
           <button className={ITEM} type="button">
             Rename project
@@ -90,7 +90,7 @@ const rows = [
       caption: "dropdown-panel · dropdown-panel--popover — Native light-dismiss and Escape. Example utilities place it at the viewport's logical start; this class does not anchor to a trigger.",
       node: (
         <>
-          <button className={`${TRIGGER} ${tone.outline}`} popoverTarget="dropdown-popover-example" type="button">
+          <button className={`${TRIGGER} btn--outline`} popoverTarget="dropdown-popover-example" type="button">
             Open popover panel
           </button>
           <section aria-label="Popover panel" className={`dropdown-panel dropdown-panel--popover i-u:4@[.dropdown-panel&] i-s:4@[.dropdown-panel&] ${POPOVER_PANEL}`} id="dropdown-popover-example" popover="auto">
@@ -117,7 +117,7 @@ const rows = [
         <>
           <Canvas className={`${SLOT} juc:start`}>
             <details className={ROOT} onKeyDown={closeDropdownOnEscape} open>
-              <summary className={`${TRIGGER} ${tone.outline} w:100%`}>default</summary>
+              <summary className={`${TRIGGER} btn--outline w:100%`}>default</summary>
               <div className={`dropdown-content ${PANEL}`}>
                 <button className={ITEM} type="button">
                   Anchored to the start edge
@@ -127,7 +127,7 @@ const rows = [
           </Canvas>
           <Canvas className={`${SLOT} juc:start`}>
             <details className={`${ROOT} dropdown--end`} onKeyDown={closeDropdownOnEscape} open>
-              <summary className={`${TRIGGER} ${tone.outline} w:100%`}>dropdown--end</summary>
+              <summary className={`${TRIGGER} btn--outline w:100%`}>dropdown--end</summary>
               <div className={`dropdown-content ${PANEL}`}>
                 <button className={ITEM} type="button">
                   Anchored to the end edge
@@ -137,7 +137,7 @@ const rows = [
           </Canvas>
           <Canvas className={`${SLOT} juc:end`}>
             <details className={`${ROOT} dropdown--top`} onKeyDown={closeDropdownOnEscape} open>
-              <summary className={`${TRIGGER} ${tone.outline} w:100%`}>dropdown--top</summary>
+              <summary className={`${TRIGGER} btn--outline w:100%`}>dropdown--top</summary>
               <div className={`dropdown-content ${PANEL}`}>
                 <button className={ITEM} type="button">
                   Above, with the margin moved to the block end
@@ -155,7 +155,7 @@ const rows = [
       node: (
         <Canvas className={`${SLOT} juc:start`}>
           <details className={ROOT} onKeyDown={closeDropdownOnEscape} open>
-            <summary className={`${TRIGGER} ${tone.outline}`}>Choose a branch</summary>
+            <summary className={`${TRIGGER} btn--outline`}>Choose a branch</summary>
             <div className={`dropdown-content stack-column gap:1 ${PANEL} max-h:[8rem]`}>
               {["master", "release/1.4", "feat/tooltip", "feat/toast", "fix/rtl-flip", "chore/deps"].map((branch) => (
                 <button className={ITEM} key={branch} type="button">
@@ -189,7 +189,7 @@ const rows = [
       node: (
         <Canvas className={`${SLOT} juc:start`}>
           <details className={ROOT} onKeyDown={closeDropdownOnEscape} open>
-            <summary className={`${TRIGGER} ${tone.outline}`}>Bare</summary>
+            <summary className={`${TRIGGER} btn--outline`}>Bare</summary>
             <div className={`dropdown-content ${PANEL}`}>
               <button className={ITEM} type="button">
                 Start-aligned, below, 0.25rem clear

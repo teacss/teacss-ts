@@ -1,4 +1,4 @@
-import { specimenRow, tone } from "@teacss/storybooks";
+import { specimenRow } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-hero.json";
@@ -6,7 +6,7 @@ import learningRules from "../rules.generated/components-hero.json";
 /** Hero siblings share one grid cell; content remains in normal flow. */
 const BAND = "border-width:1 border-color:neutral-500 rd:4x overflow:hidden bg-color:neutral-150 text-color:neutral-950";
 const ACTION = "btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm p-x:2@!sm";
-const CTA = `${ACTION} bg-color:primary-800 text-color:primary-000 border-color:transparent`;
+const CTA = `${ACTION} btn--primary`;
 
 const rows = [
   specimenRow("hero · hero-content", [
@@ -19,12 +19,12 @@ const rows = [
             <h3 className="m:0 font-size:5x line-height:5x font-weight:7x" id="hero-title">
               Structural hero
             </h3>
-            <p className="text-description max-w:[28rem]">The shortcuts own layout; consumer utilities provide the palette.</p>
+            <p className="prose-2x m:0 max-w:[28rem]">The shortcuts own layout; consumer utilities provide the palette.</p>
             <div className="hero-actions max-w:100%">
               <a className={CTA} href="#hero-layout">
                 Read layout details
               </a>
-              <a className={`${ACTION} ${tone.outline}`} href="#hero-directions">
+              <a className={`${ACTION} btn--outline`} href="#hero-directions">
                 Compare directions
               </a>
             </div>
@@ -44,7 +44,7 @@ const rows = [
             <h3 className="m:0 font-size:4x line-height:4x font-weight:7x" id="hero-layout-title">
               Layered hero
             </h3>
-            <p className="text-description max-w:[26rem]">In-flow content sizes the band while its background layers stretch with it.</p>
+            <p className="prose-2x m:0 max-w:[26rem]">In-flow content sizes the band while its background layers stretch with it.</p>
           </div>
         </section>
       ),
@@ -57,14 +57,14 @@ const rows = [
         <>
           <div className={`hero ${BAND} w:[17rem] max-w:100% min-h:[13rem]`} id="hero-directions">
             <div className="hero-content p:2@!sm flex-direction:column text-align:center">
-              <span className="center-flex w:16 max-w:100% h:16 rd:4x bg-color:neutral-200 text-caption">art</span>
-              <p className="text-description">flex-direction:column</p>
+              <span className="center-flex w:16 max-w:100% h:16 rd:4x bg-color:neutral-200 label-1x">art</span>
+              <p className="prose-2x m:0">flex-direction:column</p>
             </div>
           </div>
           <div className={`hero ${BAND} w:[17rem] max-w:100% min-h:[13rem]`}>
             <div className="hero-content flex-wrap:wrap p:2@!sm">
-              <span className="center-flex flex-shrink:0 w:16 max-w:100% h:16 rd:4x bg-color:neutral-200 text-caption">art</span>
-              <p className="text-description">a wrapping row</p>
+              <span className="center-flex flex-shrink:0 w:16 max-w:100% h:16 rd:4x bg-color:neutral-200 label-1x">art</span>
+              <p className="prose-2x m:0">a wrapping row</p>
             </div>
           </div>
         </>

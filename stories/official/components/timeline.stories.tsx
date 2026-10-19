@@ -5,7 +5,7 @@ import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-timeline.json";
 
 const RULE = "bg-color:neutral-500";
-const MUTED = "text-caption text-color:neutral-900";
+const MUTED = "label-1x text-color:neutral-900";
 const VERTICAL = "timeline timeline--vertical w:100% max-w:[24rem] container-type:inline-size";
 const ITEM = "timeline-item grid-columns:[auto_minmax(0,1fr)]@container-max-[18rem] grid-rows:[auto_auto_auto]@container-max-[18rem] grid-column-start:1@container-max-[18rem]@[&>hr:first-child] grid-column-start:1@container-max-[18rem]@[&>hr:last-child]";
 const START = "timeline-start max-w:100% overflow-wrap:anywhere grid-area:[1/2/2/3]@container-max-[18rem] jus:start@container-max-[18rem]";
@@ -26,7 +26,7 @@ const rows = [
               <div className={`timeline-middle ${tone.accent}`}>
                 <CircleCheckIcon aria-hidden="true" className="w:5 h:5" />
               </div>
-              <div className={`timeline-end timeline-box ${tone.card}`}>First commit</div>
+              <div className={`timeline-end timeline-box ${tone.text}`}>First commit</div>
               <hr className={RULE} role="presentation" />
             </li>
             <li className="timeline-item">
@@ -35,7 +35,7 @@ const rows = [
               <div className={`timeline-middle ${tone.accent}`}>
                 <CircleCheckIcon aria-hidden="true" className="w:5 h:5" />
               </div>
-              <div className={`timeline-end timeline-box ${tone.card}`}>Public beta</div>
+              <div className={`timeline-end timeline-box ${tone.text}`}>Public beta</div>
               <hr className={RULE} role="presentation" />
             </li>
             <li className="timeline-item">
@@ -44,7 +44,7 @@ const rows = [
               <div className={`timeline-middle ${tone.accent}`}>
                 <CircleCheckIcon aria-hidden="true" className="w:5 h:5" />
               </div>
-              <div className={`timeline-end timeline-box ${tone.card}`}>1.0</div>
+              <div className={`timeline-end timeline-box ${tone.text}`}>1.0</div>
             </li>
           </ol>
         </section>
@@ -61,7 +61,7 @@ const rows = [
             <div className={`${MIDDLE} ${tone.accent}`}>
               <CircleCheckIcon aria-hidden="true" className={ICON} />
             </div>
-            <div className={`${END} ${BOX} ${tone.card}`}>First commit</div>
+            <div className={`${END} ${BOX} ${tone.text}`}>First commit</div>
             <hr className={RULE} role="presentation" />
           </li>
           <li className={ITEM}>
@@ -70,7 +70,7 @@ const rows = [
             <div className={`${MIDDLE} ${tone.accent}`}>
               <CircleCheckIcon aria-hidden="true" className={ICON} />
             </div>
-            <div className={`${END} ${BOX} ${tone.card}`}>Public beta</div>
+            <div className={`${END} ${BOX} ${tone.text}`}>Public beta</div>
             <hr className={RULE} role="presentation" />
           </li>
           <li className={ITEM}>
@@ -79,7 +79,7 @@ const rows = [
             <div className={`${MIDDLE} ${tone.accent}`}>
               <CircleCheckIcon aria-hidden="true" className={ICON} />
             </div>
-            <div className={`${END} ${BOX} ${tone.card}`}>1.0</div>
+            <div className={`${END} ${BOX} ${tone.text}`}>1.0</div>
           </li>
         </ol>
       ),
@@ -91,7 +91,7 @@ const rows = [
       node: (
         <ol className={VERTICAL}>
           <li className={ITEM}>
-            <div className={`${START} ${BOX} ${tone.card}`}>Ticket opened</div>
+            <div className={`${START} ${BOX} ${tone.text}`}>Ticket opened</div>
             <div className={`${MIDDLE} ${tone.accent}`}>
               <CircleCheckIcon aria-hidden="true" className={ICON} />
             </div>
@@ -104,7 +104,7 @@ const rows = [
             <div className={`${MIDDLE} ${tone.accent}`}>
               <CircleCheckIcon aria-hidden="true" className={ICON} />
             </div>
-            <div className={`${END} ${BOX} ${tone.card}`}>Assigned to on-call</div>
+            <div className={`${END} ${BOX} ${tone.text}`}>Assigned to on-call</div>
           </li>
         </ol>
       ),

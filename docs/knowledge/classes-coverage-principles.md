@@ -17,7 +17,7 @@
 | 优先级 | 同重要性采用后项覆盖；important 只覆盖自身涉及的效果，不扩大范围。 |
 | 基础覆盖规则 | 一条 token 完全覆盖另一条才可删除；多个窄属性不联合删除宽属性，也不拆出残余 token。复合属性另有固定规则。 |
 | 复合属性 | 私有固定规则处理组合、重置和源切换；不能仅按最终 CSS 属性名判冲突。 |
-| 编号排版 | 精确的 `text-1x…9x` 与 `heading-1x…9x` 共用一个固定 keyword 互斥组；同条件内 important 优先，否则后项胜出，跨族也覆盖。 |
+| 编号排版 | `label-Nx`、`prose-Nx`、`heading-Nx`（N=1…9）及 `-mono` 变体 共用一个固定 keyword 互斥组；同条件内 important 优先，否则后项胜出，跨族也覆盖。 |
 | 未知内容 | 未知声明按 prefix 合并；编号排版组以外的裸名称以独立 keyword 身份比较。shortcut 内容不展开、不推断跨 prefix 冲突。 |
 | Icons | 所有 `icon:value` 按 prefix 合并，不验证值或图标存在性；同条件、同重要性最后一个生效。 |
 | 输出 | 保留存活 token 的原文及相对顺序。固定 Standard + Icons 规则与编号排版组不接受外部 merger。 |
@@ -25,7 +25,7 @@
 编号排版组的识别不依赖启用 Official，CSS 仍由相应 preset 生成。`cn` 与 recipe 的
 默认、variant、compound、调用方覆盖共用这条规则。原子 `font-size:`、`letter-spacing:`、
 `line-height:` 在编号类之前或之后都保留，即使三项全部出现也不删除编号类；最终覆盖由
-CSS 层、条件和重要性决定。该组只包含十八个精确裸名称，不包含语义 typography 名称、
+CSS 层、条件和重要性决定。该组只包含 54 个精确裸名称，不包含 `article` 等其他裸名称、
 其他档位或冒号声明。
 
 当前流水线是：输入归一化 → 分组展开与解析 → 固定分类 → 序列处理 → 成对删除 → 输出。

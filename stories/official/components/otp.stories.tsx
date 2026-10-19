@@ -73,7 +73,7 @@ const rows = [
             <span className={`${CELL} ${tone.input}`}>0</span>
             <span className={`${CELL} ${tone.input}`}>7</span>
           </div>
-          <p className={`m:0 text-caption ${tone.muted}`}>otp above, an ordinary row below</p>
+          <p className={`m:0 label-1x ${tone.muted}`}>otp above, an ordinary row below</p>
         </div>
       ),
     },

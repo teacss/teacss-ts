@@ -15,6 +15,7 @@
   "border-width:1@forced-colors": "/* layer: utilities */\n@media (forced-colors: active){\n.border-width\\:1\\@forced-colors{border-width:1px;}\n}",
   "gap:2": "/* layer: utilities */\n.gap\\:2{gap:calc(var(--spacing) * 2);}",
   "h:3": "/* layer: utilities */\n.h\\:3{height:calc(var(--spacing) * 3);}",
+  "label-1x": "/* layer: shortcuts */\n.label-1x{font-size:var(--font-size-1x);font-weight:var(--font-weight-4x);}\n:where(.label-1x) strong{font-weight:var(--font-weight-6x);}\n.label-1x{line-height:1rem;letter-spacing:var(--letter-spacing-1x);}",
   "m:0": "/* layer: utilities */\n.m\\:0{margin:0;}",
   "max-w:100%": "/* layer: utilities */\n.max-w\\:100\\%{max-width:100%;}",
   "progress": "/* layer: shortcuts */\n.progress{width:100%;height:calc(var(--spacing) * 1.5);min-inline-size:calc(var(--spacing) * 0);overflow:hidden;display:block;position:relative;border-width:0px;border-radius:9999px;}\n.progress::-webkit-progress-bar{border-radius:inherit;}\n.progress::-webkit-progress-value{border-radius:inherit;}\n.progress::-moz-progress-bar{border-radius:inherit;}\n.progress::-webkit-progress-value{transition-property:inline-size;}\n.progress::-moz-progress-bar{transition-property:inline-size;}\n.progress::-webkit-progress-value{transition-duration:300ms;}\n.progress::-moz-progress-bar{transition-duration:300ms;}\n.progress::-webkit-progress-value{transition-timing-function:ease-out;}\n.progress::-moz-progress-bar{transition-timing-function:ease-out;}\n.progress{appearance:none;}\n@media (prefers-reduced-motion: reduce){\n.progress::-webkit-progress-value{transition:none;}\n.progress::-moz-progress-bar{transition:none;}\n}",
@@ -23,7 +24,6 @@
   "rd:0": "/* layer: utilities */\n.rd\\:0{border-radius:0;}",
   "rd:4x": "/* layer: utilities */\n.rd\\:4x{border-radius:var(--radius-4x);}",
   "stack-column": "/* layer: shortcuts */\n.stack-column{display:flex;flex-direction:column;}",
-  "text-caption": "/* layer: shortcuts */\n.text-caption{font-size:var(--font-size-1x);line-height:var(--line-height-2x);}",
   "text-color:neutral-900": "/* layer: utilities */\n.text-color\\:neutral-900{color:var(--color-neutral-900);}",
   "w:3/5": "/* layer: utilities */\n.w\\:3\\/5{width:60%;}",
   "w:[18rem]": "/* layer: utilities */\n.w\\:\\[18rem\\]{width:18rem;}"

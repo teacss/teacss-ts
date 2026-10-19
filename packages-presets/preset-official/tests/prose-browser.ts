@@ -11,14 +11,14 @@ const content = `<h1>A readable heading 可读标题</h1><p>中文与 TeaCSS 202
 <pre><code>const deliberatelyLongLine = "abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789";</code></pre>
 <figure><img width="960" height="480" alt="Local proportional specimen" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 480'%3E%3Crect width='960' height='480' fill='silver'/%3E%3C/svg%3E"><figcaption>Figure caption</figcaption></figure>
 <table><caption>Table caption</caption><thead><tr><th>Stage</th><th>Owner</th></tr></thead><tbody><tr><td>Review</td><td>Editor</td></tr></tbody></table>
-<section data-teacss-article-exclude><p>Excluded paragraph</p><div class="prose"><h3>Cannot reopen descendants inside an exclusion</h3></div></section>`;
+<section data-teacss-article-exclude><p>Excluded paragraph</p><div class="article"><h3>Cannot reopen descendants inside an exclusion</h3></div></section>`;
 
 const markup = `<main>
-<section class="sample"><article id="base" class="prose">${content}</article></section>
-<section class="sample"><article id="hans" lang="zh-Hans" class="prose-hans">${content}</article></section>
-<section class="sample"><article id="hant" lang="zh-Hant" class="prose prose-hant">${content}</article></section>
-<section class="sample turned"><article id="vertical" lang="zh-Hant" class="prose-hant writing-mode:vertical-rl">${content}</article></section>
-<section class="sample" dir="rtl"><article id="rtl" class="prose"><blockquote>Inline start follows the reader</blockquote></article></section>
+<section class="sample"><article id="base" class="article">${content}</article></section>
+<section class="sample"><article id="hans" lang="zh-Hans" class="article-hans">${content}</article></section>
+<section class="sample"><article id="hant" lang="zh-Hant" class="article article-hant">${content}</article></section>
+<section class="sample turned"><article id="vertical" lang="zh-Hant" class="article-hant writing-mode:vertical-rl">${content}</article></section>
+<section class="sample" dir="rtl"><article id="rtl" class="article"><blockquote>Inline start follows the reader</blockquote></article></section>
 <pre id="results" role="status">Checking…</pre>
 </main>`;
 
@@ -41,9 +41,9 @@ function checkBrowser() {
   check("code scrolls within its measure", style("#base pre").overflowX === "auto" && node("#base pre").scrollWidth > node("#base pre").clientWidth);
   check("media scales proportionally", Math.abs(node("#base img").getBoundingClientRect().width / node("#base img").getBoundingClientRect().height - 2) < 0.01);
   check("tables preserve cell geometry", near(style("#base td").paddingInlineStart, rem * 0.75) && near(style("#base td").borderBottomWidth, rem / 16));
-  check("prose owns no code fill", style("#base pre").backgroundColor === "rgba(0, 0, 0, 0)");
+  check("article owns no code fill", style("#base pre").backgroundColor === "rgba(0, 0, 0, 0)");
   check("excluded descendants keep the reset", style("#base [data-teacss-article-exclude] p").marginBlockStart === "0px");
-  check("an exclusion cannot reopen prose descendants", near(style("#base [data-teacss-article-exclude] h3").fontSize, rem));
+  check("an exclusion cannot reopen article descendants", near(style("#base [data-teacss-article-exclude] h3").fontSize, rem));
   check("simplified glyphs and measure", style("#hans").fontVariantEastAsian === "simplified" && near(style("#hans").maxInlineSize, rem * 36));
   check("traditional refinements win even with the base class", style("#hant").fontVariantEastAsian === "traditional" && near(style("#hant").maxInlineSize, rem * 36) && near(style("#hant p").lineHeight, rem * 1.8));
   check("Han line breaking and justification", style("#hans p").lineBreak === "strict" && style("#hans p").textAlign === "justify");

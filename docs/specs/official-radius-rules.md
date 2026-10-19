@@ -10,6 +10,9 @@ target-version: 0.8.0
 来源：[提案 v10](../proposals/v10-official-radius-rules.md)，2026-10-09 确认。编写时基线 `bcd951ac`，
 根版本 0.7.2。本规格补充 [dense layout 规格](dense-layout-profile.md) §6 的三类表，不改其刻度。
 
+0.8.5 的 [Geist 材质表](geist-alignment.md#3-official-表面材质)为 `material-fullscreen` 明确定义 `rd:6x`。
+这是 R1 的特定例外；本节保留 0.8.0 验收记录，其他组件与样本规则继续适用。
+
 ## 1. 规则
 
 | # | 规则 | 守门 |

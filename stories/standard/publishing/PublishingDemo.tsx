@@ -805,7 +805,7 @@ export function ColumnSpanPublishingDemo() {
         },
       ])}
     >
-      <DemoSection label="column-span:all" note="A heading can interrupt the full column set before prose continues below it.">
+      <DemoSection label="column-span:all" note="A heading can interrupt the full column set before article continues below it.">
         <ColumnSpanBlock className="column-span:all" label="spans all columns" />
       </DemoSection>
     </PublishingCanvas>
@@ -847,7 +847,7 @@ export function OrphansDemo() {
       <DemoSection label="orphans:3" note="Requires a stronger keep before the fragment break.">
         <FragmentationFallback className="orphans:3" title="Three-line orphan constraint" detail="A fragmenting formatter should keep at least three lines before a break when possible." />
       </DemoSection>
-      <BrowserGatedNote>Fragmentation-only behavior: the real orphans classes are applied to prose, but this continuous screen preview does not force a page or column break. Verify the line constraint in print preview, multicol fragmentation, or a paged-media formatter.</BrowserGatedNote>
+      <BrowserGatedNote>Fragmentation-only behavior: the real orphans classes are applied to article, but this continuous screen preview does not force a page or column break. Verify the line constraint in print preview, multicol fragmentation, or a paged-media formatter.</BrowserGatedNote>
     </PublishingCanvas>
   );
 }
@@ -861,7 +861,7 @@ export function WidowsDemo() {
       <DemoSection label="widows:3" note="Requires a stronger keep after the fragment break.">
         <FragmentationFallback className="widows:3" title="Three-line widow constraint" detail="A fragmenting formatter should start the next fragment with at least three lines when possible." />
       </DemoSection>
-      <BrowserGatedNote>Fragmentation-only behavior: the real widows classes are applied to prose, but this continuous screen preview does not force a page or column break. Verify the line constraint in print preview, multicol fragmentation, or a paged-media formatter.</BrowserGatedNote>
+      <BrowserGatedNote>Fragmentation-only behavior: the real widows classes are applied to article, but this continuous screen preview does not force a page or column break. Verify the line constraint in print preview, multicol fragmentation, or a paged-media formatter.</BrowserGatedNote>
     </PublishingCanvas>
   );
 }

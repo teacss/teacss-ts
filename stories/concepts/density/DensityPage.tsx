@@ -8,17 +8,17 @@ import { assets, categories, directionScale, occupancyScale, statusColors } from
 
 const PAGE = "d:grid gap:4 p:6 bg-color:neutral-150 text-color:neutral-950 rd:4x";
 const PANEL = "d:grid alc:start gap:3 p:4 bg-color:neutral-100 rd:4x";
-const SUNKEN = "p:3 bg-color:neutral-150 rd:2x font-family:mono text-caption text-color:neutral-900";
+const SUNKEN = "p:3 bg-color:neutral-150 rd:2x font-family:mono label-1x text-color:neutral-900";
 const TOOLBAR = "d:flex flex-wrap:wrap ali:center gap:2 p:1 bg-color:neutral-150 border-b-width:1 border-b-color:neutral-500";
 const HEADING = "m:0 heading-3x font-weight:6x";
 const FOCUS = "outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2 outline-color:focused-900@focus-visible";
 // Geometry comes from Official: btn and input are 32px (36px on touch); inside `compact` they are 24px.
-const BUTTON = `btn ${FOCUS}`;
-const PRIMARY_BUTTON = `${BUTTON} bg-color:primary-800 bg-color:primary-850@hover text-color:primary-000 border-color:transparent`;
-const SECONDARY_BUTTON = `${BUTTON} bg-color:neutral-100 bg-color:neutral-150@hover text-color:neutral-950 border-color:neutral-600`;
-const STANDARD_BUTTON = `${BUTTON} bg-color:primary-900 bg-color:primary-950@hover text-color:neutral-100 border-color:transparent`;
-const DANGER_BUTTON = `${BUTTON} bg-color:failure-900 bg-color:failure-950@hover text-color:neutral-100 border-color:transparent`;
-const DISABLED_BUTTON = `${BUTTON} bg-color:neutral-200 text-color:neutral-900 border-color:transparent`;
+const BUTTON = "btn";
+const PRIMARY_BUTTON = `${BUTTON} btn--primary`;
+const SECONDARY_BUTTON = `${BUTTON} btn--outline`;
+const STANDARD_BUTTON = `${BUTTON} btn--success`;
+const DANGER_BUTTON = `${BUTTON} btn--failure`;
+const DISABLED_BUTTON = `${BUTTON} btn--neutral`;
 const LINK = `text-color:primary-900 decoration-line:underline@hover ${FOCUS}`;
 // Official table: 14/20 text, 12px inline cell padding, every row 32px plus its 1px line; `compact` makes its controls 24px.
 const TABLE = "table border-color:neutral-500@[:where(&)_:is(th,td)]";
@@ -29,9 +29,9 @@ const SOFT = {
   failure: "bg-color:failure-200 text-color:failure-950",
   general: "bg-color:general-200 text-color:general-950",
 } as const;
-const LABEL = "d:grid gap:1 text-caption text-color:neutral-900";
+const LABEL = "d:grid gap:1 label-1x text-color:neutral-900";
 const INPUT = `input bg-color:neutral-100 border-color:neutral-600 border-color:neutral-700@hover text-color:neutral-950 text-color:neutral-800@::placeholder ${FOCUS}`;
-const OVERLAY = "d:grid gap:1 p:3 bg-color:neutral-100 shadow:4x rd:4x text-control";
+const OVERLAY = "d:grid gap:1 p:3 bg-color:neutral-100 shadow:4x rd:4x label-2x";
 const SOLID = {
   success: "bg-color:success-900 text-color:neutral-100",
   warning: "bg-color:warning-900 text-color:neutral-100",
@@ -55,7 +55,7 @@ const SWATCH = "h:6 rd:1x";
 function Scale({ label, swatches }: { label: string; swatches: string[] }) {
   return (
     <div className="d:grid gap:1">
-      <span className="text-caption text-color:neutral-900">{label}</span>
+      <span className="label-1x text-color:neutral-900">{label}</span>
       <div className="d:flex gap:1" role="img" aria-label={`${label} scale with ${swatches.length} steps`}>
         {swatches.map((swatch) => (
           <span key={swatch} className={`${SWATCH} flex:1 ${swatch}`} data-meaning={swatch.slice("bg-color:".length)} />
@@ -84,7 +84,7 @@ export function DensityPage() {
 
       <div className={PAGE} data-density-layer="page">
         <div className={TOOLBAR} data-density-layer="toolbar">
-          <strong className="p-x:2 text-control font-weight:6x">Portfolio</strong>
+          <strong className="p-x:2 label-2x font-weight:6x">Portfolio</strong>
           <span className="flex:1" />
           <button type="button" className={`${SECONDARY_BUTTON} compact`}>
             Columns
@@ -167,7 +167,7 @@ export function DensityPage() {
               </tbody>
             </table>
           </div>
-          <p className="m:0 text-caption text-color:neutral-900">
+          <p className="m:0 label-1x text-color:neutral-900">
             Rows are 32px plus the line. The table is compact, so the selected row's button is 24px with 4px above and below, and text rows match it. Hover is structure (neutral 300); a hovered selected row deepens to primary 300. The last row is Chinese at the same height.
           </p>
           <div className={OVERLAY} data-density-layer="overlay" role="note" aria-label="Overlay layer example">
@@ -193,7 +193,9 @@ export function DensityPage() {
                 Disabled
               </button>
             </div>
-            <p className="m:0 text-caption text-color:neutral-900">The brand face, 800 with 000 text, is the toolbar button and appears once per view. Approve and Delete are standard faces: 900 with neutral-100, 4.5:1 for every palette, 950 on hover.</p>
+            <p className="m:0 label-1x text-color:neutral-900">
+              The primary action appears once per view. Primary, Approve and Delete use 900 with neutral-100 text and 950 on hover; Approve uses success and Delete uses failure. These button variants reach 4.5:1 with the built-in primary choices and default state palettes.
+            </p>
           </div>
 
           <div className={PANEL} data-density-layer="panel">
@@ -212,7 +214,7 @@ export function DensityPage() {
                 </span>
               ))}
             </div>
-            <p className="m:0 text-caption text-color:neutral-900">Soft badges: 200 with 950 text. Strong badges: 900 with neutral-100.</p>
+            <p className="m:0 label-1x text-color:neutral-900">Soft badges: 200 with 950 text. Strong badges: 900 with neutral-100.</p>
           </div>
 
           <div className={PANEL} data-density-layer="panel">
@@ -232,7 +234,7 @@ export function DensityPage() {
 
         <div className={PANEL} data-chart="" data-density-layer="panel">
           <h3 className={HEADING}>Chart colors</h3>
-          <p className="m:0 text-caption text-color:neutral-900">Charts write dictionary names; the dictionary writes palette families. Categories, measurements and directions keep their meanings across surfaces.</p>
+          <p className="m:0 label-1x text-color:neutral-900">Charts write dictionary names; the dictionary writes palette families. Categories, measurements and directions keep their meanings across surfaces.</p>
           <Scale label="Categorical" swatches={CATEGORICAL} />
           <Scale label="Sequential" swatches={SEQUENTIAL} />
           <Scale label="Diverging" swatches={DIVERGING} />

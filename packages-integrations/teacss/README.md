@@ -65,7 +65,7 @@ use:
 @presets "standard,icons,official";
 ```
 
-Official includes `prose`, `prose-hans` and `prose-hant` for long-form content
+Official includes `article`, `article-hans` and `article-hant` for long-form content
 and does not enable Standard. Preset factories are available from subpaths:
 
 | Import                    | Export              |

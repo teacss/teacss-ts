@@ -7,7 +7,7 @@ export const radius = {
   "4x": "calc(0.5rem * var(--T-radius-factor,1))", // 8px
   "5x": "calc(0.75rem * var(--T-radius-factor,1))", // 12px
   "6x": "calc(1rem * var(--T-radius-factor,1))", // 16px
-  "7x": "calc(1.25rem * var(--T-radius-factor,1))", // 20px
-  "8x": "calc(1.5rem * var(--T-radius-factor,1))", // 24px
-  "9x": "calc(2rem * var(--T-radius-factor,1))", // 32px
+  "7x": "calc(1.5rem * var(--T-radius-factor,1))",
+  "8x": "calc(2rem * var(--T-radius-factor,1))",
+  "9x": "calc(3rem * var(--T-radius-factor,1))",
 } satisfies Theme["radius"];

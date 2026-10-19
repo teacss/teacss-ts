@@ -195,7 +195,7 @@ describe("PagePublishingDemo", () => {
 });
 
 describe("OrphansDemo", () => {
-  it("applies orphans to real prose without drawing a fake fragment break", () => {
+  it("applies orphans to real article without drawing a fake fragment break", () => {
     const html = renderStoryNode(<OrphansDemo />);
 
     expect(html.includes("orphans:2")).toEqual(true);
@@ -211,7 +211,7 @@ describe("OrphansDemo", () => {
 });
 
 describe("WidowsDemo", () => {
-  it("applies widows to real prose without drawing a fake fragment break", () => {
+  it("applies widows to real article without drawing a fake fragment break", () => {
     const html = renderStoryNode(<WidowsDemo />);
 
     expect(html.includes("widows:2")).toEqual(true);

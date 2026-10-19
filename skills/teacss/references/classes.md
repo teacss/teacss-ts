@@ -56,7 +56,7 @@ cn("blur:2!", "filter:none"); // "blur:2!"
 - All `icon:value` tokens share the `icon` identity, including unsupported
   values: `cn("icon:bad icon:other icon:bad")` returns `"icon:bad"`. Bare `icon`
   has a separate keyword identity.
-- Official `text-1x…9x` / `heading-1x…9x` form one group: same conditions,
+- Official `label-Nx`, `prose-Nx` and `heading-Nx` (N = 1…9), including `-mono`, form one group: same conditions,
   importance first, then last wins. Atomic metrics remain. Other bare names
   merge only with themselves; unknown declarations merge by prefix.
   No merger plugins/injection or DOM role/scheme merging.

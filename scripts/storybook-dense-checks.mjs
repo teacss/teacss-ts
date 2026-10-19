@@ -146,7 +146,7 @@ export async function checkDensePresentation(page, base) {
     evidence.push({ kind: "report-keyboard", theme, focus, scrollLeft: await region.evaluate((element) => element.scrollLeft) });
     for (const id of ["concepts-report--report", "concepts-density--density"]) {
       await open(id, theme, 1280);
-      const annotations = page.locator(id.includes("report") ? "article footer" : "p.text-caption").filter({ hasText: /教学示例|Rows are|The brand face|Soft badges:/ });
+      const annotations = page.locator(id.includes("report") ? "article footer" : "p.label-1x").filter({ hasText: /教学示例|Rows are|The primary action|Soft badges:/ });
       assert.equal(await annotations.count(), id.includes("report") ? 1 : 3);
       for (const annotation of await annotations.all()) {
         const sample = await annotation.evaluate((element) => ({ text: element.textContent, color: getComputedStyle(element).color }));

@@ -3,82 +3,41 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/commons-typography.json";
 
-/**
- * Numbered scales pair size, leading and tracking without built-in breakpoints
- * or implicit emphasis. Semantic text roles retain their existing responsive
- * metrics. Samples choose their own colour and heading weight.
- */
 const FRAME = "d:flex flex-direction:column gap:1 border-width:1 border-color:neutral-500 rd:4x p:4 p:2@!sm max-w:100% overflow-wrap:anywhere text-color:neutral-950";
 const TAG = "text-color:neutral-900 font-family:mono font-size:1x line-height:1.5 overflow-wrap:anywhere";
 const TRUNCATE_FRAME = "text-truncate m:0 w:[18rem] max-w:100% border-width:1 border-color:neutral-500 rd:4x p:3 text-color:neutral-950";
 
 const SAMPLE = "The quick brown fox jumps over the lazy dog.";
 const SCALE_SAMPLE = "Clear words. Shared ideas.";
-const SCALE_PAIRS = [
-  { text: "text-1x", heading: "heading-1x" },
-  { text: "text-2x", heading: "heading-2x" },
-  { text: "text-3x", heading: "heading-3x" },
-  { text: "text-4x", heading: "heading-4x" },
-  { text: "text-5x", heading: "heading-5x" },
-  { text: "text-6x", heading: "heading-6x" },
-  { text: "text-7x", heading: "heading-7x" },
-  { text: "text-8x", heading: "heading-8x" },
-  { text: "text-9x", heading: "heading-9x" },
+const ROLE_STEPS = [
+  ["label-1x", "label-1x-mono", "prose-1x", "prose-1x-mono", "heading-1x", "heading-1x-mono"],
+  ["label-2x", "label-2x-mono", "prose-2x", "prose-2x-mono", "heading-2x", "heading-2x-mono"],
+  ["label-3x", "label-3x-mono", "prose-3x", "prose-3x-mono", "heading-3x", "heading-3x-mono"],
+  ["label-4x", "label-4x-mono", "prose-4x", "prose-4x-mono", "heading-4x", "heading-4x-mono"],
+  ["label-5x", "label-5x-mono", "prose-5x", "prose-5x-mono", "heading-5x", "heading-5x-mono"],
+  ["label-6x", "label-6x-mono", "prose-6x", "prose-6x-mono", "heading-6x", "heading-6x-mono"],
+  ["label-7x", "label-7x-mono", "prose-7x", "prose-7x-mono", "heading-7x", "heading-7x-mono"],
+  ["label-8x", "label-8x-mono", "prose-8x", "prose-8x-mono", "heading-8x", "heading-8x-mono"],
+  ["label-9x", "label-9x-mono", "prose-9x", "prose-9x-mono", "heading-9x", "heading-9x-mono"],
 ];
 
 const rows = [
-  ...SCALE_PAIRS.map(({ text, heading }) =>
-    specimenRow(
-      `${text} · ${heading}`,
-      [
+  ...ROLE_STEPS.flatMap((names) =>
+    names.map((name) =>
+      specimenRow(name, [
         {
-          caption: `${text} — size, leading and tracking`,
+          caption: `${name} · fixed size, role leading, and strong emphasis`,
           node: (
             <div className={`${FRAME} w:[26rem]`}>
-              <p className={`${text} m:0`}>{SCALE_SAMPLE}</p>
+              <p className={`${name} m:0`}>
+                {SCALE_SAMPLE} <strong>Strong words.</strong>
+              </p>
             </div>
           ),
         },
-        {
-          caption: `${heading} · font-weight:7x — weight is explicit`,
-          node: (
-            <div className={`${FRAME} w:[26rem]`}>
-              <h3 className={`${heading} font-weight:7x m:0`}>{SCALE_SAMPLE}</h3>
-            </div>
-          ),
-        },
-      ],
-      { code: false, stacked: false },
+      ]),
     ),
   ),
-  specimenRow("scale", [
-    {
-      caption: "text-body \u00b7 text-control \u00b7 text-dense \u00b7 text-caption \u2014 each pairs a size with its leading; all but text-caption step down at @sm",
-      node: (
-        <div className={`${FRAME} w:[26rem]`}>
-          <span className={TAG}>text-body — 3x/4x, stepping to 2x/3x</span>
-          <p className="text-body m:0">{SAMPLE}</p>
-          <span className={TAG}>text-control — 3x/3x, stepping to 2x/2x</span>
-          <p className="text-control m:0">{SAMPLE}</p>
-          <span className={TAG}>text-dense — 2x/2x, stepping to 1x/1x</span>
-          <p className="text-dense m:0">{SAMPLE}</p>
-          <span className={TAG}>text-caption — 1x/2x, no step</span>
-          <p className="text-caption m:0">{SAMPLE}</p>
-        </div>
-      ),
-    },
-  ]),
-  specimenRow("text-label", [
-    {
-      caption: "text-label — text-control with the shared 5x label weight, independent of any component family",
-      node: (
-        <div className={`${FRAME} w:[26rem]`}>
-          <span className="text-label">Workspace name</span>
-          <span className={TAG}>text-control · font-weight:5x</span>
-        </div>
-      ),
-    },
-  ]),
   specimenRow("text-balance", [
     {
       caption: "text-balance — balances short copy while allowing an unbroken token to wrap safely",
@@ -91,35 +50,35 @@ const rows = [
       node: <p className={`${FRAME} text-pretty m:0 w:[18rem] font-size:2x line-height:3x`}>Documentation should wrap into comfortable lines without letting Supercalifragilisticexpialidocious widen the container.</p>,
     },
   ]),
-  specimenRow("text-eyebrow", [
+  specimenRow("label-1x letter-spacing:[0.12em] text-transform:uppercase", [
     {
-      caption: "text-eyebrow — uppercase label metrics without prescribing a font family or colour",
+      caption: "label-1x letter-spacing:[0.12em] text-transform:uppercase — uppercase label metrics without prescribing a font family or colour",
       node: (
         <div className={`${FRAME} w:[26rem]`}>
-          <span className="text-eyebrow">Release notes</span>
-          <span className={TAG}>1x/2x · 0.12em tracking · uppercase</span>
+          <span className="label-1x letter-spacing:[0.12em] text-transform:uppercase">Release notes</span>
+          <span className={TAG}>12/16 · 0.12em tracking · uppercase</span>
         </div>
       ),
     },
   ]),
-  specimenRow("text-description", [
+  specimenRow("prose-2x m:0", [
     {
-      caption: "text-description — text-body with the paragraph's user-agent margin reset",
+      caption: "prose-2x m:0 — prose-2x with the paragraph's user-agent margin reset",
       node: (
         <div className={`${FRAME} w:[26rem]`}>
-          <p className="text-description">{SAMPLE}</p>
-          <span className={TAG}>text-body · m:0</span>
+          <p className="prose-2x m:0">{SAMPLE}</p>
+          <span className={TAG}>prose-2x · m:0</span>
         </div>
       ),
     },
   ]),
-  specimenRow("text-field", [
+  specimenRow("input font-family:inherit", [
     {
-      caption: "text-field — responsive control metrics with an inherited font family",
+      caption: "input font-family:inherit — responsive control metrics with an inherited font family",
       node: (
         <div className={`${FRAME} w:[26rem]`}>
-          <input aria-label="Text field type sample" className="text-field border-width:1 border-color:neutral-900 rd:2x p-x:3 h:9 h:8@sm bg-color:neutral-100" defaultValue={SAMPLE} />
-          <p className="text-description">Uses text-control sizing and line height. The font family follows the parent, including when form preflight is disabled.</p>
+          <input aria-label="Text field type sample" className="input font-family:inherit border-color:neutral-900 bg-color:neutral-100" defaultValue={SAMPLE} />
+          <p className="prose-2x m:0">Keeps 16px text below sm and 14px text from sm. The font family follows the parent, including when form preflight is disabled.</p>
         </div>
       ),
     },
@@ -141,10 +100,10 @@ const rows = [
       caption: "heading-inherit — nested headings inherit size, weight and line height; Standard preflight also inherits heading metrics",
       node: (
         <div className={`${FRAME} w:[26rem]`}>
-          <div className="heading-inherit text-body">
+          <div className="heading-inherit prose-2x">
             <h3>With heading-inherit: the surrounding text role</h3>
           </div>
-          <div className="text-body text-color:neutral-900">
+          <div className="prose-2x text-color:neutral-900">
             <h3>With preflight alone: the same inherited metrics</h3>
           </div>
         </div>
@@ -161,13 +120,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory(
-    "official-commons--typography",
-    rows,
-    [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "text-body-text-control-text-dense-text-caption", "text-label", "text-balance", "text-pretty", "text-eyebrow", "text-description", "text-field", "plain-list", "heading-inherit", "text-truncate"],
-    learningRules,
-    "typography",
-  ),
+  ...officialStory("official-commons--typography", rows, [...ROLE_STEPS.flat(), "text-balance", "text-pretty", null, null, null, "plain-list", "heading-inherit", "text-truncate"], learningRules, "typography"),
 });
 
 export const Typography = meta.story({ name: "typography" });

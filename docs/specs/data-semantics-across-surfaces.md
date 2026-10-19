@@ -122,7 +122,7 @@ T1 的测试先证实这一层（DS00a），再在其上实现语句。
 | 面的层级 | `neutral-150` 页面底、`neutral-100` 面板，无边框 | 同 | 一页一面 `neutral-100`，节与节用留白和 `divide-color:neutral-500` | 评审 |
 | 密度 | `table` 32 行，局部 `compact` | 同 | `table` 32 行，不用 `compact` | §7 纪律测试 |
 | 控件 | 全部 | 全部 | 无：`btn`、`input`、`select`、`tab`、`pagination`、`toolbar` 不出现 | §7 纪律测试 |
-| 文字 | `text-control` / `text-body` / `text-caption`，标题 `heading-5x` / `heading-3x` | 同 | 同其它页面；长文用现有的 `prose-hans`；数据表在 prose 块外用 `table`；KPI `heading-6x tabular-nums` | 评审 |
+| 文字 | `label-2x` / `prose-2x` / `label-1x`，标题 `heading-5x` / `heading-3x` | 同 | 同其它页面；长文用现有的 `article-hans`；数据表在 prose 块外用 `table`；KPI `heading-6x tabular-nums` | 评审 |
 | 图 | 图例可用 | 图例可用 | 每个系列直接标注在图上，图例可省 | 评审 |
 
 ## 5. 报告面规则
@@ -133,7 +133,7 @@ T1 的测试先证实这一层（DS00a），再在其上实现语句。
   节与节之间 `border-u-width:1 border-color:neutral-500`。不用 `surface-*`、不用阴影。
 - R4 状态：软标形态（`<state>-200` + `<state>-950`）加文字，与工作台同一组类。
 - R5 图：每个系列在图上直接标注名字与值；图例若存在，顺序与字典顺序一致。
-- R6 字体：与其它页面相同；长文用现有的 `prose-hans`，不引入衬线。
+- R6 字体：与其它页面相同；长文用现有的 `article-hans`，不引入衬线。
 
 ## 6. Storybook
 
@@ -154,7 +154,7 @@ T1 的测试先证实这一层（DS00a），再在其上实现语句。
   用 `status` 圆点承载类别色；面板文字改为"图表写字典，字典写色系"。页面其余部分不变。
 - 共用数据：资产行、类别与出租率数据抽到 `stories/concepts/data/portfolio.ts`，两页同一个模块。
 - 新增 `concepts/report` 页（story ID `concepts-report--report`，排在 `density` 之后）：一页报告，含标题、
-  摘要段落（`prose-hans`）、三个 KPI（`heading-6x tabular-nums`）、同一张资产表（`table`，类别圆点与状态软标）、
+  摘要段落（`article-hans`）、三个 KPI（`heading-6x tabular-nums`）、同一张资产表（`table`，类别圆点与状态软标）、
   一个按类别分组的条形图例与一个出租率顺序阶，全部按 §4、§5 书写。工具栏切换 primary 时报告页的数据色不变，模式随全局。页面本身无圆角；表与图的框遵守 v10 的三类（面 `rd:4x`）。
 - 注册点同 density 页先例：`.storybook/preview.tsx` 排序、`navigation-baseline.json`、`navigation.ts`、
   `audit-story-learning.mjs`、`audit-story-structure.test.mjs` 计数、`index.css` 的 `@source` 排除。

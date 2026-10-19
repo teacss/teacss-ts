@@ -15,7 +15,7 @@ const rows = [
       caption: "reset-fieldset — Removes group box spacing, not legend semantics or native radio behavior.",
       node: (
         <fieldset className="reset-fieldset w:[16rem] max-w:100%">
-          <legend className="text-label m-b:2">Delivery method</legend>
+          <legend className="label-2x font-weight:5x m-b:2">Delivery method</legend>
           <label className="stack-row gap:2">
             <input defaultChecked name="reset-delivery" type="radio" value="email" /> Email
           </label>
@@ -29,7 +29,7 @@ const rows = [
       caption: "disabled fieldset — The reset preserves native disabled inheritance.",
       node: (
         <fieldset className="reset-fieldset w:[16rem] max-w:100%" disabled>
-          <legend className="text-label m-b:2">Unavailable delivery methods</legend>
+          <legend className="label-2x font-weight:5x m-b:2">Unavailable delivery methods</legend>
           <label className="stack-row gap:2">
             <input defaultChecked name="reset-disabled-delivery" type="radio" value="email" /> Email unavailable
           </label>
@@ -96,7 +96,7 @@ const rows = [
       caption: "reset-radio — Two native radios share a name, so selecting either moves the visible dot and preserves keyboard selection.",
       node: (
         <fieldset className="reset-fieldset stack-column gap:2">
-          <legend className="text-label m-b:2">Choose an option</legend>
+          <legend className="label-2x font-weight:5x m-b:2">Choose an option</legend>
           <label className="stack-row gap:2 min-h:11">
             <span className={CHOICE}>
               <input data-css-peer="" className={`reset-radio ${INPUT}`} defaultChecked name="reset-choice" type="radio" value="one" />

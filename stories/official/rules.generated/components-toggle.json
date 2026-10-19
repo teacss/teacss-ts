@@ -6,7 +6,7 @@
   "border-color:neutral-900": "/* layer: utilities */\n.border-color\\:neutral-900{border-color:var(--color-neutral-900);}",
   "border-color:transparent@checked": "/* layer: utilities */\n.border-color\\:transparent\\@checked:checked{border-color:transparent;}",
   "border-width:0": "/* layer: utilities */\n.border-width\\:0{border-width:0px;}",
-  "field-row": "/* layer: shortcuts */\n.field-row{min-height:calc(var(--spacing) * 9);min-inline-size:calc(var(--spacing) * 0);display:flex;flex-direction:row;align-items:center;gap:calc(var(--spacing) * 2);font-size:var(--font-size-3x);overflow-wrap:anywhere;line-height:var(--line-height-3x);}\n.field-row:has(input){cursor:pointer;}\n@media (min-width: 768px){\n.field-row{min-height:calc(var(--spacing) * 8);font-size:var(--font-size-2x);line-height:var(--line-height-2x);}\n}",
+  "field-row": "/* layer: shortcuts */\n.field-row{min-height:calc(var(--spacing) * 9);min-inline-size:calc(var(--spacing) * 0);display:flex;flex-direction:row;align-items:center;gap:calc(var(--spacing) * 2);font-size:var(--font-size-2x);font-weight:var(--font-weight-4x);}\n:where(.field-row) strong{font-weight:var(--font-weight-6x);}\n.field-row{overflow-wrap:anywhere;line-height:1.25rem;letter-spacing:var(--letter-spacing-2x);}\n.field-row:has(input){cursor:pointer;}\n@media (min-width: 768px){\n.field-row{min-height:calc(var(--spacing) * 8);}\n}",
   "gap:2": "/* layer: utilities */\n.gap\\:2{gap:calc(var(--spacing) * 2);}",
   "h:0": "/* layer: utilities */\n.h\\:0{height:calc(var(--spacing) * 0);}",
   "m:0": "/* layer: utilities */\n.m\\:0{margin:0;}",

@@ -6,7 +6,7 @@ import learningRules from "../rules.generated/components-footer.json";
 /** Direct-child grid rules exclude non-rendered script, style, and template nodes. */
 const BAND = "border-width:1 border-color:neutral-500 rd:4x bg-color:neutral-100 text-color:neutral-950 p:6 p:3@!sm overflow-wrap:anywhere";
 const TITLE = "footer-title text-color:neutral-900";
-const LINK = "text-control text-color:neutral-950";
+const LINK = "label-2x text-color:neutral-950";
 
 const rows = [
   specimenRow("footer", [
@@ -37,7 +37,7 @@ const rows = [
             </a>
           </nav>
           <aside>
-            <p className={`m:0 text-caption ${tone.muted}`}>© 2026 Teasim. All rights reserved.</p>
+            <p className={`m:0 label-1x ${tone.muted}`}>© 2026 Teasim. All rights reserved.</p>
           </aside>
         </footer>
       ),
@@ -104,7 +104,7 @@ const rows = [
             </a>
           </nav>
           <aside>
-            <p className={`m:0 text-caption ${tone.muted}`}>© 2026 Teasim. All rights reserved.</p>
+            <p className={`m:0 label-1x ${tone.muted}`}>© 2026 Teasim. All rights reserved.</p>
           </aside>
         </footer>
       ),

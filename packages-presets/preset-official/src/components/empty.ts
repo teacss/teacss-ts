@@ -5,6 +5,6 @@ export const emptyShortcuts: CustomShortcut[] = [
   ["empty-header", ["stack-column", "ali:center", "max-w:24rem", "gap:1", "text-align:center"]],
   ["empty-media", ["center-flex", "pos:relative", "flex-shrink:0"]],
   ["empty-title", ["heading-inherit", "m:0", "font-size:5x", "line-height:5x", "font-size:4x@sm", "line-height:4x@sm", "font-weight:6x"]],
-  ["empty-description", ["text-description", "text-pretty"]],
-  ["empty-content", ["stack-column", "text-body", "ali:center", "w:100%", "min-inline-size:0", "max-w:24rem", "gap:4"]],
+  ["empty-description", ["prose-2x", "m:0", "text-pretty"]],
+  ["empty-content", ["stack-column", "prose-2x", "ali:center", "w:100%", "min-inline-size:0", "max-w:24rem", "gap:4"]],
 ];

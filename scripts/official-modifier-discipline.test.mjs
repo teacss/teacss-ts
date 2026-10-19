@@ -4,11 +4,12 @@ import { componentLooks } from "./official-look-names.mjs";
 
 // Official modifiers describe shape: direction, position, mode or part
 // structure (docs/specs/official-looks-modifiers-density.md §1.3, §4).
-// They never carry a color role, the runtime state attributes v08 handed to
+// The approved button variants carry role steps; runtime state attributes handed to
 // consumers stay out of Official, and a modifier that is only a few plain root
 // utilities is not worth a name unless it belongs to a position family.
 // Configuration and content attributes (data-prefix, data-filter-mode) remain.
 const colorRole = /^(?:bg-color|text-color|border-color|outline-color|fill|stroke|shadow-color|shadow-outline-color|decoration-color):(?:primary|neutral|success|warning|failure|general|focused)-/u;
+const buttonVariants = new Set(["btn--primary", "btn--outline", "btn--neutral", "btn--minimal", "btn--general", "btn--success", "btn--warning", "btn--failure"]);
 const positionFamilies = ["indicator-item--", "tooltip-content--", "popover-content--", "sheet--", "carousel-control--", "dropdown--"];
 const smallLimit = 3;
 const stateAttributes = /data-(?:avatar-hidden|active|dragover|open|state|starting-style|ending-style|checked|disabled|highlighted|pressed)\b/u;
@@ -20,7 +21,7 @@ const modifiers = entries.filter(([name]) => name.includes("--") && !componentLo
 export function colorViolations(list) {
   return list.flatMap(([name, body]) =>
     tokens(body)
-      .filter((token) => colorRole.test(token.split("@")[0] ?? ""))
+      .filter((token) => colorRole.test(token.split("@")[0] ?? "") && !buttonVariants.has(name))
       .map((token) => `${name}: ${token}`),
   );
 }
@@ -50,7 +51,7 @@ export function smallModifiers(list) {
 }
 
 describe("Official modifier discipline", () => {
-  it("keeps color roles out of modifiers", () => {
+  it("limits role colors to the approved button variants", () => {
     expect(colorViolations(modifiers)).toEqual([]);
   });
 

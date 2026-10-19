@@ -13,13 +13,13 @@ const rows = [
     {
       caption: "card · card-header · card-title · card-description · card-action · card-body · card-footer — wide containers reserve a trailing action column; narrow containers stack the action",
       node: (
-        <div className={`${CARD} ${tone.card} w:[22rem] max-w:100%`}>
+        <div className={`${CARD} ${tone.text} w:[22rem] max-w:100%`}>
           <div className={HEADER}>
             <h3 className="card-title">Project settings</h3>
-            <p className={`card-description text-caption ${tone.muted}`}>Manage how this project is configured.</p>
+            <p className={`card-description label-1x ${tone.muted}`}>Manage how this project is configured.</p>
             <button
               aria-label="More project actions"
-              className={`card-action grid-column-start:1 grid-column-start:2@container-min-[20rem] grid-row-start:auto grid-row-start:1@container-min-[20rem] grid-row-end:auto grid-row-end:[span_2]@container-min-[20rem] jus:start jus:end@container-min-[20rem] btn aspect-ratio:square p-x:0 ${tone.outline}`}
+              className={`card-action grid-column-start:1 grid-column-start:2@container-min-[20rem] grid-row-start:auto grid-row-start:1@container-min-[20rem] grid-row-end:auto grid-row-end:[span_2]@container-min-[20rem] jus:start jus:end@container-min-[20rem] btn aspect-ratio:square p-x:0 btn--outline`}
               type="button"
             >
               <span aria-hidden="true">…</span>
@@ -30,7 +30,7 @@ const rows = [
             <button className={`${ACTION} border-color:neutral-500`} type="button">
               Cancel
             </button>
-            <button className={`${ACTION} bg-color:primary-800 text-color:primary-000 border-color:transparent`} type="button">
+            <button className={`${ACTION} btn--primary`} type="button">
               Save
             </button>
           </div>
@@ -42,10 +42,10 @@ const rows = [
     {
       caption: "card-title on the heading itself \u2014 18px/26px/600 regardless of the heading's browser defaults",
       node: (
-        <div className={`${CARD} ${tone.card} w:[22rem] max-w:100%`}>
+        <div className={`${CARD} ${tone.text} w:[22rem] max-w:100%`}>
           <div className={HEADER}>
             <h3 className="card-title">Rendered as an h3</h3>
-            <p className={`card-description text-caption ${tone.muted}`}>The title keeps the component's size and line height.</p>
+            <p className={`card-description label-1x ${tone.muted}`}>The title keeps the component's size and line height.</p>
           </div>
         </div>
       ),
@@ -55,12 +55,12 @@ const rows = [
     {
       caption: "card-title on a wrapper \u2014 heading-inherit pulls a passed-in h3 down to the block's type",
       node: (
-        <div className={`${CARD} ${tone.card} w:[22rem] max-w:100%`}>
+        <div className={`${CARD} ${tone.text} w:[22rem] max-w:100%`}>
           <div className={HEADER}>
             <div className="card-title">
               <h3>Passed in as a slot</h3>
             </div>
-            <p className={`card-description text-caption ${tone.muted}`}>Standard resets heading appearance; the h3 keeps its semantic level while card-title sets its presentation.</p>
+            <p className={`card-description label-1x ${tone.muted}`}>Standard resets heading appearance; the h3 keeps its semantic level while card-title sets its presentation.</p>
           </div>
         </div>
       ),
@@ -70,7 +70,7 @@ const rows = [
     {
       caption: "card + card-body — the minimum that reads as a card",
       node: (
-        <div className={`${CARD} ${tone.card} w:[22rem] max-w:100%`}>
+        <div className={`${CARD} ${tone.text} w:[22rem] max-w:100%`}>
           <div className={BODY}>A card needs no header or footer to be a card.</div>
         </div>
       ),
@@ -80,9 +80,9 @@ const rows = [
     {
       caption: "card-media \u2014 names the image slot; m:0 kills the UA figure margin that breaks a full-bleed image",
       node: (
-        <div className={`${CARD} ${tone.card} w:[22rem] max-w:100%`}>
+        <div className={`${CARD} ${tone.text} w:[22rem] max-w:100%`}>
           <figure className="card-media h:[9rem] bg-color:neutral-150">
-            <div className="center-flex h:100% text-caption text-color:neutral-900">image slot</div>
+            <div className="center-flex h:100% label-1x text-color:neutral-900">image slot</div>
           </figure>
           <div className={BODY}>A vertical card puts its media above the body.</div>
         </div>
@@ -95,7 +95,7 @@ const rows = [
           <figure className="card-media min-h:[9rem] h:[9rem]@container-min-[20rem] rd:4x bg-color:neutral-150">
             <figcaption className="card-overlay pos:static pos:absolute@container-min-[20rem] bg-color:neutral-950/85 text-color:neutral-100">
               <strong>Autumn release</strong>
-              <span className="text-caption">Media may be an image, video, picture, or SVG.</span>
+              <span className="label-1x">Media may be an image, video, picture, or SVG.</span>
             </figcaption>
           </figure>
         </div>
@@ -105,13 +105,13 @@ const rows = [
       caption: "card--side — the same parts form a row from a 24rem container; narrow containers stack media above content",
       node: (
         <div className="w:[26rem] max-w:100% container-type:inline-size">
-          <div className={`card card--side@container-min-[24rem] ${tone.card} w:100%`}>
+          <div className={`card card--side@container-min-[24rem] ${tone.text} w:100%`}>
             <figure className="card-media center-flex w:100% w:[8rem]@container-min-[24rem] min-h:[6rem] bg-color:neutral-150">
-              <div className="center-flex h:100% text-caption text-color:neutral-900">media</div>
+              <div className="center-flex h:100% label-1x text-color:neutral-900">media</div>
             </figure>
             <div className={BODY}>
               <h3 className="card-title">Side card</h3>
-              <p className={`m:0 text-caption ${tone.muted}`}>Wide containers place media beside the content.</p>
+              <p className={`m:0 label-1x ${tone.muted}`}>Wide containers place media beside the content.</p>
             </div>
           </div>
         </div>
@@ -122,7 +122,7 @@ const rows = [
     {
       caption: "card p:0 rd:0 — unconditional utilities beat the structural class",
       node: (
-        <div className={`${CARD} ${tone.card} rd:0 w:[22rem] max-w:100%`}>
+        <div className={`${CARD} ${tone.text} rd:0 w:[22rem] max-w:100%`}>
           <div className="card-body p:2">Radius and padding overridden on the element.</div>
         </div>
       ),

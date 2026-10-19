@@ -8,13 +8,13 @@ priority: P1
 ## Status
 
 - As of：2026-10-19，方向已由所有者定案（九条决定，见下文 Problem 的来源），版本定为 **0.8.5**。
-  所有者要求先完成全部规划、暂不实施。
-- Works now：本提案、[规格](../specs/geist-alignment.md)（draft，含待定问题）与[实施计划](../plans/geist-alignment.md)。
-  没有代码改动。
+  所有者已于 2026-10-19 授权按规格实施，验证后提交并推送。
+- Works now：本提案、[规格](../specs/geist-alignment.md)（accepted，Q0–Q6 已答复）与[实施计划](../plans/geist-alignment.md)。
+  实施与验证记录见计划。
 - Answers：2026-10-19 所有者答复 Q0–Q5：Official 只引用角色台阶、不绑定物理色板；材质类名 `material-*` 与组件分开；
   `prose` 改名 `article`；根属性 `data-css-surface`；删除三个用途类；控件保留小屏 16px。规格转为 accepted。
 - Answers（续）：Q6 不提供关闭自带字体的开关，项目自行覆盖字体变量。七个问题全部答复。
-- Next：确认开工后按计划实施，T1 原型先定 `url()` 解析方案。实施前不升版本号。
+- Next：按计划实施，T1 原型先定 `url()` 解析方案。实施前不升版本号。
 - Known limits：字体文件的 `url()` 解析要先用原型实测（计划 T1）；Geist 对
   `slashed-zero`、`tabular-nums` 的支持未实测。
 
@@ -46,7 +46,7 @@ billgo 的 design skill、三个原生 Kit）都依赖它，所以 TeaCSS 先行
 | 2 | 新根属性选择表面风格：细边（默认）或分层 | 默认观感变化 |
 | 3 | Official 六种表面材质，替代 `surface-card` 等四个名字 | 删除四个名字 |
 | 4 | 排版角色 `label`/`prose`/`heading` 各九档及 `-mono` 变体，共 54 个名字；删除 `text-1x`–`9x` 与八个用途类；`prose-hans`/`prose-hant` 改名 | 删除 17 个名字、改名 2 个 |
-| 5 | 字体首选 Geist Sans / Geist Mono，TeaCSS 自带可变 WOFF2 与 `@font-face`，可关闭 | 默认字体变化 |
+| 5 | 字体首选 Geist Sans / Geist Mono，TeaCSS 自带可变 WOFF2 与 `@font-face`，无关闭开关 | 默认字体变化 |
 | 6 | Official 按钮变体 `btn--primary` 等八个与 `btn--large` | 新增 |
 | 7 | 动效文档：按下用颜色台阶，进退场只用透明度加 4px 位移 | 文档 |
 | 8 | site frame 新增 `site-cross` | 新增 |

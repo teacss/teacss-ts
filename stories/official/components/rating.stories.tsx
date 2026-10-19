@@ -25,7 +25,7 @@ function NativeRating({ label, name, initialScore, className }: { label: string;
           <input aria-label={`${value} of 5`} checked={score === value} className={`${STAR} ${SIZE}`} key={value} name={name} onChange={() => setScore(value)} type="radio" value={value} />
         ))}
       </div>
-      <p className="text-caption m:0">{score === 0 ? "Not rated" : `${score} of 5`}</p>
+      <p className="label-1x m:0">{score === 0 ? "Not rated" : `${score} of 5`}</p>
     </fieldset>
   );
 }

@@ -3,7 +3,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-avatar.json";
 
-const INITIALS = "bg-color:neutral-150 text-color:neutral-950 text-dense";
+const INITIALS = "bg-color:neutral-150 text-color:neutral-950 label-1x";
 /** The ring in a group is a border WIDTH; its colour is the page behind it. */
 const RING = "border-color:neutral-100";
 
@@ -167,7 +167,7 @@ const rows = [
           <span className="avatar">
             <img alt="" src={portraitDataUri("#8d8d8d")} />
           </span>
-          <span className="text-caption flex:[1_1_12ch] min-w:0 overflow-wrap:anywhere">grace.hopper@example.com</span>
+          <span className="label-1x flex:[1_1_12ch] min-w:0 overflow-wrap:anywhere">grace.hopper@example.com</span>
         </div>
       ),
     },

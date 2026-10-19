@@ -25,7 +25,7 @@ const overrides = [false, true]
 const newMarkup = `<button id="trigger" popovertarget="panel">Open native content</button>
 <div id="panel" popover="auto" role="dialog" aria-label="Native content" class="popover-content popover-content--block-end p:0 gap:0"><div id="native-content" class="overlay-content">${content}</div></div>
 <button id="react-trigger" aria-controls="react-popup" aria-expanded="false">Open React-shaped content</button>
-<div id="portal"><div id="positioner" hidden><div id="react-popup" role="dialog" aria-label="React-shaped content" class="surface-popup">
+<div id="portal"><div id="positioner" hidden><div id="react-popup" role="dialog" aria-label="React-shaped content" class="material-menu">
 <div id="viewport"><div id="current"><div id="react-content" class="overlay-content p:0">${content}</div></div><div id="previous" hidden><div class="overlay-content p:0"><p>Previous content</p><button>Previous action</button></div></div></div></div></div></div>
 <div id="hidden-content" hidden class="overlay-content"><button>Hidden content action</button></div>
 <section id="overrides">${overrides}</section><pre id="results"></pre>`;

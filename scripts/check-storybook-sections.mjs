@@ -178,7 +178,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
   await run("Official button scenes and actual native behavior", async () => {
     await open("official-components--btn");
     const workbench = page.locator("[data-learning-workbench]");
-    const scenes = ["solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "look-pressed"];
+    const scenes = ["solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "press-color", "large", "loading"];
     for (const scene of scenes) {
       await workbench.getByRole("combobox", { name: "Scenario", exact: true }).selectOption(scene);
       const code = await workbench.locator('[aria-label="Code listing"]').textContent();
@@ -196,7 +196,16 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
         await page.keyboard.press("Space");
         check("ARIA-disabled keyboard activation is prevented", (await page.evaluate(() => window.__activation)).includes(true));
       }
-      check(`btn ${scene}: only one Save changes specimen`, (await page.getByRole("button", { name: "Save changes", exact: true }).count()) === 1);
+      const saveButtons = page.getByRole("button", { name: "Save changes", exact: true });
+      check(`btn ${scene}: only one ordinary Save changes specimen`, (await saveButtons.and(page.locator("button:not([aria-busy])")).count()) === 1);
+      check(`btn ${scene}: only one loading Save changes specimen`, (await saveButtons.and(page.locator('button[aria-busy="true"]')).count()) === 1);
+      if (scene === "loading") {
+        const loading = workbench.getByRole("button", { name: "Save changes", exact: true });
+        check(
+          "Loading content uses an ordinary span beside the hidden-accessibility spinner",
+          await loading.evaluate((node) => node.children.length === 2 && node.children[0].tagName === "SPAN" && !node.children[0].className && node.children[1].classList.contains("btn-spinner") && node.children[1].getAttribute("aria-hidden") === "true"),
+        );
+      }
     }
   });
 

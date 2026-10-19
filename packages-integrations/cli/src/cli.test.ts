@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { collectBundledAssets } from "@teacss/runtime/internal/bundled-assets";
 import { ensureFreshBuild } from "../../../scripts/test-build-cache";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -87,6 +88,17 @@ it("uses an explicitly selected standard preset and keeps --stdout pure", () => 
   expect(res.stdout).toContain("padding");
   expect(res.stdout).not.toContain("TeaCSS v");
   expect(res.stdout).not.toContain("TeaCSS for production");
+});
+
+it("stdout retains valid embedded fonts without writing sidecars", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-fonts-"));
+  dirs.push(dir);
+  writeFileSync(join(dir, "index.html"), '<div class="font-family:sans">Hello</div>');
+  const result = spawnSync("node", [bin, "index.html", "--stdout", "--preset", "standard"], { cwd: dir, encoding: "utf8" });
+  expect(result.status).toBe(0);
+  expect(collectBundledAssets(result.stdout)).toHaveLength(4);
+  expect(result.stdout).not.toContain("TeaCSS v");
+  expect(readdirSync(dir)).toEqual(["index.html"]);
 });
 
 it("checks a project without requiring scan patterns or writing CSS", () => {

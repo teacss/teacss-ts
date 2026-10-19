@@ -23,7 +23,7 @@ const rows = [
               Seasonal blend — unavailable
             </option>
           </select>
-          <button type="reset" className={`btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm ${tone.outline}`}>
+          <button type="reset" className={`btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm btn--outline`}>
             Reset selection
           </button>
         </form>

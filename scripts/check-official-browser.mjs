@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
 import { assertBrowserReport } from "./check-browser.mjs";
 import { launchOptions } from "./lib/browser-launch.mjs";
+import { checkGeist } from "./official-geist-checks.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = join(root, ".cache", "official-browser-checks");
@@ -123,7 +124,7 @@ async function checkSurfaces(page, fixture, result, check) {
       }
       return out;
     }, shot);
-    const floor = { "surface-popup": 1.07, "dropdown-panel": 1.07, "popover-content": 1.07, "surface-overlay": 1.2, modal: 1.2 };
+    const floor = { "material-menu": 1.07, "dropdown-panel": 1.07, "popover-content": 1.07, "material-dialog": 1.2, modal: 1.2 };
     for (const [name, value] of Object.entries(contrast)) check(`${mode} ${name}: shadow edge contrast ≥ ${floor[name]}`, value >= floor[name], contrast);
     result.routes.push(`surfaces ${mode}`);
   }
@@ -415,6 +416,7 @@ try {
   const geometry = await fixture("geometry");
   const density = await fixture("density");
   const surfaces = await fixture("surfaces");
+  const geist = await fixture("geist");
   for (const engine of [chromium, firefox, webkit]) {
     context = `${engine.name()} launch`;
     const browser = await engine.launch(launchOptions(engine, { headless: true }));
@@ -708,6 +710,7 @@ try {
       await checkMarkGeometry(page, geometry, result, check);
       await checkDensity(page, density, result, check);
       await checkSurfaces(page, surfaces, result, check);
+      await checkGeist(page, geist, result, check);
       await checkPopoverPlacement(page, popover, result, check);
       check("no fixture page errors", errors.length === 0, errors);
       console.log(`${result.name} ${result.version}: ${result.routes.length} routes, ${result.assertions} assertions passed; forced colors: ${result.forcedColors}`);

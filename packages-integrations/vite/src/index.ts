@@ -1,14 +1,16 @@
 import { createHash } from "node:crypto";
 import { mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, join, resolve } from "node:path";
+import { basename, join, posix, resolve } from "node:path";
 import process from "node:process";
+import remapping, { type EncodedSourceMap } from "@jridgewell/remapping";
 import { entryDiscoveryFiles } from "@teacss/config";
 import { sourceDeclarationMemberPaths, sourceDeclarationStateOf } from "@teacss/config/internal/source-scan";
 import type { TeacssPluginContext, UserConfigDefaults } from "@teacss/core";
 import { CSS_PLACEHOLDER } from "@teacss/core";
 import { prepareEasingCss, prepareEasingStylesheet } from "@teacss/directives/internal/easing";
 import { applyTransformerPipeline, createContext, getModuleOutput } from "@teacss/runtime";
+import { type BundledAsset, bundledAssetName, collectBundledAssets, rewriteBundledAssets } from "@teacss/runtime/internal/bundled-assets";
 import type { Targets } from "lightningcss";
 import MagicString from "magic-string";
 import { type LightningCSSOptions, normalizePath, type Plugin, preprocessCSS, type ResolvedConfig, transformWithEsbuild, type ViteDevServer, type UserConfig as ViteUserConfig } from "vite";
@@ -327,6 +329,18 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     const { prefix } = await ctx.getVMPRegexes();
     resolvedEntry = `/${prefix}.css`;
     return resolvedEntry;
+  }
+
+  const devFonts = new Map<string, BundledAsset>();
+  const buildFontReferences = new WeakMap<object, Map<string, string>>();
+  const obsoleteBuildCss = new WeakMap<object, Set<string>>();
+  function serveFont(asset: BundledAsset): string {
+    const name = bundledAssetName(asset);
+    devFonts.set(name, asset);
+    return `${resolvedViteConfig?.base ?? "/"}__teacss_fonts/${name}`;
+  }
+  async function generateDevCss() {
+    return (await rewriteBundledAssets(await generate(), serveFont)).toString();
   }
 
   async function generate() {
@@ -656,6 +670,8 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     },
 
     async buildStart() {
+      buildFontReferences.set(this.environment ?? ctx, new Map());
+      obsoleteBuildCss.set(this.environment ?? ctx, new Set());
       buildEntryLoaded = false;
       finalizedBuildCss = undefined;
       finalizedBuildCssHash = undefined;
@@ -684,12 +700,27 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       // In cached Rolldown watch builds, async renderStart work can overlap
       // augmentChunkHash and therefore cannot safely publish this digest.
       finalizedBuildCss = await finalizeBuildCss();
+      const references = buildFontReferences.get(this.environment ?? ctx) ?? new Map<string, string>();
+      buildFontReferences.set(this.environment ?? ctx, references);
+      // Frameworks such as Astro inventory assets before late CSS finalization.
+      for (const { asset } of collectBundledAssets(finalizedBuildCss)) {
+        if (!references.has(asset.digest)) references.set(asset.digest, this.emitFile({ type: "asset", name: bundledAssetName(asset), source: asset.bytes }));
+      }
       finalizedBuildCssHash = createHash("sha256").update(finalizedBuildCss).digest("hex");
     },
 
     configureServer(_server) {
       disposeServerBindings();
       server = _server;
+      _server.middlewares?.use((request, response, next) => {
+        const prefix = `${_server.config.base}__teacss_fonts/`;
+        const pathname = request.url?.split("?", 1)[0];
+        const asset = pathname?.startsWith(prefix) ? devFonts.get(pathname.slice(prefix.length)) : undefined;
+        if (!asset) return next();
+        response.setHeader("Content-Type", "font/woff2");
+        response.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+        response.end(asset.bytes);
+      });
       void startDeclarationWatcher().catch((error) => _server.config?.logger.error(String(error)));
       // Regenerate the virtual stylesheet when the config reloads.
       ensureInvalidationBinding();
@@ -740,7 +771,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       if (id !== resolvedEntry) return null;
       // Dev serves the freshly generated CSS; build emits a marker that
       // `generateBundle` rewrites once every module has been scanned.
-      if (isDev) return await generate();
+      if (isDev) return await generateDevCss();
       buildEntryLoaded = true;
       return BUILD_PLACEHOLDER;
     },
@@ -752,7 +783,12 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       // extraction) and `default` ones (e.g. `@apply` in `.css`) both fire. Each
       // phase threads its output forward; a given file is normally changed by at
       // most one phase, so the last phase's sourcemap maps back to the original.
-      return await trackTransform(code, id);
+      const transformed = await trackTransform(code, id);
+      if (!isDev || !/\.css(?:$|\?)/i.test(id)) return transformed;
+      const output = await rewriteBundledAssets(transformed?.code ?? code, serveFont);
+      if (!output.hasChanged()) return transformed;
+      const map = output.generateMap({ hires: true, includeContent: true, source: id }) as EncodedSourceMap;
+      return { code: output.toString(), map: transformed?.map ? remapping([map, transformed.map], () => null).toString() : map };
     },
 
     async watchChange(id, change) {
@@ -785,12 +821,34 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     async generateBundle(options, bundle) {
       if (isDev) return;
       let css: string | undefined;
+      const fontReferences = buildFontReferences.get(this.environment ?? ctx) ?? new Map<string, string>();
       for (const [bundleName, file] of Object.entries(bundle)) {
         if (file.type !== "asset" || !file.fileName.endsWith(".css")) continue;
         const source = typeof file.source === "string" ? file.source : new TextDecoder().decode(file.source);
-        if (!source.includes(BUILD_PLACEHOLDER)) continue;
-        css ??= finalizedBuildCss ?? (await finalizeBuildCss());
-        const finalSource = source.replaceAll(BUILD_PLACEHOLDER, css);
+        if (!source.includes(BUILD_PLACEHOLDER) && !source.includes(";teacss=v1-")) continue;
+        if (source.includes(BUILD_PLACEHOLDER)) css ??= finalizedBuildCss ?? (await finalizeBuildCss());
+        const fontFiles = new Set<string>();
+        const renderFonts = async (cssFileName: string) =>
+          (
+            await rewriteBundledAssets(source.replaceAll(BUILD_PLACEHOLDER, css ?? ""), (asset) => {
+              let reference = fontReferences.get(asset.digest);
+              if (!reference) {
+                reference = this.emitFile({ type: "asset", name: bundledAssetName(asset), source: asset.bytes });
+                fontReferences.set(asset.digest, reference);
+              }
+              const fileName = this.getFileName(reference);
+              fontFiles.add(fileName);
+              const base = resolvedViteConfig?.base ?? "/";
+              return base === "./" || base === "" ? `./${posix.relative(posix.dirname(cssFileName), fileName)}` : `${base}${fileName}`;
+            })
+          ).toString();
+        let finalSource = await renderFonts(file.fileName);
+
+        for (const output of Object.values(bundle)) {
+          if (output.type === "chunk" && output.viteMetadata?.importedCss.has(file.fileName)) {
+            for (const fontFile of fontFiles) output.viteMetadata.importedAssets.add(fontFile);
+          }
+        }
 
         // Direct hook tests do not provide a resolved Vite config. Production
         // builds always do, and only hashed output names need a replacement
@@ -813,13 +871,25 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
           continue;
         }
 
-        const referenceId = this.emitFile({
-          type: "asset",
-          name: file.name || basename(file.fileName),
-          ...(file.originalFileName ? { originalFileName: file.originalFileName } : {}),
-          source: finalSource,
-        });
-        const nextFileName = this.getFileName(referenceId);
+        const emitCss = (source: string) =>
+          this.getFileName(
+            this.emitFile({
+              type: "asset",
+              name: file.name || basename(file.fileName),
+              ...(file.originalFileName ? { originalFileName: file.originalFileName } : {}),
+              source,
+            }),
+          );
+        let nextFileName = emitCss(finalSource);
+        const relocatedSource = await renderFonts(nextFileName);
+        if (relocatedSource !== finalSource) {
+          const obsolete = obsoleteBuildCss.get(this.environment ?? ctx) ?? new Set<string>();
+          obsolete.add(nextFileName);
+          obsoleteBuildCss.set(this.environment ?? ctx, obsolete);
+          finalSource = relocatedSource;
+          nextFileName = emitCss(finalSource);
+          if ((await renderFonts(nextFileName)) !== finalSource) throw new Error("TeaCSS CSS output naming changes its font-relative directory after URL resolution");
+        }
         const manifestFileNames = new Set<string>();
         const manifest = resolvedViteConfig.build.manifest;
         const ssrManifest = resolvedViteConfig.build.ssrManifest;
@@ -861,6 +931,9 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       async handler(options, bundle) {
         const finalize = main.generateBundle;
         if (typeof finalize === "function") await finalize.call(this, options, bundle, false);
+        const obsolete = obsoleteBuildCss.get(this.environment ?? ctx);
+        for (const fileName of obsolete ?? []) delete bundle[fileName];
+        obsolete?.clear();
       },
     },
   };

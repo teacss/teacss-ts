@@ -1,8 +1,8 @@
 {
   "baseline": "2be12ba3",
-  "time": "2026-10-11T09:14:17.838Z",
-  "runStarted": "2026-10-11T09:01:20.590Z",
-  "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
+  "time": "2026-10-19T04:00:33.834Z",
+  "runStarted": "2026-10-19T03:47:09.000Z",
+  "sourceHash": "b01bcb1ca6e30c4121ca5c64c508ef7462a42be255c014435d02f519f3ab0da0",
   "passed": true,
   "pages": [
     "concepts-classes--classes-story",
@@ -556,7 +556,7 @@
         "engine": "chromium",
         "version": "153.0.8010.12",
         "pages": 544,
-        "scenes": 764,
+        "scenes": 829,
         "sharedChecks": [
           {
             "name": "padding real effect, code, reset and reference application",
@@ -604,7 +604,7 @@
         "engine": "firefox",
         "version": "155.0",
         "pages": 544,
-        "scenes": 764,
+        "scenes": 829,
         "sharedChecks": [
           {
             "name": "padding real effect, code, reset and reference application",
@@ -652,7 +652,7 @@
         "engine": "webkit",
         "version": "26.6",
         "pages": 544,
-        "scenes": 764,
+        "scenes": 829,
         "sharedChecks": [
           {
             "name": "padding real effect, code, reset and reference application",
@@ -702,7 +702,7 @@
         "engine": "chromium",
         "version": "153.0.8010.12",
         "pages": 544,
-        "scenes": 764,
+        "scenes": 829,
         "sharedChecks": [
           {
             "name": "padding real effect, code, reset and reference application",
@@ -750,7 +750,7 @@
         "engine": "firefox",
         "version": "155.0",
         "pages": 544,
-        "scenes": 764,
+        "scenes": 829,
         "sharedChecks": [
           {
             "name": "padding real effect, code, reset and reference application",
@@ -798,7 +798,7 @@
         "engine": "webkit",
         "version": "26.6",
         "pages": 544,
-        "scenes": 764,
+        "scenes": 829,
         "sharedChecks": [
           {
             "name": "padding real effect, code, reset and reference application",
@@ -845,8 +845,8 @@
     ],
     "navigation-3110": [
       {
-        "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
-        "time": "2026-10-11T09:09:37.854Z",
+        "sourceHash": "b01bcb1ca6e30c4121ca5c64c508ef7462a42be255c014435d02f519f3ab0da0",
+        "time": "2026-10-19T03:55:00.846Z",
         "url": "http://localhost:3110/",
         "engine": "chromium",
         "version": "153.0.8010.12",
@@ -863,8 +863,8 @@
         ]
       },
       {
-        "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
-        "time": "2026-10-11T09:09:42.969Z",
+        "sourceHash": "b01bcb1ca6e30c4121ca5c64c508ef7462a42be255c014435d02f519f3ab0da0",
+        "time": "2026-10-19T03:55:05.788Z",
         "url": "http://localhost:3110/",
         "engine": "firefox",
         "version": "155.0",
@@ -881,8 +881,8 @@
         ]
       },
       {
-        "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
-        "time": "2026-10-11T09:09:47.292Z",
+        "sourceHash": "b01bcb1ca6e30c4121ca5c64c508ef7462a42be255c014435d02f519f3ab0da0",
+        "time": "2026-10-19T03:55:09.888Z",
         "url": "http://localhost:3110/",
         "engine": "webkit",
         "version": "26.6",
@@ -900,8 +900,8 @@
       }
     ],
     "polish-3110": {
-      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
-      "time": "2026-10-11T09:08:06.839Z",
+      "sourceHash": "b01bcb1ca6e30c4121ca5c64c508ef7462a42be255c014435d02f519f3ab0da0",
+      "time": "2026-10-19T03:53:26.830Z",
       "url": "http://localhost:3110/",
       "engines": [
         {
@@ -1583,7 +1583,7 @@
               "kind": "annotation",
               "theme": "light",
               "id": "concepts-density--density",
-              "text": "The brand face, 800 with 000 text, is the toolbar button and appears once per view. Approve and Delete are standard faces: 900 with neutral-100, 4.5:1 for every palette, 950 on hover.",
+              "text": "The primary action appears once per view. Primary, Approve and Delete use 900 with neutral-100 text and 950 on hover; Approve uses success and Delete uses failure. These button variants reach 4.5:1 with the built-in primary choices and default state palettes.",
               "color": "oklch(0.503 0 0)",
               "foreground": "oklch(0.503 0 0)",
               "background": "oklch(0.991 0 0)",
@@ -1654,10 +1654,10 @@
                 "rect": {
                   "x": 35,
                   "y": 467.6875,
-                  "width": 411.828125,
+                  "width": 420.90625,
                   "height": 135,
                   "top": 467.6875,
-                  "right": 446.828125,
+                  "right": 455.90625,
                   "bottom": 602.6875,
                   "left": 35
                 }
@@ -2383,7 +2383,7 @@
               "kind": "annotation",
               "theme": "dark",
               "id": "concepts-density--density",
-              "text": "The brand face, 800 with 000 text, is the toolbar button and appears once per view. Approve and Delete are standard faces: 900 with neutral-100, 4.5:1 for every palette, 950 on hover.",
+              "text": "The primary action appears once per view. Primary, Approve and Delete use 900 with neutral-100 text and 950 on hover; Approve uses success and Delete uses failure. These button variants reach 4.5:1 with the built-in primary choices and default state palettes.",
               "color": "oklch(0.77 0 0)",
               "foreground": "oklch(0.77 0 0)",
               "background": "oklch(0.178 0 0)",
@@ -2454,10 +2454,10 @@
                 "rect": {
                   "x": 35,
                   "y": 467.6875,
-                  "width": 411.828125,
+                  "width": 420.90625,
                   "height": 135,
                   "top": 467.6875,
-                  "right": 446.828125,
+                  "right": 455.90625,
                   "bottom": 602.6875,
                   "left": 35
                 }
@@ -3230,7 +3230,7 @@
                 "style": "auto",
                 "ratio": 15.881195678099926
               },
-              "scrollLeft": 47
+              "scrollLeft": 46
             },
             {
               "kind": "annotation",
@@ -3282,7 +3282,7 @@
               "kind": "annotation",
               "theme": "light",
               "id": "concepts-density--density",
-              "text": "The brand face, 800 with 000 text, is the toolbar button and appears once per view. Approve and Delete are standard faces: 900 with neutral-100, 4.5:1 for every palette, 950 on hover.",
+              "text": "The primary action appears once per view. Primary, Approve and Delete use 900 with neutral-100 text and 950 on hover; Approve uses success and Delete uses failure. These button variants reach 4.5:1 with the built-in primary choices and default state palettes.",
               "color": "oklch(0.503 0 0)",
               "foreground": "oklch(0.503 0 0)",
               "background": "oklch(0.991 0 0)",
@@ -3353,10 +3353,10 @@
                 "rect": {
                   "x": 35,
                   "y": 467.70001220703125,
-                  "width": 411.75,
+                  "width": 420.91668701171875,
                   "height": 135,
                   "top": 467.70001220703125,
-                  "right": 446.75,
+                  "right": 455.91668701171875,
                   "bottom": 602.7000122070312,
                   "left": 35
                 }
@@ -4030,7 +4030,7 @@
                 "style": "auto",
                 "ratio": 16.275267230207366
               },
-              "scrollLeft": 46
+              "scrollLeft": 47
             },
             {
               "kind": "annotation",
@@ -4082,7 +4082,7 @@
               "kind": "annotation",
               "theme": "dark",
               "id": "concepts-density--density",
-              "text": "The brand face, 800 with 000 text, is the toolbar button and appears once per view. Approve and Delete are standard faces: 900 with neutral-100, 4.5:1 for every palette, 950 on hover.",
+              "text": "The primary action appears once per view. Primary, Approve and Delete use 900 with neutral-100 text and 950 on hover; Approve uses success and Delete uses failure. These button variants reach 4.5:1 with the built-in primary choices and default state palettes.",
               "color": "oklch(0.77 0 0)",
               "foreground": "oklch(0.77 0 0)",
               "background": "oklch(0.178 0 0)",
@@ -4153,10 +4153,10 @@
                 "rect": {
                   "x": 35,
                   "y": 467.70001220703125,
-                  "width": 411.75,
+                  "width": 420.91668701171875,
                   "height": 135,
                   "top": 467.70001220703125,
-                  "right": 446.75,
+                  "right": 455.91668701171875,
                   "bottom": 602.7000122070312,
                   "left": 35
                 }
@@ -4929,7 +4929,7 @@
                 "style": "auto",
                 "ratio": 15.881195678099926
               },
-              "scrollLeft": 57
+              "scrollLeft": 61
             },
             {
               "kind": "annotation",
@@ -4981,7 +4981,7 @@
               "kind": "annotation",
               "theme": "light",
               "id": "concepts-density--density",
-              "text": "The brand face, 800 with 000 text, is the toolbar button and appears once per view. Approve and Delete are standard faces: 900 with neutral-100, 4.5:1 for every palette, 950 on hover.",
+              "text": "The primary action appears once per view. Primary, Approve and Delete use 900 with neutral-100 text and 950 on hover; Approve uses success and Delete uses failure. These button variants reach 4.5:1 with the built-in primary choices and default state palettes.",
               "color": "oklch(0.503 0 0)",
               "foreground": "oklch(0.503 0 0)",
               "background": "oklch(0.991 0 0)",
@@ -5052,10 +5052,10 @@
                 "rect": {
                   "x": 35,
                   "y": 467.6875,
-                  "width": 411.828125,
+                  "width": 420.90625,
                   "height": 135,
                   "top": 467.6875,
-                  "right": 446.828125,
+                  "right": 455.90625,
                   "bottom": 602.6875,
                   "left": 35
                 }
@@ -5729,7 +5729,7 @@
                 "style": "auto",
                 "ratio": 16.275267230207366
               },
-              "scrollLeft": 49
+              "scrollLeft": 50
             },
             {
               "kind": "annotation",
@@ -5781,7 +5781,7 @@
               "kind": "annotation",
               "theme": "dark",
               "id": "concepts-density--density",
-              "text": "The brand face, 800 with 000 text, is the toolbar button and appears once per view. Approve and Delete are standard faces: 900 with neutral-100, 4.5:1 for every palette, 950 on hover.",
+              "text": "The primary action appears once per view. Primary, Approve and Delete use 900 with neutral-100 text and 950 on hover; Approve uses success and Delete uses failure. These button variants reach 4.5:1 with the built-in primary choices and default state palettes.",
               "color": "oklch(0.77 0 0)",
               "foreground": "oklch(0.77 0 0)",
               "background": "oklch(0.178 0 0)",
@@ -5852,10 +5852,10 @@
                 "rect": {
                   "x": 35,
                   "y": 467.6875,
-                  "width": 411.828125,
+                  "width": 420.90625,
                   "height": 135,
                   "top": 467.6875,
-                  "right": 446.828125,
+                  "right": 455.90625,
                   "bottom": 602.6875,
                   "left": 35
                 }
@@ -6004,10 +6004,10 @@
       ]
     },
     "contextual-dev": {
-      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
+      "sourceHash": "b01bcb1ca6e30c4121ca5c64c508ef7462a42be255c014435d02f519f3ab0da0",
       "url": "http://localhost:3110/",
-      "commit": "17c564a4b8d9d0940239cf8ec9e4e164f2e18008",
-      "time": "2026-10-11T09:07:00.278Z",
+      "commit": "02efdf0f6574473ea73429fdb2350e35ce54842e",
+      "time": "2026-10-19T03:52:17.443Z",
       "engines": [
         {
           "engine": "chromium",
@@ -7519,7 +7519,7 @@
                     "rd:2x",
                     "font-weight:7x"
                   ],
-                  "cssBytes": 46906,
+                  "cssBytes": 194759,
                   "fixture": ".cache/browser-checks/contextual-consumers-dev/flex-writing.html"
                 },
                 {
@@ -7550,7 +7550,7 @@
                     "border-style:solid",
                     "border-color:neutral-500"
                   ],
-                  "cssBytes": 46582,
+                  "cssBytes": 194435,
                   "fixture": ".cache/browser-checks/contextual-consumers-dev/child-hover.html"
                 },
                 {
@@ -7570,7 +7570,7 @@
                     "text-color:neutral-950",
                     "p:10@lang-zh-CN"
                   ],
-                  "cssBytes": 46446,
+                  "cssBytes": 194299,
                   "fixture": ".cache/browser-checks/contextual-consumers-dev/root-language.html"
                 },
                 {
@@ -7623,7 +7623,7 @@
                     "rd:2x",
                     "font-weight:7x"
                   ],
-                  "cssBytes": 46948,
+                  "cssBytes": 194801,
                   "fixture": ".cache/browser-checks/contextual-consumers-dev/container.html"
                 },
                 {
@@ -7659,7 +7659,7 @@
                     "animation-play:paused!@motion-reduce",
                     "animation-duration:[2s]"
                   ],
-                  "cssBytes": 47176,
+                  "cssBytes": 195029,
                   "fixture": ".cache/browser-checks/contextual-consumers-dev/animation.html"
                 }
               ]
@@ -9170,7 +9170,7 @@
                     "rd:2x",
                     "font-weight:7x"
                   ],
-                  "cssBytes": 46906,
+                  "cssBytes": 194759,
                   "fixture": ".cache/browser-checks/contextual-consumers-dev/flex-writing.html"
                 },
                 {
@@ -9201,7 +9201,7 @@
                     "border-style:solid",
                     "border-color:neutral-500"
                   ],
-                  "cssBytes": 46582,
+                  "cssBytes": 194435,
                   "fixture": ".cache/browser-checks/contextual-consumers-dev/child-hover.html"
                 },
                 {
@@ -9221,7 +9221,7 @@
                     "text-color:neutral-950",
                     "p:10@lang-zh-CN"
                   ],
-                  "cssBytes": 46446,
+                  "cssBytes": 194299,
                   "fixture": ".cache/browser-checks/contextual-consumers-dev/root-language.html"
                 },
                 {
@@ -9274,7 +9274,7 @@
                     "rd:2x",
                     "font-weight:7x"
                   ],
-                  "cssBytes": 46948,
+                  "cssBytes": 194801,
                   "fixture": ".cache/browser-checks/contextual-consumers-dev/container.html"
                 },
                 {
@@ -9310,7 +9310,7 @@
                     "animation-play:paused!@motion-reduce",
                     "animation-duration:[2s]"
                   ],
-                  "cssBytes": 47176,
+                  "cssBytes": 195029,
                   "fixture": ".cache/browser-checks/contextual-consumers-dev/animation.html"
                 }
               ]
@@ -10833,7 +10833,7 @@
                     "rd:2x",
                     "font-weight:7x"
                   ],
-                  "cssBytes": 46906,
+                  "cssBytes": 194759,
                   "fixture": ".cache/browser-checks/contextual-consumers-dev/flex-writing.html"
                 },
                 {
@@ -10864,7 +10864,7 @@
                     "border-style:solid",
                     "border-color:neutral-500"
                   ],
-                  "cssBytes": 46582,
+                  "cssBytes": 194435,
                   "fixture": ".cache/browser-checks/contextual-consumers-dev/child-hover.html"
                 },
                 {
@@ -10884,7 +10884,7 @@
                     "text-color:neutral-950",
                     "p:10@lang-zh-CN"
                   ],
-                  "cssBytes": 46446,
+                  "cssBytes": 194299,
                   "fixture": ".cache/browser-checks/contextual-consumers-dev/root-language.html"
                 },
                 {
@@ -10937,7 +10937,7 @@
                     "rd:2x",
                     "font-weight:7x"
                   ],
-                  "cssBytes": 46948,
+                  "cssBytes": 194801,
                   "fixture": ".cache/browser-checks/contextual-consumers-dev/container.html"
                 },
                 {
@@ -10973,7 +10973,7 @@
                     "animation-play:paused!@motion-reduce",
                     "animation-duration:[2s]"
                   ],
-                  "cssBytes": 47176,
+                  "cssBytes": 195029,
                   "fixture": ".cache/browser-checks/contextual-consumers-dev/animation.html"
                 }
               ]
@@ -10991,9 +10991,9 @@
       "passed": true
     },
     "sections-dev": {
-      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
+      "sourceHash": "b01bcb1ca6e30c4121ca5c64c508ef7462a42be255c014435d02f519f3ab0da0",
       "url": "http://localhost:3110/",
-      "time": "2026-10-11T09:07:33.157Z",
+      "time": "2026-10-19T03:52:51.514Z",
       "passed": true,
       "engines": [
         {
@@ -11012,25 +11012,41 @@
             "Palette does not report a pending write as copied",
             "Palette announces success after the write",
             "btn solid-button: current consumption code",
-            "btn solid-button: only one Save changes specimen",
+            "btn solid-button: only one ordinary Save changes specimen",
+            "btn solid-button: only one loading Save changes specimen",
             "btn outline-button: current consumption code",
-            "btn outline-button: only one Save changes specimen",
+            "btn outline-button: only one ordinary Save changes specimen",
+            "btn outline-button: only one loading Save changes specimen",
             "btn anchor: current consumption code",
-            "btn anchor: only one Save changes specimen",
+            "btn anchor: only one ordinary Save changes specimen",
+            "btn anchor: only one loading Save changes specimen",
             "btn labelled-icon: current consumption code",
-            "btn labelled-icon: only one Save changes specimen",
+            "btn labelled-icon: only one ordinary Save changes specimen",
+            "btn labelled-icon: only one loading Save changes specimen",
             "btn icon-only: current consumption code",
-            "btn icon-only: only one Save changes specimen",
+            "btn icon-only: only one ordinary Save changes specimen",
+            "btn icon-only: only one loading Save changes specimen",
             "btn pressed: current consumption code",
-            "btn pressed: only one Save changes specimen",
+            "btn pressed: only one ordinary Save changes specimen",
+            "btn pressed: only one loading Save changes specimen",
             "btn disabled: current consumption code",
             "Native disabled button cannot activate",
-            "btn disabled: only one Save changes specimen",
+            "btn disabled: only one ordinary Save changes specimen",
+            "btn disabled: only one loading Save changes specimen",
             "btn aria-disabled: current consumption code",
             "ARIA-disabled keyboard activation is prevented",
-            "btn aria-disabled: only one Save changes specimen",
-            "btn look-pressed: current consumption code",
-            "btn look-pressed: only one Save changes specimen",
+            "btn aria-disabled: only one ordinary Save changes specimen",
+            "btn aria-disabled: only one loading Save changes specimen",
+            "btn press-color: current consumption code",
+            "btn press-color: only one ordinary Save changes specimen",
+            "btn press-color: only one loading Save changes specimen",
+            "btn large: current consumption code",
+            "btn large: only one ordinary Save changes specimen",
+            "btn large: only one loading Save changes specimen",
+            "btn loading: current consumption code",
+            "btn loading: only one ordinary Save changes specimen",
+            "btn loading: only one loading Save changes specimen",
+            "Loading content uses an ordinary span beside the hidden-accessibility spinner",
             "lucide: complete visible names and aliases",
             "lucide: real generated mask",
             "lucide: nonzero preview geometry",
@@ -11072,27 +11088,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 525
+              "ms": 540
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 543
+              "ms": 572
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 291
+              "ms": 314
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 235
+              "ms": 246
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 275
+              "ms": 296
             }
           ]
         },
@@ -11112,25 +11128,41 @@
             "Palette does not report a pending write as copied",
             "Palette announces success after the write",
             "btn solid-button: current consumption code",
-            "btn solid-button: only one Save changes specimen",
+            "btn solid-button: only one ordinary Save changes specimen",
+            "btn solid-button: only one loading Save changes specimen",
             "btn outline-button: current consumption code",
-            "btn outline-button: only one Save changes specimen",
+            "btn outline-button: only one ordinary Save changes specimen",
+            "btn outline-button: only one loading Save changes specimen",
             "btn anchor: current consumption code",
-            "btn anchor: only one Save changes specimen",
+            "btn anchor: only one ordinary Save changes specimen",
+            "btn anchor: only one loading Save changes specimen",
             "btn labelled-icon: current consumption code",
-            "btn labelled-icon: only one Save changes specimen",
+            "btn labelled-icon: only one ordinary Save changes specimen",
+            "btn labelled-icon: only one loading Save changes specimen",
             "btn icon-only: current consumption code",
-            "btn icon-only: only one Save changes specimen",
+            "btn icon-only: only one ordinary Save changes specimen",
+            "btn icon-only: only one loading Save changes specimen",
             "btn pressed: current consumption code",
-            "btn pressed: only one Save changes specimen",
+            "btn pressed: only one ordinary Save changes specimen",
+            "btn pressed: only one loading Save changes specimen",
             "btn disabled: current consumption code",
             "Native disabled button cannot activate",
-            "btn disabled: only one Save changes specimen",
+            "btn disabled: only one ordinary Save changes specimen",
+            "btn disabled: only one loading Save changes specimen",
             "btn aria-disabled: current consumption code",
             "ARIA-disabled keyboard activation is prevented",
-            "btn aria-disabled: only one Save changes specimen",
-            "btn look-pressed: current consumption code",
-            "btn look-pressed: only one Save changes specimen",
+            "btn aria-disabled: only one ordinary Save changes specimen",
+            "btn aria-disabled: only one loading Save changes specimen",
+            "btn press-color: current consumption code",
+            "btn press-color: only one ordinary Save changes specimen",
+            "btn press-color: only one loading Save changes specimen",
+            "btn large: current consumption code",
+            "btn large: only one ordinary Save changes specimen",
+            "btn large: only one loading Save changes specimen",
+            "btn loading: current consumption code",
+            "btn loading: only one ordinary Save changes specimen",
+            "btn loading: only one loading Save changes specimen",
+            "Loading content uses an ordinary span beside the hidden-accessibility spinner",
             "lucide: complete visible names and aliases",
             "lucide: real generated mask",
             "lucide: nonzero preview geometry",
@@ -11172,27 +11204,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 698
+              "ms": 670
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 727
+              "ms": 733
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 356
+              "ms": 361
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 356
+              "ms": 329
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 371
+              "ms": 350
             }
           ]
         },
@@ -11212,25 +11244,41 @@
             "Palette does not report a pending write as copied",
             "Palette announces success after the write",
             "btn solid-button: current consumption code",
-            "btn solid-button: only one Save changes specimen",
+            "btn solid-button: only one ordinary Save changes specimen",
+            "btn solid-button: only one loading Save changes specimen",
             "btn outline-button: current consumption code",
-            "btn outline-button: only one Save changes specimen",
+            "btn outline-button: only one ordinary Save changes specimen",
+            "btn outline-button: only one loading Save changes specimen",
             "btn anchor: current consumption code",
-            "btn anchor: only one Save changes specimen",
+            "btn anchor: only one ordinary Save changes specimen",
+            "btn anchor: only one loading Save changes specimen",
             "btn labelled-icon: current consumption code",
-            "btn labelled-icon: only one Save changes specimen",
+            "btn labelled-icon: only one ordinary Save changes specimen",
+            "btn labelled-icon: only one loading Save changes specimen",
             "btn icon-only: current consumption code",
-            "btn icon-only: only one Save changes specimen",
+            "btn icon-only: only one ordinary Save changes specimen",
+            "btn icon-only: only one loading Save changes specimen",
             "btn pressed: current consumption code",
-            "btn pressed: only one Save changes specimen",
+            "btn pressed: only one ordinary Save changes specimen",
+            "btn pressed: only one loading Save changes specimen",
             "btn disabled: current consumption code",
             "Native disabled button cannot activate",
-            "btn disabled: only one Save changes specimen",
+            "btn disabled: only one ordinary Save changes specimen",
+            "btn disabled: only one loading Save changes specimen",
             "btn aria-disabled: current consumption code",
             "ARIA-disabled keyboard activation is prevented",
-            "btn aria-disabled: only one Save changes specimen",
-            "btn look-pressed: current consumption code",
-            "btn look-pressed: only one Save changes specimen",
+            "btn aria-disabled: only one ordinary Save changes specimen",
+            "btn aria-disabled: only one loading Save changes specimen",
+            "btn press-color: current consumption code",
+            "btn press-color: only one ordinary Save changes specimen",
+            "btn press-color: only one loading Save changes specimen",
+            "btn large: current consumption code",
+            "btn large: only one ordinary Save changes specimen",
+            "btn large: only one loading Save changes specimen",
+            "btn loading: current consumption code",
+            "btn loading: only one ordinary Save changes specimen",
+            "btn loading: only one loading Save changes specimen",
+            "Loading content uses an ordinary span beside the hidden-accessibility spinner",
             "lucide: complete visible names and aliases",
             "lucide: real generated mask",
             "lucide: nonzero preview geometry",
@@ -11272,12 +11320,12 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 791
+              "ms": 854
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 929
+              "ms": 940
             },
             {
               "collection": "logo",
@@ -11287,12 +11335,12 @@
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 390
+              "ms": 444
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 400
+              "ms": 465
             }
           ]
         }
@@ -11301,8 +11349,8 @@
     },
     "navigation-3111": [
       {
-        "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
-        "time": "2026-10-11T09:13:54.966Z",
+        "sourceHash": "b01bcb1ca6e30c4121ca5c64c508ef7462a42be255c014435d02f519f3ab0da0",
+        "time": "2026-10-19T03:59:42.721Z",
         "url": "http://localhost:3111/",
         "engine": "chromium",
         "version": "153.0.8010.12",
@@ -11319,8 +11367,8 @@
         ]
       },
       {
-        "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
-        "time": "2026-10-11T09:13:58.732Z",
+        "sourceHash": "b01bcb1ca6e30c4121ca5c64c508ef7462a42be255c014435d02f519f3ab0da0",
+        "time": "2026-10-19T03:59:46.574Z",
         "url": "http://localhost:3111/",
         "engine": "firefox",
         "version": "155.0",
@@ -11337,8 +11385,8 @@
         ]
       },
       {
-        "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
-        "time": "2026-10-11T09:14:01.963Z",
+        "sourceHash": "b01bcb1ca6e30c4121ca5c64c508ef7462a42be255c014435d02f519f3ab0da0",
+        "time": "2026-10-19T03:59:49.937Z",
         "url": "http://localhost:3111/",
         "engine": "webkit",
         "version": "26.6",
@@ -11356,8 +11404,8 @@
       }
     ],
     "polish-3111": {
-      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
-      "time": "2026-10-11T09:12:46.674Z",
+      "sourceHash": "b01bcb1ca6e30c4121ca5c64c508ef7462a42be255c014435d02f519f3ab0da0",
+      "time": "2026-10-19T03:58:28.763Z",
       "url": "http://localhost:3111/",
       "engines": [
         {
@@ -12039,7 +12087,7 @@
               "kind": "annotation",
               "theme": "light",
               "id": "concepts-density--density",
-              "text": "The brand face, 800 with 000 text, is the toolbar button and appears once per view. Approve and Delete are standard faces: 900 with neutral-100, 4.5:1 for every palette, 950 on hover.",
+              "text": "The primary action appears once per view. Primary, Approve and Delete use 900 with neutral-100 text and 950 on hover; Approve uses success and Delete uses failure. These button variants reach 4.5:1 with the built-in primary choices and default state palettes.",
               "color": "oklch(0.503 0 0)",
               "foreground": "oklch(0.503 0 0)",
               "background": "oklch(0.991 0 0)",
@@ -12110,10 +12158,10 @@
                 "rect": {
                   "x": 35,
                   "y": 467.6875,
-                  "width": 411.828125,
+                  "width": 420.90625,
                   "height": 135,
                   "top": 467.6875,
-                  "right": 446.828125,
+                  "right": 455.90625,
                   "bottom": 602.6875,
                   "left": 35
                 }
@@ -12839,7 +12887,7 @@
               "kind": "annotation",
               "theme": "dark",
               "id": "concepts-density--density",
-              "text": "The brand face, 800 with 000 text, is the toolbar button and appears once per view. Approve and Delete are standard faces: 900 with neutral-100, 4.5:1 for every palette, 950 on hover.",
+              "text": "The primary action appears once per view. Primary, Approve and Delete use 900 with neutral-100 text and 950 on hover; Approve uses success and Delete uses failure. These button variants reach 4.5:1 with the built-in primary choices and default state palettes.",
               "color": "oklch(0.77 0 0)",
               "foreground": "oklch(0.77 0 0)",
               "background": "oklch(0.178 0 0)",
@@ -12910,10 +12958,10 @@
                 "rect": {
                   "x": 35,
                   "y": 467.6875,
-                  "width": 411.828125,
+                  "width": 420.90625,
                   "height": 135,
                   "top": 467.6875,
-                  "right": 446.828125,
+                  "right": 455.90625,
                   "bottom": 602.6875,
                   "left": 35
                 }
@@ -13686,7 +13734,7 @@
                 "style": "auto",
                 "ratio": 15.881195678099926
               },
-              "scrollLeft": 45
+              "scrollLeft": 44
             },
             {
               "kind": "annotation",
@@ -13738,7 +13786,7 @@
               "kind": "annotation",
               "theme": "light",
               "id": "concepts-density--density",
-              "text": "The brand face, 800 with 000 text, is the toolbar button and appears once per view. Approve and Delete are standard faces: 900 with neutral-100, 4.5:1 for every palette, 950 on hover.",
+              "text": "The primary action appears once per view. Primary, Approve and Delete use 900 with neutral-100 text and 950 on hover; Approve uses success and Delete uses failure. These button variants reach 4.5:1 with the built-in primary choices and default state palettes.",
               "color": "oklch(0.503 0 0)",
               "foreground": "oklch(0.503 0 0)",
               "background": "oklch(0.991 0 0)",
@@ -13809,10 +13857,10 @@
                 "rect": {
                   "x": 35,
                   "y": 467.70001220703125,
-                  "width": 411.75,
+                  "width": 420.91668701171875,
                   "height": 135,
                   "top": 467.70001220703125,
-                  "right": 446.75,
+                  "right": 455.91668701171875,
                   "bottom": 602.7000122070312,
                   "left": 35
                 }
@@ -14486,7 +14534,7 @@
                 "style": "auto",
                 "ratio": 16.275267230207366
               },
-              "scrollLeft": 45
+              "scrollLeft": 47
             },
             {
               "kind": "annotation",
@@ -14538,7 +14586,7 @@
               "kind": "annotation",
               "theme": "dark",
               "id": "concepts-density--density",
-              "text": "The brand face, 800 with 000 text, is the toolbar button and appears once per view. Approve and Delete are standard faces: 900 with neutral-100, 4.5:1 for every palette, 950 on hover.",
+              "text": "The primary action appears once per view. Primary, Approve and Delete use 900 with neutral-100 text and 950 on hover; Approve uses success and Delete uses failure. These button variants reach 4.5:1 with the built-in primary choices and default state palettes.",
               "color": "oklch(0.77 0 0)",
               "foreground": "oklch(0.77 0 0)",
               "background": "oklch(0.178 0 0)",
@@ -14609,10 +14657,10 @@
                 "rect": {
                   "x": 35,
                   "y": 467.70001220703125,
-                  "width": 411.75,
+                  "width": 420.91668701171875,
                   "height": 135,
                   "top": 467.70001220703125,
-                  "right": 446.75,
+                  "right": 455.91668701171875,
                   "bottom": 602.7000122070312,
                   "left": 35
                 }
@@ -15385,7 +15433,7 @@
                 "style": "auto",
                 "ratio": 15.881195678099926
               },
-              "scrollLeft": 58
+              "scrollLeft": 49
             },
             {
               "kind": "annotation",
@@ -15437,7 +15485,7 @@
               "kind": "annotation",
               "theme": "light",
               "id": "concepts-density--density",
-              "text": "The brand face, 800 with 000 text, is the toolbar button and appears once per view. Approve and Delete are standard faces: 900 with neutral-100, 4.5:1 for every palette, 950 on hover.",
+              "text": "The primary action appears once per view. Primary, Approve and Delete use 900 with neutral-100 text and 950 on hover; Approve uses success and Delete uses failure. These button variants reach 4.5:1 with the built-in primary choices and default state palettes.",
               "color": "oklch(0.503 0 0)",
               "foreground": "oklch(0.503 0 0)",
               "background": "oklch(0.991 0 0)",
@@ -15508,10 +15556,10 @@
                 "rect": {
                   "x": 35,
                   "y": 467.6875,
-                  "width": 411.828125,
+                  "width": 420.90625,
                   "height": 135,
                   "top": 467.6875,
-                  "right": 446.828125,
+                  "right": 455.90625,
                   "bottom": 602.6875,
                   "left": 35
                 }
@@ -16237,7 +16285,7 @@
               "kind": "annotation",
               "theme": "dark",
               "id": "concepts-density--density",
-              "text": "The brand face, 800 with 000 text, is the toolbar button and appears once per view. Approve and Delete are standard faces: 900 with neutral-100, 4.5:1 for every palette, 950 on hover.",
+              "text": "The primary action appears once per view. Primary, Approve and Delete use 900 with neutral-100 text and 950 on hover; Approve uses success and Delete uses failure. These button variants reach 4.5:1 with the built-in primary choices and default state palettes.",
               "color": "oklch(0.77 0 0)",
               "foreground": "oklch(0.77 0 0)",
               "background": "oklch(0.178 0 0)",
@@ -16308,10 +16356,10 @@
                 "rect": {
                   "x": 35,
                   "y": 467.6875,
-                  "width": 411.828125,
+                  "width": 420.90625,
                   "height": 135,
                   "top": 467.6875,
-                  "right": 446.828125,
+                  "right": 455.90625,
                   "bottom": 602.6875,
                   "left": 35
                 }
@@ -16460,10 +16508,10 @@
       ]
     },
     "contextual-static": {
-      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
+      "sourceHash": "b01bcb1ca6e30c4121ca5c64c508ef7462a42be255c014435d02f519f3ab0da0",
       "url": "http://localhost:3111/",
-      "commit": "17c564a4b8d9d0940239cf8ec9e4e164f2e18008",
-      "time": "2026-10-11T09:11:52.782Z",
+      "commit": "02efdf0f6574473ea73429fdb2350e35ce54842e",
+      "time": "2026-10-19T03:57:29.919Z",
       "engines": [
         {
           "engine": "chromium",
@@ -17568,7 +17616,7 @@
                 },
                 {
                   "box": 440,
-                  "text": "Preview viewport: 1280px; requested container: 440px; actual query content box: 406.0px; @container-sm: 24rem (384.0px). Computed flex-direction: row; condition matched; available width and padding limit the query size.",
+                  "text": "Preview viewport: 320px; requested container: 440px; actual query content box: 174.0px; @container-sm: 24rem (384.0px). Computed flex-direction: column; condition not matched; available width and padding limit the query size.",
                   "pageWidth": 1280,
                   "pageScroll": 1280
                 }
@@ -17975,7 +18023,7 @@
                     "rd:2x",
                     "font-weight:7x"
                   ],
-                  "cssBytes": 46906,
+                  "cssBytes": 194759,
                   "fixture": ".cache/browser-checks/contextual-consumers-static/flex-writing.html"
                 },
                 {
@@ -18006,7 +18054,7 @@
                     "border-style:solid",
                     "border-color:neutral-500"
                   ],
-                  "cssBytes": 46582,
+                  "cssBytes": 194435,
                   "fixture": ".cache/browser-checks/contextual-consumers-static/child-hover.html"
                 },
                 {
@@ -18026,7 +18074,7 @@
                     "text-color:neutral-950",
                     "p:10@lang-zh-CN"
                   ],
-                  "cssBytes": 46446,
+                  "cssBytes": 194299,
                   "fixture": ".cache/browser-checks/contextual-consumers-static/root-language.html"
                 },
                 {
@@ -18079,7 +18127,7 @@
                     "rd:2x",
                     "font-weight:7x"
                   ],
-                  "cssBytes": 46948,
+                  "cssBytes": 194801,
                   "fixture": ".cache/browser-checks/contextual-consumers-static/container.html"
                 },
                 {
@@ -18115,7 +18163,7 @@
                     "animation-play:paused!@motion-reduce",
                     "animation-duration:[2s]"
                   ],
-                  "cssBytes": 47176,
+                  "cssBytes": 195029,
                   "fixture": ".cache/browser-checks/contextual-consumers-static/animation.html"
                 }
               ]
@@ -19626,7 +19674,7 @@
                     "rd:2x",
                     "font-weight:7x"
                   ],
-                  "cssBytes": 46906,
+                  "cssBytes": 194759,
                   "fixture": ".cache/browser-checks/contextual-consumers-static/flex-writing.html"
                 },
                 {
@@ -19657,7 +19705,7 @@
                     "border-style:solid",
                     "border-color:neutral-500"
                   ],
-                  "cssBytes": 46582,
+                  "cssBytes": 194435,
                   "fixture": ".cache/browser-checks/contextual-consumers-static/child-hover.html"
                 },
                 {
@@ -19677,7 +19725,7 @@
                     "text-color:neutral-950",
                     "p:10@lang-zh-CN"
                   ],
-                  "cssBytes": 46446,
+                  "cssBytes": 194299,
                   "fixture": ".cache/browser-checks/contextual-consumers-static/root-language.html"
                 },
                 {
@@ -19730,7 +19778,7 @@
                     "rd:2x",
                     "font-weight:7x"
                   ],
-                  "cssBytes": 46948,
+                  "cssBytes": 194801,
                   "fixture": ".cache/browser-checks/contextual-consumers-static/container.html"
                 },
                 {
@@ -19766,7 +19814,7 @@
                     "animation-play:paused!@motion-reduce",
                     "animation-duration:[2s]"
                   ],
-                  "cssBytes": 47176,
+                  "cssBytes": 195029,
                   "fixture": ".cache/browser-checks/contextual-consumers-static/animation.html"
                 }
               ]
@@ -20876,7 +20924,7 @@
                 },
                 {
                   "box": 208,
-                  "text": "Preview viewport: 1280px; requested container: 440px; actual query content box: 406.0px; @container-sm: 24rem (384.0px). Computed flex-direction: row; condition matched; available width and padding limit the query size.",
+                  "text": "Preview viewport: 320px; requested container: 440px; actual query content box: 174.0px; @container-sm: 24rem (384.0px). Computed flex-direction: column; condition not matched; available width and padding limit the query size.",
                   "pageWidth": 320,
                   "pageScroll": 320
                 },
@@ -21289,7 +21337,7 @@
                     "rd:2x",
                     "font-weight:7x"
                   ],
-                  "cssBytes": 46906,
+                  "cssBytes": 194759,
                   "fixture": ".cache/browser-checks/contextual-consumers-static/flex-writing.html"
                 },
                 {
@@ -21320,7 +21368,7 @@
                     "border-style:solid",
                     "border-color:neutral-500"
                   ],
-                  "cssBytes": 46582,
+                  "cssBytes": 194435,
                   "fixture": ".cache/browser-checks/contextual-consumers-static/child-hover.html"
                 },
                 {
@@ -21340,7 +21388,7 @@
                     "text-color:neutral-950",
                     "p:10@lang-zh-CN"
                   ],
-                  "cssBytes": 46446,
+                  "cssBytes": 194299,
                   "fixture": ".cache/browser-checks/contextual-consumers-static/root-language.html"
                 },
                 {
@@ -21393,7 +21441,7 @@
                     "rd:2x",
                     "font-weight:7x"
                   ],
-                  "cssBytes": 46948,
+                  "cssBytes": 194801,
                   "fixture": ".cache/browser-checks/contextual-consumers-static/container.html"
                 },
                 {
@@ -21429,7 +21477,7 @@
                     "animation-play:paused!@motion-reduce",
                     "animation-duration:[2s]"
                   ],
-                  "cssBytes": 47176,
+                  "cssBytes": 195029,
                   "fixture": ".cache/browser-checks/contextual-consumers-static/animation.html"
                 }
               ]
@@ -21447,9 +21495,9 @@
       "passed": true
     },
     "sections-static": {
-      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
+      "sourceHash": "b01bcb1ca6e30c4121ca5c64c508ef7462a42be255c014435d02f519f3ab0da0",
       "url": "http://localhost:3111/",
-      "time": "2026-10-11T09:12:21.561Z",
+      "time": "2026-10-19T03:58:00.782Z",
       "passed": true,
       "engines": [
         {
@@ -21468,25 +21516,41 @@
             "Palette does not report a pending write as copied",
             "Palette announces success after the write",
             "btn solid-button: current consumption code",
-            "btn solid-button: only one Save changes specimen",
+            "btn solid-button: only one ordinary Save changes specimen",
+            "btn solid-button: only one loading Save changes specimen",
             "btn outline-button: current consumption code",
-            "btn outline-button: only one Save changes specimen",
+            "btn outline-button: only one ordinary Save changes specimen",
+            "btn outline-button: only one loading Save changes specimen",
             "btn anchor: current consumption code",
-            "btn anchor: only one Save changes specimen",
+            "btn anchor: only one ordinary Save changes specimen",
+            "btn anchor: only one loading Save changes specimen",
             "btn labelled-icon: current consumption code",
-            "btn labelled-icon: only one Save changes specimen",
+            "btn labelled-icon: only one ordinary Save changes specimen",
+            "btn labelled-icon: only one loading Save changes specimen",
             "btn icon-only: current consumption code",
-            "btn icon-only: only one Save changes specimen",
+            "btn icon-only: only one ordinary Save changes specimen",
+            "btn icon-only: only one loading Save changes specimen",
             "btn pressed: current consumption code",
-            "btn pressed: only one Save changes specimen",
+            "btn pressed: only one ordinary Save changes specimen",
+            "btn pressed: only one loading Save changes specimen",
             "btn disabled: current consumption code",
             "Native disabled button cannot activate",
-            "btn disabled: only one Save changes specimen",
+            "btn disabled: only one ordinary Save changes specimen",
+            "btn disabled: only one loading Save changes specimen",
             "btn aria-disabled: current consumption code",
             "ARIA-disabled keyboard activation is prevented",
-            "btn aria-disabled: only one Save changes specimen",
-            "btn look-pressed: current consumption code",
-            "btn look-pressed: only one Save changes specimen",
+            "btn aria-disabled: only one ordinary Save changes specimen",
+            "btn aria-disabled: only one loading Save changes specimen",
+            "btn press-color: current consumption code",
+            "btn press-color: only one ordinary Save changes specimen",
+            "btn press-color: only one loading Save changes specimen",
+            "btn large: current consumption code",
+            "btn large: only one ordinary Save changes specimen",
+            "btn large: only one loading Save changes specimen",
+            "btn loading: current consumption code",
+            "btn loading: only one ordinary Save changes specimen",
+            "btn loading: only one loading Save changes specimen",
+            "Loading content uses an ordinary span beside the hidden-accessibility spinner",
             "lucide: complete visible names and aliases",
             "lucide: real generated mask",
             "lucide: nonzero preview geometry",
@@ -21528,27 +21592,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 318
+              "ms": 332
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 363
+              "ms": 441
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 175
+              "ms": 184
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 138
+              "ms": 153
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 131
+              "ms": 157
             }
           ]
         },
@@ -21568,25 +21632,41 @@
             "Palette does not report a pending write as copied",
             "Palette announces success after the write",
             "btn solid-button: current consumption code",
-            "btn solid-button: only one Save changes specimen",
+            "btn solid-button: only one ordinary Save changes specimen",
+            "btn solid-button: only one loading Save changes specimen",
             "btn outline-button: current consumption code",
-            "btn outline-button: only one Save changes specimen",
+            "btn outline-button: only one ordinary Save changes specimen",
+            "btn outline-button: only one loading Save changes specimen",
             "btn anchor: current consumption code",
-            "btn anchor: only one Save changes specimen",
+            "btn anchor: only one ordinary Save changes specimen",
+            "btn anchor: only one loading Save changes specimen",
             "btn labelled-icon: current consumption code",
-            "btn labelled-icon: only one Save changes specimen",
+            "btn labelled-icon: only one ordinary Save changes specimen",
+            "btn labelled-icon: only one loading Save changes specimen",
             "btn icon-only: current consumption code",
-            "btn icon-only: only one Save changes specimen",
+            "btn icon-only: only one ordinary Save changes specimen",
+            "btn icon-only: only one loading Save changes specimen",
             "btn pressed: current consumption code",
-            "btn pressed: only one Save changes specimen",
+            "btn pressed: only one ordinary Save changes specimen",
+            "btn pressed: only one loading Save changes specimen",
             "btn disabled: current consumption code",
             "Native disabled button cannot activate",
-            "btn disabled: only one Save changes specimen",
+            "btn disabled: only one ordinary Save changes specimen",
+            "btn disabled: only one loading Save changes specimen",
             "btn aria-disabled: current consumption code",
             "ARIA-disabled keyboard activation is prevented",
-            "btn aria-disabled: only one Save changes specimen",
-            "btn look-pressed: current consumption code",
-            "btn look-pressed: only one Save changes specimen",
+            "btn aria-disabled: only one ordinary Save changes specimen",
+            "btn aria-disabled: only one loading Save changes specimen",
+            "btn press-color: current consumption code",
+            "btn press-color: only one ordinary Save changes specimen",
+            "btn press-color: only one loading Save changes specimen",
+            "btn large: current consumption code",
+            "btn large: only one ordinary Save changes specimen",
+            "btn large: only one loading Save changes specimen",
+            "btn loading: current consumption code",
+            "btn loading: only one ordinary Save changes specimen",
+            "btn loading: only one loading Save changes specimen",
+            "Loading content uses an ordinary span beside the hidden-accessibility spinner",
             "lucide: complete visible names and aliases",
             "lucide: real generated mask",
             "lucide: nonzero preview geometry",
@@ -21628,17 +21708,17 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 399
+              "ms": 411
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 483
+              "ms": 438
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 184
+              "ms": 192
             },
             {
               "collection": "flagpack",
@@ -21648,7 +21728,7 @@
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 223
+              "ms": 214
             }
           ]
         },
@@ -21668,25 +21748,41 @@
             "Palette does not report a pending write as copied",
             "Palette announces success after the write",
             "btn solid-button: current consumption code",
-            "btn solid-button: only one Save changes specimen",
+            "btn solid-button: only one ordinary Save changes specimen",
+            "btn solid-button: only one loading Save changes specimen",
             "btn outline-button: current consumption code",
-            "btn outline-button: only one Save changes specimen",
+            "btn outline-button: only one ordinary Save changes specimen",
+            "btn outline-button: only one loading Save changes specimen",
             "btn anchor: current consumption code",
-            "btn anchor: only one Save changes specimen",
+            "btn anchor: only one ordinary Save changes specimen",
+            "btn anchor: only one loading Save changes specimen",
             "btn labelled-icon: current consumption code",
-            "btn labelled-icon: only one Save changes specimen",
+            "btn labelled-icon: only one ordinary Save changes specimen",
+            "btn labelled-icon: only one loading Save changes specimen",
             "btn icon-only: current consumption code",
-            "btn icon-only: only one Save changes specimen",
+            "btn icon-only: only one ordinary Save changes specimen",
+            "btn icon-only: only one loading Save changes specimen",
             "btn pressed: current consumption code",
-            "btn pressed: only one Save changes specimen",
+            "btn pressed: only one ordinary Save changes specimen",
+            "btn pressed: only one loading Save changes specimen",
             "btn disabled: current consumption code",
             "Native disabled button cannot activate",
-            "btn disabled: only one Save changes specimen",
+            "btn disabled: only one ordinary Save changes specimen",
+            "btn disabled: only one loading Save changes specimen",
             "btn aria-disabled: current consumption code",
             "ARIA-disabled keyboard activation is prevented",
-            "btn aria-disabled: only one Save changes specimen",
-            "btn look-pressed: current consumption code",
-            "btn look-pressed: only one Save changes specimen",
+            "btn aria-disabled: only one ordinary Save changes specimen",
+            "btn aria-disabled: only one loading Save changes specimen",
+            "btn press-color: current consumption code",
+            "btn press-color: only one ordinary Save changes specimen",
+            "btn press-color: only one loading Save changes specimen",
+            "btn large: current consumption code",
+            "btn large: only one ordinary Save changes specimen",
+            "btn large: only one loading Save changes specimen",
+            "btn loading: current consumption code",
+            "btn loading: only one ordinary Save changes specimen",
+            "btn loading: only one loading Save changes specimen",
+            "Loading content uses an ordinary span beside the hidden-accessibility spinner",
             "lucide: complete visible names and aliases",
             "lucide: real generated mask",
             "lucide: nonzero preview geometry",
@@ -21728,27 +21824,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 674
+              "ms": 701
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 705
+              "ms": 973
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 186
+              "ms": 191
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 276
+              "ms": 297
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 318
+              "ms": 311
             }
           ]
         }
@@ -21758,8 +21854,8 @@
   },
   "spacingConsumers": [
     {
-      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
-      "time": "2026-10-11T09:14:02.536Z",
+      "sourceHash": "b01bcb1ca6e30c4121ca5c64c508ef7462a42be255c014435d02f519f3ab0da0",
+      "time": "2026-10-19T03:59:50.557Z",
       "engine": "chromium",
       "version": "153.0.8010.12",
       "fixture": "padding",
@@ -21771,8 +21867,8 @@
       }
     },
     {
-      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
-      "time": "2026-10-11T09:14:02.611Z",
+      "sourceHash": "b01bcb1ca6e30c4121ca5c64c508ef7462a42be255c014435d02f519f3ab0da0",
+      "time": "2026-10-19T03:59:50.662Z",
       "engine": "chromium",
       "version": "153.0.8010.12",
       "fixture": "margin",
@@ -21784,8 +21880,8 @@
       }
     },
     {
-      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
-      "time": "2026-10-11T09:14:03.831Z",
+      "sourceHash": "b01bcb1ca6e30c4121ca5c64c508ef7462a42be255c014435d02f519f3ab0da0",
+      "time": "2026-10-19T03:59:52.071Z",
       "engine": "firefox",
       "version": "155.0",
       "fixture": "padding",
@@ -21797,8 +21893,8 @@
       }
     },
     {
-      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
-      "time": "2026-10-11T09:14:03.902Z",
+      "sourceHash": "b01bcb1ca6e30c4121ca5c64c508ef7462a42be255c014435d02f519f3ab0da0",
+      "time": "2026-10-19T03:59:52.147Z",
       "engine": "firefox",
       "version": "155.0",
       "fixture": "margin",
@@ -21810,8 +21906,8 @@
       }
     },
     {
-      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
-      "time": "2026-10-11T09:14:04.709Z",
+      "sourceHash": "b01bcb1ca6e30c4121ca5c64c508ef7462a42be255c014435d02f519f3ab0da0",
+      "time": "2026-10-19T03:59:53.067Z",
       "engine": "webkit",
       "version": "26.6",
       "fixture": "padding",
@@ -21823,8 +21919,8 @@
       }
     },
     {
-      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
-      "time": "2026-10-11T09:14:04.783Z",
+      "sourceHash": "b01bcb1ca6e30c4121ca5c64c508ef7462a42be255c014435d02f519f3ab0da0",
+      "time": "2026-10-19T03:59:53.156Z",
       "engine": "webkit",
       "version": "26.6",
       "fixture": "margin",
@@ -21837,21 +21933,74 @@
     }
   ],
   "manualZoom": {
-    "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
-    "time": "2026-10-11T09:03:11.590Z",
+    "time": "2026-10-19T03:48:29.494Z",
     "url": "http://localhost:3111/",
     "passed": true,
     "zoom": "native 200%",
-    "method": "Chrome native keyboard zoom, confirmed by native accessibility Zoom: 200%; restored to 100% after inspection.",
+    "method": "Chrome native UI via CUA: Command+0 then five Command+= steps; AX confirmed Zoom: 200%. No CSS zoom or viewport/device emulation. Restored with Command+0; AX confirmed Zoom: 100%.",
     "pages": [
-      "official-components--btn"
+      "official-components--btn/loading",
+      "official-components--btn/large",
+      "standard-spacing--padding/logical RTL",
+      "official-commons--typography/heading-9x dark"
     ],
     "checks": [
-      "Updated standard,icons,official entry is fully readable at native 200%; metadata wraps without covering the reachable scenario selector and Reset/Share controls."
+      {
+        "name": "native zoom",
+        "devicePixelRatio": 4,
+        "innerWidth": 822,
+        "scrollWidth": 822
+      },
+      {
+        "name": "loading plain span, aria-hidden spinner and same ordinary/loading geometry",
+        "width": 117.359375,
+        "height": 32
+      },
+      {
+        "name": "large button 48 CSS px floor and no horizontal overflow",
+        "width": 198.375,
+        "height": 48,
+        "innerWidth": 822,
+        "scrollWidth": 822
+      },
+      {
+        "name": "RTL inline-start padding remains right with no overflow",
+        "paddingLeft": "0px",
+        "paddingRight": "16px",
+        "innerWidth": 822,
+        "scrollWidth": 822
+      },
+      {
+        "name": "token search and clear at native 200%",
+        "query": "p-s:4",
+        "matches": 2,
+        "total": 239,
+        "clearedTotal": 239
+      },
+      {
+        "name": "dark heading wraps without horizontal overflow",
+        "fontSize": "60px",
+        "lineHeight": "60px",
+        "width": 382,
+        "height": 240,
+        "innerWidth": 822,
+        "scrollWidth": 822
+      },
+      {
+        "name": "native zoom restored",
+        "innerWidth": 1644,
+        "devicePixelRatio": 2
+      }
     ],
     "screenshots": [
-      "official-native-200.jpg"
-    ]
+      "native-200-confirmed.png",
+      "native-200-loading.png",
+      "native-200-rtl.png",
+      "native-200-reference.png",
+      "native-200-type.png",
+      "native-100-restored.png"
+    ],
+    "sourceHash": "b01bcb1ca6e30c4121ca5c64c508ef7462a42be255c014435d02f519f3ab0da0"
   },
   "historicalEvidence": {
     "scope": "Preserved earlier implementation evidence; not rerun or used to accept the current source. No current speedup claim.",

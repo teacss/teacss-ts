@@ -20,17 +20,17 @@ function CalendarDemo({ rtl = false }: { rtl?: boolean }) {
     <div className="stack-column gap:2 min-w:0 max-w:100%" dir={rtl ? "rtl" : undefined}>
       {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the two-dimensional date grid must remain keyboard-scrollable at large text sizes. */}
       <section aria-label="Scrollable calendar" className="scroll-x max-w:100%" tabIndex={0}>
-        <div className={`calendar ${tone.outline}`}>
+        <div className={`calendar ${tone.text}`}>
           <div className="calendar-header">
-            <button aria-label="Previous month" className={`btn ${tone.outline}`} onClick={() => setMonth(month - 1)} type="button">
+            <button aria-label="Previous month" className={`btn btn--outline`} onClick={() => setMonth(month - 1)} type="button">
               <span aria-hidden="true" className="rotate:180@rtl">
                 ‹
               </span>
             </button>
-            <span aria-live="polite" className="text-label" id={id}>
+            <span aria-live="polite" className="label-2x font-weight:5x" id={id}>
               {heading}
             </span>
-            <button aria-label="Next month" className={`btn ${tone.outline}`} onClick={() => setMonth(month + 1)} type="button">
+            <button aria-label="Next month" className={`btn btn--outline`} onClick={() => setMonth(month + 1)} type="button">
               <span aria-hidden="true" className="rotate:180@rtl">
                 ›
               </span>
@@ -76,8 +76,8 @@ function CalendarDemo({ rtl = false }: { rtl?: boolean }) {
           </table>
         </div>
       </section>
-      <output className="text-caption">Selected: {selected}</output>
-      <p className="text-caption m:0">The first day is unavailable. Tab to dates; Enter or Space selects.</p>
+      <output className="label-1x">Selected: {selected}</output>
+      <p className="label-1x m:0">The first day is unavailable. Tab to dates; Enter or Space selects.</p>
     </div>
   );
 }

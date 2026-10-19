@@ -18,6 +18,7 @@ import type { Minify, RsbuildPlugin } from "@rsbuild/core";
 import type { TeacssGenerator, UserConfig } from "@teacss/core";
 import { DEFAULT_SOURCE_IGNORE, generateSources, readSourceFile } from "@teacss/runtime/source-generation";
 import type { Targets } from "lightningcss";
+import { BundledFontsPlugin } from "./fonts";
 
 // Matches any file the bundler treats as CSS (incl. `.module.css`, `x.css?inline`)
 // — the default scope for the `@apply` pass. Mirrors core's `cssIdRE` (kept local
@@ -347,6 +348,10 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
   return {
     name: "teacss",
     setup(api) {
+      api.modifyRspackConfig((config) => {
+        config.plugins ??= [];
+        config.plugins.push(new BundledFontsPlugin());
+      });
       // Rsbuild 2 also processes generated CSS with its own Lightning CSS
       // loader; its CSS minimizer inherits these options. Keep both paths exact.
       api.modifyRsbuildConfig((config, { mergeRsbuildConfig }) => mergeRsbuildConfig({ tools: { lightningcssLoader: { exclude: { dirSelector: true } } } }, config));

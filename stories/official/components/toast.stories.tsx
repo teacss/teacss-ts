@@ -5,7 +5,7 @@ import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-toast.json";
 
 const VIEWPORT = "pos:relative overflow:hidden w:[13rem] h:[10rem] rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-100";
-const CHIP = "rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 text-caption p-y:1 p-x:2";
+const CHIP = "rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 label-1x p-y:1 p-x:2";
 const TOAST_MESSAGE = "Message sent successfully.";
 
 function LiveToast() {
@@ -19,7 +19,7 @@ function LiveToast() {
 
   return (
     <>
-      <button className={`btn ${tone.outline}`} onClick={() => setShown(true)} ref={trigger} type="button">
+      <button className={`btn btn--outline`} onClick={() => setShown(true)} ref={trigger} type="button">
         Show notification
       </button>
       <span className="sr-only" role="status">
@@ -28,9 +28,9 @@ function LiveToast() {
       <div className="toast" hidden={!shown}>
         <ul className="toast-list">
           <li className="toast-motion toast--shown@data-[state=open] look-faded-down@data-[state=open]@starting" data-state={shown ? "open" : undefined}>
-            <div className={`alert ${tone.card}`}>
+            <div className={`alert ${tone.text}`}>
               <span aria-hidden="true">{TOAST_MESSAGE}</span>
-              <button className={`btn ${tone.outline}`} onClick={dismiss} type="button">
+              <button className={`btn btn--outline`} onClick={dismiss} type="button">
                 Dismiss
               </button>
             </div>

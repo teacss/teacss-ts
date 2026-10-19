@@ -1,5 +1,6 @@
 import type { CustomShortcut } from "../types";
 import { alertShortcuts } from "./alert";
+import { articleShortcuts } from "./article";
 import { avatarShortcuts } from "./avatar";
 import { badgeShortcuts } from "./badge";
 import { breadcrumbShortcuts } from "./breadcrumb";
@@ -37,7 +38,6 @@ import { otpShortcuts } from "./otp";
 import { paginationShortcuts } from "./pagination";
 import { popoverShortcuts } from "./popover";
 import { progressShortcuts } from "./progress";
-import { proseShortcuts } from "./prose";
 import { radioShortcuts } from "./radio";
 import { rangeShortcuts } from "./range";
 import { ratingShortcuts } from "./rating";
@@ -96,7 +96,7 @@ export const componentsShortcuts: CustomShortcut[] = [
   ...paginationShortcuts,
   ...popoverShortcuts,
   ...progressShortcuts,
-  ...proseShortcuts,
+  ...articleShortcuts,
   ...radioShortcuts,
   ...rangeShortcuts,
   ...ratingShortcuts,

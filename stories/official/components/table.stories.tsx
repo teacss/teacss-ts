@@ -88,7 +88,7 @@ const rows = [
                 <td className={SEPARATOR}>{row.plan}</td>
                 <td className={`table-numeric ${SEPARATOR}`}>{row.seats}</td>
                 <td className={SEPARATOR}>
-                  <button className={`btn ${tone.outline}`} type="button">
+                  <button className={`btn btn--outline`} type="button">
                     Edit
                   </button>
                 </td>

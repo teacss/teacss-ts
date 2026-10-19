@@ -6,7 +6,7 @@ Enable Standard for the seven role palettes, scales and preflight. Official adds
 no theme tokens. Components use numbered role colors directly:
 
 ```html
-<button class="btn bg-color:primary-800 text-color:primary-000 bg-color:primary-850@hover look-ring@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible">
+<button class="btn btn--primary">
   Save changes
 </button>
 ```
@@ -21,7 +21,7 @@ palettes centrally with `@primary "red,blue";`, then select with
 Neutral uses every step: 100/150 for page and subtle surfaces, 200/300/400 for
 element, hover and pressed, 500/600/700 for borders, 800/850 for tertiary text,
 900/950 for text. Primary appears as the brand face (800 with `000` text, 850
-hovered, the one primary button), the value (900 for links, icons, indicators
+hovered, for brand graphics), the value (900 for links, icons, indicators
 and checked fills, with `neutral-100` marks) and selection (200, 300 hovered, with 950 text).
 States appear as the value (900), the soft badge (200 with 950 text) and the
 strong face (900 with `neutral-100`, 950 hovered). Hover is neutral; only
@@ -104,57 +104,52 @@ export const applicationShortcuts: CustomShortcut[] = [
 
 Use the complete `presetOfficial()` when installing the catalogue. If replacing
 its `shortcuts` array programmatically, preserve the returned preset's other
-fields: prose needs its rules.
+fields: article needs its rules.
 
 ## Naming
 
 ### Numbered typography
 
-Commons `typography` provides `text-1x` through `text-9x` and `heading-1x`
-through `heading-9x`. `text-Nx` combines `font-size:Nx`, `letter-spacing:Nx`
-and `line-height:Nx`. `heading-Nx` uses the same size and tracking, with tighter
-leading at steps 2–5 following [Radix Heading](https://github.com/radix-ui/themes/blob/main/packages/radix-ui-themes/src/styles/tokens/typography.css).
-Radix's default heading tracking adjustment is zero.
+`label-Nx`, `prose-Nx` and `heading-Nx` (N = 1…9) each have a `-mono`
+variant, for 54 names. Labels fit single lines, prose fits paragraphs, and
+headings establish hierarchy. Sizes and tracking use the Standard scales.
+At a 16px root, their metrics are:
 
-| Step | 1x | 2x | 3x | 4x | 5x | 6x | 7x | 8x | 9x |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Heading `line-height:` value | `1x` | `[calc(var(--spacing)*4.5)]` | `[calc(var(--spacing)*5.5)]` | `3x` | `4x` | `6x` | `7x` | `8x` | `9x` |
-| Default heading line height (px) | 16 | 18 | 22 | 24 | 26 | 30 | 36 | 40 | 60 |
+| N | Size (px) | Label line (px) | Prose line (px) | Heading line (px) |
+| --- | --- | --- | --- | --- |
+| 1x | 12 | 16 | 20 | 16 |
+| 2x | 14 | 20 | 22 | 20 |
+| 3x | 16 | 24 | 26 | 24 |
+| 4x | 18 | 26 | 28 | 24 |
+| 5x | 20 | 28 | 30 | 28 |
+| 6x | 24 | 30 | 32 | 30 |
+| 7x | 28 | 36 | 36 | 36 |
+| 8x | 36 | 40 | 44 | 40 |
+| 9x | 60 | 60 | 68 | 60 |
 
-The pixel row assumes a 16px root and default 4px spacing. Heading steps 2/3
-follow `--spacing`; the other metrics follow their referenced Standard tokens.
-For example, changing `lineHeight.3x` affects `text-3x` and `heading-4x`.
-Standard's `8x` font size remains 36px.
-
-Each shortcut sets exactly three properties. Choose font weight, family, colors,
-wrapping and HTML heading level separately. There are no implicit breakpoints;
-use suffix conditions and ordinary utilities to customize the metrics:
+Labels and prose use weight 400, with 600 for `strong`. Headings use 600,
+with 700 for `strong`. Mono variants use Geist Mono at the same size;
+its measured x height matches Geist Sans. Roles have no implicit breakpoints.
+Controls keep 16px below `sm` and 14px from `sm` in their own definitions.
+Choose colors, wrapping and HTML heading levels separately.
 
 ```html
-<h2 class="heading-4x heading-6x@md font-weight:7x">Project overview</h2>
-<p class="text-3x line-height:4x">A more relaxed text line.</p>
+<h2 class="heading-4x heading-6x@md">Project overview</h2>
+<p class="prose-3x">A paragraph with room between its lines.</p>
+<span class="label-2x-mono">INV-0042</span>
 ```
 
-`cn` and recipes from `@teacss/classes` recognize these eighteen exact names as
-one fixed keyword group. Within the same ordered conditions, later tokens of
-equal importance win across both families; important tokens win over ordinary
-tokens in either order:
+`cn` treats all 54 names as one group. With identical ordered conditions,
+importance wins first, then the last token wins. Atomic metrics remain.
 
 ```ts
-cn("text-3x", "text-5x"); // "text-5x"
-cn("text-3x", "heading-5x"); // "heading-5x"
-cn("text-3x!", "heading-5x"); // "text-3x!"
-cn("text-3x@sm", "heading-5x@sm"); // "heading-5x@sm"
-cn("text-3x", "heading-5x@sm"); // "text-3x heading-5x@sm"
+cn("label-2x", "prose-3x-mono"); // "prose-3x-mono"
+cn("label-2x!", "heading-5x"); // "label-2x!"
 ```
 
-This recognition is independent of whether Official is enabled; `cn` neither
-generates nor validates CSS. Numbered typography remains owned by Official.
-Classes retains atomic `font-size:`, `letter-spacing:` and `line-height:`
-overrides in either order, even when all three appear, and does not infer
-shortcut expansions. Other bare names, including `text-body`, `text-control`
-and `heading-inherit`, keep their separate identities. See
-[Class merging](../../packages-engine/classes/README.md#class-merging).
+Classes recognizes the names without enabling Official and neither generates nor
+validates CSS. Other bare names, such as `heading-inherit`, keep their own identity.
+See [Class merging](../../packages-engine/classes/README.md#class-merging).
 
 ### Reusable focus, disclosure and field fragments
 
@@ -164,7 +159,7 @@ Override the wrapping utility when a different label policy is needed.
 `calendar` supplies month geometry with `calendar-header`, `calendar-grid`,
 `calendar-weekday`, `calendar-cell` and `calendar-day`. At default spacing,
 days are 36px below `sm` and 32px above it. Use a native table with column
-headers; navigation can reuse `btn` and its heading `text-label`. Do not
+headers; navigation can reuse `btn` and its heading `label-2x`. Do not
 compose `calendar-grid` with `table`, whose cell spacing is for data tables.
 Date calculations, localization, selected/today colors, limits, form values
 and keyboard behavior belong to the consumer. The shortcuts add no ARIA or
@@ -186,6 +181,44 @@ applications supply labels, value handling, border/background colors and a text
 value when needed. Dimensions can be overridden, including the `sm` rules.
 It is not a JavaScript color picker or a replacement for `input`.
 
+### Button variants
+
+Add one variant to `btn`. `btn--primary` is the main action; `btn--outline`,
+`btn--neutral` and `btn--minimal` provide secondary treatments. State actions
+use `btn--general`, `btn--success`, `btn--warning` or `btn--failure` with a
+visible label. Variants use role steps, preserve a 1px border and never select
+a physical palette. Text contrast is at least 4.5:1 in both modes, including hover and active,
+with every built-in primary choice and default neutral and state palettes.
+
+| Variant | Fill | Text | Border | Hover | Active |
+| --- | --- | --- | --- | --- | --- |
+| `btn--primary` | primary-900 | neutral-100 | transparent | primary-950 | primary-950, inset-shadow:1x |
+| `btn--outline` | transparent | neutral-950 | neutral-600 | neutral-200 fill, neutral-700 border | neutral-300 fill |
+| `btn--neutral` | neutral-200 | neutral-950 | transparent | neutral-300 | neutral-400 |
+| `btn--minimal` | transparent | neutral-950 | transparent | neutral-200 | neutral-300 |
+| `btn--general`, `btn--success`, `btn--warning`, `btn--failure` | role-900 | neutral-100 | transparent | role-950 | inset-shadow:1x |
+
+Hover colors change over 100ms only on hover-capable devices. Pressed feedback
+applies immediately without scaling. Focus uses `look-ring` and `focused-900`.
+`btn--large` sets a 48px minimum height, 24px inline padding and `label-4x`.
+Ordinary controls retain their small-screen 16px text.
+
+For loading, wrap all non-spinner content in a plain `span` and put a
+`btn-spinner` beside it. `aria-busy="true"` hides the content with opacity,
+so width stays fixed, and reveals the centred spinner. Supply its glyph and
+accessible busy text. `aria-busy` does not disable an action; use native
+`disabled` or implement `aria-disabled` behavior in the controller.
+
+```html
+<button class="btn btn--primary" aria-busy="true" disabled>
+  <span>Save changes</span>
+  <span class="btn-spinner" aria-hidden="true">…</span>
+</button>
+```
+
+Ordinary buttons can contain text directly. `look-pressed` remains an opt-in
+scale effect. Navbar brands and pagination links use pressed color changes.
+
 ### State looks
 
 A look is how an element appears in one state, with no trigger. Append the
@@ -197,7 +230,7 @@ pointer and cursor policy stay on the base.
 | --- | --- |
 | `look-dimmed` | `opacity:64` |
 | `look-pressed` | `scale:96`, `scale:none` under reduced motion |
-| `look-faded` / `look-faded-down` | `opacity:0` / plus `translate-y:2` |
+| `look-faded` / `look-faded-down` | `opacity:0` / plus `translate-y:1` |
 | `look-shown` | `visibility:visible`, `opacity:100`, `pointer-events:auto` |
 | `look-offscreen-block-start` / `-block-end` | `translate-y:-100%` / `100%` |
 | `look-offscreen-inline-start` / `-inline-end` | `translate-x:-100%` / `100%`, mirrored in RTL |
@@ -609,7 +642,7 @@ decoration in forced colors. Supply an additional score cue (text or outlined
 versus filled glyphs) and verify contrast with the application's palette.
 
 `transition-*` helpers stop transitions under reduced motion. Prefer a
-property-specific helper over `transition-all`. `prose` restores unordered and
+property-specific helper over `transition-all`. `article` restores unordered and
 ordered list markers and link underlines after Standard's preflight.
 
 ## Layout, media, content and surfaces
@@ -644,19 +677,31 @@ it preserves intrinsic sizing on the block axis and may enlarge small images.
 it neither forces full width nor guarantees that padding, margins or content
 cannot overflow. Combine them when both behaviors are needed.
 
-| Surface | Exact composition |
-| --- | --- |
-| `surface-card` | `rd:4x border-width:1` |
-| `surface-panel` | `rd:4x border-width:1` |
-| `surface-popup` | `rd:4x border-width:1 shadow:4x` |
-| `surface-overlay` | `border-width:1 shadow:5x` |
+### Materials
 
-`dropdown-panel` and `popover-content` compose `surface-popup`; `modal` and `sheet`
-compose `surface-overlay` (`modal` adds `rd:4x`); `tooltip-content` keeps its 4px
-radius and adds `shadow:4x`. Every outer shadow layer reads the mode's ambient
-color first, `var(--shadow-ambient, …)`: light leaves it unset so each layer keeps
-its own alpha, dark sets `rgb(255 255 255 / 0.12)` because a black shadow on a dark
-surface is invisible. `shadow-color:` on the element still wins.
+Choose one style on `<html data-css-surface="hairline">` or `"layered"`.
+Missing, empty and unknown values select `hairline`; descendant attributes
+have no effect. The conditions are `@surface-hairline` and `@surface-layered`.
+Use `bg-color:neutral-100 bg-color:neutral-150@surface-layered` on the page.
+
+| Material | Fill | Border | Shadow | Radius |
+| --- | --- | --- | --- | --- |
+| `material-surface` | neutral-100 | neutral-500; transparent in layered | none | 4x |
+| `material-sunken` | neutral-150 | transparent | none | component-owned |
+| `material-tooltip` | neutral-100 | transparent; neutral-500 in dark | 2x | 2x |
+| `material-menu` | neutral-100 | neutral-500 | 4x | 4x |
+| `material-dialog` | neutral-100 | transparent; neutral-500 in dark | 5x | 4x |
+| `material-fullscreen` | neutral-100 | transparent; neutral-500 in dark | 6x | 6x |
+
+All six keep a 1px border, including transparent borders, and a visible border
+in forced colors. Materials set no text color, padding, layout or hover state.
+Interactive cards can add `border-color:neutral-600@hover@hover-hover`.
+Cards, stat groups, timeline boxes, calendars, dropzones and alerts use surface;
+toolbars and code mockups use sunken. Dropdowns and popovers use menu, modals
+and sheets use dialog, and tooltips use tooltip. Choose one material before
+merging classes; `cn` does not resolve different material names.
+
+Dark outer shadows use `--shadow-ambient`; `shadow-color:` overrides it.
 
 Official radii follow three classes: controls, tabs, joined groups and the rows
 inside popups (menu actions, listbox and select options) `rd:2x` (4px); small
@@ -668,14 +713,11 @@ padding + border, so a 4px row inside an 8px panel with 4px padding lines up.
 markup; `$radius-*` belongs in CSS templates. `--T-radius-factor` scales all of
 them together.
 
-Surfaces do not add colors, padding or layout. Card and panel do not clear an
-existing shadow; overlay does not choose a radius. Border style comes from
-Standard's preflight or the application baseline. With preflight disabled,
-the application also provides radius variables; shadow utilities still emit
-their composition slots and registrations.
+Materials use Standard role colors and radius variables. With preflight disabled,
+the application supplies those variables and the border baseline.
 
 Choose one complete mode before calling `cn`. Different shortcut names remain
-independent: `media-cover media-contain` and `surface-popup surface-card` both
+independent: `media-cover media-contain` and `material-menu material-surface` both
 survive merging, and class text order does not choose the CSS winner. Ordinary
 utilities override ordinary shortcut defaults at equal specificity. When both
 are important, utilities win with native layers disabled; the shortcut layer
@@ -829,6 +871,14 @@ with content. `site-rule` is an empty, full-width separator band: minimum
 height 3 (12px) and one bottom border. Use `aria-hidden="true"` for decoration
 or an `hr` for a thematic break; height utilities can override either minimum.
 
+Use site lines only on marketing pages and documentation homepages. Nest at
+most one grid level; use ordinary grid when no lines are needed. Give lines
+`neutral-500` in both modes and mark decorative line elements `aria-hidden="true"`.
+A direct `site-cross` child of `site-grid` draws a 9px cross from two 1px lines,
+inherits the grid border color, and centres on the intersection you position
+with inset utilities. Mark the cross `aria-hidden="true"`; do not draw dashed
+lines or lines through cells.
+
 `site-grid > site-cell` starts with one column; ordinary grid utilities choose
 columns and breakpoints. The grid owns top/start borders; cells own bottom/end
 borders. Keep it gapless with unspanned cells for continuous one-pixel seams.
@@ -844,6 +894,7 @@ wrapper when it should meet section edges.
     <div class="site-grid grid-columns:[repeat(2,minmax(0,1fr))]@md border-color:neutral-500">
       <div class="site-cell border-color:neutral-500">First</div>
       <div class="site-cell border-color:neutral-500">Second</div>
+      <span class="site-cross i-l:50% i-t:0 d:none d:block@md" aria-hidden="true"></span>
     </div>
   </div>
 </section>
@@ -873,7 +924,7 @@ part for aligned gutters and a stationary header.
 
 ## Long-form prose
 
-`prose` covers headings h1–h6, paragraphs, links, quotations, rules, lists and
+`article` covers headings h1–h6, paragraphs, links, quotations, rules, lists and
 description lists, inline/block code, figures, media and tables. It supplies a
 16px root type at the default theme scale, a 65ch logical reading measure and
 inline centering. Ordinary utilities can change these defaults.
@@ -881,7 +932,7 @@ Headings use unitless 1.4 line height across all three Prose variants.
 Only headings opt into balanced wrapping; body text does not impose `pretty`.
 Use `text-wrap:pretty` explicitly for short descriptions when desired.
 
-`prose-hans` and `prose-hant` are standalone script-specific compositions, not
+`article-hans` and `article-hant` are standalone script-specific compositions, not
 owned parts or `--` modifiers. Each includes the semantic baseline and adds a
 matching SC/TC font stack, simplified/traditional glyph selection, Han spacing,
 strict line breaking, justification, ruby placement and a 36em inline measure.
@@ -890,8 +941,8 @@ force narrow tables wider when text is enlarged.
 Set `lang` on the content; font preferences do not convert text between scripts.
 
 ```html
-<article lang="zh-Hans" class="prose-hans">...</article>
-<article lang="zh-Hant" class="prose-hant writing-mode:vertical-rl">...</article>
+<article lang="zh-Hans" class="article-hans">...</article>
+<article lang="zh-Hant" class="article-hant writing-mode:vertical-rl">...</article>
 ```
 
 Writing direction remains an ordinary utility. Code blocks stay horizontal
@@ -900,12 +951,12 @@ an application-owned scroll container. Digit combining requires explicit
 inline wrappers with `text-combine-upright:all`.
 
 Semantic descendant defaults have zero specificity. Conditions such as
-`prose@hover`, `prose@dark` and `prose@md` apply to the scope, and pseudo-element
+`article@hover`, `article@dark` and `article@md` apply to the scope, and pseudo-element
 scopes emit no CSS. Targeted normal utilities override the defaults. Preserve
 `data-teacss-article-exclude` on embedded UI: the whole subtree is excluded from
 descendant rules, including nested prose scopes, but root typography inherits.
 
-Prose owns no colors. Supply code backgrounds, border colors, link colors and
+Article owns no colors. Supply code backgrounds, border colors, link colors and
 muted captions separately. No `not-prose`, size, color or invert variants exist.
 
 ## Catalogue
@@ -937,9 +988,9 @@ media         media-cover media-contain media-fluid
 overlay       overlay-bounds overlay-content
 reset         reset-fieldset reset-heading reset-list reset-button reset-select reset-textarea reset-input reset-checkbox reset-radio
 skeleton      skeleton
-surface       surface-card surface-panel surface-popup surface-overlay
+material       material-surface material-sunken material-tooltip material-menu material-dialog material-fullscreen
 transition    icon-crossfade transition-none transition-all transition-colors transition-opacity transition-shadow transition-overlay transition-transform
-typography    text-1x text-2x text-3x text-4x text-5x text-6x text-7x text-8x text-9x heading-1x heading-2x heading-3x heading-4x heading-5x heading-6x heading-7x heading-8x heading-9x text-control text-label text-dense text-body text-description text-caption text-balance text-pretty text-eyebrow text-field plain-list heading-inherit text-truncate
+typography     label-1x … label-9x prose-1x … prose-9x heading-1x … heading-9x and their -mono variants; text-balance text-pretty plain-list heading-inherit text-truncate
 ```
 
 Components:
@@ -959,7 +1010,7 @@ alert         alert alert-title alert-description
 avatar        avatar avatar-image avatar-fallback avatar-group avatar-group--ring
 badge         badge badge--link
 breadcrumb    breadcrumb breadcrumb-list breadcrumb-item breadcrumb-link breadcrumb-link--current breadcrumb-current
-btn           btn
+btn           btn btn--primary btn--outline btn--neutral btn--minimal btn--general btn--success btn--warning btn--failure btn--large btn-spinner
 calendar      calendar calendar-header calendar-grid calendar-weekday calendar-cell calendar-day
 card          card card-header card-body card-footer card-title card-description card-action card-media card-overlay card--side
 carousel      carousel-root carousel carousel--vertical carousel-item carousel-control carousel-control--start carousel-control--end
@@ -993,14 +1044,14 @@ popover       popover popover-content popover-header popover-title popover-descr
 navbar        navbar navbar-brand navbar-start navbar-center navbar-end
 otp           otp otp-slot otp-separator
 pagination    pagination pagination-list pagination-item pagination-link pagination-ellipsis pagination-ellipsis-label
-prose         prose prose-hans prose-hant
+article       article article-hans article-hant
 progress      progress progress-indicator progress-indicator--indeterminate
 radio         radio radio--checked
 range         range range--vertical
 rating        rating
 select        select select--customizable
 sheet         sheet sheet-motion sheet--safe-area sheet--block-start sheet--inline-end sheet--block-end sheet--inline-start sheet--top sheet--right sheet--bottom sheet--left
-site          site site-main site-section site-content site-intro site-grid site-cell site-rule
+site          site site-main site-section site-content site-intro site-grid site-cell site-rule site-cross
 stat          stat-group stat-group--vertical stat-group--horizontal stat stat-title stat-value stat-description stat-figure stat-actions
 status        status
 steps         step-group step-group--vertical step step-row step-title step-content step-marker step-connector

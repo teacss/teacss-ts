@@ -3,7 +3,7 @@
   "accent-color:primary-900": "/* layer: utilities */\n.accent-color\\:primary-900{accent-color:var(--color-primary-900);}",
   "d:flex": "/* layer: utilities */\n.d\\:flex{display:flex;}",
   "field": "/* layer: shortcuts */\n.field{min-inline-size:calc(var(--spacing) * 0);display:flex;flex-direction:column;align-items:start;gap:calc(var(--spacing) * 2);}",
-  "field-label": "/* layer: shortcuts */\n.field-label{font-size:var(--font-size-3x);font-weight:var(--font-weight-5x);line-height:var(--line-height-3x);}\n@media (min-width: 768px){\n.field-label{font-size:var(--font-size-2x);line-height:var(--line-height-2x);}\n}",
+  "field-label": "/* layer: shortcuts */\n.field-label{font-size:var(--font-size-2x);font-weight:var(--font-weight-4x);}\n:where(.field-label) strong{font-weight:var(--font-weight-6x);}\n.field-label{font-weight:var(--font-weight-5x);line-height:1.25rem;letter-spacing:var(--letter-spacing-2x);}",
   "font-size:1x": "/* layer: utilities */\n.font-size\\:1x{font-size:var(--font-size-1x);}",
   "juc:space-between": "/* layer: utilities */\n.juc\\:space-between{justify-content:space-between;}",
   "line-height:1x": "/* layer: utilities */\n.line-height\\:1x{line-height:var(--line-height-1x);}",

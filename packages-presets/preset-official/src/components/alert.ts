@@ -9,7 +9,7 @@ export const alertShortcuts: CustomShortcut[] = [
       "min-inline-size:0",
       "w:100%",
       "p:4",
-      "surface-panel",
+      "material-surface",
       "font-size:2x",
       "line-height:3x",
       "gap-row:1",

@@ -55,7 +55,7 @@ const rows = [
     {
       caption: "flex-shrink:0 white-space:nowrap — a count inside a button keeps its width and never breaks across two lines",
       node: (
-        <button className={`btn ${tone.outline}`} type="button">
+        <button className={`btn btn--outline`} type="button">
           Inbox
           <span className={`badge ${tone.solid}`}>+99</span>
         </button>
@@ -65,7 +65,7 @@ const rows = [
       caption: "in a squeezed row — the label truncates, the badge does not",
       node: (
         <div className="stack-row gap:2 w:[15rem] max-w:100% border-width:1 border-color:neutral-500 rd:4x p:3">
-          <span className="text-caption min-w:0 text-truncate">A deployment name long enough to run out of room</span>
+          <span className="label-1x min-w:0 text-truncate">A deployment name long enough to run out of room</span>
           <span className={`badge ${SOFT}`}>In review</span>
         </div>
       ),

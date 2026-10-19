@@ -18,7 +18,7 @@ const rows = [
             <p className={`empty-description ${tone.muted}`}>Conversations you start will appear here.</p>
           </div>
           <div className="empty-content">
-            <button className={`btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm ${tone.outline}`} type="button">
+            <button className={`btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm btn--outline`} type="button">
               Start a conversation
             </button>
           </div>

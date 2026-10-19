@@ -27,9 +27,9 @@ export function ReportPage() {
       />
       <article lang="zh-CN" className="d:grid gap:6 w:100% min-w:0 max-w:5c m-x:auto p:6 bg-color:neutral-100 text-color:neutral-950" data-report="">
         <header className="d:grid gap:3">
-          <p className="text-caption text-color:neutral-900">PORTFOLIO · 2026 Q3</p>
+          <p className="label-1x text-color:neutral-900">PORTFOLIO · 2026 Q3</p>
           <h2 className="heading-5x font-weight:6x">资产组合季度报告</h2>
-          <div className="prose-hans" data-report-summary="">
+          <div className="article-hans" data-report-summary="">
             <p>
               本季度组合涵盖五项资产，总面积 {totalArea.toLocaleString("en-US")} 平方米，按面积加权出租率为 {occupancy.toFixed(1)}%。物流资产仍有空置面积；苏州资产进入续约期，杭州办公资产等待审核。类别、出租率与方向沿用工作台的同一份数据和字典。
             </p>
@@ -42,9 +42,9 @@ export function ReportPage() {
           <dl className="d:grid gap:4 grid-columns:[repeat(auto-fit,minmax(160px,1fr))]">
             {kpis.map((kpi) => (
               <div key={kpi.label} className="d:grid gap:1" data-report-kpi="">
-                <dt className="text-caption text-color:neutral-900">{kpi.label}</dt>
+                <dt className="label-1x text-color:neutral-900">{kpi.label}</dt>
                 <dd className="heading-6x font-weight:6x font-variant-numeric:tabular-nums">{kpi.value}</dd>
-                <dd className={`text-caption ${directionText[kpi.direction]}`} data-meaning={`${kpi.direction}-900`}>
+                <dd className={`label-1x ${directionText[kpi.direction]}`} data-meaning={`${kpi.direction}-900`}>
                   {kpi.delta} <span className="text-color:neutral-900">较上季度（示例）</span>
                 </dd>
               </div>
@@ -59,7 +59,7 @@ export function ReportPage() {
           {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the named scroll region must be keyboard reachable when the table overflows. */}
           <section className="overflow-x:auto rd:4x outline-offset:3 outline-color:focused-900@focus-visible" aria-label="Asset details" tabIndex={0}>
             <table className="table border-color:neutral-500@[:where(&)_:is(th,td)]" data-report-table="">
-              <caption className="text-caption text-align:start text-color:neutral-900 p-n:2">同一组资产；面积、收益率和出租率的单位列在表头。</caption>
+              <caption className="label-1x text-align:start text-color:neutral-900 p-n:2">同一组资产；面积、收益率和出租率的单位列在表头。</caption>
               <thead>
                 <tr className="table-row bg-color:neutral-150 text-color:neutral-900">
                   <th scope="col">Asset</th>
@@ -111,10 +111,10 @@ export function ReportPage() {
             按类别分布
           </h3>
           <figure className="d:grid gap:3 rd:4x" data-report-chart="">
-            <figcaption className="text-caption text-color:neutral-900">各类别总面积 · m²，按字典顺序排列。</figcaption>
+            <figcaption className="label-1x text-color:neutral-900">各类别总面积 · m²，按字典顺序排列。</figcaption>
             {categoryTotals.map((category) => (
               <div key={category.id} className="d:grid gap:1">
-                <div className="d:flex juc:space-between gap:3 text-control">
+                <div className="d:flex juc:space-between gap:3 label-2x">
                   <span>{category.label}</span>
                   <span className={NUMBER}>{category.area.toLocaleString("en-US")} m²</span>
                 </div>
@@ -131,12 +131,12 @@ export function ReportPage() {
             出租率顺序阶
           </h3>
           <figure className="d:grid gap:3 rd:4x" data-report-scale="">
-            <figcaption className="text-caption text-color:neutral-900">同一出租率字典从低到高；深浅表达数量，不表示成功或失败。</figcaption>
+            <figcaption className="label-1x text-color:neutral-900">同一出租率字典从低到高；深浅表达数量，不表示成功或失败。</figcaption>
             <div className="d:grid gap:2 grid-columns:[repeat(5,minmax(0,1fr))]">
               {occupancyScale.map((color, index) => (
                 <div key={color} className="d:grid gap:1">
                   <span aria-hidden="true" className={`h:6 ${color}`} data-meaning={color.slice("bg-color:".length)} />
-                  <span className="text-caption font-variant-numeric:tabular-nums">
+                  <span className="label-1x font-variant-numeric:tabular-nums">
                     {index * 20}–{(index + 1) * 20}%
                   </span>
                 </div>
@@ -144,7 +144,7 @@ export function ReportPage() {
             </div>
           </figure>
         </section>
-        <footer className="text-caption text-color:neutral-900">教学示例 · 共用 portfolio 数据 · 不含打印或导出规则</footer>
+        <footer className="label-1x text-color:neutral-900">教学示例 · 共用 portfolio 数据 · 不含打印或导出规则</footer>
       </article>
     </section>
   );

@@ -36,7 +36,7 @@ describe("overlay content contract", () => {
 
   test("keeps keyword and utility boundaries in Classes", () => {
     expect(cn("overlay-content", "overlay-content")).toBe("overlay-content");
-    for (const other of ["stack-column", "surface-popup", "popover-content", "p:2", "gap:0", "d:grid"]) expect(cn("overlay-content", other)).toBe(`overlay-content ${other}`);
+    for (const other of ["stack-column", "material-menu", "popover-content", "p:2", "gap:0", "d:grid"]) expect(cn("overlay-content", other)).toBe(`overlay-content ${other}`);
   });
 
   for (const preflight of [true, "on-demand", false] as const) {

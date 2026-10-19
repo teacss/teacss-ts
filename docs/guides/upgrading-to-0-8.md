@@ -2,6 +2,81 @@
 
 本指南覆盖 0.7.2 到 0.8.0，以及之后的 0.8.x 补丁版本。
 
+## From 0.8.4
+
+The defaults now use Geist fonts, role-based materials and explicit typography
+roles. Regenerate CSS after migration; removed names have no aliases.
+
+### Removed and renamed classes
+
+| Removed | Replacement |
+| --- | --- |
+| `text-1x` … `text-9x` | `label-Nx` for single lines, `prose-Nx` for paragraphs |
+| `text-control`, `text-label` | `label-2x`; retain the old label weight with `font-weight:5x` |
+| `text-body` | `prose-2x` |
+| `text-caption`, `text-dense` | `label-1x` |
+| `text-description` | `prose-2x m:0` |
+| `text-eyebrow` | `label-1x letter-spacing:[0.12em] text-transform:uppercase` |
+| `text-field` | `label-2x font-family:inherit` |
+| `prose`, `prose-hans`, `prose-hant` | `article`, `article-hans`, `article-hant` |
+| `surface-card`, `surface-panel` | `material-surface` |
+| `surface-popup` | `material-menu` |
+| `surface-overlay` | `material-dialog` |
+
+Each label, prose and heading role has a `-mono` variant. All 54 names share
+one Classes merge group. Roles have fixed metrics with no implicit breakpoint;
+controls retain 16px below `sm`. Heading defaults now have weight 600; `strong`
+uses 600 in labels and prose, and 700 in headings.
+
+### Radius steps
+
+At a 16px root, `rd:7x` changes from 20px to 24px, `rd:8x` from 24px to 32px,
+and `rd:9x` from 32px to 48px. Steps 1x–6x are unchanged. All still multiply
+`--T-radius-factor`; steps 5x and above remain for marketing pages.
+
+### Fonts
+
+Geist Sans and Geist Mono replace IBM Plex Sans and IBM Plex Mono as the first
+stack entries. The package includes variable Latin and Latin Extended WOFF2
+subsets under SIL OFL 1.1. Chinese fallbacks remain; `classic` retains IBM Plex
+Serif. The default reset consumes both fonts. There is no font opt-out;
+overriding the variables keeps the bundled font-face declarations.
+
+```css
+html {
+  --font-family-sans: Arial, sans-serif;
+  --font-family-mono: Consolas, monospace;
+}
+```
+
+Geist Sans supports tabular digits but not a slashed-zero toggle. Geist Mono
+already has equal-width digits and a slashed zero.
+
+### Materials and root style
+
+The materials are `material-surface`, `material-sunken`, `material-tooltip`,
+`material-menu`, `material-dialog` and `material-fullscreen`. They supply role
+fills, a 1px border, radius and elevation. They set no text color or hover state.
+Components compose their material, so remove obsolete hand-written fill and
+border overrides unless they are intentional.
+
+Set `data-css-surface="hairline"` or `"layered"` on `<html>`. Missing, empty and
+unknown values use hairline; descendants cannot switch it. Use
+`bg-color:neutral-100 bg-color:neutral-150@surface-layered` for the page.
+
+### Buttons and motion
+
+Compose `btn` with `btn--primary`, `btn--outline`, `btn--neutral`, `btn--minimal`,
+or one of `btn--general`, `btn--success`, `btn--warning`, `btn--failure`.
+`btn--large` adds a 48px minimum height. Variants keep at least 4.5:1 text
+contrast in both modes with every built-in primary choice and default neutral
+and state palettes. Pressed feedback does not scale; hover transitions take 100ms.
+
+Loading buttons wrap content in a plain `span` beside `btn-spinner`.
+`aria-busy="true"` hides the content with opacity and reveals the centred
+spinner without changing width. Supply the spinner glyph and disabled behavior.
+`look-faded-down` now moves 4px, and `modal--motion` takes 150ms.
+
 ## 从 0.7.2 升级到 0.8.0
 
 

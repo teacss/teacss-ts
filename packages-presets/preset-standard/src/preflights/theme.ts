@@ -3,48 +3,14 @@ import { entriesToCss, toArray } from "@teacss/core";
 import { decodeCssIdentifier, getOwn } from "@teacss/rule-helpers";
 import { splitTopLevelCommas } from "@teacss/rule-helpers/css-syntax";
 import { rootModeSelector, rootRoleSelector, validateContextNames } from "../context";
-import { extractCssVariableReferences, rewriteInternalVariableName, rewriteInternalVariableReferences } from "../postprocessors/theme-variable-usage";
+import { extractCssVariableReferences, rewriteInternalVariableName } from "../postprocessors/theme-variable-usage";
 import { configuredRolePalettes, roleEntries, validateRolePalettes } from "../role-palettes";
-import { type ThemeVariableValue, themeVariables } from "../theme-variables";
+import { themeVariables } from "../theme-variables";
 import type { PresetStandardOptions, Theme } from "../types";
 import { resetPreflightCSS } from "./reset";
-
-interface ModeBlock {
-  selector: string;
-  entries: [string, ThemeVariableValue][];
-}
+import { type ModeBlock, prefixedEntries, referencedVariableClosure } from "./variable-demand";
 
 const resetPreflightVariableReferences = extractCssVariableReferences(resetPreflightCSS);
-
-function prefixedEntries(entries: [string, ThemeVariableValue][], variablePrefix: string): [string, ThemeVariableValue][] {
-  return entries.map(([key, value]) => [rewriteInternalVariableName(key, variablePrefix), typeof value === "string" ? rewriteInternalVariableReferences(value, variablePrefix) : value]);
-}
-
-function referencedVariableClosure(initialKeys: Iterable<string>, blocks: ModeBlock[], variablePrefix: string): Set<string> {
-  const valuesByKey = new Map<string, ThemeVariableValue[]>();
-  for (const block of blocks) {
-    for (const [key, value] of prefixedEntries(block.entries, variablePrefix)) {
-      const identity = decodeCssIdentifier(key);
-      const values = valuesByKey.get(identity) ?? [];
-      values.push(value);
-      valuesByKey.set(identity, values);
-    }
-  }
-
-  // Generated CSS already has its final prefix; do not rewrite it twice.
-  const includedKeys = new Set(initialKeys);
-  const pending = [...includedKeys];
-  for (let index = 0; index < pending.length; index++) {
-    for (const value of valuesByKey.get(pending[index]) ?? []) {
-      for (const dependency of extractCssVariableReferences(String(value))) {
-        if (includedKeys.has(dependency) || !valuesByKey.has(dependency)) continue;
-        includedKeys.add(dependency);
-        pending.push(dependency);
-      }
-    }
-  }
-  return includedKeys;
-}
 
 /** Explicit declaration points use the page root's selected state. */
 function declarationSelector(root: string, points: string[]): string {

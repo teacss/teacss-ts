@@ -61,34 +61,34 @@ directives 与 rsbuild 测试里钉死的 `--spacing` 公式；ThemePreview 的 
 
 | 用途 | 写法 | 桌面（≥ sm） | 触屏 |
 | --- | --- | --- | --- |
-| 控件、列表项 | `text-control` | 14 / 20 | 16 / 24 |
+| 控件、列表项 | `label-2x`；控件在自身定义覆盖小屏字号 | 14 / 20 | 控件 16 / 24，角色本身仍为 14 / 20 |
 | 表格 | `table`（`font-size:2x line-height:2x`） | 14 / 20 | 14 / 20 |
-| 段落、描述 | `text-body` | 14 / 24 | 16 / 26 |
-| 标签、说明、辅助数字、表头 | `text-caption` | 12 / 20 | 12 / 20 |
-| 徽标、kbd | `text-dense` | 12 / 16 | 14 / 20 |
-| 页标题 | `heading-5x font-weight:6x` | 20 / 26 | 同 |
-| 面板标题 | `heading-3x font-weight:6x` | 16 / 22 | 同 |
+| 段落、描述 | `prose-2x` | 14 / 22 | 14 / 22 |
+| 标签、说明、辅助数字、表头 | `label-1x` | 12 / 16 | 12 / 16 |
+| 徽标、kbd | `label-1x` | 12 / 16 | 12 / 16 |
+| 页标题 | `heading-5x font-weight:6x` | 20 / 28 | 同 |
+| 面板标题 | `heading-3x font-weight:6x` | 16 / 24 | 同 |
 | KPI 数值 | `heading-6x font-variant-numeric:tabular-nums` | 24 / 30 | 同 |
 | 数字列 | `table-numeric`（表格已含 `tabular-nums`） | | |
 | 单行截断 | `text-truncate`，容器 `min-w:0` | | |
 
-密集界面的正文是 14 号字；12 号只用于标签、说明与徽标；16 号只在触屏控件与段落里出现。
+密集界面的正文是 14 号字；12 号只用于标签、说明与徽标；16 号用于小屏控件；排版角色不带隐式断点。
 
 ### 3.2 中文
 
-Standard 的字体栈改为：
+Standard 的字体栈首选 Geist，并在其后插入按真实本地字体度量生成的 fallback face。系统与中文回退顺序为：
 
 ```txt
-sans  'IBM Plex Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+sans  'Geist Sans', 'Geist Sans Fallback', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
       'Source Han Sans SC', 'Noto Sans CJK SC', ui-sans-serif, system-ui, sans-serif,
       'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'
-mono  'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+mono  'Geist Mono', 'Geist Mono Fallback', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
       'Liberation Mono', 'Courier New', 'PingFang SC', 'Microsoft YaHei',
       'Noto Sans CJK SC', monospace
 ```
 
-拉丁字形仍由 Plex 提供，汉字按平台落到 PingFang、YaHei 或 Noto；`prose-hans` / `prose-hant`
-的栈不变。行高按中文选：表格与控件 14 / 20，段落 14 / 24，说明 12 / 20。字距不改：
+拉丁字形由 Geist 提供，汉字按平台落到 PingFang、YaHei 或 Noto；`article-hans` / `article-hant`
+的栈不变。行高按中文选：表格与控件 14 / 20，段落 14 / 22，说明 12 / 16。字距不改：
 Radix 的字距在 36 像素以下不到 0.4 像素，60 像素的 `9x` 也只有 1.5 像素。
 
 `@lang-zh` 是精确匹配，`lang="zh-CN"` 不命中；本规格的中文规则不依赖语言条件。
@@ -117,7 +117,7 @@ Radix 的字距在 36 像素以下不到 0.4 像素，60 像素的 `9x` 也只�
 | 控件默认 | Official 现状：`min-h:9 min-h:8@sm`、`p-y:1 p-x:3` | 36 触屏 / 32 桌面 |
 | 控件紧凑 | 新增修饰符 `btn--compact`、`input--compact`、`input-shell--compact`、`select--compact`、`tab--compact`、`pagination-link--compact`：最小高 `6`、内距 `2` / `0`、14/20 文字 | 24 |
 | 表格行 | Official `table` 改为 `line-height:2x`、`p-y:1.5`、`p-x:3` | 32，另加 1 像素底线 |
-| 表头 | 同行高，`text-caption` 字重 `5x` | 32 |
+| 表头 | 同行高，`label-1x` 字重 `5x` | 32 |
 | 徽标 | Official 现状 `h:5.5 h:4.5@sm` | 22 / 18 |
 | 图标 | 控件内 `w:4`（`4.5` 触屏）、徽标内 `w:3`、独立工具图标 `w:5` | 16 / 12 / 20 |
 | 复选框、单选 | `w:5 h:5` | 20 |
@@ -144,7 +144,7 @@ Radix 的字距在 36 像素以下不到 0.4 像素，60 像素的 `9x` 也只�
 | --- | --- | --- | --- |
 | 控件 | `rd:2x` | 4 | `control-base`、`field-base`、`calendar-day`、`color-input`、`file-input`、`join` 的四个外角、`join-text`、`navbar-brand`、`otp-slot`、`pagination-link`、`select` 触发器、`tab`、`tooltip-content`、`list-row`、`list-media--icon`、`list-media--image` |
 | 小件 | `rd:1x` | 3 | `badge`、`kbd`、`checkbox`、（`menu` 项、`listbox-option`、`select` 选项已由 [v10](official-radius-rules.md) 改为控件 `rd:2x`）、`tree-row`、`mockup-code-language`；`breadcrumb-link`、`skeleton` 已是 `1x` |
-| 面 | `rd:4x` | 8 | `surface-card`（现 `6x`）、`surface-panel`（现 `5x`）、`collapse`（现 `5x`）、`tab-content`（现 `3x`）；`surface-popup`、`popover-content`、`dropdown-panel`、`dock`、`chat-bubble` 已是 `4x` |
+| 面 | `rd:4x` | 8 | `material-surface`、`collapse`（现 `5x`）、`tab-content`（现 `3x`）；`material-menu`、`popover-content`、`dropdown-panel`、`dock`、`chat-bubble` 已是 `4x` |
 
 实施时以 `git grep -E '"rd(-[a-z]+)?:[0-9]x' packages-presets/preset-official/src` 的全部命中为准
 （含 `rd-s`、`rd-e`、`rd-u`、`rd-n` 等边角写法），每一处归入上表三类之一。同心圆角按
@@ -154,7 +154,7 @@ Radix 的字距在 36 像素以下不到 0.4 像素，60 像素的 `9x` 也只�
 
 ## 7. density 页
 
-- 表格：`table` 的新默认（32 行），表头 `text-caption`，数字列 `table-numeric`；一行放 `btn btn--compact`
+- 表格：`table` 的新默认（32 行），表头 `label-1x`，数字列 `table-numeric`；一行放 `btn btn--compact`
   并把该行单元格改为 `p-y:1`，证明 24 + 8 = 32。
 - 工具栏：`p:1 gap:2`，默认控件与紧凑控件各一个。
 - 中文样本：一段 `lang="zh-CN"` 的资产名、城市与说明文字，覆盖表格、徽标、说明三种字号。
@@ -203,8 +203,8 @@ Radix 的字距在 36 像素以下不到 0.4 像素，60 像素的 `9x` 也只�
 | ID | 场景 | 结果 |
 | --- | --- | --- |
 | L01 | 默认输出 | `--spacing:0.25rem`；输出里没有 `--scaling`；`$scaling:0.5` 只生成一个自定义属性，不改变任何距离 |
-| L02 | 根上 `--spacing:0.1875rem` | 所有默认距离按 0.75 缩放，`heading-2x/3x` 行高跟随 |
-| L03 | 字体栈 | `sans` 与 `mono` 的计算值含 PingFang SC 与 Noto Sans CJK SC；`prose-hans` 不变 |
+| L02 | 根上 `--spacing:0.1875rem` | 默认间距按 0.75 缩放；0.8.5 的排版角色行高不随 `--spacing` 改变 |
+| L03 | 字体栈 | `sans` 与 `mono` 的计算值含 PingFang SC 与 Noto Sans CJK SC；`article-hans` 不变 |
 | L04 | Official `table` | 单元格盒高 33（20 行高 + 12 内距 + 1 线）；水平内距 12 |
 | L05 | 控件 | 默认 32（桌面）/ 36（767 以下）；紧凑修饰符 24；行内紧凑控件的行仍为 33 |
 | L06 | 圆角 | 控件 4、小件 3、面 8；根上 `--T-radius-factor:0.5` 时分别为 2、1.5、4 |

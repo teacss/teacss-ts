@@ -11,6 +11,7 @@
       "@teacss/core": ["./packages-engine/core/src/index.ts"],
       "@teacss/classes": ["./packages-engine/classes/src/index.ts"],
       "@teacss/runtime": ["./packages-engine/runtime/src/index.ts"],
+      "@teacss/runtime/internal/bundled-assets": ["./packages-engine/runtime/src/internal/bundled-assets.ts"],
       "@teacss/runtime/source-generation": ["./packages-engine/runtime/src/generation.ts"],
       "@teacss/rule-helpers": ["./packages-engine/rule-helpers/src/index.ts"],
       "@teacss/rule-helpers/internal/easing": ["./packages-engine/rule-helpers/src/internal/easing.ts"],

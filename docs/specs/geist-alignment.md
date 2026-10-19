@@ -1,6 +1,6 @@
 ---
 source: v13-geist-alignment
-status: accepted
+status: done
 priority: P1
 target-version: 0.8.5
 ---
@@ -8,8 +8,8 @@ target-version: 0.8.5
 # Geist 对齐契约
 
 来源：[提案 v13](../proposals/v13-geist-alignment.md)，所有者 2026-10-19 定案。编写时基线 `43ff9b35`（0.8.4 之后）。
-2026-10-19 所有者答复 §10 的 Q0–Q6（经 billgo-skills 会话转述），本规格转为 accepted。剩下的只有 `url()` 解析方案，
-由 T1 原型在六种宿主上实测后写回 §5。
+2026-10-19 所有者答复 §10 的 Q0–Q6（经 billgo-skills 会话转述），本规格转为 accepted。字体度量与六宿主交付已完成独立实测，
+结果见 §5 与[字体证据](../plans/geist-font-evidence.md)。实现与验收已完成，见[实施计划](../plans/geist-alignment.md)及[最终证据](../plans/geist-alignment-evidence.json)；0.8.5 外部发布另行执行。
 
 ## 0. 基线（2026-10-19 实测）
 
@@ -32,7 +32,7 @@ target-version: 0.8.5
 | `rd:9x` / `--radius-9x` | 32px | 48px（`3rem`） |
 
 1x–6x 不变，仍乘 `--T-radius-factor`。用法规则不变：小件 `rd:1x`、控件 `rd:2x`、表面 `rd:4x`，5x 以上只给营销页
-（[圆角规范](official-radius-rules.md) R1 照旧）。
+（[圆角规范](official-radius-rules.md) R1）。§3 明确定义的 `material-fullscreen` 使用 `rd:6x`，作为唯一新增材质例外。
 
 ## 2. 表面风格
 
@@ -71,7 +71,7 @@ target-version: 0.8.5
 - 材质不设文字颜色；`tooltip-content` 的观感在 T7 目检。
 - 控件（`btn`、输入框、`tab`）不用材质，仍按元素选圆角。
 - 迁移：`surface-card`、`surface-panel` → `material-surface`；`surface-popup` → `material-menu`；`surface-overlay` → `material-dialog`。
-  12 个引用它们的组件随之改写：`card`、`stat-group`、`timeline-box`、`calendar`、`dropzone` → surface；
+  13 个引用它们的组件随之改写：`card`、`stat-group`、`timeline-box`、`calendar`、`dropzone` → surface；
   `toolbar`、`mockup-code`、`alert` → 按用途取 sunken 或 surface（见计划 T5 的逐个清单）；`dropdown-panel`、
   `popover-content` → menu；`modal`、`sheet` → dialog；`tooltip-content` → tooltip。
   四个旧名删除，不留别名。
@@ -95,11 +95,12 @@ target-version: 0.8.5
 | 8x | 36 | 40 | 44 | 40 | 600 |
 | 9x | 60 | 60 | 68 | 60 | 600 |
 
-- label 行高等于现在 `text-Nx` 的行高；heading 行高与字距等于现在 `heading-Nx`。
+- label 行高沿用旧 `text-Nx`；heading 采用上表，其中 2x、3x 分别由 18、22px 调整为 20、24px，字距保持原值。
 - prose 的正文档（2x–4x）比值 1.55–1.63；大档逐步收紧。数值在 T6 目检后可调整，调整写回本表。
 - label 与 prose 字重 400；每个角色定义 `strong` 的字重：label、prose 为 600，heading 为 700。
 - `-mono` 变体：`font-family:mono` 加测量得到的字号修正（每档一个 `font-size` 值或统一 `size-adjust`），使
-  Geist Mono 与同档 Geist Sans 的 x 高一致。修正值在 T1 实测，写回本表附表。
+  Geist Mono 与同档 Geist Sans 的 x 高一致。T1 对 1.7.2 的 400、600、700 字重实测均为 100%，不增加字号修正。
+  两族 x 高依次为 0.530、0.534、0.536em，见[字体证据](../plans/geist-font-evidence.md)。
 - 角色不带响应式字号。Official 控件（`btn`、`input`、`select`、`textarea` 等）在自身定义里保留"`sm` 以下 16px、
   `sm` 起 14px"，避免 iOS 聚焦放大；控件里写的排版角色字号由控件定义覆盖（Q5）。
 
@@ -131,17 +132,21 @@ target-version: 0.8.5
 
 - 字体栈：`sans` 首选 `'Geist Sans'`，`mono` 首选 `'Geist Mono'`，删除 `'IBM Plex Sans'`、`'IBM Plex Mono'`；
   中文与系统后备不变。`classic` 保留 IBM Plex Serif。
-- 自带文件：npm `geist` 的可变 WOFF2（Sans、Mono 各一），拉丁基础与拉丁扩展两个子集，按 `unicode-range`
-  加载；`font-display: swap`；授权文件 `OFL.txt` 随包发布。依赖版本取发布满两周的版本（1.8.1 于 2026-10-30 满两周，
-  此前用 1.7.2），在 T1 核对两版是否都含可变 WOFF2。
+- 自带文件：采用 npm `geist@1.7.2` 的可变 WOFF2，Sans、Mono 各拆为 Latin 与 Latin Extended 两个不重叠子集，
+  按 `unicode-range` 加载；`font-display: swap`；原始授权文件以 `OFL.txt` 随包发布。
+  1.7.2 于 2026-06-01 发布，满足至少两周要求；1.8.1 于 2026-10-16 发布，本轮不采用。两版都有 100–900 可变字重。
 - 后备度量：为系统后备生成带 `size-adjust`、`ascent-override`、`descent-override`、`line-gap-override` 的
-  `@font-face`（名字如 `'Geist Sans Fallback'`），插在字体栈的 Geist 之后。数值在 T1 测量。
+  `@font-face`（名字如 `'Geist Sans Fallback'`），插在字体栈的 Geist 之后。数值及适用范围见[字体证据](../plans/geist-font-evidence.md)。
 - 按需：preflight 只在生成的 CSS 用到 `sans` 栈时输出 Geist Sans 的 `@font-face`，用到 `mono` 时输出 Geist Mono 的。
 - 不提供关闭开关（Q6）：Geist Sans 与 Geist Mono 始终随 TeaCSS 发布；要用其他字体的项目自行覆盖
   `--font-family-sans`、`--font-family-mono`，并接受多一次字体下载。
-- `url()` 解析：由 T1 原型在 Vite、Astro、Rsbuild、Bun、PostCSS、CLI 六种宿主上实测后定，结果写回本节。
-- 实测并记录 Geist 与 Geist Mono 对 `font-variant-numeric: slashed-zero` 与 `tabular-nums` 的支持；不支持的特性在
-  Skill 里如实写明。
+- `url()` 交付：Standard 输出带版本与内容摘要的合法字体 data URL；Runtime 识别并校验这些资源。
+  Vite/Astro 使用原生资源生命周期，Rsbuild 在最终 hash 前处理，PostCSS/CLI 按输出路径写独立 WOFF2。
+  Bun 在 hash 前确定相对路径，构建后复制字体 sidecar，不改最终 CSS；sidecar 不列入 `BuildOutput.outputs`。
+  无目标输出及 Rsbuild 内存开发样式保留 data URL。Vite 内容驱动命名若与资源路径循环依赖且无法稳定则明确报错。
+  六宿主与内嵌 Core 的三引擎加载检查核对真实字体请求及摘要，详见[字体证据](../plans/geist-font-evidence.md)。
+- Sans 支持 `tabular-nums`，不支持 `slashed-zero` 切换；Mono 的数字本来等宽、零本来带斜线，不含这两个切换特性。
+  字体表、HarfBuzz 与浏览器结果见[字体证据](../plans/geist-font-evidence.md)，Skill 如实说明。
 - 替换所有写死的 `'IBM Plex Sans'`、`'IBM Plex Mono'`：`typography.ts`、`reset.ts`、`typography.test.ts`、
   `preset-standard/README.md`、v0 合约、`dense-layout-profile.md`、Skill。历史升级指南不改。
 
@@ -149,20 +154,25 @@ target-version: 0.8.5
 
 | 类 | 填充 | 文字 | 边框 | 悬停 | 按下 |
 | --- | --- | --- | --- | --- | --- |
-| `btn--primary` | `primary-800` | `primary-000` | 无 | `primary-850` | `primary-900`（T6 对比度实测后定） |
+| `btn--primary` | `primary-900` | `neutral-100` | 无 | `primary-950` | `primary-950`，`inset-shadow:1x` |
 | `btn--outline` | `transparent` | `neutral-950` | 1px `neutral-600` | 边框 `neutral-700`，底 `neutral-200` | 底 `neutral-300` |
 | `btn--neutral` | `neutral-200` | `neutral-950` | 无 | `neutral-300` | `neutral-400` |
 | `btn--minimal` | `transparent` | `neutral-950` | 无 | `neutral-200` | `neutral-300` |
 | `btn--general` 等四个 | `<role>-900` | `neutral-100` | 无 | `<role>-950` | `inset-shadow:1x` |
 | `btn--large` | 尺寸：控件高 48px、`label-4x`、内距 `p-x:6`（T6 目检） | | | | |
 
-- 悬停写 `@hover@hover-hover`；按下写 `@active`，只换颜色，不缩放，立即生效（无过渡）。悬停过渡 100ms。
-- 焦点环沿用 `focus-ring` 系列，`focused-900`。
-- 加载态：`aria-busy="true"` 时文字 `opacity:0`、按钮宽度不变，子元素 `.btn-spinner`（新部件）居中显示；
+- 悬停写 `@hover@hover-hover`；按下写 `@active`，不缩放，颜色与表列内阴影立即生效（无过渡）。悬停文字、背景和边框颜色过渡 100ms，焦点轮廓立即生效。
+  primary 已到 950 台阶时，使用与语义按钮一致的内阴影区分按下状态。
+- 焦点环沿用现有 `look-ring` 系列，`focused-900`。
+- 加载态：需要加载态的按钮以普通 `<span>` 包裹非 spinner 内容，与 `.btn-spinner` 并列，不新增 `btn-label`。
+  `aria-busy="true"` 时内容 `opacity:0`、按钮宽度不变，`.btn-spinner` 居中显示；普通按钮仍可直接放文本。
   `aria-disabled` 照旧。
 - `look-pressed` 保留（缩放 0.96，触控为主的产品可选用）；`navbar-brand`、`pagination-link` 去掉
   `look-pressed`，改为颜色台阶（`bg-color:neutral-300@active`）。
 - 变体只引用角色台阶（Q0）；色板仍由入口与 `<html>` 选择。
+- 所有者于 2026-10-19 确认：所有内置可选 primary 色板在明暗模式下的按钮文字均须达到 4.5:1。
+  实测采用本表 900/950 与 neutral-100 配方。32 个内置主色板的明暗模式及正常/悬停/按下状态均达标，
+  完整整合后，三个引擎各记录 2,008 个样本，最低均为 4.637397:1，均通过 ≥4.5 的断言。
 
 ## 7. 动效
 
@@ -176,7 +186,8 @@ target-version: 0.8.5
 ## 8. `site-cross`
 
 - 新部件 `site-cross`：放在 `site-grid` 的行列交点，`aria-hidden="true"` 由使用方写；尺寸 9px 十字，两条 1px 线，
-  颜色继承 site 线色（`currentColor` 取自 `site-grid` 的边框色）；绝对定位在交点中心。
+  颜色通过 `border-color:inherit` 继承直接父级 `site-grid` 的边框色，伪元素继续继承画线；
+  `site-cell` 同样继承直接父级边框色，使内部分隔线与十字一致；不改变网格内容的文字颜色。绝对定位在交点中心，逻辑起始方向的位移随 RTL 镜像。
 - 不做虚线，不做穿过单元的线。
 - `presets.md` site frame 一节写约束：只用于营销页和文档首页；线与十字 `aria-hidden`；最多嵌套一层；
   线用 `neutral-500`，两种模式下可见；不需要线的网格用普通 grid。

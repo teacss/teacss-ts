@@ -248,10 +248,10 @@ describe("component selector behavior", () => {
     expect(await declarations("transition-all", "transition")).toEqual(["@media (prefers-reduced-motion:reduce) .transition-all{transition:none}"]);
   });
 
-  it("restores list markers and link affordances inside prose", async () => {
+  it("restores list markers and link affordances inside article", async () => {
     const exclusion = ":not(:where([data-teacss-article-exclude],[data-teacss-article-exclude] *))";
-    expect(await declarations("prose", "list-style-type")).toEqual([`:where(.prose ol)${exclusion}{list-style-type:decimal}`, `:where(.prose ul)${exclusion}{list-style-type:disc}`]);
-    expect(await declarations("prose", "text-decoration-line")).toEqual([`:where(.prose a)${exclusion}{text-decoration-line:underline}`]);
+    expect(await declarations("article", "list-style-type")).toEqual([`:where(.article ol)${exclusion}{list-style-type:decimal}`, `:where(.article ul)${exclusion}{list-style-type:disc}`]);
+    expect(await declarations("article", "text-decoration-line")).toEqual([`:where(.article a)${exclusion}{text-decoration-line:underline}`]);
   });
 
   it("reverses inline-end sheet entry and exit in RTL without displacing the open sheet", async () => {

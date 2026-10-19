@@ -15,6 +15,17 @@ const tempDirs: string[] = [];
 const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
 const waitForEntryInvalidation = () => new Promise((resolve) => setTimeout(resolve, 30));
 
+function fontAssetContext() {
+  return {
+    emitFile(asset: { name: string }) {
+      return asset.name;
+    },
+    getFileName(reference: string) {
+      return reference;
+    },
+  };
+}
+
 function configTempDir(prefix: string) {
   const base = join(import.meta.dir, ".tmp");
   mkdirSync(base, { recursive: true });
@@ -1318,7 +1329,7 @@ it("emits a build placeholder and replaces it in generateBundle", async () => {
     "b.css": { type: "asset", fileName: "b.css", source: new TextEncoder().encode(placeholder) },
     "image.bin": { type: "asset", fileName: "image.bin", source: binaryAsset },
   };
-  await main.generateBundle({}, bundle);
+  await main.generateBundle.call(fontAssetContext(), {}, bundle);
 
   expect(bundle["a.css"].source).toContain("padding");
   expect(bundle["a.css"].source).not.toContain("teacss-placeholder");
@@ -1341,14 +1352,14 @@ it("replaces the completed CSS hash when a watch rebuild finishes scanning", asy
   main.buildStart.call(buildContext);
   await main.load(resolved);
   await main.transform('<div class="p:4"></div>', moduleId);
-  await main.buildEnd.call({ getModuleInfo: () => ({}) });
+  await main.buildEnd.call({ ...fontAssetContext(), getModuleInfo: () => ({}) });
   const firstHash = api.augmentChunkHash();
 
   main.buildStart.call(buildContext);
   expect(api.augmentChunkHash()).toEqual(undefined);
   await main.load(resolved);
   await main.transform('<div class="p:2"></div>', moduleId);
-  await main.buildEnd.call({ getModuleInfo: () => ({}) });
+  await main.buildEnd.call({ ...fontAssetContext(), getModuleInfo: () => ({}) });
   const secondHash = api.augmentChunkHash();
 
   expect(typeof firstHash).toEqual("string");
@@ -1373,28 +1384,22 @@ it("removes production tokens from modules that leave the watch graph", async ()
   const firstPlaceholder = await main.load(resolved);
   await main.transform('<div class="p:4"></div>', detachedId);
   await main.transform('<div class="m:2"></div>', activeId);
-  await main.buildEnd.call({
-    getModuleInfo: () => ({}),
-    getModuleIds: () => [resolved, detachedId, activeId].values(),
-  });
+  await main.buildEnd.call({ ...fontAssetContext(), getModuleInfo: () => ({}), getModuleIds: () => [resolved, detachedId, activeId].values() });
   const firstBundle: Record<string, any> = {
     "entry.css": { type: "asset", fileName: "entry.css", source: firstPlaceholder },
   };
-  await main.generateBundle({}, firstBundle);
+  await main.generateBundle.call(fontAssetContext(), {}, firstBundle);
   expect(firstBundle["entry.css"].source.includes(".p\\:4")).toEqual(true);
   expect(firstBundle["entry.css"].source.includes(".m\\:2")).toEqual(true);
 
   main.buildStart.call(buildContext);
   const secondPlaceholder = await main.load(resolved);
   await main.transform('<div class="m:2"></div>', activeId);
-  await main.buildEnd.call({
-    getModuleInfo: () => ({}),
-    getModuleIds: () => [resolved, activeId].values(),
-  });
+  await main.buildEnd.call({ ...fontAssetContext(), getModuleInfo: () => ({}), getModuleIds: () => [resolved, activeId].values() });
   const secondBundle: Record<string, any> = {
     "entry.css": { type: "asset", fileName: "entry.css", source: secondPlaceholder },
   };
-  await main.generateBundle({}, secondBundle);
+  await main.generateBundle.call(fontAssetContext(), {}, secondBundle);
   expect(secondBundle["entry.css"].source.includes(".p\\:4")).toEqual(false);
   expect(secondBundle["entry.css"].source.includes(".m\\:2")).toEqual(true);
 });
@@ -1416,17 +1421,11 @@ it("reconciles production modules when the virtual entry leaves the watch graph"
   main.buildStart.call(buildContext);
   await main.load(resolved);
   await main.transform('<div class="p:4"></div>', detachedId);
-  await main.buildEnd.call({
-    getModuleInfo: () => ({}),
-    getModuleIds: () => [resolved, detachedId].values(),
-  });
+  await main.buildEnd.call({ ...fontAssetContext(), getModuleInfo: () => ({}), getModuleIds: () => [resolved, detachedId].values() });
   expect(ctx.modules.has(detachedId)).toEqual(true);
 
   main.buildStart.call(buildContext);
-  await main.buildEnd.call({
-    getModuleInfo: () => null,
-    getModuleIds: () => [].values(),
-  });
+  await main.buildEnd.call({ ...fontAssetContext(), getModuleInfo: () => null, getModuleIds: () => [].values() });
 
   expect(ctx.modules.has(detachedId)).toEqual(false);
   expect(api.augmentChunkHash()).toEqual(undefined);
@@ -1454,15 +1453,12 @@ it("preserves transformer-owned modules outside the Rollup graph", async () => {
   main.buildStart.call({ addWatchFile() {} });
   const placeholder = await main.load(resolved);
   await main.transform('<div class="p:4"></div>', activeId);
-  await main.buildEnd.call({
-    getModuleInfo: () => ({}),
-    getModuleIds: () => [resolved, activeId].values(),
-  });
+  await main.buildEnd.call({ ...fontAssetContext(), getModuleInfo: () => ({}), getModuleIds: () => [resolved, activeId].values() });
 
   const bundle: Record<string, any> = {
     "entry.css": { type: "asset", fileName: "entry.css", source: placeholder },
   };
-  await main.generateBundle({}, bundle);
+  await main.generateBundle.call(fontAssetContext(), {}, bundle);
 
   expect(bundle["entry.css"].source.includes(".p\\:4")).toEqual(true);
   expect(bundle["entry.css"].source.includes(".m\\:2")).toEqual(true);
@@ -1480,7 +1476,7 @@ it("finalizes the production CSS hash before output rendering begins", async () 
   main.buildStart.call({ addWatchFile() {} });
   await main.load(resolved);
   await main.transform('<div class="p:4"></div>', moduleId);
-  await main.buildEnd.call({ getModuleInfo: () => ({}) });
+  await main.buildEnd.call({ ...fontAssetContext(), getModuleInfo: () => ({}) });
 
   expect(typeof api.augmentChunkHash()).toEqual("string");
 });
@@ -1498,12 +1494,13 @@ it("rehashes a cached virtual stylesheet that remains in the production watch gr
   main.buildStart.call(buildContext);
   await main.load(resolved);
   await main.transform('<div class="p:4"></div>', moduleId);
-  await main.buildEnd.call({ getModuleInfo: () => ({}) });
+  await main.buildEnd.call({ ...fontAssetContext(), getModuleInfo: () => ({}) });
   const initialHash = api.augmentChunkHash();
 
   main.buildStart.call(buildContext);
   await main.transform('<div class="p:2"></div>', moduleId);
   await main.buildEnd.call({
+    ...fontAssetContext(),
     getModuleInfo(id: string) {
       return id === resolved ? {} : null;
     },
@@ -1515,7 +1512,7 @@ it("rehashes a cached virtual stylesheet that remains in the production watch gr
   expect(cachedHash === initialHash).toEqual(false);
 
   main.buildStart.call(buildContext);
-  await main.buildEnd.call({ getModuleInfo: () => null });
+  await main.buildEnd.call({ ...fontAssetContext(), getModuleInfo: () => null });
   expect(api.augmentChunkHash()).toEqual(undefined);
 });
 
@@ -2050,7 +2047,7 @@ it("skips stylesheet generation when no CSS asset contains the build placeholder
     "app.js": { type: "chunk", fileName: "app.js", code: "export {}" },
   };
 
-  await main.generateBundle({}, bundle);
+  await main.generateBundle.call(fontAssetContext(), {}, bundle);
 
   expect(bundle["app.css"].source).toEqual(".app{display:block}");
   expect(generate.mock.calls.length).toEqual(0);
@@ -2071,14 +2068,14 @@ it("invalidates generated CSS snapshots when the build context changes", async (
   const firstBundle: Record<string, any> = {
     "first.css": { type: "asset", fileName: "first.css", source: placeholder },
   };
-  await main.generateBundle({}, firstBundle);
+  await main.generateBundle.call(fontAssetContext(), {}, firstBundle);
   expect(firstBundle["first.css"].source.includes(".p\\:4")).toEqual(true);
 
   await ctx.extract('<div class="p:2"></div>', id);
   const secondBundle: Record<string, any> = {
     "second.css": { type: "asset", fileName: "second.css", source: placeholder },
   };
-  await main.generateBundle({}, secondBundle);
+  await main.generateBundle.call(fontAssetContext(), {}, secondBundle);
   expect(secondBundle["second.css"].source.includes(".p\\:2")).toEqual(true);
   expect(secondBundle["second.css"].source.includes(".p\\:4")).toEqual(false);
 });

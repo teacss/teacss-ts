@@ -20,21 +20,21 @@ const ROOT = resolve(SRC, "../../..");
 const STORIES = resolve(ROOT, "stories/official");
 
 test("overlay reading paragraphs use the foreground role", () => {
-  expect(readFileSync(join(STORIES, "components/modal.stories.tsx"), "utf8").includes(`className={\`text-description \${tone.text}\`}`)).toEqual(true);
+  expect(readFileSync(join(STORIES, "components/modal.stories.tsx"), "utf8").includes(`className={\`prose-2x m:0 \${tone.text}\`}`)).toEqual(true);
   expect(readFileSync(join(STORIES, "components/popover.stories.tsx"), "utf8").includes(`className={\`popover-description \${tone.text}\`}`)).toEqual(true);
-  expect(readFileSync(join(STORIES, "components/sheet.stories.tsx"), "utf8").includes(`className={\`text-description \${tone.text}\`}`)).toEqual(true);
+  expect(readFileSync(join(STORIES, "components/sheet.stories.tsx"), "utf8").includes(`className={\`prose-2x m:0 \${tone.text}\`}`)).toEqual(true);
 });
 
 test("avatar context keeps the complete identity readable beside fixed media", () => {
   const source = readFileSync(join(STORIES, "components/avatar.stories.tsx"), "utf8");
   expect(source.includes("stack-row flex-wrap:wrap gap:2 w:[16rem]")).toEqual(true);
-  expect(source.includes('className="text-caption flex:[1_1_12ch] min-w:0 overflow-wrap:anywhere">grace.hopper@example.com')).toEqual(true);
+  expect(source.includes('className="label-1x flex:[1_1_12ch] min-w:0 overflow-wrap:anywhere">grace.hopper@example.com')).toEqual(true);
 });
 
 test("kbd context wraps its action label without splitting the chord", () => {
   const source = readFileSync(join(STORIES, "components/kbd.stories.tsx"), "utf8");
   expect(source.includes("stack-row flex-wrap:wrap gap:2 w:[16rem]")).toEqual(true);
-  expect(source.includes('className="text-caption flex:[1_1_12ch] min-w:0 overflow-wrap:anywhere">Duplicate this deployment')).toEqual(true);
+  expect(source.includes('className="label-1x flex:[1_1_12ch] min-w:0 overflow-wrap:anywhere">Duplicate this deployment')).toEqual(true);
   expect(/<span className="kbd-group">\s*<kbd className=\{`kbd \$\{CAP\}`\}>⌘<\/kbd>\s*<kbd className=\{`kbd \$\{CAP\}`\}>D<\/kbd>\s*<\/span>/u.test(source)).toEqual(true);
 });
 
@@ -217,7 +217,7 @@ function storySources(): string[] {
   return out;
 }
 
-function canonicalCommonsUses(body: string, paragraph = false): string[] {
+function canonicalCommonsUses(body: string, _paragraph = false): string[] {
   const tokens = new Set(body.split(/\s+/u));
   const uses: string[] = [];
 
@@ -235,8 +235,6 @@ function canonicalCommonsUses(body: string, paragraph = false): string[] {
   else if (tokens.has("d:inline-flex") && tokens.has("flex-direction:row") && tokens.has("ali:center")) uses.push("stack-row-inline");
 
   if (["overflow:hidden", "text-overflow:ellipsis", "white-space:nowrap"].every((token) => tokens.has(token))) uses.push("text-truncate");
-  if (tokens.has("text-control") && tokens.has("font-weight:5x")) uses.push("text-label");
-  if (paragraph && tokens.has("text-body") && tokens.has("m:0")) uses.push("text-description");
   if (tokens.has("transition-property:opacity") && tokens.has("transition-duration:150") && ![...tokens].some((token) => /^transition-timing:[^@]+$/u.test(token) && token !== "transition-timing:ease")) {
     uses.push("transition-opacity");
   }
@@ -357,7 +355,6 @@ describe("commons shortcut ownership", () => {
       "scroll-y": "min-h:0 overflow-y:auto overscroll-behavior-y:contain",
       "text-balance": "text-wrap:balance overflow-wrap:anywhere",
       "text-pretty": "text-wrap:pretty overflow-wrap:anywhere",
-      "text-eyebrow": "font-size:1x line-height:2x letter-spacing:0.12em text-transform:uppercase",
     };
     const stories = {
       "checkable-base": "control.stories.tsx",
@@ -365,7 +362,6 @@ describe("commons shortcut ownership", () => {
       "scroll-y": "layout.stories.tsx",
       "text-balance": "typography.stories.tsx",
       "text-pretty": "typography.stories.tsx",
-      "text-eyebrow": "typography.stories.tsx",
     };
     const readme = readFileSync(join(ROOT, "packages-presets/preset-official/README.md"), "utf8");
 
@@ -555,7 +551,7 @@ describe("catalogue correctness", () => {
     expect(story.includes('className="stack-row flex-wrap:wrap max-w:100% overflow-wrap:anywhere')).toEqual(true);
   });
 
-  test("the ARIA-disabled text-field specimen prevents editing without removing focus", () => {
+  test("the ARIA-disabled label-2x font-family:inherit specimen prevents editing without removing focus", () => {
     const story = readFileSync(join(STORIES, "commons/control.stories.tsx"), "utf8");
     expect(/<input\b[^>]*aria-disabled="true"[^>]*readOnly[^>]*\/>/u.test(story)).toEqual(true);
   });
@@ -603,13 +599,13 @@ describe("catalogue correctness", () => {
       empty: ["empty", "empty-header", "empty-media", "empty-title", "empty-description", "empty-content"],
       pagination: ["pagination", "pagination-list", "pagination-item", "pagination-link", "pagination-ellipsis", "pagination-ellipsis-label"],
       popover: ["popover", "popover-content", "popover-header", "popover-title", "popover-description"],
-      prose: ["prose", "prose-hans", "prose-hant"],
+      article: ["article", "article-hans", "article-hant"],
       sheet: ["sheet", "sheet--block-start", "sheet--inline-end", "sheet--block-end", "sheet--inline-start"],
     } as const;
 
     for (const [file, family] of Object.entries(expected)) {
       const source = readFileSync(join(SRC, "components", `${file}.ts`), "utf8");
-      const story = readFileSync(join(STORIES, "components", `${file}.stories.tsx`), "utf8");
+      const story = readFileSync(join(STORIES, "components", `${file === "article" ? "prose" : file}.stories.tsx`), "utf8");
       for (const name of family) {
         expect(shortcuts[name]).toBeDefined();
         expect(source).toMatch(new RegExp(`(?<![\\w-])${name}(?![\\w-])`, "u"));
@@ -623,7 +619,7 @@ describe("catalogue correctness", () => {
     const sheet = readFileSync(join(STORIES, "components/sheet.stories.tsx"), "utf8");
     const pagination = readFileSync(join(STORIES, "components/pagination.stories.tsx"), "utf8");
     const empty = readFileSync(join(STORIES, "components/empty.stories.tsx"), "utf8");
-    const prose = readFileSync(join(STORIES, "components/prose.stories.tsx"), "utf8");
+    const article = readFileSync(join(STORIES, "components/prose.stories.tsx"), "utf8");
 
     expect(popover).toContain('popover="auto"');
     expect(popover).toContain('popoverTarget="popover-demo"');
@@ -639,7 +635,7 @@ describe("catalogue correctness", () => {
     expect(pagination).toContain('aria-current="page"');
     expect(pagination).toMatch(/<button[^>]*disabled/u);
     expect(empty).toContain('<h2 className="empty-title">');
-    expect(prose).toContain('<article className="prose">');
+    expect(article).toContain('<article className="article">');
   });
 
   test("component modifiers use the global double-hyphen convention", async () => {
@@ -691,7 +687,7 @@ describe("catalogue correctness", () => {
     const stories = storySources().join("\n");
     const readme = readFileSync(join(ROOT, "packages-presets/preset-official/README.md"), "utf8");
 
-    expect(names.filter((name) => name.includes("--")).sort()).toEqual(modifiers);
+    expect(names.filter((name) => name.includes("--")).sort()).toEqual([...modifiers, "btn--primary", "btn--outline", "btn--neutral", "btn--minimal", "btn--general", "btn--success", "btn--warning", "btn--failure", "btn--large"].sort());
     for (const [oldName, modifier] of Object.entries(COMPONENT_MODIFIER_RENAMES)) {
       const base = modifier.split("--", 1)[0] ?? "";
       const oldPattern = new RegExp(`(?<![\\w-])${oldName}(?![\\w-])`, "u");
@@ -1053,7 +1049,7 @@ describe("catalogue correctness", () => {
     expect(story).not.toContain("function Step");
     expect(story).not.toMatch(/<Step\b/u);
     expect(story).toContain('aria-current={current ? "step" : undefined}');
-    expect(story.includes('{current && <span className="text-caption font-weight:4x">({currentLabel})</span>}')).toEqual(true);
+    expect(story.includes('{current && <span className="label-1x font-weight:4x">({currentLabel})</span>}')).toEqual(true);
     expect(story.includes('currentLabel = "Current"')).toEqual(true);
     expect(story.includes('currentLabel: "الحالية"')).toEqual(true);
     expect(story.includes('dir="rtl" lang="ar"')).toEqual(true);
@@ -1073,7 +1069,7 @@ describe("catalogue correctness", () => {
   test("typography examples describe the current reset with readable notes", () => {
     const story = readFileSync(join(STORIES, "commons/typography.stories.tsx"), "utf8");
     expect(story.includes("font-size:1x line-height:1.5")).toEqual(true);
-    expect(story.includes('className="text-description"')).toEqual(true);
+    expect(story.includes('className="prose-2x m:0"')).toEqual(true);
     expect(story.includes("the user-agent 2em, bold")).toEqual(false);
     expect(story.includes("measurably changes nothing")).toEqual(false);
     expect(story.includes("Standard preflight also inherits heading metrics")).toEqual(true);
@@ -1475,7 +1471,7 @@ describe("catalogue correctness", () => {
     expect(story.includes(`aria-label={label} className={\`carousel \${TRACK} \${className}\`} tabIndex={0}`)).toEqual(true);
   });
 
-  test("vertical prose has an explicitly named keyboard scroll region", () => {
+  test("vertical article has an explicitly named keyboard scroll region", () => {
     const story = readFileSync(join(STORIES, "_prose/ProseChineseDemo.tsx"), "utf8");
     expect(story.includes(`aria-label={\`Vertical \${script} Chinese passage\`}`)).toEqual(true);
     expect(story.includes("overflow-x:auto look-ring@focus-visible`} tabIndex={0}")).toEqual(true);
@@ -1561,12 +1557,11 @@ describe("catalogue correctness", () => {
     expect(body).toContain("bg-image:none@[[size]]");
   });
 
-  test("no body carries colour — the scope boundary, enforced", () => {
+  test("Official colors use role steps or CSS context colors, never physical palettes", () => {
+    const allowed = /:(?:(?:primary|neutral|focused|success|warning|failure|general)-[0-9]{3}|transparent|current|inherit|\[Highlight\])!?(?:@|$)/u;
     const offenders = Object.entries(shortcuts)
-      .filter(([name]) => !COMMON_SHORTCUT_NAMES.includes(name as (typeof COMMON_SHORTCUT_NAMES)[number]))
       .flatMap(([name, body]) => body.split(/\s+/u).map((token) => ({ name, token })))
-      .filter(({ name, token }) => COLOUR.test(token) && !(["look-ring-shadow", "look-ring-shadow-flat"].includes(name) && token === "outline-color:[Highlight]@forced-colors"));
-
+      .filter(({ token }) => COLOUR.test(token) && !allowed.test(token));
     expect(offenders).toEqual([]);
   });
 

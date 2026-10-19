@@ -11,7 +11,7 @@ const ICON = "icon-crossfade grid-area:[1/1] w:5 h:5";
 function CrossfadeDemo() {
   const [complete, setComplete] = useState(false);
   return (
-    <button aria-pressed={complete} className={`btn ${tone.outline}`} onClick={() => setComplete(!complete)} type="button">
+    <button aria-pressed={complete} className={`btn btn--outline`} onClick={() => setComplete(!complete)} type="button">
       <span aria-hidden="true" className="d:inline-grid">
         <CircleIcon className={`${ICON} ${complete ? "opacity:0 scale:25@motion-safe filter:[blur(4px)]@motion-safe" : "opacity:100 scale:100@motion-safe filter:[blur(0px)]@motion-safe"}`} />
         <CheckIcon className={`${ICON} ${complete ? "opacity:100 scale:100@motion-safe filter:[blur(0px)]@motion-safe" : "opacity:0 scale:25@motion-safe filter:[blur(4px)]@motion-safe"}`} />

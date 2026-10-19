@@ -84,12 +84,12 @@ const rows = [
       node: (
         <section className={`bg-pattern-line-grid $bg-pattern-primary-color:[color-mix(in_oklab,var(--color-neutral-700)_25%,transparent)] ${SURFACE}`}>
           <div className="d:grid gap:3 bg-color:neutral-100 p:4">
-            <h3 className="m:0 text-body font-weight:6x">Keep the reading surface yours</h3>
-            <p className="m:0 text-body">Patterns decorate the background. Your content, spacing, surface color and keyboard focus remain independent.</p>
+            <h3 className="m:0 prose-2x font-weight:6x">Keep the reading surface yours</h3>
+            <p className="m:0 prose-2x">Patterns decorate the background. Your content, spacing, surface color and keyboard focus remain independent.</p>
             <a className="jus:start text-color:primary-900 decoration-line:underline underline-offset:4 look-ring@focus-visible" href="#background-pattern-content-note">
               Follow the reading link
             </a>
-            <p className="m:0 text-caption text-color:neutral-900" id="background-pattern-content-note">
+            <p className="m:0 label-1x text-color:neutral-900" id="background-pattern-content-note">
               The link and its focus ring remain visible in light, dark and forced colors.
             </p>
           </div>

@@ -41,7 +41,7 @@ const css = `
   line-height: 1.5;
   -webkit-text-size-adjust: 100%;
   tab-size: 4;
-  font-family: var(--font-family-sans, 'IBM Plex Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Source Han Sans SC', 'Noto Sans CJK SC', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+  font-family: var(--font-family-sans, 'Geist Sans', 'Geist Sans Fallback', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Source Han Sans SC', 'Noto Sans CJK SC', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
   font-feature-settings: normal;
   font-variation-settings: normal;
   -webkit-tap-highlight-color: transparent;
@@ -183,9 +183,13 @@ const css = `
 
 export const resetPreflightCSS = compressCSS(css);
 
+export function getResetCSS(): string {
+  return resetPreflightCSS;
+}
+
 export function preflightReset(): Preflight<Theme> {
   return {
     layer: LAYER_PREFLIGHTS,
-    getCSS: () => resetPreflightCSS,
+    getCSS: getResetCSS,
   };
 }

@@ -227,7 +227,7 @@ describe("TeaCSS skill", () => {
     expect(standard.includes("`p:4x`")).toEqual(true);
     expect(standard.includes("calc(var(--spacing) * 4)")).toEqual(true);
     expect(standard.includes("| container `1c…9c` (rem) | 16 | 20 | 28 | 42 | 48 | 56 | 64 | 72 | 80 |")).toEqual(true);
-    expect(standard.includes("| radius (px) | 3 | 4 | 6 | 8 | 12 | 16 | 20 | 24 | 32 |")).toEqual(true);
+    expect(standard.includes("| radius (px) | 3 | 4 | 6 | 8 | 12 | 16 | 24 | 32 | 48 |")).toEqual(true);
     expect(standard.includes("| font weight | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 |")).toEqual(true);
     expect(standard.includes("`transition-duration:75` → `75ms`")).toEqual(true);
     expect(standard.includes("`brightness:50` → `50%`")).toEqual(true);

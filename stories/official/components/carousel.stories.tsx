@@ -1,10 +1,10 @@
-import { specimenRow, tone } from "@teacss/storybooks";
+import { specimenRow } from "@teacss/storybooks";
 import { type ReactNode, useId, useRef } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-carousel.json";
 
-const SLIDE = "center-flex rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 text-caption";
+const SLIDE = "center-flex rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x";
 const TRACK = "border-width:1 border-color:neutral-500 rd:4x p-x:2";
 const INLINE_CONTROL = "pos:static@container-max-[18rem] grid-row-start:2@container-max-[18rem] m:0@container-max-[18rem]";
 
@@ -39,7 +39,7 @@ function CarouselDemo({ vertical = false, dir, trackDir }: { vertical?: boolean;
       <button
         aria-controls={trackId}
         aria-label="Previous slide"
-        className={`carousel-control ${vertical ? "i-x:0 m-x:auto i-t:-12" : `carousel-control--start ${INLINE_CONTROL} jus:[self-start] ${nestedDirection ? "grid-column:2@container-max-[18rem]" : ""}`} btn aspect-ratio:square p-x:0 ${tone.outline}`}
+        className={`carousel-control ${vertical ? "i-x:0 m-x:auto i-t:-12" : `carousel-control--start ${INLINE_CONTROL} jus:[self-start] ${nestedDirection ? "grid-column:2@container-max-[18rem]" : ""}`} btn aspect-ratio:square p-x:0 btn--outline`}
         dir={trackDir}
         onClick={() => scroll(-1)}
         type="button"
@@ -56,7 +56,7 @@ function CarouselDemo({ vertical = false, dir, trackDir }: { vertical?: boolean;
       <button
         aria-controls={trackId}
         aria-label="Next slide"
-        className={`carousel-control ${vertical ? "i-x:0 m-x:auto i-b:-12" : `carousel-control--end ${INLINE_CONTROL} jus:[self-end] ${nestedDirection ? "grid-column:1@container-max-[18rem]" : ""}`} btn aspect-ratio:square p-x:0 ${tone.outline}`}
+        className={`carousel-control ${vertical ? "i-x:0 m-x:auto i-b:-12" : `carousel-control--end ${INLINE_CONTROL} jus:[self-end] ${nestedDirection ? "grid-column:1@container-max-[18rem]" : ""}`} btn aspect-ratio:square p-x:0 btn--outline`}
         dir={trackDir}
         onClick={() => scroll(1)}
         type="button"
