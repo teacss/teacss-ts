@@ -13,8 +13,9 @@ priority: P1
   没有代码改动。
 - Answers：2026-10-19 所有者答复 Q0–Q5：Official 只引用角色台阶、不绑定物理色板；材质类名 `material-*` 与组件分开；
   `prose` 改名 `article`；根属性 `data-css-surface`；删除三个用途类；控件保留小屏 16px。规格转为 accepted。
-- Next：Q6（字体关闭方式与 `url()`）待 T1 原型实测后决定；所有者确认开工后按计划实施。实施前不升版本号。
-- Known limits：字体文件的 `url()` 解析与关闭方式要先用原型实测（计划 T1）；Geist 对
+- Answers（续）：Q6 不提供关闭自带字体的开关，项目自行覆盖字体变量。七个问题全部答复。
+- Next：确认开工后按计划实施，T1 原型先定 `url()` 解析方案。实施前不升版本号。
+- Known limits：字体文件的 `url()` 解析要先用原型实测（计划 T1）；Geist 对
   `slashed-zero`、`tabular-nums` 的支持未实测。
 
 ## Problem
@@ -71,4 +72,4 @@ v0 合约与升级指南；0.8.5 发布。
 
 ## Open questions
 
-Q0–Q5 已答复，见[规格 §10](../specs/geist-alignment.md#10-问题与答复)。剩 Q6：自带字体的关闭方式与 `url()` 解析，由计划 T1 原型实测后决定。
+Q0–Q6 已答复，见[规格 §10](../specs/geist-alignment.md#10-问题与答复)。Q6 也已答复：不提供关闭开关。剩下的 `url()` 解析由计划 T1 原型实测后决定。

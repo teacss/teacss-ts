@@ -1,7 +1,7 @@
 ---
 source-spec: geist-alignment
 target-version: 0.8.5
-status: planned (T0 done)
+status: planned (T0 done, not started)
 ---
 
 # Geist 对齐实施计划
@@ -21,21 +21,20 @@ status: planned (T0 done)
 
 ## 2. 任务
 
-- [x] T0 答复待定问题（Q0–Q5 于 2026-10-19 答复；Q6 移到 T1 之后）
-  - Acceptance：所有者答复 spec §10 Q0–Q5；spec 按答复改写并转为 `accepted`；本计划的名字随之定稿。
+- [x] T0 答复待定问题（Q0–Q6 于 2026-10-19 答复）
+  - Acceptance：所有者答复 spec §10 Q0–Q6；spec 按答复改写并转为 `accepted`；本计划的名字随之定稿。
   - Verify：spec、本计划与提案三处名字一致。
 
 - [ ] T1 原型：字体与度量（只读结论，代码丢弃）
-  - Depends on：T0（Q6）
+  - Depends on：T0
   - Acceptance：
     - 从 npm `geist`（发布满两周的版本）取可变 WOFF2 与 `OFL.txt`，核对授权为 SIL OFL 1.1、文件是否含拉丁基础与扩展两个子集；
       若只有全量文件，记录子集化的做法（`pyftsubset` 等）与产物大小。
     - 在 Vite、Astro、Rsbuild、Bun、PostCSS、CLI 六种宿主的示例里各放一个 `@font-face`，记录 `url()` 能否被解析和复制；
-      据此确定 spec §5 的 `url()` 方案。
+      据此确定 spec §5 的 `url()` 方案（实现细节，不需再请示）。
     - 测量 Geist Sans 与系统后备（SF、Segoe UI、Roboto、Arial）的度量差，得到后备 `@font-face` 的四个覆盖值。
     - 测量 Geist Mono 相对 Geist Sans 的 x 高，得到 `-mono` 的字号修正。
     - 渲染 `slashed-zero`、`tabular-nums` 样张，记录两种字体是否支持。
-    - 带实测结果列出 Q6 的选项，请所有者决定；决定前 T3 不开始。
   - Verify：结论写入 spec §4.1 附表与 §5，并在本文 §4 记录。
 
 - [ ] T2 Standard：圆角、根属性、字体栈
@@ -46,8 +45,7 @@ status: planned (T0 done)
 
 - [ ] T3 Standard：自带字体
   - Depends on：T1、T2
-  - Acceptance：WOFF2 与 `OFL.txt` 进入 `preset-standard` 的发布文件；preflight 按需输出 `@font-face`（spec §5）与后备度量；
-    关闭方式按 T0 的 Q6 答复；`check-packaging` 的打包清单与体积预算更新；授权文件出现在包内。
+  - Acceptance：WOFF2 与 `OFL.txt` 进入 `preset-standard` 的发布文件；preflight 按需输出 `@font-face`（spec §5）与后备度量，不提供关闭开关；`check-packaging` 的打包清单与体积预算更新；授权文件出现在包内。
   - Verify：`bun test packages-presets/preset-standard`；`bun run check:packaging`；六种宿主示例构建并加载字体（`check:examples`）。
 
 - [ ] T4 Official：排版角色

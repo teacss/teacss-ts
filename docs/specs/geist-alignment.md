@@ -8,8 +8,8 @@ target-version: 0.8.5
 # Geist 对齐契约
 
 来源：[提案 v13](../proposals/v13-geist-alignment.md)，所有者 2026-10-19 定案。编写时基线 `43ff9b35`（0.8.4 之后）。
-2026-10-19 所有者答复 §10 的 Q0–Q5（经 billgo-skills 会话转述），本规格转为 accepted；Q6（字体关闭方式与 `url()`）
-仍待 T1 原型实测后定，§5 中相关两条在此之前不实施。
+2026-10-19 所有者答复 §10 的 Q0–Q6（经 billgo-skills 会话转述），本规格转为 accepted。剩下的只有 `url()` 解析方案，
+由 T1 原型在六种宿主上实测后写回 §5。
 
 ## 0. 基线（2026-10-19 实测）
 
@@ -137,8 +137,9 @@ target-version: 0.8.5
 - 后备度量：为系统后备生成带 `size-adjust`、`ascent-override`、`descent-override`、`line-gap-override` 的
   `@font-face`（名字如 `'Geist Sans Fallback'`），插在字体栈的 Geist 之后。数值在 T1 测量。
 - 按需：preflight 只在生成的 CSS 用到 `sans` 栈时输出 Geist Sans 的 `@font-face`，用到 `mono` 时输出 Geist Mono 的。
-- 关闭：§10 Q6。
-- `url()` 解析：§10 Q6，由 T1 原型在 Vite、Astro、Rsbuild、Bun、PostCSS、CLI 六种宿主上实测后定。
+- 不提供关闭开关（Q6）：Geist Sans 与 Geist Mono 始终随 TeaCSS 发布；要用其他字体的项目自行覆盖
+  `--font-family-sans`、`--font-family-mono`，并接受多一次字体下载。
+- `url()` 解析：由 T1 原型在 Vite、Astro、Rsbuild、Bun、PostCSS、CLI 六种宿主上实测后定，结果写回本节。
 - 实测并记录 Geist 与 Geist Mono 对 `font-variant-numeric: slashed-zero` 与 `tabular-nums` 的支持；不支持的特性在
   Skill 里如实写明。
 - 替换所有写死的 `'IBM Plex Sans'`、`'IBM Plex Mono'`：`typography.ts`、`reset.ts`、`typography.test.ts`、
@@ -183,7 +184,7 @@ target-version: 0.8.5
 ## 9. 文档、Skill 与发布
 
 - 升级指南（Skill `upgrading.md` 与 `docs/guides/upgrading-to-0-8.md`）"From 0.8.4"一节，分小节列出：删除与改名
-  对照表；圆角三档旧值；字体更换与关闭方式；新材质与对照；按钮变体；根属性。
+  对照表；圆角三档旧值；字体更换（以及如何用变量换成其他字体）；新材质与对照；按钮变体；根属性。
 - Skill：`standard.md`（圆角、密度、字体）、`presets.md`（排版、材质、按钮、site frame、类名总表）、`design.md`
   （表面、排版、动效、圆角用法）、`patterns.md`（手写表面与按钮示例改为材质与变体）、`classes.md`（合并组）。
   遵守 [Skill 写作规范](../guides/maintaining.md#teacss-skill-writing)，示例类名可被引擎识别。
@@ -203,7 +204,7 @@ prose 改名 article。Q3同意。Q4同意，Q5同意。"）。
 | Q3 | 根属性名。 | `data-css-surface`，取值 `hairline`、`layered`。 |
 | Q4 | `text-description`、`text-eyebrow`、`text-field`。 | 三个都删除，替代写法见 §4.3。 |
 | Q5 | 控件在 `sm` 以下的 16px。 | 控件在自身定义里保留小屏 16px（§4.1）。 |
-| Q6 | 自带字体的关闭方式与 `url()` 解析。 | **待定。** 由 T1 原型在六种宿主上实测，带结果给出选项再请所有者决定。建议的关闭方式：`sans`/`mono` 栈不以 Geist 开头时不输出对应 `@font-face`，另给 `presetStandard({ fonts: false })`。 |
+| Q6 | 自带字体的关闭方式与 `url()` 解析。 | 不提供关闭开关；项目自行覆盖字体变量并接受额外下载。`url()` 解析由 T1 原型实测后定，属实现细节。 |
 
 ## 11. 验收
 
@@ -214,7 +215,7 @@ prose 改名 article。Q3同意。Q4同意，Q5同意。"）。
 | A3 | 六种材质在两种风格、浅深两种模式下的填充、边框颜色、阴影、圆角符合 §3 表；强制对比模式下每种材质有可见边框（浏览器矩阵）。 |
 | A4 | 54 个排版名生成 §4.1 的字号、行高、字重；`cn("label-2x", "prose-3x-mono")` 只保留后者。 |
 | A5 | §4.3 的 17 个旧名与 `prose`、`prose-hans`、`prose-hant` 不再匹配，有拒绝测试；Official 与 Storybook 中无残留。 |
-| A6 | 生成的 CSS 用到 `sans` 时含 Geist Sans 的 `@font-face`（两个子集、`unicode-range`、`swap`），只用 `sans` 时不含 Geist Mono；关闭后都不含。六种宿主的示例构建后字体文件可加载（浏览器网络记录）。 |
+| A6 | 生成的 CSS 用到 `sans` 时含 Geist Sans 的 `@font-face`（两个子集、`unicode-range`、`swap`），只用 `sans` 时不含 Geist Mono；覆盖字体变量后 Geist 的 `@font-face` 照常输出。六种宿主的示例构建后字体文件可加载（浏览器网络记录）。 |
 | A7 | 仓库中除历史升级指南外不再出现 `IBM Plex Sans`、`IBM Plex Mono`。 |
 | A8 | 九个按钮类的悬停、按下、焦点、禁用、加载态符合 §6；按下不缩放；加载态宽度不变（浏览器矩阵测宽）；每个变体文字对比度 ≥ 4.5:1（两种模式）。 |
 | A9 | `look-faded-down` 位移 4px，`modal--motion` 150ms；`navbar-brand`、`pagination-link` 按下不缩放。 |
