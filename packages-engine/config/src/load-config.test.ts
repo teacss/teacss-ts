@@ -607,7 +607,7 @@ it("carries entry provenance and declaration state on the config object as non-e
   const result = await loadConfig(dir, dir, { presets: [{ name: "fixture" }], envMode: "dev" } as any);
   const config = result.config as any;
   const provenance = config[Symbol.for("@teacss/config/entry-provenance")];
-  expect(provenance).toEqual({ base: dir, entryFile: join(dir, "index.css"), entryCss: undefined, derivedKeys: ["presets", "theme", "content", "shortcuts", "safelist"] });
+  expect(provenance).toEqual({ base: dir, entryFile: join(dir, "index.css"), entryCss: '@teacss;\n@source "./defs.css";\n@shortcut btn "p:4";\n', derivedKeys: ["presets", "theme", "content", "shortcuts", "safelist"] });
   expect(Object.isFrozen(provenance)).toBe(true);
   const state = config[Symbol.for("@teacss/config/source-declarations")];
   expect(state?.consumed?.status).toBe("read");
@@ -629,4 +629,14 @@ it("records unsaved entry text in provenance when sourceOverrides hit the entry"
   const provenance = (config as any)[Symbol.for("@teacss/config/entry-provenance")];
   expect(provenance.entryCss).toBe('@teacss;\n@shortcut btn "p:4";\n');
   expect(provenance.derivedKeys).toEqual(["presets", "theme", "shortcuts"]);
+});
+
+it("records the entry text it resolved, not the file on disk", async () => {
+  const dir = tempDir();
+  const entry = join(dir, "index.css");
+  writeFileSync(entry, "@teacss;\n");
+  const { resolveEntryConfig } = await import("./index");
+  const { config } = await resolveEntryConfig('@teacss;\n@shortcut btn "p:4";\n', dir, entry);
+  const provenance = (config as any)[Symbol.for("@teacss/config/entry-provenance")];
+  expect(provenance.entryCss).toBe('@teacss;\n@shortcut btn "p:4";\n');
 });
