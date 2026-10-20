@@ -444,7 +444,9 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
         rmSync(root, { recursive: true, force: true });
       }
     `;
-    const result = spawnSync("node", ["--no-warnings", "--experimental-strip-types", "--input-type=module", "--eval", script], { encoding: "utf8" });
+    // The opt-in engine stats line is a diagnostic, not a child failure.
+    const { TEACSS_ENGINE_STATS: _stats, ...env } = process.env;
+    const result = spawnSync("node", ["--no-warnings", "--experimental-strip-types", "--input-type=module", "--eval", script], { encoding: "utf8", env });
 
     // Under TEACSS_ENGINE=rust the child reports the preset's rules fallback once; it is not a failure.
     const stderr = result.stderr.replace(/^\[warn\] \[teacss\] engine: falling back to the TypeScript engine \([^)]*\)\n/gm, "");
