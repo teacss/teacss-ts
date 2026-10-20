@@ -7,6 +7,11 @@ import { build, createServer } from "vite";
 import { captureLogs } from "../../../scripts/test-logs";
 import { pluginTeacss } from "./index";
 
+// Bun's CSS bundler merges equal rules, so `.probe` may sit inside a selector list.
+const probeDeclares = (css: string, property: "padding" | "margin") => new RegExp(String.raw`\.probe(?![\w-])[^{}]*\{[^}]*\b${property}\b`).test(css);
+const engineStats = () => ((globalThis as any)[Symbol.for("@teacss/engine/stats")] ??= { rust: 0, ts: 0, fallbacks: Object.create(null) }) as { fallbacks: Record<string, number> };
+const fallbackCount = () => Object.values(engineStats().fallbacks).reduce((sum, count) => sum + count, 0);
+
 for (const mode of ["dev", "build"] as const) {
   it.each(["existing", "empty", "missing", "exact", "symlink", "symlink-exact", "nested", "nested-empty", "file-alias"])(
     `updates %s external source declarations through native Vite ${mode} watch`,
@@ -257,3 +262,38 @@ it.each(["dev", "build"] as const)(
   },
   15000,
 );
+
+it("reloads a Standard-only declaration file under the active engine", async () => {
+  // `@presets "standard"` resolves from the entry, so the fixture lives inside the workspace.
+  mkdirSync(join(import.meta.dir, ".tmp"), { recursive: true });
+  const local = mkdtempSync(join(import.meta.dir, ".tmp", "standard-decl-"));
+  const defs = join(local, "defs");
+  mkdirSync(defs);
+  writeFileSync(join(defs, "a.css"), '@shortcut probe "p:4"; @safelist "probe";');
+  writeFileSync(join(local, "index.css"), '@presets "standard"; @source "./defs/**/*.css"; @teacss;');
+  writeFileSync(join(local, "index.html"), '<script type="module" src="/main.js"></script>');
+  writeFileSync(join(local, "main.js"), 'import "virtual:teacss.css";');
+  const fallbacksBefore = fallbackCount();
+  const server = await createServer({ root: local, configFile: false, logLevel: "silent", plugins: pluginTeacss(join(local, "index.css")), server: { middlewareMode: true } });
+  const readCss = async () => (await server.transformRequest("/__tea.css"))?.code ?? "";
+  const waitProbe = async (property: "padding" | "margin", absent: "padding" | "margin") => {
+    let css = "";
+    for (let poll = 0; poll < 400; poll++) {
+      css = await readCss();
+      if (probeDeclares(css, property) && !probeDeclares(css, absent)) break;
+      await Bun.sleep(20);
+    }
+    expect(probeDeclares(css, property)).toBe(true);
+    expect(probeDeclares(css, absent)).toBe(false);
+  };
+  try {
+    await server.transformRequest("/main.js");
+    await waitProbe("padding", "margin");
+    writeFileSync(join(defs, "a.css"), '@shortcut probe "m:2"; @safelist "probe";');
+    await waitProbe("margin", "padding");
+    expect(fallbackCount()).toEqual(fallbacksBefore);
+  } finally {
+    await server.close();
+    rmSync(local, { recursive: true, force: true });
+  }
+}, 65000);
