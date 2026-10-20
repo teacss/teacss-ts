@@ -32,3 +32,13 @@ it("restores an earlier capture that never reached check", () => {
   logs.check();
   expect(consola.error).toBe(original);
 });
+
+it("ignores engine fallback notices but still rejects other engine warnings", () => {
+  const logs = captureLogs();
+  consola.warn("[teacss] engine: falling back to the TypeScript engine (preset.rules at presets[0].rules)");
+  expect(() => logs.check()).not.toThrow();
+
+  const strict = captureLogs();
+  consola.warn("[teacss] engine: something else");
+  expect(() => strict.check()).toThrow();
+});
