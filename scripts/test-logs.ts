@@ -4,6 +4,8 @@ import { consola } from "consola";
 const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
 const CONFIG_ERROR = "[@teacss/config] Error resolving config from the CSS entry:";
 const NO_PRESETS = /^\[@teacss\/config\] ".+" declares no @presets/;
+/** core's engine hook reports a TypeScript fallback once per reason; it is not a fixture problem. */
+const ENGINE_FALLBACK = /^\[teacss\] engine: falling back to the TypeScript engine \(/;
 
 let active: { restore(): void } | undefined;
 
@@ -32,11 +34,12 @@ export function captureLogs() {
     },
     /**
      * With causes, every error report carries one of them and at least one was reported; without causes,
-     * nothing was reported. Warnings may only say that a fixture entry declares no `@presets`.
+     * nothing was reported. Warnings may only say that a fixture entry declares no `@presets`. Engine
+     * fallback notices are ignored.
      */
     check(...causes: unknown[]) {
       const reported = error.mock.calls.map(causeOf);
-      const warnings = warn.mock.calls.map((call) => String(call[0]));
+      const warnings = warn.mock.calls.map((call) => String(call[0])).filter((warning) => !ENGINE_FALLBACK.test(warning));
       capture.restore();
       if (causes.length === 0) expect(reported).toEqual([]);
       else {
