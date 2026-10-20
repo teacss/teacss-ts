@@ -3712,7 +3712,10 @@ export async function createGenerator<Theme extends object = object>(config?: Us
     } else {
       const selection = facade.selectEngineRequest({ hostCoreVersion: version, option: defaults?.engine ?? config?.engine, env: process.env.TEACSS_ENGINE });
       if (selection.engine === "rust") {
-        const host = { core: { version, createGenerator, extractorSplit, isCountableSet, isTokenShaped, toEscapedSelector }, report: reportFallback };
+        // `createTsGenerator` bypasses this hook: TEACSS_ENGINE overrides `engine: "ts"`, so the
+        // facade's TypeScript fallback cannot come from `createGenerator` (teacss-rs v02.9 §3.3).
+        const createTsGenerator = (tsConfig?: UserConfig<Theme>, tsDefaults?: UserConfigDefaults<Theme>) => TeacssGeneratorInternal.create(tsConfig, tsDefaults);
+        const host = { core: { version, createGenerator, createTsGenerator, extractorSplit, isCountableSet, isTokenShaped, toEscapedSelector }, report: reportFallback };
         const result = await facade.createGenerator(config ?? {}, defaults ?? {}, host);
         if (result.ok) {
           engineStats().rust++;
