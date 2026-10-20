@@ -446,7 +446,9 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     `;
     const result = spawnSync("node", ["--no-warnings", "--experimental-strip-types", "--input-type=module", "--eval", script], { encoding: "utf8" });
 
-    expect({ status: result.status, stderr: result.stderr }).toEqual({ status: 0, stderr: "" });
+    // Under TEACSS_ENGINE=rust the child reports the preset's rules fallback once; it is not a failure.
+    const stderr = result.stderr.replace(/^\[warn\] \[teacss\] engine: falling back to the TypeScript engine \([^)]*\)\n/gm, "");
+    expect({ status: result.status, stderr }).toEqual({ status: 0, stderr: "" });
     expect(JSON.parse(result.stdout.trim())).toEqual({
       changedPresetRejected: true,
       firstRed: true,
