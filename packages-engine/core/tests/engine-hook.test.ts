@@ -125,6 +125,24 @@ it("delegates to the facade and reports unsupported configs with the facade's re
   expect(info.mock.calls).toEqual([["[teacss] engine: falling back to the TypeScript engine (rules at rules)"]]);
 });
 
+it("gives the facade a TypeScript constructor that TEACSS_ENGINE cannot redirect", async () => {
+  process.env.TEACSS_ENGINE = "rust";
+  const calls: any[] = [];
+  mock.module("@teacss/engine/facade", () => ({
+    selectEngineRequest: () => ({ engine: "rust" }),
+    createGenerator: async (_config: any, _d: any, host: any) => {
+      calls.push(host);
+      return { ok: true, generator: { fake: true } };
+    },
+  }));
+  const { createGenerator } = await freshCore();
+  await createGenerator({});
+  const ts = await calls[0].core.createTsGenerator({ shortcuts: [["btn", "p:4"]] }, { engine: "ts" });
+  expect(ts.fake).toBeUndefined();
+  expect(typeof ts.generate).toBe("function");
+  expect(calls.length).toBe(1);
+});
+
 it("TEACSS_ENGINE_STRICT=1 with rust turns an unsupported config into an error", async () => {
   process.env.TEACSS_ENGINE = "rust";
   process.env.TEACSS_ENGINE_STRICT = "1";
