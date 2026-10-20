@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@teacss/core": "workspace:*",
+    "@teacss/engine": "catalog:",
     "@teacss/vite": "workspace:*"
   },
   "devDependencies": {

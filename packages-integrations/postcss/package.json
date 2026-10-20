@@ -26,6 +26,7 @@
     "@teacss/config": "workspace:*",
     "@teacss/core": "workspace:*",
     "@teacss/directives": "workspace:*",
+    "@teacss/engine": "catalog:",
     "@teacss/rule-helpers": "workspace:*",
     "@teacss/runtime": "workspace:*",
     "css-tree": "catalog:",
