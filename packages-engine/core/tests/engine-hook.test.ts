@@ -150,3 +150,37 @@ it("TEACSS_ENGINE_STRICT=1 with rust turns an unsupported config into an error",
   const { createGenerator } = await freshCore();
   await expect(createGenerator({ rules: [] })).rejects.toThrow("[teacss] engine: unsupported configuration for the Rust engine (rules at rules)");
 });
+
+function mockPreflightsUnsupported() {
+  mock.module("@teacss/engine/facade", () => ({
+    selectEngineRequest: () => ({ engine: "rust" }),
+    createGenerator: async (config: any) => (config.preflights ? { ok: false, reason: "preflights", path: "preflights" } : { ok: true, generator: { fake: true } }),
+  }));
+}
+const withPreflights = { preflights: [{ getCSS: () => ".x{color:red}" }] };
+const fallbacksFor = (reason: string): number => (globalThis as any)[Symbol.for("@teacss/engine/stats")]?.fallbacks[reason] ?? 0;
+
+it("counts an explicit engine:ts fallback silently when only TEACSS_ENGINE moved it to rust", async () => {
+  process.env.TEACSS_ENGINE = "rust";
+  process.env.TEACSS_ENGINE_STRICT = "1";
+  delete process.env.TEACSS_ENGINE_DEBUG;
+  mockPreflightsUnsupported();
+  const warn = spyOn(consola, "warn").mockImplementation(ignoreLog);
+  const info = spyOn(consola, "info").mockImplementation(ignoreLog);
+  const { createGenerator } = await freshCore();
+  const before = fallbacksFor("preflights");
+  const generator = await createGenerator(withPreflights, { engine: "ts" });
+  expect((generator as any).fake).toBeUndefined();
+  expect((await generator.generate([], { preflights: true })).css).toContain(".x{color:red}");
+  expect(fallbacksFor("preflights")).toBe(before + 1);
+  expect([...warn.mock.calls, ...info.mock.calls]).toEqual([]);
+});
+
+it("still warns when an engine:auto config falls back under TEACSS_ENGINE=rust", async () => {
+  process.env.TEACSS_ENGINE = "rust";
+  mockPreflightsUnsupported();
+  const warn = spyOn(consola, "warn").mockImplementation(ignoreLog);
+  const { createGenerator } = await freshCore();
+  await createGenerator(withPreflights, { engine: "auto" });
+  expect(warn.mock.calls).toEqual([["[teacss] engine: falling back to the TypeScript engine (preflights at preflights)"]]);
+});
