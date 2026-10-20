@@ -1,6 +1,6 @@
 import { expect, it, spyOn } from "bun:test";
 import { AsyncLocalStorage } from "node:async_hooks";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { SourceWatchRegistry } from "@teacss/config/internal/source-scan";
@@ -8,6 +8,11 @@ import { type ConsolaReporter, consola } from "consola";
 import { captureLogs } from "../../../scripts/test-logs";
 import { build } from "./index";
 import * as host from "./watcher";
+
+// Bun's CSS bundler merges equal rules, so `.probe` may sit inside a selector list.
+const probeDeclares = (css: string, property: "padding" | "margin") => new RegExp(String.raw`\.probe(?![\w-])[^{}]*\{[^}]*\b${property}\b`).test(css);
+const engineStats = () => ((globalThis as any)[Symbol.for("@teacss/engine/stats")] ??= { rust: 0, ts: 0, fallbacks: Object.create(null) }) as { fallbacks: Record<string, number> };
+const fallbackCount = () => Object.values(engineStats().fallbacks).reduce((sum, count) => sum + count, 0);
 
 it("replays declaration changes made while the host watcher is still loading", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-startup-"));
@@ -112,5 +117,38 @@ it("retries an unchanged declaration after watch reconciliation failed", async (
     await session.dispose();
     rmSync(root, { recursive: true, force: true });
     rmSync(external, { recursive: true, force: true });
+  }
+});
+
+it("rebuilds a Standard-only declaration change in watch mode", async () => {
+  // `@presets "standard"` resolves from the entry, so the fixture lives inside the workspace.
+  mkdirSync(join(import.meta.dir, ".tmp"), { recursive: true });
+  const root = mkdtempSync(join(import.meta.dir, ".tmp", "standard-decl-"));
+  const defs = join(root, "defs");
+  const output = join(root, "tea.css");
+  mkdirSync(defs);
+  writeFileSync(join(defs, "a.css"), '@shortcut probe "p:4"; @safelist "probe";');
+  writeFileSync(join(root, "page.html"), "<div></div>");
+  writeFileSync(join(root, "index.css"), '@presets "standard"; @source "./defs/**/*.css"; @teacss;');
+  const fallbacksBefore = fallbackCount();
+  const session = await build({ cwd: root, patterns: ["page.html"], outFile: output, preflights: false, watch: true });
+  const readOutput = () => {
+    try {
+      return readFileSync(output, "utf8");
+    } catch {
+      return "";
+    }
+  };
+  try {
+    for (let poll = 0; poll < 100 && !probeDeclares(readOutput(), "padding"); poll++) await Bun.sleep(20);
+    expect(probeDeclares(readOutput(), "padding")).toBe(true);
+    writeFileSync(join(defs, "a.css"), '@shortcut probe "m:2"; @safelist "probe";');
+    for (let poll = 0; poll < 100 && !probeDeclares(readOutput(), "margin"); poll++) await Bun.sleep(20);
+    expect(probeDeclares(readOutput(), "margin")).toBe(true);
+    expect(probeDeclares(readOutput(), "padding")).toBe(false);
+    expect(fallbackCount()).toEqual(fallbacksBefore);
+  } finally {
+    await session.dispose();
+    rmSync(root, { recursive: true, force: true });
   }
 });
