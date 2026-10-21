@@ -210,3 +210,8 @@ export default defineConfig({ integrations: [pluginTeacss()] });
 唯一可见的变化：`css.transformer` 与 `build.cssMinify` 都是 lightningcss、生成的样式表里没有 `@import` 时，
 `@teacss/vite` 不再先跑 Vite 的 `preprocessCSS`，产物因此少一条重复的 `-webkit-text-decoration:inherit;`，渲染结果不变。
 依赖构建产物逐字节哈希的检查需要更新基线。
+
+## 从 0.9.0-alpha.2 升级到 0.9.0-alpha.3
+
+没有需要迁移的改动。`@teacss/core` 改为依赖 `@teacss/engine` 0.9.0-alpha.3，这一版只调整引擎包的工程结构，
+引擎生成的 CSS 不变。自己安装了 `@teacss/engine` 的项目，请改用精确版本 0.9.0-alpha.3：它的 `latest` 标签仍指向 0.8.5-alpha.4。
