@@ -89,7 +89,7 @@ status: done
     完成开发与静态 Storybook 检查、独立审阅、提交并推送 master。
   - Verify：spec A1–A11 逐条记录结果，核对远端提交。
 
-- [ ] T9b 外部发布与通知（发布已完成，见下方记录；通知待记录）
+- [x] T9b 外部发布与通知（见下方记录）
   - Depends on：T9a 与单独的外部发布授权
   - Acceptance：发布 npm 与 Marketplace、写发布记录；通知 billgo-skills（版本号）、teacss-skills（Skill 同步）、teasim-astro（迁移）。
   - Verify：npm 与 Marketplace 线上核对，记录实际通知结果。
@@ -157,4 +157,4 @@ T2 与 T4 改不同包，可并行；T3 依赖 T1 的原型结论；T5 依赖 T2
 发布记录（T9b）：0.8.5 从 `786b4d40` 发布。npm 的 20 个包于 2026-10-19 11:39–14:58 UTC 分两次发出
 （首次运行在中途停止，其余由所有者手动补发），线上 `dist.integrity` 与
 `.cache/releases/0.8.5-786b4d400cf6-D0pFJq/release.json` 全部一致，`latest` 为 0.8.5；
-Marketplace 上 `yiqilaitech.teacss` 为 0.8.5。下游通知结果待补记。
+Marketplace 上 `yiqilaitech.teacss` 为 0.8.5。2026-10-21 已通知 billgo-skills（版本号，由其同步 teacss-skills）与 teasim astro 会话（迁移对照）。
