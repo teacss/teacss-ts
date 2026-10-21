@@ -187,7 +187,7 @@
         "consola": "catalog:",
       },
       "peerDependencies": {
-        "@teacss/engine": "0.8.5-alpha.2",
+        "@teacss/engine": "0.8.5-alpha.3",
       },
       "optionalPeers": [
         "@teacss/engine",
@@ -529,7 +529,7 @@
     "@iconify/utils": "^3.1.5",
     "@jridgewell/remapping": "^2.3.5",
     "@tailwindcss/vite": "^4.3.3",
-    "@teacss/engine": "0.8.5-alpha.2",
+    "@teacss/engine": "0.8.5-alpha.3",
     "@types/css-tree": "^3.2.0",
     "astro": "^7.3.1",
     "cac": "^7.0.0",
@@ -1381,23 +1381,23 @@
 
     "@teacss/directives": ["@teacss/directives@workspace:packages-integrations/directives"],
 
-    "@teacss/engine": ["@teacss/engine@0.8.5-alpha.2", "", { "optionalDependencies": { "@teacss/engine-darwin-arm64": "0.8.5-alpha.2", "@teacss/engine-darwin-x64": "0.8.5-alpha.2", "@teacss/engine-linux-arm64-gnu": "0.8.5-alpha.2", "@teacss/engine-linux-arm64-musl": "0.8.5-alpha.2", "@teacss/engine-linux-x64-gnu": "0.8.5-alpha.2", "@teacss/engine-linux-x64-musl": "0.8.5-alpha.2", "@teacss/engine-win32-arm64-msvc": "0.8.5-alpha.2", "@teacss/engine-win32-x64-msvc": "0.8.5-alpha.2" }, "peerDependencies": { "@teacss/config": ">=0.8.5 <0.10.0", "@teacss/core": ">=0.8.5 <0.10.0" }, "optionalPeers": ["@teacss/config", "@teacss/core"] }, "sha512-gIZp4pA+9+9ehsM2Mr3YBjrsSFSjDsK3nngrvYia2RSVnieMdtGEjbVCljOB0eWcL6JVjmWlELXF58EaWgSXBg=="],
+    "@teacss/engine": ["@teacss/engine@0.8.5-alpha.3", "", { "optionalDependencies": { "@teacss/engine-darwin-arm64": "0.8.5-alpha.3", "@teacss/engine-darwin-x64": "0.8.5-alpha.3", "@teacss/engine-linux-arm64-gnu": "0.8.5-alpha.3", "@teacss/engine-linux-arm64-musl": "0.8.5-alpha.3", "@teacss/engine-linux-x64-gnu": "0.8.5-alpha.3", "@teacss/engine-linux-x64-musl": "0.8.5-alpha.3", "@teacss/engine-win32-arm64-msvc": "0.8.5-alpha.3", "@teacss/engine-win32-x64-msvc": "0.8.5-alpha.3" }, "peerDependencies": { "@teacss/config": ">=0.8.5 <0.10.0", "@teacss/core": ">=0.8.5 <0.10.0" }, "optionalPeers": ["@teacss/config", "@teacss/core"] }, "sha512-gsJOHyMkQooU4z/Bxdjxg/TNkHUsJBhXJQy/gmOBBVSf2Ya2AOFHNdWz993fMVT/Oj+KqrtIUNku3xapJ3XhfA=="],
 
-    "@teacss/engine-darwin-arm64": ["@teacss/engine-darwin-arm64@0.8.5-alpha.2", "", { "os": "darwin", "cpu": "arm64" }, "sha512-r16n5UGnwQkWWnnyrw1YQSMNyLNuZZaDJs7YExNlm9NGbilbxxEhpqYHb0qkF1QlyWw0yIbKnrNF8kzmY8oiUA=="],
+    "@teacss/engine-darwin-arm64": ["@teacss/engine-darwin-arm64@0.8.5-alpha.3", "", { "os": "darwin", "cpu": "arm64" }, "sha512-qJJtUb4OqQg+MTJ7zoDtmj57AAw6Dv1wY/ws18g0GWhBe62TLWqiZdyK79OnriY2BKV7Jdoy9ffsCOiC/Bvm5A=="],
 
-    "@teacss/engine-darwin-x64": ["@teacss/engine-darwin-x64@0.8.5-alpha.2", "", { "os": "darwin", "cpu": "x64" }, "sha512-6lqKEqRr89oheZEN5SGm4qKsVhTGuaLSMASUSYy4aF9hfQLPs6KcC8wJOqEvqvHlG5RhU13ConK/XDKiQ5kKOg=="],
+    "@teacss/engine-darwin-x64": ["@teacss/engine-darwin-x64@0.8.5-alpha.3", "", { "os": "darwin", "cpu": "x64" }, "sha512-fA9dKppoYda55Q2/KDXhbmlqGgfWCneXINRIIpZAPsl5TxtTNZM5Ij9H2UfL61Oa0w356k+ioS6EEqUcs6aSSg=="],
 
-    "@teacss/engine-linux-arm64-gnu": ["@teacss/engine-linux-arm64-gnu@0.8.5-alpha.2", "", { "os": "linux", "cpu": "arm64" }, "sha512-I9bkuLrOqucSQV3fCXn3EGgHQwClJogyOe5WiRkjWqy6ge0fRvJc3I0VVt0MIXEDxvna64UU0K5pqbWrjshmIQ=="],
+    "@teacss/engine-linux-arm64-gnu": ["@teacss/engine-linux-arm64-gnu@0.8.5-alpha.3", "", { "os": "linux", "cpu": "arm64" }, "sha512-cLclJwiZDyfDrcwDMx692uBo+XYT9unUZd0ohCCWkp6xwwTlMGqJ9j03OPd/7tAJXnk0hDpiVxsn2QW0WvwzEQ=="],
 
-    "@teacss/engine-linux-arm64-musl": ["@teacss/engine-linux-arm64-musl@0.8.5-alpha.2", "", { "os": "linux", "cpu": "arm64" }, "sha512-qpQY8LfKYTYC6RnGNK1SHksGHCOq+6MZMqZq2xrYaDYLh6RegPXQLUvyDKefqb7VfT+n/OURQ+6xsm0k30j+aw=="],
+    "@teacss/engine-linux-arm64-musl": ["@teacss/engine-linux-arm64-musl@0.8.5-alpha.3", "", { "os": "linux", "cpu": "arm64" }, "sha512-UiQMODx8gE3Ysmu9EPdhl2xNQofRhxDo6VOpGFi2Td8XWix1RNrtPYArxqY2ciDwEpHrlOdqXDp6Xn4W0Au1fw=="],
 
-    "@teacss/engine-linux-x64-gnu": ["@teacss/engine-linux-x64-gnu@0.8.5-alpha.2", "", { "os": "linux", "cpu": "x64" }, "sha512-JJxKH41x/CAA6jPkK3UKkc3ScN01L56byS+BwXIvBRKd+gP4QXTi2TOFLvZ7S35osLgp/nYbdr1gGXaiBSwf8A=="],
+    "@teacss/engine-linux-x64-gnu": ["@teacss/engine-linux-x64-gnu@0.8.5-alpha.3", "", { "os": "linux", "cpu": "x64" }, "sha512-IjYWITImWdaNPnAgbKt+r1rcOW/wONvqobhNrn3KA2ANY1YKwcnqSItaTzI+svghhsYt8EfD7c3WMyubA1ieuw=="],
 
-    "@teacss/engine-linux-x64-musl": ["@teacss/engine-linux-x64-musl@0.8.5-alpha.2", "", { "os": "linux", "cpu": "x64" }, "sha512-KSCM9eEk4xASWd09houhZZRnanwZtN73VYExj2uSH8/G9oeCWixGWbwIkC49KOZJmmWjoMsu8bywS8PQRn3FXg=="],
+    "@teacss/engine-linux-x64-musl": ["@teacss/engine-linux-x64-musl@0.8.5-alpha.3", "", { "os": "linux", "cpu": "x64" }, "sha512-ZqU/DmmbP9ldur+fpsh/PMWN9+9WE8rgTQTwCG177ZQoM7Q9xZLBsHDNS6TB65Gskfd+wdQxet8CiyF9ICWaeQ=="],
 
-    "@teacss/engine-win32-arm64-msvc": ["@teacss/engine-win32-arm64-msvc@0.8.5-alpha.2", "", { "os": "win32", "cpu": "arm64" }, "sha512-7TdJMd8sKDAd5m6mHOrKypZtlivO2vAPfRPyzHbjXIz06R9Px/LukEQHM9obrpEu3NKiwWNdYipUmHDzro0Qyw=="],
+    "@teacss/engine-win32-arm64-msvc": ["@teacss/engine-win32-arm64-msvc@0.8.5-alpha.3", "", { "os": "win32", "cpu": "arm64" }, "sha512-Mar9+CoR5PtmUQCbQgSmRp5l3EXc8V3hS0gPotH8uyuJ82jlfrNEXebxoVvauT+bYvofKwMBrhIEdcNL8EpO8A=="],
 
-    "@teacss/engine-win32-x64-msvc": ["@teacss/engine-win32-x64-msvc@0.8.5-alpha.2", "", { "os": "win32", "cpu": "x64" }, "sha512-hR58v6xi0GUU/LJCPq5n/LZx2lhGx2hn3kIIxatHV8uqsJMWZQ8qAoxfziVA12UtOnmSrMHDQ0pvlLjLEzHmxA=="],
+    "@teacss/engine-win32-x64-msvc": ["@teacss/engine-win32-x64-msvc@0.8.5-alpha.3", "", { "os": "win32", "cpu": "x64" }, "sha512-PAHWbG4ZIUDAKSrFYUDqrtIYGnm+ZGnnguZMhPmwpUshlqGeQMFQ9GzDujwzGyopczUUniayhtH3hpp+EpT4/A=="],
 
     "@teacss/inspector": ["@teacss/inspector@workspace:packages-integrations/inspector"],
 
