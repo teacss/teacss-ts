@@ -3654,12 +3654,14 @@ function engineStats(): EngineStats {
 const VALID_MODES = new Set<EngineMode>(["auto", "rust", "ts"]);
 /** TEACSS_ENGINE > defaults.engine > config.engine > "ts". The env var also overrides an explicit "ts". */
 function selectEngineMode(config: UserConfig<any> | undefined, defaults: UserConfigDefaults<any> | undefined): EngineMode {
+  const option = defaults?.engine ?? config?.engine;
   const env = process.env.TEACSS_ENGINE;
   if (env !== undefined && env !== "") {
-    if (VALID_MODES.has(env as EngineMode)) return env as EngineMode;
+    // Tool-level callers pin "ts" because they need a TypeScript generator (teacss-rs v02.9 §8.1).
+    if (VALID_MODES.has(env as EngineMode)) return option === "ts" ? "ts" : (env as EngineMode);
     warnOnce(`[teacss] engine: ignoring TEACSS_ENGINE="${env}" (expected auto, rust or ts)`);
   }
-  return defaults?.engine ?? config?.engine ?? "ts";
+  return option ?? "ts";
 }
 
 /** Structural view of `@teacss/engine/facade` (v02.9 §2.2); typed locally so typechecking does not need the optional peer. */
@@ -3711,13 +3713,9 @@ export async function createGenerator<Theme extends object = object>(config?: Us
       reportFallback("engine-unavailable", "@teacss/engine", process.env.TEACSS_ENGINE === "auto" ? "info" : "silent");
     } else {
       const selection = facade.selectEngineRequest({ hostCoreVersion: version, option: defaults?.engine ?? config?.engine, env: process.env.TEACSS_ENGINE });
-      // Only TEACSS_ENGINE moved an explicit `engine: "ts"` here, so an untranslatable config is expected:
-      // count it silently and never fail it under strict mode (teacss-rs v02.9 §8.1, §8.9).
-      const explicitTs = (defaults?.engine ?? config?.engine) === "ts";
-      const level = explicitTs ? "silent" : mode === "rust" ? "warn" : "info";
+      const level = mode === "rust" ? "warn" : "info";
       if (selection.engine === "rust") {
-        // `createTsGenerator` bypasses this hook: TEACSS_ENGINE overrides `engine: "ts"`, so the
-        // facade's TypeScript fallback cannot come from `createGenerator` (teacss-rs v02.9 §3.3).
+        // The facade's TypeScript fallback bypasses this hook entirely (teacss-rs v02.9 §3.3).
         const createTsGenerator = (tsConfig?: UserConfig<Theme>, tsDefaults?: UserConfigDefaults<Theme>) => TeacssGeneratorInternal.create(tsConfig, tsDefaults);
         const host = { core: { version, createGenerator, createTsGenerator, extractorSplit, isCountableSet, isTokenShaped, toEscapedSelector }, report: reportFallback };
         const result = await facade.createGenerator(config ?? {}, defaults ?? {}, host);
@@ -3725,7 +3723,7 @@ export async function createGenerator<Theme extends object = object>(config?: Us
           engineStats().rust++;
           return result.generator as unknown as TeacssGenerator<Theme>;
         }
-        if (mode === "rust" && !explicitTs && process.env.TEACSS_ENGINE_STRICT === "1") throw new Error(`[teacss] engine: unsupported configuration for the Rust engine (${result.reason} at ${result.path})`);
+        if (mode === "rust" && process.env.TEACSS_ENGINE_STRICT === "1") throw new Error(`[teacss] engine: unsupported configuration for the Rust engine (${result.reason} at ${result.path})`);
         reportFallback(result.reason, result.path, level);
       } else if (selection.reason) {
         reportFallback(selection.reason, selection.path ?? "@teacss/core", level);

@@ -54,7 +54,9 @@ function stripSkippedCode(code: string) {
   return code.replace(SKIP_COMMENT_MATCHER, "");
 }
 
-function configSummary(generator: TeacssGenerator): ConfigSummary {
+async function configSummary(generator: TeacssGenerator): Promise<ConfigSummary> {
+  // A Rust facade generator serves `config.rules` only after loading the TypeScript engine.
+  await (generator as unknown as { [key: symbol]: (() => Promise<unknown>) | undefined })[Symbol.for("@teacss/engine/materialize")]?.();
   const config = generator.config as unknown as {
     presets: { name?: string }[];
     layers: Record<string, number>;
@@ -71,13 +73,13 @@ function configSummary(generator: TeacssGenerator): ConfigSummary {
   };
 }
 
-function projectInfo(ctx: TeacssPluginContext, generator: TeacssGenerator, modules: Map<string, ModuleEntry>): ProjectInfo {
+async function projectInfo(ctx: TeacssPluginContext, generator: TeacssGenerator, modules: Map<string, ModuleEntry>): Promise<ProjectInfo> {
   return {
     version: generator.version,
     root: ctx.root,
     modules: [...modules.keys()].sort(),
     configSources: ctx.getConfigFileList?.() ?? [],
-    config: configSummary(generator),
+    config: await configSummary(generator),
   };
 }
 
@@ -111,7 +113,7 @@ export function createInspectorApi(ctx: TeacssPluginContext, store: InspectorSto
       switch (url.pathname) {
         case "/":
         case "": {
-          return send(projectInfo(ctx, generator, modules));
+          return send(await projectInfo(ctx, generator, modules));
         }
         case "/overview": {
           const v = store.version();
