@@ -115,8 +115,11 @@ function sourceRepairs(filename: string, options: LightningCSSOptions, compiledS
  * using the bundled rules' original file/position before LC minification. Native
  * imports, module identities, URL provenance and source maps remain host-owned.
  */
-export function createEasingImportVisitor(options: LightningCSSOptions, requireSourceBoundary = false): NonNullable<LightningCSSOptions["visitor"]> {
+export function createEasingImportVisitor(options: LightningCSSOptions, requireSourceBoundary = false, guarded: (filename: string) => boolean = () => false): NonNullable<LightningCSSOptions["visitor"]> {
   const guard: VisitorFunction<CustomAtRules> = function (this: NativeOptions | undefined, context) {
+    // Rule and Declaration callbacks make Lightning CSS serialize every node into JS. A file the caller
+    // already guarded, with no imports to read, has nothing to repair, so it gets only the user's visitor.
+    if (this && guarded(this.filename)) return typeof options.visitor === "function" ? options.visitor.call(this, context) : (options.visitor ?? {});
     // LC's Node wrapper calls options.visitor(context) before parsing. Its
     // receiver exposes Vite's final resolver, after the host has installed it.
     // Fail explicitly if that boundary changes instead of silently losing Sass.

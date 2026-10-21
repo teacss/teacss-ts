@@ -235,6 +235,9 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
   let resolvedEntry = "/__tea.css";
   let resolvedViteConfig: ResolvedConfig | undefined;
   let isDev = false;
+  let devEntryImports = true;
+  let easingVisitor: LightningCSSOptions["visitor"];
+  let userVisitor: LightningCSSOptions["visitor"];
   let server: ViteDevServer | undefined;
   let disposeInvalidation: (() => void) | undefined;
   let entryClientReady = false;
@@ -340,7 +343,9 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     return `${resolvedViteConfig?.base ?? "/"}__teacss_fonts/${name}`;
   }
   async function generateDevCss() {
-    return (await rewriteBundledAssets(await generate(), serveFont)).toString();
+    const css = (await rewriteBundledAssets(await generate(), serveFont)).toString();
+    devEntryImports = /@import/i.test(css);
+    return css;
   }
 
   async function generate() {
@@ -429,8 +434,11 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
 
   async function minifyWithLightningcss(css: string, filename: string, config: ResolvedConfig) {
     const { transform } = await import("lightningcss");
+    // The input is already guarded and transform() reads no imports, so TeaCSS's repair visitor has nothing to do.
+    const visitor = config.css.lightningcss?.visitor;
     const result = transform({
       ...config.css.lightningcss,
+      visitor: visitor === easingVisitor ? userVisitor : visitor,
       code: Buffer.from(css),
       cssModules: undefined,
       filename,
@@ -668,7 +676,10 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       if (config.css.transformer === "lightningcss") {
         const { createEasingImportVisitor } = await import("./easing-imports");
         const options = config.css.lightningcss ?? {};
-        config.css.lightningcss = { ...options, visitor: createEasingImportVisitor(options, true) };
+        userVisitor = options.visitor;
+        // The `teacss:easing-source` hook guards the dev entry before Vite compiles it; only its imports need repair.
+        easingVisitor = createEasingImportVisitor(options, true, (filename) => isDev && filename === resolvedEntry && !devEntryImports);
+        config.css.lightningcss = { ...options, visitor: easingVisitor };
       }
       isDev = config.command === "serve";
       await ctx.updateRoot(config.root);

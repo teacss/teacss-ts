@@ -55,3 +55,9 @@ lightningcss `transform`，同一输入各跑 6 次，丢掉第 1 次，取其�
 
 小改动一条已实施（2026-10-21）：没有 `@import` 时跳过 `preprocessCSS`。输出只少了一条重复的前缀声明，
 20000 × 300 的 `build()` 再省约 400 ms。结果见[计划 §5](../plans/vite-build-pipeline.md#5-后续去掉-preprocesscss2026-10-21所有者要求)。
+
+2026-10-22：上表的“插件现状”一行是不带 visitor 测的，而插件实际传入的 `config.css.lightningcss` 带着 TeaCSS 的
+缓动修复 visitor（`createEasingImportVisitor`）。它注册了 Rule 和 Declaration 回调，lightningcss 因此把每个节点序列化到 JS，
+在约 1.2 MB 的表上要 360–380 ms。基准仓库的 dev 剖析先发现了这一点。现在最终压缩只传用户自己的 visitor；dev 下编译 TeaCSS 自己的样式表时，
+如果它没有 `@import`，也跳过修复。20000 × 300（Node 24.14.1，各 5 次中位数）：dev 样式表转换 ts 420 → 45 ms、rs 410 → 44 ms；
+`vite build()` ts 1 133 → 746 ms、rs 694 → 286 ms。dev 产物和构建产物都逐字节不变。

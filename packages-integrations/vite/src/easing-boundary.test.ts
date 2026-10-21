@@ -173,3 +173,22 @@ it("uses parser options changed by the user factory when proving compiler-output
   expect(result.code.toString()).not.toContain("*color");
   expect(result.warnings).toContainEqual(expect.objectContaining({ type: "UnexpectedToken", message: "Unexpected token Semicolon" }));
 });
+
+it("hands a file the caller already guarded only the user's visitor", () => {
+  const user: VisitorFunction<CustomAtRules> = function (this: BundleAsyncOptions<CustomAtRules>) {
+    expect(this.filename).toBe(filename);
+    return { Declaration: { opacity: () => undefined } };
+  };
+  const native = { filename, code: Buffer.from(`.a { animation-timing-function: ${calculated}; }`) };
+  for (const [options, keys] of [
+    [{}, []],
+    [{ visitor: user }, ["Declaration"]],
+  ] as const) {
+    const factory = createEasingImportVisitor(options, true, (file) => file === filename);
+    if (typeof factory !== "function") throw new Error("Expected a native visitor factory");
+    expect(Object.keys(factory.call(native, { addDependency() {} }))).toEqual([...keys]);
+  }
+  const unguarded = createEasingImportVisitor({}, true, (file) => file !== filename);
+  if (typeof unguarded !== "function") throw new Error("Expected a native visitor factory");
+  expect(Object.keys(unguarded.call(native, { addDependency() {} }))).toEqual(expect.arrayContaining(["Rule", "RuleExit", "Declaration"]));
+});

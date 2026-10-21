@@ -2,6 +2,7 @@ import { afterEach, expect, it, spyOn } from "bun:test";
 import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import * as lightningcss from "lightningcss";
 import * as vite from "vite";
 import { pluginTeacss } from "./index";
 
@@ -71,4 +72,17 @@ it("still lets Vite inline an @import that reaches the generated stylesheet", as
     .join("");
   expect(css).toContain(".extra{color:#00f}");
   expect(css).not.toContain("@import");
+});
+
+it("passes only the user's visitor to the final minify, whose input is already guarded", async () => {
+  const root = fixture('@presets "standard"; @source "./main.js"; @teacss;');
+  const visitor = { Declaration: { opacity: () => undefined } };
+  const transform = spyOn(lightningcss, "transform");
+  try {
+    await vite.build({ root, configFile: false, logLevel: "silent", css: { transformer: "lightningcss", lightningcss: { visitor } }, build: { minify: false }, plugins: pluginTeacss(join(root, "index.css")) });
+    const minify = transform.mock.calls.find(([options]) => options.minify && options.code.toString().includes("p\\:4"));
+    expect(minify?.[0].visitor).toBe(visitor);
+  } finally {
+    transform.mockRestore();
+  }
 });
