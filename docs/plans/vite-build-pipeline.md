@@ -16,7 +16,7 @@ teacss-ts 的 Vite 构建不再随文件数增长；`@teacss/vite` 不再对成�
 
 - `master` 为 `7184f266`（0.9.0-alpha.1 发布提交）。被测版本 `@teacss/core`、`@teacss/vite`、
   `@teacss/preset-standard` 0.9.0-alpha.1，引擎 `@teacss/engine` 0.8.5-alpha.4，Vite 8.3.4。
-- 实测（基准仓库 2026-10-21，M2 Max，每格 30 样本中位数，20 000 utility × 300 文件）：
+- 实测（基准仓库第一次正式运行 2026-10-21，M2 Max，Node 26.7.0，每格 30 样本中位数，20 000 utility × 300 文件）：
   teacss-ts 构建 3 750 ms，teacss-rs 1 748 ms，Tailwind v4 819 ms，无 CSS 引擎的基线 258 ms。
 - 钩子计时（同一格，`vite build()` 内，中位数）：
 
@@ -118,6 +118,8 @@ teacss-ts 的 Vite 构建不再随文件数增长；`@teacss/vite` 不再对成�
 
 基准链接：`bench:link link --ts ../teacss-ts` 第一次运行即成功，无需修改 `scripts/link-local.ts`。
 钩子计时用 scratchpad 里的一次性脚本，按剖析文档的方法复现（同语料、同项目、每个钩子包计时，交替 3 次取中位数）。
+本节和 §5 的数字都在本机 Node 24.14.1 上测得（钩子计时和 `bench run` 墙钟都是），与 §1 的正式运行（Node 26.7.0）差一个 Node 版本；
+下一次正式报告按 `.node-version` 跑 24.14.1，可与本节直接比较。
 
 | 任务 | 日期 | 结果 | 证据 |
 | --- | --- | --- | --- |
