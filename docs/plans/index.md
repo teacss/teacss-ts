@@ -5,6 +5,7 @@ Plans track execution and verification. Approved behavior belongs in
 
 | Plan | Status |
 | --- | --- |
+| [Vite 构建管线提速](vite-build-pipeline.md) | Active 2026-10-21. T1 easing 预检查、T2 core 快照比对、T3 内联字体扫描、T4 lightningcss 调查、T5 收尾；每步输出哈希不变。 |
 | [Standard design follow-through](standard-design-follow-through.md) | Done 2026-10-19; design gaps, docs and Skill synchronized. Three-browser dev/static acceptance and full verification: [evidence](standard-design-follow-through-evidence.json). Published in 0.8.5. |
 | [Geist alignment](geist-alignment.md) | Implementation complete 2026-10-19. [Final evidence](geist-alignment-evidence.json), [independent review](geist-alignment-review.md), [font measurements](geist-font-evidence.md) and [decision log](geist-alignment-decisions.tsv). 0.8.5 published to npm and the Marketplace from `786b4d40`; downstream notified 2026-10-21. |
 | [Dense Storybook presentation](storybook-dense-presentation.md) | Delivered via [PR #852](https://github.com/teacss/teacss-ts/pull/852): dense chrome, real Inset context and keyboard repairs; 544 pages/764 scenes pass in development and static builds across three engines. Released in 0.8.0. |
