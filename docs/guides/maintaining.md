@@ -488,7 +488,9 @@ It packs npm tarballs and the VSIX once, recording the commit and artifact
 integrities under `.cache/releases/`. It publishes those tarballs in dependency
 order, then uploads that VSIX. The orchestrator avoids Nx's same-version skip;
 an existing npm version stops the release and requires the recovery procedure.
-A dry run checks and packs both channels without login or uploading.
+A dry run checks and packs both channels without login or uploading. A
+prerelease version such as `0.9.0-alpha.1` skips the VSIX: the Marketplace
+accepts only `major.minor.patch`, so the extension stays on its last release.
 
 If npm publishing stops partway, use
 [Recovering a Partial npm Release](npm-release-recovery.md) from the exact

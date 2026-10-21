@@ -59,6 +59,10 @@ export async function releaseWorkspace({ dryRun = false, environment = process.e
     runCommand("bun", ["publish", join(directory, artifact.file), `--registry=${npmRegistry}`, "--tag=latest", "--access=public"], localOptions);
   }
   assertSnapshot();
+  if (!record.vscode) {
+    log(`[release] Skipped the VS Code Marketplace: it does not accept the prerelease version ${version}`);
+    return recordPath;
+  }
   assertArtifactIntegrity(directory, record.vscode);
   releaseExtension({ environment, artifactPath: join(directory, record.vscode.file) });
   return recordPath;
