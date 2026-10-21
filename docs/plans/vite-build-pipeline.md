@@ -72,7 +72,7 @@ teacss-ts 的 Vite 构建不再随文件数增长；`@teacss/vite` 不再对成�
   - Acceptance：20000 × 300 的 teacss-ts `buildEnd` 比基线少约 200 ms；输出 sha256 不变。
   - Verify：§2 全部。
 
-- [ ] T2 core：配置提交后不再按模块做强制快照比对
+- [x] T2 core：配置提交后不再按模块做强制快照比对
   - Depends on：无（与 T1 不同包，可并行，但先合 T1 再合 T2 方便对照）
   - 改动：`packages-engine/core/src/generator.ts`。三种做法任选，按下面顺序评估：
     1. `commitConfig` 完成后，若提交的配置来自静态入口（没有 getter，`_preparedCacheReliable` 为真），
@@ -122,3 +122,4 @@ teacss-ts 的 Vite 构建不再随文件数增长；`@teacss/vite` 不再对成�
 | 任务 | 日期 | 结果 | 证据 |
 | --- | --- | --- | --- |
 | T1 | 2026-10-21 | 20000 × 300：ts `buildEnd` 1 610 → 1 497、`build()` 3 723 → 3 631；rs `buildEnd` 1 197 → 1 059、`build()` 1 396 → 1 263。`transform` 不变（ts 1 924 → 1 941）。少约 110–140 ms，低于估计的 200 ms。哈希与 §1 全部相同。 | [#890](https://github.com/teacss/teacss-ts/pull/890)；钩子计时为 `vite build()` 内 3 次中位数；`bench run` 10 样本墙钟本轮整体偏高（`vite-baseline` 258 → 288），只作哈希核对 |
+| T2 | 2026-10-21 | 选做法 2 的变体：抽取只读 `extractors`，`applyExtractorsCurrent` 改走非强制路径，生成时照旧强制比对，可变模式不动（做法 1 会给调用方持有的规则数组套代理，做法 3 需要拦截普通对象写入）。ts `transform` 1000 × 300：1 935 → 18；`build()` 1000 × 300：2 257 → 283，20000 × 300：3 631 → 1 814。`bench run` 墙钟 ts 20000 × 300：4 359 → 2 321（含启动，基线本轮 291）。哈希全部相同。 | [#891](https://github.com/teacss/teacss-ts/pull/891)；计数测试 600 → <10 次深比对；`setConfig` getter 与原地改规则用例改前改后都通过 |
