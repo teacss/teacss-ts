@@ -62,7 +62,7 @@ teacss-ts 的 Vite 构建不再随文件数增长；`@teacss/vite` 不再对成�
 
 ## 3. 任务
 
-- [ ] T1 vite：easing 预检查只看声明值
+- [x] T1 vite：easing 预检查只看声明值
   - Depends on：无
   - 改动：`packages-integrations/directives/src/internal/easing.ts`。把 `visitEasingEdits` 的预检查
     从 `/bezier|\\/i` 改成只对需要改写的值生效的判断；把判断抽成可测的 `needsEasingEdits(css)`。
@@ -116,5 +116,9 @@ teacss-ts 的 Vite 构建不再随文件数增长；`@teacss/vite` 不再对成�
 
 ## 4. 记录
 
+基准链接：`bench:link link --ts ../teacss-ts` 第一次运行即成功，无需修改 `scripts/link-local.ts`。
+钩子计时用 scratchpad 里的一次性脚本，按剖析文档的方法复现（同语料、同项目、每个钩子包计时，交替 3 次取中位数）。
+
 | 任务 | 日期 | 结果 | 证据 |
 | --- | --- | --- | --- |
+| T1 | 2026-10-21 | 20000 × 300：ts `buildEnd` 1 610 → 1 497、`build()` 3 723 → 3 631；rs `buildEnd` 1 197 → 1 059、`build()` 1 396 → 1 263。`transform` 不变（ts 1 924 → 1 941）。少约 110–140 ms，低于估计的 200 ms。哈希与 §1 全部相同。 | [#890](https://github.com/teacss/teacss-ts/pull/890)；钩子计时为 `vite build()` 内 3 次中位数；`bench run` 10 样本墙钟本轮整体偏高（`vite-baseline` 258 → 288），只作哈希核对 |
