@@ -183,6 +183,13 @@ failure for ordinary variable ASTs. Captured root input also proves what earlier
 plugins or preprocessors produced; rereading its file would not. Evidence is
 scoped to each bundle and rebuilt when files change.
 
+The rule and declaration callbacks still make Lightning CSS serialize every node into
+JavaScript, which costs about 360 ms on a 1.2 MB stylesheet. Two calls skip the repair
+because there is nothing to repair: the build's final minify of the generated stylesheet,
+which is already guarded and reads no imports, and the dev compile of TeaCSS's own
+stylesheet while it has no `@import`, because `teacss:easing-source` guards it before
+Vite compiles it. Both keep the user's visitor. Authored CSS files keep the repair in dev.
+
 Native bundling still owns CSS Modules identities and `composes`, relative asset
 URLs, conditional imports and source maps. Tests compare module CSS and JavaScript
 with an unmodified native build using equivalent literal curves. Visitor
