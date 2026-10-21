@@ -140,7 +140,7 @@ async function materializeFonts(root: Root, result: Result, cwd: string): Promis
   const declarations: Promise<void>[] = [];
   root.walkDecls((declaration) => {
     declarations.push(
-      writeBundledAssets(declaration.value, outputFile, "value").then((value) => {
+      writeBundledAssets(declaration.value, outputFile).then((value) => {
         declaration.value = value;
       }),
     );

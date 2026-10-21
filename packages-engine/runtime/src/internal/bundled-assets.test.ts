@@ -1,5 +1,7 @@
-import { expect, test } from "bun:test";
+import { expect, spyOn, test } from "bun:test";
 import { createHash } from "node:crypto";
+import * as cssTree from "css-tree";
+import { parse, walk } from "css-tree";
 import { collectBundledAssets, rewriteBundledAssets } from "./bundled-assets";
 
 const bytes = Buffer.from("wOF2test font fixture");
@@ -21,4 +23,41 @@ test("rewrites only real owned CSS URLs and emits each resource once", async () 
 
 test("rejects changed bytes with an intact owned digest", () => {
   expect(() => collectBundledAssets(`a{src:url('${url.replace(bytes.toString("base64"), Buffer.from("wOF2changed").toString("base64"))}')}`)).toThrow("Invalid TeaCSS bundled font");
+});
+
+// The css-tree walk this module used before it scanned the fixed URL format directly.
+function parsedOccurrences(css: string, context: "stylesheet" | "value" = "stylesheet") {
+  const found: Array<{ start: number; end: number; digest: string }> = [];
+  walk(parse(css, { context, positions: true, parseCustomProperty: true }), (node) => {
+    const match = node.type === "Url" && node.loc ? /^data:font\/woff2;teacss=v1-([a-f0-9]{64});base64,/.exec(node.value) : null;
+    if (match && node.loc) found.push({ start: node.loc.start.offset, end: node.loc.end.offset, digest: match[1] });
+  });
+  return found;
+}
+
+test("finds the same occurrences as a full css-tree parse", () => {
+  const other = Buffer.from("wOF2another font");
+  const otherUrl = `data:font/woff2;teacss=v1-${createHash("sha256").update(other).digest("hex")};base64,${other.toString("base64")}`;
+  const css = [`@font-face{font-family:A;src:url(${url}) format("woff2"),URL( "${otherUrl}" )}`, `/* url(${url}) */.p\\:4{padding:1px}`, `@font-face{font-family:B;src:url( '${url}' )}`, `a{--font:url(${otherUrl});content:"url(${url})";background:url('data:font/woff2;base64,AAAA')}`].join("\n");
+  const scanned = collectBundledAssets(css).map(({ start, end, asset }) => ({ start, end, digest: asset.digest }));
+  expect(scanned).toEqual(parsedOccurrences(css));
+  expect(scanned).toHaveLength(4);
+  const assets = collectBundledAssets(css);
+  expect(assets[0].asset).toBe(assets[2].asset);
+  const value = `url(${url}) format("woff2"), url("${otherUrl}")`;
+  expect(collectBundledAssets(value).map(({ start, end, asset }) => ({ start, end, digest: asset.digest }))).toEqual(parsedOccurrences(value, "value"));
+});
+
+test("returns nothing for a stylesheet without the owned marker", () => {
+  expect(collectBundledAssets(`a{src:url('data:font/woff2;base64,AAAA')}.p\\:4{padding:1px}`)).toEqual([]);
+});
+
+test("scans the fixed URL format without parsing the stylesheet", () => {
+  const parseSpy = spyOn(cssTree, "parse");
+  try {
+    expect(collectBundledAssets(`.p\\:4{padding:1px}@font-face{src:url(${url})}`)).toHaveLength(1);
+    expect(parseSpy).not.toHaveBeenCalled();
+  } finally {
+    parseSpy.mockRestore();
+  }
 });
