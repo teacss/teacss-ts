@@ -1,6 +1,10 @@
 import { expect, it, spyOn } from "bun:test";
+import { chmodSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { createGenerator, type Extractor } from "@teacss/core";
-import { generateSources } from "../src/generation";
+import { presetStandard } from "@teacss/preset-standard";
+import { deferSourceReads, generateSources, readSourceFile } from "../src/generation";
 
 it("re-extracts when a previously empty extractor slot is filled", async () => {
   const added = { name: "added", extract: () => ["tone:green"] };
@@ -589,4 +593,47 @@ it("preserves extraction failures when the configuration is unchanged", async ()
   });
 
   await expect(generateSources(generator, ["entry.html"], ["source"])).rejects.toEqual(error);
+});
+
+it("deferSourceReads extracts the same tokens as reading in JS, file by file", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-defer-reads-"));
+  const files: Record<string, string | undefined> = {
+    "a.tsx": 'export const A = () => <div className="p:4 m:2 d:flex" />;\n',
+    "b.html": '<section class="text-color:red-500 p:[3px]">x</section>\n',
+    "c.vue": '<template><div class="d:grid gap:4">v</div></template>\n',
+    "d.ts": '// @teacss-skip-start\nconst skipped = "p:9";\n// @teacss-skip-end\nconst kept = "m:9";\n',
+    "e.txt": "",
+    "missing.tsx": undefined,
+  };
+  const paths = Object.keys(files).map((name) => join(dir, name));
+  for (const [name, content] of Object.entries(files)) if (content !== undefined) writeFileSync(join(dir, name), content);
+  writeFileSync(join(dir, "e.txt"), Buffer.from([0xff, 0xfe, 0x70, 0x3a, 0x34])); // not UTF-8
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  try {
+    const viaJs = await Promise.all(paths.map(async (file) => new Set(await generator.applyExtractors(await readSourceFile(file), file, new Set<string>()))));
+    const deferred = deferSourceReads(generator, paths);
+    const viaEngine = await generateSources(generator, paths, deferred, { preflights: false, minify: true });
+    const union = new Set<string>();
+    for (const set of viaJs) for (const token of set) union.add(token);
+    const expected = await generator.generate(union, { preflights: false, minify: true });
+    expect(viaEngine.css).toEqual(expected.css);
+    expect([...viaEngine.matched].sort()).toEqual([...expected.matched].sort());
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it("deferSourceReads keeps the permission error of an unreadable file", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-defer-perm-"));
+  const blocked = join(dir, "blocked.tsx");
+  writeFileSync(blocked, '<div className="p:4" />\n');
+  chmodSync(blocked, 0);
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  try {
+    const run = generateSources(generator, [blocked], deferSourceReads(generator, [blocked]), { preflights: false });
+    await expect(run).rejects.toMatchObject({ code: "EACCES" });
+  } finally {
+    chmodSync(blocked, 0o600);
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
