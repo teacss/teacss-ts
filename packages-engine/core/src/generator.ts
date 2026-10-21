@@ -2046,7 +2046,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   private async applyExtractorsCurrent(code: string, id: string | undefined, extracted: Set<string> | CountableSet<string>): Promise<Set<string> | CountableSet<string>> {
     // Async entrypoints yield before sampling mutable configuration.
     await Promise.resolve();
-    this.ensureRuleIndexesCurrent(this._preparedConfigMutable);
+    // Extraction reads only the extractors, so it does not deep-compare a prepared configuration's
+    // rules per module; generation still forces that comparison before it produces CSS.
+    this.ensureRuleIndexesCurrent();
     const config = this.config;
     const runtimeRevision = this._runtimeRevision;
     const baseline = copyExtractedSet(extracted);
@@ -2055,11 +2057,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     try {
       result = await this.applyExtractorsForConfig(config, code, id, working);
     } catch (error) {
-      if (this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
       if (this.config !== config || this._runtimeRevision !== runtimeRevision) return this.applyExtractorsCurrent(code, id, extracted);
       throw error;
     }
-    if (this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
     if (this.config !== config || this._runtimeRevision !== runtimeRevision) return this.applyExtractorsCurrent(code, id, extracted);
     applyExtractedSetDelta(extracted, baseline, result);
     return extracted;
