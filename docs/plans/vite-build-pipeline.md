@@ -1,7 +1,7 @@
 ---
 source-spec: none
 target-version: 0.9.0-alpha.2
-status: active
+status: done
 ---
 
 # Vite 构建管线提速实施计划
@@ -108,7 +108,7 @@ teacss-ts 的 Vite 构建不再随文件数增长；`@teacss/vite` 不再对成�
     以及是否值得把 CSS 交给 Vite 自己的资源管线压缩（那是单独的提案）。
   - Verify：结论附计时表与参数。
 
-- [ ] T5 收尾
+- [x] T5 收尾
   - Depends on：T1–T4
   - 做法：基准仓库 `bun run bench:link unlink` 后确认 `status` 回到锁文件版本；本计划 §4 填齐；
     `docs/plans/index.md` 状态更新；每个任务一个 PR，按 AGENTS.md 的流程提交。
@@ -125,3 +125,15 @@ teacss-ts 的 Vite 构建不再随文件数增长；`@teacss/vite` 不再对成�
 | T2 | 2026-10-21 | 选做法 2 的变体：抽取只读 `extractors`，`applyExtractorsCurrent` 改走非强制路径，生成时照旧强制比对，可变模式不动（做法 1 会给调用方持有的规则数组套代理，做法 3 需要拦截普通对象写入）。ts `transform` 1000 × 300：1 935 → 18；`build()` 1000 × 300：2 257 → 283，20000 × 300：3 631 → 1 814。`bench run` 墙钟 ts 20000 × 300：4 359 → 2 321（含启动，基线本轮 291）。哈希全部相同。 | [#891](https://github.com/teacss/teacss-ts/pull/891)；计数测试 600 → <10 次深比对；`setConfig` getter 与原地改规则用例改前改后都通过 |
 | T3 | 2026-10-21 | `collectBundledAssets` 改为扫描 `url(` 记号（跳过注释与字符串），与 css-tree 结果逐项相同；1 MB 表约 7 ms，所以 `buildEnd` 与 `generateBundle` 各扫一次即可，没有再共用结果。20000 × 300：ts `buildEnd` 1 537 → 1 452、`generateBundle` 113 → 15、`build()` 1 814 → 1 561；rs `buildEnd` 1 138 → 1 006、`build()` 1 383 → 1 110。`bench run` 墙钟 ts 20000 × 300：2 321 → 2 147（基线本轮 285）。哈希全部相同。 | [#892](https://github.com/teacss/teacss-ts/pull/892)；无用的 `context` 参数删除，css-tree 移到 runtime 的 devDependencies |
 | T4 | 2026-10-21 | 只调查。压缩本身约 22 ms（去掉 `targets` 19 ms，Tailwind 参数 37 ms，输出只差几十字节），不改 `targets`。耗时在压缩前的 `preprocessCSS`：同一张 1.17 MB 表约 410–440 ms，连续调用升到 1.2 s。下一步是跳过这次预处理或交给 Vite 资源管线，各需单独的提案。 | [结论](../knowledge/vite-build-css-minify.md)；[#893](https://github.com/teacss/teacss-ts/pull/893) |
+| T5 | 2026-10-21 | master `87f40e33`（T1–T4 合入）。`build()` 内 3 次中位数：ts 1000 × 300 `transform` 14、`build()` 274；ts 20000 × 300 `build()` 1 600（基线 3 723）；rs 20000 × 300 `build()` 1 155（基线 1 396）。`bench run` 10 样本墙钟两轮：ts 20000 × 300 为 2 269（负载 12–14，`vite-baseline` 306）与 2 113（负载约 4，`vite-baseline` 285）；ts 1000 × 300 为 759 与 707（基线 2 547）；rs 20000 × 300 为 1 666 与 1 599（基线 1 915）。两轮哈希全部与 §1 相同，`bench:verify` 通过。`bench:link unlink` 后 `status` 回到锁文件的 0.9.0-alpha.1。 | 本行所在 PR |
+
+验收：
+
+| 标准 | 结果 |
+| --- | --- |
+| 1000 × 300 的 ts `transform` 低于 100 ms | 达成：14 ms（基线 1 857） |
+| 20000 × 300 的 ts 构建中位数低于 2 100 ms | `vite build()` 内达成：1 600 ms。`bench run` 墙钟（含 Node 启动与导入）未达成：两轮 2 113 与 2 269 ms，较好的一轮仍高 13 ms；同轮无 CSS 基线 285 ms，计划制定时为 258 ms |
+| 所有输出哈希与基线相同 | 达成：每个任务与最终两轮的 teacss-ts、teacss-rs 样本全部相同 |
+
+墙钟这一项差的 13 ms 落在本轮基线的漂移之内，但标准不降低。剩下最大的一块是压缩前的
+`preprocessCSS`（约 0.4 s，见 [T4 结论](../knowledge/vite-build-css-minify.md)），去掉它需要单独的提案。
