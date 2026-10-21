@@ -137,3 +137,22 @@ teacss-ts 的 Vite 构建不再随文件数增长；`@teacss/vite` 不再对成�
 
 墙钟这一项差的 13 ms 落在本轮基线的漂移之内，但标准不降低。剩下最大的一块是压缩前的
 `preprocessCSS`（约 0.4 s，见 [T4 结论](../knowledge/vite-build-css-minify.md)），去掉它需要单独的提案。
+
+## 5. 后续：去掉 `preprocessCSS`（2026-10-21，所有者要求）
+
+T4 指出剩余的大头是压缩前的 `preprocessCSS`。`transformer` 为 lightningcss 时，这一步对生成的样式表只做一件不可替代的事：内联 `@import`。
+现在 `finalizeBuildCss` 在「lightningcss transformer、lightningcss 压缩、样式表里没有 `@import`」时跳过它，直接做那一次带
+`targets` 的压缩；postcss、esbuild 压缩、不压缩和含 `@import` 的情况保持原样。
+
+输出变化：少了一条重复的 `-webkit-text-decoration:inherit;`（32 字节）。lightningcss 每处理一遍都会给 reset 里 `:where(a)`
+已有的前缀再补一份，两遍时有三份，一遍时两份；把相邻重复声明合并后，新旧输出完全相同，ts 与 rs 仍然逐字节一致。
+构建层基线哈希因此更新，引擎层不变：
+
+| 格 | build（字节） |
+| --- | --- |
+| 1000 × 300 | `ee274f23b219ccd88189f8a1ef22f467bfcab7cdcb6982f5d701ae15c81ef007`（103 444） |
+| 20000 × 300 | `f4ea28cee21dd814b47a9b414d3dff968bdcbc228ffa83f1ca063c4f0dea96d4`（1 083 694） |
+
+结果（`vite build()` 内 3 次中位数，前 → 后）：ts 20000 × 300 1 438 → 1 039 ms，rs 1 019 → 626 ms；ts 1000 × 300 354 → 157 ms。
+`bench run` 10 样本墙钟（同轮 `vite-baseline` 285 ms）：ts 20000 × 300 1 680 ms，低于 2 100 ms 的目标；rs 1 171 ms；ts 1000 × 300 632 ms。
+`bench:verify`、`check:engine-equivalence`、`check:browser` 与 `bun run verify` 全部通过。

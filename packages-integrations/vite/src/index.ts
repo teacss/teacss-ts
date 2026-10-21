@@ -379,8 +379,12 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     if (!config || !("environments" in config)) return css;
 
     const filename = resolve(config.root, resolvedEntry.slice(1));
-    const preprocessConfig = config.css.transformer === "lightningcss" && config.build.cssMinify ? { ...config, build: { ...config.build, cssMinify: false } } : config;
-    const prepared = config.css.transformer === "lightningcss" ? prepareEasingStylesheet(css) : css;
+    const lightningcss = config.css.transformer === "lightningcss";
+    const prepared = lightningcss ? prepareEasingStylesheet(css) : css;
+    // With lightningcss doing both steps, Vite's preprocessing only inlines @import; the minify pass
+    // below applies the same options plus targets, so a stylesheet without @import skips it.
+    if (lightningcss && config.build.cssMinify === "lightningcss" && !/@import/i.test(prepared)) return minifyWithLightningcss(prepared, filename, config);
+    const preprocessConfig = lightningcss && config.build.cssMinify ? { ...config, build: { ...config.build, cssMinify: false } } : config;
     const output = (await preprocessCSS(prepared, filename, preprocessConfig)).code;
     if (!config.build.cssMinify) return output;
 
@@ -420,10 +424,14 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       return result.code;
     }
 
+    return minifyWithLightningcss(prepareEasingStylesheet(output), filename, config);
+  }
+
+  async function minifyWithLightningcss(css: string, filename: string, config: ResolvedConfig) {
     const { transform } = await import("lightningcss");
     const result = transform({
       ...config.css.lightningcss,
-      code: Buffer.from(prepareEasingStylesheet(output)),
+      code: Buffer.from(css),
       cssModules: undefined,
       filename,
       minify: true,
