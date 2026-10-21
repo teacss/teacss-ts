@@ -70,9 +70,9 @@ describe("Storybook manager config", () => {
   it("keeps the Storybook toolchain on compatible dependency versions", () => {
     const manifest = JSON.parse(readFileSync("package.json", "utf8"));
 
-    expect(manifest.overrides?.["@storybook/react"]).toEqual("10.6.1");
+    expect(manifest.overrides?.["@storybook/react"]).toEqual("10.6.2");
     expect(manifest.overrides?.esbuild).toEqual("0.28.2");
-    expect(manifest.overrides?.storybook).toEqual("10.6.1");
+    expect(manifest.overrides?.storybook).toEqual("10.6.2");
     // npm requires direct dependency and override specifications to match.
     for (const name of ["@storybook/react", "storybook"]) expect(manifest.devDependencies[name]).toEqual(manifest.overrides[name]);
   });
