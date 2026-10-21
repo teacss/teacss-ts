@@ -1,7 +1,7 @@
 {
   "name": "@teacss/vscode",
   "displayName": "TeaCSS",
-  "version": "0.9.0-alpha.2",
+  "version": "0.9.0-alpha.3",
   "private": true,
   "description": "TeaCSS language support: completion, hover, color preview, references, and token syntax highlighting.",
   "categories": [
