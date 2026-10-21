@@ -203,3 +203,10 @@ export default defineConfig({ integrations: [pluginTeacss()] });
   `TEACSS_ENGINE=ts` 仍然强制所有生成器使用 TypeScript 引擎。没写 `engine` 或写 `"auto"` 的配置行为不变。
 
 其余是与 `@teacss/engine` 0.8.5-alpha.4 的兼容修复（例如 Inspector 在 Rust 引擎下读取配置摘要），不需要改代码。
+
+## 从 0.9.0-alpha.1 升级到 0.9.0-alpha.2
+
+0.9.0-alpha.2 只发布到 npm，VS Code 扩展仍是 0.8.5，`@teacss/engine` 仍是 0.8.5-alpha.4。没有需要迁移的改动，主要是 Vite 构建提速。
+唯一可见的变化：`css.transformer` 与 `build.cssMinify` 都是 lightningcss、生成的样式表里没有 `@import` 时，
+`@teacss/vite` 不再先跑 Vite 的 `preprocessCSS`，产物因此少一条重复的 `-webkit-text-decoration:inherit;`，渲染结果不变。
+依赖构建产物逐字节哈希的检查需要更新基线。
