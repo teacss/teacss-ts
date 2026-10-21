@@ -16,7 +16,7 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import type { Minify, RsbuildPlugin } from "@rsbuild/core";
 import type { TeacssGenerator, UserConfig } from "@teacss/core";
-import { DEFAULT_SOURCE_IGNORE, generateSources, readSourceFile } from "@teacss/runtime/source-generation";
+import { DEFAULT_SOURCE_IGNORE, deferSourceReads, generateSources, readSourceFile, type SourceContent } from "@teacss/runtime/source-generation";
 import type { Targets } from "lightningcss";
 import { BundledFontsPlugin } from "./fonts";
 
@@ -91,11 +91,11 @@ export interface TeacssPluginOptions extends TeacssGenerateOptions {
   apply?: boolean | { test?: RegExp };
 }
 
-/** Read every matched file; tolerate a file deleted between globbing and reading. */
-async function readContent(cwd: string, globs: string[], ignore: string[]): Promise<{ files: string[]; sources: Promise<string>[] }> {
+/** Read every matched file; tolerate a file deleted between globbing and reading. Under the Rust facade the engine reads them itself. */
+async function readContent(generator: TeacssGenerator, cwd: string, globs: string[], ignore: string[]): Promise<{ files: string[]; sources: SourceContent[] }> {
   const { scanSourceFiles } = await import("@teacss/config/internal/source-scan");
   const files = await scanSourceFiles(globs, { cwd, expandDirectories: true, ignore });
-  const sources = files.map(readSourceFile);
+  const sources = deferSourceReads(generator, files);
   return { files, sources };
 }
 
@@ -117,7 +117,7 @@ async function generateWithGenerator(options: TeacssGenerateOptions, generator: 
   const configuredGlobs = generator.config.content?.filesystem;
   const globs = configuredGlobs ?? defaultFilesystemGlobs;
   const ignore = options.ignore ?? (configuredGlobs === undefined ? DEFAULT_SOURCE_IGNORE : []);
-  const { files, sources } = contents ? { files: [], sources: contents } : await readContent(scanRoot, globs, ignore);
+  const { files, sources } = contents ? { files: [], sources: contents } : await readContent(generator, scanRoot, globs, ignore);
 
   const result = await generateSources(generator, files, sources);
   return { css: result.getLayers() || "", utilities: result.matched.size, files };

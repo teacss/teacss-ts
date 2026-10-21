@@ -9,7 +9,7 @@ import type { UserConfig, UserConfigDefaults } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
 import { applyTransformerPipeline, createContext, defaultFilesystemGlobs } from "@teacss/runtime";
 import { type BundledAsset, bundledAssetName, rewriteBundledAssets } from "@teacss/runtime/internal/bundled-assets";
-import { DEFAULT_SOURCE_IGNORE, generateSources, readSourceFile } from "@teacss/runtime/source-generation";
+import { DEFAULT_SOURCE_IGNORE, deferSourceReads, generateSources } from "@teacss/runtime/source-generation";
 import type { BuildConfig, BuildOutput, BunPlugin } from "bun";
 import { buildConfigForWatch } from "./watch-runtime";
 
@@ -123,7 +123,7 @@ export function pluginTeacss(configOrPath?: UserConfig<object> | string, default
           const config = await ctx.getConfig();
           const { globs, ignore } = sourceScan(config.content?.filesystem);
           const files = await scanSourceFiles(globs, { cwd: scanRoot(), ignore, expandDirectories: true });
-          const sources = files.map(readSourceFile);
+          const sources = deferSourceReads(ctx.generator, files);
           const { css } = await generateSources(ctx.generator, files, sources, { minify: false });
           return { contents: await externalizeFonts(css), loader: "css" as const };
         }),
