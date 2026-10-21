@@ -88,7 +88,7 @@ teacss-ts 的 Vite 构建不再随文件数增长；`@teacss/vite` 不再对成�
     20000 × 300 构建中位数降到 2 100 ms 以内；输出 sha256 不变。
   - Verify：§2 全部，另加 `bun test packages-engine/core`。
 
-- [ ] T3 runtime + vite：内联字体不靠解析整张表
+- [x] T3 runtime + vite：内联字体不靠解析整张表
   - Depends on：T1（同一处 `buildEnd`，避免冲突）
   - 改动：`packages-engine/runtime/src/internal/bundled-assets.ts` 与
     `packages-integrations/vite/src/index.ts`。生成器写入字体数据 URL 的地方记录摘要与字节；
@@ -123,3 +123,4 @@ teacss-ts 的 Vite 构建不再随文件数增长；`@teacss/vite` 不再对成�
 | --- | --- | --- | --- |
 | T1 | 2026-10-21 | 20000 × 300：ts `buildEnd` 1 610 → 1 497、`build()` 3 723 → 3 631；rs `buildEnd` 1 197 → 1 059、`build()` 1 396 → 1 263。`transform` 不变（ts 1 924 → 1 941）。少约 110–140 ms，低于估计的 200 ms。哈希与 §1 全部相同。 | [#890](https://github.com/teacss/teacss-ts/pull/890)；钩子计时为 `vite build()` 内 3 次中位数；`bench run` 10 样本墙钟本轮整体偏高（`vite-baseline` 258 → 288），只作哈希核对 |
 | T2 | 2026-10-21 | 选做法 2 的变体：抽取只读 `extractors`，`applyExtractorsCurrent` 改走非强制路径，生成时照旧强制比对，可变模式不动（做法 1 会给调用方持有的规则数组套代理，做法 3 需要拦截普通对象写入）。ts `transform` 1000 × 300：1 935 → 18；`build()` 1000 × 300：2 257 → 283，20000 × 300：3 631 → 1 814。`bench run` 墙钟 ts 20000 × 300：4 359 → 2 321（含启动，基线本轮 291）。哈希全部相同。 | [#891](https://github.com/teacss/teacss-ts/pull/891)；计数测试 600 → <10 次深比对；`setConfig` getter 与原地改规则用例改前改后都通过 |
+| T3 | 2026-10-21 | `collectBundledAssets` 改为扫描 `url(` 记号（跳过注释与字符串），与 css-tree 结果逐项相同；1 MB 表约 7 ms，所以 `buildEnd` 与 `generateBundle` 各扫一次即可，没有再共用结果。20000 × 300：ts `buildEnd` 1 537 → 1 452、`generateBundle` 113 → 15、`build()` 1 814 → 1 561；rs `buildEnd` 1 138 → 1 006、`build()` 1 383 → 1 110。`bench run` 墙钟 ts 20000 × 300：2 321 → 2 147（基线本轮 285）。哈希全部相同。 | [#892](https://github.com/teacss/teacss-ts/pull/892)；无用的 `context` 参数删除，css-tree 移到 runtime 的 devDependencies |

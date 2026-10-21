@@ -207,12 +207,12 @@
         "@jridgewell/remapping": "catalog:",
         "@teacss/config": "workspace:*",
         "@teacss/core": "workspace:*",
-        "css-tree": "catalog:",
         "magic-string": "catalog:",
         "unplugin-utils": "catalog:",
       },
       "devDependencies": {
         "@jridgewell/trace-mapping": "^0.3.31",
+        "css-tree": "catalog:",
       },
     },
     "packages-integrations/astro": {
