@@ -50,3 +50,8 @@ lightningcss `transform`，同一输入各跑 6 次，丢掉第 1 次，取其�
 - 插件：`packages-integrations/vite/src/index.ts` 的 `finalizeBuildCss`，先 `preprocessCSS`，再
   `transform({ ...config.css.lightningcss, minify: true, targets: convertCssTarget(config.build.cssTarget) })`。
 - Tailwind：`@tailwindcss/node` 4.3.3 的 `optimize`，即上表第三行的参数。
+
+## 后续
+
+小改动一条已实施（2026-10-21）：没有 `@import` 时跳过 `preprocessCSS`。输出只少了一条重复的前缀声明，
+20000 × 300 的 `build()` 再省约 400 ms。结果见[计划 §5](../plans/vite-build-pipeline.md#5-后续去掉-preprocesscss2026-10-21所有者要求)。
