@@ -296,7 +296,8 @@ it("matches generated shortcut, condition, and arbitrary-color semantics", async
 });
 
 it("matches generated color metadata across the complete standard autocomplete corpus", async () => {
-  const generator = await createGenerator({ presets: [presetStandard()] });
+  // Autocomplete reads TypeScript-only config such as rulesStaticMap.
+  const generator = await createGenerator({ presets: [presetStandard()] }, { engine: "ts" });
   const utilities = await createAutocomplete(generator).enumerate();
   const mismatches: Array<{ actual?: string; expected?: string; utility: string }> = [];
 

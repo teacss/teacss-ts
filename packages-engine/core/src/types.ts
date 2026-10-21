@@ -762,7 +762,7 @@ export interface UserOnlyOptions<Theme extends object = object> {
    */
   virtualModulePrefix?: string;
 
-  /** Engine selection for `createGenerator`: `"auto"` tries `@teacss/engine` and falls back, `"rust"` requires it, `"ts"` (default) never loads it. Overridden by `TEACSS_ENGINE`. @internal */
+  /** Engine selection for `createGenerator`: `"auto"` tries `@teacss/engine` and falls back, `"rust"` requires it, `"ts"` (default) never loads it. `TEACSS_ENGINE` overrides `"auto"`, `"rust"` and an unset option, never an explicit `"ts"`. @internal */
   engine?: EngineMode;
 }
 

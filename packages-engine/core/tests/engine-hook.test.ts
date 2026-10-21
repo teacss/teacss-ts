@@ -151,36 +151,43 @@ it("TEACSS_ENGINE_STRICT=1 with rust turns an unsupported config into an error",
   await expect(createGenerator({ rules: [] })).rejects.toThrow("[teacss] engine: unsupported configuration for the Rust engine (rules at rules)");
 });
 
-function mockPreflightsUnsupported() {
+function mockPreflightsUnsupported(calls: unknown[] = []) {
   mock.module("@teacss/engine/facade", () => ({
     selectEngineRequest: () => ({ engine: "rust" }),
-    createGenerator: async (config: any) => (config.preflights ? { ok: false, reason: "preflights", path: "preflights" } : { ok: true, generator: { fake: true } }),
+    createGenerator: async (config: any) => {
+      calls.push(config);
+      return config.preflights ? { ok: false, reason: "preflights", path: "preflights" } : { ok: true, generator: { fake: true } };
+    },
   }));
 }
 const withPreflights = { preflights: [{ getCSS: () => ".x{color:red}" }] };
 const fallbacksFor = (reason: string): number => (globalThis as any)[Symbol.for("@teacss/engine/stats")]?.fallbacks[reason] ?? 0;
 
-it("counts an explicit engine:ts fallback silently when only TEACSS_ENGINE moved it to rust", async () => {
+it("keeps an explicit engine:ts on TypeScript under TEACSS_ENGINE=rust without calling the facade", async () => {
   process.env.TEACSS_ENGINE = "rust";
   process.env.TEACSS_ENGINE_STRICT = "1";
-  delete process.env.TEACSS_ENGINE_DEBUG;
-  mockPreflightsUnsupported();
+  const calls: unknown[] = [];
+  mockPreflightsUnsupported(calls);
   const warn = spyOn(consola, "warn").mockImplementation(ignoreLog);
-  const info = spyOn(consola, "info").mockImplementation(ignoreLog);
   const { createGenerator } = await freshCore();
   const before = fallbacksFor("preflights");
-  const generator = await createGenerator(withPreflights, { engine: "ts" });
-  expect((generator as any).fake).toBeUndefined();
-  expect((await generator.generate([], { preflights: true })).css).toContain(".x{color:red}");
-  expect(fallbacksFor("preflights")).toBe(before + 1);
-  expect([...warn.mock.calls, ...info.mock.calls]).toEqual([]);
+  for (const generator of [await createGenerator(withPreflights, { engine: "ts" }), await createGenerator({ ...withPreflights, engine: "ts" })]) {
+    expect((generator as any).fake).toBeUndefined();
+    expect((await generator.generate([], { preflights: true })).css).toContain(".x{color:red}");
+  }
+  expect(calls).toEqual([]);
+  expect(fallbacksFor("preflights")).toBe(before);
+  expect(warn.mock.calls).toEqual([]);
 });
 
-it("still warns when an engine:auto config falls back under TEACSS_ENGINE=rust", async () => {
+it("still sends unset and engine:auto configs to the facade under TEACSS_ENGINE=rust", async () => {
   process.env.TEACSS_ENGINE = "rust";
-  mockPreflightsUnsupported();
+  const calls: unknown[] = [];
+  mockPreflightsUnsupported(calls);
   const warn = spyOn(consola, "warn").mockImplementation(ignoreLog);
   const { createGenerator } = await freshCore();
+  expect(await createGenerator({})).toEqual({ fake: true } as any);
   await createGenerator(withPreflights, { engine: "auto" });
+  expect(calls.length).toBe(2);
   expect(warn.mock.calls).toEqual([["[teacss] engine: falling back to the TypeScript engine (preflights at preflights)"]]);
 });
