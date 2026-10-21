@@ -6,10 +6,11 @@ import { join } from "node:path";
 import { parseReleaseArguments, releaseWorkspace } from "./release.mjs";
 
 const commit = "a".repeat(40);
-const version = "0.6.2";
+const defaultVersion = "0.6.2";
+const version = defaultVersion;
 const environment = { PATH: "/test/bin", VSCE_PAT: "test-only" };
 
-function fixture() {
+function fixture(version = defaultVersion) {
   const root = mkdtempSync(join(tmpdir(), "teacss-release-test-"));
   const events = [];
   const manifests = [
@@ -146,6 +147,23 @@ describe("workspace release", () => {
       expect(browserCheck).toBeGreaterThan(f.events.findIndex((event) => event.args?.join(" ") === "run verify"));
       expect(browserCheck).toBeLessThan(f.events.findIndex((event) => event.args?.[0] === "pm"));
       expect(f.events.filter((event) => event.type === "command").every((event) => event.options.env.VSCE_PAT === undefined)).toBe(true);
+    } finally {
+      f.cleanup();
+    }
+  });
+
+  it("publishes a prerelease to npm only, because the Marketplace rejects prerelease versions", async () => {
+    const f = fixture("0.7.0-alpha.1");
+    const logged = [];
+    try {
+      const recordPath = await releaseWorkspace({ ...f.options, log: (line) => logged.push(line) });
+      const record = JSON.parse(readFileSync(recordPath, "utf8"));
+      expect(record).toMatchObject({ version: "0.7.0-alpha.1", tag: "latest", vscode: null });
+      expect(f.events.some((event) => event.args?.includes("package"))).toBe(false);
+      const sent = uploads(f.events);
+      expect(sent.map((event) => event.type)).toEqual(["command", "command"]);
+      expect(sent[0].args[1]).toEqual(join(recordPath, "..", record.packages[0].file));
+      expect(logged).toContain("[release] Skipped the VS Code Marketplace: it does not accept the prerelease version 0.7.0-alpha.1");
     } finally {
       f.cleanup();
     }

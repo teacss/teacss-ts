@@ -194,3 +194,12 @@ export default defineConfig({ integrations: [pluginTeacss()] });
 ## 从 0.8.2 升级到 0.8.4
 
 0.8.4 没有需要迁移的改动，只更新版本号。0.8.3 没有发布。
+
+## 从 0.8.5 升级到 0.9.0-alpha.1
+
+0.9.0-alpha.1 只发布到 npm，VS Code 扩展仍是 0.8.5。需要注意的变化只有一处：
+
+- 显式写了 `engine: "ts"` 的配置不再被环境变量 `TEACSS_ENGINE=rust` 或 `auto` 改走 Rust 引擎；
+  `TEACSS_ENGINE=ts` 仍然强制所有生成器使用 TypeScript 引擎。没写 `engine` 或写 `"auto"` 的配置行为不变。
+
+其余是与 `@teacss/engine` 0.8.5-alpha.4 的兼容修复（例如 Inspector 在 Rust 引擎下读取配置摘要），不需要改代码。
