@@ -15,4 +15,7 @@
 - [0.6.1 / 0.6.2 TeaCSS 实施与验收](v0.6.2-implementation.md)：根级配色、统一距离缩放、集成迁移及三引擎验收记录。
 - [0.6.3 TeaCSS 实施与验收](v0.6.3-implementation.md)：独立阴影焦点与浮层内容、排版合并、Official / Standard 边界修复及发布检查。
 
+- [Vite 构建里样式表的压缩与预处理开销](vite-build-css-minify.md)：lightningcss 压缩只要约 22 ms、`targets` 不是原因，
+  耗时在压缩前的 `preprocessCSS`（约 0.4 s），以及去掉这次预处理的两条路。
+
 - [Storybook 页内学习实施与验收](storybook-learning-implementation.md)：541 个叶子、752 个场景、三引擎开发 / 静态检查、消费代码与性能取舍。
