@@ -1,17 +1,17 @@
 # Implementation specs
 
 The 0.6.3 specifications below are implemented and verified in TeaCSS.
-TeaCSS 0.8.4 is published to npm and the VS Code Marketplace from `a0d9783f`; 0.8.3 was skipped. The
+TeaCSS 0.8.5 is published to npm and the VS Code Marketplace from `786b4d40`; 0.8.3 was skipped. The
 [0.6.3 to 0.6.7 migration](../guides/upgrading-to-0-6.md#从-063-升级到-067)
 covers the appearance attribute rename and ink/gray role defaults. Current usage belongs in the
 [v0 contract](../proposals/v00-teacss.md).
 
-## 0.8.5 — implemented; publication pending
+## 0.8.5 — released
 
 | Spec | Status |
 | --- | --- |
-| [Standard design follow-through](standard-design-follow-through.md) | Done 2026-10-19; design gaps, docs and Skill synchronized. Three-browser dev/static acceptance and full verification: [evidence](../plans/standard-design-follow-through-evidence.json). Not published. |
-| [Geist alignment](geist-alignment.md) | Done 2026-10-19: radius, surface style, materials, 54 typography roles, bundled Geist fonts across six hosts, button variants, motion and `site-cross`. Three-browser and Storybook dev/static acceptance: [evidence](../plans/geist-alignment-evidence.json). External release remains separate in the [plan](../plans/geist-alignment.md). |
+| [Standard design follow-through](standard-design-follow-through.md) | Done 2026-10-19; design gaps, docs and Skill synchronized. Three-browser dev/static acceptance and full verification: [evidence](../plans/standard-design-follow-through-evidence.json). Published in 0.8.5. |
+| [Geist alignment](geist-alignment.md) | Done 2026-10-19: radius, surface style, materials, 54 typography roles, bundled Geist fonts across six hosts, button variants, motion and `site-cross`. Three-browser and Storybook dev/static acceptance: [evidence](../plans/geist-alignment-evidence.json). Published in 0.8.5 ([plan](../plans/geist-alignment.md)). |
 
 ## 0.8.2 — released
 

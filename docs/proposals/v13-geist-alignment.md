@@ -15,7 +15,8 @@ priority: P1
   `prose` 改名 `article`；根属性 `data-css-surface`；删除三个用途类；控件保留小屏 16px。规格转为 accepted。
 - Answers（续）：Q6 不提供关闭自带字体的开关，项目自行覆盖字体变量。七个问题全部答复。
 - Implemented：2026-10-19 按规格完成并推送到 master，版本号已升为 0.8.5，见[实施计划](../plans/geist-alignment.md)。
-- Next：发布 0.8.5，之后通知 billgo-skills（版本号）与 teasim-astro（迁移）。
+- Released：0.8.5 于 2026-10-19 从 `786b4d40` 发布到 npm 与 Marketplace。
+- Next：通知 billgo-skills（版本号）与 teasim-astro（迁移）。
 - Known limits：`url()` 交付方案与 `slashed-zero`、`tabular-nums` 的实测结论见规格 §5 与[字体证据](../plans/geist-font-evidence.md)。
 
 ## Problem

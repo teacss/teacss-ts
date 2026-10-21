@@ -1,10 +1,9 @@
 # TeaCSS v0 Current State
 
 This contract describes the verified repository implementation, pre-1.0.
-Published packages are **0.8.4**, including the v07–v12 changes below, from
-`a0d9783f` to npm and the VS Code Marketplace on 2026-10-15. 0.8.3 was skipped.
-The repository includes the 0.8.5 Geist alignment described below; package
-publication is a separate release step. Migration guidance is in the [0.8 upgrade guide](../guides/upgrading-to-0-8.md).
+Published packages are **0.8.5**, including the v07–v13 changes below, from
+`786b4d40` to npm and the VS Code Marketplace on 2026-10-19. 0.8.3 was skipped.
+Migration guidance is in the [0.8 upgrade guide](../guides/upgrading-to-0-8.md).
 
 TeaCSS generates CSS from a CSS entry and source tokens. `cn` and `recipe`
 compose class strings at runtime. This document records system boundaries and

@@ -9,7 +9,7 @@ target-version: 0.8.5
 
 来源：[提案 v13](../proposals/v13-geist-alignment.md)，所有者 2026-10-19 定案。编写时基线 `43ff9b35`（0.8.4 之后）。
 2026-10-19 所有者答复 §10 的 Q0–Q6（经 billgo-skills 会话转述），本规格转为 accepted。字体度量与六宿主交付已完成独立实测，
-结果见 §5 与[字体证据](../plans/geist-font-evidence.md)。实现与验收已完成，见[实施计划](../plans/geist-alignment.md)及[最终证据](../plans/geist-alignment-evidence.json)；0.8.5 外部发布另行执行。
+结果见 §5 与[字体证据](../plans/geist-font-evidence.md)。实现与验收已完成，见[实施计划](../plans/geist-alignment.md)及[最终证据](../plans/geist-alignment-evidence.json)；0.8.5 已从 `786b4d40` 发布到 npm 与 Marketplace。
 
 ## 0. 基线（2026-10-19 实测）
 
