@@ -8,13 +8,14 @@ import { mergeRsbuildConfig, type RsbuildConfig } from "@rsbuild/core";
 import { presetOfficial } from "@teacss/preset-official";
 import { presetStandard } from "@teacss/preset-standard";
 import { consola } from "consola";
+import * as lightningcss from "lightningcss";
 import { generate, generateEntryCss, optimize, pluginTeacss, resolveMinify, transformCss } from "./plugin";
 
 const CONFIG = { config: { presets: [presetStandard()] } };
 const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
 
 /** Capture the single `api.transform` handler so it can be invoked directly. */
-function harness(plugin: ReturnType<typeof pluginTeacss>, addDependency: (file: string) => void = () => {}, addMissingDependency: (file: string) => void = () => {}, addContextDependency: (directory: string) => void = () => {}) {
+function harness(plugin: ReturnType<typeof pluginTeacss>, addDependency: (file: string) => void = () => {}, addMissingDependency: (file: string) => void = () => {}, addContextDependency: (directory: string) => void = () => {}, environmentConfig: Record<string, unknown> = { mode: "development", output: {} }) {
   let handler!: (d: { code: string; resourcePath: string; environment: any; addDependency: (file: string) => void; addMissingDependency: (file: string) => void; addContextDependency: (directory: string) => void }) => Promise<string | { code: string }>;
   let transformTest: RegExp | RegExp[] | undefined;
   let beforeCompile: ((context: { environment: { name: string } }) => void | Promise<void>) | undefined;
@@ -40,7 +41,7 @@ function harness(plugin: ReturnType<typeof pluginTeacss>, addDependency: (file: 
   };
   const run = (code: string, resourcePath: string, environmentName = "web") => {
     if (!matchesTransform(resourcePath)) return Promise.resolve(code);
-    return handler({ code, resourcePath, environment: { name: environmentName, config: { mode: "development", output: {} } }, addDependency, addMissingDependency, addContextDependency });
+    return handler({ code, resourcePath, environment: { name: environmentName, config: environmentConfig }, addDependency, addMissingDependency, addContextDependency });
   };
   run.beforeCompile = async (environmentName = "web") => {
     await beforeCompile?.({ environment: { name: environmentName } });
@@ -1033,6 +1034,41 @@ describe("@teacss/rsbuild direction preservation", () => {
 
     expect(config?.tools?.lightningcssLoader).toEqual({ exclude: { dirSelector: true, vendorPrefixes: true } });
     expect(configure?.({ tools: { lightningcssLoader: false } }, { mergeRsbuildConfig }).tools?.lightningcssLoader).toEqual(false);
+  });
+});
+
+describe("@teacss/rsbuild production optimize", () => {
+  const entry = "@teacss;";
+  const plugin = (options: Parameters<typeof pluginTeacss>[0] = {}) => pluginTeacss({ config: { presets: [presetStandard({ preflight: "on-demand" })] }, contents: ['<div class="p:4" />'], ...options });
+  const production = (config: Record<string, unknown> = {}) => ({ mode: "production", output: {}, ...config });
+
+  it("leaves a default production build to Rspack's lightningcss loader and minimizer", async () => {
+    const transform = spyOn(lightningcss, "transform");
+    try {
+      const native = text(await harness(plugin(), undefined, undefined, undefined, production())(entry, "/app/index.css"));
+      const dev = text(await harness(plugin())(entry, "/app/index.css"));
+      expect(transform).not.toHaveBeenCalled();
+      expect(native).toBe(dev);
+      expect(native).toContain(".p\\:4");
+    } finally {
+      transform.mockRestore();
+    }
+  });
+
+  it.each([
+    ["the native loader is off", {}, production({ tools: { lightningcssLoader: false } })],
+    ["minify is off", {}, production({ output: { minify: false } })],
+    ["optimize is set", { optimize: true }, production()],
+    ["targets are set", { targets: { chrome: 90 << 16 } }, production()],
+  ])("still runs its own pass when %s", async (_case, options, config) => {
+    const transform = spyOn(lightningcss, "transform");
+    try {
+      const out = text(await harness(plugin(options), undefined, undefined, undefined, config)(entry, "/app/index.css"));
+      expect(transform).toHaveBeenCalledTimes(1);
+      expect(out).toContain(".p\\:4");
+    } finally {
+      transform.mockRestore();
+    }
   });
 });
 

@@ -185,6 +185,8 @@ dev 产物 20000 × 300：1 256 582 字节，sha256 前缀 `f331621ed7b8`。teac
 
 | 任务 | 日期 | 结果 | 证据 |
 | --- | --- | --- | --- |
+| T0（Rsbuild） | 2026-10-22 | 进程内 `createRsbuild().build()`，生产模式，`@rsbuild/core` 2.1.13，插件默认与 `optimize: false` 交替各 9 次（1000 × 300 各 5 次），负载 7–10（12 核，系统的 syspolicyd 与 Xprotect 在扫描，无法停）。20000 × 300：rs 默认 391 ms（去掉首次冷启动后 384–428）、`optimize: false` 370（361–397）；ts 807（771–837）、792（771–814）。1000 × 300：rs 87 / 84，ts 120 / 118。两种模式、两种引擎的产物逐字节相同：20000 × 300 为 1 088 883 字节（sha256 `d3046721f45d…`），1000 × 300 为 108 633 字节（`012d7826104d…`）。插件自己的 `optimize()` 在同一张 1 254 291 字节的未优化表上：24 ms（1000 × 300 为 3–4 ms）。`examples/react-rsbuild` 用自己的配置构建，两种模式、两种引擎产物相同（9 686 字节，`8db12d5757b8…`）。原型回答了 §3 T2 的两个问题：`all: var(--x)` 在两种模式下都被 Rspack 的原生 lightningcss 丢掉（插件的保护对最终产物从未起过作用），畸形规则两种模式处理相同。 | scratchpad 的 `rsbuild-build.mjs`、`rsbuild-example.mjs`、`rsbuild-allvar.mjs`，结果 `rsbuild-t0.jsonl` |
+| T2 | 2026-10-22 | 生产模式下，`tools.lightningcssLoader !== false`、会压缩（`resolveMinify`）且没传 `targets` 时，插件不再跑自己的 `optimize()`；显式 `optimize` 照旧。去掉的是 T0 实测的 24 ms 那一遍。改后同样 9 次交替：rs 20000 × 300 默认 361 ms（350–584，负载 12–16）、`optimize: false` 367，两者已是同一条路径；ts 782 / 790。产物与 T0 完全相同（`d3046721f45d…`）。T0 的交替对照（默认 391 对 370）是公平的前后数，跨轮次的绝对值受负载影响。prototype 回答：原生 loader 与 minimizer 都带 `errorRecovery: true`（`@rsbuild/core` 2.1.13 与 2.2.3 的 `getLightningCSSLoaderOptions`），`all: var()` 与畸形规则两种路径结果相同。新增 5 个单元测试：默认生产构建不调用 lightningcss 且输出与 dev 相同；原生 loader 关闭、不压缩、显式 `optimize`、传 `targets` 四种情况仍各调用一次。`verify`、`check:engine-equivalence`（8 个示例）、`check-authored-easing-browser`（16 × 3，每条 21/21）通过。 | 本行所在 PR；`rsbuild-t2.jsonl` |
 
 验收：
 
@@ -192,6 +194,6 @@ dev 产物 20000 × 300：1 256 582 字节，sha256 前缀 `f331621ed7b8`。teac
 | --- | --- |
 | rs 20000 × 300 的 Vite `build()` 进程内 | C1 落地后 ≤ 230 ms（现 296）。本仓库的 T1–T3 对该语料的 Vite 构建没有影响 |
 | 任何含字面量 Bézier 的项目，守卫一次 | ≤ 6 ms（现 44 ms，1.17 MB） |
-| rs 20000 × 300 的 Rsbuild 生产构建 | T0 基线减去 `optimize()` 实测与抽取差；T0 之后写定数字 |
+| rs 20000 × 300 的 Rsbuild 生产构建 | T2 后 ≤ 370 ms（T0：默认 391，`optimize: false` 370，`optimize()` 本身 24）；T3 再减抽取差 |
 | rs 20000 × 300 的 Bun 构建 | T0 基线减去抽取差；T0 之后写定数字 |
 | 所有输出 | 逐字节不变；T2 的例外须批准并记录 |
