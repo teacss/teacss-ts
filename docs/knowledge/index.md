@@ -19,5 +19,7 @@
   耗时在压缩前的 `preprocessCSS`（约 0.4 s），以及去掉这次预处理的两条路。
 - [Rust 引擎下集成层的耗时分布](rust-engine-integration-costs.md)：facade 的 `extendedInfo` 占 78 ms 里的 68 ms（交给 teacss-rs），
   每实例约 80 ms 的冷编译，T1–T3 三处修复的实测，排除的方向，以及两个测量陷阱。
+- [PostCSS 插件比 Vite 插件慢在哪里](postcss-plugin-cost.md)：逐文件完整 `generate` 多花约 176 ms（rs），
+  `materializeFonts` 逐条声明扫描约 27 ms，按实测收益排序的候选修复与排除的方向。
 
 - [Storybook 页内学习实施与验收](storybook-learning-implementation.md)：541 个叶子、752 个场景、三引擎开发 / 静态检查、消费代码与性能取舍。
