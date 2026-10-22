@@ -80,3 +80,59 @@ T1–T3 对语料的 Vite 构建时间没有影响；Vite 剩下的大头是第 
   `TEACSS_ENGINE_STRICT=1` 让回退直接失败。
 - **zsh 不会把 `$var` 按空格拆成多个参数。** 在 zsh 里写 `cmd $ARGS`，`ARGS="--a --b"` 只会作为一个参数传进去，
   和 bash 不同。脚本循环里拼参数时用数组，或者 `${=ARGS}`，否则测的可能不是你以为的那组选项。
+
+## Vite 构建里的多个生成器（2026-10-22）
+
+问题：[PostCSS 插件诊断](postcss-plugin-cost.md) 记下 Vite 插件每次 Rust 构建 `rust=3`，而 `packages-engine/runtime/src/context.ts:211`
+只有一处 `createGenerator`。如果多出的 `Engine` 会 `generate`，每个要多付约 80 ms 冷编译。本节只诊断，没有改产品代码。
+
+测量方法：本仓库 master `fa8d6cf5` 的构建产物，`@teacss/engine` 0.9.0-alpha.3，Node 24.14.1，Vite 8.3.4，12 核 M2 Max。
+临时改了本工作树 `node_modules` 里 facade 的 `dist/facade/generator.js`，让两处 `new Engine()`（`:660` `prepareConfig`、
+`:773` `createGenerator`）经过探针：记录构造栈、构造加 `loadProject` 耗时、每次 `generate` 的耗时与所在钩子、`updateModule`
+次数、是否 `dispose`。测完已还原。语料同上（种子 20261021，1000 × 300 与 20000 × 300），`pluginTeacss(undefined, { engine })`，
+每格 3 轮，ts 与 rust 交替，另分「`mkdtemp` 原路径」和「`realpath` 后的路径」两种根目录。
+机器上同时有别的会话在跑 Rust 编译和 Bun 测试，`uptime` 负载从 19 涨到 267（12 核），构建墙钟和 `generate` 绝对值不可信，
+下面只用实例数量、调用次数和量级。两种引擎、两种根目录的 CSS 各格逐字节一致（1 000 × 300 为 103 444 字节，
+20 000 × 300 为 1 083 694 字节）。
+
+**结论：每次 Vite 构建只建 2 个 `Engine`，没有第 3 个；多出的那个从不 `generate`，不付冷编译。**
+本仓库插件 12 次 Rust 构建、npm 上 0.9.0-alpha.3 的 `@teacss/vite` 8 次、原样的 `hook-timing` 脚本单次构建，
+`TEACSS_ENGINE_STATS` 的每构建增量都是 `rust=2`。引擎统计挂在 `globalThis` 上、按进程累计，
+PostCSS 那次测量把 Vite 插件与 PostCSS 插件放在同一进程交替构建，`2 + 1 = 3` 能解释那个数字（推断，没有复现原脚本）。
+
+| 实例 | 创建位置 | 何时创建 | 构造 + `loadProject` | `generate` | 去向 |
+| --- | --- | --- | --- | --- | --- |
+| #0 | `context.ts:211` `createGenerator({}, defaults)`，facade `generator.js:773` | `pluginTeacss()` 调用时，配置还没加载 | 中位 0.2 ms，范围 0.2–4.5 ms（12 次） | 0 次，`updateModule` 0 次 | 第一次 `commitConfig`（`context.ts:394`）时 `dispose` |
+| #1 | `context.ts:517` `generator.prepareConfig(result.config)`，facade `generator.js:660` | 第一次未被取代的 `runReload`，在 `configResolved` 的 `updateRoot`（`vite/src/index.ts:685`）里 | 1 000：中位 4 ms；20 000：3.8–99.8 ms（负载噪声） | 每次构建 1 次，在 `buildEnd` | 构建用的就是它 |
+
+TS 引擎下同样是两个生成器：`context.ts:211` 的空配置 TS 生成器和 `prepareConfig` 的候选，统计计 `ts=1`，因为 TS 的
+`prepareConfig` 不经过 `createGenerator`。单独在新进程里计时 `createGenerator({}, { engine })`（5 轮交替）：
+
+| 引擎 | 首次（含 facade 与原生包加载） | 之后 | 空集合 `generate` |
+| --- | --- | --- | --- |
+| ts | 0.95–18 ms | 0.04–0.08 ms | 0.55–1.3 ms |
+| rust | 9.1–37 ms | 0.17–1.0 ms | 0.79–2.2 ms |
+
+首次的大头是 facade 与原生绑定的导入，不是 `Engine` 本身；去掉 #0 时这笔导入会移到 #1 上，不会消失。
+
+### 候选修复（按实测收益排序，都没有实现）
+
+| 排名 | 修复 | 预期收益 |
+| --- | --- | --- |
+| 1 | `createContext` 不在 `context.ts:211` 先用空配置建生成器，第一次 `runReload` 直接用加载到的配置 `createGenerator`，之后的重载才走 `prepareConfig`/`commitConfig` | 每次构建少一个 `Engine`：热态约 0.2 ms，冷态最多约 4.5 ms；不省 `generate`。统计变成 `rust=1`，与 PostCSS 插件一致。改动跨 `getConfig`、`ready` 等读 `generator` 的入口，需要先过 architect |
+| 2 | `updateRoot` 比较前把根目录做 `realpath`（或 Vite 侧传入规范化后的根） | 根目录经过符号链接时（macOS 的 `/var` → `/private/var`），`process.cwd()` 与 `config.root` 字面不同，会多排一次重载。被取代的那次在 `prepareConfig` 之前就退出，不建 `Engine`，只多一次 `loadConfig`。没有单独测，推测不到 1 ms |
+
+两条都远小于本页第 1 条结论里 facade `extendedInfo` 的 68 ms；Vite 构建这条线上不值得为它们单开任务，适合在顺手改
+`createContext` 时一并处理。
+
+### 排除的来源
+
+| 怀疑对象 | 结论与证据 |
+| --- | --- |
+| 指令转换器（`createLazyDirectivesTransformer`） | 不建 Rust 生成器。`directives/src/apply-preflights.ts:41` 的 `createGenerator` 固定 `{ engine: "ts" }`，且语料没有触发它；Rust 下指令走引擎实例的 `transformStylesheet` |
+| inspector、`teacss:api` 插件 | `packages-integrations/vite/src` 里没有别的 `createGenerator` 或 `createContext`；探针的构造栈只出现上表两处 |
+| `setConfig` 重放 | facade 的 `setConfig` 走 `prepareConfig`，探针会记到；构建期间没有出现第三次 `prepareConfig` |
+| `runReload` 的不稳定重试（`continue` 再 `prepareConfig`） | 构建里 `configResolved` 等 `updateRoot` 完成后才开始 `transform`，暂存期间模块快照不变，没有触发 |
+| 根目录不一致导致的第二次重载建 `Engine` | 两种根目录都是 2 个实例。第一次重载在 `await _generator` 和 `loadConfig` 之后检查版本，此时已被 `updateRoot` 取代 |
+
+探针与脚本在会话草稿目录，未入库：`engine-probe.mjs`（Vite 构建内逐实例计时）与 `initial-generator.mjs`（空配置生成器计时）。
