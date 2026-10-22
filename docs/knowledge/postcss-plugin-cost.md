@@ -88,3 +88,10 @@ Vite 的 PostCSS 外壳 15 ms，压缩多约 7 ms，合计约 264 ms，与总差
 
 - 同一进程里 Vite 插件每次 Rust 构建的引擎统计是 `rust=3`，PostCSS 插件是 `rust=1`。`packages-engine/runtime/src/context.ts:211`
   只有一处 `createGenerator`，另外两次的来源没有查。Vite rs 构建只要约 300 ms，是否多付冷编译没有测，不在本次范围内。
+
+## 后续（2026-10-22）
+
+已实施前两项修复：逐文件扫描改为只抽取 token（`generator.applyExtractors`，保留逐文件签名缓存），
+字体重写只处理带 `;teacss=v1-` 标记的声明。同一 harness 交替 5 次、两轮，产物哈希不变（`2d2760d1d831…`）。
+较安静的第二轮：rs 516 → 327 ms，ts 1 013 → 809 ms；第一轮负载 17–30，rs 825 → 390 ms、ts 1 386 → 888 ms。
+rs 下 PostCSS 构建（327 ms）已与 Vite 插件（333 ms）持平。

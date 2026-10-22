@@ -139,6 +139,7 @@ async function materializeFonts(root: Root, result: Result, cwd: string): Promis
   const outputFile = resolve(cwd, result.opts.to);
   const declarations: Promise<void>[] = [];
   root.walkDecls((declaration) => {
+    if (!declaration.value.includes(";teacss=v1-")) return;
     declarations.push(
       writeBundledAssets(declaration.value, outputFile).then((value) => {
         declaration.value = value;
@@ -419,7 +420,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
       plainContent.map(async (c, idx) => {
         if (typeof c === "function") c = await c();
         if (typeof c === "string") c = { code: c };
-        return (await generator.generate(c.code, { id: c.id ?? `__plain_content_${idx}__`, preflights: false, safelist: false })).matched;
+        return generator.applyExtractors(c.code, c.id ?? `__plain_content_${idx}__`, new Set<string>());
       }),
     );
     for (const matched of inlineMatches) {
@@ -438,13 +439,8 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
       }
       if (source === null) return;
 
-      const { matched } = await generator.generate(source.content, {
-        id: file,
-        preflights: false,
-        safelist: false,
-      });
-
-      fileClassMap.set(file, matched);
+      // Only the tokens are needed here; the single generate below drops the ones that match nothing.
+      fileClassMap.set(file, await generator.applyExtractors(source.content, file, new Set<string>()));
       fileMap.set(file, source.signature);
     };
 
