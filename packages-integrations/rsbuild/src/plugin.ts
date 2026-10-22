@@ -73,7 +73,9 @@ export interface TeacssPluginOptions extends TeacssGenerateOptions {
   /**
    * Optimize the output with lightningcss (minify + vendor prefixing).
    * `true`/`false` toggles it; `{ minify }` overrides just minification.
-   * @default optimize in production, skip in development.
+   * @default in production, only when Rspack's own lightningcss loader or CSS
+   * minifier is off or `targets` is set (otherwise they optimize this output);
+   * skip in development.
    */
   optimize?: boolean | { minify?: boolean };
   /** lightningcss targets override. @default derived from the environment's browserslist. */
@@ -333,8 +335,9 @@ export async function transformCss(code: string, options: TeacssGenerateOptions 
  * utilities, optimized with lightningcss, and inline `@apply` in any `.css`.
  * PostCSS-free.
  *
- * - Optimizes (minify + prefix) in production, skips it in development for fast
- *   rebuilds — overridable via `optimize`.
+ * - Leaves production optimization (minify + prefix) to Rspack's lightningcss
+ *   loader and minimizer; runs its own pass only when those are off or
+ *   `optimize`/`targets` asks for it. Development emits the raw layers.
  * - Registers scanned files as build dependencies, so editing content re-runs
  *   generation in watch/dev mode.
  * - `@apply` (+ `@screen`/`theme()`/`icon()`) is inlined in every `.css`
@@ -568,10 +571,11 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
 
         const isProd = (environment.config.mode ?? process.env.NODE_ENV) === "production";
 
-        // Default: optimize in prod, skip in dev. Skipping emits the raw layers (fast,
-        // and tolerant of demo CSS lightningcss would reject — the browser ignores it).
-        if (!(optimizeOption ?? isProd)) {
-          api.logger.info(`@teacss/rsbuild: ${utilities} utilities (dev, unoptimized) → ${(replaced.length / 1024).toFixed(1)}KB`);
+        // Rspack's lightningcss loader and CSS minimizer run on this output next, with the
+        // environment's browserslist targets and errorRecovery.
+        const nativeOptimizes = targetsOption === undefined && environment.config.tools?.lightningcssLoader !== false && resolveMinify(environment.config.output.minify, isProd);
+        if (!(optimizeOption ?? (isProd && !nativeOptimizes))) {
+          api.logger.info(`@teacss/rsbuild: ${utilities} utilities (${isProd ? "optimized by Rspack" : "dev, unoptimized"}) → ${(replaced.length / 1024).toFixed(1)}KB`);
           commitEntryGenerator();
           return { code: replaced };
         }
