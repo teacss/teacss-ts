@@ -30,9 +30,24 @@ it("skips stylesheets whose only backslashes are escaped selectors", () => {
   expect(needsEasingEdits(".a{transition:opacity 1s ease}")).toBe(false);
 });
 
-it("flags literal and escaped Bézier functions in declaration values", () => {
+it("flags calculated and escaped Bézier functions in declaration values", () => {
   expect(needsEasingEdits(`.a{transition:opacity 1s ${curve}}`)).toBe(true);
-  expect(needsEasingEdits(".a{transition:opacity 1s Cubic-Bezier(0,0,1,1)}")).toBe(true);
+  expect(needsEasingEdits(".a{transition:opacity 1s Cubic-Bezier(MIN(0.2,1),0,1,1)}")).toBe(true);
+  expect(needsEasingEdits(".a{transition:opacity 1s var(--t,cubic-bezier(0,0,clamp(0,var(--x),1),1))}")).toBe(true);
   expect(needsEasingEdits(String.raw`.p\:4{animation-timing-function:CUBIC-B\65 ZIER(0,0,1,1)}`)).toBe(true);
   expect(needsEasingEdits(String.raw`.a{transition:\63 ubic-bezi\65r(0,0,1,1)}`)).toBe(true);
+});
+
+it("skips literal Bézier curves, which the guard never changes", () => {
+  const literal = ".a{transition:opacity 1s Cubic-Bezier(0,0,1,1)}.b{animation:x 1s cubic-bezier(.4,0,.2,1) infinite}";
+  expect(needsEasingEdits(literal)).toBe(false);
+  expect(prepareEasingStylesheet(literal)).toBe(literal);
+  expect(needsEasingEdits(".a{transition-timing-function:cubic-bezier(var(--x1),0,-webkit-calc(1),1)}")).toBe(false);
+});
+
+it("parses when a plain scan cannot delimit the Bézier arguments", () => {
+  expect(needsEasingEdits(".a{transition:1s cubic-bezier(/* ) */calc(-1),0,1,1)}")).toBe(true);
+  expect(needsEasingEdits('.a{transition:1s cubic-bezier(var(--x,")"),0,1,1)}')).toBe(true);
+  expect(needsEasingEdits(".a{transition:1s cubic-bezier(0,0,1,1")).toBe(true);
+  expect(prepareEasingStylesheet(".a{transition:1s cubic-bezier(/* ) */calc(-1),0,1,1)}")).toContain("clamp(0,");
 });
