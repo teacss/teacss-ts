@@ -135,4 +135,4 @@ TS 引擎下同样是两个生成器：`context.ts:211` 的空配置 TS 生成�
 | `runReload` 的不稳定重试（`continue` 再 `prepareConfig`） | 构建里 `configResolved` 等 `updateRoot` 完成后才开始 `transform`，暂存期间模块快照不变，没有触发 |
 | 根目录不一致导致的第二次重载建 `Engine` | 两种根目录都是 2 个实例。第一次重载在 `await _generator` 和 `loadConfig` 之后检查版本，此时已被 `updateRoot` 取代 |
 
-探针与脚本在会话草稿目录，未入库：`engine-probe.mjs`（Vite 构建内逐实例计时）与 `initial-generator.mjs`（空配置生成器计时）。
+方法：临时在 facade 的两处 `new Engine()` 加探针，记录调用栈、构建与 `loadProject` 耗时、每次 `generate`，测完已还原。

@@ -86,8 +86,9 @@ Vite 的 PostCSS 外壳 15 ms，压缩多约 7 ms，合计约 264 ms，与总差
 
 ## 顺带发现
 
-- 同一进程里 Vite 插件每次 Rust 构建的引擎统计是 `rust=3`，PostCSS 插件是 `rust=1`。`packages-engine/runtime/src/context.ts:211`
-  只有一处 `createGenerator`，另外两次的来源没有查。Vite rs 构建只要约 300 ms，是否多付冷编译没有测，不在本次范围内。
+- 当时在同一进程里交替跑 Vite 与 PostCSS 构建，引擎统计显示 `rust=3`。后续单独追查：Vite 插件每次构建只建 2 个 Engine，
+  多出的一个是 `context.ts:211` 的空配置生成器，从不 `generate`，不付冷编译；3 = Vite 的 2 + PostCSS 的 1（推断）。
+  见 [Rust 引擎下集成层的耗时分布](rust-engine-integration-costs.md#vite-构建里的多个生成器2026-10-22)。
 
 ## 后续（2026-10-22）
 
