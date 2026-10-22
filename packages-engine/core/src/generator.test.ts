@@ -920,7 +920,7 @@ test("public sparse cache payloads ignore inherited entries", async () => {
   const inherited: StringifiedUtil = [0, ".injected", "color:red;", undefined, undefined, undefined, undefined];
   const sparse = new Array<StringifiedUtil>(1);
   Object.setPrototypeOf(sparse, Object.assign([], { 0: inherited }));
-  const generator = await createGenerator();
+  const generator = await createGenerator({}, { engine: "ts" });
   generator.cache.set("sparse", sparse);
   generator.cache.set("other", [[0, ".other", "color:blue;", undefined, undefined, undefined, undefined]]);
 
@@ -944,7 +944,7 @@ test("generation validates each public cache tuple once before materialization",
       return Reflect.getOwnPropertyDescriptor(target, property);
     },
   });
-  const generator = await createGenerator();
+  const generator = await createGenerator({}, { engine: "ts" });
   generator.cache.set("probe", [observed]);
 
   const result = await generator.generate(["probe"], { minify: true, preflights: false });
@@ -2915,7 +2915,7 @@ test("selector merging deduplicates lines with different selector-body boundarie
 });
 
 test("selector merging omits empty selectors", async () => {
-  const generator = await createGenerator();
+  const generator = await createGenerator({}, { engine: "ts" });
   generator.cache.set("empty-selector", [[0, "", "color:red;", undefined, undefined, undefined, undefined]]);
   generator.cache.set("valid-selector", [[1, ".valid", "color:red;", undefined, undefined, undefined, undefined]]);
 
@@ -2925,12 +2925,15 @@ test("selector merging omits empty selectors", async () => {
 });
 
 test("an empty selector never falls through as raw top-level declarations", async () => {
-  const cachedGenerator = await createGenerator();
+  const cachedGenerator = await createGenerator({}, { engine: "ts" });
   cachedGenerator.cache.set("empty-selector:test", [[0, "", "color:red;", undefined, undefined, undefined, undefined]]);
-  const processedGenerator = await createGenerator({
-    rules: [["empty-selector:test", { color: "red" }]],
-    postprocess: [(utility) => ({ ...utility, selector: "" })],
-  });
+  const processedGenerator = await createGenerator(
+    {
+      rules: [["empty-selector:test", { color: "red" }]],
+      postprocess: [(utility) => ({ ...utility, selector: "" })],
+    },
+    { engine: "ts" },
+  );
 
   const cached = await cachedGenerator.generate(["empty-selector:test"], { minify: true, preflights: false });
   const processed = await processedGenerator.generate(["empty-selector:test"], { minify: true, preflights: false });
@@ -2952,7 +2955,7 @@ test("CSS materialization partitions cached utilities by layer once", async () =
     };
     return [0, selector, body, undefined, meta, undefined, undefined];
   };
-  const generator = await createGenerator({ layers: { a: 1, b: 2, c: 3 } });
+  const generator = await createGenerator({ layers: { a: 1, b: 2, c: 3 } }, { engine: "ts" });
   generator.cache.set("a", [cached(".a", "color:red;", "a")]);
   generator.cache.set("b", [cached(".b", "color:green;", "b")]);
   generator.cache.set("c", [cached(".c", "color:blue;", "c")]);
@@ -2966,7 +2969,7 @@ test("CSS materialization partitions cached utilities by layer once", async () =
 
 test("CSS materialization does not re-read metadata for a single active layer", async () => {
   let layerReads = 0;
-  const generator = await createGenerator();
+  const generator = await createGenerator({}, { engine: "ts" });
   generator.cache.set("single", [
     [
       0,
@@ -2993,7 +2996,7 @@ test("CSS materialization does not re-read metadata for a single active layer", 
 
 test("CSS materialization snapshots layer metadata before partitioning", async () => {
   let layerReads = 0;
-  const generator = await createGenerator({ layers: { custom: 1 } });
+  const generator = await createGenerator({ layers: { custom: 1 } }, { engine: "ts" });
   generator.cache.set("unstable", [
     [
       0,
@@ -3018,7 +3021,7 @@ test("CSS materialization snapshots layer metadata before partitioning", async (
 });
 
 test("CSS materialization ignores inherited descriptor values", async () => {
-  const generator = await createGenerator();
+  const generator = await createGenerator({}, { engine: "ts" });
   const meta = {
     get layer() {
       return "utilities";
@@ -3077,7 +3080,7 @@ test("CSS materialization snapshots each metadata descriptor once", async () => 
       },
     },
   );
-  const generator = await createGenerator();
+  const generator = await createGenerator({}, { engine: "ts" });
   generator.cache.set("probe", [[0, ".probe", "color:red;", undefined, metadata, undefined, undefined]]);
 
   const result = await generator.generate(["probe"], { minify: true, preflights: false });
@@ -3943,7 +3946,7 @@ test("failed result materialization does not publish unmatched warnings", async 
 });
 
 test("generation retries when stale token materialization commits and throws", async () => {
-  const generator = await createGenerator();
+  const generator = await createGenerator({}, { engine: "ts" });
   const prepared = await generator.prepareConfig({
     rules: [["changing:test", { color: "blue" }]],
   });

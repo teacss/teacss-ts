@@ -10,7 +10,7 @@ it("copies only own prefix items from plain cached metadata", async () => {
       return "own";
     },
   });
-  const generator = await createGenerator();
+  const generator = await createGenerator({}, { engine: "ts" });
   generator.cache.set("probe", [[0, ".probe", "color:red;", undefined, { prefix }, undefined, undefined]]);
 
   const result = await generator.parseToken("probe");
@@ -26,7 +26,7 @@ it("copies only own autocomplete items from descriptor-based cached metadata", a
       return "own";
     },
   });
-  const generator = await createGenerator();
+  const generator = await createGenerator({}, { engine: "ts" });
   const meta = Object.freeze({ autocomplete });
   generator.cache.set("probe", [[0, ".probe", "color:red;", undefined, meta, undefined, undefined]]);
 
@@ -36,7 +36,7 @@ it("copies only own autocomplete items from descriptor-based cached metadata", a
 });
 
 it("copies only own context handlers when an earlier getter deletes a later item", async () => {
-  const generator = await createGenerator();
+  const generator = await createGenerator({}, { engine: "ts" });
   const context = generator.makeContext("probe", ["probe", "probe", [], new Set()]);
   const first: VariantHandler = {};
   const handlers = [first, { selector: () => ".inherited" }];
@@ -55,7 +55,7 @@ it("copies only own context handlers when an earlier getter deletes a later item
 });
 
 it("copies only own variant-match handlers when an earlier getter deletes a later item", async () => {
-  const generator = await createGenerator();
+  const generator = await createGenerator({}, { engine: "ts" });
   const context = generator.makeContext("probe", ["probe", "probe", [], new Set()]);
   const first: VariantHandler = {};
   const handlers = [first, { selector: () => ".inherited" }];

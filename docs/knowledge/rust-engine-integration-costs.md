@@ -136,3 +136,17 @@ TS 引擎下同样是两个生成器：`context.ts:211` 的空配置 TS 生成�
 | 根目录不一致导致的第二次重载建 `Engine` | 两种根目录都是 2 个实例。第一次重载在 `await _generator` 和 `loadConfig` 之后检查版本，此时已被 `updateRoot` 取代 |
 
 方法：临时在 facade 的两处 `new Engine()` 加探针，记录调用栈、构建与 `loadProject` 耗时、每次 `generate`，测完已还原。
+
+## 只对 TS 引擎成立的 23 条测试（2026-10-23）
+
+teacss-rs 用 dev-link 在 `TEACSS_ENGINE=rust` 下跑 core、runtime、config 时，有 23 条测试失败，名单与 teacss-rs v02.9 §11.1
+（现已并入其 `docs/architecture.md` §10）逐条相同。它们测的都是 TS 生成器的内部行为，不是默认用户会遇到的差异。
+所有者决定（2026-10-23）：这些测试固定用 TS 引擎；在 Rust 引擎下写入 `generator.cache` 或配置数组不受支持。
+
+| 类别 | 条数 | 文件 | 固定方式 |
+| --- | --- | --- | --- |
+| 子进程测试环境 | 2 | `core/tests/large-shortcuts.test.ts`、`runtime/tests/large-errors.test.ts` | 子进程 `env` 设 `TEACSS_ENGINE: "ts"`：打包后的子进程继承了 `rust` 却解析不到链接的引擎包 |
+| 同步工具成员（设计如此） | 5 | `core/tests/shortcuts.test.ts`（外部展开列表、原地改名、静态改动态匹配） | `createGenerator(config, { engine: "ts" })`：Rust 后端在 materialize 前同步调用 `makeContext` 会得到 `E_TS_REQUIRED` |
+| 写入 TS 内部状态 | 16 | `core/src/generator.test.ts` ×10、`core/tests/result-copy-ownership.test.ts` ×4、`core/tests/hook-array-ownership.test.ts` ×2 | 同上：测试往 `generator.cache` 写元组或改配置数组后再生成，Rust 后端忽略这些写入 |
+
+显式 `engine: "ts"` 优先于 `TEACSS_ENGINE`（#883），所以这些测试在任何环境变量下都走 TS。固定后同一命令为 1 906 pass / 0 fail。
