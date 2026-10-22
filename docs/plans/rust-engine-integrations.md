@@ -121,14 +121,14 @@ dev 产物 20000 × 300：1 256 582 字节，sha256 前缀 `f331621ed7b8`。teac
     每次 dev 变更的全量再生成降到约 10 ms 之后，基准报告建议的「只生成新增 token」不再需要。
   - 落地：teacss-rs 发布新引擎版本后，本仓库升级 catalog 的精确版本，重跑 §2 并记入 §4。
 
-- [ ] T0 teacss-ts：Rsbuild 与 Bun 的语料基线
+- [x] T0 teacss-ts：Rsbuild 与 Bun 的语料基线
   - Depends on：无。
   - Acceptance：20000 × 300 与 1000 × 300、两种引擎、生产模式的 `build()` 进程内中位数与产物 sha256 记入 §4；
     Rsbuild 另记 `optimize()` 单独耗时，以及读文件加抽取的耗时（T2、T3 的目标值来源）。
   - Verify：§2 第 3 条的脚本。
   - Scope：scratchpad 脚本，不进仓库。
 
-- [ ] T1 directives：缓动守卫只在可能改动时解析，css-tree 按需加载
+- [x] T1 directives：缓动守卫只在可能改动时解析，css-tree 按需加载
   - Depends on：无。
   - 做法：`needsEasingEdits` 改为「存在转义拼写的函数名，或某个 `cubic-bezier(` 的实参列表里出现数学函数调用
     （与 `prepareEasingOutput` 同一张 `mathFunctions` 表）」才为真。扫描跳过注释与字符串；拿不准时解析，
@@ -141,7 +141,7 @@ dev 产物 20000 × 300：1 256 582 字节，sha256 前缀 `f331621ed7b8`。teac
     没有 Bézier 的项目冷启动少 css-tree 的 18 ms。
   - Scope：`packages-integrations/directives/src/internal/easing.ts` 及其测试。Vite、Rsbuild 不改。
 
-- [ ] T2 rsbuild：Rspack 原生 lightningcss 会处理入口时，跳过插件自己的 `optimize`
+- [x] T2 rsbuild：Rspack 原生 lightningcss 会处理入口时，跳过插件自己的 `optimize`
   - Depends on：T0。
   - 先用 prototype 回答两个问题：跳过后 `all: var(...)` 声明在 Rspack 的 loader 与 minimizer 下是否仍被保留
     （插件的 `protectVariableAllDeclarations` 就是为它存在）；`errorRecovery: true` 会跳过的畸形规则，
@@ -152,7 +152,7 @@ dev 产物 20000 × 300：1 256 582 字节，sha256 前缀 `f331621ed7b8`。teac
     至少降 T0 记录的 `optimize()` 耗时；dev 行为不变。
   - Scope：`packages-integrations/rsbuild/src/plugin.ts`、`index.test.ts`、`easing-build.test.ts`。
 
-- [ ] T3 runtime：`generateSources` 在 Rust 引擎下一次 `extractFiles`
+- [x] T3 runtime：`generateSources` 在 Rust 引擎下一次 `extractFiles`
   - Depends on：T0。
   - 做法：调用方只给路径时（Rsbuild 的 `makeReadSources`、Bun 的 `readSourceFile`、directives 的 `generateEntry`、CLI），
     检测 `generator[Symbol.for("@teacss/engine/instance")]`，有则一次 `engine.extractFiles(paths)` 代替
@@ -187,6 +187,7 @@ dev 产物 20000 × 300：1 256 582 字节，sha256 前缀 `f331621ed7b8`。teac
 | --- | --- | --- | --- |
 | T0（Rsbuild） | 2026-10-22 | 进程内 `createRsbuild().build()`，生产模式，`@rsbuild/core` 2.1.13，插件默认与 `optimize: false` 交替各 9 次（1000 × 300 各 5 次），负载 7–10（12 核，系统的 syspolicyd 与 Xprotect 在扫描，无法停）。20000 × 300：rs 默认 391 ms（去掉首次冷启动后 384–428）、`optimize: false` 370（361–397）；ts 807（771–837）、792（771–814）。1000 × 300：rs 87 / 84，ts 120 / 118。两种模式、两种引擎的产物逐字节相同：20000 × 300 为 1 088 883 字节（sha256 `d3046721f45d…`），1000 × 300 为 108 633 字节（`012d7826104d…`）。插件自己的 `optimize()` 在同一张 1 254 291 字节的未优化表上：24 ms（1000 × 300 为 3–4 ms）。`examples/react-rsbuild` 用自己的配置构建，两种模式、两种引擎产物相同（9 686 字节，`8db12d5757b8…`）。原型回答了 §3 T2 的两个问题：`all: var(--x)` 在两种模式下都被 Rspack 的原生 lightningcss 丢掉（插件的保护对最终产物从未起过作用），畸形规则两种模式处理相同。 | scratchpad 的 `rsbuild-build.mjs`、`rsbuild-example.mjs`、`rsbuild-allvar.mjs`，结果 `rsbuild-t0.jsonl` |
 | T2 | 2026-10-22 | 生产模式下，`tools.lightningcssLoader !== false`、会压缩（`resolveMinify`）且没传 `targets` 时，插件不再跑自己的 `optimize()`；显式 `optimize` 照旧。去掉的是 T0 实测的 24 ms 那一遍。改后同样 9 次交替：rs 20000 × 300 默认 361 ms（350–584，负载 12–16）、`optimize: false` 367，两者已是同一条路径；ts 782 / 790。产物与 T0 完全相同（`d3046721f45d…`）。T0 的交替对照（默认 391 对 370）是公平的前后数，跨轮次的绝对值受负载影响。prototype 回答：原生 loader 与 minimizer 都带 `errorRecovery: true`（`@rsbuild/core` 2.1.13 与 2.2.3 的 `getLightningCSSLoaderOptions`），`all: var()` 与畸形规则两种路径结果相同。新增 5 个单元测试：默认生产构建不调用 lightningcss 且输出与 dev 相同；原生 loader 关闭、不压缩、显式 `optimize`、传 `targets` 四种情况仍各调用一次。`verify`、`check:engine-equivalence`（8 个示例）、`check-authored-easing-browser`（16 × 3，每条 21/21）通过。 | 本行所在 PR；`rsbuild-t2.jsonl` |
+| T1 | 2026-10-22 | `needsEasingEdits` 只在可能改写时返回真：Bézier 实参里调用数学函数（与 `prepareEasingOutput` 同一张表）、函数名用转义拼写、或实参里有注释、字符串、反斜杠、未闭合，扫描无法定界时一律解析。字面量曲线不再触发解析。css-tree 改为需要解析时才用 `createRequire` 加载（只有这个模块在 Vite 插件启动时加载它，已用解析钩子确认）。1.17 MB 表加一条字面量 Bézier：44 → 5 ms（各 3 次），不改动；easing 模块冷导入 37 → 5 ms，Vite 插件整体冷导入 119–137 → 84–86 ms。现有「字面量 Bézier 需要解析」的断言改为相反，新增字面量跳过、`var()` 回退里的数学函数、`-webkit-calc` 不算数学函数、三种无法定界回退解析的用例。`verify`、`check-authored-easing-browser`（16 × 3，每条 21/21）、`check:engine-equivalence`（8 个示例）通过；Vite 两格哈希 `ee274f23…`、`f4ea28ce…` 与 Rsbuild `d3046721…` 不变。语料没有 Bézier，所以这一项不改变基准语料的构建时间，只省冷导入。 | 本行所在 PR；scratchpad 的 `easing-parse-cost.mjs` |
 | T0（Bun） | 2026-10-22 | 进程内 `Bun.build`（Bun 1.4.3，`minify: true`），两种引擎各 5 次，负载 6–9。20000 × 300：rs 构建 186 ms（181–191），其中生成入口的 `onLoad`（扫描、读文件、抽取、生成、字体重写）146 ms（142–155）；ts 432 / 391。1000 × 300：rs 33 / 16，ts 64 / 40。产物：20000 × 300 为 1 074 839 字节（sha256 `8e71d78fd77a…`），1000 × 300 为 102 068 字节（`94c9248b2ba8…`），两种引擎相同。 | scratchpad 的 `bun-build.mjs`，结果 `bun-t0.jsonl` |
 | T3 | 2026-10-22 | `generateSources` 的 `sources` 改为可选：调用方只给路径时由 runtime 读文件，Rust 引擎且默认抽取器未被替换时一次 `engine.extractFiles(paths)`，否则按原来的 `readSourceFile` 规则逐个读；读失败的文件回落到 `readSourceFile`（ENOENT 视为空，其它抛出）。Rsbuild、Bun、directives 的调用方不再自己读文件，`readSources` 回调保留名字，返回值的 `sources` 变为可选。设计记录在 scratchpad 的 `t3-architect.md`（备选：另开 `generateFiles` 入口，会改公开回调的名字，放弃）。改后同样条件：Bun rs 20000 × 300 构建 176 ms（173–179）、入口 `onLoad` 138（138–141），比 T0 少 8 ms，超出两轮各自的波动范围；Rsbuild rs 20000 × 300 默认 352（333–353），比 T2 后的 361 少 9 ms，在噪声内；ts 两边不变（路径未动）。限制因素：300 个文件的抽取从 300 次 JS 读文件加 300 次 NAPI 调用（§1 实测 20 ms）变成一次原生调用（8–9 ms，含读文件）。产物与 T0 完全相同（`8e71d78fd77a…`、`d3046721f45d…`）。新增 4 个 runtime 单元测试：原生一次调用、`E_IO` 回落（含缺失与不可读）、默认抽取器被替换时仍走 JS、TS 引擎下文件路径与内联内容产物相同。`verify`、`check:engine-equivalence`（8 个示例）通过。 | 本行所在 PR；`bun-t3.jsonl`、`rsbuild-t3.jsonl` |
 
@@ -195,7 +196,7 @@ dev 产物 20000 × 300：1 256 582 字节，sha256 前缀 `f331621ed7b8`。teac
 | 标准 | 目标 |
 | --- | --- |
 | rs 20000 × 300 的 Vite `build()` 进程内 | C1 落地后 ≤ 230 ms（现 296）。本仓库的 T1–T3 对该语料的 Vite 构建没有影响 |
-| 任何含字面量 Bézier 的项目，守卫一次 | ≤ 6 ms（现 44 ms，1.17 MB） |
+| 任何含字面量 Bézier 的项目，守卫一次 | ≤ 6 ms（原 44 ms，1.17 MB）。实测：5 ms |
 | rs 20000 × 300 的 Rsbuild 生产构建 | T2 后 ≤ 370 ms（T0：默认 391，`optimize: false` 370，`optimize()` 本身 24）；T3 再减抽取差。实测：T2 后 361，T3 后 352 |
 | rs 20000 × 300 的 Bun 构建 | 入口 `onLoad` 比 T0 的 146 ms 少抽取差（约 10 ms）。实测：138 ms |
 | 所有输出 | 逐字节不变；T2 的例外须批准并记录 |
