@@ -1,7 +1,7 @@
 ---
 source-spec: none
 target-version: unreleased
-status: proposed
+status: in-progress
 ---
 
 # Rust 引擎下集成构建提速实施计划
@@ -106,7 +106,9 @@ dev 产物 20000 × 300：1 256 582 字节，sha256 前缀 `f331621ed7b8`。teac
 
 ## 3. 任务
 
-顺序：C1 先送出，它的周期最长且不占本仓库的手；T0 之后 T1、T2、T3 互不相关，改不同的文件，可以并行；T4 最后。
+顺序：C1 先送出，它的周期最长且不占本仓库的手；T0 之后 T1、T2、T3 互不相关，改不同的文件，可以并行；T5 不依赖 C1；T4 最后。
+
+剩余顺序（2026-10-22 更新）：T5 现在做 → C1 发布后升级引擎并验收 → 所有者定版本号并发布 → T4。所有者也可以选择先发布不等 C1，那样 T4 分两轮：发布后一轮，C1 落地后再一轮。
 
 - [ ] C1 teacss-rs：facade 的 `generate` 只在调用方要求时请求 `extendedInfo`
   - 归属：`@teacss/engine` 的 facade（teacss-rs `src/facade/generator.ts`，规格 v02.9 §3.6）。teacss-ts 不改代码；
@@ -120,6 +122,32 @@ dev 产物 20000 × 300：1 256 582 字节，sha256 前缀 `f331621ed7b8`。teac
   - 预期（推断）：Vite `build()` rs 20000 × 300 从 296 降到约 230 ms；dev +10 rs 从 168 降到约 100 ms。
     每次 dev 变更的全量再生成降到约 10 ms 之后，基准报告建议的「只生成新增 token」不再需要。
   - 落地：teacss-rs 发布新引擎版本后，本仓库升级 catalog 的精确版本，重跑 §2 并记入 §4。
+  - 状态（2026-10-22）：teacss-rs 已接受，为其 P13 的 F13.10，计划随 0.9.0-alpha.4 发布。设计：facade 只在调用方要求时
+    请求 `extendedInfo`；`cache` 中已匹配的 token 先存待解析标记，首次读取时经 `engine.parseToken` 解析，语义不变。
+    同一版本还把 `matched` 合并为一个字符串跨 NAPI、facade 请求 `css: false`，引擎本体的 10 ms 也会下降。
+    验收由本仓库做：20 010 token 热态 ≤ 20 ms、产物逐字节相同、dev-link 1 879 pass / 23 fail 不变。
+  - 升级步骤：catalog 与 `packages-engine/core/package.json` 改精确版本；`bun.lock` 手工改 engine 主包与 8 个平台包
+    （integrity 取自 registry，不用 `bun install` 重算，见上一计划的做法）；`bun run verify`、`check:engine-equivalence`、
+    `TEACSS_ENGINE=rust bun test packages-engine/core packages-engine/runtime packages-engine/config`（应为 1 879 / 23）、
+    `facade-cost.mjs` 与 `hook-timing.mjs` 复测；记入 §4。
+
+- [ ] T5 rsbuild：入口配置未变时复用生成器（dev 每次源码改动不再新建 Engine）
+  - 来源：回答 teacss-rs 时读代码发现，未实测。`plugin.ts:440` 在入口 CSS 带配置（`@presets`、`@source`、`@custom` 等，
+    即常规写法）时，每次入口 transform 都调用 `resolveEntryGenerator` → `createGenerator`，Rust 引擎下就是新建一个 Engine
+    并付一次冷编译（§1：20 010 token 首次 generate 约 85 ms）。扫描到的源文件登记为入口的依赖，所以 `rsbuild dev`
+    里每改一次源码都会重跑入口 transform。Vite、Bun 每个插件上下文一个生成器，只在配置变化时重建，不受影响。
+  - Depends on：无（不等 C1；C1 只降热态，不降冷编译）。
+  - 先测：dev 模式下对语料改一个源文件，记录入口 transform 耗时与新建 Engine 次数（数 `createGenerator` 调用或
+    `ENGINE_STATS`），两种引擎各 5 次。确认每次改动确实新建 Engine，再动代码。
+  - 做法：按 entry id 与环境缓存上一次的 `EntryGeneratorSnapshot`，键为入口 CSS 文本、`entryBase` 与 `entryFile`，
+    外加 `resolveEntryConfig` 读过的配置源文件（`state.sources`）的内容或 mtime。键相同则复用生成器，只重新扫描与生成；
+    键不同照旧新建。失败恢复路径（`lastEntryGenerators`）与 `applyGenerators` 共享保持不变。改动只在插件内部，
+    不改公开签名；缓存键的选择若需要改 `resolveEntryGenerator` 的返回形状，先过 architect。
+  - Acceptance：源码改动时不再新建生成器（测试里 spy `createGenerator`，第二次 transform 调用次数为 0）；入口 CSS、
+    `@import` 的配置文件或本地预设改动时仍新建（各一个用例）；语料 dev 每次改动的入口 transform rs 20000 × 300
+    至少少掉一次冷编译（约 80 ms，以先测为准）；产物逐字节不变；Rsbuild 现有 watch 与恢复用例（`index.test.ts`
+    里 F8.11 与 "keeps the last good" 系列）全部通过。
+  - Scope：`packages-integrations/rsbuild/src/plugin.ts` 与 `index.test.ts`。
 
 - [x] T0 teacss-ts：Rsbuild 与 Bun 的语料基线
   - Depends on：无。
@@ -163,10 +191,14 @@ dev 产物 20000 × 300：1 256 582 字节，sha256 前缀 `f331621ed7b8`。teac
     Rsbuild 与 Bun 的 watch 用例不变。
   - Scope：`packages-engine/runtime/src/generation.ts` 及其测试；调用方只在签名需要时才改。
 
-- [ ] T4 收口：复测、记录、通知
-  - Depends on：T1、T2、T3；C1 若已发布则一并。
-  - Acceptance：§2 全套在 master 上重跑并记入 §4；`docs/knowledge/vite-build-css-minify.md` 补 facade 与守卫的结论，
-    或另开 knowledge 页并登记索引；版本发布后通知 teacss-vs-tailwindcss 做正式运行。
+- [ ] T4 收口：复测、记录、发布后通知
+  - Depends on：T1、T2、T3、T5；C1 若已发布则一并。发布与版本号由所有者决定。
+  - 步骤：§2 全套在 master 上重跑（Vite `hook-timing.mjs`、`rsbuild-build.mjs`、`bun-build.mjs`、`facade-cost.mjs`，
+    两种引擎）并记入 §4；`docs/knowledge/vite-build-css-minify.md` 补 facade `extendedInfo` 与缓动守卫的结论，
+    或另开 knowledge 页并登记 `docs/knowledge/index.md`；所有者给出版本号后按维护指南发布（预发布版只发 npm）；
+    发布后通知 teacss-vs-tailwindcss 用发布包做正式运行，并把 Rsbuild、Bun、PostCSS 档也纳入对比。
+  - Acceptance：§4 有 master 上的全套复测行；验收表每行都有实测值；正式报告的哈希与 §1 一致，ts 与 rs 逐字节相同；
+    计划状态改为 done 并更新 `docs/plans/index.md`。
 
 ### 不做与推迟
 
