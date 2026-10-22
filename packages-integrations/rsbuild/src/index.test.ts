@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { mergeRsbuildConfig, type RsbuildConfig } from "@rsbuild/core";
+import * as core from "@teacss/core";
 import { presetOfficial } from "@teacss/preset-official";
 import { presetStandard } from "@teacss/preset-standard";
 import { consola } from "consola";
@@ -359,6 +360,88 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     } finally {
       await rm(root, { recursive: true, force: true });
     }
+  });
+
+  describe("entry generator reuse", () => {
+    const entryCss = '@presets "./preset.mjs";\n@import "./config.css";\n@source "./src/*";\n@teacss;';
+    // Config inputs written within the resolution's clock tick are not trusted for reuse.
+    const settle = () => Bun.sleep(10);
+
+    async function fixture() {
+      const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-entry-reuse-"));
+      await mkdir(join(root, "src"));
+      await writeFile(join(root, "preset.mjs"), 'export default { name: "brand", rules: [["a:rule", { color: "red" }], ["b:rule", { color: "blue" }], ["c:rule", { color: "green" }]] };\n');
+      await writeFile(join(root, "config.css"), '@safelist "a:rule";\n');
+      await writeFile(join(root, "src", "page.html"), "<div></div>");
+      await writeFile(join(root, "index.css"), entryCss);
+      await settle();
+      return root;
+    }
+
+    it("reuses the generator when only scanned sources change", async () => {
+      const root = await fixture();
+      const createGenerator = spyOn(core, "createGenerator");
+      try {
+        const run = harness(pluginTeacss());
+        const first = text(await run(entryCss, join(root, "index.css")));
+        expect(first.includes(".a\\:rule{")).toEqual(true);
+        expect(first.includes(".b\\:rule{")).toEqual(false);
+        expect(createGenerator.mock.calls.length).toEqual(1);
+
+        await writeFile(join(root, "src", "page.html"), '<div class="b:rule"></div>');
+        await run.beforeCompile();
+        const second = text(await run(entryCss, join(root, "index.css")));
+        expect(second.includes(".b\\:rule{color:blue;}")).toEqual(true);
+        expect(createGenerator.mock.calls.length).toEqual(1);
+      } finally {
+        createGenerator.mockRestore();
+        await rm(root, { recursive: true, force: true });
+      }
+    });
+
+    it("rebuilds the generator when the entry, an imported config, a local preset, or a sourced declaration changes", async () => {
+      const root = await fixture();
+      const createGenerator = spyOn(core, "createGenerator");
+      const run = harness(pluginTeacss());
+      const entry = join(root, "index.css");
+      const transform = async (code: string) => {
+        const before = createGenerator.mock.calls.length;
+        const css = text(await run(code, entry));
+        await run.beforeCompile();
+        expect(text(await run(code, entry))).toEqual(css);
+        return { css, created: createGenerator.mock.calls.length - before };
+      };
+      try {
+        expect((await transform(entryCss)).created).toEqual(1);
+
+        const editedEntry = `${entryCss}\n@safelist "b:rule";`;
+        const entryEdit = await transform(editedEntry);
+        expect(entryEdit.created).toEqual(1);
+        expect(entryEdit.css.includes(".b\\:rule{color:blue;}")).toEqual(true);
+
+        await writeFile(join(root, "config.css"), '@safelist "c:rule";\n');
+        await settle();
+        const importEdit = await transform(editedEntry);
+        expect(importEdit.created).toEqual(1);
+        expect(importEdit.css.includes(".c\\:rule{color:green;}")).toEqual(true);
+        expect(importEdit.css.includes(".a\\:rule{")).toEqual(false);
+
+        await writeFile(join(root, "preset.mjs"), 'export default { name: "brand", rules: [["a:rule", { color: "red" }], ["b:rule", { color: "navy" }], ["c:rule", { color: "green" }]] };\n');
+        await settle();
+        const presetEdit = await transform(editedEntry);
+        expect(presetEdit.created).toEqual(1);
+        expect(presetEdit.css.includes(".b\\:rule{color:navy;}")).toEqual(true);
+
+        await writeFile(join(root, "src", "extra.css"), '@safelist "a:rule";\n');
+        await settle();
+        const declarationEdit = await transform(editedEntry);
+        expect(declarationEdit.created).toEqual(1);
+        expect(declarationEdit.css.includes(".a\\:rule{color:red;}")).toEqual(true);
+      } finally {
+        createGenerator.mockRestore();
+        await rm(root, { recursive: true, force: true });
+      }
+    });
   });
 
   it("keeps the last good package preset while its built entry is replaced", () => {

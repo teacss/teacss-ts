@@ -15,6 +15,7 @@ import { dirname, isAbsolute, resolve } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import type { Minify, RsbuildPlugin } from "@rsbuild/core";
+import type { SourceDeclarationState } from "@teacss/config/internal/source-scan";
 import type { TeacssGenerator, UserConfig } from "@teacss/core";
 import { DEFAULT_SOURCE_IGNORE, generateSources } from "@teacss/runtime/source-generation";
 import type { Targets } from "lightningcss";
@@ -200,13 +201,39 @@ interface EntryGeneratorSnapshot extends GeneratorSnapshot {
   scanBase?: string;
   hasPreset: boolean;
   unknown: string[];
+  declarations?: SourceDeclarationState;
 }
 
 interface EntryRecoverySnapshot {
   id: string;
+  code: string;
+  /** Config inputs the state was resolved from; undefined when it must not be reused. */
+  signature: string | undefined;
   packagePresetDependencies: string[];
   packagePresetSpecifiers: string[];
   state: EntryGeneratorSnapshot;
+}
+
+/**
+ * Signature of the files and `@source` declarations an entry state was resolved
+ * from. With `resolvedAfter`, the stored declarations are used as read and a
+ * file changed since then makes the state unreusable (undefined).
+ */
+async function entryConfigSignature(state: EntryGeneratorSnapshot, resolvedAfter?: number): Promise<string | undefined> {
+  const files: string[] = [];
+  for (const source of state.sources) {
+    let stats: ReturnType<typeof statSync>;
+    try {
+      stats = statSync(source, { throwIfNoEntry: false });
+    } catch {
+      return undefined;
+    }
+    if (stats && resolvedAfter !== undefined && Math.max(stats.mtimeMs, stats.ctimeMs) >= resolvedAfter) return undefined;
+    files.push(stats ? `${stats.mtimeMs}:${stats.ctimeMs}:${stats.size}:${stats.ino}` : "missing");
+  }
+  const { probeSourceDeclarations } = await import("@teacss/config/internal/source-scan");
+  const declarations = await probeSourceDeclarations(state.declarations, resolvedAfter !== undefined);
+  return JSON.stringify([files, declarations.signature]);
 }
 
 async function entrySourcePatterns(generator: TeacssGenerator): Promise<{ includes: string[]; excludes: string[] }> {
@@ -291,12 +318,14 @@ async function resolveGeneratorWithSources(options: TeacssGenerateOptions, loadC
 
 /** Build the generator for an entry from the current transform input, not a possibly stale file on disk. */
 async function resolveEntryGenerator(entryCss: string, base: string, entryFile?: string): Promise<EntryGeneratorSnapshot> {
-  const [{ resolveEntryConfig }, { createGenerator }] = await Promise.all([import("@teacss/config"), import("@teacss/core")]);
-  const { config, sources, unknown } = await resolveEntryConfig(entryCss, base, entryFile);
+  const [{ resolveEntryConfig }, { sourceDeclarationStateOf }, { createGenerator }] = await Promise.all([import("@teacss/config"), import("@teacss/config/internal/source-scan"), import("@teacss/core")]);
+  const resolved = await resolveEntryConfig(entryCss, base, entryFile);
+  const { config, sources, unknown } = resolved;
   return {
     generator: await createGenerator(config, { engine: "auto" }),
     sources,
     unknown,
+    declarations: sourceDeclarationStateOf(resolved),
     hasPreset: Boolean(config.presets?.length),
     hasEntryConfig: Boolean(config.presets?.length || config.content || config.shortcuts || Object.keys(config.theme ?? {}).length || unknown.length),
     safelist: (config.safelist ?? []).filter((token): token is string => typeof token === "string"),
@@ -432,16 +461,29 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         let entryGenerator: Promise<EntryGeneratorSnapshot> | undefined;
         let resolvedEntryGenerator: EntryGeneratorSnapshot | undefined;
         let resolvedPackagePresetDependencies: string[] | undefined;
-        // The entry is (re)processed whenever its config (the entry CSS) changes —
-        // replace this environment's @apply generator so this and subsequent
-        // non-entry files resolve against the fresh config in watch/dev.
+        let resolvedSignature: string | undefined;
+        // The entry is reprocessed whenever its config or a scanned source changes.
+        // Reuse the last generator while the entry text and its config inputs are
+        // unchanged; otherwise replace this environment's @apply generator so this
+        // and subsequent non-entry files resolve against the fresh config.
         if (isEntry) {
           if (hasEntryConfig) {
-            entryGenerator = resolveEntryGenerator(code, entryBase, entryId)
-              .then(async (state) => {
+            const reusableEntryGenerator = async () => {
+              const previous = lastEntryGenerators.get(environment.name);
+              if (previous?.id !== entryId || previous.code !== code || previous.signature === undefined) return;
+              if ((await entryConfigSignature(previous.state)) !== previous.signature) return;
+              resolvedSignature = previous.signature;
+              return previous.state;
+            };
+            entryGenerator = reusableEntryGenerator()
+              .then(async (reused) => {
+                if (reused) return (resolvedEntryGenerator = reused);
+                const resolvedAfter = Date.now();
+                let state = await resolveEntryGenerator(code, entryBase, entryId);
                 // Ordinary imports do not replace programmatic/discovered
                 // configuration. Imported safelists still augment that config.
-                if (!hasDirectEntryConfig && !state.hasEntryConfig) {
+                const usesFallback = !hasDirectEntryConfig && !state.hasEntryConfig;
+                if (usesFallback) {
                   const fallback = await resolveGeneratorWithSources(generateOptions, await getConfigLoader(), state.safelist);
                   state = {
                     ...state,
@@ -455,6 +497,8 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
                   ...state,
                   sources: Array.from(new Set([entryId, ...state.sources])),
                 };
+                // The signature does not cover the discovered config's own declarations.
+                if (!usesFallback) resolvedSignature = await entryConfigSignature(resolvedEntryGenerator, resolvedAfter);
                 return resolvedEntryGenerator;
               })
               .catch(async (error) => {
@@ -488,6 +532,8 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
           if (resolvedEntryGenerator && resolvedPackagePresetDependencies && entryGenerator && entryAttempts.get(environment.name) === entryGenerator) {
             lastEntryGenerators.set(environment.name, {
               id: entryId,
+              code,
+              signature: resolvedSignature,
               packagePresetDependencies: resolvedPackagePresetDependencies,
               packagePresetSpecifiers: currentPackagePresetSpecifiers,
               state: resolvedEntryGenerator,
