@@ -134,9 +134,11 @@ Explicit `@source` globs remain authoritative unless the application supplies
 ignore patterns. `readSourceFile()` returns empty for files deleted during a
 watch cycle and rethrows other errors.
 
-`generateSources(generator, files, sources, options?)` extracts files, unions
-tokens, and generates once; keep `files[index]` aligned with `sources[index]`.
-It re-extracts after config/extractor changes to avoid stale warnings.
+`generateSources(generator, files, sources?, options?)` extracts files, unions
+tokens, and generates once. Omit `sources` and the runtime reads the files (one
+native call under the Rust engine); when supplied, keep `files[index]` aligned
+with `sources[index]`. It re-extracts after config/extractor changes to avoid
+stale warnings.
 
 For custom extraction, Core `generate()` accepts
 `isInputCurrent: () => revision === captured`. Keep this callback synchronous

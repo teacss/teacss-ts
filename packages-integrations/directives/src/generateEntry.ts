@@ -7,8 +7,8 @@ export interface GenerateEntryOptions {
   base: string;
   /** Entry filename, when known, so local `@import` cycles include the root identity. */
   entryFile?: string;
-  /** Read scanned content for the given include/exclude globs. Omit when `contents` is given. */
-  readSources?: (includes: string[], excludes: string[]) => Promise<{ files: string[]; sources: string[] }>;
+  /** Scan content for the given include/exclude globs; `sources` may be omitted so the runtime reads the files. Omit when `contents` is given. */
+  readSources?: (includes: string[], excludes: string[]) => Promise<{ files: string[]; sources?: string[] }>;
   /** Inline content to extract utilities from — skips `readSources` (tests / programmatic use). */
   contents?: string[];
 }

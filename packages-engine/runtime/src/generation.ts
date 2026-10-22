@@ -1,10 +1,17 @@
 import { readFile } from "node:fs/promises";
 import type { GenerateOptions, GenerateResult, TeacssGenerator } from "@teacss/core";
+import { usesDefaultExtractor } from "./default-extractor";
 import { snapshotExtraction } from "./extractor-snapshot";
 
 export const DEFAULT_SOURCE_IGNORE = ["**/node_modules/**", "**/dist/**", "**/build/**", "**/storybook-static/**"];
 
 type SourceContent = string | Promise<string>;
+
+/** Structural view of the Rust engine's file extraction (v02.2 §3); no dependency on @teacss/engine. */
+interface NativeExtraction {
+  extractFiles(paths: string[]): Array<{ path: string; tokens: string[]; error: string | null }>;
+}
+const ENGINE_INSTANCE = Symbol.for("@teacss/engine/instance");
 
 export async function readSourceFile(file: string): Promise<string> {
   try {
@@ -20,8 +27,18 @@ async function extractSource(generator: TeacssGenerator, source: SourceContent, 
   return generator.applyExtractors(code, file, new Set<string>());
 }
 
-export async function generateSources(generator: TeacssGenerator, files: readonly string[], sources: readonly SourceContent[], options?: GenerateOptions<false>): Promise<GenerateResult<Set<string>>> {
-  if (!files.length) return generator.generate((await Promise.all(sources)).join("\n"), options);
+function extractAll(generator: TeacssGenerator, files: readonly string[], sources: readonly SourceContent[] | undefined): Promise<Iterable<string>[]> {
+  if (sources) return Promise.all(sources.map((source, index) => extractSource(generator, source, files[index])));
+  const engine = (generator as { [ENGINE_INSTANCE]?: NativeExtraction | null })[ENGINE_INSTANCE];
+  if (engine && usesDefaultExtractor(generator.config.extractors)) {
+    return Promise.all(engine.extractFiles([...files]).map((entry) => (entry.error === null ? entry.tokens : extractSource(generator, readSourceFile(entry.path), entry.path))));
+  }
+  return Promise.all(files.map((file) => extractSource(generator, readSourceFile(file), file)));
+}
+
+/** Generate from scanned `files`; omit `sources` to let the runtime read them, or pass inline content with no files. */
+export async function generateSources(generator: TeacssGenerator, files: readonly string[], sources?: readonly SourceContent[], options?: GenerateOptions<false>): Promise<GenerateResult<Set<string>>> {
+  if (!files.length) return generator.generate((await Promise.all(sources ?? [])).join("\n"), options);
 
   let callerCheck: GenerateOptions<false>["isInputCurrent"];
   let capturedOptions = false;
@@ -33,7 +50,7 @@ export async function generateSources(generator: TeacssGenerator, files: readonl
     const extraction = snapshotExtraction(config);
     const isCurrent = () => generator.config === config && extraction(config);
     try {
-      const extracted = await Promise.all(sources.map((source, index) => extractSource(generator, source, files[index])));
+      const extracted = await extractAll(generator, files, sources);
       if (!isCurrent()) continue;
       if (!capturedOptions) {
         try {

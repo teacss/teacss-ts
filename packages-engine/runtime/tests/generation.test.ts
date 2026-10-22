@@ -1,5 +1,5 @@
 import { expect, it, spyOn } from "bun:test";
-import { createGenerator, type Extractor } from "@teacss/core";
+import { createGenerator, type Extractor, type UserConfig } from "@teacss/core";
 import { generateSources } from "../src/generation";
 
 it("re-extracts when a previously empty extractor slot is filled", async () => {
@@ -589,4 +589,76 @@ it("preserves extraction failures when the configuration is unchanged", async ()
   });
 
   await expect(generateSources(generator, ["entry.html"], ["source"])).rejects.toEqual(error);
+});
+
+const ENGINE_INSTANCE = Symbol.for("@teacss/engine/instance");
+type NativeFiles = { extractFiles(paths: string[]): Array<{ path: string; tokens: string[]; error: string | null }> };
+const toneRules = (): UserConfig => ({
+  rules: [
+    ["tone:red", { color: "red" }],
+    ["tone:green", { color: "green" }],
+  ],
+});
+
+async function sourceFixture(files: Record<string, string>) {
+  const { mkdtemp, writeFile } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const root = await mkdtemp(join(tmpdir(), "teacss-generate-sources-"));
+  for (const [name, content] of Object.entries(files)) await writeFile(join(root, name), content);
+  return { root, path: (name: string) => join(root, name) };
+}
+
+it("extracts path-only sources in one native call when the Rust engine owns the default extractor", async () => {
+  const generator = await createGenerator(toneRules());
+  const calls: string[][] = [];
+  const native: NativeFiles = {
+    extractFiles: (paths) => {
+      calls.push(paths);
+      return paths.map((path) => ({ path, tokens: ["tone:red"], error: null }));
+    },
+  };
+  Object.assign(generator, { [ENGINE_INSTANCE]: native });
+
+  const result = await generateSources(generator, ["/virtual/a.html", "/virtual/b.html"], undefined, { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".tone\\:red{color:red;}");
+  expect(calls).toEqual([["/virtual/a.html", "/virtual/b.html"]]);
+});
+
+it("reads a file the engine could not read with readSourceFile's rules", async () => {
+  const { path } = await sourceFixture({ "page.html": '<div class="tone:green"></div>' });
+  const generator = await createGenerator(toneRules());
+  const native: NativeFiles = { extractFiles: (paths) => paths.map((file) => ({ path: file, tokens: [], error: "E_IO" })) };
+  Object.assign(generator, { [ENGINE_INSTANCE]: native });
+
+  const readable = await generateSources(generator, [path("page.html"), path("missing.html")], undefined, { minify: true, preflights: false });
+  expect(readable.css).toEqual(".tone\\:green{color:green;}");
+  await expect(generateSources(generator, [path("")], undefined, { minify: true, preflights: false })).rejects.toThrow();
+});
+
+it("keeps the JavaScript extractor for path-only sources when the default extractor was replaced", async () => {
+  const generator = await createGenerator({ ...toneRules(), extractorDefault: { name: "custom", extract: () => ["tone:green"] } });
+  const native: NativeFiles = {
+    extractFiles: () => {
+      throw new Error("native extraction must not run");
+    },
+  };
+  Object.assign(generator, { [ENGINE_INSTANCE]: native });
+
+  const result = await generateSources(generator, ["/virtual/missing.html"], undefined, { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".tone\\:green{color:green;}");
+});
+
+it("reads path-only sources from the filesystem under the TypeScript engine", async () => {
+  const { path } = await sourceFixture({ "page.html": '<div class="tone:red"></div>' });
+  const generator = await createGenerator(toneRules());
+
+  const result = await generateSources(generator, [path("page.html"), path("missing.html")], undefined, { minify: true, preflights: false });
+  const inline = await generateSources(generator, [path("page.html")], ['<div class="tone:red"></div>'], { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".tone\\:red{color:red;}");
+  expect(inline.css).toEqual(result.css);
+  expect((await generateSources(generator, [path("missing.html")], undefined, { minify: true, preflights: false })).css).toEqual("");
 });
