@@ -61,3 +61,6 @@ lightningcss `transform`，同一输入各跑 6 次，丢掉第 1 次，取其�
 在约 1.2 MB 的表上要 360–380 ms。基准仓库的 dev 剖析先发现了这一点。现在最终压缩只传用户自己的 visitor；dev 下编译 TeaCSS 自己的样式表时，
 如果它没有 `@import`，也跳过修复。20000 × 300（Node 24.14.1，各 5 次中位数）：dev 样式表转换 ts 420 → 45 ms、rs 410 → 44 ms；
 `vite build()` ts 1 133 → 746 ms、rs 694 → 286 ms。dev 产物和构建产物都逐字节不变。
+
+2026-10-22：Rust 引擎下剩余的耗时（facade `extendedInfo`、缓动守卫、Rsbuild 与 Bun）见
+[Rust 引擎下集成层的耗时分布](rust-engine-integration-costs.md)。
