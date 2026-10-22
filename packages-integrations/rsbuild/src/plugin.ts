@@ -16,7 +16,7 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import type { Minify, RsbuildPlugin } from "@rsbuild/core";
 import type { TeacssGenerator, UserConfig } from "@teacss/core";
-import { DEFAULT_SOURCE_IGNORE, generateSources, readSourceFile } from "@teacss/runtime/source-generation";
+import { DEFAULT_SOURCE_IGNORE, generateSources } from "@teacss/runtime/source-generation";
 import type { Targets } from "lightningcss";
 import { BundledFontsPlugin } from "./fonts";
 
@@ -93,12 +93,9 @@ export interface TeacssPluginOptions extends TeacssGenerateOptions {
   apply?: boolean | { test?: RegExp };
 }
 
-/** Read every matched file; tolerate a file deleted between globbing and reading. */
-async function readContent(cwd: string, globs: string[], ignore: string[]): Promise<{ files: string[]; sources: Promise<string>[] }> {
+async function scanContent(cwd: string, globs: string[], ignore: string[]): Promise<string[]> {
   const { scanSourceFiles } = await import("@teacss/config/internal/source-scan");
-  const files = await scanSourceFiles(globs, { cwd, expandDirectories: true, ignore });
-  const sources = files.map(readSourceFile);
-  return { files, sources };
+  return scanSourceFiles(globs, { cwd, expandDirectories: true, ignore });
 }
 
 /**
@@ -119,19 +116,18 @@ async function generateWithGenerator(options: TeacssGenerateOptions, generator: 
   const configuredGlobs = generator.config.content?.filesystem;
   const globs = configuredGlobs ?? defaultFilesystemGlobs;
   const ignore = options.ignore ?? (configuredGlobs === undefined ? DEFAULT_SOURCE_IGNORE : []);
-  const { files, sources } = contents ? { files: [], sources: contents } : await readContent(scanRoot, globs, ignore);
+  const files = contents ? [] : await scanContent(scanRoot, globs, ignore);
 
-  const result = await generateSources(generator, files, sources);
+  const result = await generateSources(generator, files, contents);
   return { css: result.getLayers() || "", utilities: result.matched.size, files };
 }
 
-/** Build a `readSources` that scans `@source` include/exclude globs relative to the entry dir. */
+/** Build a `readSources` that scans `@source` include/exclude globs relative to the entry dir; the runtime reads the files. */
 export function makeReadSources(base: string, ignore: string[] = []) {
-  return async (includes: string[], excludes: string[]): Promise<{ files: string[]; sources: string[] }> => {
+  return async (includes: string[], excludes: string[]): Promise<{ files: string[]; sources?: string[] }> => {
     const { scanSourceFiles } = await import("@teacss/config/internal/source-scan");
     const files = await scanSourceFiles(includes, { cwd: base, expandDirectories: true, ignore: [...excludes, ...ignore] });
-    const sources = await Promise.all(files.map(readSourceFile));
-    return { files, sources };
+    return { files };
   };
 }
 
@@ -177,8 +173,8 @@ export interface GenerateEntryCssOptions {
   base: string;
   /** Entry filename, when known, so local `@import` cycles include the root identity. */
   entryFile?: string;
-  /** Read scanned content for include/exclude globs. Omit when `contents` is given. */
-  readSources?: (includes: string[], excludes: string[]) => Promise<{ files: string[]; sources: string[] }>;
+  /** Scan content for include/exclude globs; `sources` may be omitted so the runtime reads the files. Omit when `contents` is given. */
+  readSources?: (includes: string[], excludes: string[]) => Promise<{ files: string[]; sources?: string[] }>;
   /** Inline content (tests / programmatic use) — skips `readSources`. */
   contents?: string[];
 }

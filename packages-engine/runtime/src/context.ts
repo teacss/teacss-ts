@@ -3,9 +3,10 @@ import process from "node:process";
 import type { LoadConfigResult } from "@teacss/config";
 import { getConfigSourcesFromError } from "@teacss/config";
 import { copySourceDeclarations, createAcceptedConfigLoader, type SourceDeclarationSnapshot, sourceDeclarationStateOf, sourceDeclarationsOf, stageSourceDeclarations } from "@teacss/config/internal/source-scan";
-import type { Extractor, PreparedGeneratorConfig, SourceCodeTransformer, TeacssGenerator, TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacss/core";
-import { BetterMap, CSS_PLACEHOLDER, createGenerator, escapeRegExp, extractorSplit, IGNORE_COMMENT, INCLUDE_COMMENT, toArray } from "@teacss/core";
+import type { PreparedGeneratorConfig, SourceCodeTransformer, TeacssGenerator, TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacss/core";
+import { BetterMap, CSS_PLACEHOLDER, createGenerator, escapeRegExp, IGNORE_COMMENT, INCLUDE_COMMENT, toArray } from "@teacss/core";
 import { createFilter } from "unplugin-utils";
+import { usesDefaultExtractor } from "./default-extractor";
 import { defaultPipelineExclude, defaultPipelineInclude } from "./defaults";
 import { type ExtractionSnapshot, snapshotExtraction } from "./extractor-snapshot";
 import { collectModuleCleanupErrors } from "./module-cleanup";
@@ -58,12 +59,6 @@ interface RuntimeTokenPublication {
   pendingDeletes: Set<string>;
   stagedTokens: Set<string>;
   wasCanonical: boolean;
-}
-
-const defaultExtractor = extractorSplit.extract;
-
-function usesDefaultExtractor(extractors: readonly Extractor[]): boolean {
-  return extractorSplit.extract === defaultExtractor && extractors.length === 1 && extractors[0] === extractorSplit;
 }
 
 class AddedTokenSet extends Set<string> {

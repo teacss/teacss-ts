@@ -36,7 +36,9 @@ import {
 
 `readSourceFile` treats a missing file as empty and preserves other filesystem
 errors. `generateSources` applies configured extractors to supplied file paths
-and source content. If the generator configuration or extraction hooks change
+and source content. Pass file paths alone and the runtime reads them: in one
+native `extractFiles` call when the Rust engine owns the default extractor,
+otherwise through `readSourceFile`. If the generator configuration or extraction hooks change
 mid-build, it re-extracts those sources before returning a result. A caller's
 `isInputCurrent` check remains authoritative: a failed or false check is not
 retried as an internal snapshot change.
