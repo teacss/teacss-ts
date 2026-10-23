@@ -1,7 +1,7 @@
 # Implementation specs
 
 The 0.6.3 specifications below are implemented and verified in TeaCSS.
-TeaCSS 0.9.0-alpha.4 is published to npm from `5ac9889d`; the VS Code Marketplace stays on 0.8.5 from `786b4d40`. 0.8.3 was skipped. The
+TeaCSS 0.9.0-alpha.5 is published to npm from `12b8376b`; the VS Code Marketplace stays on 0.8.5 from `786b4d40`. 0.8.3 was skipped. The
 [0.6.3 to 0.6.7 migration](../guides/upgrading-to-0-6.md#从-063-升级到-067)
 covers the appearance attribute rename and ink/gray role defaults. Current usage belongs in the
 [v0 contract](../proposals/v00-teacss.md).
