@@ -215,3 +215,15 @@ export default defineConfig({ integrations: [pluginTeacss()] });
 
 没有需要迁移的改动。`@teacss/core` 改为依赖 `@teacss/engine` 0.9.0-alpha.3，这一版只调整引擎包的工程结构，
 引擎生成的 CSS 不变。自己安装了 `@teacss/engine` 的项目，请改用精确版本 0.9.0-alpha.3：它的 `latest` 标签仍指向 0.8.5-alpha.4。
+
+## 从 0.9.0-alpha.3 升级到 0.9.0-alpha.4
+
+只发布到 npm，VS Code 扩展仍是 0.8.5，`@teacss/engine` 仍是 0.9.0-alpha.3。大多是构建提速，另有两处可见变化：
+
+- shortcut 引用带 `!`、被引用的成员又带条件时（`a: "b!"`、`b: "d:flex@hover"`），原来生成的 `d:flex@hover!` 不合语法、不产出 CSS；
+  现在按语法 `body[!](@condition)*` 生成 `d:flex!@hover`。依赖原来「什么也不生成」的配置会多出这条规则。
+- 一个类名展开后超过 10,000 个成员时不再生成 CSS，并打印一次警告
+  `shortcut "<类名>" expands to more than 10000 members (repeats included) and matches nothing`。
+  同一成员经由不同引用出现几次就算几次。正常配置远达不到这个数。
+
+PostCSS、Rsbuild、Bun 与 Vite 插件的提速不改变产物。

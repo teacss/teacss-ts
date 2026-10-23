@@ -1,6 +1,6 @@
 {
   "name": "teacss",
-  "version": "0.9.0-alpha.3",
+  "version": "0.9.0-alpha.4",
   "description": "TeaCSS developer tooling with a CLI and engine and preset subpaths.",
   "homepage": "https://css.teasim.com",
   "funding": "https://github.com/sponsors/billgo",

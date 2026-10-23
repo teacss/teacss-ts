@@ -1,6 +1,6 @@
 {
   "name": "@teacss/workspace",
-  "version": "0.9.0-alpha.3",
+  "version": "0.9.0-alpha.4",
   "private": true,
   "description": "Workspace for the TeaCSS packages.",
   "homepage": "https://css.teasim.com",
