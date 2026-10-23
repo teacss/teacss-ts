@@ -1,6 +1,6 @@
 {
   "name": "@teacss/classes",
-  "version": "0.9.0-alpha.5",
+  "version": "0.9.0",
   "description": "TeaCSS class composition — typed recipes, nested class-value joining, and semantic conflict resolution.",
   "homepage": "https://css.teasim.com",
   "funding": "https://github.com/sponsors/billgo",
