@@ -1584,12 +1584,14 @@ const MAX_EXPANSION_LEAVES = 10_000;
  * Counts the members one token's expansion has produced so far. Members are only deduplicated within one
  * body, before descending, so every member counted here appears in the final list exactly once.
  */
-interface ExpansionBudget {
+interface ExpansionBudget<Theme extends object = object> {
   leaves: number;
   exceeded: boolean;
+  /** Compacting and indexing an entry list is linear in its length; one token reuses the result at every level. */
+  prepared: Map<readonly ExpansionEntry<Theme>[], { index: ExpansionIndex<Theme> | undefined }>;
 }
 const EXPANSION_LEAF_LIMIT = Symbol("expansion-leaf-limit");
-function countExpansionLeaves(budget: ExpansionBudget, count: number): void {
+function countExpansionLeaves(budget: Pick<ExpansionBudget, "leaves" | "exceeded">, count: number): void {
   budget.leaves += count;
   if (budget.leaves > MAX_EXPANSION_LEAVES) budget.exceeded = true;
   if (budget.exceeded) throw EXPANSION_LEAF_LIMIT;
@@ -3243,8 +3245,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     return this.withExpansionBudget((budget) => this.expandConfiguredExpansionsForInput(context.variantMatch, context, depth, config.shortcuts, "shortcut", undefined, undefined, authority, budget));
   }
 
-  private async withExpansionBudget<T>(expand: (budget: ExpansionBudget) => Promise<T>): Promise<T | typeof EXPANSION_LEAF_LIMIT> {
-    const budget: ExpansionBudget = { leaves: 0, exceeded: false };
+  private async withExpansionBudget<T>(expand: (budget: ExpansionBudget<Theme>) => Promise<T>): Promise<T | typeof EXPANSION_LEAF_LIMIT> {
+    const budget: ExpansionBudget<Theme> = { leaves: 0, exceeded: false, prepared: new Map() };
     try {
       return await expand(budget);
     } catch (error) {
@@ -3283,13 +3285,20 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     fallback?: (input: string, context: RuleContext<Theme>, depth: number) => Promise<ExpansionResult | undefined>,
     inheritedPrefix?: string,
     authority?: ExpansionAuthority<Theme>,
-    budget: ExpansionBudget = { leaves: 0, exceeded: false },
+    budget: ExpansionBudget<Theme> = { leaves: 0, exceeded: false, prepared: new Map() },
   ): Promise<InternalExpansionResult | undefined> {
     if (budget.exceeded) throw EXPANSION_LEAF_LIMIT;
-    const configuredEntries = toArray(entries);
-    if (depth <= 0 || !configuredEntries.length) return;
-
+    if (depth <= 0) return;
     const config = this.getContextConfig(context);
+    let prepared = budget.prepared.get(entries);
+    if (!prepared) {
+      const configured = toArray(entries);
+      prepared = { index: configured.length ? this.getExpansionIndex(configured, entries === config.shortcuts) : undefined };
+      budget.prepared.set(entries, prepared);
+    }
+    const { index } = prepared;
+    if (!index) return;
+
     const normalizedInput = isString(input) ? input : input[1];
     const recordExpansion = config.details
       ? (entry: ExpansionEntry<Theme>) => {
@@ -3304,7 +3313,6 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     let inlineResult: ExpansionInlineValue[] | undefined;
     let matchedPrefix = inheritedPrefix;
 
-    const index = this.getExpansionIndex(configuredEntries, entries === config.shortcuts);
     let staticHit: StaticExpansionHit<Theme> | undefined;
     const staticHits = index.statics.get(normalizedInput);
     if (staticHits) {
@@ -3379,7 +3387,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         const [raw, inputWithoutVariant, handles] = match;
         if (raw !== inputWithoutVariant) {
           // Its strings are expanded again below and counted there; only its inline members end here.
-          const expanded = await this.expandConfiguredExpansionsForInput(inputWithoutVariant, context, depth - 1, entries, label, fallback, inheritedPrefix, authority, { leaves: 0, exceeded: false });
+          const expanded = await this.expandConfiguredExpansionsForInput(inputWithoutVariant, context, depth - 1, entries, label, fallback, inheritedPrefix, authority, { leaves: 0, exceeded: false, prepared: budget.prepared });
           if (expanded) {
             const expandedPrefixes = this._expansionPrefixes.get(expanded) ?? [];
             // The grammar puts `!` before conditions, so `b!` over `d:flex@hover` must give `d:flex!@hover`;

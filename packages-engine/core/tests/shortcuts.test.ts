@@ -642,6 +642,19 @@ describe("shortcut expansion leaf cap", () => {
     expect(result.css).toContain("--leaf:9999");
   });
 
+  it("indexes the shortcut list once per token, however many members it expands", async () => {
+    const g = await createGenerator({ ...rules, shortcuts: tree(10, 3) }, { engine: "ts" });
+    // A per-member rescan made a token's cost grow with the number of shortcut definitions.
+    const indexing = spyOn(g as unknown as { getExpansionIndex: () => unknown }, "getExpansionIndex");
+    try {
+      const result = await g.generate(["root"], { preflights: false });
+      expect(result.matched.has("root")).toBe(true);
+      expect(indexing.mock.calls.length).toBe(1);
+    } finally {
+      indexing.mockRestore();
+    }
+  });
+
   it("matches nothing and warns once when a token would expand past 10,000 leaves", async () => {
     const shortcuts = { ...tree(10, 4), over: "root leaf:99999" };
     const g = await createGenerator({ ...rules, shortcuts }, { engine: "ts" });
