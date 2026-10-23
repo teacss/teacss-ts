@@ -41,3 +41,22 @@ describe("!important utility suffix", () => {
     expect(await css("p:4")).toBe(".p\\:4{padding:calc(var(--spacing) * 4);}");
   });
 });
+
+describe("!important on a shortcut reference", () => {
+  // The grammar is `body[!](@condition)*`: the outer `!` lands before the member's own conditions.
+  const generate = async (shortcuts: Record<string, string>) => {
+    const gen = await createGenerator({ presets: [presetStandard()], shortcuts }, { engine: "ts" });
+    return (await gen.generate(["a"], { preflights: false, minify: true })).css;
+  };
+
+  test("marks a conditioned member important instead of dropping it", async () => {
+    expect(await generate({ a: "b!", b: "d:flex@hover" })).toEqual(".a:hover{display:flex !important;}");
+    expect(await generate({ a: "b!", b: "d:flex!@hover" })).toEqual(".a:hover{display:flex !important;}");
+    expect(await generate({ a: "b!", b: "content:[a@b]@[&.x]" })).toEqual(".a.x{content:a@b !important;}");
+  });
+
+  test("keeps the member's conditions before the reference's own", async () => {
+    expect(await generate({ a: "b!@md", b: "d:flex@hover" })).toEqual("@media (min-width: 1024px){.a:hover{display:flex !important;}}");
+    expect(await generate({ a: "b@md", b: "d:flex@hover" })).toEqual("@media (min-width: 1024px){.a:hover{display:flex;}}");
+  });
+});
