@@ -851,7 +851,7 @@ describe("catalogue correctness", () => {
     const story = readFileSync(join(STORIES, "components/modal.stories.tsx"), "utf8");
 
     expect(story.match(/<form[^>]*method="dialog"/gu)?.length).toBe(2);
-    expect(story.match(/pattern="Teasim"/gu)?.length).toBe(2);
+    expect(story.match(/pattern="TeaCSS"/gu)?.length).toBe(2);
     expect(story.match(/required/gu)?.length).toBe(2);
     expect(story.match(/>\s*Delete workspace\s*</gu)?.length).toBeGreaterThanOrEqual(2);
     expect(story).not.toMatch(/>\s*Delete\s*</u);

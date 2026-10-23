@@ -147,8 +147,8 @@ const rows = [
             </a>
             <ul className={`menu-submenu ${tone.line}`}>
               <li className="menu-item">
-                <a className={`menu-action ${ROW}`} href="#menu-teasim">
-                  teasim
+                <a className={`menu-action ${ROW}`} href="#menu-teacss">
+                  TeaCSS
                 </a>
               </li>
               <li className="menu-item">

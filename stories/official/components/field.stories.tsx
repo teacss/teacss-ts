@@ -260,7 +260,7 @@ const rows = [
           </label>
           <label className="floating-label">
             <span className={`field-label ${tone.text} bg-color:neutral-100`}>Already filled</span>
-            <input className={`input ${tone.input}`} defaultValue="teasim" placeholder="acme-inc" />
+            <input className={`input ${tone.input}`} defaultValue="TeaCSS" placeholder="acme-inc" />
           </label>
         </div>
       ),
