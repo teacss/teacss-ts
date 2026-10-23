@@ -37,9 +37,9 @@ function LiveModal() {
             <label className="field-label" htmlFor="workspace-name">
               Workspace name
             </label>
-            <input aria-describedby="workspace-name-hint" className={`field-base ${tone.input}`} id="workspace-name" pattern="Teasim" required />
+            <input aria-describedby="workspace-name-hint" className={`field-base ${tone.input}`} id="workspace-name" pattern="TeaCSS" required />
             <p className={`m:0 label-1x ${tone.muted}`} id="workspace-name-hint">
-              Enter “Teasim” to confirm.
+              Enter “TeaCSS” to confirm.
             </p>
           </div>
           <div className="modal-footer pos:static@!sm bg-color:neutral-100">
@@ -78,9 +78,9 @@ const rows = [
               <label className="field-label" htmlFor="flattened-workspace-name">
                 Workspace name
               </label>
-              <input aria-describedby="flattened-workspace-name-hint" className={`field-base ${tone.input}`} id="flattened-workspace-name" pattern="Teasim" required />
+              <input aria-describedby="flattened-workspace-name-hint" className={`field-base ${tone.input}`} id="flattened-workspace-name" pattern="TeaCSS" required />
               <p className={`m:0 label-1x ${tone.muted}`} id="flattened-workspace-name-hint">
-                Enter “Teasim” to confirm.
+                Enter “TeaCSS” to confirm.
               </p>
             </div>
             <div className="modal-footer pos:static@!sm bg-color:neutral-100">

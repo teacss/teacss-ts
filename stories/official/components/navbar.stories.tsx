@@ -23,7 +23,7 @@ const rows = [
           <nav aria-label="Primary" className={`${NAVBAR} ${BAR}`}>
             <div className={START}>
               <a className={BRAND} href="#navbar-home">
-                Teasim
+                TeaCSS
               </a>
             </div>
             <div className={CENTER}>
@@ -103,7 +103,7 @@ const rows = [
           <nav aria-label="Account" className={`${NAVBAR} ${BAR}`}>
             <div className={START}>
               <a className={BRAND} href="#navbar-brand-home">
-                Teasim
+                TeaCSS
               </a>
             </div>
             <div className={END}>

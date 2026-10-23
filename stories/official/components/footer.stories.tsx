@@ -37,7 +37,7 @@ const rows = [
             </a>
           </nav>
           <aside>
-            <p className={`m:0 label-1x ${tone.muted}`}>© 2026 Teasim. All rights reserved.</p>
+            <p className={`m:0 label-1x ${tone.muted}`}>© 2026 TeaCSS. All rights reserved.</p>
           </aside>
         </footer>
       ),
@@ -104,7 +104,7 @@ const rows = [
             </a>
           </nav>
           <aside>
-            <p className={`m:0 label-1x ${tone.muted}`}>© 2026 Teasim. All rights reserved.</p>
+            <p className={`m:0 label-1x ${tone.muted}`}>© 2026 TeaCSS. All rights reserved.</p>
           </aside>
         </footer>
       ),
