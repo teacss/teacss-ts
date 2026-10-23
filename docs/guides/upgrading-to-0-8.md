@@ -232,4 +232,4 @@ PostCSS、Rsbuild、Bun 与 Vite 插件的提速不改变产物。
 
 只发布到 npm，VS Code 扩展仍是 0.8.5。没有需要迁移的改动。`@teacss/core` 改为依赖 `@teacss/engine` 0.9.0-alpha.4：
 使用 Rust 引擎时，`generate` 不再默认向引擎请求 `extendedInfo`，热态生成更快，dev 模式下每次改动后的重新生成受益最多；
-生成的 CSS 不变。自己安装了 `@teacss/engine` 的项目，请改用精确版本 0.9.0-alpha.4：它在 npm 上是 `next` 标签，`latest` 仍指向 0.9.0-alpha.3。
+生成的 CSS 不变。自己安装了 `@teacss/engine` 的项目，请改用 0.9.0-alpha.4（它的 `latest` 标签已指向这一版）。
