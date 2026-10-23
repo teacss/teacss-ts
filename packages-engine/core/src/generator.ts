@@ -1578,6 +1578,26 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
   };
 }
 
+/** A token whose shortcut expansion would produce more members than this matches nothing (shared with the Rust engine). */
+const MAX_EXPANSION_LEAVES = 10_000;
+/**
+ * Counts the members one token's expansion has produced so far. Members are only deduplicated within one
+ * body, before descending, so every member counted here appears in the final list exactly once.
+ */
+interface ExpansionBudget {
+  leaves: number;
+  exceeded: boolean;
+}
+const EXPANSION_LEAF_LIMIT = Symbol("expansion-leaf-limit");
+function countExpansionLeaves(budget: ExpansionBudget, count: number): void {
+  budget.leaves += count;
+  if (budget.leaves > MAX_EXPANSION_LEAVES) budget.exceeded = true;
+  if (budget.exceeded) throw EXPANSION_LEAF_LIMIT;
+}
+function expansionLeafLimitMessage(shortcut: string): string {
+  return `shortcut "${shortcut}" expands to more than ${MAX_EXPANSION_LEAVES} utilities and matches nothing`;
+}
+
 class TeacssGeneratorInternal<Theme extends object = object> {
   public readonly version = version;
   public readonly events = createNanoEvents<{
@@ -2235,6 +2255,10 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         if (config.details) context.variants = [...matched[3]];
 
         const expandedShortcut = await this.expandMatchedShortcut(context);
+        if (expandedShortcut === EXPANSION_LEAF_LIMIT) {
+          if (config.warn) warnOnce(expansionLeafLimitMessage(matched[1]));
+          return { direct: true, utils: undefined, staticMatched: false };
+        }
         const utils = expandedShortcut
           ? await this.stringifyShortcuts(context.variantMatch, context, expandedShortcut[0], expandedShortcut[1], expandedShortcut[2])
           : (await this.parseUtilWithOwnership(context.variantMatch, context, false, undefined, source))?.flatMap((i) => this.stringifyUtil(i, context)).filter(notNull);
@@ -3213,10 +3237,20 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     return this.expandConfiguredExpansions(input, context, depth, this.getContextConfig(context).shortcuts, "shortcut");
   }
 
-  private async expandMatchedShortcut(context: RuleContext<Theme>, depth = 5): Promise<InternalExpansionResult | undefined> {
+  private async expandMatchedShortcut(context: RuleContext<Theme>, depth = 5): Promise<InternalExpansionResult | typeof EXPANSION_LEAF_LIMIT | undefined> {
     const config = this.getContextConfig(context);
     const authority: ExpansionAuthority<Theme> = { config };
-    return this.expandConfiguredExpansionsForInput(context.variantMatch, context, depth, config.shortcuts, "shortcut", undefined, undefined, authority);
+    return this.withExpansionBudget((budget) => this.expandConfiguredExpansionsForInput(context.variantMatch, context, depth, config.shortcuts, "shortcut", undefined, undefined, authority, budget));
+  }
+
+  private async withExpansionBudget<T>(expand: (budget: ExpansionBudget) => Promise<T>): Promise<T | typeof EXPANSION_LEAF_LIMIT> {
+    const budget: ExpansionBudget = { leaves: 0, exceeded: false };
+    try {
+      return await expand(budget);
+    } catch (error) {
+      if (error === EXPANSION_LEAF_LIMIT) return EXPANSION_LEAF_LIMIT;
+      throw error;
+    }
   }
 
   async expandConfiguredExpansions(
@@ -3232,8 +3266,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const config = this.getContextConfig(context);
     if (config === this.config && !this._generationContexts.has(context)) this.ensureRuleIndexesCurrent(true);
     const authority: ExpansionAuthority<Theme> | undefined = entries === config.shortcuts && inheritedPrefix === undefined ? { config } : undefined;
-    const expanded = await this.expandConfiguredExpansionsForInput(input, context, depth, entries, label, fallback, inheritedPrefix, authority);
-    if (!expanded) return;
+    const expanded = await this.withExpansionBudget((budget) => this.expandConfiguredExpansionsForInput(input, context, depth, entries, label, fallback, inheritedPrefix, authority, budget));
+    if (!expanded || expanded === EXPANSION_LEAF_LIMIT) return;
     const result: ExpansionResult = [expanded[0], expanded[1]];
     this._expansionPrefixes.set(result, expanded[2]);
     this._expansionPrefixes.set(result[0], expanded[2]);
@@ -3249,7 +3283,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     fallback?: (input: string, context: RuleContext<Theme>, depth: number) => Promise<ExpansionResult | undefined>,
     inheritedPrefix?: string,
     authority?: ExpansionAuthority<Theme>,
+    budget: ExpansionBudget = { leaves: 0, exceeded: false },
   ): Promise<InternalExpansionResult | undefined> {
+    if (budget.exceeded) throw EXPANSION_LEAF_LIMIT;
     const configuredEntries = toArray(entries);
     if (depth <= 0 || !configuredEntries.length) return;
 
@@ -3334,6 +3370,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         .flatMap((value) => splitClassTokens(expandVariantGroup(expandClassGroups(value.trim()), config.separators)))
         .map((value) => ({ prefix: matchedPrefix, value }));
       inlineResult = expansionValues.filter((value): value is Exclude<ExpansionValue, string> => !isString(value)).map((value) => ({ handles: [], value }));
+      countExpansionLeaves(budget, inlineResult.length);
     }
 
     if (!result && isString(input)) {
@@ -3341,7 +3378,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       for (const match of matched) {
         const [raw, inputWithoutVariant, handles] = match;
         if (raw !== inputWithoutVariant) {
-          const expanded = await this.expandConfiguredExpansionsForInput(inputWithoutVariant, context, depth - 1, entries, label, fallback, inheritedPrefix, authority);
+          // Its strings are expanded again below and counted there; only its inline members end here.
+          const expanded = await this.expandConfiguredExpansionsForInput(inputWithoutVariant, context, depth - 1, entries, label, fallback, inheritedPrefix, authority, { leaves: 0, exceeded: false });
           if (expanded) {
             const expandedPrefixes = this._expansionPrefixes.get(expanded) ?? [];
             stringResult = stringResult ?? [];
@@ -3356,12 +3394,11 @@ class TeacssGeneratorInternal<Theme extends object = object> {
               }
             }
             inlineResult = inlineResult ?? [];
-            appendOwnValues(
-              inlineResult,
-              (expanded[0].filter((i) => !isString(i)) as ExpansionInlineValue[]).map((item) => {
-                return { handles: [...item.handles, ...handles], value: item.value };
-              }),
-            );
+            const inherited = (expanded[0].filter((i) => !isString(i)) as ExpansionInlineValue[]).map((item) => {
+              return { handles: [...item.handles, ...handles], value: item.value };
+            });
+            countExpansionLeaves(budget, inherited.length);
+            appendOwnValues(inlineResult, inherited);
           }
         }
       }
@@ -3380,25 +3417,31 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       values.add(value);
       return true;
     });
-    const resolvedStrings = (
-      await Promise.all(
-        uniqueStrings.map(async ({ prefix, value }) => {
-          const nested = await this.expandConfiguredExpansionsForInput(value, context, depth - 1, entries, label, fallback, prefix, authority);
-          const fallbackResult = nested ? undefined : await fallback?.(value, context, depth - 1);
-          const expanded = nested ?? fallbackResult;
-          if (!expanded) return [{ prefix, value }];
-          const expandedPrefixes = this._expansionPrefixes.get(expanded) ?? [];
-          const fallbackOwnership = fallbackResult && this._expansionOwnership.get(fallbackResult[0]);
-          const ownsFallback = fallbackOwnership?.authority.config === config && !!fallbackOwnership.authority.shortcuts && isRuleSnapshotCurrent(config.shortcuts as unknown as Rule<Theme>[], fallbackOwnership.authority.shortcuts);
-          return expanded[0].map((expandedValue, index) => ({
-            // A caller fallback can return declarations, but cannot donate the
-            // enclosing shortcut's prefix to a handmade bare leaf.
-            prefix: nested ? (expandedPrefixes[index] ?? prefix) : ownsFallback && fallbackOwnership.leaves[index] === expandedValue ? fallbackOwnership.prefixes[index] : undefined,
-            value: expandedValue,
-          }));
-        }),
-      )
-    ).flat();
+    // Depth first, one member at a time: the leaf count then stops a runaway token before its later
+    // branches start, instead of after every branch has been expanded.
+    const resolvedStrings: Array<{ prefix: string | undefined; value: string | ExpansionInlineValue }> = [];
+    for (const { prefix, value } of uniqueStrings) {
+      const nested = await this.expandConfiguredExpansionsForInput(value, context, depth - 1, entries, label, fallback, prefix, authority, budget);
+      const fallbackResult = nested ? undefined : await fallback?.(value, context, depth - 1);
+      const expanded = nested ?? fallbackResult;
+      if (!nested) countExpansionLeaves(budget, fallbackResult ? fallbackResult[0].length : 1);
+      if (!expanded) {
+        appendOwn(resolvedStrings, { prefix, value });
+        continue;
+      }
+      const expandedPrefixes = this._expansionPrefixes.get(expanded) ?? [];
+      const fallbackOwnership = fallbackResult && this._expansionOwnership.get(fallbackResult[0]);
+      const ownsFallback = fallbackOwnership?.authority.config === config && !!fallbackOwnership.authority.shortcuts && isRuleSnapshotCurrent(config.shortcuts as unknown as Rule<Theme>[], fallbackOwnership.authority.shortcuts);
+      for (let index = 0; index < expanded[0].length; index++) {
+        const expandedValue = expanded[0][index];
+        appendOwn(resolvedStrings, {
+          // A caller fallback can return declarations, but cannot donate the
+          // enclosing shortcut's prefix to a handmade bare leaf.
+          prefix: nested ? (expandedPrefixes[index] ?? prefix) : ownsFallback && fallbackOwnership.leaves[index] === expandedValue ? fallbackOwnership.prefixes[index] : undefined,
+          value: expandedValue,
+        });
+      }
+    }
     const resolved = [...resolvedStrings, ...(inlineResult ?? []).map((value) => ({ prefix: matchedPrefix, value }))].filter(({ value }) => !!value);
     const leaves = resolved.map(({ value }) => value);
     const prefixes = resolved.map(({ prefix }) => prefix);

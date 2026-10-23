@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it, spyOn } from "bun:test";
 import { type ConditionResolver, createConditionVariant, createGenerator, type ExpansionValue, type RuleContext } from "../src";
 
 /**
@@ -600,5 +600,62 @@ describe("shortcut generation", () => {
     const res = await g.generate("btn", { preflights: false, minify: true });
     expect(res.getLayer("shortcuts")).toContain(".btn");
     expect(res.getLayer("utilities")).not.toContain(".btn");
+  });
+});
+
+describe("shortcut expansion leaf cap", () => {
+  const rules: Parameters<typeof createGenerator>[0] = { rules: [[/^leaf:(\d+)$/, ([, n]) => ({ "--leaf": n })]] };
+  /** A uniform tree: `fanOut` members per shortcut, `levels` shortcut levels, distinct leaves. */
+  function tree(fanOut: number, levels: number) {
+    const shortcuts: Record<string, string> = {};
+    let next = 0;
+    const build = (name: string, level: number) => {
+      const members: string[] = [];
+      for (let index = 0; index < fanOut; index++) {
+        if (level === levels - 1) members.push(`leaf:${next++}`);
+        else {
+          members.push(`${name}-${index}`);
+          build(`${name}-${index}`, level + 1);
+        }
+      }
+      shortcuts[name] = members.join(" ");
+    };
+    build("root", 0);
+    return shortcuts;
+  }
+  const leaves = async (shortcuts: Record<string, string>) => {
+    const g = await createGenerator({ ...rules, shortcuts }, { engine: "ts" });
+    return (await g.expandShortcut("root", g.makeContext("root", ["root", "root", [], new Set()])))?.[0].length;
+  };
+
+  it("counts duplicates once within a body and once per branch across bodies", async () => {
+    expect(await leaves({ root: "leaf:1 leaf:1 leaf:2" })).toBe(2);
+    expect(await leaves({ root: "a b", a: "leaf:1 leaf:2", b: "leaf:1 leaf:2" })).toBe(4);
+    expect(await leaves({ root: "a b c", a: "d e", b: "d e", c: "d e", d: "leaf:1 leaf:2", e: "leaf:3" })).toBe(9);
+  });
+
+  it("expands exactly 10,000 leaves and generates their CSS", async () => {
+    expect(await leaves(tree(10, 4))).toBe(10_000);
+    const g = await createGenerator({ ...rules, shortcuts: tree(10, 4) }, { engine: "ts" });
+    const result = await g.generate(["root"], { preflights: false });
+    expect(result.matched.has("root")).toBe(true);
+    expect(result.css).toContain("--leaf:9999");
+  });
+
+  it("matches nothing and warns once when a token would expand past 10,000 leaves", async () => {
+    const shortcuts = { ...tree(10, 4), over: "root leaf:99999" };
+    const g = await createGenerator({ ...rules, shortcuts }, { engine: "ts" });
+    const warning = spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const started = performance.now();
+      const result = await g.generate(["over"], { preflights: false });
+      expect(result.css).toBe("");
+      expect(result.matched.has("over")).toBe(false);
+      expect(warning.mock.calls.filter(([, message]) => String(message).includes('shortcut "over" expands to more than 10000 utilities and matches nothing'))).toHaveLength(1);
+      expect(await g.expandShortcut("over", g.makeContext("over", ["over", "over", [], new Set()]))).toBeUndefined();
+      expect(performance.now() - started).toBeLessThan(5_000);
+    } finally {
+      warning.mockRestore();
+    }
   });
 });
