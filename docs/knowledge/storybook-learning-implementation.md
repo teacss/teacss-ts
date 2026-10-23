@@ -1,7 +1,20 @@
 # Storybook 页内学习实施与验收
 
-本记录对应 [v03 提案](../proposals/v03-storybook-in-page-learning.md)及
-[v03.1–v03.5 specs](../specs/index.md)。实现沿用 Storybook 10.6.1，保持 TeaCSS 0.6.8 的公共契约。
+2026-10-23 在 TeaCSS 品牌文案清理后重新验收：开发版与静态版均通过 Chromium、Firefox、
+WebKit 检查，每个环境 / 引擎组合覆盖 544 个叶子、829 个场景及 10 项共享交互。
+上下文、栏目、视觉细节、导航与独立间距消费示例检查通过；Chrome 原生 200% 缩放检查了
+padding 和 field 的换行、宽度、交互与键盘焦点，完成后恢复 100%。当前覆盖清单的
+544 个叶子均为 verified，证据绑定源码哈希
+`a147855fa4e7727141a2174cd9844e4b88492106e4612caf97dea229585c10f2`。
+[上一轮验收快照](https://github.com/teacss/teacss-ts/blob/6bd9ea8ea0f1a114adfcce721c82fd7a1df0890e/.storybook/acceptance.json)
+保留原始出处；`historicalEvidence` 中的旧性能与缩放记录不用于接受当前源码。
+
+本文保留首次实施与后续 Try it 完善的历史记录。下文的版本、页面数量、测试数量和性能测量
+均属于当次交付；当前验收状态以 [acceptance.json](../../.storybook/acceptance.json) 和
+[coverage.generated.json](../../.storybook/coverage.generated.json) 为准。
+
+首次实施对应 [v03 提案](../proposals/v03-storybook-in-page-learning.md)及
+[v03.1–v03.5 specs](../specs/index.md)，当时使用 Storybook 10.6.1，保持 TeaCSS 0.6.8 的公共契约。
 
 ## 交付内容
 
