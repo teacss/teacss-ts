@@ -113,7 +113,7 @@ or `src/index.css` containing a top-level empty `@teacss;`.
 | `@safelist` | Add tokens independently of scanning; entries accumulate and deduplicate. |
 | `@custom` | Configure scalar namespaces; mode blocks change colors only. A statement `@custom office "indigo";` binds a color name to a complete palette. |
 | Six `@<role>` list directives | Declare selectable physical palettes; see [DOM context](#dom-context). |
-| `@shortcut` | Register a composition; later declarations win. Expansion stops at five levels; a token that would expand to more than 10,000 members matches nothing and warns once (both engines). |
+| `@shortcut` | Register a composition; later declarations win. Expansion stops at five levels. A token with more than 10,000 members after expansion matches nothing and warns once (both engines); a member reached through different references counts each time. |
 | `@teacss` | Insert generated CSS. |
 
 There is no `teacss.config.*`, `@theme`, singular `@preset` or whole-theme

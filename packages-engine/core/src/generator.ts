@@ -1595,7 +1595,7 @@ function countExpansionLeaves(budget: ExpansionBudget, count: number): void {
   if (budget.exceeded) throw EXPANSION_LEAF_LIMIT;
 }
 function expansionLeafLimitMessage(shortcut: string): string {
-  return `shortcut "${shortcut}" expands to more than ${MAX_EXPANSION_LEAVES} utilities and matches nothing`;
+  return `shortcut "${shortcut}" expands to more than ${MAX_EXPANSION_LEAVES} members (repeats included) and matches nothing`;
 }
 
 class TeacssGeneratorInternal<Theme extends object = object> {
