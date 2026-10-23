@@ -651,7 +651,7 @@ describe("shortcut expansion leaf cap", () => {
       const result = await g.generate(["over"], { preflights: false });
       expect(result.css).toBe("");
       expect(result.matched.has("over")).toBe(false);
-      expect(warning.mock.calls.filter(([, message]) => String(message).includes('shortcut "over" expands to more than 10000 utilities and matches nothing'))).toHaveLength(1);
+      expect(warning.mock.calls.filter(([, message]) => String(message).includes('shortcut "over" expands to more than 10000 members (repeats included) and matches nothing'))).toHaveLength(1);
       expect(await g.expandShortcut("over", g.makeContext("over", ["over", "over", [], new Set()]))).toBeUndefined();
       expect(performance.now() - started).toBeLessThan(5_000);
     } finally {
