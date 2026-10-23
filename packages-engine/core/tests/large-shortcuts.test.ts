@@ -34,6 +34,7 @@ it("stringifies large shortcut compositions without exceeding Node's argument li
     ]),
     stdout: "pipe",
     stderr: "pipe",
+    env: { ...process.env, TEACSS_ENGINE: "ts" },
   });
   const [output, errors, exitCode] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
 

@@ -75,6 +75,7 @@ it("preserves large staging and cleanup error lists under Node", async () => {
         `,
       ]),
       stdout: "pipe",
+      env: { ...process.env, TEACSS_ENGINE: "ts" },
       stderr: "pipe",
     });
     const [output, errors, exitCode] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);

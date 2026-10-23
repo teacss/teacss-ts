@@ -126,7 +126,7 @@ describe("shortcut generation", () => {
   });
 
   it("uses renamed entries from an external expansion list without a config reload", async () => {
-    const g = await gen({});
+    const g = await createGenerator({}, { engine: "ts" });
     const context = g.makeContext("old", ["old", "old", [], new Set()]);
     const entries: typeof g.config.shortcuts = [["old", "paint"]];
     expect((await g.expandConfiguredExpansions("old", context, 5, entries, "shortcut"))?.[0]).toEqual(["paint"]);
@@ -139,7 +139,7 @@ describe("shortcut generation", () => {
   });
 
   it("uses edited prefixes from an external expansion list without a config reload", async () => {
-    const g = await gen({});
+    const g = await createGenerator({}, { engine: "ts" });
     const context = g.makeContext("x-combo", ["x-combo", "x-combo", [], new Set()]);
     const prefixes = ["x-"];
     const entries: typeof g.config.shortcuts = [["combo", "paint", { prefix: prefixes }]];
@@ -153,7 +153,7 @@ describe("shortcut generation", () => {
   });
 
   it("uses a replacement dynamic matcher from an external expansion list", async () => {
-    const g = await gen({});
+    const g = await createGenerator({}, { engine: "ts" });
     const context = g.makeContext("old", ["old", "old", [], new Set()]);
     const entries: typeof g.config.shortcuts = [["old", "paint"]];
     expect((await g.expandConfiguredExpansions("old", context, 5, entries, "shortcut"))?.[0]).toEqual(["paint"]);
@@ -166,7 +166,7 @@ describe("shortcut generation", () => {
   });
 
   it("refreshes direct expansion after a prepared shortcut is renamed in place", async () => {
-    const owner = await gen({});
+    const owner = await createGenerator({}, { engine: "ts" });
     const prepared = await owner.prepareConfig({ shortcuts: [["old", "paint"]] });
     const g = prepared.generator;
     const context = g.makeContext("old", ["old", "old", [], new Set()]);
@@ -192,7 +192,7 @@ describe("shortcut generation", () => {
   });
 
   it("reindexes a prepared shortcut that changes from a static name to a dynamic matcher", async () => {
-    const owner = await gen({});
+    const owner = await createGenerator({}, { engine: "ts" });
     const prepared = await owner.prepareConfig({ shortcuts: [["old", "paint"]] });
     const g = prepared.generator;
     const entries = prepared.config.shortcuts;

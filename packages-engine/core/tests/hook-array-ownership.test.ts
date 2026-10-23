@@ -206,7 +206,7 @@ it("does not create an inherited variant branch exposed by a result getter", asy
 });
 
 it("does not snapshot inherited variant handlers exposed by an earlier handler getter", async () => {
-  const generator = await createGenerator();
+  const generator = await createGenerator({}, { engine: "ts" });
   const first: VariantHandler = {};
   const handlers: VariantHandler[] = [first, { selector: () => ".inherited" }];
   Object.setPrototypeOf(handlers, Object.assign([], { 1: handlers[1] }));
@@ -243,7 +243,7 @@ it("does not emit inherited postprocessor results exposed by an earlier getter",
 });
 
 it("does not group inherited preflights exposed by an earlier layer getter", async () => {
-  const generator = await createGenerator();
+  const generator = await createGenerator({}, { engine: "ts" });
   const preflights: Preflight[] = [
     {
       get layer() {
