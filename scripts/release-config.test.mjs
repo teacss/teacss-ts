@@ -43,35 +43,35 @@ describe("release configuration", () => {
     }
   });
 
-  it("keeps every versioned package at 0.9.0-alpha.5", () => {
+  it("keeps every versioned package at 0.9.0", () => {
     const versions = readVersionedManifests()
       .map(({ manifest }) => `${manifest.name}@${manifest.version}`)
       .sort();
 
     expect(versions).toEqual([
-      "@teacss/astro@0.9.0-alpha.5",
-      "@teacss/autocomplete@0.9.0-alpha.5",
-      "@teacss/bun@0.9.0-alpha.5",
-      "@teacss/classes@0.9.0-alpha.5",
-      "@teacss/cli@0.9.0-alpha.5",
-      "@teacss/config@0.9.0-alpha.5",
-      "@teacss/core@0.9.0-alpha.5",
-      "@teacss/directives@0.9.0-alpha.5",
-      "@teacss/inspector@0.9.0-alpha.5",
-      "@teacss/language-server@0.9.0-alpha.5",
-      "@teacss/language-service@0.9.0-alpha.5",
-      "@teacss/postcss@0.9.0-alpha.5",
-      "@teacss/preset-icons@0.9.0-alpha.5",
-      "@teacss/preset-official@0.9.0-alpha.5",
-      "@teacss/preset-standard@0.9.0-alpha.5",
-      "@teacss/rsbuild@0.9.0-alpha.5",
-      "@teacss/rule-helpers@0.9.0-alpha.5",
-      "@teacss/runtime@0.9.0-alpha.5",
-      "@teacss/storybooks@0.9.0-alpha.5",
-      "@teacss/vite@0.9.0-alpha.5",
-      "@teacss/vscode@0.9.0-alpha.5",
-      "@teacss/workspace@0.9.0-alpha.5",
-      "teacss@0.9.0-alpha.5",
+      "@teacss/astro@0.9.0",
+      "@teacss/autocomplete@0.9.0",
+      "@teacss/bun@0.9.0",
+      "@teacss/classes@0.9.0",
+      "@teacss/cli@0.9.0",
+      "@teacss/config@0.9.0",
+      "@teacss/core@0.9.0",
+      "@teacss/directives@0.9.0",
+      "@teacss/inspector@0.9.0",
+      "@teacss/language-server@0.9.0",
+      "@teacss/language-service@0.9.0",
+      "@teacss/postcss@0.9.0",
+      "@teacss/preset-icons@0.9.0",
+      "@teacss/preset-official@0.9.0",
+      "@teacss/preset-standard@0.9.0",
+      "@teacss/rsbuild@0.9.0",
+      "@teacss/rule-helpers@0.9.0",
+      "@teacss/runtime@0.9.0",
+      "@teacss/storybooks@0.9.0",
+      "@teacss/vite@0.9.0",
+      "@teacss/vscode@0.9.0",
+      "@teacss/workspace@0.9.0",
+      "teacss@0.9.0",
     ]);
   });
 
@@ -80,7 +80,7 @@ describe("release configuration", () => {
     const versions = [...workspaceSection.matchAll(/^\s+"version": "([^"]+)",$/gm)].map((match) => match[1]);
 
     expect(versions.length).toEqual(22);
-    expect([...new Set(versions)]).toEqual(["0.9.0-alpha.5"]);
+    expect([...new Set(versions)]).toEqual(["0.9.0"]);
   });
 
   it("keeps the partial-release runbook pinned to the release version", () => {
