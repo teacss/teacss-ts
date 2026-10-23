@@ -356,8 +356,7 @@ paint inputs are `--bg-pattern-primary-color` and `--bg-pattern-neutral-color`.
 Primary falls back to `currentColor`; neutral falls back to primary, then
 `currentColor`. Grid strokes start at the tile center to leave the initial edges clear.
 See the [catalogue](../../packages-presets/preset-official/README.md#background-patterns)
-for the twelve complete names and exact geometry. Cross-repository consumer
-acceptance is recorded in the [execution plan](../plans/official-background-patterns.md).
+for the twelve complete names and exact geometry.
 
 Icons provides `icon:<collection>-<name>[?mask|?bg|?auto]` with no runtime script.
 Bundled `logo` (Boxicons Brands), `lucide`, `carbon`, `flagpack` and `crypto` load on demand;

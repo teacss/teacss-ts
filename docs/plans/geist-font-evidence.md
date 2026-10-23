@@ -80,4 +80,4 @@ CLI stdout、没有输出目标的 PostCSS/Bun 保留有效 data URL。
 独立字体工作树和整合后的根工作树均通过六宿主构建检查，以及 Chromium、Firefox、WebKit 的 21 个宿主/内嵌组合。
 每个文件输出先只请求 Sans Latin，随后显式加载 Sans Extended、Mono Latin、Mono Extended，四份响应摘要匹配且无错误或重复请求。
 根工作树还核对了实际 0.8.5 tarball 的四份字体与 OFL 摘要，以及 Next 示例最终 CSS 的四份字体资源。
-完整验收记录见[实施计划](geist-alignment.md)。
+完整验收记录见[实施计划](https://github.com/teacss/teacss-ts/blob/6480c88e5269eeeabd91368c4b233d87010f5bbb/docs/plans/geist-alignment.md)。

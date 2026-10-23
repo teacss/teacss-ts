@@ -15,7 +15,7 @@ target-version: 0.6.7
 [完整落地方案](../specs/v02.1-background-pattern-geometry.md)已补齐主副墨色接口、
 逐项叶子、代码接入、迁移顺序和验收，并纳入 Storybook 图案展示优化及四个一级目录默认展开。
 新名称从已发布的 npm 0.6.7 起可用，0.6.6 不包含它们。
-运行及迁移证据见[实施计划](../plans/official-background-patterns.md)；
+运行及迁移证据见[实施计划](https://github.com/teacss/teacss-ts/blob/6480c88e5269eeeabd91368c4b233d87010f5bbb/docs/plans/official-background-patterns.md)；
 当前发布行为继续以 [v0 契约](v00-teacss.md)为准；用户授权的目标版本为 0.6.7。
 
 ## 1. 目标与归属

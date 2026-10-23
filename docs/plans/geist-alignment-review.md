@@ -42,7 +42,7 @@
 ## Consider / Noted / Dismissed
 
 无额外待定项。WebKit 不支持 forced-colors 模拟，不能把其跳过记为已通过；Chromium 与 Firefox 覆盖该项。
-最终三引擎、Storybook 和完整验证结果由[实施计划](geist-alignment.md)记录，审阅者未代跑或代证。
+最终三引擎、Storybook 和完整验证结果由[实施计划](https://github.com/teacss/teacss-ts/blob/6480c88e5269eeeabd91368c4b233d87010f5bbb/docs/plans/geist-alignment.md)记录，审阅者未代跑或代证。
 
 ## Agreement map
 
