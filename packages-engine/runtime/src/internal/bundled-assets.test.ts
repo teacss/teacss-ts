@@ -25,6 +25,13 @@ test("rejects changed bytes with an intact owned digest", () => {
   expect(() => collectBundledAssets(`a{src:url('${url.replace(bytes.toString("base64"), Buffer.from("wOF2changed").toString("base64"))}')}`)).toThrow("Invalid TeaCSS bundled font");
 });
 
+test("rejects changed bytes behind a digest an earlier stylesheet already verified", () => {
+  expect(collectBundledAssets(`a{src:url('${url}')}`)).toHaveLength(1);
+  const changed = url.replace(bytes.toString("base64"), Buffer.from("wOF2changed").toString("base64"));
+  expect(() => collectBundledAssets(`a{src:url('${changed}')}`)).toThrow("Invalid TeaCSS bundled font");
+  expect(() => collectBundledAssets(`a{src:url('${url}');src:url('${changed}')}`)).toThrow("Invalid TeaCSS bundled font");
+});
+
 // The css-tree walk this module used before it scanned the fixed URL format directly.
 function parsedOccurrences(css: string, context: "stylesheet" | "value" = "stylesheet") {
   const found: Array<{ start: number; end: number; digest: string }> = [];

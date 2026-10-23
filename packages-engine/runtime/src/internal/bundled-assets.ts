@@ -23,16 +23,21 @@ const isSpace = (code: number) => code === 32 || code === 9 || code === 10 || co
  * it never escapes them, so a scan finds what a full CSS parse would without building a tree.
  */
 function* urlTokens(css: string): Generator<{ start: number; end: number; value: string }> {
+  const next = /\/\*|["']|url\(/gi;
   for (let index = 0; index < css.length; ) {
+    next.lastIndex = index;
+    const found = next.exec(css);
+    if (!found) break;
+    index = found.index;
     const code = css.charCodeAt(index);
-    if (code === 47 && css.charCodeAt(index + 1) === 42) {
+    if (code === 47) {
       const close = css.indexOf("*/", index + 2);
       index = close < 0 ? css.length : close + 2;
     } else if (code === 34 || code === 39) {
       index++;
       while (index < css.length && css.charCodeAt(index) !== code) index += css.charCodeAt(index) === 92 ? 2 : 1;
       index++;
-    } else if ((code === 117 || code === 85) && css.slice(index, index + 4).toLowerCase() === "url(" && !/[\w\\-]/.test(css[index - 1] ?? "")) {
+    } else if (!/[\w\\-]/.test(css[index - 1] ?? "")) {
       const start = index;
       let cursor = index + 4;
       while (isSpace(css.charCodeAt(cursor))) cursor++;
@@ -60,6 +65,23 @@ function* urlTokens(css: string): Generator<{ start: number; end: number; value:
   }
 }
 
+/** Fonts already decoded and checked, by digest; a stylesheet rewrite on every dev save reuses them. */
+const verifiedAssets = new Map<string, BundledAsset>();
+const verifiedBase64 = new Map<string, string>();
+
+function verifiedAsset(digest: string, base64: string): BundledAsset {
+  const known = verifiedAssets.get(digest);
+  if (known && verifiedBase64.get(digest) === base64) return known;
+  const bytes = Buffer.from(base64, "base64");
+  if (bytes.toString("base64") !== base64 || bytes.toString("ascii", 0, 4) !== "wOF2" || createHash("sha256").update(bytes).digest("hex") !== digest) {
+    throw new Error(`Invalid TeaCSS bundled font ${digest}`);
+  }
+  const asset = { digest, bytes };
+  verifiedAssets.set(digest, asset);
+  verifiedBase64.set(digest, base64);
+  return asset;
+}
+
 export function collectBundledAssets(css: string): BundledAssetOccurrence[] {
   if (!css.includes(";teacss=v1-")) return [];
   const occurrences: BundledAssetOccurrence[] = [];
@@ -68,14 +90,12 @@ export function collectBundledAssets(css: string): BundledAssetOccurrence[] {
     const match = BRAND.exec(value);
     if (!match) continue;
     const [, digest, base64] = match;
-    const bytes = Buffer.from(base64, "base64");
-    if (bytes.toString("base64") !== base64 || bytes.toString("ascii", 0, 4) !== "wOF2" || createHash("sha256").update(bytes).digest("hex") !== digest) {
-      throw new Error(`Invalid TeaCSS bundled font ${digest}`);
-    }
     let asset = resources.get(digest);
     if (!asset) {
-      asset = { digest, bytes };
+      asset = verifiedAsset(digest, base64);
       resources.set(digest, asset);
+    } else if (verifiedBase64.get(digest) !== base64) {
+      throw new Error(`Invalid TeaCSS bundled font ${digest}`);
     }
     occurrences.push({ start, end, asset });
   }
