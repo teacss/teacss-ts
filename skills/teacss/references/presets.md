@@ -432,7 +432,6 @@ text order is not CSS order, and `cn` keeps different pattern names; pick one
 through a recipe variant. At equal specificity an ordinary utility wins over the
 shortcut, and important beats ordinary. When both are important, the utility
 wins with native layers off and the shortcut layer wins with native layers on.
-Existing Aster components have their own [migration mapping](upgrading.md#background-patterns).
 
 ## Icons
 

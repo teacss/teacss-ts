@@ -52,12 +52,6 @@ export default presetStandard({ preflight: true });
 [背景图案](../../skills/teacss/references/presets.md#background-patterns)。
 无需基础类或 JavaScript，普通 HTML 启用 `standard,official` 即可使用。
 
-Aster 迁移保留 16 种 Pattern 与 20 种 Gradient；11 项同名图案和 letter-grid
-复用 Official。checkerboard-grid、graph-paper、letter-grid 的网格线移到周期中央，
-避免初始边线与容器边框重叠。颜色比例、24px letter 尺寸、调用方覆盖及四项本地图案
-保留，具体映射见 [Skill 升级说明](../../skills/teacss/references/upgrading.md#background-patterns)。
-消费者迁移和真实包验收状态见[实施计划](../plans/official-background-patterns.md)。
-
 ## 从 0.6.3 升级到 0.6.7
 
 将使用中的 TeaCSS 包统一到 `0.6.7`，同步替换以下名称，再重新生成 CSS 与应用产物：
