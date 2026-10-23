@@ -110,7 +110,7 @@ dev 产物 20000 × 300：1 256 582 字节，sha256 前缀 `f331621ed7b8`。teac
 
 剩余顺序（2026-10-22 更新）：T5 现在做 → C1 发布后升级引擎并验收 → 所有者定版本号并发布 → T4。所有者也可以选择先发布不等 C1，那样 T4 分两轮：发布后一轮，C1 落地后再一轮。
 
-- [ ] C1 teacss-rs：facade 的 `generate` 只在调用方要求时请求 `extendedInfo`
+- [x] C1 teacss-rs：facade 的 `generate` 只在调用方要求时请求 `extendedInfo`
   - 归属：`@teacss/engine` 的 facade（teacss-rs `src/facade/generator.ts`，规格 v02.9 §3.6）。teacss-ts 不改代码；
     本计划只把证据与验收送到 teacss-rs 会话，由所有者决定。
   - Depends on：无。
@@ -130,6 +130,7 @@ dev 产物 20000 × 300：1 256 582 字节，sha256 前缀 `f331621ed7b8`。teac
     （integrity 取自 registry，不用 `bun install` 重算，见上一计划的做法）；`bun run verify`、`check:engine-equivalence`、
     `TEACSS_ENGINE=rust bun test packages-engine/core packages-engine/runtime packages-engine/config`（应为 1 879 / 23）、
     `facade-cost.mjs` 与 `hook-timing.mjs` 复测；记入 §4。
+  - 状态（2026-10-23）：随 `@teacss/engine` 0.9.0-alpha.4 发布（npm `next`），本仓库已升级并验收，见 §4 的 C1 行。
 
 - [x] T5 rsbuild：入口配置未变时复用生成器（dev 每次源码改动不再新建 Engine）
   - 来源：回答 teacss-rs 时读代码发现，未实测。`plugin.ts:440` 在入口 CSS 带配置（`@presets`、`@source`、`@custom` 等，
@@ -223,12 +224,13 @@ dev 产物 20000 × 300：1 256 582 字节，sha256 前缀 `f331621ed7b8`。teac
 | T0（Bun） | 2026-10-22 | 进程内 `Bun.build`（Bun 1.4.3，`minify: true`），两种引擎各 5 次，负载 6–9。20000 × 300：rs 构建 186 ms（181–191），其中生成入口的 `onLoad`（扫描、读文件、抽取、生成、字体重写）146 ms（142–155）；ts 432 / 391。1000 × 300：rs 33 / 16，ts 64 / 40。产物：20000 × 300 为 1 074 839 字节（sha256 `8e71d78fd77a…`），1000 × 300 为 102 068 字节（`94c9248b2ba8…`），两种引擎相同。 | scratchpad 的 `bun-build.mjs`，结果 `bun-t0.jsonl` |
 | T3 | 2026-10-22 | `generateSources` 的 `sources` 改为可选：调用方只给路径时由 runtime 读文件，Rust 引擎且默认抽取器未被替换时一次 `engine.extractFiles(paths)`，否则按原来的 `readSourceFile` 规则逐个读；读失败的文件回落到 `readSourceFile`（ENOENT 视为空，其它抛出）。Rsbuild、Bun、directives 的调用方不再自己读文件，`readSources` 回调保留名字，返回值的 `sources` 变为可选。设计记录在 scratchpad 的 `t3-architect.md`（备选：另开 `generateFiles` 入口，会改公开回调的名字，放弃）。改后同样条件：Bun rs 20000 × 300 构建 176 ms（173–179）、入口 `onLoad` 138（138–141），比 T0 少 8 ms，超出两轮各自的波动范围；Rsbuild rs 20000 × 300 默认 352（333–353），比 T2 后的 361 少 9 ms，在噪声内；ts 两边不变（路径未动）。限制因素：300 个文件的抽取从 300 次 JS 读文件加 300 次 NAPI 调用（§1 实测 20 ms）变成一次原生调用（8–9 ms，含读文件）。产物与 T0 完全相同（`8e71d78fd77a…`、`d3046721f45d…`）。新增 4 个 runtime 单元测试：原生一次调用、`E_IO` 回落（含缺失与不可读）、默认抽取器被替换时仍走 JS、TS 引擎下文件路径与内联内容产物相同。`verify`、`check:engine-equivalence`（8 个示例）通过。 | 本行所在 PR；`bun-t3.jsonl`、`rsbuild-t3.jsonl` |
 | T5 | 2026-10-22 | 先测确认：Rsbuild 开发模式进程内 `build({ watch: true })`，入口 `@presets "standard"; @source "./**/*.js"; @teacss;`，改 `src/gen-000.js` 5 次，两种引擎每次改动都新建 1 个生成器（`ENGINE_STATS` 计数），入口 transform rs 约 185 ms、ts 约 600 ms。改法：`lastEntryGenerators` 的记录多存入口文本与配置输入签名（`state.sources` 每个文件的 mtime、ctime、size、ino，加 `probeSourceDeclarations` 对 `@source` 声明的签名）；入口 id、文本、签名都相同就复用上一次的生成器，只重新扫描与生成。解析期间被改过的文件（mtime 或 ctime 不早于解析开始）让这次结果不进入复用；入口只靠普通 `@import` 回落到发现的配置时不复用。`resolveEntryGenerator` 的内部返回值多一个 `declarations`。失败恢复与 `applyGenerators` 共享不变。改前改后交替各 3 轮 × 5 次改动（每格 15 次），负载 23–29（12 核，无法停）：rs 入口 transform 196 ms（180–422）→ 116 ms（100–248），每次改动新建生成器 1 → 0，整次重建 369 → 294 ms；ts 696（585–1047）→ 260（236–363）。rs 少掉的 80 ms 与 §1 的首次 generate 冷编译（85–89 ms）相符；改后剩下的主要是 facade 热态 generate（§1 实测 78 ms，C1 处理）。dev 产物改前改后、两种引擎都是 1 174 873 字节（sha256 `a74db839c478…`），生产构建仍为 `d3046721f45d…`。新增 2 个测试：只改扫描源码时第二次 transform 调用 `createGenerator` 0 次；入口文本、`@import` 的配置文件、本地预设、`@source` 下新增带 `@safelist` 的 `.css` 四种改动各新建一次，且新建后再跑一次复用。两个测试在旧代码上都以 Expected 1 / Received 2 失败；去掉签名里的声明探测或文件 stat，各有一个用例失败。`verify`（12 736 pass）、`check:engine-equivalence`（8 个示例）通过。 | 本行所在 PR；scratchpad 的 `rsbuild-dev-t5.mjs`，结果 `t5-before.jsonl`、`t5-ab.jsonl` |
+| C1 | 2026-10-23 | 升级到 `@teacss/engine` 0.9.0-alpha.4（catalog 与 `packages-engine/core` 的精确版本，`bun.lock` 手工改主包与 8 个平台包，integrity 取自 registry）。facade 只在 `extendedInfo` 为真时向引擎请求它，且请求 `css: false`。`facade-cost.mjs` 20 010 token，3 次各取 5 次热态中位数：facade `generate(Set, { minify: false })` 15.4–16.4 ms（原 78，目标 ≤ 20），首次 55.8–56.6；引擎直接调用不带 `extendedInfo` 5.2–6.0 ms、带 55–56 ms；产物 1 254 288 字节，与改前相同。`hook-timing.mjs` 各 5 次：Vite `build()` rs 20000 × 300 为 288 ms（`buildEnd` 193），没有达到 ≤ 230 的预期；ts 681。推断（未拆分实测）：生产构建只调用一次 `generate`，走的是冷路径（首次约 56 ms，加上实例冷编译），C1 降的是热态，所以对 dev 的每次变更有效，对一次性构建影响小。四格哈希 `ee274f23…`、`f4ea28ce…` 不变。`verify`、`check:engine-equivalence`（8 个示例）通过；`TEACSS_ENGINE=rust` 跑 core、runtime、config 为 1 910 pass / 0 fail（23 个用例已在 #912 固定到 ts）。负载 9–18。 | 本行所在 PR；scratchpad 的 `facade-cost.mjs`、`hook-timing.mjs`，结果 `hook-a4.json` |
 
 验收：
 
 | 标准 | 目标 |
 | --- | --- |
-| rs 20000 × 300 的 Vite `build()` 进程内 | C1 落地后 ≤ 230 ms（现 296）。本仓库的 T1–T3 对该语料的 Vite 构建没有影响 |
+| rs 20000 × 300 的 Vite `build()` 进程内 | C1 落地后 ≤ 230 ms（现 296）。本仓库的 T1–T3 对该语料的 Vite 构建没有影响。实测：288，未达到，见 §4 的 C1 行 |
 | 任何含字面量 Bézier 的项目，守卫一次 | ≤ 6 ms（原 44 ms，1.17 MB）。实测：5 ms |
 | rs 20000 × 300 的 Rsbuild 生产构建 | T2 后 ≤ 370 ms（T0：默认 391，`optimize: false` 370，`optimize()` 本身 24）；T3 再减抽取差。实测：T2 后 361，T3 后 352 |
 | rs 20000 × 300 的 Bun 构建 | 入口 `onLoad` 比 T0 的 146 ms 少抽取差（约 10 ms）。实测：138 ms |
