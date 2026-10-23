@@ -69,7 +69,7 @@ Run from zsh or bash. This release uses the following version and packages;
 check them against the saved record:
 
 ```sh
-release_version=0.9.0-alpha.4
+release_version=0.9.0-alpha.5
 release_registry=https://registry.npmjs.org/
 release_packages=(
   @teacss/astro
@@ -118,7 +118,7 @@ Repeat once to allow for propagation. Only an explicit `E404` means missing;
 stop on every other lookup error. For each published package, record:
 
 ```sh
-npm view "@teacss/core@0.9.0-alpha.4" name version dist.integrity dist.tarball --json \
+npm view "@teacss/core@0.9.0-alpha.5" name version dist.integrity dist.tarball --json \
   --registry=https://registry.npmjs.org/
 ```
 
@@ -131,7 +131,7 @@ Follow the package order in `release.json`, skipping verified published
 packages. Use the exact saved tarball, with the recorded registry, tag and access:
 
 ```sh
-bun publish "$TEACSS_RELEASE_DIR/teacss-core-0.9.0-alpha.4.tgz" \
+bun publish "$TEACSS_RELEASE_DIR/teacss-core-0.9.0-alpha.5.tgz" \
   --registry=https://registry.npmjs.org/ \
   --tag=latest \
   --access=public \
@@ -149,14 +149,14 @@ Run the inventory again; `missing_packages` must be empty. For all 20
 packages, verify the exact version, `dist.integrity`, and `latest` tag:
 
 ```sh
-npm view "@teacss/core@0.9.0-alpha.4" version dist.integrity --json --registry=https://registry.npmjs.org/
+npm view "@teacss/core@0.9.0-alpha.5" version dist.integrity --json --registry=https://registry.npmjs.org/
 npm view "@teacss/core" dist-tags.latest --registry=https://registry.npmjs.org/
 ```
 
 If a verified tarball only lacks the tag:
 
 ```sh
-npm dist-tag add "@teacss/core@0.9.0-alpha.4" latest \
+npm dist-tag add "@teacss/core@0.9.0-alpha.5" latest \
   --registry=https://registry.npmjs.org/
 ```
 
@@ -176,8 +176,8 @@ Create and push the annotated release tag only after npm, Marketplace, and the
 consumer smoke test pass:
 
 ```sh
-git tag -a v0.9.0-alpha.4 -m "TeaCSS 0.9.0-alpha.4"
-git push origin v0.9.0-alpha.4
+git tag -a v0.9.0-alpha.5 -m "TeaCSS 0.9.0-alpha.5"
+git push origin v0.9.0-alpha.5
 ```
 
 ## Wrong tarball
