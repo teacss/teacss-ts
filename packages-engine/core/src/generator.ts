@@ -3382,14 +3382,24 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           const expanded = await this.expandConfiguredExpansionsForInput(inputWithoutVariant, context, depth - 1, entries, label, fallback, inheritedPrefix, authority, { leaves: 0, exceeded: false });
           if (expanded) {
             const expandedPrefixes = this._expansionPrefixes.get(expanded) ?? [];
+            // The grammar puts `!` before conditions, so `b!` over `d:flex@hover` must give `d:flex!@hover`;
+            // a plain replace would append it after the member's own conditions, where nothing matches.
+            const outer = parseClassToken(raw);
+            const applyOuter =
+              outer.important && outer.body === inputWithoutVariant
+                ? (item: string) => {
+                    const member = parseClassToken(item);
+                    return `${member.body}!${[...member.conditions, ...outer.conditions].map((condition) => `@${condition}`).join("")}`;
+                  }
+                : // A function replacer keeps `$` sequences in the expansion literal.
+                  (item: string) => raw.replace(inputWithoutVariant, () => item);
             stringResult = stringResult ?? [];
             for (let index = 0; index < expanded[0].length; index++) {
               const item = expanded[0][index];
               if (isString(item)) {
                 appendOwn(stringResult, {
                   prefix: expandedPrefixes[index] ?? inheritedPrefix,
-                  // A function replacer keeps `$` sequences in the expansion literal.
-                  value: raw.replace(inputWithoutVariant, () => item),
+                  value: applyOuter(item),
                 });
               }
             }
