@@ -343,7 +343,10 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     return `${resolvedViteConfig?.base ?? "/"}__teacss_fonts/${name}`;
   }
   async function generateDevCss() {
-    const css = (await rewriteBundledAssets(await generate(), serveFont)).toString();
+    const fonts = `url(${JSON.stringify(`${resolvedViteConfig?.base ?? "/"}__teacss_fonts/`).slice(0, -1)}`;
+    // CSS function names are case-insensitive, but Vite looks for a lowercase `url(` to decide whether a
+    // stylesheet needs PostCSS. The served font URLs are final, so nothing would rewrite them anyway.
+    const css = (await rewriteBundledAssets(await generate(), serveFont)).toString().replaceAll(fonts, `URL${fonts.slice(3)}`);
     devEntryImports = /@import/i.test(css);
     return css;
   }
@@ -657,12 +660,15 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     // Default-on: route Vite's CSS pipeline through lightningcss (transform +
     // minify) in place of PostCSS + esbuild. Disable with `lightningcss: false`.
     // Only set fields the user left unset, so an explicit `css.transformer` /
-    // `build.cssMinify` is never overridden.
-    config(userConfig) {
+    // `build.cssMinify` is never overridden. By default the dev server keeps
+    // Vite's PostCSS transformer: with no PostCSS config it skips stylesheets
+    // without `url()` or `@import`, so the generated sheet is not reparsed on
+    // every save. An explicit `lightningcss` option applies to dev as well.
+    config(userConfig, env) {
       if (lightningcss === false) return;
       const options = typeof lightningcss === "object" ? lightningcss : undefined;
       const patch: ViteUserConfig = {};
-      if (userConfig.css?.transformer === undefined) {
+      if (userConfig.css?.transformer === undefined && (env.command === "build" || lightningcss !== undefined)) {
         patch.css = { transformer: "lightningcss", ...(options ? { lightningcss: options } : {}) };
       }
       if (userConfig.build?.cssMinify === undefined) {

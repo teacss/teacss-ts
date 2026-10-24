@@ -16,7 +16,9 @@ export interface TeacssVitePluginConfig<Theme extends object = object> extends U
    * default — pass `false` to keep Vite's PostCSS + esbuild pipeline, or an
    * object to forward lightningcss options (e.g. `targets`, `drafts`). Only
    * fields you haven't set yourself are touched, so an explicit
-   * `css.transformer` / `build.cssMinify` always wins.
+   * `css.transformer` / `build.cssMinify` always wins. Left unset, the
+   * transformer applies to builds only and the dev server keeps PostCSS;
+   * `true` or an options object applies it to the dev server too.
    *
    * @default true
    */

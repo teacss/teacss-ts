@@ -242,3 +242,16 @@ PostCSS、Rsbuild、Bun 与 Vite 插件的提速不改变产物。
 自己安装了 `@teacss/engine` 的项目，请改用 0.9.0。
 
 从 0.8.5 直接升级时，依次阅读上面 0.9.0-alpha.1 至 0.9.0-alpha.5 各节。
+
+## 0.9.0 之后（未发布）
+
+本节记录已合并、尚未发布的改动，发布时改为对应版本的标题。
+
+Vite 插件的 dev 服务器默认不再把 `css.transformer` 设为 lightningcss，改用 Vite 默认的 PostCSS；生产构建仍用 lightningcss
+转换与压缩，`build.cssMinify` 不变。没有 PostCSS 配置时，Vite 跳过不含 `url()` 与 `@import` 的样式表，生成的大样式表因此
+不再在每次保存时重新解析：20000 个工具类的项目，dev 下每次保存约快 20 ms。dev 样式表里字体地址写作 `URL(...)`，
+浏览器按同一函数处理。
+
+影响：你自己的 CSS 在 dev 与构建中走不同的转换器。dev 不再做 lightningcss 的语法降级与前缀补全，只有构建产物会做；
+计算型缓动的修复在 dev 下仍然生效（x 坐标写成 `clamp(0, …, 1)`）。需要 dev 与构建一致时，在插件选项里显式写
+`lightningcss: true` 或传入选项对象，dev 也会用 lightningcss；`lightningcss: false` 与显式的 `css.transformer` 行为不变。
