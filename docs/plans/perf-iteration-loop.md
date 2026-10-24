@@ -67,6 +67,7 @@
   - [x] B3 字体 URL 改写：#929 合并。
   - [x] B4 consola 导入：实测收益不足，不合并（§6）。
 - [ ] P5 基准会话：未发布通道复测已合并的修改，回报给归属会话。
+  - [ ] B5 待复测（#938）。
   - B3、B1 已复测（§6）。
 - [x] P6 所有者：定下一个版本号并发布（0.9.1，#935、#936）；基准跑下一轮正式报告。
 
@@ -89,3 +90,4 @@
 | 2026-10-24 | 所有者决定下一版为 0.9.1：等 teacss-rs 发布下一个 `@teacss/engine`（R2 已合并、R1 不需要、F13.11 进行中；引擎发布需所有者在 teacss-rs 会话里批准），本仓库固定该版本后发布 0.9.1，npm 与 Marketplace | — |
 | 2026-10-24 | 0.9.1 发布：`@teacss/engine` 0.9.1（R2、F13.11，产物与 0.9.0 相同）加 B1 #933、B3 #929；npm 20 个包从 `044921a1` 发布，20 个 tarball 下载后 sha512 与 `release.json` 一致，`latest` 为 0.9.1；Marketplace 由同一次发布上传。发布前：`verify`、`check:engine-equivalence` 8/8、Rust 引擎 core/runtime/config 1 911 / 0、facade 热态 14.4 ms、四格构建哈希不变 | #935、#936 |
 | 2026-10-24 | 0.9.1 正式轮（基准 #39，master `c0b18eb`，13:05 结束）：20000 × 300 下 dev +10 Rust 引擎 100.4 → 70.1 ms（B1 加引擎 R2，达到卡片的 ≤ 70），TS 引擎 260.6 → 227.8 ms；Rust 引擎 Vite 构建 491.6 → 479.7 ms。产物与 0.9.0 逐字节相同，ts 与 rs 3 510 对全部一致。对 Tailwind：102 胜、8 负（1000 个类的构建，差 6–25 ms）、7 项无可测差异。文章：基准仓库 `docs/articles/teacss-0.9.1.md` | 基准 #39 |
+| 2026-10-24 | B5 #938（自提卡片，来自 0.9.1 轮 1000 个类的 8 个败项，差 6–25 ms）：1000 × 3 新进程 Vite 构建的 CPU profile（3 次，100 µs 采样）显示最大固定项是模块编译约 45 ms，其余 Vite 16、引擎 facade 12、core 11、consola 10、preset-standard 8。新增 `@teacss/runtime/internal/compile-cache` 的 `enableNodeCompileCache()`（包装 npm 在用的 `module.enableCompileCache()`，幂等、守卫、Bun 下 no-op、`NODE_DISABLE_COMPILE_CACHE=1` 退出，缓存在 tmpdir），vite、rsbuild、bun、cli 入口模块顶层各调一次；postcss 在 shim 的动态导入之前调，覆盖其整张实现图。实测（1000 × 3，Rust 引擎，交替 3 次，先导入 vite）：构建期 99–112 → 86–96 ms；插件导入时间不变，因为 ESM 在求值前编译完整张静态图，那约 6 ms 要用户设 `NODE_COMPILE_CACHE` 或把入口改成懒加载结构（设计级，待所有者决定）。哈希不变 | #938；scratchpad `prof1000`、`prof-agg.cjs`、`build2.mjs` |
