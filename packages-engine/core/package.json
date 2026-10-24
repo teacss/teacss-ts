@@ -1,6 +1,6 @@
 {
   "name": "@teacss/core",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "TeaCSS engine core — token parsing, condition resolution, rule matching, and CSS generation.",
   "homepage": "https://css.teasim.com",
   "funding": "https://github.com/sponsors/billgo",
@@ -25,7 +25,7 @@
     "consola": "catalog:"
   },
   "peerDependencies": {
-    "@teacss/engine": "0.9.0"
+    "@teacss/engine": "0.9.1"
   },
   "peerDependenciesMeta": {
     "@teacss/engine": {

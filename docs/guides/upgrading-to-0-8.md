@@ -243,9 +243,11 @@ PostCSS、Rsbuild、Bun 与 Vite 插件的提速不改变产物。
 
 从 0.8.5 直接升级时，依次阅读上面 0.9.0-alpha.1 至 0.9.0-alpha.5 各节。
 
-## 0.9.0 之后（未发布）
+## 从 0.9.0 升级到 0.9.1
 
-本节记录已合并、尚未发布的改动，发布时改为对应版本的标题。
+npm 与 VS Code 扩展同时发布。`@teacss/core` 改为依赖 `@teacss/engine` 0.9.1：Rust 引擎在 dev 每轮变更时不再跨 NAPI
+复制全部 token，缓存命中的生成更快，产物与 0.9.0 逐字节相同。构建时打包字体的地址改写更快，产物不变。
+自己安装了 `@teacss/engine` 的项目，请改用 0.9.1。
 
 Vite 插件的 dev 服务器默认不再把 `css.transformer` 设为 lightningcss，改用 Vite 默认的 PostCSS；生产构建仍用 lightningcss
 转换与压缩，`build.cssMinify` 不变。没有 PostCSS 配置时，Vite 跳过不含 `url()` 与 `@import` 的样式表，生成的大样式表因此
