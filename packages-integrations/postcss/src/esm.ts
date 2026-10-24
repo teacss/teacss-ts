@@ -11,6 +11,7 @@ import { createGenerator } from "@teacss/core";
 import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
 import { defaultFilesystemGlobs } from "@teacss/runtime";
 import { writeBundledAssets } from "@teacss/runtime/internal/bundled-assets";
+import { enableNodeCompileCache } from "@teacss/runtime/internal/compile-cache";
 import type { AtRule, Result, Root } from "postcss";
 import postcss from "postcss";
 import { isDynamicPattern } from "tinyglobby";
@@ -18,6 +19,8 @@ import { parseApply } from "./apply";
 import { parseScreen } from "./screen";
 import { parseTheme } from "./theme";
 import type { TeacssPostcssPluginOptions } from "./types";
+
+enableNodeCompileCache();
 
 const DEFAULT_GENERATED_IGNORE = ["**/dist/**", "**/build/**", "**/storybook-static/**"];
 const MAX_CONFIG_STABILITY_ATTEMPTS = 5;

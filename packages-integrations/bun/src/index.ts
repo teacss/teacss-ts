@@ -9,9 +9,12 @@ import type { UserConfig, UserConfigDefaults } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
 import { applyTransformerPipeline, createContext, defaultFilesystemGlobs } from "@teacss/runtime";
 import { type BundledAsset, bundledAssetName, rewriteBundledAssets } from "@teacss/runtime/internal/bundled-assets";
+import { enableNodeCompileCache } from "@teacss/runtime/internal/compile-cache";
 import { DEFAULT_SOURCE_IGNORE, generateSources } from "@teacss/runtime/source-generation";
 import type { BuildConfig, BuildOutput, BunPlugin } from "bun";
 import { buildConfigForWatch } from "./watch-runtime";
+
+enableNodeCompileCache();
 
 /** Ids that resolve to the generated TeaCSS utility stylesheet. */
 const ENTRY_RE = /^(?:virtual:)?teacss\.css$/;

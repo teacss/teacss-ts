@@ -4,6 +4,7 @@ export default defineConfig({
   entry: {
     index: "src/index.ts",
     "internal/bundled-assets": "src/internal/bundled-assets.ts",
+    "internal/compile-cache": "src/internal/compile-cache.ts",
     "source-generation": "src/generation.ts",
   },
   deps: {

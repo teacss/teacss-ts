@@ -11,6 +11,7 @@
   "exports": {
     ".": "./dist/index.js",
     "./internal/bundled-assets": "./dist/internal/bundled-assets.js",
+    "./internal/compile-cache": "./dist/internal/compile-cache.js",
     "./source-generation": "./dist/source-generation.js",
     "./package.json": "./package.json"
   },

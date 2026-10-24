@@ -1,9 +1,14 @@
 // This entry is emitted in both module formats; the implementation is ESM-only.
 
+import { enableNodeCompileCache } from "@teacss/runtime/internal/compile-cache";
 import type { Result, Root } from "postcss";
 import type { TeacssPostcssPluginOptions } from "./types";
 
 export * from "./types";
+
+// Before the dynamic import below, so Node's compile cache covers the whole
+// lazily loaded implementation graph.
+enableNodeCompileCache();
 
 export function pluginTeacss(options: TeacssPostcssPluginOptions = {}) {
   let promise: Promise<(root: Root, result: Result) => Promise<void>> | undefined;
