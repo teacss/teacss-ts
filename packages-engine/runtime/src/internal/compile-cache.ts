@@ -9,9 +9,9 @@ let requested = false;
  * opts out) brings that back on every later build or dev start. No-op where the runtime
  * does not support it, and stale entries are ignored by Node itself.
  *
- * The `vite` and `rsbuild` executables already enable the cache for their whole process, and
- * a second call is a no-op there. This covers the hosts that do not: `astro` and other
- * programmatic builders, PostCSS loaders, and this repository's own CLI.
+ * The `vite`, `rsbuild` and `astro` executables already enable the cache for their whole
+ * process, and a second call is a no-op there. This covers the hosts that do not: programmatic
+ * builders that call a bundler's API directly, PostCSS loaders, and this repository's own CLI.
  */
 export function enableNodeCompileCache(): void {
   if (requested) return;
