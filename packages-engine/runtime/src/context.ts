@@ -3,8 +3,8 @@ import process from "node:process";
 import type { LoadConfigResult } from "@teacss/config";
 import { getConfigSourcesFromError } from "@teacss/config";
 import { copySourceDeclarations, createAcceptedConfigLoader, type SourceDeclarationSnapshot, sourceDeclarationStateOf, sourceDeclarationsOf, stageSourceDeclarations } from "@teacss/config/internal/source-scan";
-import type { PreparedGeneratorConfig, SourceCodeTransformer, TeacssGenerator, TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacss/core";
-import { BetterMap, CSS_PLACEHOLDER, createGenerator, escapeRegExp, IGNORE_COMMENT, INCLUDE_COMMENT, toArray } from "@teacss/core";
+import type { EngineMode, PreparedGeneratorConfig, SourceCodeTransformer, TeacssGenerator, TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacss/core";
+import { BetterMap, CSS_PLACEHOLDER, createGenerator, escapeRegExp, IGNORE_COMMENT, INCLUDE_COMMENT, resolveEngineOption, toArray } from "@teacss/core";
 import { createFilter } from "unplugin-utils";
 import { usesDefaultExtractor } from "./default-extractor";
 import { defaultPipelineExclude, defaultPipelineInclude } from "./defaults";
@@ -205,13 +205,27 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
   let rawConfig = {} as Config;
   let configFileList: string[] = [];
   let generator: TeacssGenerator;
-  // First-party integrations opt into the engine hook; an explicit `engine`
-  // (e.g. the language service's "ts") wins (v02.9 §8.5).
-  const generatorDefaults: UserConfigDefaults = defaults.engine === undefined ? { ...defaults, engine: "auto" } : defaults;
-  const _generator = createGenerator(rawConfig, generatorDefaults).then((r) => {
+  // The engine depends on the loaded config (v02.9 §8.5), which does not exist yet. Start on an
+  // empty TS generator, which never loads the native engine, and let each reload pick the engine
+  // for its config, committing a new generator in place of the old one when it changes.
+  let engineOption: EngineMode = "ts";
+  let _generator = createGenerator(rawConfig, { ...defaults, engine: "ts" }).then((r) => {
     generator = r;
     return r;
   });
+  /** Releases a facade generator's native engine; TypeScript generators hold none. */
+  function disposeGenerator(owner: TeacssGenerator) {
+    (owner as { dispose?: () => void }).dispose?.();
+  }
+  /** A reload committed a new config, or a new owner, since `config` was read from `owner`. */
+  function isStale(owner: TeacssGenerator, config: TeacssGenerator["config"]): boolean {
+    return owner !== generator || owner.config !== config;
+  }
+  async function generatorFor(config: Config): Promise<{ owner: TeacssGenerator; option: EngineMode }> {
+    const option = resolveEngineOption(config, defaults);
+    const owner = option === engineOption ? generator : await createGenerator({} as Config, { ...defaults, engine: option });
+    return { owner, option };
+  }
   let rollupFilter = createFilter(defaultPipelineInclude, defaultPipelineExclude, { resolve: typeof configOrPath === "string" ? configOrPath : root });
 
   const invalidations = new Set<() => void>();
@@ -380,6 +394,8 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
   let activeDeclarations: SourceDeclarationSnapshot | undefined;
 
   function commitReloadCandidate(
+    owner: TeacssGenerator,
+    option: EngineMode,
     prepared: PreparedGeneratorConfig,
     result: LoadConfigResult<Config>,
     effectiveDeclarations: SourceDeclarationSnapshot | undefined,
@@ -387,14 +403,26 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     nextTransformerContext: TransformerContextController<Config>,
   ): { committed: false } | { committed: true; previousTransformerContext: TransformerContextController<Config> | undefined } {
     const previousTransformerContext = activeTransformerContext;
+    const previousGenerator = generator;
+    const restore = () => {
+      generator = previousGenerator;
+      previousTransformerContext?.activate();
+      setTransformerContext(context, previousTransformerContext?.context);
+    };
     try {
       previousTransformerContext?.deactivate();
+      // `activate` binds the next context to `context.generator`, so a new owner goes live first.
+      generator = owner;
       nextTransformerContext.activate();
       setTransformerContext(context, nextTransformerContext.context);
-      if (!generator.commitConfig(prepared)) {
-        previousTransformerContext?.activate();
-        setTransformerContext(context, previousTransformerContext?.context);
+      if (!owner.commitConfig(prepared)) {
+        restore();
         return { committed: false };
+      }
+      if (owner !== previousGenerator) {
+        _generator = Promise.resolve(owner);
+        engineOption = option;
+        disposeGenerator(previousGenerator);
       }
       activeTransformerContext = nextTransformerContext;
       rawConfig = result.config;
@@ -404,8 +432,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       sourceDeclarationStateOf(result)!.consumed = activeDeclarations;
       return { committed: true, previousTransformerContext };
     } catch (error) {
-      previousTransformerContext?.activate();
-      setTransformerContext(context, previousTransformerContext?.context);
+      restore();
       throw error;
     }
   }
@@ -512,79 +539,85 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     resolveConfigResult(result);
 
     const previousTransformers = [...toArray(generator.config.transformers ?? [])];
+    const { owner, option } = await generatorFor(result.config);
 
-    while (version === reloadVersion) {
-      const prepared = await generator.prepareConfig(result.config);
-      if (version !== reloadVersion) return result;
-      const nextFilter = createPipelineFilter(prepared.config, requestRoot, result.sources);
-      const stagingFilter = (code: string, id: string) => filterWith(code, id, nextFilter);
-      const snapshot = snapshotTrackedModules();
-      const { nextTransformerContext, stagedModules } = await stageReloadCandidate(prepared, result, stagingFilter, snapshot);
+    try {
+      while (version === reloadVersion) {
+        const prepared = await owner.prepareConfig(result.config);
+        if (version !== reloadVersion) return result;
+        const nextFilter = createPipelineFilter(prepared.config, requestRoot, result.sources);
+        const stagingFilter = (code: string, id: string) => filterWith(code, id, nextFilter);
+        const snapshot = snapshotTrackedModules();
+        const { nextTransformerContext, stagedModules } = await stageReloadCandidate(prepared, result, stagingFilter, snapshot);
 
-      const stagedTransformerModules = Array.from(nextTransformerContext.stagedExtractions, ([id, { code, tokens: next }]) => ({ code, id, next: new Set(next) }));
-      const stagedLifecycleIds = Array.from(new Set([...stagedModules.map(({ id }) => id), ...stagedTransformerModules.map(({ id }) => id)]));
-      const stagedLifecycleSet = new Set(stagedLifecycleIds);
-      const stagedRemovedIds = new Set(stagedTransformerModules.filter(({ code }) => !code).map(({ id }) => id));
+        const stagedTransformerModules = Array.from(nextTransformerContext.stagedExtractions, ([id, { code, tokens: next }]) => ({ code, id, next: new Set(next) }));
+        const stagedLifecycleIds = Array.from(new Set([...stagedModules.map(({ id }) => id), ...stagedTransformerModules.map(({ id }) => id)]));
+        const stagedLifecycleSet = new Set(stagedLifecycleIds);
+        const stagedRemovedIds = new Set(stagedTransformerModules.filter(({ code }) => !code).map(({ id }) => id));
 
-      if (version !== reloadVersion) {
-        const cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext);
-        reportRuntimeErrors("Superseded configuration cleanup failed", cleanupErrors);
+        if (version !== reloadVersion) {
+          const cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext);
+          reportRuntimeErrors("Superseded configuration cleanup failed", cleanupErrors);
+          return result;
+        }
+
+        const releases = await Promise.all(stagedLifecycleIds.map((id) => acquireModuleLifecycle(context, id)));
+        const stable = version === reloadVersion && sameRuntimeModuleSnapshot(snapshotTrackedModules(), stagedModules);
+
+        if (!stable) {
+          for (const release of releases) release();
+          const cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext);
+          if (cleanupErrors.length) throw new AggregateError(cleanupErrors, "Failed to discard unstable runtime configuration");
+          continue;
+        }
+
+        const stagedTransformerTokens = new Set(nextTransformerContext.stagedTokens);
+        const stagedCandidateTokens = new Set(stagedTransformerTokens);
+        for (const module of stagedModules) {
+          if (!module.included) continue;
+          for (const token of module.next) stagedCandidateTokens.add(token);
+        }
+        for (const module of stagedTransformerModules) {
+          if (!module.code) continue;
+          for (const token of module.next) stagedCandidateTokens.add(token);
+        }
+        const tokenPublication = tokens.beginPublication(stagedCandidateTokens);
+        let commit: ReturnType<typeof commitReloadCandidate>;
+        try {
+          commit = commitReloadCandidate(owner, option, prepared, result, effectiveDeclarations, nextFilter, nextTransformerContext);
+        } catch (error) {
+          tokens.cancelPublication(tokenPublication);
+          let cleanupErrors: unknown[];
+          try {
+            cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext, stagedLifecycleSet);
+          } finally {
+            for (const release of releases) release();
+          }
+          if (cleanupErrors.length) throw new AggregateError([error, ...cleanupErrors], "Failed to commit runtime configuration");
+          throw error;
+        }
+        if (!commit.committed) {
+          tokens.cancelPublication(tokenPublication);
+          try {
+            const cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext, stagedLifecycleSet);
+            reportRuntimeErrors("Uncommitted configuration cleanup failed", cleanupErrors);
+          } finally {
+            for (const release of releases) release();
+          }
+          return result;
+        }
+
+        loadConfig.accept(loaded, result);
+        await publishReloadCandidate(prepared, nextTransformerContext, commit.previousTransformerContext, previousTransformers, stagedModules, stagedTransformerModules, stagedTransformerTokens, stagedRemovedIds, stagedLifecycleSet, tokenPublication, releases);
+
         return result;
       }
-
-      const releases = await Promise.all(stagedLifecycleIds.map((id) => acquireModuleLifecycle(context, id)));
-      const stable = version === reloadVersion && sameRuntimeModuleSnapshot(snapshotTrackedModules(), stagedModules);
-
-      if (!stable) {
-        for (const release of releases) release();
-        const cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext);
-        if (cleanupErrors.length) throw new AggregateError(cleanupErrors, "Failed to discard unstable runtime configuration");
-        continue;
-      }
-
-      const stagedTransformerTokens = new Set(nextTransformerContext.stagedTokens);
-      const stagedCandidateTokens = new Set(stagedTransformerTokens);
-      for (const module of stagedModules) {
-        if (!module.included) continue;
-        for (const token of module.next) stagedCandidateTokens.add(token);
-      }
-      for (const module of stagedTransformerModules) {
-        if (!module.code) continue;
-        for (const token of module.next) stagedCandidateTokens.add(token);
-      }
-      const tokenPublication = tokens.beginPublication(stagedCandidateTokens);
-      let commit: ReturnType<typeof commitReloadCandidate>;
-      try {
-        commit = commitReloadCandidate(prepared, result, effectiveDeclarations, nextFilter, nextTransformerContext);
-      } catch (error) {
-        tokens.cancelPublication(tokenPublication);
-        let cleanupErrors: unknown[];
-        try {
-          cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext, stagedLifecycleSet);
-        } finally {
-          for (const release of releases) release();
-        }
-        if (cleanupErrors.length) throw new AggregateError([error, ...cleanupErrors], "Failed to commit runtime configuration");
-        throw error;
-      }
-      if (!commit.committed) {
-        tokens.cancelPublication(tokenPublication);
-        try {
-          const cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext, stagedLifecycleSet);
-          reportRuntimeErrors("Uncommitted configuration cleanup failed", cleanupErrors);
-        } finally {
-          for (const release of releases) release();
-        }
-        return result;
-      }
-
-      loadConfig.accept(loaded, result);
-      await publishReloadCandidate(prepared, nextTransformerContext, commit.previousTransformerContext, previousTransformers, stagedModules, stagedTransformerModules, stagedTransformerTokens, stagedRemovedIds, stagedLifecycleSet, tokenPublication, releases);
 
       return result;
+    } finally {
+      // A new owner that was rejected, threw, or lost to a newer reload never went live.
+      if (owner !== generator) disposeGenerator(owner);
     }
-
-    return result;
   }
 
   async function discardStagedTransformers(transformers: readonly SourceCodeTransformer[], ids: string[], transformerContext: TransformerContextController<Config>, stagedLifecycleIds?: ReadonlySet<string>) {
@@ -673,7 +706,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       markModuleCleanupMutation(context, id);
       markModuleRemoved(context, id);
     }
-    const generator = await _generator;
+    await _generator;
     const cleaned = stripSkippedCode(code);
     if (id) {
       if (!code) {
@@ -702,17 +735,18 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
         try {
           while (true) {
             const next = new Set<string>();
-            const activeConfig = generator.config;
+            const owner = generator;
+            const activeConfig = owner.config;
             const startedWithDefaultExtractor = usesDefaultExtractor(activeConfig.extractors);
             try {
-              await generator.applyExtractors(cleaned, id, next);
+              await owner.applyExtractors(cleaned, id, next);
             } catch (error) {
               if (wasModuleRemoved(context, id, operation.removalVersion) || latestModuleExtractions.get(id) !== request) return;
-              if (generator.config !== activeConfig) continue;
+              if (isStale(owner, activeConfig)) continue;
               throw error;
             }
             if (wasModuleRemoved(context, id, operation.removalVersion) || latestModuleExtractions.get(id) !== request) return;
-            if (generator.config !== activeConfig) continue;
+            if (isStale(owner, activeConfig)) continue;
             markModuleCleanupMutation(context, id);
             modules.set(id, code);
             rememberModuleContent(context, id, code);
@@ -741,10 +775,16 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       }
       return;
     }
-    const activeConfig = generator.config;
+    const owner = generator;
+    const activeConfig = owner.config;
     const next = new AddedTokenSet(tokens);
-    await generator.applyExtractors(cleaned, id, next);
-    if (generator.config !== activeConfig) return;
+    try {
+      await owner.applyExtractors(cleaned, id, next);
+    } catch (error) {
+      if (isStale(owner, activeConfig)) return;
+      throw error;
+    }
+    if (isStale(owner, activeConfig)) return;
 
     const before = tokens.size;
     for (const token of next.added) {
