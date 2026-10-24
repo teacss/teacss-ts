@@ -17,9 +17,12 @@ import { fileURLToPath } from "node:url";
 import type { Minify, RsbuildPlugin } from "@rsbuild/core";
 import type { SourceDeclarationState } from "@teacss/config/internal/source-scan";
 import type { TeacssGenerator, UserConfig } from "@teacss/core";
+import { enableNodeCompileCache } from "@teacss/runtime/internal/compile-cache";
 import { DEFAULT_SOURCE_IGNORE, generateSources } from "@teacss/runtime/source-generation";
 import type { Targets } from "lightningcss";
 import { BundledFontsPlugin } from "./fonts";
+
+enableNodeCompileCache();
 
 // Matches any file the bundler treats as CSS (incl. `.module.css`, `x.css?inline`)
 // — the default scope for the `@apply` pass. Mirrors core's `cssIdRE` (kept local

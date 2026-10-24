@@ -11,6 +11,7 @@ import { CSS_PLACEHOLDER } from "@teacss/core";
 import { prepareEasingCss, prepareEasingStylesheet } from "@teacss/directives/internal/easing";
 import { applyTransformerPipeline, createContext, getModuleOutput } from "@teacss/runtime";
 import { type BundledAsset, bundledAssetName, collectBundledAssets, rewriteBundledAssets } from "@teacss/runtime/internal/bundled-assets";
+import { enableNodeCompileCache } from "@teacss/runtime/internal/compile-cache";
 import type { Targets } from "lightningcss";
 import MagicString from "magic-string";
 import { type LightningCSSOptions, normalizePath, type Plugin, preprocessCSS, type ResolvedConfig, transformWithEsbuild, type ViteDevServer, type UserConfig as ViteUserConfig } from "vite";
@@ -23,6 +24,8 @@ export * from "./types";
 export function defineConfig<Theme extends object>(config: TeacssVitePluginConfig<Theme>) {
   return config;
 }
+
+enableNodeCompileCache();
 
 /** The ids users may import to inject the generated stylesheet. */
 const ENTRY_IDS = new Set(["virtual:teacss.css", "teacss.css"]);
