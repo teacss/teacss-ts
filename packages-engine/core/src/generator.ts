@@ -1,3 +1,4 @@
+import { createRequire } from "node:module";
 import { consola } from "consola";
 import { version } from "../package.json";
 import { ownArrayValues } from "./array-internal";
@@ -3713,16 +3714,43 @@ function engineStats(): EngineStats {
 }
 
 const VALID_MODES = new Set<EngineMode>(["auto", "rust", "ts"]);
-/** TEACSS_ENGINE > defaults.engine > config.engine > "ts". The env var also overrides an explicit "ts". */
-function selectEngineMode(config: UserConfig<any> | undefined, defaults: UserConfigDefaults<any> | undefined): EngineMode {
-  const option = defaults?.engine ?? config?.engine;
+/**
+ * The requested engine: an explicit "ts" from either side wins, because tools that need a
+ * TypeScript generator pin it in defaults and users opt out in config; otherwise the user's
+ * config beats the host's defaults, and an unset option is "auto", which the engine package's
+ * `engineCompat.defaultMode` resolves. Shared with @teacss/runtime, which resolves it again when
+ * a reload changes the config.
+ * @internal
+ */
+export function resolveEngineOption(config: UserConfig<any> | undefined, defaults: UserConfigDefaults<any> | undefined): EngineMode {
+  if (config?.engine === "ts" || defaults?.engine === "ts") return "ts";
+  return config?.engine ?? defaults?.engine ?? "auto";
+}
+/** TEACSS_ENGINE overrides the option, except an explicit "ts". */
+function selectEngineMode(option: EngineMode): EngineMode {
   const env = process.env.TEACSS_ENGINE;
   if (env !== undefined && env !== "") {
-    // Tool-level callers pin "ts" because they need a TypeScript generator (teacss-rs v02.9 §8.1).
     if (VALID_MODES.has(env as EngineMode)) return option === "ts" ? "ts" : (env as EngineMode);
     warnOnce(`[teacss] engine: ignoring TEACSS_ENGINE="${env}" (expected auto, rust or ts)`);
   }
-  return option ?? "ts";
+  return option;
+}
+
+/**
+ * Whether the installed @teacss/engine defaults "auto" to Rust, read from its package.json so a
+ * missing native binding does not hide the answer. Unreadable means unknown, reported as opt-in.
+ */
+let installedEngineDefaultsToRust: boolean | undefined;
+function engineDefaultsToRust(): boolean {
+  if (installedEngineDefaultsToRust !== undefined) return installedEngineDefaultsToRust;
+  try {
+    const pkg = createRequire(import.meta.url)("@teacss/engine/package.json") as { engineCompat?: { defaultMode?: string } };
+    // The engine's own rule: no engineCompat.defaultMode means "auto".
+    installedEngineDefaultsToRust = (pkg.engineCompat?.defaultMode ?? "auto") === "auto";
+  } catch {
+    installedEngineDefaultsToRust = false;
+  }
+  return installedEngineDefaultsToRust;
 }
 
 /** Structural view of `@teacss/engine/facade` (v02.9 §2.2); typed locally so typechecking does not need the optional peer. */
@@ -3764,16 +3792,19 @@ if (process.env.TEACSS_ENGINE_STATS === "1") {
 }
 
 export async function createGenerator<Theme extends object = object>(config?: UserConfig<Theme>, defaults?: UserConfigDefaults<Theme>): Promise<TeacssGenerator<Theme>> {
-  const mode = selectEngineMode(config, defaults);
-  if (mode !== "ts") {
+  const option = resolveEngineOption(config, defaults);
+  const mode = selectEngineMode(option);
+  // While the installed engine's defaultMode is opt-in, an option-level "auto" resolves to TS
+  // without loading the native binding; only TEACSS_ENGINE=auto asks for Rust then.
+  const optedIn = mode !== "auto" || process.env.TEACSS_ENGINE === "auto" || engineDefaultsToRust();
+  if (mode !== "ts" && optedIn) {
     const facade = await loadFacade();
     if (facade instanceof Error) {
-      if (mode === "rust") throw new Error(`[teacss] engine: TEACSS_ENGINE=rust but @teacss/engine is not available: ${facade.message}`);
-      // An option-level "auto" without the package resolves to ts like the alpha's
-      // opt-in default; TEACSS_ENGINE=auto asked for Rust (v02.9 rev 2 §9).
-      reportFallback("engine-unavailable", "@teacss/engine", process.env.TEACSS_ENGINE === "auto" ? "info" : "silent");
+      if (mode === "rust") throw new Error(`[teacss] engine: engine "rust" was requested (config, defaults or TEACSS_ENGINE) but @teacss/engine is not available: ${facade.message}`);
+      // A missing platform binding fails the facade import (v02.9 rev 2 §9).
+      reportFallback("engine-unavailable", "@teacss/engine", "info");
     } else {
-      const selection = facade.selectEngineRequest({ hostCoreVersion: version, option: defaults?.engine ?? config?.engine, env: process.env.TEACSS_ENGINE });
+      const selection = facade.selectEngineRequest({ hostCoreVersion: version, option, env: process.env.TEACSS_ENGINE });
       const level = mode === "rust" ? "warn" : "info";
       if (selection.engine === "rust") {
         // The facade's TypeScript fallback bypasses this hook entirely (teacss-rs v02.9 §3.3).
@@ -3798,6 +3829,7 @@ export async function createGenerator<Theme extends object = object>(config?: Us
 /** @internal Clears the per-process facade and fallback-report caches between tests. */
 export function __resetEngineHookForTests() {
   facadePromise = undefined;
+  installedEngineDefaultsToRust = undefined;
   reported.clear();
 }
 
