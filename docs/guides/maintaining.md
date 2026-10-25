@@ -467,6 +467,14 @@ All versioned manifests share the root version. The root release publishes 20
 public npm packages, then the private `@teacss/vscode` workspace as
 `yiqilaitech.teacss` on the Visual Studio Code Marketplace.
 
+Release order: teacss-rs publishes `@teacss/engine` first, and only then does
+this repository release. Before a release, pin the exact engine version that
+teacss-rs published for this round in the root catalog and in
+`packages-engine/core/package.json`, hand-edit its `bun.lock` entries with the
+registry integrities, and run `verify` on the default engine path. A release
+without a new engine first confirms with teacss-rs that the pinned engine is
+the one for this round. Never publish TeaCSS ahead of the engine it depends on.
+
 Authenticate outside the repository:
 
 ```sh
