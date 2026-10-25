@@ -3,6 +3,7 @@
 This contract describes the verified repository implementation, pre-1.0.
 Published npm packages and the VS Code Marketplace extension are **0.9.1** (`latest`, with `@teacss/engine` 0.9.1),
 from `044921a1` on 2026-10-24. 0.8.3 was skipped.
+The repository is prepared for **0.9.2** (npm and the VS Code Marketplace, with `@teacss/engine` 0.9.3, which defaults to the Rust engine); publication is a separate step.
 Migration guidance is in the [0.8 upgrade guide](../guides/upgrading-to-0-8.md).
 
 TeaCSS generates CSS from a CSS entry and source tokens. `cn` and `recipe`

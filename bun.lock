@@ -152,7 +152,7 @@
     },
     "packages-engine/autocomplete": {
       "name": "@teacss/autocomplete",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "dependencies": {
         "@teacss/core": "workspace:*",
         "fzf": "catalog:",
@@ -161,14 +161,14 @@
     },
     "packages-engine/classes": {
       "name": "@teacss/classes",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "devDependencies": {
         "@teacss/core": "workspace:*",
       },
     },
     "packages-engine/config": {
       "name": "@teacss/config",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "dependencies": {
         "@teacss/core": "workspace:*",
         "consola": "catalog:",
@@ -182,12 +182,12 @@
     },
     "packages-engine/core": {
       "name": "@teacss/core",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "dependencies": {
         "consola": "catalog:",
       },
       "peerDependencies": {
-        "@teacss/engine": "0.9.1",
+        "@teacss/engine": "0.9.3",
       },
       "optionalPeers": [
         "@teacss/engine",
@@ -195,14 +195,14 @@
     },
     "packages-engine/rule-helpers": {
       "name": "@teacss/rule-helpers",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "dependencies": {
         "@teacss/core": "workspace:*",
       },
     },
     "packages-engine/runtime": {
       "name": "@teacss/runtime",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "dependencies": {
         "@jridgewell/remapping": "catalog:",
         "@teacss/config": "workspace:*",
@@ -217,7 +217,7 @@
     },
     "packages-integrations/astro": {
       "name": "@teacss/astro",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "dependencies": {
         "@teacss/core": "workspace:*",
         "@teacss/engine": "catalog:",
@@ -234,7 +234,7 @@
     },
     "packages-integrations/bun": {
       "name": "@teacss/bun",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "dependencies": {
         "@teacss/config": "workspace:*",
         "@teacss/core": "workspace:*",
@@ -251,7 +251,7 @@
     },
     "packages-integrations/cli": {
       "name": "@teacss/cli",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "dependencies": {
         "@teacss/config": "workspace:*",
         "@teacss/core": "workspace:*",
@@ -270,7 +270,7 @@
     },
     "packages-integrations/directives": {
       "name": "@teacss/directives",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "dependencies": {
         "@teacss/config": "workspace:*",
         "@teacss/core": "workspace:*",
@@ -288,7 +288,7 @@
     },
     "packages-integrations/inspector": {
       "name": "@teacss/inspector",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "dependencies": {
         "@teacss/core": "workspace:*",
         "sirv": "^3.0.2",
@@ -308,7 +308,7 @@
     },
     "packages-integrations/language-server": {
       "name": "@teacss/language-server",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "bin": {
         "teacss-language-server": "./bin/teacss-language-server.js",
       },
@@ -331,7 +331,7 @@
     },
     "packages-integrations/language-service": {
       "name": "@teacss/language-service",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "dependencies": {
         "@colordx/core": "catalog:",
         "@teacss/config": "workspace:*",
@@ -351,7 +351,7 @@
     },
     "packages-integrations/postcss": {
       "name": "@teacss/postcss",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "dependencies": {
         "@teacss/config": "workspace:*",
         "@teacss/core": "workspace:*",
@@ -375,7 +375,7 @@
     },
     "packages-integrations/rsbuild": {
       "name": "@teacss/rsbuild",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "dependencies": {
         "@jridgewell/remapping": "catalog:",
         "@teacss/config": "workspace:*",
@@ -398,7 +398,7 @@
     },
     "packages-integrations/storybooks": {
       "name": "@teacss/storybooks",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "peerDependencies": {
         "react": "^19.2.8",
         "react-dom": "^19.2.8",
@@ -406,7 +406,7 @@
     },
     "packages-integrations/teacss": {
       "name": "teacss",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "bin": {
         "teacss": "./bin/teacss.mjs",
       },
@@ -421,7 +421,7 @@
     },
     "packages-integrations/vite": {
       "name": "@teacss/vite",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "dependencies": {
         "@jridgewell/remapping": "catalog:",
         "@teacss/config": "workspace:*",
@@ -442,7 +442,7 @@
     },
     "packages-integrations/vscode": {
       "name": "@teacss/vscode",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "devDependencies": {
         "@teacss/language-server": "workspace:*",
         "@types/node": "^26.6.4",
@@ -453,7 +453,7 @@
     },
     "packages-presets/preset-icons": {
       "name": "@teacss/preset-icons",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "dependencies": {
         "@iconify-json/bxl": "catalog:",
         "@iconify-json/carbon": "catalog:",
@@ -470,7 +470,7 @@
     },
     "packages-presets/preset-official": {
       "name": "@teacss/preset-official",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "dependencies": {
         "@teacss/core": "workspace:*",
         "@teacss/preset-standard": "workspace:*",
@@ -481,7 +481,7 @@
     },
     "packages-presets/preset-standard": {
       "name": "@teacss/preset-standard",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "dependencies": {
         "@teacss/core": "workspace:*",
         "@teacss/rule-helpers": "workspace:*",
@@ -529,7 +529,7 @@
     "@iconify/utils": "^3.1.5",
     "@jridgewell/remapping": "^2.3.5",
     "@tailwindcss/vite": "^4.3.3",
-    "@teacss/engine": "0.9.1",
+    "@teacss/engine": "0.9.3",
     "@types/css-tree": "^3.2.0",
     "astro": "^7.3.1",
     "cac": "^7.0.0",
@@ -1381,23 +1381,23 @@
 
     "@teacss/directives": ["@teacss/directives@workspace:packages-integrations/directives"],
 
-    "@teacss/engine": ["@teacss/engine@0.9.1", "", { "optionalDependencies": { "@teacss/engine-darwin-arm64": "0.9.1", "@teacss/engine-darwin-x64": "0.9.1", "@teacss/engine-linux-arm64-gnu": "0.9.1", "@teacss/engine-linux-arm64-musl": "0.9.1", "@teacss/engine-linux-x64-gnu": "0.9.1", "@teacss/engine-linux-x64-musl": "0.9.1", "@teacss/engine-win32-arm64-msvc": "0.9.1", "@teacss/engine-win32-x64-msvc": "0.9.1" }, "peerDependencies": { "@teacss/config": ">=0.8.5 <0.10.0 || >=0.9.0-alpha.0 <0.10.0", "@teacss/core": ">=0.8.5 <0.10.0 || >=0.9.0-alpha.0 <0.10.0" }, "optionalPeers": ["@teacss/config", "@teacss/core"] }, "sha512-mH020FLwMx5mRbnfjEHpz6JDgpv6qVRrnhRL9G9RNGjcp82KPidhTBpe5YFGOjXVz8fiOZMEJd9JlLRCDOHBKg=="],
+    "@teacss/engine": ["@teacss/engine@0.9.3", "", { "optionalDependencies": { "@teacss/engine-darwin-arm64": "0.9.3", "@teacss/engine-darwin-x64": "0.9.3", "@teacss/engine-linux-arm64-gnu": "0.9.3", "@teacss/engine-linux-arm64-musl": "0.9.3", "@teacss/engine-linux-x64-gnu": "0.9.3", "@teacss/engine-linux-x64-musl": "0.9.3", "@teacss/engine-win32-arm64-msvc": "0.9.3", "@teacss/engine-win32-x64-msvc": "0.9.3" }, "peerDependencies": { "@teacss/config": ">=0.8.5 <0.10.0 || >=0.9.0-alpha.0 <0.10.0", "@teacss/core": ">=0.8.5 <0.10.0 || >=0.9.0-alpha.0 <0.10.0" }, "optionalPeers": ["@teacss/config", "@teacss/core"] }, "sha512-rmNrOzIHHX2VhEe6kECwdUsbN3bz8lCBC4s7EV/4VAQTvOxsagU1jp/Du+r+kTCdilNNwGuFvHFKfJdCwqYy2A=="],
 
-    "@teacss/engine-darwin-arm64": ["@teacss/engine-darwin-arm64@0.9.1", "", { "os": "darwin", "cpu": "arm64" }, "sha512-aLcrknoVVsqHsdFjTJx/CeVLQMUQY+maZ7jxq5duqAYaVaqHzpeqQfGJG1RmWvBBiUsQ80SP9OJh1mdlSNuiuA=="],
+    "@teacss/engine-darwin-arm64": ["@teacss/engine-darwin-arm64@0.9.3", "", { "os": "darwin", "cpu": "arm64" }, "sha512-wCXu5KFj9Mi2TGf3enYTbbS6I0R/FpjeypbHF/bwAbDTNomCSTCDJYNTTUPeZGs2IzFGBZHdrxVDs7jgEouT5g=="],
 
-    "@teacss/engine-darwin-x64": ["@teacss/engine-darwin-x64@0.9.1", "", { "os": "darwin", "cpu": "x64" }, "sha512-TiFXKPz+xVPCQyxTGP3XFh+2V9Eg8RbllOPzrJleUDBUGFw1+2MRl/s1KFBKEy23UaG9/g2TCmZVTS2clH3+tg=="],
+    "@teacss/engine-darwin-x64": ["@teacss/engine-darwin-x64@0.9.3", "", { "os": "darwin", "cpu": "x64" }, "sha512-BJSR54tJqBZ/zMYQsvtw4/2Cj5TSDBp0/wzDEQgFUSNnhglsoPUW12Ej2Mn6CnfgGkogP7q5XyhPsBW5WBWBGg=="],
 
-    "@teacss/engine-linux-arm64-gnu": ["@teacss/engine-linux-arm64-gnu@0.9.1", "", { "os": "linux", "cpu": "arm64" }, "sha512-LEX2R2adWMZ5yz4xoc9LVt/2hSknklYy97hjxdvtbN7AVeIS6fW2NjXptMsdEWpOZh3PoluMk7DU6/Z7P6ph6w=="],
+    "@teacss/engine-linux-arm64-gnu": ["@teacss/engine-linux-arm64-gnu@0.9.3", "", { "os": "linux", "cpu": "arm64" }, "sha512-lQH5Eik9Al5sBJBUb8bN4AEll1rskn9+nHdNBp8G7hDyehlTHZ+N6Sdswg3ZmOv3d9OpvUgmCFbMt3ZfDeb8yQ=="],
 
-    "@teacss/engine-linux-arm64-musl": ["@teacss/engine-linux-arm64-musl@0.9.1", "", { "os": "linux", "cpu": "arm64" }, "sha512-Hh4n+SaR6QVy9axcBc1W2Zrp4SWzIfTEYh0KXupyfxcGFe9D40JIy/cLxQuTyj96XhOhfgYJn1ChEJXIS+Soiw=="],
+    "@teacss/engine-linux-arm64-musl": ["@teacss/engine-linux-arm64-musl@0.9.3", "", { "os": "linux", "cpu": "arm64" }, "sha512-3RFFFR03Dc4yGezVl43m3jCJ4hMV1Rit/ju1XuACqIk5Rm+a39vH8nLZBte2ogniLFO0VfPSw0znpbOhWFv/Ig=="],
 
-    "@teacss/engine-linux-x64-gnu": ["@teacss/engine-linux-x64-gnu@0.9.1", "", { "os": "linux", "cpu": "x64" }, "sha512-IQfFSwtsOrYa1vJgC7ZRzkoLIIueRVh9Cbv+W1EmWcfU644AUOOELi5+D0AZ93luhvtJgmQqEOgP11cQWx8B2A=="],
+    "@teacss/engine-linux-x64-gnu": ["@teacss/engine-linux-x64-gnu@0.9.3", "", { "os": "linux", "cpu": "x64" }, "sha512-W9ziBwxM24HRtIJVg18PeUgLjKHYLhWmQDIOT13wR8mMl5KfE+OFtEUTZcqsQ+3JgiNoJEFZKsPovY6VRgDHkQ=="],
 
-    "@teacss/engine-linux-x64-musl": ["@teacss/engine-linux-x64-musl@0.9.1", "", { "os": "linux", "cpu": "x64" }, "sha512-o2j4hPVgrOfFafT8sUQfh/yO0QSidx7mdWIeIIUDE86EMOH5C9fhPWUCpBADp6A0Pg828STCGbWoK+BUhuL6xQ=="],
+    "@teacss/engine-linux-x64-musl": ["@teacss/engine-linux-x64-musl@0.9.3", "", { "os": "linux", "cpu": "x64" }, "sha512-7Woz2Sv/WXiz5MJlB20LKiYdMv9zrZ7dGG3ttfIGEVs2km6JT1l0n2JOqlobIppW1RMfIFju63jACpmSc6mTAQ=="],
 
-    "@teacss/engine-win32-arm64-msvc": ["@teacss/engine-win32-arm64-msvc@0.9.1", "", { "os": "win32", "cpu": "arm64" }, "sha512-vBLxZH7dU8QYvag/+m1g4G6blwEYH3saScdg16//9A/uOO30aphoy6K2SqJCAvxb5XQF5kcnnqfpLTf+OFTIkA=="],
+    "@teacss/engine-win32-arm64-msvc": ["@teacss/engine-win32-arm64-msvc@0.9.3", "", { "os": "win32", "cpu": "arm64" }, "sha512-GHTVwzsB0kWui9VtlJzWrRKZqAnEw+KaRQdXPTKbHdlhfxFDrYA6NAvMGBggzNONIFx9s+Sm2EeClkcDcMOQIw=="],
 
-    "@teacss/engine-win32-x64-msvc": ["@teacss/engine-win32-x64-msvc@0.9.1", "", { "os": "win32", "cpu": "x64" }, "sha512-hXTrGnzHH7QVy7cB/Wza2+PtdSzSfzwCfxWTfXn+BinFqvQ69musx2WyPs2LvcZaV/UEmJher8pRGJHru+fMMw=="],
+    "@teacss/engine-win32-x64-msvc": ["@teacss/engine-win32-x64-msvc@0.9.3", "", { "os": "win32", "cpu": "x64" }, "sha512-5JFHTekEIpBYLIQeskJR46we11h0imdOkShKL+6ukliO54j0ARhciZdl5dpVrQ2MVuXHXABRH2xS1yjiECgk1g=="],
 
     "@teacss/inspector": ["@teacss/inspector@workspace:packages-integrations/inspector"],
 
