@@ -797,3 +797,16 @@ it("resolves the default extractor through numeric Array prototype setters", asy
   expect(config?.extractors.length).toEqual(1);
   expect(Object.hasOwn(config!.extractors, 0)).toEqual(true);
 });
+
+describe("content defaults", () => {
+  it("merges a host's content defaults with the user's content instead of replacing them", async () => {
+    const resolved = await resolveConfig({ content: { filesystem: ["src/**/*.ts"] } }, { content: { pipeline: { include: ["src/**/*.tsx"], exclude: ["src/**/*.test.tsx"] } } });
+    expect(resolved.content?.filesystem).toEqual(["src/**/*.ts"]);
+    expect(resolved.content?.pipeline).toEqual({ include: ["src/**/*.tsx"], exclude: ["src/**/*.test.tsx"] });
+  });
+
+  it("lets pipeline:false from either side disable the pipeline", async () => {
+    expect((await resolveConfig({ content: { pipeline: false } }, { content: { pipeline: { include: ["a"] } } })).content?.pipeline).toBe(false);
+    expect((await resolveConfig({ content: { pipeline: { include: ["a"] } } }, { content: { pipeline: false } })).content?.pipeline).toBe(false);
+  });
+});

@@ -640,3 +640,12 @@ it("records the entry text it resolved, not the file on disk", async () => {
   const provenance = (config as any)[Symbol.for("@teacss/config/entry-provenance")];
   expect(provenance.entryCss).toBe('@teacss;\n@shortcut btn "p:4";\n');
 });
+
+it("keeps a host's content.pipeline default when the CSS entry declares @source", async () => {
+  const dir = tempDir();
+  writeFileSync(join(dir, "index.css"), '@source "./src/**/*.tsx";\n@source "!./src/**/*.test.tsx";\n@teacss;\n');
+  const pipeline = { include: [join(dir, "src/**/*.tsx")], exclude: [join(dir, "src/**/*.test.tsx")] };
+  const config = (await loadConfig(dir, dir, { content: { pipeline } })).config as { content?: { filesystem?: string[]; pipeline?: unknown } };
+  expect(config.content?.filesystem).toEqual(["./src/**/*.tsx", "!./src/**/*.test.tsx"]);
+  expect(config.content?.pipeline).toEqual(pipeline);
+});
