@@ -44,7 +44,16 @@ function sourceScan(filesystem: string[] | undefined): { globs: string[]; ignore
  * Like `@teacss/rsbuild`, this path does not run source transformers (so the
  * `:css:` compile-class transform is not applied here).
  */
-export function pluginTeacss(configOrPath?: UserConfig<object> | string, defaults: UserConfigDefaults = {}): BunPlugin {
+/** `{ engine }` alone picks the engine for the discovered config rather than replacing it. */
+function splitEngineOption(configOrPath: UserConfig<object> | string | undefined, defaults: UserConfigDefaults): [UserConfig<object> | string | undefined, UserConfigDefaults] {
+  if (!configOrPath || typeof configOrPath !== "object") return [configOrPath, defaults];
+  const keys = Object.keys(configOrPath);
+  if (keys.length !== 1 || keys[0] !== "engine" || configOrPath.engine === undefined) return [configOrPath, defaults];
+  return [undefined, defaults.engine === "ts" ? defaults : { ...defaults, engine: configOrPath.engine }];
+}
+
+export function pluginTeacss(configOrPathOption?: UserConfig<object> | string, defaultsOption: UserConfigDefaults = {}): BunPlugin {
+  const [configOrPath, defaults] = splitEngineOption(configOrPathOption, defaultsOption);
   return {
     name: "teacss",
     async setup(build) {
@@ -178,7 +187,8 @@ function fileSignature(stats: Stats): string {
 export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchTeacssBuildOptions = {}): Promise<TeacssBuildWatchSession> {
   const root = resolve(buildConfig.root ?? process.cwd());
   const entrypoints = buildConfig.entrypoints.map((entrypoint) => (isAbsolute(entrypoint) ? entrypoint : resolve(root, entrypoint)));
-  const { configOrPath, defaults = {}, debounce = 50, onBuild, onError } = options;
+  const { debounce = 50, onBuild, onError } = options;
+  const [configOrPath, defaults] = splitEngineOption(options.configOrPath, options.defaults ?? {});
   const ctx = createContext<UserConfig<object>>(configOrPath, defaults);
 
   let buildInputs = new Set<string>();
