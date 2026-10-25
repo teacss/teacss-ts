@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import process from "node:process";
 import type { UserConfig, UserConfigDefaults } from "@teacss/core";
+import { mergeContentOptions } from "@teacss/core";
 import { consola } from "consola";
 import { resolveEntryWithEvidence } from "./entry-operation";
 import { addPresetSourcesToError } from "./resolvePresets";
@@ -32,8 +33,10 @@ function mergeDefinedConfig<U extends UserConfig>(defaults: UserConfigDefaults, 
   for (const key of Reflect.ownKeys(config)) {
     const descriptor = Object.getOwnPropertyDescriptor(config, key);
     if (!descriptor?.enumerable) continue;
-    const value = Reflect.get(config, key);
+    let value: unknown = Reflect.get(config, key);
     if (value === undefined) continue;
+    // A CSS entry's @source content must not replace a host's content defaults, such as a pipeline.
+    if (key === "content" && defaults.content) value = mergeContentOptions([defaults.content, value as NonNullable<UserConfig["content"]>]);
     Object.defineProperty(merged, key, { value, configurable: true, enumerable: true, writable: true });
   }
   return merged;

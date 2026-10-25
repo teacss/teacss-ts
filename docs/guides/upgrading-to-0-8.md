@@ -270,3 +270,6 @@ Vite 插件的 dev 服务器默认不再把 `css.transformer` 设为 lightningcs
 - 没写 `engine` 的直接调用 `createGenerator()` 从「总是 TypeScript」改为交给引擎包决定；引擎仍是 opt-in 时不加载原生模块。
 - 引擎默认改用 Rust 后，当前平台没有可用的原生包时会打印一次
   `[teacss] engine: falling back to the TypeScript engine (engine-unavailable at @teacss/engine)`，生成照常进行。
+- 插件默认值里的 `content` 与配置里的 `content` 现在合并，不再整体覆盖：CSS 入口用 `@source` 声明了文件时，
+  通过插件默认值传入的 `content.pipeline` 不再被丢掉。合并规则与预设之间相同：include、exclude、filesystem、inline 按来源顺序拼接，
+  任一处 `pipeline: false` 都会关闭 pipeline。

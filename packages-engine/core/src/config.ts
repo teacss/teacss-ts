@@ -52,7 +52,7 @@ function mergeDefinedConfig<Theme extends object>(defaults: UserConfigDefaults<T
     if (!descriptor?.enumerable) continue;
     const value = Reflect.get(userConfig, key);
     if (value === undefined) continue;
-    defineOwnValue(merged, key, value);
+    defineOwnValue(merged, key, key === "content" && defaults.content ? mergeContentOptions([defaults.content, value as ContentOptions]) : value);
   }
   return merged;
 }
@@ -148,8 +148,12 @@ async function resolvePresetsWithin<Theme extends object>(preset: PresetOrFactor
   return [root, ...nested];
 }
 
-// merge ContentOptions array
-function mergeContentOptions(optionsArray: ContentOptions[]): ContentOptions {
+/**
+ * Merges content options in source order: pipeline include and exclude lists and filesystem and
+ * inline sources concatenate, and `pipeline: false` anywhere disables the pipeline.
+ * @internal Shared with @teacss/config, which merges host defaults with a loaded config the same way.
+ */
+export function mergeContentOptions(optionsArray: ContentOptions[]): ContentOptions {
   if (optionsArray.length === 0) {
     return {};
   }
