@@ -10,6 +10,16 @@ function localFixture(prefix: string): string {
   return mkdtempSync(join(directory, prefix));
 }
 
+// The deepest directory over both the checkout's fixtures and the OS temp directory. It is "/" for
+// a checkout under the home directory and "/private" for one under macOS's /private/tmp.
+function sharedAncestor(left: string, right: string): string {
+  const a = left.split("/");
+  const b = right.split("/");
+  let index = 0;
+  while (index < a.length && index < b.length && a[index] === b[index]) index++;
+  return a.slice(0, index).join("/") || "/";
+}
+
 test("external absolute sources enumerate their positive prefix, never incidental ancestors", async () => {
   const local = localFixture(".source-scan-");
   const external = realpathSync(mkdtempSync(join(tmpdir(), "teacss-source-scan-")));
@@ -127,10 +137,11 @@ test("the bounded filesystem preserves tinyglobby matching, directory pruning, e
         ).sort();
         expect(after, `${scenario.name}, expandDirectories=${expandDirectories}`).toEqual(before);
         if (!expandDirectories && scenario.expected) expect(after, scenario.name).toEqual(scenario.expected);
+        const shared = sharedAncestor(local, external);
         expect(
-          reads.filter((directory) => directory === "/"),
+          reads.filter((directory) => directory === shared),
           scenario.name,
-        ).toEqual(scenario.name === "mixed local and external" ? ["/"] : []);
+        ).toEqual(scenario.name === "mixed local and external" ? [shared] : []);
         expect(reads, scenario.name).not.toContain(dirname(external));
       }
     }
@@ -167,7 +178,7 @@ test("exact files, terminal globstars and unrelated exclusions stay inside posit
           }) as typeof readdir,
         },
       );
-      expect(reads.every((path) => scenario.allowed.some((directory) => path === directory || path.startsWith(`${directory}/`)) || (scenario.patterns.length > 1 && path === "/") || (scenario.patterns[0].includes("/missing/") && path === external))).toBe(true);
+      expect(reads.every((path) => scenario.allowed.some((directory) => path === directory || path.startsWith(`${directory}/`)) || (scenario.patterns.length > 1 && path === sharedAncestor(local, external)) || (scenario.patterns[0].includes("/missing/") && path === external))).toBe(true);
       expect(files.sort()).toEqual(
         scenario.allowed
           .filter((directory) => !directory.endsWith("missing"))
