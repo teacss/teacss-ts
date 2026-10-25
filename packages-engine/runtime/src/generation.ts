@@ -10,8 +10,8 @@ type SourceContent = string | Promise<string>;
 /** Structural view of the Rust engine's file extraction (v02.2 §3); no dependency on @teacss/engine. */
 interface NativeExtraction {
   extractFiles(paths: string[]): Array<{ path: string; tokens: string[]; error: string | null }>;
-  /** Engines up to 0.9.3 lack it. Tokens come per file in `paths` order, each at its first appearance. */
-  extractFilesUnion?(paths: string[]): { tokens: string[]; failed: Array<{ path: string; error: string }> };
+  /** Tokens come per file in `paths` order, each at its first appearance. */
+  extractFilesUnion(paths: string[]): { tokens: string[]; failed: Array<{ path: string; error: string }> };
 }
 const ENGINE_INSTANCE = Symbol.for("@teacss/engine/instance");
 
@@ -33,9 +33,9 @@ function extractAll(generator: TeacssGenerator, files: readonly string[], source
   if (sources) return Promise.all(sources.map((source, index) => extractSource(generator, source, files[index])));
   const engine = (generator as { [ENGINE_INSTANCE]?: NativeExtraction | null })[ENGINE_INSTANCE];
   if (engine && usesDefaultExtractor(generator.config.extractors)) {
-    const union = engine.extractFilesUnion?.([...files]);
+    const union = engine.extractFilesUnion([...files]);
     // A failed read falls back to the per-file path, which applies readSourceFile's rules to that file.
-    if (union && !union.failed.length) return Promise.resolve([union.tokens]);
+    if (!union.failed.length) return Promise.resolve([union.tokens]);
     return Promise.all(engine.extractFiles([...files]).map((entry) => (entry.error === null ? entry.tokens : extractSource(generator, readSourceFile(entry.path), entry.path))));
   }
   return Promise.all(files.map((file) => extractSource(generator, readSourceFile(file), file)));
