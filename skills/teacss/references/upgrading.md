@@ -1,7 +1,21 @@
-# Upgrade to 0.8.x
+# Upgrade to 0.9.x
 
 Check the installed version in the lockfile, then apply every section from
 that version forward. Removed names have no aliases.
+
+## From 0.8.5
+
+No class was removed or renamed. Upgrade `teacss` and all `@teacss/*` together.
+
+- 0.9.2 made the Rust engine the default; output is unchanged. See
+  [Engine](integrations.md#engine) for fallback and opting out.
+- 0.9.1 moved the Vite dev server to PostCSS; builds keep Lightning CSS. See
+  [Lightning CSS](integrations.md#authored-easing-and-lightning-css). Builds
+  since 0.9.0 drop a duplicate `-webkit-text-decoration:inherit`.
+- Plugin-default `content` now merges with the configured `content`, so a
+  default pipeline survives an entry with `@source`.
+- A shortcut reference with `!` keeps member conditions, and a token over
+  10,000 members matches nothing. See [Shortcuts](syntax.md#shortcuts).
 
 ## From 0.8.4
 
@@ -96,15 +110,10 @@ rejects. Existing utilities keep their easing semantics; generated CSS snapshots
 may change. Literal coordinates, y overshoot and custom-property definitions are
 unchanged. See [composition](composition.md#transitions).
 
-The Vite/Astro and Rsbuild adapters now apply the same guard to authored CSS
-at supported optimization boundaries, so authored output snapshots may also
-change. Native Vite Lightning CSS imports of `.css` files are covered, including
-nested imports and CSS Modules. No utility syntax migration or transformer
-change is needed. See [integration limits](integrations.md#authored-easing-and-lightning-css)
-for external optimizer boundaries. Native Vite Sass and Less output is now
-covered after compilation, including interpolation, custom functions and imported
-files. Existing preprocessor options, plugins, worker selection and source maps
-are retained. No additional Less plugin or switch to PostCSS is required.
+The Vite/Astro and Rsbuild adapters apply the same guard to authored CSS,
+including imported `.css`, CSS Modules and compiled Sass and Less, so authored
+output snapshots may change too. No migration is needed; see
+[integration limits](integrations.md#authored-easing-and-lightning-css).
 
 ## From 0.8.1
 

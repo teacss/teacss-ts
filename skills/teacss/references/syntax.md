@@ -146,6 +146,12 @@ Later declarations of the same name win; entry/import declarations take
 precedence over source-matched CSS. Programmatic Core configuration can use
 `UserConfig.shortcuts`.
 
+A shortcut may reference other shortcuts up to five levels deep. A reference
+with `!` makes every member important and keeps each member's conditions:
+`"popup-surface!"` yields `bg-color:neutral-300!@hover`. A token that expands
+to more than 10,000 members, counting a member once per reference that reaches
+it, matches nothing and warns once.
+
 ### Shared scoped fragments
 
 Write conditioned reuse as one literal `shortcut@condition` token (Official

@@ -43,6 +43,12 @@ repositories start from the downstream text at `8870d47`. Keep the diffs small:
   static tokens.
 - When behavior changes, update the reference section that owns the subject and
   the upgrade guide in the same commit, and name both in the commit message.
+- Every release, prerelease included, carries its user-visible changes into the
+  Skill in the release-prep PR: the `From <previous>` section of
+  `references/upgrading.md`, the reference section that owns each change, and the
+  version sentence in `SKILL.md`. A change recorded only in
+  `docs/guides/upgrading-to-*.md` is not done; the downstream repository syncs
+  `skills/teacss` alone.
 - Do not use internal project names such as Yiplex or Astrosim. A migration
   written for one product names that product in its heading.
 
