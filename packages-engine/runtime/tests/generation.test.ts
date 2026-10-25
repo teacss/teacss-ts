@@ -592,7 +592,10 @@ it("preserves extraction failures when the configuration is unchanged", async ()
 });
 
 const ENGINE_INSTANCE = Symbol.for("@teacss/engine/instance");
-type NativeFiles = { extractFiles(paths: string[]): Array<{ path: string; tokens: string[]; error: string | null }> };
+type NativeFiles = {
+  extractFiles(paths: string[]): Array<{ path: string; tokens: string[]; error: string | null }>;
+  extractFilesUnion?(paths: string[]): { tokens: string[]; failed: Array<{ path: string; error: string }> };
+};
 const toneRules = (): UserConfig => ({
   rules: [
     ["tone:red", { color: "red" }],
@@ -624,6 +627,40 @@ it("extracts path-only sources in one native call when the Rust engine owns the 
 
   expect(result.css).toEqual(".tone\\:red{color:red;}");
   expect(calls).toEqual([["/virtual/a.html", "/virtual/b.html"]]);
+});
+
+it("takes the engine's token union in one call when it has one", async () => {
+  const generator = await createGenerator(toneRules());
+  const calls: string[][] = [];
+  const native: NativeFiles = {
+    extractFiles: () => {
+      throw new Error("per-file extraction must not run");
+    },
+    extractFilesUnion: (paths) => {
+      calls.push(paths);
+      return { tokens: ["tone:green", "tone:red"], failed: [] };
+    },
+  };
+  Object.assign(generator, { [ENGINE_INSTANCE]: native });
+
+  const result = await generateSources(generator, ["/virtual/a.html", "/virtual/b.html"], undefined, { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".tone\\:red{color:red;}.tone\\:green{color:green;}");
+  expect(calls).toEqual([["/virtual/a.html", "/virtual/b.html"]]);
+});
+
+it("falls back to per-file extraction when the union reports a failed file", async () => {
+  const { path } = await sourceFixture({ "page.html": '<div class="tone:green"></div>' });
+  const generator = await createGenerator(toneRules());
+  const native: NativeFiles = {
+    extractFiles: (paths) => paths.map((file) => ({ path: file, tokens: [], error: "E_IO" })),
+    extractFilesUnion: (paths) => ({ tokens: ["tone:red"], failed: paths.slice(1).map((file) => ({ path: file, error: "E_IO" })) }),
+  };
+  Object.assign(generator, { [ENGINE_INSTANCE]: native });
+
+  const result = await generateSources(generator, [path("missing.html"), path("page.html")], undefined, { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".tone\\:green{color:green;}");
 });
 
 it("reads a file the engine could not read with readSourceFile's rules", async () => {
