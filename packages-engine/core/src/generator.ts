@@ -1792,7 +1792,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     if (context?.currentSelector !== undefined) this._stringifiedCurrentSelectors.set(target, context.currentSelector);
   }
 
-  private copyStringifiedUtil(item: StringifiedUtil<Theme>, transferMetadata: boolean, materializeMeta = false, shareContext = false, themeSnapshots: Map<unknown, unknown> = new Map()): StringifiedUtil<Theme> {
+  private copyStringifiedUtil(item: StringifiedUtil<Theme>, transferMetadata: boolean, materializeMeta = false, shareContext = false, snapshots: Map<unknown, unknown> = new Map()): StringifiedUtil<Theme> {
     const sourceMeta = item[4];
     let meta: RuleMeta | undefined;
     if (sourceMeta) {
@@ -1856,22 +1856,31 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         }
       : undefined;
     if (sourceContext && context) {
-      // A payload can hold thousands of utilities, so clone each source theme
-      // once per batch: copies stay isolated from the generator and from other
-      // payloads, while utilities within one payload share that snapshot.
-      const sourceTheme = sourceContext.theme;
-      let snapshot = themeSnapshots.get(sourceTheme) as Theme | undefined;
-      if (snapshot === undefined && !themeSnapshots.has(sourceTheme)) {
-        snapshot = clone(sourceTheme);
-        themeSnapshots.set(sourceTheme, snapshot);
-      }
-      defineOwnValue(context, "theme", snapshot);
+      // A payload can hold thousands of utilities, so clone each source theme,
+      // rule, shortcut and variant once per batch: copies stay isolated from the
+      // generator and from other payloads, while utilities within one payload
+      // share those snapshots. Per-utility clones made a dev-mode generate
+      // (details on) deep-copy every matched rule again for the preflights.
+      const snapshot = <T>(source: T): T => {
+        if (source === null || typeof source !== "object") return source;
+        let copy = snapshots.get(source) as T | undefined;
+        if (copy === undefined && !snapshots.has(source)) {
+          copy = clone(source);
+          snapshots.set(source, copy);
+        }
+        return copy as T;
+      };
+      const snapshotList = <T>(source: T | T[]): T[] => {
+        const list = toArray(source) as T[];
+        return Array.from({ length: list.length }, (_, index): T => (Object.hasOwn(list, index) ? snapshot(list[index]) : (undefined as T)));
+      };
+      defineOwnValue(context, "theme", snapshot(sourceContext.theme));
       this._contextConfigs.set(context, this.getContextConfig(sourceContext));
-      if (Object.hasOwn(sourceContext, "rules")) context.rules = sourceContext.rules ? clone(toArray(sourceContext.rules)) : sourceContext.rules;
+      if (Object.hasOwn(sourceContext, "rules")) context.rules = sourceContext.rules ? snapshotList(sourceContext.rules) : sourceContext.rules;
       else delete context.rules;
-      if (Object.hasOwn(sourceContext, "shortcuts")) context.shortcuts = sourceContext.shortcuts ? clone(toArray(sourceContext.shortcuts)) : sourceContext.shortcuts;
+      if (Object.hasOwn(sourceContext, "shortcuts")) context.shortcuts = sourceContext.shortcuts ? snapshotList(sourceContext.shortcuts) : sourceContext.shortcuts;
       else delete context.shortcuts;
-      if (Object.hasOwn(sourceContext, "variants")) context.variants = sourceContext.variants ? clone(toArray(sourceContext.variants)) : sourceContext.variants;
+      if (Object.hasOwn(sourceContext, "variants")) context.variants = sourceContext.variants ? snapshotList(sourceContext.variants) : sourceContext.variants;
       else delete context.variants;
     }
     const copied: StringifiedUtil<Theme> = [item[0], item[1], item[2], item[3], meta, context, item[6]];
@@ -1890,8 +1899,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
   private copyValidatedStringifiedUtils(items: readonly StringifiedUtil<Theme>[], transferMetadata: boolean, materializeMeta = false, shareContext = false): StringifiedUtil<Theme>[] {
     const sources = items;
-    const themeSnapshots = new Map<unknown, unknown>();
-    const copies = sources.map((item) => this.copyStringifiedUtil(item, transferMetadata, materializeMeta, shareContext, themeSnapshots));
+    const snapshots = new Map<unknown, unknown>();
+    const copies = sources.map((item) => this.copyStringifiedUtil(item, transferMetadata, materializeMeta, shareContext, snapshots));
     if (transferMetadata) {
       // Merge orders exist only for shortcut members, so plain utils — the bulk
       // of every payload — skip building the transfer maps entirely.
@@ -1911,7 +1920,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           const copyMember = (member: StringifiedUtil<Theme>) => {
             let copied = membersBySource.get(member);
             if (!copied) {
-              copied = this.copyStringifiedUtil(member, true, materializeMeta, shareContext, themeSnapshots);
+              copied = this.copyStringifiedUtil(member, true, materializeMeta, shareContext, snapshots);
               membersBySource.set(member, copied);
             }
             return copied;

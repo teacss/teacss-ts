@@ -916,6 +916,33 @@ test("preflight context copies retain their rule configuration after reload", as
   expect(generator.stringifyUtil(parsed?.[0], context)?.[0][2]).toEqual("color:red;");
 });
 
+test("preflight context copies share one rule snapshot per payload, isolated from the generator", async () => {
+  let generated: readonly StringifiedUtil[] | undefined;
+  const generator = await createGenerator(
+    {
+      details: true,
+      rules: [[/^probe:(\d)$/, ([, value]) => ({ order: value })]],
+      preflights: [
+        {
+          getCSS(preflight) {
+            generated = preflight.generated;
+            return "";
+          },
+        },
+      ],
+    },
+    { engine: "ts" },
+  );
+  await generator.generate(["probe:1", "probe:2"]);
+
+  const [first, second] = generated!;
+  const shared = first[5]!.rules![0];
+  expect(second[5]!.rules![0]).toBe(shared);
+  expect(shared).not.toBe(generator.config.rules[0]);
+  (shared as unknown[])[0] = /^never$/;
+  expect((await generator.generate(["probe:1"], { preflights: false, minify: true })).css).toEqual(".probe\\:1{order:1;}");
+});
+
 test("public sparse cache payloads ignore inherited entries", async () => {
   const inherited: StringifiedUtil = [0, ".injected", "color:red;", undefined, undefined, undefined, undefined];
   const sparse = new Array<StringifiedUtil>(1);
