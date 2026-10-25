@@ -4,7 +4,9 @@ import MagicString from "magic-string";
 import { presetStandard } from "../index";
 import transformerCompileClass, { type CompileClassOptions } from "./compile-class";
 
-const makeGen = () => createGenerator({ presets: [presetStandard()] });
+// This transformer registers compiled classes by mutating a TypeScript generator's
+// config.shortcuts; the Rust engine runs its own compile-class transform instead.
+const makeGen = () => createGenerator({ presets: [presetStandard()] }, { engine: "ts" });
 
 type Shortcut = [string, string, { layer?: string }?];
 
