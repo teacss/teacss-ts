@@ -3,7 +3,7 @@ import { cn } from "@teacss/classes";
 import { createGenerator, type TeacssPluginContext } from "@teacss/core";
 import { transform } from "lightningcss";
 import MagicString from "magic-string";
-import { presetStandard, transformerCompileClass } from "../src";
+import { presetStandard } from "../src";
 
 const important = 'content:["!important"]!@::before';
 const invalidContainer = "d:block@container-sm/not";
@@ -197,7 +197,10 @@ for (const outputToCssLayers of [false, true]) {
     const timingTokens = easings.filter((entry) => entry.support !== "invalid").flatMap((entry) => easingTokens(entry.value));
     const tokens = new Set([important, invalidContainer, validContainer, ...animations.flatMap((input) => cn(input).split(" ")), ...timingTokens]);
     const compiled: string[] = [];
-    const transformer = transformerCompileClass();
+    // The preset's own transformer: on the Rust engine it is the engine's compile-class transform,
+    // so the browser checks the path users run. A standalone TS transformer would write into a
+    // TypeScript generator's shortcuts, which the Rust engine's config view does not keep.
+    const transformer = generator.config.transformers!.find((entry) => entry.name === "@teacss/transformer-compile-class")!;
     for (const [index, source] of sources.entries()) {
       const text = new MagicString(source);
       await transformer.transform(text, `/src/repro-${index}.tsx`, { generator, tokens, invalidate() {} } as unknown as TeacssPluginContext);
