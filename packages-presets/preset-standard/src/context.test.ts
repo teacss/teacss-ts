@@ -45,8 +45,10 @@ describe("html color context", () => {
     ).rejects.toThrow(TypeError);
   });
 
+  // Some cases write to a resolved config after validation; on the Rust engine
+  // `config` is a read-only view whose writes never reach generation.
   test("prepared invalid names fail without replacing the active configuration", async () => {
-    const generator = await createGenerator({ presets: [presetStandard()] });
+    const generator = await createGenerator({ presets: [presetStandard()] }, { engine: "ts" });
     const previous = generator.config;
     const prepared = await generator.prepareConfig({ presets: [presetStandard()] });
     prepared.config.theme = { modes: { "\u0000": {} } };
@@ -55,7 +57,7 @@ describe("html color context", () => {
   });
 
   test("empty and non-round-tripping names fail at reload and live consumption", async () => {
-    const generator = await createGenerator({ presets: [presetStandard()] });
+    const generator = await createGenerator({ presets: [presetStandard()] }, { engine: "ts" });
     for (const theme of [{ defaultMode: "" }, { themes: { "": {} } }, { modes: { "": {} } }, { themes: { valid: { modes: { "": {} } } } }, { themes: { "\ud800": {} } }, { modes: { "\udc00": {} } }, { themes: { "bad\u0000name": {} } }]) {
       const previous = generator.config;
       await expect(
@@ -73,7 +75,7 @@ describe("html color context", () => {
   });
 
   test("live preflight consumption rejects a retired public role list injected after setup", async () => {
-    const generator = await createGenerator({ presets: [presetStandard()] });
+    const generator = await createGenerator({ presets: [presetStandard()] }, { engine: "ts" });
     Object.assign(generator.config.theme, { rolePalettes: { primary: ["red"] } });
     await expect(generator.generate("bg-color:primary-900")).rejects.toThrow("rolePalettes was removed");
   });

@@ -687,7 +687,8 @@ it("checks apply variables only during the initial syntax scan when no apply syn
 });
 
 it("checks apply variables once per rule without direct @apply syntax", async () => {
-  const generator = await createGenerator<object>({ presets: [presetStandard()] });
+  // Counts the TS transform's reads; the Rust path reads once and transforms the sheet natively.
+  const generator = await createGenerator<object>({ presets: [presetStandard()] }, { engine: "ts" });
   let applyVariableReads = 0;
   const applyVariable = new Proxy(["--at-apply"], {
     get(target, property, receiver) {

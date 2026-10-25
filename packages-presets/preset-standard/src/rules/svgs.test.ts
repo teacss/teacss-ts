@@ -204,10 +204,13 @@ it("suggests SVG palette leaves without exposing unparseable family nodes", asyn
   expect(strokeSuggestions.includes("stroke-color:mauve-500")).toEqual(true);
   expect(namedColorSuggestions.includes("fill-color:red")).toEqual(true);
 
-  const customGenerator = await createGenerator({
-    presets: [presetStandard({ compileClass: false })],
-    theme: { colors: { brand: { "500": "#123456" } } },
-  });
+  const customGenerator = await createGenerator(
+    {
+      presets: [presetStandard({ compileClass: false })],
+      theme: { colors: { brand: { "500": "#123456" } } },
+    },
+    { engine: "ts" },
+  );
   const customSuggestions = await createAutocomplete(customGenerator).suggest("fill-color:bra");
 
   expect(customSuggestions.includes("fill-color:brand")).toEqual(false);
