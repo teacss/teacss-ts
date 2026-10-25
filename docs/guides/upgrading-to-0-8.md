@@ -258,10 +258,15 @@ Vite 插件的 dev 服务器默认不再把 `css.transformer` 设为 lightningcs
 计算型缓动的修复在 dev 下仍然生效（x 坐标写成 `clamp(0, …, 1)`）。需要 dev 与构建一致时，在插件选项里显式写
 `lightningcss: true` 或传入选项对象，dev 也会用 lightningcss；`lightningcss: false` 与显式的 `css.transformer` 行为不变。
 
-## 0.9.1 之后（未发布）
+## 从 0.9.1 升级到 0.9.2
 
-本节记录已合并、尚未发布的改动，发布时改为对应版本的标题。这些改动为默认改用 Rust 引擎做准备；
-装的 `@teacss/engine` 仍是 opt-in 时，生成结果与日志都不变。
+npm 与 VS Code 扩展同时发布。最大的变化：**默认改用 Rust 引擎**。`@teacss/core` 改为依赖 `@teacss/engine` 0.9.3，
+它的 `engineCompat.defaultMode` 是 `"auto"`：除非你明确写 `engine: "ts"`（配置或插件默认值里）或设置 `TEACSS_ENGINE=ts`，
+生成都走 Rust 引擎；配置里有 Rust 不支持的部分（例如自定义 JS 规则、`configResolved` 钩子）或当前平台没有原生包时，
+自动回退到 TypeScript 引擎并打印一次 `[teacss] engine: falling back to the TypeScript engine (原因 at 位置)`。
+两种引擎的产物逐字节相同。回退原因的完整列表见 `@teacss/engine` 的 README。
+
+需要继续用 TypeScript 引擎时，在配置里写 `engine: "ts"`。其余改动：
 
 - 配置里的 `engine` 现在在所有集成里生效。之前 Vite、Bun、CLI、Astro 在读到配置前就选定了引擎，
   Rsbuild、PostCSS 与指令则让集成自己传的 `"auto"` 盖过配置，配置里的 `engine` 都不起作用。
