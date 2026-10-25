@@ -1,4 +1,4 @@
-import type { UserConfig } from "@teacss/core";
+import type { TeacssPluginContext, UserConfig } from "@teacss/core";
 import type { LightningCSSOptions } from "vite";
 
 export interface TeacssVitePluginConfig<Theme extends object = object> extends UserConfig<Theme> {
@@ -23,4 +23,9 @@ export interface TeacssVitePluginConfig<Theme extends object = object> extends U
    * @default true
    */
   lightningcss?: boolean | LightningCSSOptions;
+}
+
+export interface TeacssVitePluginAPI {
+  getContext: () => TeacssPluginContext<TeacssVitePluginConfig>;
+  getMode: () => "global";
 }
