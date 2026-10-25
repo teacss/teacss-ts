@@ -59,11 +59,15 @@ for (const [combined, first, second, firstProperty, secondProperty] of families)
   });
 }
 
+// Autocomplete reads a TypeScript generator's rule maps synchronously; tooling runs on TS.
 it("completes both theme scales without recommending forbidden sizing keywords", async () => {
-  const generator = await createGenerator({
-    presets: [presetStandard()],
-    theme: { container: { customContainer: "24px", auto: "1px", none: "2px" }, spacing: { customSpacing: "12px", auto: "3px", none: "4px" } },
-  });
+  const generator = await createGenerator(
+    {
+      presets: [presetStandard()],
+      theme: { container: { customContainer: "24px", auto: "1px", none: "2px" }, spacing: { customSpacing: "12px", auto: "3px", none: "4px" } },
+    },
+    { engine: "ts" },
+  );
   const autocomplete = createAutocomplete(generator);
   for (const [combined, first, second] of families) {
     for (const prefix of [combined, first, second]) {
@@ -81,8 +85,8 @@ it("completes both theme scales without recommending forbidden sizing keywords",
 
 it("keeps sizing theme suggestions local to each resolved config", async () => {
   const preset = presetStandard();
-  const first = await createGenerator({ presets: [preset], theme: { spacing: { first: "1px" } } });
-  const second = await createGenerator({ presets: [preset], theme: { spacing: { second: "2px" } } });
+  const first = await createGenerator({ presets: [preset], theme: { spacing: { first: "1px" } } }, { engine: "ts" });
+  const second = await createGenerator({ presets: [preset], theme: { spacing: { second: "2px" } } }, { engine: "ts" });
   const autocomplete = createAutocomplete(first);
   expect(await autocomplete.suggest("size:first")).toEqual(["size:first"]);
   expect(await createAutocomplete(second).suggest("size:first")).toEqual([]);
