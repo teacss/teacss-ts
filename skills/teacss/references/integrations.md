@@ -13,6 +13,21 @@ All use the same [CSS entry](setup.md#css-entry).
 | PostCSS | `@teacss/postcss postcss` | Include the processed CSS entry |
 | Next.js | `@teacss/postcss postcss` | Import the CSS entry in the root layout |
 
+## Engine
+
+Since 0.9.2 generation runs on the Rust engine from `@teacss/engine`, which the
+`teacss` package installs, and emits the same CSS as the TypeScript engine. A
+platform without a native package, or a configuration only TypeScript can run
+(a custom JavaScript rule, a `configResolved` hook), falls back to TypeScript
+and prints `[teacss] engine: falling back to the TypeScript engine (<reason> at
+<location>)` once. The fallback is not an error.
+
+Set `engine` to `"ts"`, `"rust"` (requires the native engine) or `"auto"` (the
+default), for example `pluginTeacss({ engine: "ts" })`. An explicit `"ts"` in
+the configuration or plugin defaults always wins; otherwise the configuration
+beats an integration's default. `TEACSS_ENGINE=ts|rust|auto` overrides
+everything except an explicit `"ts"`.
+
 ## Authored easing and Lightning CSS
 
 Vite/Astro and Rsbuild preserve calculated Bézier x ranges before owned
@@ -30,6 +45,14 @@ conditions, asset URLs, source maps, compiler options and configured Lightning
 CSS visitors are retained. No configuration or transformer change is needed.
 Valid calculations remain valid syntax regardless of browser support.
 External optimizers after the CLI or PostCSS adapter need their own correction.
+
+`@teacss/vite` sets `css.transformer` and `build.cssMinify` to Lightning CSS
+for production builds. Since 0.9.1 the dev server keeps Vite's PostCSS
+pipeline, so dev output skips Lightning CSS lowering and prefixing while
+calculated easing stays repaired. `lightningcss: true` or an options object
+(`targets`, `drafts`) applies Lightning CSS to the dev server too;
+`lightningcss: false` keeps PostCSS and esbuild everywhere; your own
+`css.transformer` or `build.cssMinify` always wins.
 
 ## Astro
 

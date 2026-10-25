@@ -27,7 +27,7 @@ emits no CSS and reports nothing by default, so verify before you finish.
    presets supply utilities and shortcuts. New projects start with
    `@presets "standard,icons,official";` and drop the presets they do not use.
 2. Check the installed `teacss` version in the lockfile. This skill describes
-   0.8.x. For a project behind 0.8.2, read [Upgrade](references/upgrading.md)
+   0.9.x. For a project behind 0.9.2, read [Upgrade](references/upgrading.md)
    before changing classes; it also covers adopting Official commons and
    background patterns in an existing codebase.
 3. Look up every prefix or value you have not seen in this skill in the
@@ -131,7 +131,7 @@ Breakpoints are wider than Tailwind's: `@xs` 520px, `@sm` 768px, `@md` 1024px,
 | `cn`, `recipe`, variants, component props | [Classes](references/classes.md) |
 | Icon names, sizing, color modes, a missing glyph, custom collections | [Icons](references/icons.md) |
 | Official shortcuts (`btn`, `card`, `table`, looks, site frame), background patterns, prose | [Presets](references/presets.md) |
-| Vite, Astro, Rsbuild, Bun, PostCSS, Next.js, CLI | [Integrations](references/integrations.md) |
+| Vite, Astro, Rsbuild, Bun, PostCSS, Next.js, CLI, engine choice | [Integrations](references/integrations.md) |
 | Unmatched-token diagnostics, VS Code, inspector | [Tooling](references/tooling.md) |
 | Color, typography, radius, layout, motion and accessibility decisions | [Design](references/design.md) |
 | Copyable button, field, card, dialog, menu, table, report and translation markup | [Patterns](references/patterns.md) |
