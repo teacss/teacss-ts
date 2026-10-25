@@ -286,3 +286,14 @@ npm 与 VS Code 扩展同时发布，`@teacss/engine` 仍是 0.9.3，生成结�
 - `@teacss/vite` 的入口改为在第一次调用插件钩子时才加载实现（core、runtime、config、指令等）。用 `vite`、`rsbuild`、`astro`
   命令行时没有可测差别（这些命令行本身就启用了 Node 的编译缓存）；自己在代码里调用构建 API、又没设 `NODE_COMPILE_CACHE` 的场景，
   1000 个类的小项目约快 4 ms。插件对象的形态与 `api.getContext()` 不变。
+
+## 从 0.9.3 升级到 0.9.4
+
+npm 与 VS Code 扩展同时发布，`@teacss/core` 改为依赖 `@teacss/engine` 0.9.4。生成结果不变，没有需要迁移的改动。
+
+- `@teacss/vite` 与 `@teacss/bun` 里，`pluginTeacss({ engine: "ts" })` 这类只含 `engine` 的内联配置不再替换 CSS 入口的发现：
+  0.9.3 会丢掉入口的 `@presets` 与 `@source`，只生成空样式表。现在它与 `pluginTeacss(undefined, { engine: "ts" })` 等价。
+  含其他键的内联配置不变。
+- TypeScript 引擎在 `dev` 模式（默认开启 `details`）下，每次生成只克隆一次规则、shortcut 与 variant，不再逐个工具类克隆。
+  20000 个类 × 300 个文件的 `vite dev` 增量生成从 314–320 ms 降到 277–288 ms。Rust 引擎与构建模式不受影响。
+- 自己读文件的集成（`@teacss/bun`、Rsbuild、指令）改为一次调用取回引擎的 token 并集，不再逐个文件取回。结果逐字节相同。
