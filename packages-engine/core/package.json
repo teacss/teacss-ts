@@ -25,7 +25,7 @@
     "consola": "catalog:"
   },
   "peerDependencies": {
-    "@teacss/engine": "0.9.3"
+    "@teacss/engine": "0.9.4"
   },
   "peerDependenciesMeta": {
     "@teacss/engine": {
