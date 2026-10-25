@@ -278,3 +278,11 @@ npm 与 VS Code 扩展同时发布。最大的变化：**默认改用 Rust 引�
 - 插件默认值里的 `content` 与配置里的 `content` 现在合并，不再整体覆盖：CSS 入口用 `@source` 声明了文件时，
   通过插件默认值传入的 `content.pipeline` 不再被丢掉。合并规则与预设之间相同：include、exclude、filesystem、inline 按来源顺序拼接，
   任一处 `pipeline: false` 都会关闭 pipeline。
+
+## 从 0.9.2 升级到 0.9.3
+
+npm 与 VS Code 扩展同时发布，`@teacss/engine` 仍是 0.9.3，生成结果不变，没有需要迁移的改动。
+
+- `@teacss/vite` 的入口改为在第一次调用插件钩子时才加载实现（core、runtime、config、指令等）。用 `vite`、`rsbuild`、`astro`
+  命令行时没有可测差别（这些命令行本身就启用了 Node 的编译缓存）；自己在代码里调用构建 API、又没设 `NODE_COMPILE_CACHE` 的场景，
+  1000 个类的小项目约快 4 ms。插件对象的形态与 `api.getContext()` 不变。
