@@ -3,7 +3,7 @@ import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { presetOfficial } from "../src/index";
 
-// notes/specs/official-state-looks.md §6: each look's own output and how a
+// teacss-rs notes/specs/v21.1-official-state-looks.md §6: each look's own output and how a
 // consumer trigger wraps it. Byte identity of the rest lives in baseline.test.ts.
 const generatorPromise = createGenerator({ presets: [presetStandard(), presetOfficial()] } as never);
 const css = async (input: string) => (await (await generatorPromise).generate(input, { preflights: false, minify: true })).css;

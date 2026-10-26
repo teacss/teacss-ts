@@ -1,6 +1,6 @@
 // Run with Bun. Each surface sits on the page color; the runner samples the
 // luminance 6px below the surface against the clean page 50px below it, in
-// both appearances (notes/specs/official-dense-table-form.md §3).
+// both appearances (teacss-rs notes/specs/v23.1-official-dense-table-form.md §3).
 import { browserStyles } from "./browser-styles";
 
 const surfaces = ["material-menu", "material-dialog", "dropdown-panel", "popover-content", "modal"];

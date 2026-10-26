@@ -47,8 +47,8 @@ import "virtual:teacss.css";
 ```
 
 Use the equivalent install command for pnpm, Yarn, or Bun. For other build
-systems, see [Setup](skills/teacss/references/setup.md) and
-[Build integrations](skills/teacss/references/integrations.md).
+systems, see [Setup](https://github.com/teacss/teacss-rs/blob/master/skills/teacss/references/setup.md) and
+[Build integrations](https://github.com/teacss/teacss-rs/blob/master/skills/teacss/references/integrations.md).
 
 In Vite, mark each plain `.js` or `.ts` module containing utility strings with
 `// @teacss-include`; source globs do not override the pipeline filter.
@@ -61,9 +61,9 @@ In Vite, mark each plain `.js` or `.ts` module containing utility strings with
 - Use `$name` for CSS variables: `gap:$space`.
 - Treat values as prefix-specific; unsupported tokens emit no CSS.
 
-See the [syntax](skills/teacss/references/syntax.md),
-[conditions](skills/teacss/references/conditions.md), and
-[Standard preset](skills/teacss/references/standard.md) references for the full
+See the [syntax](https://github.com/teacss/teacss-rs/blob/master/skills/teacss/references/syntax.md),
+[conditions](https://github.com/teacss/teacss-rs/blob/master/skills/teacss/references/conditions.md), and
+[Standard preset](https://github.com/teacss/teacss-rs/blob/master/skills/teacss/references/standard.md) references for the full
 language contract.
 
 ## Presets
@@ -83,13 +83,13 @@ The recommended starting set includes all three. Remove any the project does not
 Official does not enable Standard automatically.
 Official adds structural components, materials, typography roles and button variants.
 Materials and variants use role steps; Standard supplies the seven role palettes
-and non-color scales. See [Presets](skills/teacss/references/presets.md)
+and non-color scales. See [Presets](https://github.com/teacss/teacss-rs/blob/master/skills/teacss/references/presets.md)
 for components, imports, and options.
 
 Version 0.6.7 adds twelve opt-in `bg-pattern-*` classes, such as
 `bg-pattern-graph-paper` and `bg-pattern-dot-grid`. They paint transparent images;
 applications supply the surface and the optional primary/neutral ink colors.
-See [background patterns](skills/teacss/references/presets.md#background-patterns)
+See [background patterns](https://github.com/teacss/teacss-rs/blob/master/skills/teacss/references/presets.md#background-patterns)
 for geometry and overrides.
 
 Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
@@ -110,15 +110,15 @@ Data categories, measurements and directions use a site dictionary such as
 action or judgement and visible words. Share meanings, numbers and series order
 across workbench, analysis and report; report follows the same mode/font and
 uses direct chart labels without primary controls or compact density.
-See [report patterns](skills/teacss/references/patterns.md#report) and [role configuration](skills/teacss/references/setup.md#global-role-palettes-and-color-scheme).
+See [report patterns](https://github.com/teacss/teacss-rs/blob/master/skills/teacss/references/patterns.md#report) and [role configuration](https://github.com/teacss/teacss-rs/blob/master/skills/teacss/references/setup.md#global-role-palettes-and-color-scheme).
 
 Standard bundles Geist Sans and Geist Mono with Latin and Latin Extended subsets.
 Official uses `label-Nx`, `prose-Nx` and `heading-Nx`, including `-mono` variants.
 Select `data-css-surface="hairline"` or `"layered"` on html for the global panel
-style. See [materials and buttons](skills/teacss/references/presets.md#materials).
+style. See [materials and buttons](https://github.com/teacss/teacss-rs/blob/master/skills/teacss/references/presets.md#materials).
 
 Standard includes a default element reset for headings, links, lists, media,
-tables, and control typography. See [Preflight](skills/teacss/references/standard.md#preflight)
+tables, and control typography. See [Preflight](https://github.com/teacss/teacss-rs/blob/master/skills/teacss/references/standard.md#preflight)
 for its coverage and how to author presentation on top of it.
 
 ## Runtime classes
@@ -129,15 +129,15 @@ conflict-aware class merging or typed variants. Its usage reference lives there.
 
 ## Documentation
 
-- [TeaCSS Skill](skills/teacss/SKILL.md): agent entry point and reference map.
-- [Current v0 contract](notes/proposals/v00-teacss.md): implemented architecture
+- [TeaCSS Skill](https://github.com/teacss/teacss-rs/blob/master/skills/teacss/SKILL.md): agent entry point and reference map.
+- [Current v0 contract](https://github.com/teacss/teacss-rs/blob/master/notes/proposals/v12-teacss.md): implemented architecture
   and behavior.
-- [Upgrade from 0.5.2 to 0.6.9](notes/guides/upgrading-to-0-6.md): dependencies, Classes, configuration, colors, and verification.
-- [Upgrade from 0.6.9 to 0.7.2](notes/guides/upgrading-to-0-7.md): alignment shorthands, `logo` icons, the Yiplex `lime`, the data-dense color and layout profiles, and the removal of `--scaling`.
-- [Upgrade to 0.10.x](notes/guides/upgrading-to-0-10.md): `@teacss/vite-ts`, `teacss-cli`, the removed packages and `engine` option.
-- [Upgrade to 0.8.x](notes/guides/upgrading-to-0-8.md): state looks, density context, dense tables, radius rules, `@custom` color aliases and the site-bound focus color in 0.8.0; the Astro `pluginTeacss` rename and the removed exports in 0.8.2; Geist fonts, typography roles, materials and buttons in 0.8.5.
+- [Upgrade from 0.5.2 to 0.6.9](https://github.com/teacss/teacss-rs/blob/master/notes/guides/upgrading-to-0-6.md): dependencies, Classes, configuration, colors, and verification.
+- [Upgrade from 0.6.9 to 0.7.2](https://github.com/teacss/teacss-rs/blob/master/notes/guides/upgrading-to-0-7.md): alignment shorthands, `logo` icons, the Yiplex `lime`, the data-dense color and layout profiles, and the removal of `--scaling`.
+- [Upgrade to 0.10.x](https://github.com/teacss/teacss-rs/blob/master/notes/guides/upgrading-to-0-10.md): `@teacss/vite-ts`, `teacss-cli`, the removed packages and `engine` option.
+- [Upgrade to 0.8.x](https://github.com/teacss/teacss-rs/blob/master/notes/guides/upgrading-to-0-8.md): state looks, density context, dense tables, radius rules, `@custom` color aliases and the site-bound focus color in 0.8.0; the Astro `pluginTeacss` rename and the removed exports in 0.8.2; Geist fonts, typography roles, materials and buttons in 0.8.5.
 - [Guides](notes/guides/index.md): repository and release workflows.
-- [Design knowledge](notes/knowledge/index.md): reusable findings for future design.
+- [Design knowledge](https://github.com/teacss/teacss-rs/blob/master/notes/knowledge/index.md): reusable findings for future design.
 - Package READMEs: package-specific APIs, exports, and examples.
 
 ## Workspace
@@ -149,7 +149,6 @@ conflict-aware class merging or typed variants. Its usage reference lives there.
 | `packages-integrations/` | Build adapters, CLI, editor tooling, and the development tool package. |
 | `examples/`              | Runnable integration examples.                                    |
 | `stories/`               | Storybook learning and reference pages.                           |
-| `skills/`                | Self-contained guidance published for AI agents.                  |
 
 Contributors should read [AGENTS.md](AGENTS.md). Run `bun install` to install the
 workspace and `bun run verify` before submitting changes.

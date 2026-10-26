@@ -1,6 +1,6 @@
 // Run with Bun. Each control renders by default, with `compact` on itself and
 // inside a `compact` container; the runner measures border-box heights below
-// and above `sm` (notes/specs/official-looks-modifiers-density.md §5).
+// and above `sm` (teacss-rs notes/specs/v22.1-official-looks-modifiers-density.md §5).
 import { browserStyles } from "./browser-styles";
 
 const controls = {
