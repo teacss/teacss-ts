@@ -51,10 +51,7 @@ const HOST_GLOBALS = new Set(["Buffer", "Bun", "Deno", "__dirname", "__filename"
 const ROOT_LICENSE = readFileSync("LICENSE", "utf8");
 const REQUIRED_PACKED_PATHS = new Map([["@teacss/cli", ["bin/teacss-cli.mjs", "dist/cli.mjs", "dist/index.mjs", "dist/index.d.mts"]]]);
 const EXACT_PACKED_PATHS = new Map([["@teacss/preset-official", ["LICENSE", "README.md", "dist/index.d.ts", "dist/index.js", "package.json"]]]);
-const REQUIRED_PACKED_BIN_MODES = new Map([
-  ["@teacss/language-server", ["bin/teacss-language-server.js"]],
-  ["@teacss/cli", ["bin/teacss-cli.mjs"]],
-]);
+const REQUIRED_PACKED_BIN_MODES = new Map([["@teacss/cli", ["bin/teacss-cli.mjs"]]]);
 const DEPENDENCY_FIELDS = ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"];
 
 export function measurementRuntimeError(packageManager, versions) {

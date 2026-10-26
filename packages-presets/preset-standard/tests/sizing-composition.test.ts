@@ -1,8 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { createAutocomplete } from "@teacss/autocomplete";
-import { createGenerator, escapeSelector, type Preset } from "@teacss/core";
+import { createGenerator, escapeSelector } from "@teacss/core";
 import { presetStandard } from "../src/index";
-import type { Theme } from "../src/types";
 import { assertMerge, assertRule } from "./testers";
 
 const families = [
@@ -60,79 +58,6 @@ for (const [combined, first, second, firstProperty, secondProperty] of families)
 }
 
 // Autocomplete reads a TypeScript generator's rule maps synchronously; tooling runs on TS.
-it("completes both theme scales without recommending forbidden sizing keywords", async () => {
-  const generator = await createGenerator({
-    presets: [presetStandard()],
-    theme: { container: { customContainer: "24px", auto: "1px", none: "2px" }, spacing: { customSpacing: "12px", auto: "3px", none: "4px" } },
-  });
-  const autocomplete = createAutocomplete(generator);
-  for (const [combined, first, second] of families) {
-    for (const prefix of [combined, first, second]) {
-      const suggestions = await autocomplete.suggest(`${prefix}:`);
-      expect(suggestions).toContain(`${prefix}:4x`);
-      expect(suggestions).toContain(`${prefix}:1c`);
-      expect(suggestions).toContain(`${prefix}:customContainer`);
-      expect(suggestions).toContain(`${prefix}:customSpacing`);
-      expect(suggestions).not.toContain(`${prefix}:${prefix.startsWith("max-") ? "auto" : "none"}`);
-    }
-  }
-  expect(await autocomplete.suggest("size:custom@md")).toEqual(["size:customContainer@md", "size:customSpacing@md"]);
-  expect(await createAutocomplete(generator, { matchType: "fuzzy" }).suggest("size:cstm")).toContain("size:customSpacing");
-});
-
-it("keeps sizing theme suggestions local to each resolved config", async () => {
-  const preset = presetStandard();
-  const first = await createGenerator({ presets: [preset], theme: { spacing: { first: "1px" } } });
-  const second = await createGenerator({ presets: [preset], theme: { spacing: { second: "2px" } } });
-  const autocomplete = createAutocomplete(first);
-  expect(await autocomplete.suggest("size:first")).toEqual(["size:first"]);
-  expect(await createAutocomplete(second).suggest("size:first")).toEqual([]);
-  await first.setConfig({ presets: [preset], theme: { spacing: { changed: "3px" } } });
-  expect(await autocomplete.suggest("size:first")).toEqual([]);
-  expect(await autocomplete.suggest("size:changed")).toEqual(["size:changed"]);
-});
-
-it("derives sizing completions after user config hooks replace or delete theme keys", async () => {
-  const generator = await createGenerator<Theme>({
-    presets: [presetStandard() as unknown as Preset<Theme>],
-    theme: { container: { removedContainer: "1px" }, spacing: { removedSpacing: "2px" } },
-    configResolved(config) {
-      config.theme.container = { lateContainer: "3px", auto: "4px", none: "5px" };
-      delete config.theme.spacing?.removedSpacing;
-      config.theme.spacing = { ...config.theme.spacing, lateSpacing: "6px", auto: "7px", none: "8px" };
-    },
-  });
-  const autocomplete = createAutocomplete(generator);
-  for (const [combined, first, second] of families) {
-    for (const prefix of [combined, first, second]) {
-      const suggestions = await autocomplete.suggest(`${prefix}:`);
-      expect(suggestions).toContain(`${prefix}:lateContainer`);
-      expect(suggestions).toContain(`${prefix}:lateSpacing`);
-      expect(suggestions).not.toContain(`${prefix}:removedContainer`);
-      expect(suggestions).not.toContain(`${prefix}:removedSpacing`);
-      expect(suggestions).not.toContain(`${prefix}:${prefix.startsWith("max-") ? "auto" : "none"}`);
-    }
-  }
-});
-
-it("refreshes derived sizing templates once when a prepared theme changes before commit", async () => {
-  const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>] });
-  const prepared = await generator.prepareConfig({
-    presets: [presetStandard() as unknown as Preset<Theme>],
-    autocomplete: { templates: ["size:manual", "size:removed"] },
-    theme: { container: { removed: "1px" } },
-  });
-  prepared.config.theme.container = { final: "2px", auto: "3px", none: "4px" };
-  expect(generator.commitConfig(prepared)).toBe(true);
-  const templates = generator.config.autocomplete.templates;
-  expect(templates.filter((template) => template === "size:removed")).toEqual(["size:removed"]);
-  expect(templates.filter((template) => template === "size:final")).toEqual(["size:final"]);
-  expect(templates).toContain("size:manual");
-  expect(templates).not.toContain("max-size:auto");
-  expect(templates).not.toContain("size:none");
-  expect(await createAutocomplete(generator).suggest("dimensions:removed")).toEqual([]);
-});
-
 it("keeps complex sizing tokens intact in HTML and JSX extraction", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   for (const [combined] of families) {

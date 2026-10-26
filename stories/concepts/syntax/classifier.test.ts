@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { createSegmentClassifier } from "../src/utils/classifier";
+import { createSegmentClassifier } from "./classifier";
 
 describe("createSegmentClassifier", () => {
   const classify = createSegmentClassifier({ colors: { red: {}, gray: {} }, breakpoint: { sm: {}, lg: {} } });

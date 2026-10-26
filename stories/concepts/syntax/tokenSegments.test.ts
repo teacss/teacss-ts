@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { getTokenSegments, type SegmentClassifier } from "../src/utils/tokenSegments";
+import { getTokenSegments, type SegmentClassifier } from "./tokenSegments";
 
 // A preset-driven classifier stub mirroring preset-standard's theme.
 const classify: SegmentClassifier = {

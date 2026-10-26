@@ -1,6 +1,5 @@
-import { describe, expect, it } from "bun:test";
-import { createAutocomplete } from "@teacss/autocomplete";
-import { assertMerge, assertRule, testerPromise } from "../../tests/testers";
+import { describe } from "bun:test";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 const F = "var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,)";
 const B = "var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,)";
@@ -336,18 +335,6 @@ describe("arbitrary composite", () => {
 
 describe("namespace boundaries", () => {
   assertRule("backdrop-drop-shadow:2x", "");
-});
-
-it("suggests every supported backdrop filter component", async () => {
-  const autocomplete = createAutocomplete((await testerPromise).generator);
-
-  expect((await autocomplete.suggest("backdrop-br")).includes("backdrop-brightness:100")).toEqual(true);
-  expect((await autocomplete.suggest("backdrop-co")).includes("backdrop-contrast:100")).toEqual(true);
-  expect((await autocomplete.suggest("backdrop-gr")).includes("backdrop-grayscale:100")).toEqual(true);
-  expect((await autocomplete.suggest("backdrop-hu")).includes("backdrop-hue-rotate:90")).toEqual(true);
-  expect((await autocomplete.suggest("backdrop-in")).includes("backdrop-invert:100")).toEqual(true);
-  expect((await autocomplete.suggest("backdrop-sa")).includes("backdrop-saturate:100")).toEqual(true);
-  expect((await autocomplete.suggest("backdrop-se")).includes("backdrop-sepia:100")).toEqual(true);
 });
 
 describe("filter effects presentation attributes", () => {

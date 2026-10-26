@@ -21,7 +21,6 @@
       "@teacss/rule-helpers/value-resolvers": ["./packages-engine/rule-helpers/src/value-resolvers.ts"],
       "@teacss/config": ["./packages-engine/config/src/index.ts"],
       "@teacss/config/internal/source-scan": ["./packages-engine/config/src/internal/source-scan.ts"],
-      "@teacss/autocomplete": ["./packages-engine/autocomplete/src/index.ts"],
       "@teacss/preset-standard": ["./packages-presets/preset-standard/src/index.ts"],
       "@teacss/preset-standard/constants": ["./packages-presets/preset-standard/src/constants.ts"],
       "@teacss/preset-icons": ["./packages-presets/preset-icons/src/index.ts"],
@@ -35,9 +34,6 @@
       "@teacss/directives": ["./packages-integrations/directives/src/index.ts"],
       "@teacss/directives/internal/easing": ["./packages-integrations/directives/src/internal/easing.ts"],
       "@teacss/directives/core": ["./packages-integrations/directives/src/core.ts"],
-      "@teacss/language-server": ["./packages-integrations/language-server/src/index.ts"],
-      "@teacss/language-server/server": ["./packages-integrations/language-server/src/server.ts"],
-      "@teacss/language-service": ["./packages-integrations/language-service/src/index.ts"],
       "#.storybook/*": ["./.storybook/*"]
     },
     "types": ["bun-types"],
