@@ -40,8 +40,6 @@ and import resolution remain Vite-owned. No transformer change is needed.
 See the [easing audit](../../docs/knowledge/steps-and-cubic-bezier-easing.md#authored-css-exposure)
 for coverage and limitations.
 
-Astro projects should use `@teacss/astro`. Add `@teacss/inspector` only for
-development inspection.
 
 Pre-1.0. Install this adapter and the entry's preset packages as development dependencies.
 

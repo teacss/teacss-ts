@@ -1,11 +1,9 @@
 #!/usr/bin/env node
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
-import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
 import { build } from "vite";
-import { pluginTeacss as rsbuildTeacss } from "../packages-integrations/rsbuild/dist/index.js";
 import { pluginTeacss as viteTeacss } from "../packages-integrations/vite/dist/index.js";
 import { launchOptions } from "./lib/browser-launch.mjs";
 
@@ -13,8 +11,6 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const output = join(root, ".cache/browser-checks");
 await mkdir(output, { recursive: true });
 const directory = await mkdtemp(join(output, "authored-easing-"));
-const rsbuildRequire = createRequire(new URL("../packages-integrations/rsbuild/package.json", import.meta.url));
-const { createRsbuild } = await import(rsbuildRequire.resolve("@rsbuild/core"));
 const curve = "cubic-bezier(calc(-1),-2,calc(-1),3)";
 const identity = "cubic-bezier(calc(-1),0,calc(2),1)";
 const invalid = "cubic-bezier(-1,-2,2,3)";
@@ -36,7 +32,7 @@ function preprocessorSource(css, language) {
   return css;
 }
 
-async function fixture({ name, host, transformer, imported = false, minify, nativeLoader = true, language = "css" }) {
+async function fixture({ name, transformer, imported = false, minify, language = "css" }) {
   const project = join(directory, name);
   await mkdir(project);
   await writeFile(join(project, "index.html"), '<script type="module" src="/main.js"></script>');
@@ -45,29 +41,14 @@ async function fixture({ name, host, transformer, imported = false, minify, nati
   await writeFile(join(project, entry), imported ? `@import "./child.${language}";` : preprocessorSource(authored, language));
   await writeFile(join(project, `child.${language}`), preprocessorSource(authored, language));
   await writeFile(join(project, `curves.module.${language}`), preprocessorSource(`.moduleCurve{animation-timing-function:${curve}}`, language));
-  if (host === "vite") {
-    await build({
-      configFile: false,
-      root: project,
-      logLevel: "silent",
-      css: { transformer, lightningcss: { cssModules: { pattern: "tea_[local]" } }, modules: { generateScopedName: "tea_[local]" } },
-      build: { cssMinify: minify ? "lightningcss" : false, minify: false },
-      plugins: viteTeacss({ presets: [], content: { filesystem: [] } }),
-    });
-  } else {
-    const rsbuild = await createRsbuild({
-      cwd: project,
-      rsbuildConfig: {
-        mode: "production",
-        source: { entry: { main: join(project, "main.js") } },
-        output: { distPath: { root: join(project, "dist") }, minify, cssModules: { localIdentName: "tea_[local]" } },
-        tools: { lightningcssLoader: nativeLoader ? {} : false },
-        plugins: [rsbuildTeacss({ apply: false, optimize: false })],
-        logLevel: "silent",
-      },
-    });
-    await rsbuild.build();
-  }
+  await build({
+    configFile: false,
+    root: project,
+    logLevel: "silent",
+    css: { transformer, lightningcss: { cssModules: { pattern: "tea_[local]" } }, modules: { generateScopedName: "tea_[local]" } },
+    build: { cssMinify: minify ? "lightningcss" : false, minify: false },
+    plugins: viteTeacss({ presets: [], content: { filesystem: [] } }),
+  });
   return { name, css: (await cssFiles(join(project, "dist"))).join("\n") };
 }
 
@@ -91,8 +72,6 @@ try {
         })),
       ),
     ),
-    ...[false, true].map((minify) => ({ name: `rsbuild-native-import-${minify}`, host: "rsbuild", imported: true, minify })),
-    { name: "rsbuild-minifier-import", host: "rsbuild", imported: true, minify: true, nativeLoader: false },
   ];
   for (const configuration of configurations) {
     try {

@@ -2,12 +2,12 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { parseEntry, resolveEntryConfig } from "@teacss/config";
 import { createGenerator } from "@teacss/core";
-import { generateEntryCss } from "@teacss/rsbuild";
-import { optimize } from "../packages-integrations/rsbuild/src/plugin.ts";
+import { generateEntry, spliceEntry } from "@teacss/directives";
 import { declsOf } from "../stories/standard/_vocab/declsOf.ts";
 import { formatCss } from "../stories/standard/_vocab/formatCss.ts";
 import tables from "../stories/standard/_vocab/tables.generated.ts";
 import { createStoryLearningAudit } from "./audit-story-learning.mjs";
+import { optimizeCss } from "./optimize-css.mjs";
 import { decodeRenderedHtml } from "./rendered-html.mjs";
 import { htmlBeforeGeneratedTokenReference } from "./story-loaders.mjs";
 
@@ -119,11 +119,12 @@ async function createStorybookGenerator({ base, entryCss, sources }) {
 }
 
 async function processedStorybookCss({ base, entryCss, files, sources }) {
-  const { css: entryCssOutput } = await generateEntryCss(entryCss, {
+  const { layers } = await generateEntry(entryCss, {
     base,
+    entryFile: resolve(base, "index.css"),
     readSources: async () => ({ files, sources }),
   });
-  return optimize(entryCssOutput, { minify: false });
+  return optimizeCss(spliceEntry(entryCss, layers), { minify: false });
 }
 
 async function matchedTokenSet(generator, tokens) {

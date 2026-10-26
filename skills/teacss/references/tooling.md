@@ -90,23 +90,6 @@ known prefix. Thus `justify-contnt:center` and `bg-colour:primary-200` are repor
 With diagnostics enabled, `generate()` exposes `result.diagnostics.unmatched`;
 suggestions compute lazily on first read.
 
-## Vite inspector
-
-Install `@teacss/inspector` as a development dependency with the project's
-package manager.
-
-```ts
-import { pluginInspector } from "@teacss/inspector";
-import { pluginTeacss } from "@teacss/vite";
-
-export default {
-  plugins: [pluginTeacss(), pluginInspector()],
-};
-```
-
-Open `/__teacss/` on the Vite development server to inspect its loaded modules.
-`pluginInspector()` supports Vite development only.
-
 Advanced tooling authors may use `@teacss/language-service`,
 `@teacss/language-server`, and `@teacss/autocomplete`. Application code should
 use the extension instead of adding these packages as runtime dependencies.

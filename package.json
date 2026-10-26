@@ -49,7 +49,7 @@
     "test": "node scripts/test-runner.mjs",
     "test:rules": "bun test --only-failures packages-presets/preset-standard",
     "test:serial": "bun test",
-    "typecheck": "bun node_modules/typescript-7/bin/tsc -p tsconfig.json --noEmit && bun node_modules/typescript-7/bin/tsc -p packages-integrations/inspector/client/tsconfig.json --noEmit",
+    "typecheck": "bun node_modules/typescript-7/bin/tsc -p tsconfig.json --noEmit",
     "verify": "bun run audit:dependencies && bun run lint:check && bun run typecheck && bun run build && bun run check:recipe-types && bun run prepare:release && bun run check:packaging && bun run check:examples && bun run test"
   },
   "overrides": {
@@ -97,6 +97,7 @@
     "consola": "catalog:",
     "css-tree": "catalog:",
     "less": "^4.9.1",
+    "lightningcss": "catalog:",
     "lucide-react": "^1.41.0",
     "nx": "^23.2.1",
     "playwright": "1.63.0",

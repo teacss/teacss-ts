@@ -9,7 +9,6 @@ const rootManifest = JSON.parse(readFileSync(new URL("../package.json", import.m
 const rootTsconfig = JSON.parse(readFileSync(new URL("../tsconfig.json", import.meta.url), "utf8"));
 const languageServerManifest = JSON.parse(readFileSync(new URL("../packages-integrations/language-server/package.json", import.meta.url), "utf8"));
 const languageServiceManifest = JSON.parse(readFileSync(new URL("../packages-integrations/language-service/package.json", import.meta.url), "utf8"));
-const rsbuildManifest = JSON.parse(readFileSync(new URL("../packages-integrations/rsbuild/package.json", import.meta.url), "utf8"));
 const storybooksManifest = JSON.parse(readFileSync(new URL("../packages-integrations/storybooks/package.json", import.meta.url), "utf8"));
 const cliManifest = JSON.parse(readFileSync(new URL("../packages-integrations/cli/package.json", import.meta.url), "utf8"));
 
@@ -39,7 +38,6 @@ describe("integration build configuration", () => {
     expect(presetOfficialManifest.dependencies).toEqual({ "@teacss/core": "workspace:*", "@teacss/preset-standard": "workspace:*" });
     expect(presetOfficialManifest.devDependencies).toEqual({ lightningcss: "catalog:" });
     expect(presetOfficialManifest.files).not.toContain("src/**/*.css");
-    expect(rsbuildManifest.devDependencies["@teacss/preset-official"]).toEqual("workspace:*");
     expect(existsSync("packages-presets/preset-shortcuts")).toEqual(false);
     expect(storybooksManifest.private).toEqual(true);
   });
@@ -61,7 +59,6 @@ describe("integration build configuration", () => {
     expect(rootManifest.devDependencies["@teacss/preset-articles"]).toEqual(undefined);
     expect(rootTsconfig.compilerOptions.paths["@teacss/preset-articles"]).toEqual(undefined);
     expect(rootTsconfig.compilerOptions.paths["teacss/preset-articles"]).toEqual(undefined);
-    expect(rsbuildManifest.devDependencies["@teacss/preset-articles"]).toEqual(undefined);
   });
 
   it("leaves the unscoped teacss package to the Rust ecosystem and runs teacss-cli from @teacss/cli", () => {

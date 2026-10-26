@@ -49,22 +49,17 @@ describe("release configuration", () => {
       .sort();
 
     expect(versions).toEqual([
-      "@teacss/astro@0.10.0-ts.0",
       "@teacss/autocomplete@0.10.0-ts.0",
-      "@teacss/bun@0.10.0-ts.0",
       "@teacss/classes@0.10.0-ts.0",
       "@teacss/cli@0.10.0-ts.0",
       "@teacss/config@0.10.0-ts.0",
       "@teacss/core@0.10.0-ts.0",
       "@teacss/directives@0.10.0-ts.0",
-      "@teacss/inspector@0.10.0-ts.0",
       "@teacss/language-server@0.10.0-ts.0",
       "@teacss/language-service@0.10.0-ts.0",
-      "@teacss/postcss@0.10.0-ts.0",
       "@teacss/preset-icons@0.10.0-ts.0",
       "@teacss/preset-official@0.10.0-ts.0",
       "@teacss/preset-standard@0.10.0-ts.0",
-      "@teacss/rsbuild@0.10.0-ts.0",
       "@teacss/rule-helpers@0.10.0-ts.0",
       "@teacss/runtime@0.10.0-ts.0",
       "@teacss/storybooks@0.10.0-ts.0",
@@ -77,7 +72,7 @@ describe("release configuration", () => {
     const workspaceSection = readFileSync("bun.lock", "utf8").split('\n  "patchedDependencies":')[0];
     const versions = [...workspaceSection.matchAll(/^\s+"version": "([^"]+)",$/gm)].map((match) => match[1]);
 
-    expect(versions.length).toEqual(20);
+    expect(versions.length).toEqual(15);
     expect([...new Set(versions)]).toEqual(["0.10.0-ts.0"]);
   });
 
