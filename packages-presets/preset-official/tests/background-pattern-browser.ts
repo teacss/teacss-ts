@@ -1,6 +1,5 @@
 // Independent CSS references exercise the public shortcuts, never their source
 // definitions. The runner compares actual pixels in the same engine and route.
-import { cn } from "@teacss/classes";
 import { browserStyles } from "./browser-styles";
 
 const definitions: Record<string, { image: string; size?: string }> = {
@@ -63,7 +62,6 @@ const overrides = [false, true]
     ),
   )
   .join("");
-const oldAtoms = "bg-image:[linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-size:[20px_20px]";
 const revert = "bg-image:revert-layer bg-size:revert-layer";
 const markup = `<h1>Official background patterns</h1><main id="geometry">${gallery}</main>
 <section id="paints">${paintMarkup}<div id="unused-neutral" class="bg-pattern-graph-paper" style="--bg-pattern-neutral-color:12px"></div>
@@ -76,7 +74,7 @@ const markup = `<h1>Official background patterns</h1><main id="geometry">${galle
 <div id="disabled-pattern" class="bg-pattern-graph-paper bg-image:none@md bg-size:auto@md"></div>
 <div id="dynamic-pattern" class="bg-pattern-graph-paper bg-pattern-dot-grid@md"></div>
 <div id="size-override" class="bg-pattern-graph-paper bg-size:[24px_24px]"></div>
-<div id="revert-old" class="${cn(oldAtoms, revert)}"></div><div id="revert-new" class="${cn("bg-pattern-graph-paper", revert)}"></div>${overrides}</section>
+<div id="revert-old" class="${revert}"></div><div id="revert-new" class="bg-pattern-graph-paper ${revert}"></div>${overrides}</section>
 <section id="hosts"><button id="before-host">Before</button><article id="host" class="bg-pattern-graph-paper"><span id="select-text">Selectable</span> <a id="host-link" href="#hosts" tabindex="0">Pattern link</a><button id="host-button">Pattern button</button></article><button id="after-host">After</button>
 <article id="host-control"><span>Selectable</span> <a href="#hosts" tabindex="-1">Pattern link</a><button tabindex="-1">Pattern button</button></article>
 <div id="hidden-pattern" class="bg-pattern-graph-paper" hidden>Hidden pattern</div><div id="hidden-control" hidden>Hidden control</div>

@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMatched, assertMerge, assertRule, assertUtilities } from "../../tests/testers";
+import { assertMatched, assertRule, assertUtilities } from "../../tests/testers";
 
 describe("outline", () => {
   assertMatched("outline", []);
@@ -8,11 +8,6 @@ describe("outline", () => {
   assertRule("outline:$x", ".outline\\:\\$x{outline:var(--x);}");
   assertRule("outline:inherit", ".outline\\:inherit{outline:inherit;}");
   assertRule("outline:2", "");
-
-  assertMerge(["outline:[1px_solid_red]", "outline-width:2"], "outline:[1px_solid_red] outline-width:2");
-  assertMerge(["outline-width:2", "outline:[1px_solid_red]"], "outline:[1px_solid_red]");
-  assertMerge(["outline:[1px_solid_red]!", "outline-color:red-800"], "outline:[1px_solid_red]!");
-  assertMerge(["outline-color:red-800@hover", "outline:[1px_solid_red]@hover"], "outline:[1px_solid_red]@hover");
 });
 
 describe("outline-width / -offset / -color / -style longhands", () => {
@@ -49,10 +44,4 @@ describe("outline-width / -offset / -color / -style longhands", () => {
   assertRule("outline-style:$x", ".outline-style\\:\\$x{outline-style:var(--x);}");
   assertRule("outline-style:inherit", ".outline-style\\:inherit{outline-style:inherit;}");
   assertRule("outline-style:hidden", "");
-
-  assertMerge(["outline-width:1", "outline-width:2"], "outline-width:2");
-  assertMerge(["outline-style:solid", "outline-style:dashed"], "outline-style:dashed");
-  assertMerge(["outline-color:red-800", "outline-color:blue-800"], "outline-color:blue-800");
-  assertMerge(["outline-width:1!", "outline-width:2"], "outline-width:1!");
-  assertMerge(["outline-style:solid@hover", "outline-style:dashed"], "outline-style:solid@hover outline-style:dashed");
 });

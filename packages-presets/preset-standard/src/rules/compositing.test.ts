@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertRule } from "../../tests/testers";
 
 describe("opacity (规范名,删 op)", () => {
   assertRule("opacity:50", ".opacity\\:50{opacity:50%;}");
@@ -59,10 +59,4 @@ describe("background-blend-mode", () => {
   assertRule("bg-blend:multiply", "");
 });
 
-describe("merge behavior", () => {
-  assertMerge(["opacity:50", "opacity:75"], "opacity:75");
-  assertMerge(["mix-blend-mode:multiply", "mix-blend-mode:screen"], "mix-blend-mode:screen");
-  assertMerge(["isolation:isolate", "isolation:auto"], "isolation:auto");
-  assertMerge(["bg-blend-mode:multiply", "bg-blend-mode:screen"], "bg-blend-mode:screen");
-  assertMerge(["mix-blend-mode:multiply", "bg-blend-mode:screen", "opacity:50"], "mix-blend-mode:multiply bg-blend-mode:screen opacity:50");
-});
+describe("merge behavior", () => {});

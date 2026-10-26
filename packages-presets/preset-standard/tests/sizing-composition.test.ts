@@ -3,7 +3,7 @@ import { createAutocomplete } from "@teacss/autocomplete";
 import { createGenerator, escapeSelector, type Preset } from "@teacss/core";
 import { presetStandard } from "../src/index";
 import type { Theme } from "../src/types";
-import { assertMerge, assertRule } from "./testers";
+import { assertRule } from "./testers";
 
 const families = [
   ["dimensions", "w", "h", "width", "height"],
@@ -14,7 +14,7 @@ const families = [
   ["max-size", "max-inline-size", "max-block-size", "max-inline-size", "max-block-size"],
 ] as const;
 
-for (const [combined, first, second, firstProperty, secondProperty] of families) {
+for (const [combined, _first, _second, firstProperty, secondProperty] of families) {
   describe(`${combined} value and merge contract`, () => {
     for (const [value, cssValue] of [
       ["4x", "var(--spacing-4x)"],
@@ -39,23 +39,6 @@ for (const [combined, first, second, firstProperty, secondProperty] of families)
     assertRule(`${combined}:24px!`, `.${escapeSelector(`${combined}:24px!`)}{${firstProperty}:24px !important;${secondProperty}:24px !important;}`);
     const screen = combined.includes("dimensions") ? ["100vw", "100vh"] : ["100vi", "100vb"];
     assertRule(`${combined}:screen`, `.${escapeSelector(`${combined}:screen`)}{${firstProperty}:${screen[0]};${secondProperty}:${screen[1]};}`);
-
-    assertMerge([`${combined}:4x`, `${first}:8`, `${second}:10`], `${first}:8 ${second}:10`);
-    assertMerge([`${combined}:4x`, `${first}:8`, "d:flex", `${second}:10`], `${first}:8 d:flex ${second}:10`);
-    assertMerge([`${combined}:4x`, `${first}:8`, `${combined}:6x`, `${second}:10`], `${combined}:6x ${second}:10`);
-    assertMerge([`${first}:8`, `${second}:10`, `${combined}:4x`], `${combined}:4x`);
-    assertMerge([`${combined}:4x`, `${first}:8`], `${combined}:4x ${first}:8`);
-    assertMerge([`${combined}:4x`, `${second}:10`], `${combined}:4x ${second}:10`);
-    assertMerge([`${combined}:4x!`, `${first}:8`, `${second}:10`], `${combined}:4x!`);
-    assertMerge([`${combined}:4x!`, `${first}:8!`, `${second}:10!`], `${first}:8! ${second}:10!`);
-    assertMerge([`${combined}:4x!`, `${first}:8`, `${second}:10!`], `${combined}:4x! ${second}:10!`);
-    assertMerge([`${first}:8!`, `${combined}:4x`, `${second}:10`], `${first}:8! ${second}:10`);
-    assertMerge([`${combined}:4x@hover@focus`, `${first}:8@focus@hover`, `${second}:10@hover@focus`], `${combined}:4x@hover@focus ${first}:8@focus@hover ${second}:10@hover@focus`);
-    assertMerge([`${combined}:4x@lang-zh-HK`, `${first}:8@lang-ZH-hk`, `${second}:10@lang-zh-hk`], `${first}:8@lang-ZH-hk ${second}:10@lang-zh-hk`);
-    assertMerge([`{${combined}:$a;${first}:[24px];${second}:$b}@md`], `${first}:[24px]@md ${second}:$b@md`);
-    assertMerge([`${combined}:4x`, `${combined}:`], `${combined}:`);
-    assertMerge([`${combined}:4x`, `${first}:invalid`, `${second}:`], `${first}:invalid ${second}:`);
-    assertMerge([combined, `${combined}:4x`, `${first}:8`, `${second}:10`], `${combined} ${first}:8 ${second}:10`);
   });
 }
 

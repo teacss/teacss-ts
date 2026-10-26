@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertRule } from "../../tests/testers";
 
 describe("background-color (bg-color)", () => {
   assertRule("bg-color:red-500", ".bg-color\\:red-500{background-color:var(--color-red-500);}");
@@ -153,18 +153,4 @@ describe("background-size (bg-size)", () => {
   assertRule("bg-size:inherit", ".bg-size\\:inherit{background-size:inherit;}");
 });
 
-describe("merge behavior", () => {
-  assertMerge(["bg-color:red-500", "bg-color:blue-500"], "bg-color:blue-500");
-  assertMerge(["bg-color:red-500", "bg-color:[#abc]/30"], "bg-color:[#abc]/30");
-  assertMerge(["bg-position:center", "bg-position:top-left"], "bg-position:top-left");
-  assertMerge(["bg-origin:border-box", "bg-origin:content-box"], "bg-origin:content-box");
-  assertMerge(["bg-clip:border-box", "bg-clip:text"], "bg-clip:text");
-  assertMerge(["bg-repeat:repeat", "bg-repeat:no-repeat"], "bg-repeat:no-repeat");
-  assertMerge(["bg-image:none", "bg-image:[url(x.png)]"], "bg-image:[url(x.png)]");
-  assertMerge(["bg-attachment:scroll", "bg-attachment:fixed"], "bg-attachment:fixed");
-  assertMerge(["bg-size:cover", "bg-size:contain"], "bg-size:contain");
-
-  assertMerge(["bg-color:red-500!", "bg-color:blue-500"], "bg-color:red-500!");
-  assertMerge(["bg-color:red-500@hover", "bg-color:blue-500"], "bg-color:red-500@hover bg-color:blue-500");
-  assertMerge(["bg-color:red-500@hover", "bg-color:blue-500@hover"], "bg-color:blue-500@hover");
-});
+describe("merge behavior", () => {});

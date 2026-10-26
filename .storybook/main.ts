@@ -24,7 +24,6 @@ const storybookAliases = [
   // physical there and resolve it to generated utilities only in Vite.
   { find: /^\.\.\/index\.css$/, replacement: "virtual:teacss.css" },
   { find: /^#\.storybook\/preview$/, replacement: fileURLToPath(new URL("./preview.tsx", import.meta.url)) },
-  { find: /^@teacss\/classes$/, replacement: fileURLToPath(new URL("../packages-engine/classes/dist/index.js", import.meta.url)) },
   { find: /^@teacss\/rule-helpers\/constants$/, replacement: fileURLToPath(new URL("../packages-engine/rule-helpers/src/constants.ts", import.meta.url)) },
 ];
 

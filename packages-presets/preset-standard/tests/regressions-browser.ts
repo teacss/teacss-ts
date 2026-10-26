@@ -1,5 +1,4 @@
 // Persistent browser checks for Standard's string, condition and merge boundaries.
-import { cn } from "@teacss/classes";
 import { createGenerator, type TeacssPluginContext } from "@teacss/core";
 import { transform } from "lightningcss";
 import MagicString from "magic-string";
@@ -195,7 +194,7 @@ for (const outputToCssLayers of [false, true]) {
   for (const optimized of [false, true]) {
     const generator = await createGenerator({ presets: [presetStandard({ preflight: false })], outputToCssLayers });
     const timingTokens = easings.filter((entry) => entry.support !== "invalid").flatMap((entry) => easingTokens(entry.value));
-    const tokens = new Set([important, invalidContainer, validContainer, ...animations.flatMap((input) => cn(input).split(" ")), ...timingTokens]);
+    const tokens = new Set([important, invalidContainer, validContainer, ...animations.flatMap((input) => input.split(" ")), ...timingTokens]);
     const compiled: string[] = [];
     // The preset's own transformer: on the Rust engine it is the engine's compile-class transform,
     // so the browser checks the path users run. A standalone TS transformer would write into a
@@ -216,7 +215,7 @@ for (const outputToCssLayers of [false, true]) {
 html{font-size:16px}#important::before{content:"fallback"}.anonymous{container-type:inline-size;width:200px}.named{container:sidebar/inline-size;width:600px}.animation{transform:translateX(40px)}
 </style><div id="important" class="${escape(important)}"></div><div class="anonymous"><span id="invalid" class="${invalidContainer}">Invalid</span></div><div class="named"><span id="valid" class="${validContainer}">Valid</span></div>
 ${compiled.map((name, index) => `<div id="compiled-${index}" class="${name}"></div>`).join("")}
-${animations.map((input, index) => `<div id="animation-${index}" class="animation ${cn(input)}"></div>`).join("")}
+${animations.map((input, index) => `<div id="animation-${index}" class="animation ${input}"></div>`).join("")}
 ${easings.map((entry, index) => `<div id="easing-${index}" class="${escape(easingTokens(entry.value).join(" "))}"></div>`).join("")}
 <pre id="results"></pre><script>(${checkRegressions.toString()})(${!generated.matched.has(invalidContainer)}, ${JSON.stringify(easings)});</script></html>`,
     );

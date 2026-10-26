@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { createAutocomplete } from "@teacss/autocomplete";
 import { createGenerator, type DynamicMatcher, type RuleContext, symbols } from "@teacss/core";
-import { assertMatched, assertMerge, assertRule, testerPromise } from "../../tests/testers";
+import { assertMatched, assertRule, testerPromise } from "../../tests/testers";
 import { presetStandard } from "../index";
 import type { Theme } from "../types";
 import { animations } from "./animations";
@@ -132,31 +132,6 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
 
     expect(Array.isArray(result) ? result[0] : undefined).toEqual({ animation: '"probe" 1s' });
   });
-
-  assertMerge(["animation:none", "animation-name:spin"], "animation:none animation-name:spin");
-  assertMerge(["animation-name:spin", "animation:none"], "animation:none");
-  assertMerge(["animation:none", "animation-duration:300"], "animation:none animation-duration:300");
-  assertMerge(["animation-duration:300", "animation:none"], "animation:none");
-  assertMerge(["animation:none", "animation-timing:linear"], "animation:none animation-timing:linear");
-  assertMerge(["animation-timing:linear", "animation:none"], "animation:none");
-  assertMerge(["animation:none", "animation-fill:both"], "animation:none animation-fill:both");
-  assertMerge(["animation-fill:both", "animation:none"], "animation:none");
-  assertMerge(["animation-composition:add", "animation:spin"], "animation-composition:add animation:spin");
-  assertMerge(["animation:spin", "animation-composition:add"], "animation:spin animation-composition:add");
-  assertMerge(["animation-composition:add!", "animation:spin"], "animation-composition:add! animation:spin");
-  assertMerge(["animation-composition:add", "animation:spin!"], "animation-composition:add animation:spin!");
-  assertMerge(["animation:spin!", "animation-composition:add"], "animation:spin! animation-composition:add");
-  assertMerge(["animation-composition:add!", "animation:spin!"], "animation-composition:add! animation:spin!");
-  assertMerge(["animation-composition:add@hover", "animation:spin@hover"], "animation-composition:add@hover animation:spin@hover");
-  assertMerge(["animation:spin@hover", "animation-composition:add@hover"], "animation:spin@hover animation-composition:add@hover");
-  assertMerge(["animation-composition:add@hover", "animation:spin@focus"], "animation-composition:add@hover animation:spin@focus");
-  assertMerge(["animation-composition:add", "animation:spin", "animation-composition:accumulate"], "animation:spin animation-composition:accumulate");
-  assertMerge(["animation-composition:add!", "animation:spin", "animation-composition:accumulate"], "animation-composition:add! animation:spin");
-  assertMerge(["animation:none", "animation:[spin_1s_linear]"], "animation:[spin_1s_linear]");
-  assertMerge(["animation:none!", "animation-duration:300"], "animation:none!");
-  assertMerge(["animation-duration:300", "animation:none!"], "animation:none!");
-  assertMerge(["animation:none@hover", "animation-duration:300"], "animation:none@hover animation-duration:300");
-  assertMerge(["animation-duration:300@hover", "animation:none@hover"], "animation:none@hover");
 });
 
 describe("keyframes:<name> (removed public syntax)", () => {
@@ -184,8 +159,6 @@ describe("animation-name", () => {
   assertRule("animation-name:[NONE]", ".animation-name\\:\\[NONE\\]{animation-name:NONE;}");
   assertRule("animation-name:default", "");
   assertRule("animation-name:DEFAULT", "");
-
-  assertMerge(["animation-name:spin", "animation-name:none"], "animation-name:none");
 
   it("does not emit custom theme keyframes", async () => {
     const generator = await createGenerator({
@@ -236,8 +209,6 @@ describe("animation-duration", () => {
   assertRule("animation-duration:$x", ".animation-duration\\:\\$x{animation-duration:var(--x);}");
   assertRule("animation-duration:inherit", ".animation-duration\\:inherit{animation-duration:inherit;}");
   assertRule("animation-duration:foo", "");
-
-  assertMerge(["animation-duration:150", "animation-duration:300"], "animation-duration:300");
 });
 
 describe("animation-delay", () => {
@@ -249,8 +220,6 @@ describe("animation-delay", () => {
   assertRule("animation-delay:$x", ".animation-delay\\:\\$x{animation-delay:var(--x);}");
   assertRule("animation-delay:inherit", ".animation-delay\\:inherit{animation-delay:inherit;}");
   assertRule("animation-delay:none", "");
-
-  assertMerge(["animation-delay:100", "animation-delay:200"], "animation-delay:200");
 });
 
 describe("animation-timing-function (animation-timing)", () => {
@@ -299,8 +268,6 @@ describe("animation-timing-function (animation-timing)", () => {
   assertRule("animation-timing:$x", ".animation-timing\\:\\$x{animation-timing-function:var(--x);}");
   assertRule("animation-timing:inherit", ".animation-timing\\:inherit{animation-timing-function:inherit;}");
   assertRule("animation-timing:foo", "");
-
-  assertMerge(["animation-timing:ease-in", "animation-timing:linear"], "animation-timing:linear");
 });
 
 describe("animation-iteration-count (animation-iteration)", () => {
@@ -318,8 +285,6 @@ describe("animation-iteration-count (animation-iteration)", () => {
   assertRule("animation-iteration:[foo]", "");
   assertRule("animation-count:3", "");
   assertRule("animation-iteration-count:infinite", "");
-
-  assertMerge(["animation-iteration:1", "animation-iteration:3"], "animation-iteration:3");
 });
 
 describe("animation-direction", () => {
@@ -335,8 +300,6 @@ describe("animation-direction", () => {
   assertRule("animation-direction:$direction", ".animation-direction\\:\\$direction{animation-direction:var(--direction);}");
   assertRule("animation-direction:foo", "");
   assertRule("animation-direction:[normal,_foo]", ".animation-direction\\:\\[normal\\,_foo\\]{animation-direction:normal, foo;}");
-
-  assertMerge(["animation-direction:normal", "animation-direction:reverse"], "animation-direction:reverse");
 });
 
 describe("animation-fill-mode (animation-fill)", () => {
@@ -350,8 +313,6 @@ describe("animation-fill-mode (animation-fill)", () => {
   assertRule("animation-fill:foo", "");
   assertRule("animation-fill:[none,_foo]", ".animation-fill\\:\\[none\\,_foo\\]{animation-fill-mode:none, foo;}");
   assertRule("animation-fill-mode:both", "");
-
-  assertMerge(["animation-fill:none", "animation-fill:both"], "animation-fill:both");
 });
 
 describe("animation-play-state (animation-play)", () => {
@@ -363,8 +324,6 @@ describe("animation-play-state (animation-play)", () => {
   assertRule("animation-play:foo", "");
   assertRule("animation-play:[running,_foo]", ".animation-play\\:\\[running\\,_foo\\]{animation-play-state:running, foo;}");
   assertRule("animation-play-state:paused", "");
-
-  assertMerge(["animation-play:running", "animation-play:paused"], "animation-play:paused");
 });
 
 describe("scroll-driven animation props", () => {
@@ -409,10 +368,6 @@ describe("scroll-driven animation props", () => {
   assertRule("animation-range-start:[cover]", ".animation-range-start\\:\\[cover\\]{animation-range-start:cover;}");
   assertRule("animation-range-start:[entry_foo]", "");
   assertRule("animation-range-end:[100%]", ".animation-range-end\\:\\[100\\%\\]{animation-range-end:100%;}");
-
-  assertMerge(["animation-range-start:[entry_10%]", "animation-range-end:[exit_90%]"], "animation-range-start:[entry_10%] animation-range-end:[exit_90%]");
-  assertMerge(["animation-range-start:[cover]", "animation-range-start:[entry_10%]"], "animation-range-start:[entry_10%]");
-  assertMerge(["animation-range-end:[100%]", "animation-range-end:[exit_90%]"], "animation-range-end:[exit_90%]");
 });
 
 it("suggests accepted animation timeline and range forms", async () => {

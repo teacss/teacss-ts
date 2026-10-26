@@ -4,33 +4,33 @@ import { assertMatched, assertProperties, assertRule, testerPromise } from "./te
 describe("merged shorthand and longhand output", () => {
   it("preserves an explicit border edge override after merging", async () => {
     const tester = await testerPromise;
-    await tester.assertRule(tester.merge("border:[1px_solid_red]", "border-t-width:4"), ".border\\:\\[1px_solid_red\\]{border:1px solid red;}.border-t-width\\:4{border-top-width:4px;}");
-    await tester.assertRule(tester.merge("border-t-width:4", "border:[1px_solid_red]"), ".border\\:\\[1px_solid_red\\]{border:1px solid red;}");
+    await tester.assertRule("border:[1px_solid_red] border-t-width:4", ".border\\:\\[1px_solid_red\\]{border:1px solid red;}.border-t-width\\:4{border-top-width:4px;}");
+    await tester.assertRule("border:[1px_solid_red]", ".border\\:\\[1px_solid_red\\]{border:1px solid red;}");
   });
   it("preserves directional border overrides", async () => {
     const tester = await testerPromise;
-    await tester.assertRule(tester.merge("border-x:[1px_solid_red]", "border-l-width:4"), ".border-x\\:\\[1px_solid_red\\]{border-left:1px solid red;border-right:1px solid red;}.border-l-width\\:4{border-left-width:4px;}");
+    await tester.assertRule("border-x:[1px_solid_red] border-l-width:4", ".border-x\\:\\[1px_solid_red\\]{border-left:1px solid red;border-right:1px solid red;}.border-l-width\\:4{border-left-width:4px;}");
   });
   it("preserves outline width overrides", async () => {
     const tester = await testerPromise;
-    await tester.assertRule(tester.merge("outline:[1px_solid_red]", "outline-width:4"), ".outline\\:\\[1px_solid_red\\]{outline:1px solid red;}.outline-width\\:4{outline-width:4px;}");
+    await tester.assertRule("outline:[1px_solid_red] outline-width:4", ".outline\\:\\[1px_solid_red\\]{outline:1px solid red;}.outline-width\\:4{outline-width:4px;}");
   });
   it("preserves border image slice overrides", async () => {
     const tester = await testerPromise;
-    await tester.assertRule(tester.merge("border-image:[linear-gradient(red,blue)_20]", "border-image-slice:30"), ".border-image\\:\\[linear-gradient\\(red\\,blue\\)_20\\]{border-image:linear-gradient(red,blue) 20;}.border-image-slice\\:30{border-image-slice:30;}");
+    await tester.assertRule("border-image:[linear-gradient(red,blue)_20] border-image-slice:30", ".border-image\\:\\[linear-gradient\\(red\\,blue\\)_20\\]{border-image:linear-gradient(red,blue) 20;}.border-image-slice\\:30{border-image-slice:30;}");
   });
   it("preserves transition behavior overrides", async () => {
     const tester = await testerPromise;
-    await tester.assertRule(tester.merge("transition:[opacity_1s]", "transition-behavior:allow-discrete"), ".transition\\:\\[opacity_1s\\]{transition:opacity 1s;}.transition-behavior\\:allow-discrete{transition-behavior:allow-discrete;}");
+    await tester.assertRule("transition:[opacity_1s] transition-behavior:allow-discrete", ".transition\\:\\[opacity_1s\\]{transition:opacity 1s;}.transition-behavior\\:allow-discrete{transition-behavior:allow-discrete;}");
   });
   it("preserves grid line overrides", async () => {
     const tester = await testerPromise;
-    await tester.assertRule(tester.merge("grid-column:[1/3]", "grid-column-start:2"), ".grid-column\\:\\[1\\/3\\]{grid-column:1/3;}.grid-column-start\\:2{grid-column-start:2;}");
-    await tester.assertRule(tester.merge("grid-area:[1/1/3/3]", "grid-row:[2/4]"), ".grid-area\\:\\[1\\/1\\/3\\/3\\]{grid-area:1/1/3/3;}.grid-row\\:\\[2\\/4\\]{grid-row:2/4;}");
+    await tester.assertRule("grid-column:[1/3] grid-column-start:2", ".grid-column\\:\\[1\\/3\\]{grid-column:1/3;}.grid-column-start\\:2{grid-column-start:2;}");
+    await tester.assertRule("grid-area:[1/1/3/3] grid-row:[2/4]", ".grid-area\\:\\[1\\/1\\/3\\/3\\]{grid-area:1/1/3/3;}.grid-row\\:\\[2\\/4\\]{grid-row:2/4;}");
   });
   it("preserves important conditioned overrides", async () => {
     const tester = await testerPromise;
-    await tester.assertRule(tester.merge("border:[1px_solid_red]!@hover", "border-t-width:4!@hover"), ".border\\:\\[1px_solid_red\\]\\!\\@hover:hover{border:1px solid red !important;}.border-t-width\\:4\\!\\@hover:hover{border-top-width:4px !important;}");
+    await tester.assertRule("border:[1px_solid_red]!@hover border-t-width:4!@hover", ".border\\:\\[1px_solid_red\\]\\!\\@hover:hover{border:1px solid red !important;}.border-t-width\\:4\\!\\@hover:hover{border-top-width:4px !important;}");
   });
 });
 

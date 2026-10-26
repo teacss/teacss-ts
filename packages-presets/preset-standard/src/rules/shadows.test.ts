@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
-import { assertMerge, assertRule, testerPromise } from "../../tests/testers";
+import { assertRule, testerPromise } from "../../tests/testers";
 import { presetStandard } from "../index";
 
 const BOX = "box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);";
@@ -36,8 +36,6 @@ describe("shadow: (outer-shadow value prefix) — themed key resolves locally so
   assertRule("shadow:inherit", "");
   assertRule("shadow:[inherit]", "");
   assertRule("shadow:red-800", "");
-
-  assertMerge(["shadow:1x", "shadow:2x"], "shadow:2x");
 
   it("wraps a nested trailing color and supplies currentColor when a custom theme layer omits color", async () => {
     const generator = await createGenerator({
@@ -132,10 +130,6 @@ describe("shadow-color: (color escape)", () => {
   assertRule("shadow-color:red/101", "");
   assertRule("shadow-color:[red,_blue]", "");
   assertRule(["shadow:2x", "shadow-color:red-800/50"], `.shadow\\:2x{--T-shadow:${SHADOW_2X};${BOX}}.shadow-color\\:red-800\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}`);
-
-  assertMerge(["shadow-color:red-800", "shadow-color:blue-800"], "shadow-color:blue-800");
-  assertMerge(["shadow-color:red-800", "shadow-color:[#abc]/30"], "shadow-color:[#abc]/30");
-  assertMerge(["shadow:2x", "shadow-color:red-800/50"], "shadow:2x shadow-color:red-800/50");
 });
 
 describe("box-shadow: (complete surface escape)", () => {
@@ -151,27 +145,6 @@ describe("box-shadow: (complete surface escape)", () => {
   assertRule("box-shadow-blur:4", "");
   assertRule("box-shadow-spread:2", "");
   assertRule("box-shadow-position:inset", "");
-
-  assertMerge(["shadow:2x", "box-shadow:[none]"], "box-shadow:[none]");
-  assertMerge(["box-shadow:[none]", "shadow:2x"], "shadow:2x");
-  assertMerge(["inset-shadow:2x", "box-shadow:$value"], "box-shadow:$value");
-  assertMerge(["box-shadow:$value", "inset-shadow:2x"], "inset-shadow:2x");
-  assertMerge(["shadow-outline-width:2", "box-shadow:inherit"], "box-shadow:inherit");
-  assertMerge(["box-shadow:inherit", "shadow-outline-width:2"], "shadow-outline-width:2");
-  assertMerge(["inset-shadow-outline-width:2", "box-shadow:[none]"], "box-shadow:[none]");
-  assertMerge(["box-shadow:[none]", "inset-shadow-outline-width:2"], "inset-shadow-outline-width:2");
-
-  assertMerge(["shadow:2x", "inset-shadow:2x", "shadow-outline-width:2", "inset-shadow-outline-width:2", "box-shadow:none"], "box-shadow:none");
-  assertMerge(["box-shadow:none", "shadow:2x"], "shadow:2x");
-  assertMerge(["box-shadow:none", "inset-shadow:2x"], "inset-shadow:2x");
-  assertMerge(["box-shadow:none", "shadow-outline-width:2"], "shadow-outline-width:2");
-  assertMerge(["box-shadow:none", "inset-shadow-outline-width:2"], "inset-shadow-outline-width:2");
-  assertMerge(["shadow:2x!", "box-shadow:none"], "shadow:2x!");
-  assertMerge(["box-shadow:none!", "shadow:2x"], "box-shadow:none!");
-  assertMerge(["shadow:2x!", "box-shadow:none!"], "box-shadow:none!");
-  assertMerge(["box-shadow:none!", "shadow:2x!"], "shadow:2x!");
-  assertMerge(["shadow:2x", "box-shadow:none@hover"], "shadow:2x box-shadow:none@hover");
-  assertMerge(["shadow:2x@hover", "box-shadow:none@hover"], "box-shadow:none@hover");
 });
 
 describe("removed abbreviated inset shadow and shadow-outline spellings", () => {
@@ -227,10 +200,6 @@ describe("inset-shadow: (value prefix) — themed key resolves locally; color vi
   assertRule("inset-shadow:1x/20", "");
   assertRule("inset-shadow:red-800", "");
 
-  assertMerge(["inset-shadow:1x", "inset-shadow:2x"], "inset-shadow:2x");
-  assertMerge(["inset-shadow:1x!", "inset-shadow:2x"], "inset-shadow:1x!");
-  assertMerge(["inset-shadow:1x@hover", "inset-shadow:2x@hover"], "inset-shadow:2x@hover");
-
   it("resolves custom values from the insetShadow theme namespace", async () => {
     const generator = await createGenerator({ presets: [presetStandard()], theme: { insetShadow: { soft: ["inset 0 2px 4px #0003"] } } });
     const result = await generator.generate("inset-shadow:soft", { minify: true, preflights: false });
@@ -247,9 +216,6 @@ describe("inset-shadow-color: (new color prefix) → --T-inset-shadow-color", ()
   assertRule("inset-shadow-color:none", "");
   assertRule("inset-shadow-color:red/nope", "");
   assertRule("inset-shadow-color:[red,_blue]", "");
-
-  assertMerge(["inset-shadow-color:red-800", "inset-shadow-color:blue-800"], "inset-shadow-color:blue-800");
-  assertMerge(["inset-shadow:2x", "inset-shadow-color:red-800/50"], "inset-shadow:2x inset-shadow-color:red-800/50");
 });
 
 describe("text-shadow: (own property, not composed) — themed key resolves locally; color via text-shadow-color:", () => {
@@ -267,10 +233,6 @@ describe("text-shadow: (own property, not composed) — themed key resolves loca
   assertRule("text-shadow:inherit", ".text-shadow\\:inherit{text-shadow:inherit;}");
   assertRule("text-shadow:2x/30", "");
   assertRule("text-shadow:red-800", "");
-
-  assertMerge(["text-shadow:1x", "text-shadow:2x"], "text-shadow:2x");
-  assertMerge(["text-shadow:1x!", "text-shadow:2x"], "text-shadow:1x!");
-  assertMerge(["text-shadow:1x@hover", "text-shadow:2x@hover"], "text-shadow:2x@hover");
 });
 
 describe("text-shadow-color: (new color prefix) → --T-text-shadow-color", () => {
@@ -281,9 +243,6 @@ describe("text-shadow-color: (new color prefix) → --T-text-shadow-color", () =
   assertRule("text-shadow-color:none", "");
   assertRule("text-shadow-color:red/nope", "");
   assertRule("text-shadow-color:[red,_blue]", "");
-
-  assertMerge(["text-shadow-color:red-800", "text-shadow-color:blue-800"], "text-shadow-color:blue-800");
-  assertMerge(["text-shadow:2x", "text-shadow-color:red-800/50"], "text-shadow:2x text-shadow-color:red-800/50");
 });
 
 describe("shadow-outline — bare form removed; use shadow-outline-width:", () => {
@@ -309,8 +268,6 @@ describe("shadow-outline-width (explicit shadow-outline width — handles [], $v
   assertRule("shadow-outline-width:[10%]", "");
   assertRule("shadow-outline-width:[-2px]", "");
   assertRule("shadow-outline-length:2", "");
-
-  assertMerge(["shadow-outline-width:1", "shadow-outline-width:2"], "shadow-outline-width:2");
 });
 
 describe("inset-shadow-outline — bare form removed; use inset-shadow-outline-width:", () => {
@@ -329,12 +286,6 @@ describe("inset-shadow-outline — bare form removed; use inset-shadow-outline-w
   assertRule("inset-shadow-outline-color:none", "");
   assertRule("inset-shadow-outline-color:red/nope", "");
   assertRule("inset-shadow-outline-color:[red,_blue]", "");
-
-  assertMerge(["inset-shadow-outline-width:[3px]", "inset-shadow-outline-width:$x"], "inset-shadow-outline-width:$x");
-  assertMerge(["inset-shadow-outline-color:red-800", "inset-shadow-outline-color:blue-800"], "inset-shadow-outline-color:blue-800");
-  assertMerge(["inset-shadow-outline-width:2!", "inset-shadow-outline-width:[3px]"], "inset-shadow-outline-width:2!");
-  assertMerge(["inset-shadow-outline-width:2@hover", "inset-shadow-outline-width:[3px]"], "inset-shadow-outline-width:2@hover inset-shadow-outline-width:[3px]");
-  assertMerge(["inset-shadow-outline-width:[3px]@hover", "inset-shadow-outline-width:2@hover"], "inset-shadow-outline-width:2@hover");
 });
 
 describe("shadow-outline-color — full color grammar (--T-shadow-outline-color)", () => {
@@ -348,9 +299,6 @@ describe("shadow-outline-color — full color grammar (--T-shadow-outline-color)
   assertRule("shadow-outline-color:red/nope", "");
   assertRule("shadow-outline-color:[none]", "");
   assertRule("shadow-outline-color:[red,_blue]", "");
-
-  assertMerge(["shadow-outline-color:red-800", "shadow-outline-color:blue-800"], "shadow-outline-color:blue-800");
-  assertMerge(["shadow-outline-width:2", "shadow-outline-color:blue-800"], "shadow-outline-width:2 shadow-outline-color:blue-800");
 });
 
 describe("shadow-outline-offset (width) / shadow-outline-offset-color", () => {
@@ -371,10 +319,6 @@ describe("shadow-outline-offset (width) / shadow-outline-offset-color", () => {
   assertRule("shadow-outline-offset-color:none", "");
   assertRule("shadow-outline-offset-color:red/nope", "");
   assertRule("shadow-outline-offset-color:[red,_blue]", "");
-
-  assertMerge(["shadow-outline-offset:2", "shadow-outline-offset:[3px]"], "shadow-outline-offset:[3px]");
-  assertMerge(["shadow-outline-offset-color:red-800", "shadow-outline-offset-color:blue-800"], "shadow-outline-offset-color:blue-800");
-  assertMerge(["shadow-outline-offset:2", "shadow-outline-offset-color:red-800"], "shadow-outline-offset:2 shadow-outline-offset-color:red-800");
 });
 
 describe("box-shadow composition — layers stack, no overwrite", () => {

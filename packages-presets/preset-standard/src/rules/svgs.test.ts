@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { createAutocomplete } from "@teacss/autocomplete";
 import { createGenerator } from "@teacss/core";
-import { assertMerge, assertRule, testerPromise } from "../../tests/testers";
+import { assertRule, testerPromise } from "../../tests/testers";
 import { presetStandard } from "../index";
 
 describe("fill-color (SVG fill color)", () => {
@@ -400,27 +400,4 @@ describe("fill and stroke shorthand utilities are unsupported", () => {
   assertRule("stroke:red-800", "");
 });
 
-describe("merge behavior", () => {
-  assertMerge(["fill-color:red-800", "fill-color:blue-800"], "fill-color:blue-800");
-  assertMerge(["stroke-color:red-800", "stroke-color:blue-800"], "stroke-color:blue-800");
-  assertMerge(["stroke-width:1", "stroke-width:2"], "stroke-width:2");
-  assertMerge(["stroke-dasharray:4", "stroke-dasharray:none"], "stroke-dasharray:none");
-  assertMerge(["stroke-dashoffset:2", "stroke-dashoffset:[4px]"], "stroke-dashoffset:[4px]");
-  assertMerge(["stroke-linecap:butt", "stroke-linecap:round"], "stroke-linecap:round");
-  assertMerge(["stroke-linejoin:miter", "stroke-linejoin:bevel"], "stroke-linejoin:bevel");
-  assertMerge(["fill-opacity:50", "fill-opacity:75"], "fill-opacity:75");
-  assertMerge(["stroke-opacity:0.25", "stroke-opacity:75"], "stroke-opacity:75");
-  assertMerge(["fill-rule:nonzero", "fill-rule:evenodd"], "fill-rule:evenodd");
-  assertMerge(["clip-rule:evenodd", "clip-rule:nonzero"], "clip-rule:nonzero");
-  assertMerge(["paint-order:normal", "paint-order:stroke"], "paint-order:stroke");
-  assertMerge(["stroke-miterlimit:4", "stroke-miterlimit:[2.5]"], "stroke-miterlimit:[2.5]");
-  assertMerge(["marker-start:none", "marker-start:url(#arrow-start)"], "marker-start:url(#arrow-start)");
-  assertMerge(["marker-mid:none", "marker-mid:url(#dot)"], "marker-mid:url(#dot)");
-  assertMerge(["marker-end:none", "marker-end:url(#arrow-end)"], "marker-end:url(#arrow-end)");
-  assertMerge(["marker-start:url(#arrow-start)", "marker-end:url(#arrow-end)"], "marker-start:url(#arrow-start) marker-end:url(#arrow-end)");
-
-  assertMerge(["fill-color:red-800!", "fill-color:blue-800"], "fill-color:red-800!");
-  assertMerge(["fill-color:red-800@hover", "fill-color:blue-800"], "fill-color:red-800@hover fill-color:blue-800");
-  assertMerge(["fill-color:red-800@hover", "fill-color:blue-800@hover"], "fill-color:blue-800@hover");
-  assertMerge(["fill-color:red-800", "stroke-color:blue-800", "stroke-width:2"], "fill-color:red-800 stroke-color:blue-800 stroke-width:2");
-});
+describe("merge behavior", () => {});

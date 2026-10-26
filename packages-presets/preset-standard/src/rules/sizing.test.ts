@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertRule } from "../../tests/testers";
 import { presetStandard } from "../index";
 
 describe("paired physical and logical sizing", () => {
@@ -16,21 +16,6 @@ describe("paired physical and logical sizing", () => {
   assertRule("max-size:auto", "");
   assertRule("size:[10px_20px]", "");
   assertRule("min-dimensions:-4", "");
-
-  assertMerge(["dimensions:4x", "dimensions:6x"], "dimensions:6x");
-  assertMerge(["dimensions:4x", "w:8"], "dimensions:4x w:8");
-  assertMerge(["dimensions:4x", "w:8", "h:10"], "w:8 h:10");
-  assertMerge(["dimensions:4x", "h:10", "w:8"], "h:10 w:8");
-  assertMerge(["w:8", "h:10", "dimensions:4x"], "dimensions:4x");
-  assertMerge(["dimensions:4x!", "w:8", "h:10"], "dimensions:4x!");
-  assertMerge(["dimensions:4x!", "w:8", "h:10!"], "dimensions:4x! h:10!");
-  assertMerge(["dimensions:4x", "w:8@md", "h:10@md"], "dimensions:4x w:8@md h:10@md");
-  assertMerge(["min-dimensions:4x", "min-w:8", "min-h:10"], "min-w:8 min-h:10");
-  assertMerge(["max-dimensions:4x", "max-w:8", "max-h:10"], "max-w:8 max-h:10");
-  assertMerge(["size:4x", "inline-size:8", "block-size:10"], "inline-size:8 block-size:10");
-  assertMerge(["min-size:4x", "min-inline-size:8", "min-block-size:10"], "min-inline-size:8 min-block-size:10");
-  assertMerge(["max-size:4x", "max-inline-size:8", "max-block-size:10"], "max-inline-size:8 max-block-size:10");
-  assertMerge(["dimensions:4x", "inline-size:8", "block-size:10"], "dimensions:4x inline-size:8 block-size:10");
 });
 
 describe("width sizing rules", () => {
@@ -156,29 +141,7 @@ describe("logical block-size rules", () => {
   assertRule("max-c-size:100%", "");
 });
 
-describe("sizing merge behavior", () => {
-  assertMerge(["w:4", "w:8"], "w:8");
-  assertMerge(["min-w:4", "min-w:8"], "min-w:8");
-  assertMerge(["max-h:4", "max-h:8"], "max-h:8");
-
-  assertMerge(["inline-size:4", "inline-size:8"], "inline-size:8");
-  assertMerge(["block-size:4", "block-size:8"], "block-size:8");
-  assertMerge(["min-inline-size:4", "min-inline-size:8"], "min-inline-size:8");
-  assertMerge(["max-block-size:100%", "max-block-size:8"], "max-block-size:8");
-
-  assertMerge(["inline-size:4", "w:8"], "inline-size:4 w:8");
-  assertMerge(["w:8", "inline-size:4"], "w:8 inline-size:4");
-  assertMerge(["block-size:4", "h:8"], "block-size:4 h:8");
-  assertMerge(["min-w:8", "min-inline-size:4"], "min-w:8 min-inline-size:4");
-  assertMerge(["max-block-size:100%", "max-h:8"], "max-block-size:100% max-h:8");
-  assertMerge(["max-h:8", "max-block-size:100%"], "max-h:8 max-block-size:100%");
-
-  assertMerge(["inline-size:4!", "inline-size:8"], "inline-size:4!");
-  assertMerge(["inline-size:4@hover", "inline-size:8"], "inline-size:4@hover inline-size:8");
-  assertMerge(["inline-size:4@hover", "inline-size:8@hover"], "inline-size:8@hover");
-
-  assertMerge(["w:4", "w:[bad]"], "w:[bad]");
-});
+describe("sizing merge behavior", () => {});
 
 describe("sizing reserved value precedence", () => {
   it("does not let custom theme keys rewrite or re-enable grammar keywords", async () => {

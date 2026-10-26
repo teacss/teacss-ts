@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertRule } from "../../tests/testers";
 import { presetStandard } from "../index";
 
 describe("columns", () => {
@@ -79,19 +79,6 @@ describe("multicol longhands", () => {
   assertRule("column-wrap:wrap", ".column-wrap\\:wrap{column-wrap:wrap;}");
   assertRule("column-wrap:$wrap", ".column-wrap\\:\\$wrap{column-wrap:var(--wrap);}");
   assertRule("column-wrap:none", "");
-
-  assertMerge(["columns:3", "column-count:2"], "columns:3 column-count:2");
-  assertMerge(["column-count:2", "columns:3"], "columns:3");
-  assertMerge(["columns:3", "column-width:20"], "columns:3 column-width:20");
-  assertMerge(["column-width:20", "columns:3"], "columns:3");
-  assertMerge(["columns:3", "column-height:20"], "columns:3 column-height:20");
-  assertMerge(["column-height:20", "columns:3"], "columns:3");
-  assertMerge(["columns:3", "column-wrap:wrap"], "columns:3 column-wrap:wrap");
-  assertMerge(["column-wrap:wrap", "columns:3"], "columns:3");
-  assertMerge(["column-count:2", "column-count:4"], "column-count:4");
-  assertMerge(["column-width:20", "column-width:30"], "column-width:30");
-  assertMerge(["column-height:auto", "column-height:1c"], "column-height:1c");
-  assertMerge(["column-width:auto", "column-width:1c"], "column-width:1c");
 });
 
 describe("column-span", () => {
@@ -176,8 +163,6 @@ describe("page (CSS Paged Media named page)", () => {
   assertRule("page:inherit", ".page\\:inherit{page:inherit;}");
   assertRule("page:123", "");
   assertRule("page:chapter()", "");
-
-  assertMerge(["page:invoice", "page:appendix"], "page:appendix");
 });
 
 describe("pagination line controls", () => {
@@ -194,9 +179,6 @@ describe("pagination line controls", () => {
   assertRule("widows:0", "");
   assertRule("widows:-1", "");
   assertRule("widows:1.5", "");
-
-  assertMerge(["orphans:2", "orphans:4"], "orphans:4");
-  assertMerge(["widows:2", "widows:4"], "widows:4");
 });
 
 describe("running (GCPM alternative proposal)", () => {

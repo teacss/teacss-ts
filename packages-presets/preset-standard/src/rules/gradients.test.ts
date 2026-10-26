@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { assertMatched, assertMerge, assertPrimitives, assertRule, assertUtilities, testerPromise } from "../../tests/testers";
+import { assertMatched, assertPrimitives, assertRule, assertUtilities, testerPromise } from "../../tests/testers";
 
 const MASK_EDGE_BASE = "mask-image:var(--T-mask-l), var(--T-mask-r), var(--T-mask-b), var(--T-mask-t);mask-composite:intersect;";
 const MASK_EDGE_TOP = "--T-mask-t:linear-gradient(to top, var(--T-mask-t-1-color) var(--T-mask-t-1-position), var(--T-mask-t-9-color) var(--T-mask-t-9-position));";
@@ -126,10 +126,7 @@ describe("mask edge custom property registrations", () => {
   });
 });
 
-describe("mask edge merge behavior", () => {
-  assertMerge(["mask-x-1-color:red", "mask-l-1-color:blue"], "mask-x-1-color:red mask-l-1-color:blue");
-  assertMerge(["mask-l-1-color:red", "mask-x-1-color:blue"], "mask-x-1-color:blue");
-});
+describe("mask edge merge behavior", () => {});
 
 describe("generated gradient surface tokens", () => {
   assertUtilities("bg-g:linear", `.bg-g\\:linear{${bgImage("linear", bgLinearHead)}}`);
@@ -391,85 +388,7 @@ describe("generated gradient stop math functions", () => {
   assertMatched("g-1-position:calc(50%+10px)", []);
 });
 
-describe("generated gradient merge behavior", () => {
-  assertMerge(["bg-g:linear", "bg-g:conic"], "bg-g:conic");
-  assertMerge(["bg-g:linear", "border-g:conic"], "bg-g:linear border-g:conic");
-  assertMerge(["bg-g:linear", "bg-image:none"], "bg-image:none");
-  assertMerge(["bg-image:none", "bg-g:linear"], "bg-g:linear");
-  assertMerge(["border-g:linear", "border-image-source:none"], "border-image-source:none");
-  assertMerge(["border-image-source:none", "border-g:linear"], "border-g:linear");
-  assertMerge(["border-g:linear", "border-image:[linear-gradient(red,blue)_1]"], "border-image:[linear-gradient(red,blue)_1]");
-  assertMerge(["border-image:[linear-gradient(red,blue)_1]", "border-g:linear"], "border-g:linear");
-  assertMerge(["border-g:linear", "border-image-slice:30"], "border-g:linear border-image-slice:30");
-  assertMerge(["border-image-slice:30", "border-g:linear"], "border-image-slice:30 border-g:linear");
-  assertMerge(["g-to:right", "g-angle:45deg"], "g-angle:45deg");
-  assertMerge(["g-angle:45deg", "g-to:right"], "g-to:right");
-  assertMerge(["g-at:left", "g-pivot:right"], "g-at:left g-pivot:right");
-  assertMerge(["g-pivot:left", "g-pivot:right"], "g-pivot:right");
-  assertMerge(["g-in:oklab", "g-in:srgb"], "g-in:srgb");
-  assertMerge(["g-to:right", "bg-g-to:left"], "g-to:right bg-g-to:left");
-  assertMerge(["bg-g-to:left", "g-to:right"], "bg-g-to:left g-to:right");
-  assertMerge(["bg-g-to:left", "border-g-to:bottom"], "bg-g-to:left border-g-to:bottom");
-  assertMerge(["bg-g-to:right", "bg-g-angle:45deg"], "bg-g-angle:45deg");
-  assertMerge(["bg-g-to:right!", "bg-g-angle:45deg"], "bg-g-to:right!");
-  assertMerge(["bg-g-to:right@hover", "bg-g-angle:45deg@hover"], "bg-g-angle:45deg@hover");
-  assertMerge(["bg-g-to:right@hover", "bg-g-angle:45deg"], "bg-g-to:right@hover bg-g-angle:45deg");
-  assertMerge(["bg-g-at:left", "bg-g-pivot:right"], "bg-g-at:left bg-g-pivot:right");
-  assertMerge(["g-5-color:orange-400", "g-5-color:amber-400"], "g-5-color:amber-400");
-  assertMerge(["g-5-position:50%", "g-5-position:60%"], "g-5-position:60%");
-  assertMerge(["g-5-angle:50%", "g-5-angle:60%"], "g-5-angle:60%");
-  assertMerge(["g-5-position:20px", "g-5-angle:180deg"], "g-5-position:20px g-5-angle:180deg");
-  assertMerge(["g-5-color:orange-400", "g-5-position:60%"], "g-5-color:orange-400 g-5-position:60%");
-  assertMerge(["g-5-color:orange-400", "g-5-angle:180deg"], "g-5-color:orange-400 g-5-angle:180deg");
-  assertMerge(["g-5-color:orange-400", "border-g-5-color:amber-400"], "g-5-color:orange-400 border-g-5-color:amber-400");
-  assertMerge(["g-5-color:orange-400", "g-5-position:60%", "g-5-angle:180deg", "g-5:none"], "g-5:none");
-  assertMerge(["g-5:none", "g-5-color:orange-400"], "g-5-color:orange-400");
-  assertMerge(["g-1-color:teal-500", "g-1:none"], "g-1:none");
-  assertMerge(["g-9:none", "g-9-position:80%"], "g-9-position:80%");
-  assertMerge(["g-5:none", "bg-g-5-color:red-500"], "g-5:none bg-g-5-color:red-500");
-  assertMerge(["g-5-color:red-500", "bg-g-5:none"], "g-5-color:red-500 bg-g-5:none");
-  assertMerge(["g-5-color:red-500", "bg-g-5-color:blue-500"], "g-5-color:red-500 bg-g-5-color:blue-500");
-  assertMerge(["g-1-color:red", "g-1-color"], "g-1-color:red g-1-color");
-  assertMerge(["bg-image:none", "bg-g-0-color:red"], "bg-image:none bg-g-0-color:red");
-  assertMerge(["bg-g-5:none", "bg-g-5-color:red-500"], "bg-g-5-color:red-500");
-  assertMerge(["bg-g-5-color:red-500", "bg-g-5:none"], "bg-g-5:none");
-  assertMerge(["mask-g-linear:on", "mask-g-radial:on"], "mask-g-linear:on mask-g-radial:on");
-  assertMerge(["mask-g-conic:on", "mask-g-linear:on", "mask-g-radial:on"], "mask-g-conic:on mask-g-linear:on mask-g-radial:on");
-  assertMerge(["mask-g-linear:on", "mask-g-linear:on"], "mask-g-linear:on");
-  assertMerge(["mask-g-linear:on", "mask-g-linear-to:right"], "mask-g-linear:on mask-g-linear-to:right");
-  assertMerge(["mask-g:linear", "mask-g:radial"], "mask-g:radial");
-  assertMerge(["mask-g:conic", "mask-g:linear", "mask-g:radial"], "mask-g:radial");
-  assertMerge(["mask-g:linear", "mask-g-radial:on"], "mask-g-radial:on");
-  assertMerge(["mask-g-radial:on", "mask-g:linear"], "mask-g:linear");
-  assertMerge(["mask-g-linear:on", "bg-g:radial"], "mask-g-linear:on bg-g:radial");
-  assertMerge(["mask-g-linear:on", "mask-image:none"], "mask-image:none");
-  assertMerge(["mask-image:none", "mask-g-linear:on"], "mask-g-linear:on");
-  assertMerge(["mask-g-linear:on", "mask-g-radial:on", "mask-image:none"], "mask-image:none");
-  assertMerge(["mask-image:none", "mask-g-linear:on", "mask-g-radial:on"], "mask-g-linear:on mask-g-radial:on");
-  assertMerge(["mask-g-linear:on", "mask-radial"], "mask-g-linear:on mask-radial");
-  assertMerge(["mask-radial", "mask-g-linear:on"], "mask-radial mask-g-linear:on");
-  assertMerge(["mask-g-linear:on", "mask-t-1-position:20%"], "mask-t-1-position:20%");
-  assertMerge(["mask-t-1-position:20%", "mask-g-linear:on"], "mask-g-linear:on");
-  assertMerge(["mask-g-linear:on", "mask-g-radial:on", "mask-t-1-position:20%"], "mask-t-1-position:20%");
-  assertMerge(["mask-t-1-position:20%", "mask-g-linear:on", "mask-g-radial:on"], "mask-g-linear:on mask-g-radial:on");
-  assertMerge(["mask-g-linear:on", "mask-composite:exclude"], "mask-g-linear:on mask-composite:exclude");
-  assertMerge(["mask-composite:exclude", "mask-g-linear:on"], "mask-g-linear:on");
-  assertMerge(["g-to:right", "mask-g-to:left"], "g-to:right mask-g-to:left");
-  assertMerge(["mask-g-to:right", "mask-g-angle:45deg"], "mask-g-angle:45deg");
-  assertMerge(["mask-g-linear-to:right", "mask-g-linear-angle:45deg"], "mask-g-linear-angle:45deg");
-  assertMerge(["mask-g-radial-at:left", "mask-g-conic-pivot:right"], "mask-g-radial-at:left mask-g-conic-pivot:right");
-  assertMerge(["g-5-color:red-500", "mask-g-5-color:black"], "g-5-color:red-500 mask-g-5-color:black");
-  assertMerge(["mask-g-5-color:black", "mask-g-5:none"], "mask-g-5:none");
-  assertMerge(["mask-g-linear-5-color:black", "mask-g-linear-5:none"], "mask-g-linear-5:none");
-  assertMerge(["mask-g-linear-5-color:black", "mask-g-linear-5-position:50%"], "mask-g-linear-5-color:black mask-g-linear-5-position:50%");
-  assertMerge(["mask-g-linear-5-color:black", "mask-g-linear-5-color:white"], "mask-g-linear-5-color:white");
-  assertMerge(["mask-g-linear-5-color:black!", "mask-g-linear-5-color:white"], "mask-g-linear-5-color:black!");
-  assertMerge(["mask-g-linear-5-color:black@hover", "mask-g-linear-5-color:white@hover"], "mask-g-linear-5-color:white@hover");
-  assertMerge(["mask-g-1-color:black", "mask-g-linear-1-color:white"], "mask-g-1-color:black mask-g-linear-1-color:white");
-  assertMerge(["mask-g-linear:on!", "mask-g-radial:on"], "mask-g-linear:on! mask-g-radial:on");
-  assertMerge(["mask-g-linear:on@hover", "mask-g-radial:on@hover"], "mask-g-linear:on@hover mask-g-radial:on@hover");
-  assertMerge(["g-0-color:teal-500", "g-0:none"], "g-0-color:teal-500 g-0:none");
-});
+describe("generated gradient merge behavior", () => {});
 
 describe("removed gradient vocabulary", () => {
   assertMatched("bg-gradient:linear", []);
@@ -629,13 +548,4 @@ describe("additive mask activation", () => {
   assertMatched("mask-g-radial:off mask-g-radial:0 mask-g-radial:1 mask-g-radial:true mask-g-radial:false mask-g-radial:initial mask-g-radial:$mask mask-g-radial:[on]", []);
   assertMatched("mask-g-conic:off mask-g-conic:0 mask-g-conic:1 mask-g-conic:true mask-g-conic:false mask-g-conic:unset mask-g-conic:$mask mask-g-conic:[on]", []);
   assertMatched("mask-g-linear:on!@hover mask-g-radial:on@focus mask-g-conic:on!", ["mask-g-linear:on!@hover", "mask-g-radial:on@focus", "mask-g-conic:on!"]);
-  assertMerge(["mask-g-linear", "mask-image:none"], "mask-g-linear mask-image:none");
-  assertMerge(["mask-image:none", "mask-g-radial", "mask-g-conic"], "mask-image:none mask-g-radial mask-g-conic");
-  assertMerge(["mask-g-linear:on", "mask-g-linear:off"], "mask-g-linear:off");
-  assertMerge(["mask-g-linear:on!", "mask-image:none"], "mask-g-linear:on!");
-  // The activators still contribute independent family inputs and mask-composite.
-  assertMerge(["mask-image:none!", "mask-g-linear:on", "mask-g-radial:on"], "mask-image:none! mask-g-linear:on mask-g-radial:on");
-  assertMerge(["mask-g-linear:on!", "mask-g-radial:on!"], "mask-g-linear:on! mask-g-radial:on!");
-  assertMerge(["mask-g-linear:on@hover@focus", "mask-image:none@focus@hover"], "mask-g-linear:on@hover@focus mask-image:none@focus@hover");
-  assertMerge(["mask-g-linear:on!@hover", "mask-g:radial!@hover"], "mask-g:radial!@hover");
 });

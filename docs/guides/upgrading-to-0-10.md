@@ -8,8 +8,8 @@ TeaCSS 分为两个生态，各自发布，运行时互不依赖：
 
 | 生态 | 发布的包 |
 | --- | --- |
-| teacss-ts（本仓库，TypeScript） | 10 个库包（`@teacss/core`、`config`、`runtime`、`directives`、`rule-helpers`、`autocomplete`、`classes`、`preset-standard`、`preset-official`、`preset-icons`），Vite 集成 `@teacss/vite-ts`，`@teacss/cli`（命令 `teacss-cli`） |
-| [teacss-rs](https://github.com/teacss/teacss-rs)（Rust） | 不带 `-ts` 后缀的集成名（`@teacss/vite`、`astro`、`rsbuild`、`bun`、`postcss`、`inspector`）、不带作用域的 `teacss` 命令与 VS Code 扩展 `yiqilaitech.teacss` |
+| teacss-ts（本仓库，TypeScript） | 9 个库包（`@teacss/core`、`config`、`runtime`、`directives`、`rule-helpers`、`autocomplete`、`preset-standard`、`preset-official`、`preset-icons`），Vite 集成 `@teacss/vite-ts`，`@teacss/cli`（命令 `teacss-cli`） |
+| [teacss-rs](https://github.com/teacss/teacss-rs)（Rust） | 不带 `-ts` 后缀的集成名（`@teacss/vite`、`astro`、`rsbuild`、`bun`、`postcss`、`inspector`）、`@teacss/classes`（`cn`、`recipe`）、不带作用域的 `teacss` 命令与 VS Code 扩展 `yiqilaitech.teacss` |
 
 本仓库按普通 semver 迭代，发布在 `latest` 标签下。0.10.0 是只发布了 10 个库包的过渡版本。
 
@@ -43,6 +43,7 @@ TeaCSS 分为两个生态，各自发布，运行时互不依赖：
 - **`@teacss/language-service` 与 `@teacss/language-server` 不再发布**，已发布的版本保留在 npm 上。
   编辑器支持由 teacss-rs 的 `teacss lsp` 与 VS Code 扩展提供。
 - **VS Code 扩展**：`yiqilaitech.teacss` 由 teacss-rs 发布，本仓库最后一次上传是 0.9.4。
+- **`@teacss/classes` 改由 teacss-rs 维护**。本仓库最后一次发布是 0.10.1，之后的版本来自 teacss-rs；`cn`、`recipe` 的用法见 teacss-rs 的说明。
 
 ## 不变的地方
 

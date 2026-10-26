@@ -18,7 +18,7 @@
     }
   },
   "release": {
-    "projects": ["@teacss/autocomplete", "@teacss/classes", "@teacss/cli", "@teacss/config", "@teacss/core", "@teacss/directives", "@teacss/preset-icons", "@teacss/preset-official", "@teacss/preset-standard", "@teacss/rule-helpers", "@teacss/runtime", "@teacss/storybooks", "@teacss/vite-ts"],
+    "projects": ["@teacss/autocomplete", "@teacss/cli", "@teacss/config", "@teacss/core", "@teacss/directives", "@teacss/preset-icons", "@teacss/preset-official", "@teacss/preset-standard", "@teacss/rule-helpers", "@teacss/runtime", "@teacss/storybooks", "@teacss/vite-ts"],
     "projectsRelationship": "fixed",
     "version": {
       "conventionalCommits": false,

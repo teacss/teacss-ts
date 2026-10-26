@@ -1,7 +1,6 @@
 // Run with Bun. Check window.ruleResult, then hover #hover and call
 // window.runRuleHoverChecks(true); move away and call it again with false.
 // Emulate reduced motion and call window.runRuleMotionChecks().
-import { cn } from "@teacss/classes";
 import { createGenerator } from "@teacss/core";
 import { transform } from "lightningcss";
 import { presetStandard } from "../src";
@@ -11,7 +10,6 @@ const probes: Probe[] = [
   ["place-items", "pli:center ali:stretch", { "align-items": "stretch", "justify-items": "center" }],
   ["place-content", "plc:center juc:space-between", { "align-content": "center", "justify-content": "space-between" }],
   ["gap", "gap:4 gap-column:normal", { "column-gap": "normal", "row-gap": "16px" }],
-  ["gap-reversed", "gap-column:normal gap:4", { "column-gap": "16px", "row-gap": "16px" }],
   ["gap-variable", "gap:$gap gap-column:normal", { "column-gap": "normal", "row-gap": "12px" }],
   ["gap-global", "gap:initial gap-column:[7px]", { "column-gap": "7px", "row-gap": "normal" }],
   ["columns", "columns:3 column-count:auto", { "column-count": "auto" }],
@@ -35,12 +33,12 @@ const attacks = ["$x:red/*", "$x:0}body{display:none", "$x:[a;b]", "$x:$y|bad;va
 const hoverTokens = "gap:1 gap-column:2 gap:4!@hover gap-column:normal!@hover";
 const escapeHtml = (value: string) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const markup = `<main>
-${probes.map(([id, tokens]) => `<div id="${id}" class="${escapeHtml(cn(tokens))}">${id}</div>`).join("\n")}
+${probes.map(([id, tokens]) => `<div id="${id}" class="${escapeHtml(tokens)}">${id}</div>`).join("\n")}
 <div id="emphasis-reference" style="text-emphasis-style:open">Native open emphasis</div>
-<div id="hover" class="${escapeHtml(cn(hoverTokens))}">Real pointer hover target</div>
-<div class="${cn("space-x:4")}"><div id="space-local" class="${cn("m-r:2")}">Local margin</div><div id="space-default">Container margin</div><div id="space-last">Last</div></div>
-<div class="${cn("divide-x-width:4 divide-style:solid divide-color:[red]")}"><div id="divide-local" class="${cn("border-r-width:2 border-r-style:dashed border-r-color:[blue]")}">Local border</div><div id="divide-default">Container border</div><div id="divide-last">Last</div></div>
-${animationNames.map((name, index) => `<div id="animation-${index}" class="${escapeHtml(cn(`animation:${name}`))}">Animation ${index}</div>`).join("\n")}
+<div id="hover" class="${escapeHtml(hoverTokens)}">Real pointer hover target</div>
+<div class="space-x:4"><div id="space-local" class="m-r:2">Local margin</div><div id="space-default">Container margin</div><div id="space-last">Last</div></div>
+<div class="divide-x-width:4 divide-style:solid divide-color:[red]"><div id="divide-local" class="border-r-width:2 border-r-style:dashed border-r-color:[blue]">Local border</div><div id="divide-default">Container border</div><div id="divide-last">Last</div></div>
+${animationNames.map((name, index) => `<div id="animation-${index}" class="${escapeHtml(`animation:${name}`)}">Animation ${index}</div>`).join("\n")}
 <div id="safe-spin" class="animation:spin@motion-safe">Motion safe spin</div>
 <div id="safe-spinner" class="animation:spinner@motion-safe">Motion safe spinner</div>
 <div id="reduce-spin" class="animation:spin animation:none@motion-reduce">Reduced motion spin</div>

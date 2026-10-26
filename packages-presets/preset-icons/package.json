@@ -36,9 +36,6 @@
     "@iconify/utils": "catalog:",
     "@teacss/core": "workspace:*"
   },
-  "devDependencies": {
-    "@teacss/classes": "workspace:*"
-  },
   "engines": {
     "node": ">=22.12.0"
   },

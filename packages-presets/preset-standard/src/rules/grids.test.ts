@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertRule } from "../../tests/testers";
 
 describe("grid-template-columns (grid-columns)", () => {
   assertRule("grid-columns:3", ".grid-columns\\:3{grid-template-columns:repeat(3,minmax(0,1fr));}");
@@ -15,8 +15,6 @@ describe("grid-template-columns (grid-columns)", () => {
   assertRule("grid-cols:3", "");
 
   assertRule("grid-template-columns:3", "");
-
-  assertMerge(["grid-columns:3", "grid-columns:4"], "grid-columns:4");
 });
 
 describe("grid-template-rows (grid-rows)", () => {
@@ -31,8 +29,6 @@ describe("grid-template-rows (grid-rows)", () => {
   assertRule("grid-template-rows:2", "");
 
   assertRule("grid-template:none", "");
-
-  assertMerge(["grid-rows:2", "grid-rows:3"], "grid-rows:3");
 });
 
 describe("grid-column", () => {
@@ -73,18 +69,6 @@ describe("grid-column", () => {
   assertRule("grid-col:2", "");
   assertRule("grid-col-span:2", "");
   assertRule("grid-col-start:2", "");
-
-  assertMerge(["grid-column:2", "grid-column-start:3"], "grid-column:2 grid-column-start:3");
-  assertMerge(["grid-column-start:3", "grid-column:2"], "grid-column:2");
-  assertMerge(["grid-column-span:2", "grid-column-end:4"], "grid-column-span:2 grid-column-end:4");
-  assertMerge(["grid-column-end:4", "grid-column-span:2"], "grid-column-span:2");
-  assertMerge(["grid-column:2", "grid-column-span:3"], "grid-column-span:3");
-  assertMerge(["grid-column-span:3", "grid-column:2"], "grid-column:2");
-  assertMerge(["grid-column-start:2", "grid-column-start:3"], "grid-column-start:3");
-  assertMerge(["grid-column-end:3", "grid-column-end:4"], "grid-column-end:4");
-  assertMerge(["grid-column-start:2", "grid-column-end:3"], "grid-column-start:2 grid-column-end:3");
-  assertMerge(["grid-column:2!", "grid-column-start:3"], "grid-column:2!");
-  assertMerge(["grid-column-start:3@hover", "grid-column:2@hover"], "grid-column:2@hover");
 });
 
 describe("grid-row (grid-row)", () => {
@@ -116,18 +100,6 @@ describe("grid-row (grid-row)", () => {
   assertRule("grid-row-end:auto", ".grid-row-end\\:auto{grid-row-end:auto;}");
   assertRule("grid-row-end:[span_3]", ".grid-row-end\\:\\[span_3\\]{grid-row-end:span 3;}");
   assertRule("grid-row-end:inherit", ".grid-row-end\\:inherit{grid-row-end:inherit;}");
-
-  assertMerge(["grid-row:2", "grid-row-start:3"], "grid-row:2 grid-row-start:3");
-  assertMerge(["grid-row-start:3", "grid-row:2"], "grid-row:2");
-  assertMerge(["grid-row-span:2", "grid-row-end:4"], "grid-row-span:2 grid-row-end:4");
-  assertMerge(["grid-row-end:4", "grid-row-span:2"], "grid-row-span:2");
-  assertMerge(["grid-row:2", "grid-row-span:3"], "grid-row-span:3");
-  assertMerge(["grid-row-span:3", "grid-row:2"], "grid-row:2");
-  assertMerge(["grid-row-start:2", "grid-row-start:3"], "grid-row-start:3");
-  assertMerge(["grid-row-end:3", "grid-row-end:4"], "grid-row-end:4");
-  assertMerge(["grid-row-start:2", "grid-row-end:3"], "grid-row-start:2 grid-row-end:3");
-  assertMerge(["grid-row:2!", "grid-row-end:3"], "grid-row:2!");
-  assertMerge(["grid-row-end:3@hover", "grid-row:2@hover"], "grid-row:2@hover");
 });
 
 describe("grid-auto-flow (grid-auto-flow)", () => {
@@ -138,8 +110,6 @@ describe("grid-auto-flow (grid-auto-flow)", () => {
   assertRule("grid-auto-flow:row-dense", ".grid-auto-flow\\:row-dense{grid-auto-flow:row dense;}");
   assertRule("grid-auto-flow:column-dense", ".grid-auto-flow\\:column-dense{grid-auto-flow:column dense;}");
   assertRule("grid-auto-flow:inherit", ".grid-auto-flow\\:inherit{grid-auto-flow:inherit;}");
-
-  assertMerge(["grid-auto-flow:row", "grid-auto-flow:column"], "grid-auto-flow:column");
 });
 
 describe("removed CSS Grid 3 item flow controls", () => {
@@ -175,8 +145,6 @@ describe("grid-auto-columns", () => {
   assertRule("grid-auto-columns:inherit", ".grid-auto-columns\\:inherit{grid-auto-columns:inherit;}");
   assertRule("grid-auto-columns:unset", ".grid-auto-columns\\:unset{grid-auto-columns:unset;}");
   assertRule("auto-columns:min", "");
-
-  assertMerge(["grid-auto-columns:auto", "grid-auto-columns:min"], "grid-auto-columns:min");
 });
 
 describe("grid-auto-rows", () => {
@@ -202,8 +170,6 @@ describe("grid-auto-rows", () => {
   assertRule("grid-auto-rows:inherit", ".grid-auto-rows\\:inherit{grid-auto-rows:inherit;}");
   assertRule("grid-auto-rows:unset", ".grid-auto-rows\\:unset{grid-auto-rows:unset;}");
   assertRule("auto-rows:max", "");
-
-  assertMerge(["grid-auto-rows:auto", "grid-auto-rows:min"], "grid-auto-rows:min");
 });
 
 describe("grid-area", () => {
@@ -213,18 +179,6 @@ describe("grid-area", () => {
   assertRule("grid-area:[1/1/3/3]", ".grid-area\\:\\[1\\/1\\/3\\/3\\]{grid-area:1/1/3/3;}");
   assertRule("grid-area:$x", ".grid-area\\:\\$x{grid-area:var(--x);}");
   assertRule("grid-area:inherit", ".grid-area\\:inherit{grid-area:inherit;}");
-
-  assertMerge(["grid-area:auto", "grid-row-start:2"], "grid-area:auto grid-row-start:2");
-  assertMerge(["grid-row-start:2", "grid-area:auto"], "grid-area:auto");
-  assertMerge(["grid-area:auto", "grid-column-end:3"], "grid-area:auto grid-column-end:3");
-  assertMerge(["grid-column-end:3", "grid-area:auto"], "grid-area:auto");
-  assertMerge(["grid-area:auto", "grid-column:2"], "grid-area:auto grid-column:2");
-  assertMerge(["grid-column:2", "grid-area:auto"], "grid-area:auto");
-  assertMerge(["grid-area:auto", "grid-row:2"], "grid-area:auto grid-row:2");
-  assertMerge(["grid-row:2", "grid-area:auto"], "grid-area:auto");
-  assertMerge(["grid-area:auto", "grid-area:[a]"], "grid-area:[a]");
-  assertMerge(["grid-area:auto!", "grid-column-start:2"], "grid-area:auto!");
-  assertMerge(["grid-column-start:2@hover", "grid-area:auto@hover"], "grid-area:auto@hover");
 });
 
 describe("grid-areas", () => {
@@ -233,8 +187,6 @@ describe("grid-areas", () => {
   assertRule("grid-areas:$layout", ".grid-areas\\:\\$layout{grid-template-areas:var(--layout);}");
   assertRule("grid-areas:inherit", ".grid-areas\\:inherit{grid-template-areas:inherit;}");
   assertRule("grid-template-areas:none", "");
-
-  assertMerge(["grid-areas:none", "grid-areas:$layout"], "grid-areas:$layout");
 });
 
 describe("properties not provided without Chromium support", () => {

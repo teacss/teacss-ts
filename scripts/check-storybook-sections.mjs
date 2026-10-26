@@ -126,33 +126,6 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
   };
   const waitIcon = (icon) => page.locator(`[data-icon-preview="${icon}"]`).waitFor();
 
-  await run("Classes Args, real styles, consumption code and reset", async () => {
-    await open("concepts-classes--classes-story");
-    const workbench = page.locator("[data-learning-workbench]");
-    const computed = () => page.locator('[data-cn-example="interactive"]').evaluate((node) => ({ className: node.className, background: getComputedStyle(node).backgroundColor, gap: Number.parseFloat(getComputedStyle(node).gap) }));
-    const before = await computed();
-    await workbench.getByRole("button", { name: "Active", exact: true }).click();
-    await poll(computed, (value) => value.background !== before.background, "cn active computed change");
-    await workbench.getByRole("button", { name: "Compact", exact: true }).click();
-    const after = await poll(computed, (value) => value.background !== before.background && value.gap < before.gap, "cn computed changes");
-    check("Classes active color and compact gap change actual CSS", true, { before, after });
-    check("Classes output equals the real element class", (await page.locator("[data-cn-output]").textContent()) === after.className);
-    const code = await workbench.locator('[aria-label="Code listing"]').textContent();
-    check("Classes code follows both active Args", code.includes("const active = true") && code.includes("const compact = true") && code.includes("@teacss/classes"));
-    await workbench.getByRole("button", { name: "Share example", exact: true }).click();
-    const share = new URL(await page.evaluate(() => window.__copied.at(-1)));
-    check("Classes share preserves supported Args", share.searchParams.get("args").includes("active:!true") && share.searchParams.get("args").includes("compact:!true"));
-    await open("concepts-classes--classes-story", { scene: "cn", active: true, compact: true }, { theme: "dark" });
-    check("Classes URL restores the selected state", (await computed()).className.includes("bg-color:primary-800"));
-    await workbench.getByRole("button", { name: "Reset example", exact: true }).click();
-    await poll(computed, (value) => !value.className.includes("bg-color:primary-800"), "reset classes");
-    check("Classes reset preserves appearance global", (await page.locator("html").getAttribute("data-css-appearance")) === "dark");
-    await workbench.getByRole("button", { name: "Active", exact: true }).click();
-    await workbench.getByRole("button", { name: "Compact", exact: true }).click();
-    await poll(computed, (value) => value.className.includes("bg-color:primary-800") && value.className.includes("gap:1x"), "immediate sequential changes");
-    check("Immediate sequential choices preserve both updates", true);
-  });
-
   await run("Palette real clipboard feedback", async () => {
     await open("concepts-palette--palette");
     check("Palette retains every physical swatch", (await page.locator("[data-token]").count()) === 384);

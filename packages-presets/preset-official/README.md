@@ -149,7 +149,7 @@ cn("label-2x!", "heading-5x"); // "label-2x!"
 
 Classes recognizes the names without enabling Official and neither generates nor
 validates CSS. Other bare names, such as `heading-inherit`, keep their own identity.
-See [Class merging](../../packages-engine/classes/README.md#class-merging).
+`@teacss/classes` is maintained in [teacss-rs](https://github.com/teacss/teacss-rs).
 
 ### Reusable focus, disclosure and field fragments
 

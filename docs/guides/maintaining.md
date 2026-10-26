@@ -418,13 +418,9 @@ references describe one executable contract:
 When a rule gains an accepted form, update its authored vocabulary and
 autocomplete metadata in the same change.
 
-For fixed Classes policy changes, use `bun run gen:merge` and check the generated
-manifest. The Standard private policy owns the source; classes consumes only
-compiled descriptors and deletion rows. Keep the historical pure-pair fixture
-and multi-token sequence tests. See [the migration guide](upgrading-to-0-6.md#2-classes-与-recipe)
-for API removal and library identity checks, and the
-[Classes benchmark guide](../../packages-engine/classes/bench/README.md)
-for historical equivalence and performance acceptance.
+`@teacss/classes` (`cn`, `recipe`) and its conflict policy are maintained in
+teacss-rs. The last teacss-ts source, including the policy generator, is at
+`5155ef16`.
 
 ## Dependencies
 
@@ -470,10 +466,10 @@ when upgrading Astro, and keep the audit free of advisory allowances.
 ## Releases
 
 All versioned manifests share the root version, and every release publishes the
-12 public npm packages on `latest` with normal semver: the 10 libraries
+11 public npm packages on `latest` with normal semver: the 9 libraries
 (`@teacss/core`, `config`, `runtime`, `directives`, `rule-helpers`,
-`autocomplete`, `classes` and the three presets), the Vite integration `@teacss/vite-ts` and
-`@teacss/cli`.
+`autocomplete` and the three presets), the Vite integration `@teacss/vite-ts` and
+`@teacss/cli`. `@teacss/classes` (`cn`, `recipe`) is maintained in teacss-rs.
 
 teacss-rs owns the integration names without the `-ts` suffix (`@teacss/vite`,
 `astro`, `rsbuild`, `bun`, `postcss`, `inspector`), the unscoped `teacss`

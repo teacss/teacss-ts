@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertRule } from "../../tests/testers";
 
 describe("container-type / container-name (container-query definition)", () => {
   assertRule("container-type:normal", ".container-type\\:normal{container-type:normal;}");
@@ -9,9 +9,6 @@ describe("container-type / container-name (container-query definition)", () => {
   assertRule("container-type:[inline-size_scroll-state]", ".container-type\\:\\[inline-size_scroll-state\\]{container-type:inline-size scroll-state;}");
   assertRule("container-type:inherit", ".container-type\\:inherit{container-type:inherit;}");
   assertRule("container-type:foo", "");
-  assertMerge(["container-type:size", "container-type:scroll-state"], "container-type:scroll-state");
-  assertMerge(["container-type:size", "container-type:$type"], "container-type:$type");
-  assertMerge(["container-type:size", "container-type:[inline-size_scroll-state]"], "container-type:[inline-size_scroll-state]");
 
   assertRule("container-name:none", ".container-name\\:none{container-name:none;}");
   assertRule("container-name:sidebar", ".container-name\\:sidebar{container-name:sidebar;}");
@@ -71,7 +68,6 @@ describe("contain", () => {
   assertRule("contain:[layout_paint]", ".contain\\:\\[layout_paint\\]{contain:layout paint;}");
   assertRule("contain:$x", ".contain\\:\\$x{contain:var(--x);}");
   assertRule("contain:foo", "");
-  assertMerge(["contain:strict", "contain:[layout_paint]"], "contain:[layout_paint]");
 });
 
 describe("min-intrinsic-sizing", () => {
@@ -82,9 +78,6 @@ describe("min-intrinsic-sizing", () => {
   assertRule("min-intrinsic-sizing:$size", ".min-intrinsic-sizing\\:\\$size{min-intrinsic-sizing:var(--size);}");
   assertRule("min-intrinsic-sizing:inherit", ".min-intrinsic-sizing\\:inherit{min-intrinsic-sizing:inherit;}");
   assertRule("min-intrinsic-sizing:none", "");
-
-  assertMerge(["min-intrinsic-sizing:legacy", "min-intrinsic-sizing:zero-if-scroll"], "min-intrinsic-sizing:zero-if-scroll");
-  assertMerge(["min-intrinsic-sizing:legacy", "min-intrinsic-sizing:[zero-if-scroll_zero-if-extrinsic]"], "min-intrinsic-sizing:[zero-if-scroll_zero-if-extrinsic]");
 });
 
 describe("intrinsic size interpolation", () => {
@@ -93,9 +86,6 @@ describe("intrinsic size interpolation", () => {
   assertRule("interpolate-size:$mode", ".interpolate-size\\:\\$mode{interpolate-size:var(--mode);}");
   assertRule("interpolate-size:inherit", ".interpolate-size\\:inherit{interpolate-size:inherit;}");
   assertRule("interpolate-size:auto", "");
-
-  assertMerge(["interpolate-size:numeric-only", "interpolate-size:allow-keywords"], "interpolate-size:allow-keywords");
-  assertMerge(["interpolate-size:numeric-only", "interpolate-size:$mode"], "interpolate-size:$mode");
 });
 
 describe("contain-intrinsic-w / -h / -inline-size / -block-size", () => {
@@ -141,14 +131,4 @@ describe("contain-intrinsic-w / -h / -inline-size / -block-size", () => {
 
   assertRule("contain-intrinsic-a-size:50", "");
   assertRule("contain-intrinsic-c-size:50", "");
-
-  assertMerge(["contain-intrinsic-w:4", "contain-intrinsic-w:8"], "contain-intrinsic-w:8");
-  assertMerge(["contain-intrinsic-h:4", "contain-intrinsic-h:8"], "contain-intrinsic-h:8");
-  assertMerge(["contain-intrinsic-inline-size:4", "contain-intrinsic-inline-size:8"], "contain-intrinsic-inline-size:8");
-  assertMerge(["contain-intrinsic-block-size:4", "contain-intrinsic-block-size:8"], "contain-intrinsic-block-size:8");
-  assertMerge(["contain-intrinsic-inline-size:4", "contain-intrinsic-w:8"], "contain-intrinsic-inline-size:4 contain-intrinsic-w:8");
-  assertMerge(["contain-intrinsic-w:8", "contain-intrinsic-inline-size:4"], "contain-intrinsic-w:8 contain-intrinsic-inline-size:4");
-  assertMerge(["contain-intrinsic-block-size:4", "contain-intrinsic-h:8"], "contain-intrinsic-block-size:4 contain-intrinsic-h:8");
-  assertMerge(["contain-intrinsic-h:8", "contain-intrinsic-block-size:4"], "contain-intrinsic-h:8 contain-intrinsic-block-size:4");
-  assertMerge(["contain-intrinsic-w:4", "contain-intrinsic-h:8"], "contain-intrinsic-w:4 contain-intrinsic-h:8");
 });

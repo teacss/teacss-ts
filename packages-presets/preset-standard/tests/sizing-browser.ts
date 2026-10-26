@@ -1,5 +1,4 @@
 /** Run with Bun; every route publishes computed-style assertions to window.sizingResult. */
-import { cn } from "@teacss/classes";
 import { createGenerator } from "@teacss/core";
 import { transform } from "lightningcss";
 import { presetStandard } from "../src";
@@ -45,7 +44,7 @@ for (const [writingMode, direction] of [
         const axisTwo = `${second}:40px${important}${condition}`;
         add(`${pair} ${axisOne}`, { [firstProperty]: "32px", [secondProperty]: "24px" }, writingMode, direction);
         add(`${pair} ${axisTwo}`, { [firstProperty]: "24px", [secondProperty]: "40px" }, writingMode, direction);
-        for (const className of [`${pair} ${axisOne} ${axisTwo}`, cn(pair, axisOne, axisTwo)]) add(className, { [firstProperty]: "32px", [secondProperty]: "40px" }, writingMode, direction);
+        add(`${pair} ${axisOne} ${axisTwo}`, { [firstProperty]: "32px", [secondProperty]: "40px" }, writingMode, direction);
       }
     }
   }

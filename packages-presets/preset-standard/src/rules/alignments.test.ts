@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMatched, assertMerge, assertRule } from "../../tests/testers";
+import { assertMatched, assertRule } from "../../tests/testers";
 
 describe("juc (justify-content)", () => {
   assertRule("justify-c:center", "");
@@ -22,8 +22,6 @@ describe("juc (justify-content)", () => {
   assertRule("juc:[safe_start]", ".juc\\:\\[safe_start\\]{justify-content:safe start;}");
   assertRule("juc:baseline", "");
   assertRule("juc:inherit", ".juc\\:inherit{justify-content:inherit;}");
-
-  assertMerge(["juc:center", "juc:start"], "juc:start");
 });
 
 describe("jui (justify-items)", () => {
@@ -38,8 +36,6 @@ describe("jui (justify-items)", () => {
   assertRule("jui:stretch", ".jui\\:stretch{justify-items:stretch;}");
   assertRule("jui:$alignment", ".jui\\:\\$alignment{justify-items:var(--alignment);}");
   assertRule("jui:inherit", ".jui\\:inherit{justify-items:inherit;}");
-
-  assertMerge(["jui:center", "jui:start"], "jui:start");
 });
 
 describe("jus (justify-self)", () => {
@@ -54,8 +50,6 @@ describe("jus (justify-self)", () => {
   assertRule("jus:stretch", ".jus\\:stretch{justify-self:stretch;}");
   assertRule("jus:[self-start]", ".jus\\:\\[self-start\\]{justify-self:self-start;}");
   assertRule("jus:inherit", ".jus\\:inherit{justify-self:inherit;}");
-
-  assertMerge(["jus:center", "jus:start"], "jus:start");
 });
 
 describe("alc (align-content)", () => {
@@ -77,8 +71,6 @@ describe("alc (align-content)", () => {
   assertRule("alc:stretch", ".alc\\:stretch{align-content:stretch;}");
   assertRule("alc:$alignment", ".alc\\:\\$alignment{align-content:var(--alignment);}");
   assertRule("alc:inherit", ".alc\\:inherit{align-content:inherit;}");
-
-  assertMerge(["alc:center", "alc:start"], "alc:start");
 });
 
 describe("ali (align-items)", () => {
@@ -98,8 +90,6 @@ describe("ali (align-items)", () => {
   assertRule("ali:inherit", ".ali\\:inherit{align-items:inherit;}");
 
   assertRule("items:center", "");
-
-  assertMerge(["ali:center", "ali:start"], "ali:start");
 });
 
 describe("als (align-self)", () => {
@@ -120,8 +110,6 @@ describe("als (align-self)", () => {
   assertRule("als:inherit", ".als\\:inherit{align-self:inherit;}");
 
   assertRule("self:end", "");
-
-  assertMerge(["als:center", "als:start"], "als:start");
 });
 
 describe("plc (place-content)", () => {
@@ -142,16 +130,6 @@ describe("plc (place-content)", () => {
   assertRule("plc:[center_space-between]", ".plc\\:\\[center_space-between\\]{place-content:center space-between;}");
   assertRule("plc:baseline", "");
   assertRule("plc:inherit", ".plc\\:inherit{place-content:inherit;}");
-
-  assertMerge(["plc:center", "alc:start"], "plc:center alc:start");
-  assertMerge(["alc:start", "plc:center"], "plc:center");
-  assertMerge(["plc:center", "juc:start"], "plc:center juc:start");
-  assertMerge(["juc:start", "plc:center"], "plc:center");
-  assertMerge(["plc:center", "plc:start"], "plc:start");
-  assertMerge(["plc:center!", "alc:start"], "plc:center!");
-  assertMerge(["alc:start", "plc:center!"], "plc:center!");
-  assertMerge(["plc:center@hover", "alc:start"], "plc:center@hover alc:start");
-  assertMerge(["plc:center@hover", "alc:start@hover"], "plc:center@hover alc:start@hover");
 });
 
 describe("pli (place-items)", () => {
@@ -165,16 +143,6 @@ describe("pli (place-items)", () => {
   assertRule("pli:stretch", ".pli\\:stretch{place-items:stretch;}");
   assertRule("pli:$alignment", ".pli\\:\\$alignment{place-items:var(--alignment);}");
   assertRule("pli:inherit", ".pli\\:inherit{place-items:inherit;}");
-
-  assertMerge(["pli:center", "ali:start"], "pli:center ali:start");
-  assertMerge(["ali:start", "pli:center"], "pli:center");
-  assertMerge(["pli:center", "jui:start"], "pli:center jui:start");
-  assertMerge(["jui:start", "pli:center"], "pli:center");
-  assertMerge(["pli:center", "pli:start"], "pli:start");
-  assertMerge(["pli:center!", "ali:start"], "pli:center!");
-  assertMerge(["ali:start", "pli:center!"], "pli:center!");
-  assertMerge(["pli:center@hover", "ali:start"], "pli:center@hover ali:start");
-  assertMerge(["pli:center@hover", "ali:start@hover"], "pli:center@hover ali:start@hover");
 });
 
 describe("pls (place-self)", () => {
@@ -188,16 +156,6 @@ describe("pls (place-self)", () => {
   assertRule("pls:stretch", ".pls\\:stretch{place-self:stretch;}");
   assertRule("pls:[auto_center]", ".pls\\:\\[auto_center\\]{place-self:auto center;}");
   assertRule("pls:inherit", ".pls\\:inherit{place-self:inherit;}");
-
-  assertMerge(["pls:center", "als:start"], "pls:center als:start");
-  assertMerge(["als:start", "pls:center"], "pls:center");
-  assertMerge(["pls:center", "jus:start"], "pls:center jus:start");
-  assertMerge(["jus:start", "pls:center"], "pls:center");
-  assertMerge(["pls:center", "pls:start"], "pls:start");
-  assertMerge(["pls:center!", "als:start"], "pls:center!");
-  assertMerge(["als:start", "pls:center!"], "pls:center!");
-  assertMerge(["pls:center@hover", "als:start"], "pls:center@hover als:start");
-  assertMerge(["pls:center@hover", "als:start@hover"], "pls:center@hover als:start@hover");
 });
 
 describe("removed full alignment prefixes", () => {

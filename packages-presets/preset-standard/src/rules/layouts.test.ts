@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule, assertUtilities } from "../../tests/testers";
+import { assertRule, assertUtilities } from "../../tests/testers";
 
 describe("display", () => {
   assertRule("d:flex", ".d\\:flex{display:flex;}");
@@ -26,14 +26,6 @@ describe("display", () => {
   assertRule("flex", "");
   assertRule("grid", "");
   assertRule("hidden", "");
-
-  assertMerge(["d:flex", "d:grid"], "d:grid");
-  assertMerge(["d:flex", "d:none"], "d:none");
-  assertMerge(["d:none", "d:flex"], "d:flex");
-  assertMerge(["d:flex!", "d:none"], "d:flex!");
-  assertMerge(["d:flex", "d:none!"], "d:none!");
-  assertMerge(["d:flex@hover", "d:none"], "d:flex@hover d:none");
-  assertMerge(["d:flex@hover", "d:none@hover"], "d:none@hover");
 });
 
 describe("visibility", () => {
@@ -43,8 +35,6 @@ describe("visibility", () => {
   assertRule("vis:inherit", ".vis\\:inherit{visibility:inherit;}");
   assertRule("vis:$x", ".vis\\:\\$x{visibility:var(--x);}");
   assertRule("vis:[collapse]", ".vis\\:\\[collapse\\]{visibility:collapse;}");
-
-  assertMerge(["vis:visible", "vis:hidden"], "vis:hidden");
 });
 
 describe("box-sizing", () => {
@@ -57,8 +47,6 @@ describe("box-sizing", () => {
 
   assertRule("border-box", "");
   assertRule("content-box", "");
-
-  assertMerge(["box-sizing:border-box", "box-sizing:content-box"], "box-sizing:content-box");
 });
 
 describe("position", () => {
@@ -81,15 +69,6 @@ describe("position", () => {
   assertRule("relative@hover", "");
   assertRule("absolute!", "");
   assertUtilities("pos:relative", ".pos\\:relative{position:relative;}");
-
-  assertMerge(["pos:static", "pos:relative"], "pos:relative");
-  assertMerge(["pos:absolute", "pos:relative"], "pos:relative");
-  assertMerge(["pos:absolute!", "pos:relative"], "pos:absolute!");
-  assertMerge(["pos:absolute", "pos:relative!"], "pos:relative!");
-  assertMerge(["pos:absolute@hover", "pos:relative"], "pos:absolute@hover pos:relative");
-  assertMerge(["pos:absolute@hover", "pos:relative@hover"], "pos:relative@hover");
-  assertMerge(["position-anchor:--menu", "pos:absolute"], "pos:absolute");
-  assertMerge(["pos:absolute", "position-anchor:--menu"], "pos:absolute position-anchor:--menu");
 });
 
 describe("z-index", () => {
@@ -105,8 +84,6 @@ describe("z-index", () => {
   assertRule("z-index:[+2]", ".z-index\\:\\[\\+2\\]{z-index:+2;}");
   assertRule("z-index:[AUTO]", ".z-index\\:\\[AUTO\\]{z-index:AUTO;}");
   assertRule("z-index:[UNSET]", ".z-index\\:\\[UNSET\\]{z-index:UNSET;}");
-
-  assertMerge(["z-index:1", "z-index:10"], "z-index:10");
 });
 
 describe("float", () => {
@@ -234,6 +211,4 @@ describe("position-try", () => {
   assertRule("position-try:$try", ".position-try\\:\\$try{position-try:var(--try);}");
   assertRule("position-try:inherit", ".position-try\\:inherit{position-try:inherit;}");
   assertRule("position-try:foo", "");
-
-  assertMerge(["position-try:flip-block", "position-try:flip-inline"], "position-try:flip-inline");
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertRule } from "../../tests/testers";
 import { presetStandard } from "../index";
 
 describe("flex shorthand", () => {
@@ -35,8 +35,6 @@ describe("flex-direction", () => {
   assertRule("flex-column-reverse", "");
 
   assertRule("flex:row", "");
-
-  assertMerge(["flex-direction:row", "flex-direction:column"], "flex-direction:column");
 });
 
 describe("flex-wrap", () => {
@@ -50,8 +48,6 @@ describe("flex-wrap", () => {
   assertRule("flex-wrap-reverse", "");
 
   assertRule("flex:wrap", "");
-
-  assertMerge(["flex-wrap:wrap", "flex-wrap:nowrap"], "flex-wrap:nowrap");
 });
 
 describe("flex-basis (flex-basis)", () => {

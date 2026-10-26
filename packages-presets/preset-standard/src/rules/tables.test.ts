@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertRule } from "../../tests/testers";
 
 describe("border-collapse", () => {
   assertRule("border-collapse:collapse", ".border-collapse\\:collapse{border-collapse:collapse;}");
@@ -15,8 +15,6 @@ describe("border-collapse", () => {
   assertRule("border-collapse:inherit", ".border-collapse\\:inherit{border-collapse:inherit;}");
 
   assertRule("border-collapse:foo", "");
-
-  assertMerge(["border-collapse:collapse", "border-collapse:separate"], "border-collapse:separate");
 });
 
 describe("table-layout (full name only — no `table:` abbrev)", () => {
@@ -79,23 +77,6 @@ describe("border-spacing (bsp, x/y axes)", () => {
 
   assertRule("bsp:2", "");
   assertRule("bsp-x:4", "");
-
-  assertMerge(["border-spacing:4", "border-spacing-x:8"], "border-spacing-x:8");
-  assertMerge(["border-spacing-x:8", "border-spacing:4"], "border-spacing:4");
-  assertMerge(["border-spacing:4", "border-spacing-y:8"], "border-spacing-y:8");
-  assertMerge(["border-spacing-y:8", "border-spacing:4"], "border-spacing:4");
-  assertMerge(["border-spacing:$spacing", "border-spacing-x:8"], "border-spacing-x:8");
-  assertMerge(["border-spacing-x:8", "border-spacing:$spacing"], "border-spacing:$spacing");
-  assertMerge(["border-spacing:[3px_5px]", "border-spacing-y:8"], "border-spacing-y:8");
-  assertMerge(["border-spacing-y:8", "border-spacing:inherit"], "border-spacing:inherit");
-  assertMerge(["border-spacing-x:4", "border-spacing-x:8"], "border-spacing-x:8");
-  assertMerge(["border-spacing-y:2", "border-spacing-y:4"], "border-spacing-y:4");
-  assertMerge(["border-spacing-x:4", "border-spacing-y:2"], "border-spacing-x:4 border-spacing-y:2");
-  assertMerge(["border-spacing:4!", "border-spacing-x:8"], "border-spacing:4!");
-  assertMerge(["border-spacing-x:8", "border-spacing:4!"], "border-spacing:4!");
-  assertMerge(["border-spacing:4", "border-spacing-x:8!"], "border-spacing-x:8!");
-  assertMerge(["border-spacing:4@hover", "border-spacing-x:8"], "border-spacing:4@hover border-spacing-x:8");
-  assertMerge(["border-spacing-x:8@hover", "border-spacing:4@hover"], "border-spacing:4@hover");
 
   assertRule(["border-spacing:4", "border-spacing-x:8"], ".border-spacing\\:4{border-spacing:calc(var(--spacing) * 4);}.border-spacing-x\\:8{--T-bsp-x:calc(var(--spacing) * 8);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
   assertRule(["border-spacing-x:8", "border-spacing:4"], ".border-spacing\\:4{border-spacing:calc(var(--spacing) * 4);}.border-spacing-x\\:8{--T-bsp-x:calc(var(--spacing) * 8);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");

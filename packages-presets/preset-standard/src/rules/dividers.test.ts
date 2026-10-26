@@ -1,6 +1,6 @@
 import { describe, it } from "bun:test";
 import { createTester } from "../../tests/tester";
-import { assertMatched, assertMerge, assertProperties, assertRule } from "../../tests/testers";
+import { assertMatched, assertProperties, assertRule } from "../../tests/testers";
 import { presetStandard } from "../index";
 
 const DIVIDE_X = "border-right-width:var(--T-divide-x-width);border-right-style:var(--T-divide-style);border-right-color:var(--T-divide-color, currentColor);";
@@ -16,9 +16,6 @@ const DIVIDE_PROPERTIES =
 
 describe("dividers", () => {
   assertMatched("divide-x divide-y divide-x!@hover divide-y@focus", []);
-  assertMerge(["divide-x", "divide-x-width:2"], "divide-x divide-x-width:2");
-  assertMerge(["divide-y-width:2", "divide-y"], "divide-y-width:2 divide-y");
-  assertMerge(["divide-x-width:1!@hover@focus", "divide-x-width:2!@focus@hover"], "divide-x-width:1!@hover@focus divide-x-width:2!@focus@hover");
   assertRule("divide-y-width:2", `:where(.divide-y-width\\:2>:not(:last-child)){--T-divide-y-width:2px;${DIVIDE_Y}}`);
   // The subject carries the condition; the children carry the border.
   assertRule("divide-y-width:2@hover", `:where(.divide-y-width\\:2\\@hover:hover>:not(:last-child)){--T-divide-y-width:2px;${DIVIDE_Y}}`);

@@ -1,6 +1,6 @@
 import { it } from "bun:test";
 import { presetStandard } from "../src/index";
-import { createTester, type RuleTesterMergeInput } from "./tester";
+import { createTester } from "./tester";
 
 // No top-level await here: under `bun test --parallel`, an imported helper
 // module's TLA is not settled before test callbacks run, so every consumer
@@ -54,11 +54,5 @@ export function assertUtilities(input: string, expected: string) {
 export function assertMatched(input: string, expected: string[]) {
   it(`${input}`, async () => {
     await (await testerPromise).assertMatched(input, expected);
-  });
-}
-
-export function assertMerge(input: RuleTesterMergeInput, expected: string) {
-  it(Array.isArray(input) ? input.join(", ") : `${input}`, async () => {
-    (await testerPromise).assertMerge(input, expected);
   });
 }

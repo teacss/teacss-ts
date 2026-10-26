@@ -1,7 +1,6 @@
 {
   "commit": "2be12ba3",
   "entries": [
-    ["concepts-classes--classes-story", "story", "concepts/classes", "classes"],
     ["concepts-coverage--coverage", "story", "concepts/coverage", "coverage"],
     ["concepts-density--density", "story", "concepts/density", "density"],
     ["concepts-editors--editors", "story", "concepts/editors", "editors"],

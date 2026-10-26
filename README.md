@@ -124,7 +124,8 @@ for its coverage and how to author presentation on top of it.
 ## Runtime classes
 
 Install `@teacss/classes` as an application dependency when components need
-conflict-aware class merging or typed variants:
+conflict-aware class merging or typed variants. It is maintained in
+[teacss-rs](https://github.com/teacss/teacss-rs) since 0.10.1:
 
 ```sh
 npm install @teacss/classes

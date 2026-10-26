@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule } from "./testers";
+import { assertRule } from "./testers";
 
 describe("shorthand values precede every form of their component overrides", () => {
   assertRule(["plc:center", "juc:space-between"], ".plc\\:center{place-content:center;}.juc\\:space-between{justify-content:space-between;}");
@@ -145,27 +145,4 @@ describe("canonical cascade order is independent of input order", () => {
   assertRule(["ali:initial!@focus", "pli:$base!@focus"], ".pli\\:\\$base\\!\\@focus:focus{place-items:var(--base) !important;}.ali\\:initial\\!\\@focus:focus{align-items:initial !important;}");
 });
 
-describe("Classes keeps component overrides and removes fully covered earlier values", () => {
-  assertMerge(["gap:4", "gap-column:normal"], "gap:4 gap-column:normal");
-  assertMerge(["gap-column:normal", "gap:4"], "gap:4");
-  assertMerge(["pli:center", "ali:stretch"], "pli:center ali:stretch");
-  assertMerge(["ali:stretch", "pli:center"], "pli:center");
-  assertMerge(["columns:3", "column-count:auto"], "columns:3 column-count:auto");
-  assertMerge(["column-count:auto", "columns:3"], "columns:3");
-  assertMerge(["overflow:[hidden]", "overflow-x:scroll"], "overflow:[hidden] overflow-x:scroll");
-  assertMerge(["overflow-x:scroll", "overflow:[hidden]"], "overflow:[hidden]");
-  assertMerge(["overscroll-behavior:[none]", "overscroll-behavior-x:contain"], "overscroll-behavior:[none] overscroll-behavior-x:contain");
-  assertMerge(["overscroll-behavior-x:contain", "overscroll-behavior:[none]"], "overscroll-behavior:[none]");
-  assertMerge(["white-space:[pre-wrap]", "white-space-collapse:collapse"], "white-space:[pre-wrap] white-space-collapse:collapse");
-  assertMerge(["white-space-collapse:collapse", "white-space:[pre-wrap]"], "white-space:[pre-wrap]");
-  assertMerge(["text-wrap:[balance]", "text-wrap-mode:nowrap"], "text-wrap:[balance] text-wrap-mode:nowrap");
-  assertMerge(["text-wrap-mode:nowrap", "text-wrap:[balance]"], "text-wrap:[balance]");
-  assertMerge(["text-emphasis:[filled_red]", "text-emphasis-style:open"], "text-emphasis:[filled_red] text-emphasis-style:open");
-  assertMerge(["text-emphasis-style:open", "text-emphasis:[filled_red]"], "text-emphasis:[filled_red]");
-  assertMerge(["corner:[20px_bevel]", "corner-shape:round"], "corner:[20px_bevel] corner-shape:round");
-  assertMerge(["corner-shape:round", "corner:[20px_bevel]"], "corner:[20px_bevel]");
-  assertMerge(["gap:4!@hover", "gap-column:normal!@hover"], "gap:4!@hover gap-column:normal!@hover");
-  assertMerge(["gap-column:normal!@hover", "gap:4!@hover"], "gap:4!@hover");
-  assertMerge(["gap-column:normal@hover", "gap:4"], "gap-column:normal@hover gap:4");
-  assertMerge(["gap-column:normal!", "gap:4"], "gap-column:normal! gap:4");
-});
+describe("Classes keeps component overrides and removes fully covered earlier values", () => {});

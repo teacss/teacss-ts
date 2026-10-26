@@ -95,7 +95,6 @@ describe("Storybook preview config", () => {
     expect(readFileSync("stories/concepts/w3c-properties.stories.tsx", "utf8")).toContain('title: "concepts/coverage"');
     expect(readFileSync("stories/concepts/using/using.stories.tsx", "utf8")).toContain('title: "concepts/installation"');
     expect(readFileSync("stories/concepts/using/editors.stories.tsx", "utf8")).toContain('title: "concepts/editors"');
-    expect(readFileSync("stories/concepts/classes.stories.tsx", "utf8")).toContain('title: "concepts/classes"');
   });
 
   it("keeps manager-only panel layout out of preview parameters", () => {
@@ -151,7 +150,7 @@ describe("Storybook preview config", () => {
     expect(source).not.toContain("find: /^teacss$/");
     expect(source).not.toContain("@teacss/preset-icons/merge");
     expect(source).not.toContain("@teacss/preset-standard/merge");
-    expect(source).toContain('find: /^@teacss\\/classes$/, replacement: fileURLToPath(new URL("../packages-engine/classes/dist/index.js"');
+    expect(source).not.toContain("@teacss\\/classes");
   });
 
   it("resolves story constants from source across workspace package rebuilds", () => {
@@ -196,7 +195,7 @@ describe("Storybook preview config", () => {
     const buildFailure = buildSource.indexOf("if (result.status !== 0)");
     const entryRefresh = buildSource.indexOf("utimesSync(");
 
-    expect(manifest.scripts["build:docs"]).toEqual("node scripts/build.mjs --projects=@teacss/vite-ts,@teacss/classes,@teacss/preset-official,@teacss/preset-icons");
+    expect(manifest.scripts["build:docs"]).toEqual("node scripts/build.mjs --projects=@teacss/vite-ts,@teacss/preset-official,@teacss/preset-icons");
     expect(buildSource).toContain("...process.argv.slice(2)");
     expect(buildSource).toContain("index.css");
     expect(buildFailure > buildStart).toEqual(true);

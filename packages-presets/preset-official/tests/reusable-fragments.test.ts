@@ -1,5 +1,4 @@
 import { describe, expect, it } from "bun:test";
-import { cn, recipe } from "@teacss/classes";
 import { createGenerator, type Preset } from "@teacss/core";
 import { presetStandard, type Theme } from "@teacss/preset-standard";
 import { generate, parse, walk } from "css-tree";
@@ -71,13 +70,6 @@ describe("reusable accessibility fragments", () => {
       expect(css.match(/inherits:false/g)).toHaveLength(4);
     });
   }
-
-  it("keeps shadow modes opaque to cn and local recipes choose one mode", () => {
-    expect(cn("look-ring-shadow@focus-visible", "look-ring-shadow-flat@focus-visible")).toBe("look-ring-shadow@focus-visible look-ring-shadow-flat@focus-visible");
-    const control = recipe({ defaults: "btn", variants: { focus: { spaced: "look-ring-shadow@focus-visible", flat: "look-ring-shadow-flat@focus-visible" } } });
-    expect(control({ focus: "flat" })).toBe("btn look-ring-shadow-flat@focus-visible");
-    expect(control({ focus: "spaced" })).toBe("btn look-ring-shadow@focus-visible");
-  });
 
   for (const preflight of [true, "on-demand", false] as const) {
     for (const outputToCssLayers of [false, true]) {

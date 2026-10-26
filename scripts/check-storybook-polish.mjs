@@ -165,7 +165,7 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
     assert.equal(await frame.locator("[data-learning-measurement] dd").first().innerText(), background, "Computed color follows globals");
     for (const width of [390, 320]) {
       await page.setViewportSize({ width, height: 844 });
-      for (const id of ["standard-spacing--padding", "standard-spacing--margin", "standard-bases--condition", "official-components--btn", "concepts-classes--classes-story"]) {
+      for (const id of ["standard-spacing--padding", "standard-spacing--margin", "standard-bases--condition", "official-components--btn"]) {
         await page.goto(preview(id, "theme:dark;primary:blue;neutral:gray"));
         await page.locator("[data-learning-workbench] [data-learning-preview]").waitFor();
         await page.locator("[data-learning-code]").getByRole("button", { name: "View code", exact: true }).click();

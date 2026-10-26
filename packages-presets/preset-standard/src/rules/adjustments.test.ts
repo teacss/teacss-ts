@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertRule } from "../../tests/testers";
 
 describe("appearance", () => {
   assertRule("appearance:inherit", ".appearance\\:inherit{appearance:inherit;}");
@@ -16,8 +16,6 @@ describe("appearance", () => {
   assertRule("appearance:[inherit]", ".appearance\\:\\[inherit\\]{appearance:inherit;}");
   assertRule("appearance:[foo]", ".appearance\\:\\[foo\\]{appearance:foo;}");
   assertRule("appearance:$x", ".appearance\\:\\$x{appearance:var(--x);}");
-
-  assertMerge(["appearance:none", "appearance:[inherit]"], "appearance:[inherit]");
 });
 
 describe("accent-color", () => {
@@ -192,8 +190,6 @@ describe("forced-color-adjust", () => {
   assertRule("forced-color-adjust:$mode", ".forced-color-adjust\\:\\$mode{forced-color-adjust:var(--mode);}");
   assertRule("forced-color-adjust:[preserve-parent-color]", ".forced-color-adjust\\:\\[preserve-parent-color\\]{forced-color-adjust:preserve-parent-color;}");
   assertRule("forced-color-adjust:[foo]", ".forced-color-adjust\\:\\[foo\\]{forced-color-adjust:foo;}");
-  assertMerge(["forced-color-adjust:auto", "forced-color-adjust:none"], "forced-color-adjust:none");
-  assertMerge(["forced-color-adjust:none", "sr:only"], "forced-color-adjust:none sr:only");
 });
 
 describe("CSS UI interaction properties", () => {
@@ -231,27 +227,4 @@ describe("CSS UI interaction properties", () => {
   assertRule("window-drag:[auto]", ".window-drag\\:\\[auto\\]{window-drag:auto;}");
 });
 
-describe("merge behavior", () => {
-  assertMerge(["appearance:none", "appearance:auto"], "appearance:auto");
-  assertMerge(["accent-color:blue-800", "accent-color:auto"], "accent-color:auto");
-  assertMerge(["caret-color:blue-800", "caret-color:auto"], "caret-color:auto");
-  assertMerge(["color-scheme:dark", "color-scheme:light"], "color-scheme:light");
-  assertMerge(["cursor:pointer", "cursor:wait"], "cursor:wait");
-  assertMerge(["field-sizing:fixed", "field-sizing:content"], "field-sizing:content");
-  assertMerge(["pointer-events:auto", "pointer-events:none"], "pointer-events:none");
-  assertMerge(["resize:horizontal", "resize:vertical"], "resize:vertical");
-  assertMerge(["touch-action:pan-x", "touch-action:pan-y"], "touch-action:pan-y");
-  assertMerge(["user-select:text", "user-select:none"], "user-select:none");
-  assertMerge(["caret-shape:bar", "caret-shape:block"], "caret-shape:block");
-  assertMerge(["print-color-adjust:exact", "print-color-adjust:economy"], "print-color-adjust:economy");
-  assertMerge(["caret-animation:auto", "caret-animation:manual"], "caret-animation:manual");
-  assertMerge(["interactivity:auto", "interactivity:inert"], "interactivity:inert");
-  assertMerge(["interest-delay-start:100", "interest-delay-start:200"], "interest-delay-start:200");
-  assertMerge(["interest-delay-end:100", "interest-delay-end:200"], "interest-delay-end:200");
-  assertMerge(["window-drag:none", "window-drag:move"], "window-drag:move");
-
-  assertMerge(["cursor:pointer!", "cursor:wait"], "cursor:pointer!");
-  assertMerge(["cursor:pointer@hover", "cursor:wait"], "cursor:pointer@hover cursor:wait");
-  assertMerge(["cursor:pointer@hover", "cursor:wait@hover"], "cursor:wait@hover");
-  assertMerge(["accent-color:blue-800", "caret-color:blue-800", "cursor:pointer"], "accent-color:blue-800 caret-color:blue-800 cursor:pointer");
-});
+describe("merge behavior", () => {});

@@ -1,13 +1,13 @@
 # TeaCSS v0 Current State
 
 This contract describes the verified repository implementation, pre-1.0.
-Published npm packages are **0.10.0** (`latest`), from `78bffb63` on 2026-10-26: the 10 library packages
-(`core`, `config`, `runtime`, `directives`, `rule-helpers`, `autocomplete`, `classes` and the three presets), pure
-TypeScript with no `@teacss/engine` dependency. The other packages' last release is 0.9.4, as is the last Marketplace
-extension from this repository. 0.8.3 was skipped.
-The repository is prepared for **0.10.1** (normal semver on `latest`): 10 libraries, `@teacss/vite-ts` and `@teacss/cli`,
-12 packages. The Astro, Rsbuild, Bun, PostCSS and inspector integrations and the language packages are deleted; teacss-rs
-owns the plain integration names, the `teacss` command and the VS Code extension. Publication is a separate step.
+Published npm packages are **0.10.1** (`latest`), from `5155ef16` on 2026-10-26: 10 libraries (`core`, `config`,
+`runtime`, `directives`, `rule-helpers`, `autocomplete`, `classes` and the three presets), `@teacss/vite-ts` and
+`@teacss/cli`, pure TypeScript with no `@teacss/engine` dependency. The Astro, Rsbuild, Bun, PostCSS and inspector
+integrations and the language packages are deleted; their last release is 0.9.4, as is the last Marketplace extension
+from this repository. teacss-rs owns the plain integration names, the `teacss` command and the VS Code extension.
+0.8.3 was skipped.
+Since 0.10.1, `@teacss/classes` is maintained in teacss-rs and deleted here; the next release publishes 11 packages.
 Migration guidance is in the [0.10 upgrade guide](../guides/upgrading-to-0-10.md) and, for older versions, the [0.8 upgrade guide](../guides/upgrading-to-0-8.md).
 
 TeaCSS generates CSS from a CSS entry and source tokens. `cn` and `recipe`
@@ -614,7 +614,7 @@ Responsive styles use suffix conditions. Frozen `.config` exposes introspection;
 Recipe libraries peer-depend on and externalize `@teacss/classes`. Libraries
 sharing that module share extension identity; separate physical Classes copies do not.
 `omitAttributes` removes owned HTML attributes case-insensitively without mutating
-input. See the [Classes reference](../../packages-engine/classes/README.md).
+input. `@teacss/classes` is maintained in teacss-rs from 0.10.1 on.
 
 ## Integrations and tooling
 
