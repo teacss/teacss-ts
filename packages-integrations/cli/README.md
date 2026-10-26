@@ -1,23 +1,23 @@
 # @teacss/cli
 
-The `teacss` command: scan source files and generate CSS, with watch mode.
+The `teacss-cli` command: scan source files and generate CSS, with watch mode.
 
 ```sh
 npm install --save-dev @teacss/cli @teacss/preset-standard
-npx teacss "src/**/*.{ts,tsx,html}" -o tea.css
-npx teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
-npx teacss --check
+npx teacss-cli "src/**/*.{ts,tsx,html}" -o tea.css
+npx teacss-cli "src/**/*.{ts,tsx,html}" -o tea.css --watch
+npx teacss-cli --check
 ```
 
 Use the equivalent local-binary command for pnpm, Yarn, or Bun. Run
-`teacss --help` for all options. Install every preset package the CSS entry
+`teacss-cli --help` for all options. Install every preset package the CSS entry
 names; `@presets "standard,icons,official"` needs `@teacss/preset-standard`,
 `@teacss/preset-icons` and `@teacss/preset-official`.
 
 Without a CSS entry, the standalone command needs only this package:
 
 ```sh
-npx teacss "src/**/*.{ts,tsx,html}" --preset standard -o tea.css
+npx teacss-cli "src/**/*.{ts,tsx,html}" --preset standard -o tea.css
 ```
 
 Configuration comes from `index.css`, `src/index.css`, or

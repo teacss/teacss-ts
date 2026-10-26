@@ -43,7 +43,7 @@ for coverage and limitations.
 Astro projects should use `@teacss/astro`. Add `@teacss/inspector` only for
 development inspection.
 
-Pre-1.0. Install this adapter and `teacss` as development dependencies.
+Pre-1.0. Install this adapter and the entry's preset packages as development dependencies.
 
 Development and production watch builds track source-scanned CSS declarations,
 including new files, deleted files, recreated files, and initially missing external

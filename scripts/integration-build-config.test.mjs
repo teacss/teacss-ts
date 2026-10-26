@@ -65,10 +65,10 @@ describe("integration build configuration", () => {
     expect(rsbuildManifest.devDependencies["@teacss/preset-articles"]).toEqual(undefined);
   });
 
-  it("leaves the unscoped teacss package to the Rust ecosystem and runs the command from @teacss/cli", () => {
+  it("leaves the unscoped teacss package to the Rust ecosystem and runs teacss-cli from @teacss/cli", () => {
     expect(existsSync("packages-integrations/teacss")).toEqual(false);
     expect(Object.keys(rootTsconfig.compilerOptions.paths).filter((path) => path === "teacss" || path.startsWith("teacss/"))).toEqual([]);
-    expect(cliManifest.bin).toEqual({ teacss: "./bin/teacss.mjs" });
+    expect(cliManifest.bin).toEqual({ "teacss-cli": "./bin/teacss-cli.mjs" });
     expect(cliManifest.files).toContain("bin");
   });
 

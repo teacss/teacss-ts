@@ -83,11 +83,11 @@ export function Using() {
             <GuideCode language="shell">{`bun add -d @teacss/vite vite @teacss/preset-standard`}</GuideCode>
           </GuideChoice>
           <GuideChoice title="Standalone CSS output" ariaLabel="Standalone CLI" copy="Use this path for a watched CSS file, design-system package, or no-bundler workflow.">
-            <GuideCode language="shell">{`bun add -d @teacss/cli @teacss/preset-standard\nbun run teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch`}</GuideCode>
+            <GuideCode language="shell">{`bun add -d @teacss/cli @teacss/preset-standard\nbun run teacss-cli "src/**/*.{ts,tsx,html}" -o tea.css --watch`}</GuideCode>
           </GuideChoice>
         </GuideChoiceGrid>
         <GuideNote>
-          For runtime class composition, install <code>@teacss/classes</code> separately and import helpers from that package. The <code>teacss</code> command comes from the <code>@teacss/cli</code> package.
+          For runtime class composition, install <code>@teacss/classes</code> separately and import helpers from that package. The <code>teacss-cli</code> command comes from the <code>@teacss/cli</code> package.
         </GuideNote>
       </GuideStep>
 

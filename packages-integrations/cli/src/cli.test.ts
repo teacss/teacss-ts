@@ -9,7 +9,7 @@ import { ensureFreshBuild } from "../../../scripts/test-build-cache";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, "..", "..", "..");
-// `bin/teacss.mjs` runs this module as the `teacss` command.
+// `bin/teacss-cli.mjs` runs this module as the `teacss-cli` command.
 const bin = join(here, "..", "dist", "cli.mjs");
 
 function buildBin() {
@@ -38,7 +38,7 @@ afterEach(() => {
   for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 
-it("`teacss --help` prints usage and exits 0", () => {
+it("`teacss-cli --help` prints usage and exits 0", () => {
   const res = spawnSync("node", [bin, "--help"], { encoding: "utf8" });
   expect(res.status).toBe(0);
   expect(res.stdout).toContain("Usage:");

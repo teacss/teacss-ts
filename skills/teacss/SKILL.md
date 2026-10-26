@@ -26,7 +26,7 @@ emits no CSS and reports nothing by default, so verify before you finish.
    `./index.css`, then `./src/index.css`. Read its `@presets` list: only listed
    presets supply utilities and shortcuts. New projects start with
    `@presets "standard,icons,official";` and drop the presets they do not use.
-2. Check the installed `teacss` version in the lockfile. This skill describes
+2. Check the installed `@teacss/core` version in the lockfile. This skill describes
    0.9.x. For a project behind 0.9.2, read [Upgrade](references/upgrading.md)
    before changing classes; it also covers adopting Official commons and
    background patterns in an existing codebase.
@@ -88,7 +88,7 @@ Breakpoints are wider than Tailwind's: `@xs` 520px, `@sm` 768px, `@md` 1024px,
   such as `@primary "gray,blue";` and `@custom` theme values live in the CSS
   entry or its `@import`s; `@shortcut` and `@safelist` may also sit in
   `@source`-matched CSS. There is no `teacss.config.*` and no `@theme`.
-  `teacss`, the build adapters and the host tool such as `vite` are dev
+  The build adapters, presets and the host tool such as `vite` are dev
   dependencies; `@teacss/classes` is a runtime dependency.
 - **Colors are a role plus a step, never a physical palette.** Write
   `bg-color:primary-800`, `text-color:neutral-950`, `border-color:neutral-500`.

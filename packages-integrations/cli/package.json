@@ -1,7 +1,7 @@
 {
   "name": "@teacss/cli",
   "version": "0.9.4",
-  "description": "The teacss command: scan content and generate CSS, with watch mode and a programmatic build API.",
+  "description": "The teacss-cli command: scan content and generate CSS, with watch mode and a programmatic build API.",
   "homepage": "https://css.teasim.com",
   "funding": "https://github.com/sponsors/billgo",
   "license": "MIT",
@@ -14,7 +14,7 @@
   },
   "types": "./dist/index.d.mts",
   "bin": {
-    "teacss": "./bin/teacss.mjs"
+    "teacss-cli": "./bin/teacss-cli.mjs"
   },
   "files": [
     "bin",

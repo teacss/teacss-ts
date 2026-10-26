@@ -49,11 +49,11 @@ const IO_CALLS = new Set(["Bun.file", "Bun.write", "Deno.readFile", "Deno.readTe
 const ENVIRONMENT_READS = new Set(["Bun.env", "Deno.env", "import.meta.env", "process.env"]);
 const HOST_GLOBALS = new Set(["Buffer", "Bun", "Deno", "__dirname", "__filename", "global", "process"]);
 const ROOT_LICENSE = readFileSync("LICENSE", "utf8");
-const REQUIRED_PACKED_PATHS = new Map([["@teacss/cli", ["bin/teacss.mjs", "dist/cli.mjs", "dist/index.mjs", "dist/index.d.mts"]]]);
+const REQUIRED_PACKED_PATHS = new Map([["@teacss/cli", ["bin/teacss-cli.mjs", "dist/cli.mjs", "dist/index.mjs", "dist/index.d.mts"]]]);
 const EXACT_PACKED_PATHS = new Map([["@teacss/preset-official", ["LICENSE", "README.md", "dist/index.d.ts", "dist/index.js", "package.json"]]]);
 const REQUIRED_PACKED_BIN_MODES = new Map([
   ["@teacss/language-server", ["bin/teacss-language-server.js"]],
-  ["@teacss/cli", ["bin/teacss.mjs"]],
+  ["@teacss/cli", ["bin/teacss-cli.mjs"]],
 ]);
 const DEPENDENCY_FIELDS = ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"];
 
@@ -644,7 +644,7 @@ export function cliToolBoundaryErrors(manifest) {
   if (manifest.name !== "@teacss/cli") return [];
   const errors = [];
   if (manifest.dependencies?.["@teacss/classes"] !== undefined) errors.push("@teacss/cli: dependencies must not include @teacss/classes");
-  if (manifest.bin?.teacss !== "./bin/teacss.mjs") errors.push("@teacss/cli: bin.teacss must point to ./bin/teacss.mjs");
+  if (manifest.bin?.["teacss-cli"] !== "./bin/teacss-cli.mjs") errors.push("@teacss/cli: bin.teacss-cli must point to ./bin/teacss-cli.mjs");
   return errors;
 }
 

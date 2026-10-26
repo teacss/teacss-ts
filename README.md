@@ -139,7 +139,7 @@ const badge = recipe({
 ```
 
 See [Runtime classes](skills/teacss/references/classes.md) for recipes,
-multi-element components, extension, and conflict boundaries. The `teacss`
+multi-element components, extension, and conflict boundaries. The `teacss-cli`
 command comes from `@teacss/cli`, the engine from `@teacss/core`, and each preset
 from its own package; runtime class helpers come only from `@teacss/classes`.
 
