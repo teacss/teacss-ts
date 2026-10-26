@@ -1,6 +1,5 @@
-import { describe, expect, it } from "bun:test";
-import { createAutocomplete } from "@teacss/autocomplete";
-import { assertMatched, assertMerge, assertRule, assertUtilities, testerPromise } from "../../tests/testers";
+import { describe } from "bun:test";
+import { assertMatched, assertMerge, assertRule, assertUtilities } from "../../tests/testers";
 
 describe("border bare defaults removed", () => {
   assertMatched("border", []);
@@ -272,20 +271,6 @@ describe("border-radius (rd family)", () => {
   assertMerge(["rd-t:4x", "rd:2x!"], "rd:2x!");
   assertMerge(["rd:2x@hover", "rd-t:4x"], "rd:2x@hover rd-t:4x");
   assertMerge(["rd-t:4x@hover", "rd:2x@hover"], "rd:2x@hover");
-});
-
-it("suggests only the rd radius family", async () => {
-  const autocomplete = createAutocomplete((await testerPromise).generator);
-  const rootSuggestions = await autocomplete.suggest("rd:");
-  const sideSuggestions = await autocomplete.suggest("rd-t:");
-  const cornerSuggestions = await autocomplete.suggest("rd-tl:");
-
-  expect(rootSuggestions.includes("rd:full")).toEqual(false);
-  expect(rootSuggestions.includes("rd:none")).toEqual(true);
-  expect(rootSuggestions.includes("rd:9x")).toEqual(true);
-  expect(sideSuggestions.includes("rd-t:9x")).toEqual(true);
-  expect(cornerSuggestions.includes("rd-tl:9x")).toEqual(true);
-  expect(await autocomplete.suggest("radius:")).toEqual([]);
 });
 
 describe("CSS Borders 4 corner shape, corner, and border-shape", () => {

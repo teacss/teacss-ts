@@ -1,14 +1,10 @@
 import { describe, expect, it } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
-import languageServerConfig from "../packages-integrations/language-server/tsdown.config.mts";
-import languageServiceConfig from "../packages-integrations/language-service/tsdown.config.mts";
 import presetOfficialConfig from "../packages-presets/preset-official/tsdown.config.mts";
 
 const presetOfficialManifest = JSON.parse(readFileSync(new URL("../packages-presets/preset-official/package.json", import.meta.url), "utf8"));
 const rootManifest = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 const rootTsconfig = JSON.parse(readFileSync(new URL("../tsconfig.json", import.meta.url), "utf8"));
-const languageServerManifest = JSON.parse(readFileSync(new URL("../packages-integrations/language-server/package.json", import.meta.url), "utf8"));
-const languageServiceManifest = JSON.parse(readFileSync(new URL("../packages-integrations/language-service/package.json", import.meta.url), "utf8"));
 const storybooksManifest = JSON.parse(readFileSync(new URL("../packages-integrations/storybooks/package.json", import.meta.url), "utf8"));
 const cliManifest = JSON.parse(readFileSync(new URL("../packages-integrations/cli/package.json", import.meta.url), "utf8"));
 
@@ -66,26 +62,5 @@ describe("integration build configuration", () => {
     expect(Object.keys(rootTsconfig.compilerOptions.paths).filter((path) => path === "teacss" || path.startsWith("teacss/"))).toEqual([]);
     expect(cliManifest.bin).toEqual({ "teacss-cli": "./bin/teacss-cli.mjs" });
     expect(cliManifest.files).toContain("bin");
-  });
-
-  it("generates language-server declarations for every public code entry", () => {
-    expect(languageServerConfig.dts).toEqual({ entry: ["src/index.ts", "src/server.ts"] });
-  });
-
-  it("allows only the language-server dependencies intentionally included in its application bundle", () => {
-    expect(languageServerConfig.deps?.alwaysBundle).toEqual(["@teacss/language-service"]);
-    expect(languageServerConfig.deps?.onlyBundle).toEqual(["consola", "fzf", "lru-cache", "pathe", "picomatch", "unplugin-utils"]);
-    expect(languageServerConfig.deps?.dts?.neverBundle).toEqual(["@teacss/language-service"]);
-    expect(languageServerManifest.dependencies["@teacss/config"]).toEqual("workspace:*");
-    expect(languageServerManifest.dependencies["@teacss/language-service"]).toEqual("workspace:*");
-    expect(languageServerManifest.devDependencies["@teacss/language-service"]).toEqual(undefined);
-  });
-
-  it("allows only the language-service dependencies intentionally included in its library bundle", () => {
-    expect(languageServiceConfig.deps?.alwaysBundle).toEqual(["@teacss/core"]);
-    expect(languageServiceConfig.deps?.onlyBundle).toEqual(["consola", "fzf", "lru-cache"]);
-    expect(languageServiceConfig.deps?.dts?.neverBundle).toEqual(["@teacss/autocomplete", "@teacss/config", "@teacss/core", "@teacss/preset-standard", "@teacss/runtime"]);
-    expect(languageServiceManifest.dependencies["@teacss/core"]).toEqual("workspace:*");
-    expect(languageServiceManifest.devDependencies["@teacss/core"]).toEqual(undefined);
   });
 });

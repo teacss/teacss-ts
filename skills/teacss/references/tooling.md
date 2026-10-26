@@ -90,10 +90,6 @@ known prefix. Thus `justify-contnt:center` and `bg-colour:primary-200` are repor
 With diagnostics enabled, `generate()` exposes `result.diagnostics.unmatched`;
 suggestions compute lazily on first read.
 
-Advanced tooling authors may use `@teacss/language-service`,
-`@teacss/language-server`, and `@teacss/autocomplete`. Application code should
-use the extension instead of adding these packages as runtime dependencies.
-
 Role attributes complete only their configured palettes. In CSS role directives,
 completion suggests complete physical palettes; invalid lists, unavailable
 sources and retired whole-theme syntax produce errors. Unsaved `@custom` color

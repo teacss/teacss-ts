@@ -1,6 +1,6 @@
 # Recovering a Partial npm Release
 
-Use this runbook when only some of the 14 public packages reach npm. Work from
+Use this runbook when only some of the 11 public packages reach npm. Work from
 the exact clean commit recorded by the release command. Published versions are
 immutable: never overwrite, unpublish, or rebuild the same version from
 different contents.
@@ -70,14 +70,11 @@ check them against the saved record:
 release_version=0.10.1
 release_registry=https://registry.npmjs.org/
 release_packages=(
-  @teacss/autocomplete
   @teacss/classes
   @teacss/cli
   @teacss/config
   @teacss/core
   @teacss/directives
-  @teacss/language-server
-  @teacss/language-service
   @teacss/preset-icons
   @teacss/preset-official
   @teacss/preset-standard
@@ -137,7 +134,7 @@ again; never use `--tolerate-republish`.
 
 ## 5. Validate the release
 
-Run the inventory again; `missing_packages` must be empty. For all 14
+Run the inventory again; `missing_packages` must be empty. For all 11
 packages, verify the exact version, `dist.integrity`, and `latest` tag:
 
 ```sh
