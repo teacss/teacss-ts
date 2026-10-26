@@ -149,9 +149,9 @@ Official 内部原来引用它们的 14 个组件改为展开**私有、不注�
 - `skills/teacss/references/presets.md` Official 节：一段说明四个外观、`外观@条件` 写法、只含守卫、
   过渡留在基础上；`syntax.md` 的 Shared scoped fragments 一节链接到它。预算：primary references
   < 150,000 字节，单文件 < 18,000（`standard.md` 现为 17,650，不往里加）。
-- `docs/guides/upgrading-to-0-7.md`：新增版本节，列 §3.1 三行替代写法，说明 `control-base`、
+- `notes/guides/upgrading-to-0-7.md`：新增版本节，列 §3.1 三行替代写法，说明 `control-base`、
   `field-base`、`checkable-base` 等组件的禁用行为不变。
-- v0 契约 `docs/proposals/v00-teacss.md` 按惯例只在发布记录时更新。
+- v0 契约 `notes/proposals/v00-teacss.md` 按惯例只在发布记录时更新。
 
 ## 6. 验收矩阵
 

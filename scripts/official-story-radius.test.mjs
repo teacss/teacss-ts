@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 
 // Official samples and the Storybook shell show the shapes a product gets
-// (docs/specs/official-radius-rules.md §5): controls 4px, small parts 3px,
+// (notes/specs/official-radius-rules.md §5): controls 4px, small parts 3px,
 // surfaces 8px, pills 9999px, circles 50%. 12px and 16px frames, theme-variable
 // spellings and arbitrary radii are rejected. Site and Standard demo chrome is
 // site appearance, not a component shape, and is excluded.

@@ -34,7 +34,7 @@ package follows the workspace version but is not published.
 
 Story files use explicit Standard subpaths to keep ownership visible and avoid
 circular barrel initialization. See
-[Story presentation](../../docs/guides/maintaining.md#story-presentation).
+[Story presentation](../../notes/guides/maintaining.md#story-presentation).
 
 
 `LearningSession` renders without Storybook hooks for SSR. The preview bridge owns
@@ -47,7 +47,7 @@ Official manifests retain stable scene keys and keep React rows outside Args.
 The learning workbench places its 240px inspector beside the output when its
 container is at least 760px wide. Below that, one control tree precedes the output
 in document order. These private presentation rules preserve existing props, Args,
-globals, scene keys, and exports. See the [browser acceptance procedure](../../docs/guides/storybook-gallery.md#in-page-integration-gate) for all 544 leaves.
+globals, scene keys, and exports. See the [browser acceptance procedure](../../notes/guides/storybook-gallery.md#in-page-integration-gate) for all 544 leaves.
 
 Generated Standard references use the current vocabulary directly. Their private
 row and page metadata contain no compatibility alias roles or lists; keep retired

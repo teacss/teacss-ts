@@ -104,14 +104,14 @@ teacss-ts 的 Vite 构建不再随文件数增长；`@teacss/vite` 不再对成�
   - 做法：在同一张 20000 × 300 的成品表上，分别用插件当前的 `transform` 参数、去掉 `targets`、
     与 `@tailwindcss/vite` 的参数各跑 5 次计时；看 `convertCssTarget(config.build.cssTarget)`
     是否触发前缀与降级。
-  - Acceptance：一页结论写入 `docs/knowledge/`：慢在哪里，是否要改 `targets`，
+  - Acceptance：一页结论写入 `notes/knowledge/`：慢在哪里，是否要改 `targets`，
     以及是否值得把 CSS 交给 Vite 自己的资源管线压缩（那是单独的提案）。
   - Verify：结论附计时表与参数。
 
 - [x] T5 收尾
   - Depends on：T1–T4
   - 做法：基准仓库 `bun run bench:link unlink` 后确认 `status` 回到锁文件版本；本计划 §4 填齐；
-    `docs/plans/index.md` 状态更新；每个任务一个 PR，按 AGENTS.md 的流程提交。
+    `notes/plans/index.md` 状态更新；每个任务一个 PR，按 AGENTS.md 的流程提交。
   - Acceptance：发布 0.9.0-alpha.2 后，基准仓库更新版本重跑全矩阵，作为第二份报告（那是基准仓库的工作）。
 
 ## 4. 记录

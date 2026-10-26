@@ -3,7 +3,7 @@ import { shortcuts } from "../packages-presets/preset-official/src/index.ts";
 import { componentLooks } from "./official-look-names.mjs";
 
 // Official modifiers describe shape: direction, position, mode or part
-// structure (docs/specs/official-looks-modifiers-density.md §1.3, §4).
+// structure (notes/specs/official-looks-modifiers-density.md §1.3, §4).
 // The approved button variants carry role steps; runtime state attributes handed to
 // consumers stay out of Official, and a modifier that is only a few plain root
 // utilities is not worth a name unless it belongs to a position family.

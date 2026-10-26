@@ -38,7 +38,7 @@
    预计收益的上限（按热点占比算）、验收条件（目标数字与「产物逐字节不变」）。
    归属：引擎内部（Rust 代码、NAPI、facade）→ teacss-rs；集成插件、runtime、PostCSS、Rsbuild、Bun、Vite → teacss-ts。
 3. **修改**：归属会话按自己仓库的流程修改，`verify` 通过后合并到 master，并把前后数字记进自己的计划。
-   teacss-ts 这边每张卡一个 PR，记入 `docs/plans/rust-engine-integrations.md` 的 §4 或新的计划行。
+   teacss-ts 这边每张卡一个 PR，记入 `notes/plans/rust-engine-integrations.md` 的 §4 或新的计划行。
 4. **复测**：基准会话用「未发布通道」复测：从归属仓库 master 打包的 tarball 或本地链接，结果标为未发布，不进正式报告。
 5. **发布**：版本号与发布由所有者决定。所有者不在时，修改只合并不发布，积累到所有者回来后一起定版本。
 6. **下一轮**：发布后基准跑新一轮正式报告，与上一份同协议对比。
@@ -61,7 +61,7 @@
   - Acceptance：每个结论都有报告里的原始记录支撑；不利结果与限制写明。
 - [x] P3 基准会话：剖析热点，发出优化卡片（§3 第 2 步的格式）。
 - [ ] P4 teacss-ts：处理归属本仓库的卡片，每张一个 PR，`verify` 通过后合并；数字记入计划。
-  - 2026-10-24 收到 4 张（基准编号 T1–T4，本计划记为 B1–B4，见基准仓库 `docs/knowledge/optimization-cards-2026-10-24.md`）。结果见 §6。
+  - 2026-10-24 收到 4 张（基准编号 T1–T4，本计划记为 B1–B4，见基准仓库 `notes/knowledge/optimization-cards-2026-10-24.md`）。结果见 §6。
   - [x] B1 dev 的 lightningcss 变换：所有者批准后 #933 合并，复测通过但未达 ≤ 70 ms（§6）。
   - [x] B2 dev 的 20 ms 防抖：实测不改（§6）。
   - [x] B3 字体 URL 改写：#929 合并。

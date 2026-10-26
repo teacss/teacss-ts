@@ -1,10 +1,10 @@
 ts	phase	decision	why	evidence	result
-2026-10-19T02:15:52Z	frame	实施剩余 Geist 规格，保留已完成规格的回归覆盖	28 份规格中只有 Geist 未实施；用户确认加载 span 与所有内置主色板对比度优先，授权验证后提交推送	docs/specs/geist-alignment.md; docs/specs/index.md; todo.md	open: 基线验证与字体设计进行中
+2026-10-19T02:15:52Z	frame	实施剩余 Geist 规格，保留已完成规格的回归覆盖	28 份规格中只有 Geist 未实施；用户确认加载 span 与所有内置主色板对比度优先，授权验证后提交推送	notes/specs/geist-alignment.md; notes/specs/index.md; todo.md	open: 基线验证与字体设计进行中
 2026-10-19T02:18:44Z	baseline	修改产品代码前运行完整验证	建立已通过的实际基线，后续保留有效测试并定位新旧差异	.cache/geist-alignment/baseline-verify.log; 02efdf0f	VERIFIED: 12634 tests pass, verify exits 0
 2026-10-19T02:21:48Z	design	采用自包含字体 CSS 加宿主独立资源输出	纯内嵌会提前传输所有子集；内部所有权标记避免 Runtime 依赖 Standard 或复制摘要	.cache/geist-alignment/font-design-selected.md; .cache/geist-alignment/font-design-rubric.md	open: 跨模型评审建议 B，待六宿主实测
 2026-10-19T02:23:46Z	baseline	运行并保留三浏览器修改前报告	后续视觉/字体/命名迁移以实际浏览器行为比较，既有 easing 支持差异不作语法错误	.cache/geist-alignment/baseline-browser.log; .cache/geist-alignment/baseline-reports	VERIFIED: check:browser exits 0
 2026-10-19T02:31:27Z	implement	整合 Standard 圆角与表面条件	两个条件轴独立归一化，保留既有圆角档与语义	7877 Standard tests; three engines x12 routes x4824 assertions	focused checks passed
-2026-10-19T02:37:39Z	integrate	材质 fullscreen 的明确表值优先于通用圆角规则	规格§3明确rd6x；只记录窄例外，不扩大所有组件圆角范围	docs/specs/geist-alignment.md §1 and §3	同步 Skill 与历史规范的后继说明
+2026-10-19T02:37:39Z	integrate	材质 fullscreen 的明确表值优先于通用圆角规则	规格§3明确rd6x；只记录窄例外，不扩大所有组件圆角范围	notes/specs/geist-alignment.md §1 and §3	同步 Skill 与历史规范的后继说明
 2026-10-19T02:40:05Z	implement	主按钮采用900/950与neutral100，按下保留内阴影	全内置主色板AA优先；950为末级，用既有语义按钮内阴影区分按下	Official focused Chromium/Firefox/WebKit;32 palettes;1336 samples;minimum4.63739720644886	通过；根整合矩阵仍需重跑
 2026-10-19T02:40:54Z	verify	明确对比度数值报告所属引擎	上一行minimum和1336samples仅来自Chromium；三个引擎都通过≥4.5断言	Official worker clarified numericreport engine; main runner now records per-engine minima	规格已注明Chromium，最终根矩阵记录各引擎数值
 2026-10-19T02:42:24Z	verify	字体六宿主及内嵌输出通过独立工作树三浏览器验证	真实网络与字体加载验证按需子集，不仅检查生成CSS	.cache/font-browser-checks/report.json in font-delivery worktree;21combinations	initial SansLatin only; fourfontdigestmatches; root integration rerun pending
@@ -13,4 +13,4 @@ ts	phase	decision	why	evidence	result
 2026-10-19T03:10:03Z	fix	焦点轮廓立即响应	按钮 colors 过渡包含 outline-color，Firefox forced-colors 的 Highlight 延迟 100ms；等待后恢复证实是过渡	.cache/geist-alignment/official-browser-failed-2.json; .cache/geist-alignment/focus-transition-red.log; .cache/geist-alignment/focus-transition-green.log; .cache/geist-alignment/focus-regression.json	过渡仅 color/background-color/border-color；原系统轮廓断言保留，新单测先红后绿
 2026-10-19T03:27:17Z	verify	迁移分区门禁的旧场景断言	press-color 已替代旧示例，加载示例保留相同可访问名称，需按实例状态验证去重	.cache/geist-alignment/sections-dev-failed-1.json; scripts/check-storybook-sections.mjs	原键盘断言保留，普通与加载实例各一份，新增加载 DOM 断言；聚焦复验中
 2026-10-19T03:35:27Z	fix	让网格单元格分隔线与十字共享线色	截图显示内部分隔线仍取文字色；原夹具无单元格，覆盖不足	.cache/geist-alignment/visuals-before-site-fix/webkit-light-site.png; .cache/geist-alignment/site-line-red.log; .cache/geist-alignment/site-lines.json	site-cell 继承边框色，不改文字色；新增四格交点与两模式/两方向/自定义线色检查
-2026-10-19T04:02:51Z	verify	最终根工作树验收	三浏览器完整矩阵、21 字体组合、开发/静态 Storybook 全544页及原生200%通过；新证据JSON格式错误已修复	docs/plans/geist-alignment-evidence.json; .storybook/acceptance.json; .cache/geist-alignment/final-verify-2.log	裸 bun run verify 12675 tests / 477 files / 0 fail；提交推送不含外部发布
+2026-10-19T04:02:51Z	verify	最终根工作树验收	三浏览器完整矩阵、21 字体组合、开发/静态 Storybook 全544页及原生200%通过；新证据JSON格式错误已修复	notes/plans/geist-alignment-evidence.json; .storybook/acceptance.json; .cache/geist-alignment/final-verify-2.log	裸 bun run verify 12675 tests / 477 files / 0 fail；提交推送不含外部发布

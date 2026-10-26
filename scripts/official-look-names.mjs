@@ -1,6 +1,6 @@
 // Component state looks: a component's own state appearance, named
 // `component--state` and attached by the consumer to its trigger
-// (docs/specs/official-looks-modifiers-density.md §2.2).
+// (notes/specs/official-looks-modifiers-density.md §2.2).
 export const componentLooks = [
   "breadcrumb-link--current",
   "checkbox--checked",

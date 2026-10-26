@@ -219,7 +219,7 @@ T1 的测试先证实这一层（DS00a），再在其上实现语句。
 | density 页 | `stories/concepts/density/DensityPage.tsx` |
 | report 页 | `stories/concepts/report/ReportPage.tsx`、`report.stories.tsx` 与 §6 的注册点 |
 | 守门 | 引擎测试与各包现有测试文件同处；`scripts/story-surface-discipline.test.mjs`；`check:browser` 的新一轮 |
-| 文档 | `README.md`；`skills/teacss/references/{setup,standard,design,patterns}.md`；`docs/guides/upgrading-to-0-7.md`；`docs/proposals/v00-teacss.md`（实现后） |
+| 文档 | `README.md`；`skills/teacss/references/{setup,standard,design,patterns}.md`；`notes/guides/upgrading-to-0-7.md`；`notes/proposals/v00-teacss.md`（实现后） |
 
 ## 10. 验收矩阵
 

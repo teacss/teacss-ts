@@ -37,7 +37,7 @@ source locations identify proven calculated timing values for repair before
 minification. CSS Modules, assets, source maps and user visitors retain their
 native behavior. Preprocessor hooks run once; compiler options, worker selection
 and import resolution remain Vite-owned. No transformer change is needed.
-See the [easing audit](../../docs/knowledge/steps-and-cubic-bezier-easing.md#authored-css-exposure)
+See the [easing audit](../../notes/knowledge/steps-and-cubic-bezier-easing.md#authored-css-exposure)
 for coverage and limitations.
 
 

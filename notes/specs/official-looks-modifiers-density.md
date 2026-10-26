@@ -192,7 +192,7 @@ Official 内部自定义属性，前缀 `--teacss-official-control-`：`size`、
   重新生成 `rules.generated` 与 `coverage.generated.json`。
 - Skill：`presets.md` Official 节写三条规则、`look-*` 清单、`compact`、跨元素触发器表；
   `standard.md:77` 的控件三档改为 `compact`；`upgrading.md` 的 `--compact` 行改写。预算 150,000 / 18,000。
-- `docs/guides/upgrading-to-0-7.md`：新版本节，含 §2.4 全部替代写法与 §2.3 的触发器迁移。
+- `notes/guides/upgrading-to-0-7.md`：新版本节，含 §2.4 全部替代写法与 §2.3 的触发器迁移。
 - v06 提案与规格是已发布记录，不改；spec 索引注明密度档位的实现方式由本规格取代。
 
 ## 9. 验收矩阵

@@ -41,7 +41,7 @@ release: published 0.7.2
 中的 scaling 路由；`scripts/check-browser.mjs` 里 767/768、899/900 的往返轮次；
 `scripts/check-official-browser.mjs` 与 Official 夹具里的 scaling 轮次；`spacing.test.ts`、
 directives 与 rsbuild 测试里钉死的 `--spacing` 公式；ThemePreview 的 scaling 演示；README、Skill、
-`docs/guides/maintaining.md` 的相关段落。[0.6.2 的 scaling 规格](v0.6.2.2-spacing-variables.md)
+`notes/guides/maintaining.md` 的相关段落。[0.6.2 的 scaling 规格](v0.6.2.2-spacing-variables.md)
 在索引中标为被本规格取代。
 
 ### 2.3 旋钮
@@ -172,7 +172,7 @@ Radix 的字距在 36 像素以下不到 0.4 像素，60 像素的 `9x` 也只�
 - Skill `upgrading.md` From 0.7.1：`--scaling` 移除与替代写法、表格默认行高、圆角配方、
   字体栈、紧凑修饰符。
 - README、Standard README、Official README：同步。
-- `docs/guides/maintaining.md`：去掉 scaling 路由与轮次的描述。
+- `notes/guides/maintaining.md`：去掉 scaling 路由与轮次的描述。
 - v0 契约在 0.7.2 发布时重写"Default spacing chain"一节并记录新默认。
 
 ## 9. 文件责任
@@ -183,7 +183,7 @@ Radix 的字距在 36 像素以下不到 0.4 像素，60 像素的 `9x` 也只�
 | 字体栈 | `packages-presets/preset-standard/src/themes/typography.ts`、`preflights/reset.ts` 的回退串 |
 | Official | `src/components/table.ts`、`btn.ts`、`field.ts`、`select.ts`、`tabs.ts`、`pagination.ts`（紧凑修饰符）、§6 所列配方；`tests/dense-layout.test.ts`；钉住几何与圆角的既有测试 |
 | Storybook | `stories/concepts/density/`、`rules.generated` 快照 |
-| 文档与 Skill | §8 所列文件；`docs/specs/index.md` 标注 0.6.2 scaling 规格被取代 |
+| 文档与 Skill | §8 所列文件；`notes/specs/index.md` 标注 0.6.2 scaling 规格被取代 |
 
 ## 10. 实施顺序
 

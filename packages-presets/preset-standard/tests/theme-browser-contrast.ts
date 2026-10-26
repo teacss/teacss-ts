@@ -51,7 +51,7 @@ export async function contrastPage() {
   return `<!doctype html><html><meta charset="utf-8"><style>${css}</style><body><pre id="results"></pre><script>window.regionResult=(${checkContrast.toString()})();document.getElementById("results").textContent=JSON.stringify(window.regionResult,null,2);</script></body></html>`;
 }
 
-// Data-dense color profile (docs/specs/data-dense-color-profile.md §2.2–2.5, §9):
+// Data-dense color profile (notes/specs/data-dense-color-profile.md §2.2–2.5, §9):
 // one markup for both modes, so every form of the vocabulary must pass in
 // light and dark, for a dark primary (ink), the bright brand primary (lime),
 // the four state defaults, and every built-in family as a candidate.

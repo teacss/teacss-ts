@@ -195,7 +195,7 @@ target-version: 0.8.5
 
 ## 9. 文档、Skill 与发布
 
-- 升级指南（Skill `upgrading.md` 与 `docs/guides/upgrading-to-0-8.md`）"From 0.8.4"一节，分小节列出：删除与改名
+- 升级指南（Skill `upgrading.md` 与 `notes/guides/upgrading-to-0-8.md`）"From 0.8.4"一节，分小节列出：删除与改名
   对照表；圆角三档旧值；字体更换（以及如何用变量换成其他字体）；新材质与对照；按钮变体；根属性。
 - Skill：`standard.md`（圆角、密度、字体）、`presets.md`（排版、材质、按钮、site frame、类名总表）、`design.md`
   （表面、排版、动效、圆角用法）、`patterns.md`（手写表面与按钮示例改为材质与变体）、`classes.md`（合并组）。

@@ -4,12 +4,12 @@ Operational guidance that does not belong in `AGENTS.md`.
 
 ## Documentation
 
-- Put durable decisions in `docs/memory/`, approved future contracts in
-  `docs/specs/`, and procedures in `docs/guides/`.
-- Put reusable implementation findings in `docs/knowledge/`; distinguish
+- Put durable decisions in `notes/memory/`, approved future contracts in
+  `notes/specs/`, and procedures in `notes/guides/`.
+- Put reusable implementation findings in `notes/knowledge/`; distinguish
   observed behavior from proposed rules. Keep completed migration narratives
   in Git history.
-- `docs/proposals/v00-teacss.md` is the only current-state design record.
+- `notes/proposals/v00-teacss.md` is the only current-state design record.
   Update it when behavior ships; rely on Git for its history.
 - Use lowercase ASCII kebab-case filenames. Each documentation folder has an
   `index.md`; update it when files move.
@@ -47,7 +47,7 @@ repositories start from the downstream text at `8870d47`. Keep the diffs small:
   Skill in the release-prep PR: the `From <previous>` section of
   `references/upgrading.md`, the reference section that owns each change, and the
   version sentence in `SKILL.md`. A change recorded only in
-  `docs/guides/upgrading-to-*.md` is not done; the downstream repository syncs
+  `notes/guides/upgrading-to-*.md` is not done; the downstream repository syncs
   `skills/teacss` alone.
 - Do not use internal project names such as Yiplex or Astrosim. A migration
   written for one product names that product in its heading.

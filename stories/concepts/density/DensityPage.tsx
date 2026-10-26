@@ -1,7 +1,7 @@
 import { PropertyIntro } from "@teacss/storybooks/standard/DemoCanvas";
 import { assets, categories, directionScale, occupancyScale, statusColors } from "../data/portfolio";
 
-// The data-dense color profile (docs/specs/data-dense-color-profile.md) as one
+// The data-dense color profile (notes/specs/data-dense-color-profile.md) as one
 // markup: structure in neutral, signal in primary, state in the four state
 // roles, every role on the Radix twelve steps plus `000` for text on solids.
 // Switch primary between ink and lime: the dictionary colors stay fixed.

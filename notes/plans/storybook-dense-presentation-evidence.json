@@ -6108,9 +6108,9 @@
         "changedFiles": [
           ".storybook/acceptance.json",
           ".storybook/coverage.generated.json",
-          "docs/guides/maintaining.md",
-          "docs/guides/storybook-gallery.md",
-          "docs/knowledge/storybook-learning-implementation.md",
+          "notes/guides/maintaining.md",
+          "notes/guides/storybook-gallery.md",
+          "notes/knowledge/storybook-learning-implementation.md",
           "packages-integrations/storybooks/README.md",
           "packages-integrations/storybooks/src/CodePanel.tsx",
           "packages-integrations/storybooks/src/standard/RuleTokenGallery.tsx",
