@@ -298,27 +298,4 @@ npm 与 VS Code 扩展同时发布，`@teacss/core` 改为依赖 `@teacss/engine
   20000 个类 × 300 个文件的 `vite dev` 增量生成从 314–320 ms 降到 277–288 ms。Rust 引擎与构建模式不受影响。
 - 自己读文件的集成（`@teacss/bun`、Rsbuild、指令）改为一次调用取回引擎的 token 并集，不再逐个文件取回。结果逐字节相同。
 
-## 从 0.9.4 升级到 0.10.0
-
-0.10.0 起 teacss-ts 是纯 TypeScript 生态，只发布 10 个库包：`@teacss/core`、`config`、`runtime`、`directives`、
-`rule-helpers`、`autocomplete`、`classes` 与 `preset-standard`、`preset-official`、`preset-icons`。生成结果不变。
-
-- 构建集成（`@teacss/vite`、`astro`、`rsbuild`、`bun`、`postcss`、`inspector`）、`teacss` 命令与 VS Code 扩展
-  `yiqilaitech.teacss` 自 0.10.0 起由 [teacss-rs](https://github.com/teacss/teacss-rs) 以同样的名字发布，跑 Rust 引擎。
-  0.9.4 是 teacss-ts 发布这些包的最后一个版本；`^0.9` 范围不会升到 0.10。`@teacss/cli` 与两个 language 包不再发布。
-- 不带作用域的 `teacss` 包不再由 teacss-ts 发布。从 `teacss/core`、`teacss/preset-*` 导入的改为
-  `@teacss/core`、`@teacss/preset-*`；CSS 入口里 `@presets` 列出的每个预设包都要直接安装，
-  `@presets` 不再到 `node_modules/teacss` 里找预设。
-- 删除 `engine` 选项（配置与插件默认值）和 `TEACSS_ENGINE` 环境变量，`@teacss/core` 不再依赖 `@teacss/engine`。
-  去掉这些设置即可，生成一律走 TypeScript 引擎。
-
-## 从 0.10.0 升级到 0.10.0-ts.1
-
-TypeScript 版改用固定的预发布版本线：之后每次发布都是 `0.10.0-ts.N`（`N` 递增），19 个包全部发布在 `ts` 标签下，
-不再动 `latest`。生成结果不变。
-
-- 用 `@ts` 安装每一个 `@teacss/*` 包，例如 `npm install --save-dev @teacss/vite@ts vite @teacss/preset-standard@ts`。
-  各包之间按精确版本互相依赖，混装 `@ts` 与 `latest` 会装出两份 `@teacss/core`。`^0.10.0` 这类范围不会选到预发布版本，
-  需要写精确版本或 `@ts` 标签。
-- 构建集成、`@teacss/cli`（命令 `teacss-cli`）与两个 language 包重新随 teacss-ts 发布。
-- 适配器同名包、`teacss` 命令与 VS Code 扩展的正式版本和 `latest` 归 teacss-rs（Rust 构建）。
+0.9.4 之后的升级见 [升级到 TS 版本线 0.10.0-ts](upgrading-to-0-10-ts.md)。
