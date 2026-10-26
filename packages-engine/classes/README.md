@@ -4,7 +4,7 @@ Typed class composition and vocabulary-aware conflict resolution.
 
 This package owns the fixed `cn` and `recipe` runtime for Standard, Icons and
 Official's 54 numbered typography names.
-The `teacss` development tool does not re-export these helpers. Classes do not
+No other package re-exports these helpers. Classes do not
 generate CSS or validate utility values; merger plugins and custom conflict
 configuration are not supported.
 

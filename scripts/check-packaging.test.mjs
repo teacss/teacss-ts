@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { measurementRuntimeError, packedDependencyErrors, publicPackageDistError, recipeIdentityFailureError, recipeIdentityResultError, retiredMergeExportErrors, runtimeGraphBudgetErrors, teacssToolBoundaryErrors } from "./check-packaging.mjs";
+import { cliToolBoundaryErrors, measurementRuntimeError, packedDependencyErrors, publicPackageDistError, recipeIdentityFailureError, recipeIdentityResultError, retiredMergeExportErrors, runtimeGraphBudgetErrors } from "./check-packaging.mjs";
 
 describe("packaging policy", () => {
   it("requires the pinned Bun compressor instead of the host Node zlib", () => {
@@ -48,15 +48,10 @@ describe("packaging policy", () => {
     expect(retiredMergeExportErrors({ name: "@teacss/preset-standard", devDependencies: { "@teacss/classes": "workspace:*" } })).toEqual([]);
   });
 
-  it("keeps teacss as a CLI facade without a Classes dependency", () => {
-    expect(teacssToolBoundaryErrors({ name: "@teacss/cli" })).toEqual([]);
-    expect(teacssToolBoundaryErrors({ name: "teacss", dependencies: { "@teacss/cli": "workspace:*" }, bin: { teacss: "./bin/teacss.mjs" }, exports: { "./cli": "./dist/cli.js" } })).toEqual([]);
-    expect(teacssToolBoundaryErrors({ name: "teacss", dependencies: { "@teacss/classes": "workspace:*" } })).toEqual([
-      "teacss: dependencies must not include @teacss/classes",
-      "teacss: dependencies must include @teacss/cli",
-      "teacss: bin.teacss must point to ./bin/teacss.mjs",
-      "teacss: ./cli must export ./dist/cli.js",
-    ]);
+  it("keeps the teacss command on @teacss/cli without a Classes dependency", () => {
+    expect(cliToolBoundaryErrors({ name: "@teacss/core" })).toEqual([]);
+    expect(cliToolBoundaryErrors({ name: "@teacss/cli", bin: { teacss: "./bin/teacss.mjs" } })).toEqual([]);
+    expect(cliToolBoundaryErrors({ name: "@teacss/cli", dependencies: { "@teacss/classes": "workspace:*" } })).toEqual(["@teacss/cli: dependencies must not include @teacss/classes", "@teacss/cli: bin.teacss must point to ./bin/teacss.mjs"]);
   });
 
   it("requires Bun tarballs to replace workspace and catalog protocols exactly", () => {

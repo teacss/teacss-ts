@@ -68,25 +68,26 @@ export function Using() {
 
       <GuideStep n={1} title="Install the package" first>
         <GuideParagraph>
-          Install <code>teacss</code> as a development tool with the adapter and host used by the build. Add <code>@teacss/classes</code> as an application dependency when components use <code>cn</code> or <code>recipe</code>. Each build adapter is owned and imported through its direct <code>@teacss/*</code> package.
+          Install the adapter and host used by the build, plus each preset package the CSS entry names, as development dependencies. Add <code>@teacss/classes</code> as an application dependency when components use <code>cn</code> or <code>recipe</code>. Each build adapter is owned and imported through its direct{" "}
+          <code>@teacss/*</code> package.
         </GuideParagraph>
         <GuideChoiceGrid>
           <GuideChoice
-            title="Development tool and Vite"
+            title="Vite adapter"
             copy={
               <>
-                Includes the CLI and development-facing preset exports. This Vite example installs the independently owned <code>@teacss/vite</code> adapter.
+                This Vite example installs the <code>@teacss/vite</code> adapter and the Standard preset.
               </>
             }
           >
-            <GuideCode language="shell">{`bun add -d teacss @teacss/vite vite`}</GuideCode>
+            <GuideCode language="shell">{`bun add -d @teacss/vite vite @teacss/preset-standard`}</GuideCode>
           </GuideChoice>
           <GuideChoice title="Standalone CSS output" ariaLabel="Standalone CLI" copy="Use this path for a watched CSS file, design-system package, or no-bundler workflow.">
-            <GuideCode language="shell">{`bun add -d teacss\nbun run teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch`}</GuideCode>
+            <GuideCode language="shell">{`bun add -d @teacss/cli @teacss/preset-standard\nbun run teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch`}</GuideCode>
           </GuideChoice>
         </GuideChoiceGrid>
         <GuideNote>
-          For runtime class composition, install <code>@teacss/classes</code> separately and import helpers from that package. The <code>teacss</code> command comes from the <code>teacss</code> package.
+          For runtime class composition, install <code>@teacss/classes</code> separately and import helpers from that package. The <code>teacss</code> command comes from the <code>@teacss/cli</code> package.
         </GuideNote>
       </GuideStep>
 

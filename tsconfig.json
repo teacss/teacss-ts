@@ -44,10 +44,6 @@
       "@teacss/language-server": ["./packages-integrations/language-server/src/index.ts"],
       "@teacss/language-server/server": ["./packages-integrations/language-server/src/server.ts"],
       "@teacss/language-service": ["./packages-integrations/language-service/src/index.ts"],
-      "teacss/core": ["./packages-integrations/teacss/src/core.ts"],
-      "teacss/preset-icons": ["./packages-integrations/teacss/src/preset-icons.ts"],
-      "teacss/preset-official": ["./packages-integrations/teacss/src/preset-official.ts"],
-      "teacss/preset-standard": ["./packages-integrations/teacss/src/preset-standard.ts"],
       "#.storybook/*": ["./.storybook/*"]
     },
     "types": ["bun-types"],

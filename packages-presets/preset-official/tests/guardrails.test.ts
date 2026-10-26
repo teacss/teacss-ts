@@ -438,7 +438,7 @@ describe("commons shortcut ownership", () => {
   });
 
   test("generates all commons shortcuts when Standard supplies no shortcuts", async () => {
-    const { createGenerator } = await import("teacss/core");
+    const { createGenerator } = await import("@teacss/core");
     const generator = await createGenerator({ presets: [{ ...presetStandard(), shortcuts: [] }, shortcutPreset] } as never);
     const generated = await generator.generate([...COMMON_SHORTCUT_NAMES], { preflights: false });
     const css = generated.getLayers() ?? "";
@@ -639,7 +639,7 @@ describe("catalogue correctness", () => {
   });
 
   test("component modifiers use the global double-hyphen convention", async () => {
-    const { createGenerator } = await import("teacss/core");
+    const { createGenerator } = await import("@teacss/core");
     const generator = await createGenerator(libraryConfig as never);
     const modifiers = [
       ...Object.values(COMPONENT_MODIFIER_RENAMES),
@@ -768,7 +768,7 @@ describe("catalogue correctness", () => {
   });
 
   test("every shortcut generates CSS, with no unmatched token in any body", async () => {
-    const { createGenerator } = await import("teacss/core");
+    const { createGenerator } = await import("@teacss/core");
     const generator = await createGenerator(libraryConfig as never);
 
     const warnings: string[] = [];
@@ -1494,7 +1494,7 @@ describe("catalogue correctness", () => {
   });
 
   test("custom collapses associate their trigger, panel and state icon", async () => {
-    const { createGenerator } = await import("teacss/core");
+    const { createGenerator } = await import("@teacss/core");
     const generator = await createGenerator(libraryConfig as never);
     const generated = await generator.generate(new Set(["collapse-icon", "collapse-icon--open@data-open"]), { preflights: false });
     const css = generated.getLayers() ?? "";
@@ -1533,7 +1533,7 @@ describe("catalogue correctness", () => {
   });
 
   test("otp-slot centers native input values", async () => {
-    const { createGenerator } = await import("teacss/core");
+    const { createGenerator } = await import("@teacss/core");
     const generator = await createGenerator(libraryConfig as never);
     const generated = await generator.generate(new Set(["otp-slot"]), { preflights: false });
     const css = generated.getLayers() ?? "";
@@ -1599,7 +1599,7 @@ describe("catalogue correctness", () => {
     // `field-base` ramps its block minimum at sm. Textarea retains its own
     // twenty-unit floor there, while auto block sizing lets rows/field-sizing
     // grow beyond it. A base-only minimum override loses to the media rule.
-    const { createGenerator } = await import("teacss/core");
+    const { createGenerator } = await import("@teacss/core");
     const generator = await createGenerator(libraryConfig as never);
     const generated = await generator.generate(new Set(["textarea"]), { preflights: false });
     const css = generated.getLayers() ?? "";
@@ -1720,7 +1720,7 @@ describe("catalogue correctness", () => {
     // base" is not a rule that can be relied on — `.stat-group--vertical` was
     // emitted first and the base won. This resolves the cascade the way a
     // browser does instead of reasoning about order.
-    const { createGenerator } = await import("teacss/core");
+    const { createGenerator } = await import("@teacss/core");
     const generator = await createGenerator(libraryConfig as never);
 
     const specificity = (selector: string) => {

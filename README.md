@@ -15,10 +15,10 @@ at-rules.
 
 ## Quick start
 
-Install TeaCSS as a development tool with Vite and its adapter:
+Install the Vite adapter with the preset packages the CSS entry below names:
 
 ```sh
-npm install --save-dev teacss vite @teacss/vite
+npm install --save-dev vite @teacss/vite @teacss/preset-standard @teacss/preset-icons @teacss/preset-official
 ```
 
 Create a CSS entry:
@@ -139,9 +139,9 @@ const badge = recipe({
 ```
 
 See [Runtime classes](skills/teacss/references/classes.md) for recipes,
-multi-element components, extension, and conflict boundaries. `teacss` provides
-the CLI and development-facing Core and preset exports; runtime class helpers
-come only from `@teacss/classes`.
+multi-element components, extension, and conflict boundaries. The `teacss`
+command comes from `@teacss/cli`, the engine from `@teacss/core`, and each preset
+from its own package; runtime class helpers come only from `@teacss/classes`.
 
 ## Documentation
 

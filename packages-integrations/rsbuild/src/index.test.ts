@@ -160,14 +160,12 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
       ["official", "@teacss/preset-official"],
     ] as const) {
       const dependencies: string[] = [];
-      const root = await mkdtemp(join(tmpdir(), `teacss-rsbuild-${alias}-facade-`));
-      const facadeDirectory = join(root, "node_modules/teacss");
-      const presetDirectory = join(facadeDirectory, "node_modules", packageName);
+      const root = await mkdtemp(join(tmpdir(), `teacss-rsbuild-${alias}-`));
+      const presetDirectory = join(root, "node_modules", packageName);
       const presetEntry = join(presetDirectory, "index.mjs");
 
       try {
         await mkdir(presetDirectory, { recursive: true });
-        await writeFile(join(facadeDirectory, "package.json"), JSON.stringify({ name: "teacss", exports: { "./package.json": "./package.json" } }));
         await writeFile(join(presetDirectory, "package.json"), JSON.stringify({ name: packageName, type: "module", exports: "./index.mjs" }));
         await writeFile(presetEntry, `export default { name: "nested-${alias}" };\n`);
         const run = harness(pluginTeacss(), (file) => dependencies.push(file));

@@ -2,7 +2,6 @@ import { describe, expect, it } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import languageServerConfig from "../packages-integrations/language-server/tsdown.config.mts";
 import languageServiceConfig from "../packages-integrations/language-service/tsdown.config.mts";
-import teacssConfig from "../packages-integrations/teacss/tsdown.config.mts";
 import vscodeConfigs from "../packages-integrations/vscode/tsdown.config.mts";
 import presetOfficialConfig from "../packages-presets/preset-official/tsdown.config.mts";
 
@@ -13,7 +12,7 @@ const languageServerManifest = JSON.parse(readFileSync(new URL("../packages-inte
 const languageServiceManifest = JSON.parse(readFileSync(new URL("../packages-integrations/language-service/package.json", import.meta.url), "utf8"));
 const rsbuildManifest = JSON.parse(readFileSync(new URL("../packages-integrations/rsbuild/package.json", import.meta.url), "utf8"));
 const storybooksManifest = JSON.parse(readFileSync(new URL("../packages-integrations/storybooks/package.json", import.meta.url), "utf8"));
-const teacssManifest = JSON.parse(readFileSync(new URL("../packages-integrations/teacss/package.json", import.meta.url), "utf8"));
+const cliManifest = JSON.parse(readFileSync(new URL("../packages-integrations/cli/package.json", import.meta.url), "utf8"));
 
 describe("integration build configuration", () => {
   it("names the private Storybook support package storybooks", () => {
@@ -42,12 +41,6 @@ describe("integration build configuration", () => {
     expect(presetOfficialManifest.devDependencies).toEqual({ lightningcss: "catalog:" });
     expect(presetOfficialManifest.files).not.toContain("src/**/*.css");
     expect(rsbuildManifest.devDependencies["@teacss/preset-official"]).toEqual("workspace:*");
-    expect(rootTsconfig.compilerOptions.paths["teacss/preset-official"]).toEqual(["./packages-integrations/teacss/src/preset-official.ts"]);
-    expect(teacssConfig.entry["preset-official"]).toEqual("src/preset-official.ts");
-    expect(teacssConfig.deps?.neverBundle.includes("@teacss/preset-official")).toEqual(true);
-    expect(teacssManifest.dependencies["@teacss/preset-official"]).toEqual("workspace:*");
-    expect(teacssManifest.exports["./preset-official"]).toEqual("./dist/preset-official.js");
-    expect(teacssManifest.exports["./preset-shortcuts"]).toEqual(undefined);
     expect(existsSync("packages-presets/preset-shortcuts")).toEqual(false);
     expect(storybooksManifest.private).toEqual(true);
   });
@@ -70,36 +63,13 @@ describe("integration build configuration", () => {
     expect(rootTsconfig.compilerOptions.paths["@teacss/preset-articles"]).toEqual(undefined);
     expect(rootTsconfig.compilerOptions.paths["teacss/preset-articles"]).toEqual(undefined);
     expect(rsbuildManifest.devDependencies["@teacss/preset-articles"]).toEqual(undefined);
-    expect(teacssConfig.entry["preset-articles"]).toEqual(undefined);
-    expect(teacssConfig.deps?.neverBundle.includes("@teacss/preset-articles")).toEqual(false);
-    expect(teacssManifest.dependencies["@teacss/preset-articles"]).toEqual(undefined);
-    expect(teacssManifest.exports["./preset-articles"]).toEqual(undefined);
   });
 
-  it("builds no teacss root entry and no constants facade", () => {
-    expect(teacssConfig.entry.index).toEqual(undefined);
-    expect(teacssConfig.entry.constants).toEqual(undefined);
-    expect(teacssManifest.exports["."]).toEqual(undefined);
-    expect(teacssManifest.exports["./constants"]).toEqual(undefined);
-    expect(rootTsconfig.compilerOptions.paths["teacss/constants"]).toEqual(undefined);
-  });
-
-  it("does not build or alias adapter facade subpaths from teacss", () => {
-    expect(teacssConfig.entry.astro).toEqual(undefined);
-    expect(teacssConfig.entry.bun).toEqual(undefined);
-    expect(teacssConfig.entry.postcss).toEqual(undefined);
-    expect(teacssConfig.entry.rsbuild).toEqual(undefined);
-    expect(teacssConfig.entry.vite).toEqual(undefined);
-    expect(teacssConfig.deps?.neverBundle.includes("@teacss/astro")).toEqual(false);
-    expect(teacssConfig.deps?.neverBundle.includes("@teacss/bun")).toEqual(false);
-    expect(teacssConfig.deps?.neverBundle.includes("@teacss/postcss")).toEqual(false);
-    expect(teacssConfig.deps?.neverBundle.includes("@teacss/rsbuild")).toEqual(false);
-    expect(teacssConfig.deps?.neverBundle.includes("@teacss/vite")).toEqual(false);
-    expect(rootTsconfig.compilerOptions.paths["teacss/astro"]).toEqual(undefined);
-    expect(rootTsconfig.compilerOptions.paths["teacss/bun"]).toEqual(undefined);
-    expect(rootTsconfig.compilerOptions.paths["teacss/postcss"]).toEqual(undefined);
-    expect(rootTsconfig.compilerOptions.paths["teacss/rsbuild"]).toEqual(undefined);
-    expect(rootTsconfig.compilerOptions.paths["teacss/vite"]).toEqual(undefined);
+  it("leaves the unscoped teacss package to the Rust ecosystem and runs the command from @teacss/cli", () => {
+    expect(existsSync("packages-integrations/teacss")).toEqual(false);
+    expect(Object.keys(rootTsconfig.compilerOptions.paths).filter((path) => path === "teacss" || path.startsWith("teacss/"))).toEqual([]);
+    expect(cliManifest.bin).toEqual({ teacss: "./bin/teacss.mjs" });
+    expect(cliManifest.files).toContain("bin");
   });
 
   it("generates language-server declarations for every public code entry", () => {

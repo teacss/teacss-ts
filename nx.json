@@ -39,8 +39,7 @@
       "@teacss/runtime",
       "@teacss/storybooks",
       "@teacss/vite",
-      "@teacss/vscode",
-      "teacss"
+      "@teacss/vscode"
     ],
     "projectsRelationship": "fixed",
     "version": {

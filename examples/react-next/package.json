@@ -16,11 +16,11 @@
   },
   "devDependencies": {
     "@teacss/postcss": "workspace:*",
+    "@teacss/preset-standard": "workspace:*",
     "@types/node": "^26.6.4",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "postcss": "catalog:",
-    "teacss": "workspace:*",
     "typescript": "^7.0.2"
   }
 }

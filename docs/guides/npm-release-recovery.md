@@ -1,6 +1,6 @@
 # Recovering a Partial npm Release
 
-Use this runbook when only some of the 20 public packages reach npm. Work from
+Use this runbook when only some of the 19 public packages reach npm. Work from
 the exact clean commit recorded by the release command. Published versions are
 immutable: never overwrite, unpublish, or rebuild the same version from
 different contents.
@@ -91,7 +91,6 @@ release_packages=(
   @teacss/rule-helpers
   @teacss/runtime
   @teacss/vite
-  teacss
 )
 published_packages=()
 missing_packages=()
@@ -145,7 +144,7 @@ again; never use `--tolerate-republish`.
 
 ## 5. Validate the release and upload the saved VSIX
 
-Run the inventory again; `missing_packages` must be empty. For all 20
+Run the inventory again; `missing_packages` must be empty. For all 19
 packages, verify the exact version, `dist.integrity`, and `latest` tag:
 
 ```sh
@@ -160,8 +159,8 @@ npm dist-tag add "@teacss/core@0.9.4" latest \
   --registry=https://registry.npmjs.org/
 ```
 
-In a clean directory outside the repository, install `teacss`, one adapter,
-its host tool, and `@teacss/classes`. Build a small consumer and verify generated
+In a clean directory outside the repository, install one adapter, its host
+tool, `@teacss/preset-standard`, and `@teacss/classes`. Build a small consumer and verify generated
 CSS plus one `cn` or `recipe` result.
 
 Check whether the Marketplace version already exists. If missing, upload the

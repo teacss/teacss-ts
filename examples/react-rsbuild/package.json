@@ -16,10 +16,10 @@
   "devDependencies": {
     "@rsbuild/core": "^2.2.3",
     "@rsbuild/plugin-react": "^2.1.0",
+    "@teacss/preset-standard": "workspace:*",
     "@teacss/rsbuild": "workspace:*",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
-    "teacss": "workspace:*",
     "typescript": "^7.0.2"
   }
 }

@@ -71,7 +71,6 @@ describe("release configuration", () => {
       "@teacss/vite@0.9.4",
       "@teacss/vscode@0.9.4",
       "@teacss/workspace@0.9.4",
-      "teacss@0.9.4",
     ]);
   });
 
@@ -79,7 +78,7 @@ describe("release configuration", () => {
     const workspaceSection = readFileSync("bun.lock", "utf8").split('\n  "patchedDependencies":')[0];
     const versions = [...workspaceSection.matchAll(/^\s+"version": "([^"]+)",$/gm)].map((match) => match[1]);
 
-    expect(versions.length).toEqual(22);
+    expect(versions.length).toEqual(21);
     expect([...new Set(versions)]).toEqual(["0.9.4"]);
   });
 
