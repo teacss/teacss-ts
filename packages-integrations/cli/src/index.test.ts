@@ -400,9 +400,7 @@ it("observes declarations created before new native Node CLI reload watchers att
       await waitCss(".gate{width:137px;}");
     } finally { await session.dispose(); }
   `;
-  // The opt-in engine stats line is a diagnostic, not a child failure.
-  const { TEACSS_ENGINE_STATS: _stats, ...env } = process.env;
-  const child = Bun.spawn(["node", "--input-type=module", "--eval", script], { stdout: "pipe", stderr: "pipe", env });
+  const child = Bun.spawn(["node", "--input-type=module", "--eval", script], { stdout: "pipe", stderr: "pipe" });
   try {
     const [status, stderr] = await Promise.all([child.exited, new Response(child.stderr).text(), new Response(child.stdout).text()]);
     expect({ status, stderr }).toEqual({ status: 0, stderr: "" });

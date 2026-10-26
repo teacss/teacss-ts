@@ -7,9 +7,8 @@ that version forward. Removed names have no aliases.
 
 No class was removed or renamed. Upgrade all `@teacss/*` packages together.
 
-- Vite/Bun `pluginTeacss({ engine })` keeps entry discovery since 0.9.4.
-- 0.9.2 made the Rust engine the default; output is unchanged. See
-  [Engine](integrations.md#engine) for fallback and opting out.
+- 0.9.2 to 0.9.4 defaulted to the Rust engine with the same output. The
+  `engine` option is gone; see [Engine](integrations.md#engine).
 - 0.9.1 moved the Vite dev server to PostCSS; builds keep Lightning CSS. See
   [Lightning CSS](integrations.md#authored-easing-and-lightning-css). Builds
   since 0.9.0 drop a duplicate `-webkit-text-decoration:inherit`.

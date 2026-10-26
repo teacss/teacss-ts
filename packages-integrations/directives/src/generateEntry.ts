@@ -42,7 +42,7 @@ export interface GenerateEntryResult {
 export async function generateEntry(entryCss: string, options: GenerateEntryOptions): Promise<GenerateEntryResult> {
   const { base, entryFile, readSources, contents } = options;
   const resolved = await resolveEntryConfig(entryCss, base, entryFile);
-  const generator = await createGenerator(resolved.config, { engine: "auto" });
+  const generator = await createGenerator(resolved.config);
 
   const includes: string[] = [];
   const excludes: string[] = [];

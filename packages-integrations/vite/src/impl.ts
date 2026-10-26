@@ -202,12 +202,6 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
     const engineOnlyConfig = { ...configOrPath };
     delete engineOnlyConfig.lightningcss;
     delete engineOnlyConfig.mode;
-    // `{ engine }` alone picks the engine for the discovered config rather than
-    // replacing it, so it moves to the defaults; an explicit "ts" there still wins.
-    if (Object.keys(engineOnlyConfig).length === 1 && engineOnlyConfig.engine !== undefined) {
-      if (defaults.engine !== "ts") defaults = { ...defaults, engine: engineOnlyConfig.engine };
-      delete engineOnlyConfig.engine;
-    }
     engineConfig = Object.keys(engineOnlyConfig).length ? engineOnlyConfig : undefined;
   }
 

@@ -12,8 +12,6 @@ import { pluginTeacss, watchTeacssBuild } from "./index";
 
 // Bun's CSS bundler merges equal rules, so `.probe` may sit inside a selector list.
 const probeDeclares = (css: string, property: "padding" | "margin") => new RegExp(String.raw`\.probe(?![\w-])[^{}]*\{[^}]*\b${property}\b`).test(css);
-const engineStats = () => ((globalThis as any)[Symbol.for("@teacss/engine/stats")] ??= { rust: 0, ts: 0, fallbacks: Object.create(null) }) as { fallbacks: Record<string, number> };
-const fallbackCount = () => Object.values(engineStats().fallbacks).reduce((sum, count) => sum + count, 0);
 const root = mkdtempSync(join(tmpdir(), "teacss-bun-"));
 const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
 // A component using TeaCSS classes, an entry that pulls in the virtual stylesheet
@@ -1298,7 +1296,6 @@ describe("@teacss/bun watchTeacssBuild", () => {
     writeFileSync(join(watchRoot, "entry.ts"), 'import "virtual:teacss.css";\n');
     writeFileSync(join(defs, "a.css"), '@shortcut probe "p:4"; @safelist "probe";');
     writeFileSync(entry, '@presets "standard"; @source "./defs/**/*.css"; @teacss;');
-    const fallbacksBefore = fallbackCount();
     const session = await watchTeacssBuild({ entrypoints: [join(watchRoot, "entry.ts")], outdir: join(watchRoot, "dist"), root: watchRoot }, { configOrPath: entry, debounce: 10 });
     try {
       expect(session.version).toEqual(1);
@@ -1308,7 +1305,6 @@ describe("@teacss/bun watchTeacssBuild", () => {
       const css = await cssFrom(requireBuildResult(session));
       expect(probeDeclares(css, "margin")).toEqual(true);
       expect(probeDeclares(css, "padding")).toEqual(false);
-      expect(fallbackCount()).toEqual(fallbacksBefore);
     } finally {
       await session.dispose();
       rmSync(watchRoot, { recursive: true, force: true });

@@ -126,7 +126,7 @@ describe("shortcut generation", () => {
   });
 
   it("uses renamed entries from an external expansion list without a config reload", async () => {
-    const g = await createGenerator({}, { engine: "ts" });
+    const g = await createGenerator({});
     const context = g.makeContext("old", ["old", "old", [], new Set()]);
     const entries: typeof g.config.shortcuts = [["old", "paint"]];
     expect((await g.expandConfiguredExpansions("old", context, 5, entries, "shortcut"))?.[0]).toEqual(["paint"]);
@@ -139,7 +139,7 @@ describe("shortcut generation", () => {
   });
 
   it("uses edited prefixes from an external expansion list without a config reload", async () => {
-    const g = await createGenerator({}, { engine: "ts" });
+    const g = await createGenerator({});
     const context = g.makeContext("x-combo", ["x-combo", "x-combo", [], new Set()]);
     const prefixes = ["x-"];
     const entries: typeof g.config.shortcuts = [["combo", "paint", { prefix: prefixes }]];
@@ -153,7 +153,7 @@ describe("shortcut generation", () => {
   });
 
   it("uses a replacement dynamic matcher from an external expansion list", async () => {
-    const g = await createGenerator({}, { engine: "ts" });
+    const g = await createGenerator({});
     const context = g.makeContext("old", ["old", "old", [], new Set()]);
     const entries: typeof g.config.shortcuts = [["old", "paint"]];
     expect((await g.expandConfiguredExpansions("old", context, 5, entries, "shortcut"))?.[0]).toEqual(["paint"]);
@@ -166,7 +166,7 @@ describe("shortcut generation", () => {
   });
 
   it("refreshes direct expansion after a prepared shortcut is renamed in place", async () => {
-    const owner = await createGenerator({}, { engine: "ts" });
+    const owner = await createGenerator({});
     const prepared = await owner.prepareConfig({ shortcuts: [["old", "paint"]] });
     const g = prepared.generator;
     const context = g.makeContext("old", ["old", "old", [], new Set()]);
@@ -192,7 +192,7 @@ describe("shortcut generation", () => {
   });
 
   it("reindexes a prepared shortcut that changes from a static name to a dynamic matcher", async () => {
-    const owner = await createGenerator({}, { engine: "ts" });
+    const owner = await createGenerator({});
     const prepared = await owner.prepareConfig({ shortcuts: [["old", "paint"]] });
     const g = prepared.generator;
     const entries = prepared.config.shortcuts;
@@ -624,7 +624,7 @@ describe("shortcut expansion leaf cap", () => {
     return shortcuts;
   }
   const leaves = async (shortcuts: Record<string, string>) => {
-    const g = await createGenerator({ ...rules, shortcuts }, { engine: "ts" });
+    const g = await createGenerator({ ...rules, shortcuts });
     return (await g.expandShortcut("root", g.makeContext("root", ["root", "root", [], new Set()])))?.[0].length;
   };
 
@@ -636,14 +636,14 @@ describe("shortcut expansion leaf cap", () => {
 
   it("expands exactly 10,000 leaves and generates their CSS", async () => {
     expect(await leaves(tree(10, 4))).toBe(10_000);
-    const g = await createGenerator({ ...rules, shortcuts: tree(10, 4) }, { engine: "ts" });
+    const g = await createGenerator({ ...rules, shortcuts: tree(10, 4) });
     const result = await g.generate(["root"], { preflights: false });
     expect(result.matched.has("root")).toBe(true);
     expect(result.css).toContain("--leaf:9999");
   });
 
   it("indexes the shortcut list once per token, however many members it expands", async () => {
-    const g = await createGenerator({ ...rules, shortcuts: tree(10, 3) }, { engine: "ts" });
+    const g = await createGenerator({ ...rules, shortcuts: tree(10, 3) });
     // A per-member rescan made a token's cost grow with the number of shortcut definitions.
     const indexing = spyOn(g as unknown as { getExpansionIndex: () => unknown }, "getExpansionIndex");
     try {
@@ -657,7 +657,7 @@ describe("shortcut expansion leaf cap", () => {
 
   it("matches nothing and warns once when a token would expand past 10,000 leaves", async () => {
     const shortcuts = { ...tree(10, 4), over: "root leaf:99999" };
-    const g = await createGenerator({ ...rules, shortcuts }, { engine: "ts" });
+    const g = await createGenerator({ ...rules, shortcuts });
     const warning = spyOn(console, "warn").mockImplementation(() => {});
     try {
       const started = performance.now();

@@ -476,13 +476,8 @@ The unscoped `teacss` npm package belongs to the teacss-rs ecosystem, which
 publishes its Rust binary there. This repository does not publish it; the
 `teacss-cli` command comes from `@teacss/cli`.
 
-Release order: teacss-rs publishes `@teacss/engine` first, and only then does
-this repository release. Before a release, pin the exact engine version that
-teacss-rs published for this round in the root catalog and in
-`packages-engine/core/package.json`, hand-edit its `bun.lock` entries with the
-registry integrities, and run `verify` on the default engine path. A release
-without a new engine first confirms with teacss-rs that the pinned engine is
-the one for this round. Never publish TeaCSS ahead of the engine it depends on.
+teacss-ts is a pure TypeScript ecosystem. It depends on no teacss-rs package and
+pins none, so the two repositories release independently.
 
 Authenticate outside the repository:
 

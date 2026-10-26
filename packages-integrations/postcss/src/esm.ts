@@ -251,7 +251,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
         const resolvedSignature = `${await getConfigSignature(resolved.sources)}|${baseline.signature}`;
 
         if (resolvedSignature === expectedSignature) {
-          const generator = await createGenerator(resolved.config, { engine: "auto" });
+          const generator = await createGenerator(resolved.config);
           const current = await probeSourceDeclarations(state);
           const currentSignature = `${await getConfigSignature(resolved.sources)}|${current.signature}`;
           if (currentSignature !== resolvedSignature) {

@@ -316,7 +316,7 @@ async function resolveGeneratorWithSources(options: TeacssGenerateOptions, loadC
   const loader = loadConfig ?? (await import("@teacss/config")).createRecoveryConfigLoader<UserConfig>();
   const resolved = config ? { config, sources: [] } : await loader(cwd, configPath);
   const mergedConfig = additionalSafelist.length ? { ...resolved.config, safelist: [...(resolved.config.safelist ?? []), ...additionalSafelist] } : resolved.config;
-  return { generator: await createGenerator(mergedConfig, { engine: "auto" }), sources: resolved.sources };
+  return { generator: await createGenerator(mergedConfig), sources: resolved.sources };
 }
 
 /** Build the generator for an entry from the current transform input, not a possibly stale file on disk. */
@@ -325,7 +325,7 @@ async function resolveEntryGenerator(entryCss: string, base: string, entryFile?:
   const resolved = await resolveEntryConfig(entryCss, base, entryFile);
   const { config, sources, unknown } = resolved;
   return {
-    generator: await createGenerator(config, { engine: "auto" }),
+    generator: await createGenerator(config),
     sources,
     unknown,
     declarations: sourceDeclarationStateOf(resolved),

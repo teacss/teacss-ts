@@ -1,5 +1,3 @@
-import { createRequire } from "node:module";
-import { consola } from "consola";
 import { version } from "../package.json";
 import { ownArrayValues } from "./array-internal";
 import { addBoundedSetValue, BoundedMap, BoundedSet, MAX_RUNTIME_CACHE_ENTRIES, setBoundedMapValue } from "./bounded-cache";
@@ -9,7 +7,6 @@ import { validateResolvedConfig } from "./config-validation";
 import { LAYER_PREFLIGHTS, LAYER_UTILITIES } from "./constants";
 import { buildDynamicIndex, type DynamicRuleIndex } from "./dynamic-index";
 import { extensionValue } from "./extension-internal";
-import { extractorSplit } from "./extractors";
 import { expandClassGroups } from "./group";
 import { splitClassTokens } from "./literal";
 import { appendOwnArrayValue as appendOwn } from "./literal-internal";
@@ -28,7 +25,6 @@ import type {
   CSSObjectInput,
   CSSValueInput,
   DynamicExpansionMatcher,
-  EngineMode,
   ExpansionInlineValue,
   ExpansionValue,
   ExtendedTokenInfo,
@@ -3715,131 +3711,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 /** Generator instance type; create instances with `await createGenerator()`. */
 export type TeacssGenerator<Theme extends object = object> = TeacssGeneratorInternal<Theme>;
 
-const ENGINE_STATS = Symbol.for("@teacss/engine/stats");
-type EngineStats = { rust: number; ts: number; fallbacks: Record<string, number> };
-function engineStats(): EngineStats {
-  const g = globalThis as { [ENGINE_STATS]?: EngineStats };
-  return (g[ENGINE_STATS] ??= { rust: 0, ts: 0, fallbacks: Object.create(null) });
-}
-
-const VALID_MODES = new Set<EngineMode>(["auto", "rust", "ts"]);
-/**
- * The requested engine: an explicit "ts" from either side wins, because tools that need a
- * TypeScript generator pin it in defaults and users opt out in config; otherwise the user's
- * config beats the host's defaults, and an unset option is "auto", which the engine package's
- * `engineCompat.defaultMode` resolves. Shared with @teacss/runtime, which resolves it again when
- * a reload changes the config.
- * @internal
- */
-export function resolveEngineOption(config: UserConfig<any> | undefined, defaults: UserConfigDefaults<any> | undefined): EngineMode {
-  if (config?.engine === "ts" || defaults?.engine === "ts") return "ts";
-  return config?.engine ?? defaults?.engine ?? "auto";
-}
-/** TEACSS_ENGINE overrides the option, except an explicit "ts". */
-function selectEngineMode(option: EngineMode): EngineMode {
-  const env = process.env.TEACSS_ENGINE;
-  if (env !== undefined && env !== "") {
-    if (VALID_MODES.has(env as EngineMode)) return option === "ts" ? "ts" : (env as EngineMode);
-    warnOnce(`[teacss] engine: ignoring TEACSS_ENGINE="${env}" (expected auto, rust or ts)`);
-  }
-  return option;
-}
-
-/**
- * Whether the installed @teacss/engine defaults "auto" to Rust, read from its package.json so a
- * missing native binding does not hide the answer. Unreadable means unknown, reported as opt-in.
- */
-let installedEngineDefaultsToRust: boolean | undefined;
-function engineDefaultsToRust(): boolean {
-  if (installedEngineDefaultsToRust !== undefined) return installedEngineDefaultsToRust;
-  try {
-    const pkg = createRequire(import.meta.url)("@teacss/engine/package.json") as { engineCompat?: { defaultMode?: string } };
-    // The engine's own rule: no engineCompat.defaultMode means "auto".
-    installedEngineDefaultsToRust = (pkg.engineCompat?.defaultMode ?? "auto") === "auto";
-  } catch {
-    installedEngineDefaultsToRust = false;
-  }
-  return installedEngineDefaultsToRust;
-}
-
-/** Structural view of `@teacss/engine/facade` (v02.9 §2.2); typed locally so typechecking does not need the optional peer. */
-interface FacadeModule {
-  createGenerator(config: object, defaults: object, host: object): Promise<{ ok: true; generator: object } | { ok: false; reason: string; path: string }>;
-  selectEngineRequest(args: { hostCoreVersion: string; option: unknown; env: string | undefined }): { engine: "rust" | "ts"; reason?: string; path?: string; invalidEnv?: string };
-}
-const FACADE_SPECIFIER = "@teacss/engine/facade";
-/** Cached per process, including the failure (no retry on every createGenerator); each call decides how to report it. */
-let facadePromise: Promise<FacadeModule | Error> | undefined;
-function loadFacade(): Promise<FacadeModule | Error> {
-  return (facadePromise ??= import(/* @vite-ignore */ FACADE_SPECIFIER).then(
-    (m) => m as FacadeModule,
-    (error: unknown) => (error instanceof Error ? error : new Error(String(error))),
-  ));
-}
-
-const reported = new Set<string>();
-/** Counts every fallback; "silent" prints only with TEACSS_ENGINE_DEBUG=1 (v02.9 rev 2 §8.1). */
-function reportFallback(reason: string, path: string, level: "info" | "warn" | "silent") {
-  const stats = engineStats();
-  stats.fallbacks[reason] = (stats.fallbacks[reason] ?? 0) + 1;
-  if (level === "silent" && process.env.TEACSS_ENGINE_DEBUG !== "1") return;
-  const key = `${reason}\0${path}`;
-  if (reported.has(key)) return;
-  reported.add(key);
-  consola[level === "warn" ? "warn" : "info"](`[teacss] engine: falling back to the TypeScript engine (${reason} at ${path})`);
-}
-
-if (process.env.TEACSS_ENGINE_STATS === "1") {
-  process.on("exit", () => {
-    const { rust, ts, fallbacks } = engineStats();
-    const entries = Object.entries(fallbacks)
-      .sort((a, b) => b[1] - a[1])
-      .map(([k, v]) => `${k}=${v}`)
-      .join(", ");
-    process.stderr.write(`[teacss] engine stats: rust=${rust} ts=${ts} fallbacks: ${entries}\n`);
-  });
-}
-
-export async function createGenerator<Theme extends object = object>(config?: UserConfig<Theme>, defaults?: UserConfigDefaults<Theme>): Promise<TeacssGenerator<Theme>> {
-  const option = resolveEngineOption(config, defaults);
-  const mode = selectEngineMode(option);
-  // While the installed engine's defaultMode is opt-in, an option-level "auto" resolves to TS
-  // without loading the native binding; only TEACSS_ENGINE=auto asks for Rust then.
-  const optedIn = mode !== "auto" || process.env.TEACSS_ENGINE === "auto" || engineDefaultsToRust();
-  if (mode !== "ts" && optedIn) {
-    const facade = await loadFacade();
-    if (facade instanceof Error) {
-      if (mode === "rust") throw new Error(`[teacss] engine: engine "rust" was requested (config, defaults or TEACSS_ENGINE) but @teacss/engine is not available: ${facade.message}`);
-      // A missing platform binding fails the facade import (v02.9 rev 2 §9).
-      reportFallback("engine-unavailable", "@teacss/engine", "info");
-    } else {
-      const selection = facade.selectEngineRequest({ hostCoreVersion: version, option, env: process.env.TEACSS_ENGINE });
-      const level = mode === "rust" ? "warn" : "info";
-      if (selection.engine === "rust") {
-        // The facade's TypeScript fallback bypasses this hook entirely (teacss-rs v02.9 §3.3).
-        const createTsGenerator = (tsConfig?: UserConfig<Theme>, tsDefaults?: UserConfigDefaults<Theme>) => TeacssGeneratorInternal.create(tsConfig, tsDefaults);
-        const host = { core: { version, createGenerator, createTsGenerator, extractorSplit, isCountableSet, isTokenShaped, toEscapedSelector }, report: reportFallback };
-        const result = await facade.createGenerator(config ?? {}, defaults ?? {}, host);
-        if (result.ok) {
-          engineStats().rust++;
-          return result.generator as unknown as TeacssGenerator<Theme>;
-        }
-        if (mode === "rust" && process.env.TEACSS_ENGINE_STRICT === "1") throw new Error(`[teacss] engine: unsupported configuration for the Rust engine (${result.reason} at ${result.path})`);
-        reportFallback(result.reason, result.path, level);
-      } else if (selection.reason) {
-        reportFallback(selection.reason, selection.path ?? "@teacss/core", level);
-      }
-    }
-  }
-  engineStats().ts++;
-  return await TeacssGeneratorInternal.create(config, defaults);
-}
-
-/** @internal Clears the per-process facade and fallback-report caches between tests. */
-export function __resetEngineHookForTests() {
-  facadePromise = undefined;
-  installedEngineDefaultsToRust = undefined;
-  reported.clear();
+export function createGenerator<Theme extends object = object>(config?: UserConfig<Theme>, defaults?: UserConfigDefaults<Theme>): Promise<TeacssGenerator<Theme>> {
+  return TeacssGeneratorInternal.create(config, defaults);
 }
 
 export const regexScopePlaceholder = /\s\$\$\s+/g;

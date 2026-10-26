@@ -7,7 +7,7 @@ import { presetStandard } from "@teacss/preset-standard";
 import { categories } from "../stories/standard/_vocab/categories.ts";
 
 // Autocomplete reads a TypeScript generator's rule maps synchronously; tooling runs on TS.
-const generatorPromise = createGenerator({ presets: [presetStandard()] }, { engine: "ts" });
+const generatorPromise = createGenerator({ presets: [presetStandard()] });
 // Shared across the enumerate-based tests: building the full suggestion index is
 // the expensive part (~0.5s per fresh instance), so compute it once per run.
 const autocompletePromise = generatorPromise.then((generator) => createAutocomplete(generator));
@@ -18,7 +18,7 @@ const propertyIndex = readFileSync(new URL("../skills/teacss/references/properti
 
 describe("article shortcut autocomplete", () => {
   it("suggests all three public article classes without leaking internal rules", async () => {
-    const generator = await createGenerator({ presets: [presetOfficial()] }, { engine: "ts" });
+    const generator = await createGenerator({ presets: [presetOfficial()] });
     const autocomplete = createAutocomplete(generator);
 
     expect(await autocomplete.suggest("article")).toEqual(["article", "article-hans", "article-hant"]);

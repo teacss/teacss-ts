@@ -45,7 +45,7 @@ describe("!important utility suffix", () => {
 describe("!important on a shortcut reference", () => {
   // The grammar is `body[!](@condition)*`: the outer `!` lands before the member's own conditions.
   const generate = async (shortcuts: Record<string, string>) => {
-    const gen = await createGenerator({ presets: [presetStandard()], shortcuts }, { engine: "ts" });
+    const gen = await createGenerator({ presets: [presetStandard()], shortcuts });
     return (await gen.generate(["a"], { preflights: false, minify: true })).css;
   };
 

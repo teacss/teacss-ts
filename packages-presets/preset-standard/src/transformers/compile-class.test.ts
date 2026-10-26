@@ -6,7 +6,7 @@ import transformerCompileClass, { type CompileClassOptions } from "./compile-cla
 
 // This transformer registers compiled classes by mutating a TypeScript generator's
 // config.shortcuts; the Rust engine runs its own compile-class transform instead.
-const makeGen = () => createGenerator({ presets: [presetStandard()] }, { engine: "ts" });
+const makeGen = () => createGenerator({ presets: [presetStandard()] });
 
 type Shortcut = [string, string, { layer?: string }?];
 

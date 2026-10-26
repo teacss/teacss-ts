@@ -688,7 +688,7 @@ it("checks apply variables only during the initial syntax scan when no apply syn
 
 it("checks apply variables once per rule without direct @apply syntax", async () => {
   // Counts the TS transform's reads; the Rust path reads once and transforms the sheet natively.
-  const generator = await createGenerator<object>({ presets: [presetStandard()] }, { engine: "ts" });
+  const generator = await createGenerator<object>({ presets: [presetStandard()] });
   let applyVariableReads = 0;
   const applyVariable = new Proxy(["--at-apply"], {
     get(target, property, receiver) {
@@ -790,50 +790,4 @@ it("keeps a generated fixed dependency global beside its local apply host", asyn
   const code = new MagicString(".panel{@apply fixture:local fixture:dependency;}");
   await transformDirectives(code, generator, {}, "panel.module.css");
   expect(code.toString()).toEqual(".panel{color:red;}:global(:where(.night,.night *)){--context:initial}");
-});
-
-const ENGINE_INSTANCE = Symbol.for("@teacss/engine/instance");
-
-function fakeRustGenerator(result: { edits: Array<{ start: number; end: number; text: string }> } | null) {
-  const calls: Array<[string, string]> = [];
-  const generator = {
-    [ENGINE_INSTANCE]: {
-      transformStylesheet(id: string, css: string) {
-        calls.push([id, css]);
-        return result;
-      },
-    },
-  } as unknown as import("@teacss/core").TeacssGenerator;
-  return { generator, calls };
-}
-
-it("delegates to engine.transformStylesheet on a Rust-backed generator and replays edits", async () => {
-  const css = ".a{@apply p:4;}";
-  const { generator, calls } = fakeRustGenerator({
-    edits: [
-      { start: 3, end: 14, text: "padding:1rem;" },
-      { start: 15, end: 15, text: "\n.x{}" },
-    ],
-  });
-  const code = new MagicString(css);
-  await transformDirectives(code, generator, {}, "a.css");
-  expect(calls).toEqual([["a.css", css]]);
-  expect(code.toString()).toBe(".a{padding:1rem;}\n.x{}");
-});
-
-it("passes an empty id when no filename is given and leaves the source alone on null", async () => {
-  const { generator, calls } = fakeRustGenerator(null);
-  const code = new MagicString(".a{color:red}");
-  await transformDirectives(code, generator, {});
-  expect(calls).toEqual([["", ".a{color:red}"]]);
-  expect(code.toString()).toBe(".a{color:red}");
-});
-
-it("keeps the TypeScript path for non-default options and nested re-entries", async () => {
-  const { generator, calls } = fakeRustGenerator({ edits: [] });
-  for (const options of [{ applyVariable: false as const }, { applyVariable: "--my-apply" }, { applyVariable: ["--at-apply", "--x"] }, { throwOnMissing: false }]) {
-    await expect(transformDirectives(new MagicString(".a{color:red}"), generator, options, "a.css")).resolves.toBeUndefined();
-  }
-  await expect(transformDirectives(new MagicString(".a{color:red}"), generator, {}, "a.css", ".a{color:red}", 0)).resolves.toBeUndefined();
-  expect(calls).toEqual([]);
 });
