@@ -1,9 +1,0 @@
-# `grid-row-span`
-
-Controls grid row span, one part of CSS Grid track sizing or item placement.
-
-## Accepted forms
-
-| Form | Accepted values | Examples |
-| --- | --- | --- |
-| `grid-row-span:` | numbers such as `1`, `2`, `3` | `grid-row-span:1`, `grid-row-span:2`, `grid-row-span:3` |

@@ -14,7 +14,6 @@ export const TEST_GATE_COMMANDS = [
   { name: "check-tests", command: ["node", "scripts/check-tests.mjs"] },
   { name: "gen-vocab --check", command: ["bun", "run", "scripts/gen-vocab.mjs", "--check"] },
   { name: "gen-syntax --check", command: ["bun", "run", "scripts/gen-syntax.mjs", "--check"] },
-  { name: "gen-skill --check", command: ["bun", "run", "scripts/gen-teacss-skill-references.mjs", "--check"] },
   { name: "check-demo-classes", command: ["bun", "run", "scripts/check-demo-classes.mjs"] },
   { name: "bun test", command: ["bun", "test", "--parallel", "--only-failures"], stream: true, forwardArguments: true },
 ];

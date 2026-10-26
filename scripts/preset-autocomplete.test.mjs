@@ -13,8 +13,6 @@ const generatorPromise = createGenerator({ presets: [presetStandard()] });
 const autocompletePromise = generatorPromise.then((generator) => createAutocomplete(generator));
 const enumeratedTokensPromise = autocompletePromise.then(async (autocomplete) => [...(await autocomplete.enumerate())]);
 const standardPresetReadme = readFileSync(new URL("../packages-presets/preset-standard/README.md", import.meta.url), "utf8");
-const standardReference = readFileSync(new URL("../skills/teacss/references/standard.md", import.meta.url), "utf8");
-const propertyIndex = readFileSync(new URL("../skills/teacss/references/properties/index.md", import.meta.url), "utf8");
 
 describe("article shortcut autocomplete", () => {
   it("suggests all three public article classes without leaking internal rules", async () => {
@@ -89,25 +87,7 @@ describe("preset-standard autocomplete", () => {
     for (const token of ["divide-x-width:1", "divide-y-width:1", "mask-g-conic:on", "mask-g-linear:on", "mask-g-radial:on", "space-inline-reverse:on", "space-block-reverse:on", "space-x-reverse:on", "space-y-reverse:on"]) {
       expect(tokens).toContain(token);
       expect(standardPresetReadme).toContain(token);
-      expect(standardReference).toContain(token);
     }
-  });
-
-  it("documents every emitted completion prefix in the property reference", async () => {
-    const generator = await generatorPromise;
-    const documentedPrefixes = new Set([...propertyIndex.matchAll(/`([^`\s]+):`/g)].map((match) => match[1]));
-    const missingPrefixes = new Set();
-
-    for (const token of await enumeratedTokensPromise) {
-      const separator = token.indexOf(":");
-      if (separator < 1) continue;
-      const prefix = token.slice(0, separator);
-      if (documentedPrefixes.has(prefix) || missingPrefixes.has(prefix)) continue;
-      const { css } = await generator.generate(token, { preflights: false });
-      if (css) missingPrefixes.add(prefix);
-    }
-
-    expect([...missingPrefixes].sort()).toEqual([]);
   });
 
   it("keeps every published value prefix discoverable through autocomplete", async () => {

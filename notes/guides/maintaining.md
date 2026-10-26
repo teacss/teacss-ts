@@ -4,53 +4,12 @@ Operational guidance that does not belong in `AGENTS.md`.
 
 ## Documentation
 
-- Put durable decisions in `notes/memory/`, approved future contracts in
-  `notes/specs/`, and procedures in `notes/guides/`.
-- Put reusable implementation findings in `notes/knowledge/`; distinguish
-  observed behavior from proposed rules. Keep completed migration narratives
-  in Git history.
-- `notes/proposals/v00-teacss.md` is the only current-state design record.
-  Update it when behavior ships; rely on Git for its history.
-- Use lowercase ASCII kebab-case filenames. Each documentation folder has an
-  `index.md`; update it when files move.
-- Keep relative links valid from the source file's directory.
-- Treat `skills/` as a self-contained external guide. It must not depend on
-  repository source, Storybook, maintenance commands, or files outside that
-  tree.
-
-### TeaCSS Skill writing
-
-`skills/teacss` is shared with the downstream plugin repository
-`github.com/teacss/skills`, which syncs it by diff. Since 2026-10-14 both
-repositories start from the downstream text at `8870d47`. Keep the diffs small:
-
-- Write for a model that reads the Skill cold, in the middle of a task. Use whole
-  sentences with one idea each. Do not write slash lists such as
-  `tokens/scanning/groups` or fragment chains.
-- Say what each rule applies to: the element, the condition, the breakpoint.
-  Give numbers with units and the width where they hold, such as `32px from sm`.
-  Put "only" and "never" next to the word they limit.
-- Put the common case first and exceptions after it. Leave out implementation
-  detail such as watchers, timers or selector assembly, unless the reader must act on it.
-- Every example class must match a rule in the shipped engine. An example of a
-  wrong spelling is allowed when its sentence says it is wrong.
-- Keep file names and heading anchors stable; the references link to each other
-  by anchor. Add a section instead of moving one, and rename only together with
-  every link.
-- Keep `SKILL.md` an entry point of about 1,100 words; details belong in
-  `references/`.
-- Write contracts as tables and examples as `html` or `ts` blocks with complete
-  static tokens.
-- When behavior changes, update the reference section that owns the subject and
-  the upgrade guide in the same commit, and name both in the commit message.
-- Every release, prerelease included, carries its user-visible changes into the
-  Skill in the release-prep PR: the `From <previous>` section of
-  `references/upgrading.md`, the reference section that owns each change, and the
-  version sentence in `SKILL.md`. A change recorded only in
-  `notes/guides/upgrading-to-*.md` is not done; the downstream repository syncs
-  `skills/teacss` alone.
-- Do not use internal project names such as Yiplex or Astrosim. A migration
-  written for one product names that product in its heading.
+TeaCSS's design records (the v0 contract, proposals, specs, knowledge, plans),
+the upgrade guides and the published TeaCSS Skill moved to
+[teacss-rs](https://github.com/teacss/teacss-rs) on 2026-10-27 (its spec v11.1),
+together with the Skill writing standard. This repository keeps only its own
+maintenance guides in `notes/guides/` and the Storybook documentation site.
+Use lowercase ASCII kebab-case filenames and keep relative links valid.
 
 ## Verification
 
@@ -94,7 +53,7 @@ The regression fixture also records single-stop `linear()` support, native CSS
 assignment and generated declarations, and sampled Web Animations output. Draft
 support may advance without failing the gate, but accepted values must produce
 the specified constant output. Two-stop controls and malformed values remain
-mandatory assertions; see the [easing investigation](../knowledge/linear-easing-single-stop.md).
+mandatory assertions; see the [easing investigation](https://github.com/teacss/teacss-rs/blob/master/notes/knowledge/linear-easing-single-stop.md).
 It also covers `steps()` boundaries, all positions, Bézier overshoot, escapes,
 comments and substitutions. Calculated Bézier x regression cases compare generated
 output with independent, spec-equivalent literal curves and sample both timing
@@ -102,7 +61,7 @@ properties in every output mode; helper tests also check repeated optimizer pass
 The original native support probes remain separate. Calculated range/type support gaps are observations;
 the known Firefox count-clamping failures are logged and saved explicitly as
 `knownDiscrepancies`, with actual and expected samples. See the
-[steps/Bézier audit](../knowledge/steps-and-cubic-bezier-easing.md).
+[steps/Bézier audit](https://github.com/teacss/teacss-rs/blob/master/notes/knowledge/steps-and-cubic-bezier-easing.md).
 
 The authored integration gate, `check-authored-easing-browser.mjs`, builds real
 Vite and Rsbuild fixtures without Standard and samples their easing output in
@@ -110,7 +69,7 @@ all three engines. Its report is
 `.cache/browser-checks/authored-easing-report.json`. Native Vite Lightning CSS
 imports are mandatory regressions with and without minification. Every
 integration path must preserve x clamping, y overshoot and invalid literal
-controls. See the [authored-CSS audit](../knowledge/steps-and-cubic-bezier-easing.md#authored-css-exposure).
+controls. See the [authored-CSS audit](https://github.com/teacss/teacss-rs/blob/master/notes/knowledge/steps-and-cubic-bezier-easing.md#authored-css-exposure).
 
 The same command also runs `check-official-browser.mjs`, reusing
 `fragments-browser.ts`, `popover-browser.ts`, `tabs-browser.ts`,
@@ -404,16 +363,13 @@ Chinese glyph/measure/refinement order, ruby, vertical code and RTL quotations.
 
 ### Standard documentation contract
 
-Standard vocabulary, completion, Storybook, and the published property
-references describe one executable contract:
+Standard vocabulary, completion and Storybook describe one executable contract:
 
 - `bun run gen:vocab --check` rejects documented tokens that emit no CSS.
 - `scripts/preset-autocomplete.test.mjs` checks that published prefixes
   produce valid completion results.
-- `scripts/teacss-skill-references.test.mjs` checks every documented property
-  example against the Standard generator.
-- `bun run gen:skill` refreshes the generated flat property index;
-  `bun run check:generated` rejects stale output.
+- The published property references and their examples are checked in
+  teacss-rs against the Rust engine (`scripts/check-skills.mjs`).
 
 When a rule gains an accepted form, update its authored vocabulary and
 autocomplete metadata in the same change.
@@ -475,7 +431,7 @@ teacss-rs owns the integration names without the `-ts` suffix (`@teacss/vite`,
 `astro`, `rsbuild`, `bun`, `postcss`, `inspector`), the unscoped `teacss`
 package and the `yiqilaitech.teacss` VS Code extension. A TypeScript package
 whose name collides with a teacss-rs package takes the `-ts` suffix. See the
-[0.10 upgrade guide](upgrading-to-0-10.md) for what users change.
+[0.10 upgrade guide](https://github.com/teacss/teacss-rs/blob/master/notes/guides/upgrading-to-0-10.md) for what users change.
 
 teacss-ts is a pure TypeScript ecosystem. It depends on no teacss-rs package and
 pins none, so the two repositories release independently.
@@ -605,5 +561,5 @@ plain TypeScript helpers and excluding teaching-only reference fragments.
 `AGENTS.md` is the single source. Keep `CLAUDE.md` and other tool entry
 files as thin pointers.
 
-The 0.6.2 [implementation record](../knowledge/v0.6.2-implementation.md) records
+The 0.6.2 [implementation record](https://github.com/teacss/teacss-rs/blob/master/notes/knowledge/v0.6.2-implementation.md) records
 the new root-theme, responsive scaling, shadow and CSS-output acceptance results.

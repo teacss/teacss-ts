@@ -5,8 +5,8 @@ TeaCSS is a Bun workspace. `CLAUDE.md` points here.
 ## Read by task
 
 - Start with [README.md](README.md) and relevant code and tests. Use the
-  [current contract](notes/proposals/v00-teacss.md) for behavior, the
-  [TeaCSS Skill](skills/teacss/SKILL.md) for usage, package READMEs for APIs,
+  [current contract](https://github.com/teacss/teacss-rs/blob/master/notes/proposals/v12-teacss.md) for behavior, the
+  [TeaCSS Skill](https://github.com/teacss/teacss-rs/blob/master/skills/teacss/SKILL.md) for usage, package READMEs for APIs,
   and the [maintaining guide](notes/guides/maintaining.md) for procedures.
 
 ## Change rules
@@ -27,16 +27,16 @@ TeaCSS is a Bun workspace. `CLAUDE.md` points here.
 - Keep changes local to their package and the pipeline in the current contract.
   Do not invent public names or silently change syntax, CSS output, exports,
   CLI flags, configuration, dependencies, or release defaults.
-- The approved [0.6.1 naming migration](notes/proposals/v0.6.1-standard-logical-axes.md)
+- The approved [0.6.1 naming migration](https://github.com/teacss/teacss-rs/blob/master/notes/proposals/v13-standard-logical-axes.md)
   replaces old names outright: no legacy aliases, deprecation window, fallback
   branches, or old-name normalization. Migrate all affected TeaCSS and Astrosim
   call sites, internal names, generated data, tests, docs, and Skills together.
   Old spellings belong only in concise migration mappings and rejection tests;
   do not declare completion before both repositories are migrated and verified.
-- The current contract records only shipped behavior; put approved future
-  behavior in `notes/specs/`. Keep published `skills/` self-contained.
-- Write `skills/teacss` to the
-  [Skill writing standard](notes/guides/maintaining.md#teacss-skill-writing).
+- TeaCSS's design records, specs, upgrade guides and the published TeaCSS Skill
+  live in [teacss-rs](https://github.com/teacss/teacss-rs) since 2026-10-27
+  (its spec v11.1). This repository is the TypeScript version kept for quick
+  verification; record approved behavior there, not here.
 - Remove deprecated APIs and their compatibility paths; migrate callers and
   document replacements in the published Skill's upgrade guide.
 - Use `bun:test`; write direct `assertRule` or `assertMatched`
