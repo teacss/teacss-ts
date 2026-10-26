@@ -25,7 +25,6 @@
     "@teacss/config": "workspace:*",
     "@teacss/core": "workspace:*",
     "@teacss/directives": "workspace:*",
-    "@teacss/engine": "catalog:",
     "@teacss/runtime": "workspace:*",
     "tinyglobby": "catalog:"
   },

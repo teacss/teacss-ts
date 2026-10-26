@@ -11,8 +11,6 @@ import * as host from "./watcher";
 
 // Bun's CSS bundler merges equal rules, so `.probe` may sit inside a selector list.
 const probeDeclares = (css: string, property: "padding" | "margin") => new RegExp(String.raw`\.probe(?![\w-])[^{}]*\{[^}]*\b${property}\b`).test(css);
-const engineStats = () => ((globalThis as any)[Symbol.for("@teacss/engine/stats")] ??= { rust: 0, ts: 0, fallbacks: Object.create(null) }) as { fallbacks: Record<string, number> };
-const fallbackCount = () => Object.values(engineStats().fallbacks).reduce((sum, count) => sum + count, 0);
 
 it("replays declaration changes made while the host watcher is still loading", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-startup-"));
@@ -130,7 +128,6 @@ it("rebuilds a Standard-only declaration change in watch mode", async () => {
   writeFileSync(join(defs, "a.css"), '@shortcut probe "p:4"; @safelist "probe";');
   writeFileSync(join(root, "page.html"), "<div></div>");
   writeFileSync(join(root, "index.css"), '@presets "standard"; @source "./defs/**/*.css"; @teacss;');
-  const fallbacksBefore = fallbackCount();
   const session = await build({ cwd: root, patterns: ["page.html"], outFile: output, preflights: false, watch: true });
   const readOutput = () => {
     try {
@@ -146,7 +143,6 @@ it("rebuilds a Standard-only declaration change in watch mode", async () => {
     for (let poll = 0; poll < 100 && !probeDeclares(readOutput(), "margin"); poll++) await Bun.sleep(20);
     expect(probeDeclares(readOutput(), "margin")).toBe(true);
     expect(probeDeclares(readOutput(), "padding")).toBe(false);
-    expect(fallbackCount()).toEqual(fallbacksBefore);
   } finally {
     await session.dispose();
     rmSync(root, { recursive: true, force: true });

@@ -18,7 +18,8 @@
 - [Vite 构建里样式表的压缩与预处理开销](vite-build-css-minify.md)：lightningcss 压缩只要约 22 ms、`targets` 不是原因，
   耗时在压缩前的 `preprocessCSS`（约 0.4 s），以及去掉这次预处理的两条路。
 - [Rust 引擎下集成层的耗时分布](rust-engine-integration-costs.md)：facade 的 `extendedInfo` 占 78 ms 里的 68 ms（交给 teacss-rs），
-  每实例约 80 ms 的冷编译，T1–T3 三处修复的实测，排除的方向，以及两个测量陷阱。
+  每实例约 80 ms 的冷编译，T1–T3 三处修复的实测，排除的方向，以及两个测量陷阱。2026-10-26 起 teacss-ts 是纯 TypeScript 生态，
+  这一条与 PostCSS 耗时里关于 Rust 引擎的部分只作历史记录。
 - [PostCSS 插件比 Vite 插件慢在哪里](postcss-plugin-cost.md)：逐文件完整 `generate` 多花约 176 ms（rs），
   `materializeFonts` 逐条声明扫描约 27 ms，按实测收益排序的候选修复与排除的方向。
 

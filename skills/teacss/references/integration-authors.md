@@ -135,8 +135,7 @@ ignore patterns. `readSourceFile()` returns empty for files deleted during a
 watch cycle and rethrows other errors.
 
 `generateSources(generator, files, sources?, options?)` extracts files, unions
-tokens, and generates once. Omit `sources` and the runtime reads the files (one
-native call under the Rust engine); when supplied, keep `files[index]` aligned
+tokens, and generates once. Omit `sources` and the runtime reads the files; when supplied, keep `files[index]` aligned
 with `sources[index]`. It re-extracts after config/extractor changes to avoid
 stale warnings.
 

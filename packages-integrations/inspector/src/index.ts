@@ -55,8 +55,6 @@ function stripSkippedCode(code: string) {
 }
 
 async function configSummary(generator: TeacssGenerator): Promise<ConfigSummary> {
-  // A Rust facade generator serves `config.rules` only after loading the TypeScript engine.
-  await (generator as unknown as { [key: symbol]: (() => Promise<unknown>) | undefined })[Symbol.for("@teacss/engine/materialize")]?.();
   const config = generator.config as unknown as {
     presets: { name?: string }[];
     layers: Record<string, number>;

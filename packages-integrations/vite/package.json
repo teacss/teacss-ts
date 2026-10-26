@@ -27,7 +27,6 @@
     "@teacss/config": "workspace:*",
     "@teacss/core": "workspace:*",
     "@teacss/directives": "workspace:*",
-    "@teacss/engine": "catalog:",
     "@teacss/runtime": "workspace:*",
     "lightningcss": "catalog:",
     "magic-string": "catalog:"

@@ -591,11 +591,6 @@ it("preserves extraction failures when the configuration is unchanged", async ()
   await expect(generateSources(generator, ["entry.html"], ["source"])).rejects.toEqual(error);
 });
 
-const ENGINE_INSTANCE = Symbol.for("@teacss/engine/instance");
-type NativeFiles = {
-  extractFiles(paths: string[]): Array<{ path: string; tokens: string[]; error: string | null }>;
-  extractFilesUnion(paths: string[]): { tokens: string[]; failed: Array<{ path: string; error: string }> };
-};
 const toneRules = (): UserConfig => ({
   rules: [
     ["tone:red", { color: "red" }],
@@ -612,72 +607,7 @@ async function sourceFixture(files: Record<string, string>) {
   return { root, path: (name: string) => join(root, name) };
 }
 
-it("extracts path-only sources in one native union call when the Rust engine owns the default extractor", async () => {
-  const generator = await createGenerator(toneRules());
-  const calls: string[][] = [];
-  const native: NativeFiles = {
-    extractFiles: () => {
-      throw new Error("per-file extraction must not run");
-    },
-    extractFilesUnion: (paths) => {
-      calls.push(paths);
-      return { tokens: ["tone:green", "tone:red"], failed: [] };
-    },
-  };
-  Object.assign(generator, { [ENGINE_INSTANCE]: native });
-
-  const result = await generateSources(generator, ["/virtual/a.html", "/virtual/b.html"], undefined, { minify: true, preflights: false });
-
-  expect(result.css).toEqual(".tone\\:red{color:red;}.tone\\:green{color:green;}");
-  expect(calls).toEqual([["/virtual/a.html", "/virtual/b.html"]]);
-});
-
-it("falls back to per-file extraction when the union reports a failed file", async () => {
-  const { path } = await sourceFixture({ "page.html": '<div class="tone:green"></div>' });
-  const generator = await createGenerator(toneRules());
-  const native: NativeFiles = {
-    extractFiles: (paths) => paths.map((file) => ({ path: file, tokens: [], error: "E_IO" })),
-    extractFilesUnion: (paths) => ({ tokens: ["tone:red"], failed: paths.slice(1).map((file) => ({ path: file, error: "E_IO" })) }),
-  };
-  Object.assign(generator, { [ENGINE_INSTANCE]: native });
-
-  const result = await generateSources(generator, [path("missing.html"), path("page.html")], undefined, { minify: true, preflights: false });
-
-  expect(result.css).toEqual(".tone\\:green{color:green;}");
-});
-
-it("reads a file the engine could not read with readSourceFile's rules", async () => {
-  const { path } = await sourceFixture({ "page.html": '<div class="tone:green"></div>' });
-  const generator = await createGenerator(toneRules());
-  const native: NativeFiles = {
-    extractFiles: (paths) => paths.map((file) => ({ path: file, tokens: [], error: "E_IO" })),
-    extractFilesUnion: (paths) => ({ tokens: [], failed: paths.map((file) => ({ path: file, error: "E_IO" })) }),
-  };
-  Object.assign(generator, { [ENGINE_INSTANCE]: native });
-
-  const readable = await generateSources(generator, [path("page.html"), path("missing.html")], undefined, { minify: true, preflights: false });
-  expect(readable.css).toEqual(".tone\\:green{color:green;}");
-  await expect(generateSources(generator, [path("")], undefined, { minify: true, preflights: false })).rejects.toThrow();
-});
-
-it("keeps the JavaScript extractor for path-only sources when the default extractor was replaced", async () => {
-  const generator = await createGenerator({ ...toneRules(), extractorDefault: { name: "custom", extract: () => ["tone:green"] } });
-  const native: NativeFiles = {
-    extractFiles: () => {
-      throw new Error("native extraction must not run");
-    },
-    extractFilesUnion: () => {
-      throw new Error("native extraction must not run");
-    },
-  };
-  Object.assign(generator, { [ENGINE_INSTANCE]: native });
-
-  const result = await generateSources(generator, ["/virtual/missing.html"], undefined, { minify: true, preflights: false });
-
-  expect(result.css).toEqual(".tone\\:green{color:green;}");
-});
-
-it("reads path-only sources from the filesystem under the TypeScript engine", async () => {
+it("reads path-only sources from the filesystem", async () => {
   const { path } = await sourceFixture({ "page.html": '<div class="tone:red"></div>' });
   const generator = await createGenerator(toneRules());
 

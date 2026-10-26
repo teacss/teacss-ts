@@ -21,17 +21,6 @@
     "build": "bunx rimraf dist && bunx tsdown --config tsdown.config.mts",
     "dev": "tsdown --watch"
   },
-  "dependencies": {
-    "consola": "catalog:"
-  },
-  "peerDependencies": {
-    "@teacss/engine": "0.9.4"
-  },
-  "peerDependenciesMeta": {
-    "@teacss/engine": {
-      "optional": true
-    }
-  },
   "publishConfig": {
     "access": "public"
   }

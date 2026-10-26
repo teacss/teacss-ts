@@ -28,9 +28,7 @@ it("formats CSS from the built package under Node", () => {
       process.exitCode = 1;
     }
   `;
-  // The opt-in engine stats line is a diagnostic, not a child failure.
-  const { TEACSS_ENGINE_STATS: _stats, ...env } = process.env;
-  const result = spawnSync("node", ["--input-type=module", "--eval", script], { encoding: "utf8", env });
+  const result = spawnSync("node", ["--input-type=module", "--eval", script], { encoding: "utf8" });
 
   expect({ status: result.status, stdout: result.stdout, stderr: result.stderr }).toEqual({
     status: 0,

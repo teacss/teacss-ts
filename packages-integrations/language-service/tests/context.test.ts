@@ -492,28 +492,3 @@ it("warns once when Yarn PnP setup fails across context reloads", async () => {
 
   expect(warnings).toEqual([`⚠️ Failed to setup Yarn PnP from ${path.join(tempDir, ".pnp.cjs")}: pnp setup failed`]);
 });
-
-it("keeps the language service on the TypeScript engine without TEACSS_ENGINE", async () => {
-  const previous = process.env.TEACSS_ENGINE;
-  delete process.env.TEACSS_ENGINE;
-  const stats = ((globalThis as any)[Symbol.for("@teacss/engine/stats")] ??= { rust: 0, ts: 0, fallbacks: Object.create(null) }) as { rust: number; ts: number };
-  const before = { rust: stats.rust, ts: stats.ts };
-  try {
-    const workspaceRoot = await createTempWorkspace();
-    const sourceFile = path.join(workspaceRoot, "App.tsx");
-    const sourceCode = await writeSourceFile(sourceFile);
-    await mkdir(path.join(workspaceRoot, "src"), { recursive: true });
-    await writeFile(path.join(workspaceRoot, "src", "index.css"), "@teacss;\n");
-
-    const manager = new ContextManager(workspaceRoot, logger);
-    await manager.ready;
-    const context = await manager.resolveClosestContext(sourceCode, sourceFile);
-
-    expect(context?.root).toEqual(workspaceRoot);
-    expect(stats.rust).toEqual(before.rust);
-    expect(stats.ts).toBeGreaterThan(before.ts);
-  } finally {
-    if (previous === undefined) delete process.env.TEACSS_ENGINE;
-    else process.env.TEACSS_ENGINE = previous;
-  }
-});

@@ -29,7 +29,6 @@
     "@teacss/config": "workspace:*",
     "@teacss/core": "workspace:*",
     "@teacss/directives": "workspace:*",
-    "@teacss/engine": "catalog:",
     "@teacss/preset-standard": "workspace:*",
     "@teacss/runtime": "workspace:*",
     "cac": "catalog:",

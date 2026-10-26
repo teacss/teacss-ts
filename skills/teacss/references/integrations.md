@@ -16,18 +16,10 @@ All use the same [CSS entry](setup.md#css-entry).
 
 ## Engine
 
-Since 0.9.2 generation runs on the Rust engine from `@teacss/engine`, which the
-adapters install, and emits the same CSS as the TypeScript engine. A
-platform without a native package, or a configuration only TypeScript can run
-(a custom JavaScript rule, a `configResolved` hook), falls back to TypeScript
-and prints `[teacss] engine: falling back to the TypeScript engine (<reason> at
-<location>)` once. The fallback is not an error.
-
-Set `engine` to `"ts"`, `"rust"` (requires the native engine) or `"auto"` (the
-default), for example `pluginTeacss({ engine: "ts" })`. An explicit `"ts"` in
-the configuration or plugin defaults always wins; otherwise the configuration
-beats an integration's default. `TEACSS_ENGINE=ts|rust|auto` overrides
-everything except an explicit `"ts"`.
+These packages run only the TypeScript engine; there is no `engine` option and
+no `TEACSS_ENGINE`. The Rust engine ships separately from teacss-rs: from
+0.10.0, `@teacss/vite`, `astro`, `rsbuild`, `bun`, `postcss`, `inspector` and
+the `teacss` command are thin shells over it under those names.
 
 ## Authored easing and Lightning CSS
 
