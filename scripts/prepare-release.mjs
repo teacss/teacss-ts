@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPOSITORY_ROOT = resolve(fileURLToPath(import.meta.url), "../..");
-const PUBLISH_BINS = [resolve(REPOSITORY_ROOT, "packages-integrations/language-server/bin/teacss-language-server.js"), resolve(REPOSITORY_ROOT, "packages-integrations/cli/bin/teacss.mjs")];
+const PUBLISH_BINS = [resolve(REPOSITORY_ROOT, "packages-integrations/language-server/bin/teacss-language-server.js"), resolve(REPOSITORY_ROOT, "packages-integrations/cli/bin/teacss-cli.mjs")];
 
 export function normalizePublishBins(files = PUBLISH_BINS) {
   for (const file of files) chmodSync(file, 0o755);

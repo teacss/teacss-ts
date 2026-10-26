@@ -29,7 +29,7 @@ complete source tokens, safelist them, or pass them directly to Core.
 | `@teacss/classes` | Fixed Standard + Icons conflict rules and the numbered Official typography group, `cn`, `recipe`, `omitAttributes` and their types. |
 | Adapters and `@teacss/directives` | Host build lifecycle and CSS directives. |
 | Autocomplete, inspector and language tooling | Completion, diagnostics and editor integration. |
-| `@teacss/cli` | The `teacss` command and the programmatic `build`, `checkProject` and `initializeConfig` API. |
+| `@teacss/cli` | The `teacss-cli` command and the programmatic `build`, `checkProject` and `initializeConfig` API. |
 
 Presets and adapters are explicit, and Official does not enable Standard.
 Install the scoped adapter, its host and every preset package the CSS entry
@@ -541,7 +541,7 @@ These relation markers do not select colors or the global scheme.
 ### `cn`
 
 Import `cn`, `recipe`, `omitAttributes`, and their types directly from
-`@teacss/classes`. `teacss` does not re-export them. The runtime has fixed
+`@teacss/classes`. No other package re-exports them. The runtime has fixed
 Standard + Icons semantics and one keyword group for Official's 54 numbered
 typography names; no external merger, conflict tables or injected recipe merger
 are supported. It composes strings without generating CSS or validating values.

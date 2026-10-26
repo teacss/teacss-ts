@@ -76,7 +76,7 @@ async function resolveOptions(options: CliOptions, userConfig: ResolvedConfig, c
   entries.push(...configEntries);
 
   if (!entries.length) {
-    throw new PrettyError(`No glob patterns provided. Pass them directly, e.g. ${cyan("teacss <path/to/**/*>")}.`);
+    throw new PrettyError(`No glob patterns provided. Pass them directly, e.g. ${cyan("teacss-cli <path/to/**/*>")}.`);
   }
 
   return {

@@ -172,7 +172,7 @@ The default and named `pluginTeacss` exports are identical.
 
 ## CLI
 
-`@teacss/cli` provides the `teacss` command and the programmatic `build` API:
+`@teacss/cli` provides the `teacss-cli` command and the programmatic `build` API:
 
 ```ts
 import { build } from "@teacss/cli";
@@ -181,7 +181,7 @@ import { build } from "@teacss/cli";
 Run it with the package manager's local-binary command:
 
 ```sh
-npx teacss "src/**/*.{js,jsx,ts,tsx,html}" -o tea.css --watch
+npx teacss-cli "src/**/*.{js,jsx,ts,tsx,html}" -o tea.css --watch
 ```
 
 Import, link, or otherwise include the generated `tea.css` in the application.

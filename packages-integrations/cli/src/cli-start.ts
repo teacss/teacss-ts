@@ -8,7 +8,7 @@ import { build, checkProject } from "./index";
 import type { CliOptions } from "./types";
 
 export async function startCli(cwd = process.cwd(), argv = process.argv, options: CliOptions = {}) {
-  const cli = cac("teacss");
+  const cli = cac("teacss-cli");
 
   cli
     .command("[...patterns]", "Glob patterns", {

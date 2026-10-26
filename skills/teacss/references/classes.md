@@ -1,7 +1,7 @@
 # Runtime Classes
 
-Install `@teacss/classes` for `cn`, `recipe` and their types; `teacss` does not
-re-export runtime helpers. For reusable packages, see
+Install `@teacss/classes` for `cn`, `recipe` and their types; no other package
+re-exports runtime helpers. For reusable packages, see
 [integration authors](integration-authors.md).
 
 ## `cn`

@@ -4,7 +4,7 @@
   "homepage": "https://css.teasim.com",
   "type": "module",
   "scripts": {
-    "build": "teacss \"src/**/*.html\" --out-file dist/tea.css --no-preflights"
+    "build": "teacss-cli \"src/**/*.html\" --out-file dist/tea.css --no-preflights"
   },
   "devDependencies": {
     "@teacss/cli": "workspace:*",

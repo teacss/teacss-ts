@@ -474,7 +474,7 @@ public npm packages, then the private `@teacss/vscode` workspace as
 `yiqilaitech.teacss` on the Visual Studio Code Marketplace.
 The unscoped `teacss` npm package belongs to the teacss-rs ecosystem, which
 publishes its Rust binary there. This repository does not publish it; the
-`teacss` command comes from `@teacss/cli`.
+`teacss-cli` command comes from `@teacss/cli`.
 
 Release order: teacss-rs publishes `@teacss/engine` first, and only then does
 this repository release. Before a release, pin the exact engine version that

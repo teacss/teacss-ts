@@ -5,7 +5,7 @@ that version forward. Removed names have no aliases.
 
 ## From 0.8.5
 
-No class was removed or renamed. Upgrade `teacss` and all `@teacss/*` together.
+No class was removed or renamed. Upgrade all `@teacss/*` packages together.
 
 - Vite/Bun `pluginTeacss({ engine })` keeps entry discovery since 0.9.4.
 - 0.9.2 made the Rust engine the default; output is unchanged. See
@@ -316,7 +316,7 @@ follows `--spacing`.
 
 After adopting commons from [presets](presets.md), verify keyboard and pointer
 behavior, clipping, scaling, root colors, and the open and closed DOM states.
-`teacss --check` prints the resolved configuration.
+`teacss-cli --check` prints the resolved configuration.
 
 ## Background patterns
 

@@ -48,10 +48,10 @@ describe("packaging policy", () => {
     expect(retiredMergeExportErrors({ name: "@teacss/preset-standard", devDependencies: { "@teacss/classes": "workspace:*" } })).toEqual([]);
   });
 
-  it("keeps the teacss command on @teacss/cli without a Classes dependency", () => {
+  it("keeps the teacss-cli command on @teacss/cli without a Classes dependency", () => {
     expect(cliToolBoundaryErrors({ name: "@teacss/core" })).toEqual([]);
-    expect(cliToolBoundaryErrors({ name: "@teacss/cli", bin: { teacss: "./bin/teacss.mjs" } })).toEqual([]);
-    expect(cliToolBoundaryErrors({ name: "@teacss/cli", dependencies: { "@teacss/classes": "workspace:*" } })).toEqual(["@teacss/cli: dependencies must not include @teacss/classes", "@teacss/cli: bin.teacss must point to ./bin/teacss.mjs"]);
+    expect(cliToolBoundaryErrors({ name: "@teacss/cli", bin: { "teacss-cli": "./bin/teacss-cli.mjs" } })).toEqual([]);
+    expect(cliToolBoundaryErrors({ name: "@teacss/cli", dependencies: { "@teacss/classes": "workspace:*" } })).toEqual(["@teacss/cli: dependencies must not include @teacss/classes", "@teacss/cli: bin.teacss-cli must point to ./bin/teacss-cli.mjs"]);
   });
 
   it("requires Bun tarballs to replace workspace and catalog protocols exactly", () => {

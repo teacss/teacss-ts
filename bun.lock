@@ -254,7 +254,7 @@
       "name": "@teacss/cli",
       "version": "0.9.4",
       "bin": {
-        "teacss": "./bin/teacss.mjs",
+        "teacss-cli": "./bin/teacss-cli.mjs",
       },
       "dependencies": {
         "@teacss/config": "workspace:*",

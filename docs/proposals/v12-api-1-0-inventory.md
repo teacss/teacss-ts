@@ -90,13 +90,13 @@ TeaCSS 自带的三个预设不受影响。
 | `@teacss/preset-standard` | `presetStandard`、默认导出、`defineConfig`、`transformerCompileClass`；`./constants` 的 296 个值表 |
 | `@teacss/preset-official` | `presetOfficial`、默认导出、`shortcuts` |
 | `@teacss/preset-icons` | `presetIcons`、默认导出、`icons`、`BUNDLED_COLLECTIONS`；`./browser`、`./core` |
-| `@teacss/cli` | `teacss` 命令；`build`、`checkProject`、`initializeConfig` |
+| `@teacss/cli` | `teacss-cli` 命令；`build`、`checkProject`、`initializeConfig` |
 | `@teacss/config` | `resolveEntryConfig`、`loadConfig`、`parseEntry`、`EntryConfigError` |
 | `@teacss/runtime` | `createContext` |
 
 ### 稳定：CLI
 
-`teacss [...patterns]` 及选项 `-o/--out-file`、`--stdout`、`-c/--config`、`--check`、`-w/--watch`、`--rewrite`、
+`teacss-cli [...patterns]` 及选项 `-o/--out-file`、`--stdout`、`-c/--config`、`--check`、`-w/--watch`、`--rewrite`、
 `--preflights`、`-m/--minify`、`--debug`、`--split-css`、`--preset`、`--unmatched`。
 
 ### 工具
@@ -133,7 +133,7 @@ TeaCSS 自带的三个预设不受影响。
 5. 两个 `defineConfig` 都保留，类型不同：`@teacss/vite` 的约束插件选项，`@teacss/preset-standard` 的约束 `UserConfig`。不改代码。
 6. 默认导出与具名导出都保留：文档以具名导出为准，默认导出照顾按默认导出加载插件的宿主（如 PostCSS 配置）。不改代码。
 7. `@teacss/inspector` 的注释和警告改称 `pluginTeacss()`。
-8. 2026-10-26：不带作用域的 `teacss` 包让给 teacss-rs 发布 Rust 二进制，本仓库不再发布它。`teacss` 命令与编程接口改由 `@teacss/cli` 提供（取代第 3 条），预设从各自的包安装。
+8. 2026-10-26：不带作用域的 `teacss` 包让给 teacss-rs 发布 Rust 二进制，本仓库不再发布它。命令改名为 `teacss-cli`，与编程接口一起由 `@teacss/cli` 提供（取代第 3 条），不与 Rust 的 `teacss` 冲突；预设从各自的包安装。
 
 ### 冻结条件
 

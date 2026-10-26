@@ -7,7 +7,7 @@ import { ensureFreshBuild } from "../../../scripts/test-build-cache";
 
 const repoRoot = join(import.meta.dir, "..", "..", "..");
 const packageRoot = join(import.meta.dir, "..");
-const bin = join(packageRoot, "bin", "teacss.mjs");
+const bin = join(packageRoot, "bin", "teacss-cli.mjs");
 const builtCli = join(packageRoot, "dist", "cli.mjs");
 const temporaryDirectories: string[] = [];
 
@@ -34,8 +34,8 @@ function ensureCliBuilt() {
   expect(existsSync(bin)).toEqual(true);
 }
 
-describe("teacss executable", () => {
-  it("runs the CLI through the teacss executable", () => {
+describe("teacss-cli executable", () => {
+  it("runs the CLI through the teacss-cli executable", () => {
     ensureCliBuilt();
 
     const result = spawnSync("node", [bin, "--help"], { encoding: "utf8" });
@@ -44,7 +44,7 @@ describe("teacss executable", () => {
     expect(result.stdout).toContain("--check");
   });
 
-  it("generates CSS through the teacss executable", () => {
+  it("generates CSS through the teacss-cli executable", () => {
     ensureCliBuilt();
 
     const directory = mkdtempSync(join(tmpdir(), "teacss-bin-"));
@@ -73,7 +73,7 @@ describe("teacss executable", () => {
     writeFileSync(join(directory, "src", "button.tsx"), 'export const button = <button className="d:flex" />;\n');
     writeFileSync(join(directory, "src", "styles.ts"), 'export const styles = "gap:5x";\n');
     const readme = readFileSync(join(packageRoot, "README.md"), "utf8");
-    const command = readme.match(/^npx teacss (.+--preset standard.*)$/m)?.[1];
+    const command = readme.match(/^npx teacss-cli (.+--preset standard.*)$/m)?.[1];
     expect(command).toBeDefined();
     const args = [...command!.matchAll(/"([^"]*)"|(\S+)/g)].map((match) => match[1] ?? match[2]);
 

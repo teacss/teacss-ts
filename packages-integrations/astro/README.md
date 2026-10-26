@@ -24,4 +24,4 @@ pluginTeacss({
 
 Use `@teacss/vite` directly for non-Astro Vite applications.
 
-Pre-1.0. Install this adapter and `teacss` as development dependencies.
+Pre-1.0. Install this adapter and the entry's preset packages as development dependencies.
