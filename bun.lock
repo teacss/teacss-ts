@@ -98,6 +98,15 @@
         "vite": "catalog:",
       },
     },
+    "packages-engine/autocomplete": {
+      "name": "@teacss/autocomplete",
+      "version": "0.10.1",
+      "dependencies": {
+        "@teacss/core": "workspace:*",
+        "fzf": "catalog:",
+        "lru-cache": "catalog:",
+      },
+    },
     "packages-engine/classes": {
       "name": "@teacss/classes",
       "version": "0.10.1",
@@ -296,8 +305,10 @@
     "colorette": "^2.0.20",
     "consola": "^3.4.2",
     "css-tree": "^3.2.1",
+    "fzf": "^0.5.2",
     "jiti": "^2.7.0",
     "lightningcss": "^1.33.0",
+    "lru-cache": "^11.5.2",
     "magic-string": "^1.2.3",
     "ofetch": "^1.5.1",
     "pathe": "^2.0.3",
@@ -972,6 +983,8 @@
 
     "@tailwindcss/vite": ["@tailwindcss/vite@4.3.3", "", { "dependencies": { "@tailwindcss/node": "4.3.3", "@tailwindcss/oxide": "4.3.3", "tailwindcss": "4.3.3" }, "peerDependencies": { "vite": "^5.2.0 || ^6 || ^7 || ^8" } }, "sha512-yYU8cogLeSh/ms2jh8Fj7jaba/EWa7Ja6GoUqYZaraEuCI5YS6ms6ObZgjjedm+jm6XZjdNRWBpPP6Z86oOxcw=="],
 
+    "@teacss/autocomplete": ["@teacss/autocomplete@workspace:packages-engine/autocomplete"],
+
     "@teacss/classes": ["@teacss/classes@workspace:packages-engine/classes"],
 
     "@teacss/cli": ["@teacss/cli@workspace:packages-integrations/cli"],
@@ -1435,6 +1448,8 @@
     "fsevents": ["fsevents@2.3.3", "", { "os": "darwin" }, "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw=="],
 
     "function-bind": ["function-bind@1.1.2", "", {}, "sha512-7XHNxH7qX9xG5mIwxkhumTox/MIRNcOgDrxWsMt2pAr23WHp6MrRlN7FBSFpCpr+oVO0F744iUgR82nJMfG2SA=="],
+
+    "fzf": ["fzf@0.5.2", "", {}, "sha512-Tt4kuxLXFKHy8KT40zwsUPUkg1CrsgY25FxA2U/j/0WgEDCk3ddc/zLTCCcbSHX9FcKtLuVaDGtGE/STWC+j3Q=="],
 
     "generator-function": ["generator-function@2.0.1", "", {}, "sha512-SFdFmIJi+ybC0vjlHN0ZGVGHc3lgE0DxPAT0djjVg+kjOnSqclqmj0KQ7ykTOLP6YxoqOvuAODGdcHJn+43q3g=="],
 
