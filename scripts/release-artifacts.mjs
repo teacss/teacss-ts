@@ -2,9 +2,7 @@ import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-/** teacss-ts publishes only `X.Y.Z-ts.N` versions under this tag; `latest` and plain versions belong to teacss-rs. */
-export const releaseTag = "ts";
-export const isTsVersion = (version) => /^\d+\.\d+\.\d+-ts\.\d+$/.test(version);
+export const releaseTag = "latest";
 
 export const npmRegistry = "https://registry.npmjs.org/";
 

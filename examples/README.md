@@ -5,7 +5,7 @@ fixtures and do not import TeaCSS.
 
 ## Projects
 
-- `react-vite`: React + Vite using `@teacss/vite`.
+- `react-vite`: React + Vite using `@teacss/vite-ts`.
 - `cli-standalone`: Plain HTML with a standalone stylesheet from the `teacss-cli` command.
 - `react-tailwind`: React + Tailwind comparison fixture.
 - `astro-tailwind`: Astro + Tailwind comparison fixture.

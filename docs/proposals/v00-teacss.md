@@ -5,10 +5,10 @@ Published npm packages are **0.10.0** (`latest`), from `78bffb63` on 2026-10-26:
 (`core`, `config`, `runtime`, `directives`, `rule-helpers`, `autocomplete`, `classes` and the three presets), pure
 TypeScript with no `@teacss/engine` dependency. The other packages' last release is 0.9.4, as is the last Marketplace
 extension from this repository. 0.8.3 was skipped.
-The repository is prepared for **0.10.0-ts.0**: from it every teacss-ts release is `0.10.0-ts.N` (only `N` grows), publishes all 19
-packages under the `ts` dist-tag and never moves `latest`. teacss-rs owns plain versions and `latest` of the
-integration names, the `teacss` command and the VS Code extension. Publication is a separate step.
-Migration guidance is in the [0.10.0-ts upgrade guide](../guides/upgrading-to-0-10-ts.md) and, for older versions, the [0.8 upgrade guide](../guides/upgrading-to-0-8.md).
+The repository is prepared for **0.10.1** (normal semver on `latest`): the 10 libraries, `@teacss/vite-ts`, `@teacss/cli`
+and the two language packages, 14 packages. The Astro, Rsbuild, Bun, PostCSS and inspector integrations are deleted; teacss-rs
+owns the plain integration names, the `teacss` command and the VS Code extension. Publication is a separate step.
+Migration guidance is in the [0.10 upgrade guide](../guides/upgrading-to-0-10.md) and, for older versions, the [0.8 upgrade guide](../guides/upgrading-to-0-8.md).
 
 TeaCSS generates CSS from a CSS entry and source tokens. `cn` and `recipe`
 compose class strings at runtime. This document records system boundaries and

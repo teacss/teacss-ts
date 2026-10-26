@@ -76,18 +76,18 @@ export function Using() {
             title="Vite adapter"
             copy={
               <>
-                This Vite example installs the <code>@teacss/vite</code> adapter and the Standard preset.
+                This Vite example installs the <code>@teacss/vite-ts</code> adapter and the Standard preset.
               </>
             }
           >
-            <GuideCode language="shell">{`bun add -d @teacss/vite@ts vite @teacss/preset-standard@ts`}</GuideCode>
+            <GuideCode language="shell">{`bun add -d @teacss/vite-ts vite @teacss/preset-standard`}</GuideCode>
           </GuideChoice>
           <GuideChoice title="Standalone CSS output" ariaLabel="Standalone CLI" copy="Use this path for a watched CSS file, design-system package, or no-bundler workflow.">
-            <GuideCode language="shell">{`bun add -d @teacss/cli@ts @teacss/preset-standard@ts\nbun run teacss-cli "src/**/*.{ts,tsx,html}" -o tea.css --watch`}</GuideCode>
+            <GuideCode language="shell">{`bun add -d @teacss/cli @teacss/preset-standard\nbun run teacss-cli "src/**/*.{ts,tsx,html}" -o tea.css --watch`}</GuideCode>
           </GuideChoice>
         </GuideChoiceGrid>
         <GuideNote>
-          For runtime class composition, install <code>@teacss/classes@ts</code> separately and import helpers from that package. These are the TypeScript builds on the <code>ts</code> tag; plain versions of the adapter names and the <code>teacss</code> command are the Rust builds from teacss-rs.
+          For runtime class composition, install <code>@teacss/classes</code> separately and import helpers from that package. The plain integration names without <code>-ts</code> and the <code>teacss</code> command are the Rust builds from teacss-rs.
         </GuideNote>
       </GuideStep>
 
@@ -119,10 +119,10 @@ export function Using() {
 
       <GuideStep n={3} title="Connect the build integration">
         <GuideParagraph>
-          Register the installed integration for your host by importing its direct <code>@teacss/*</code> package. With Vite, import <code>@teacss/vite</code>, then import the generated virtual stylesheet once from the app entry.
+          Register the installed integration for your host by importing its direct <code>@teacss/*</code> package. With Vite, import <code>@teacss/vite-ts</code>, then import the generated virtual stylesheet once from the app entry.
         </GuideParagraph>
         <GuideSplit>
-          <GuideCode>{`// vite.config.ts\nimport { defineConfig } from "vite";\nimport { pluginTeacss } from "@teacss/vite";\n\nexport default defineConfig({\n  plugins: [pluginTeacss()],\n});`}</GuideCode>
+          <GuideCode>{`// vite.config.ts\nimport { defineConfig } from "vite";\nimport { pluginTeacss } from "@teacss/vite-ts";\n\nexport default defineConfig({\n  plugins: [pluginTeacss()],\n});`}</GuideCode>
           <GuideCode>{`// your entry, once\nimport "virtual:teacss.css";`}</GuideCode>
         </GuideSplit>
         <GuideTable ariaLabel="TeaCSS build integrations">
@@ -135,7 +135,7 @@ export function Using() {
           <tbody>
             <tr>
               <td>
-                <code>@teacss/vite</code>
+                <code>@teacss/vite-ts</code>
               </td>
               <td>Vite apps that can import the generated virtual stylesheet.</td>
             </tr>

@@ -1,4 +1,4 @@
-/* TeaCSS entry — @presets / @source / @teacss are TeaCSS directives, consumed by the @teacss/vite plugin (excluded from biome in biome.json). */
+/* TeaCSS entry — @presets / @source / @teacss are TeaCSS directives, consumed by the @teacss/vite-ts plugin (excluded from biome in biome.json). */
 @presets "standard,icons,official";
 @primary "ink,lime,gray,gold,red,blue";
 @neutral "gray,sage,slate";

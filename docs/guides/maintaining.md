@@ -470,19 +470,16 @@ when upgrading Astro, and keep the audit free of advisory allowances.
 ## Releases
 
 All versioned manifests share the root version, and every release publishes the
-19 public npm packages: the libraries (`@teacss/core`, `config`, `runtime`,
-`directives`, `rule-helpers`, `autocomplete`, `classes` and the three presets),
-the build integrations (`@teacss/vite`, `astro`, `rsbuild`, `bun`, `postcss`,
-`inspector`), `@teacss/cli` and the two language packages.
+14 public npm packages on `latest` with normal semver: the 10 libraries
+(`@teacss/core`, `config`, `runtime`, `directives`, `rule-helpers`,
+`autocomplete`, `classes` and the three presets), the Vite integration
+`@teacss/vite-ts`, `@teacss/cli` and the two language packages.
 
-teacss-ts versions are `0.10.0-ts.N`, starting at `0.10.0-ts.0`. Each release
-raises `N` by one and publishes under the `ts` dist-tag; it never moves `latest`.
-Every TypeScript feature stays and keeps iterating on this line. teacss-rs owns the
-plain semver versions and `latest` of the integration names, the unscoped
-`teacss` package and the `yiqilaitech.teacss` VS Code extension. The release
-command refuses any version without the `-ts.N` suffix. The 10 libraries'
-`latest` stays at 0.10.0, a transitional libraries-only release. See the
-[0.10.0-ts upgrade guide](upgrading-to-0-10-ts.md) for what users change.
+teacss-rs owns the integration names without the `-ts` suffix (`@teacss/vite`,
+`astro`, `rsbuild`, `bun`, `postcss`, `inspector`), the unscoped `teacss`
+package and the `yiqilaitech.teacss` VS Code extension. A TypeScript package
+whose name collides with a teacss-rs package takes the `-ts` suffix. See the
+[0.10 upgrade guide](upgrading-to-0-10.md) for what users change.
 
 teacss-ts is a pure TypeScript ecosystem. It depends on no teacss-rs package and
 pins none, so the two repositories release independently.
@@ -587,7 +584,7 @@ generation, and verification.
 
 ## Documentation site
 
-`bun run docs:build` uses `vite.config.ts` and `@teacss/vite`, builds the
+`bun run docs:build` uses `vite.config.ts` and `@teacss/vite-ts`, builds the
 required workspace graph, refreshes and audits generated gallery data, and
 writes `storybook-static/` and checks its navigation against the fixed baseline.
 Run `check:storybook-browser <url>` explicitly, plus the contextual/sections

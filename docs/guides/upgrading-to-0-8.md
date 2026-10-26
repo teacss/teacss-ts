@@ -298,4 +298,4 @@ npm 与 VS Code 扩展同时发布，`@teacss/core` 改为依赖 `@teacss/engine
   20000 个类 × 300 个文件的 `vite dev` 增量生成从 314–320 ms 降到 277–288 ms。Rust 引擎与构建模式不受影响。
 - 自己读文件的集成（`@teacss/bun`、Rsbuild、指令）改为一次调用取回引擎的 token 并集，不再逐个文件取回。结果逐字节相同。
 
-0.9.4 之后的升级见 [升级到 TS 版本线 0.10.0-ts](upgrading-to-0-10-ts.md)。
+0.9.4 之后的升级见 [升级到 0.10.x](upgrading-to-0-10.md)。

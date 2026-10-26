@@ -1,20 +1,20 @@
 # Build Integrations
 
 Install these adapters and the entry's presets as dev dependencies; runtime `@teacss/classes`
-is an application dependency. Install every `@teacss/*` package with `@ts`. Use npm, pnpm, Yarn, or Bun.
+is an application dependency. Use npm, pnpm, Yarn, or Bun.
 All use the same [CSS entry](setup.md#css-entry).
 
 | Build system | Development packages | Load generated CSS |
 | --- | --- | --- |
-| [Vite](setup.md#vite) | `@teacss/vite vite` | Import `virtual:teacss.css` |
+| [Vite](setup.md#vite) | `@teacss/vite-ts vite` | Import `virtual:teacss.css` |
 | CLI | `@teacss/cli` (`teacss-cli`) | Link the output file |
 
 ## Engine
 
 These packages run only the TypeScript engine; there is no `engine` option and
-no `TEACSS_ENGINE`. They publish as `0.10.0-ts.N` under the `ts` tag. teacss-rs
-publishes the Rust builds of the adapter names, the `teacss` command and the VS
-Code extension as plain versions on `latest`.
+no `TEACSS_ENGINE`. teacss-rs publishes the Rust build: the integration names
+without `-ts` (`@teacss/vite`, `astro`, `rsbuild`, `bun`, `postcss`), the
+`teacss` command and the VS Code extension.
 
 ## Authored easing and Lightning CSS
 
@@ -33,7 +33,7 @@ CSS visitors are retained. No configuration or transformer change is needed.
 Valid calculations remain valid syntax regardless of browser support.
 External optimizers after the CLI need their own correction.
 
-`@teacss/vite` sets `css.transformer` and `build.cssMinify` to Lightning CSS
+`@teacss/vite-ts` sets `css.transformer` and `build.cssMinify` to Lightning CSS
 for production builds. Since 0.9.1 the dev server keeps Vite's PostCSS
 pipeline, so dev output skips Lightning CSS lowering and prefixing while
 calculated easing stays repaired. `lightningcss: true` or an options object
@@ -43,7 +43,7 @@ calculated easing stays repaired. `lightningcss: true` or an options object
 
 ## CLI
 
-`@teacss/cli@ts` provides the `teacss-cli` command and the `build` API
+`@teacss/cli` provides the `teacss-cli` command and the `build` API
 (`import { build } from "@teacss/cli"`):
 
 ```sh

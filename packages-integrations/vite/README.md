@@ -1,10 +1,10 @@
-# @teacss/vite
+# @teacss/vite-ts
 
 Vite plugin for TeaCSS.
 
 ```ts
 import { defineConfig } from "vite";
-import { pluginTeacss } from "@teacss/vite";
+import { pluginTeacss } from "@teacss/vite-ts";
 
 export default defineConfig({
   plugins: [pluginTeacss()],
