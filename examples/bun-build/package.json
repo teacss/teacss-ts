@@ -8,6 +8,6 @@
   },
   "devDependencies": {
     "@teacss/bun": "workspace:*",
-    "teacss": "workspace:*"
+    "@teacss/preset-standard": "workspace:*"
   }
 }

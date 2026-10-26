@@ -29,14 +29,13 @@ complete source tokens, safelist them, or pass them directly to Core.
 | `@teacss/classes` | Fixed Standard + Icons conflict rules and the numbered Official typography group, `cn`, `recipe`, `omitAttributes` and their types. |
 | Adapters and `@teacss/directives` | Host build lifecycle and CSS directives. |
 | Autocomplete, inspector and language tooling | Completion, diagnostics and editor integration. |
-| `teacss` | Development tool: the CLI command and the `teacss/cli`, `teacss/core` and preset subpaths; no root entry. |
+| `@teacss/cli` | The `teacss` command and the programmatic `build`, `checkProject` and `initializeConfig` API. |
 
-Presets and adapters are explicit. Official does not enable Standard, and the
-facade does not install hosts or expose adapter subpaths. Install the scoped
-adapter and its host separately. The `teacss` package provides the CLI
-command; `@teacss/cli` holds its implementation and registers no command. Install `teacss` as a
-development dependency and `@teacss/classes` as an application dependency when
-using runtime class composition.
+Presets and adapters are explicit, and Official does not enable Standard.
+Install the scoped adapter, its host and every preset package the CSS entry
+names as development dependencies, and `@teacss/classes` as an application
+dependency when using runtime class composition. The unscoped `teacss` npm
+package belongs to the teacss-rs ecosystem; this repository does not publish it.
 
 ## Language contract
 

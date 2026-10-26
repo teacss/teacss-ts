@@ -1,6 +1,6 @@
 # Build Integrations
 
-Install `teacss` and these adapters as dev dependencies; runtime `@teacss/classes`
+Install these adapters and the entry's presets as dev dependencies; runtime `@teacss/classes`
 is an application dependency. Use npm, pnpm, Yarn, or Bun.
 All use the same [CSS entry](setup.md#css-entry).
 
@@ -12,11 +12,12 @@ All use the same [CSS entry](setup.md#css-entry).
 | Bun Build | `@teacss/bun` (requires Bun runtime) | Import `virtual:teacss.css` |
 | PostCSS | `@teacss/postcss postcss` | Include the processed CSS entry |
 | Next.js | `@teacss/postcss postcss` | Import the CSS entry in the root layout |
+| CLI | `@teacss/cli` | Link `-o` output |
 
 ## Engine
 
 Since 0.9.2 generation runs on the Rust engine from `@teacss/engine`, which the
-`teacss` package installs, and emits the same CSS as the TypeScript engine. A
+adapters install, and emits the same CSS as the TypeScript engine. A
 platform without a native package, or a configuration only TypeScript can run
 (a custom JavaScript rule, a `configResolved` hook), falls back to TypeScript
 and prints `[teacss] engine: falling back to the TypeScript engine (<reason> at
@@ -171,13 +172,13 @@ The default and named `pluginTeacss` exports are identical.
 
 ## CLI
 
-The programmatic `build` API comes from `teacss/cli`:
+`@teacss/cli` provides the `teacss` command and the programmatic `build` API:
 
 ```ts
-import { build } from "teacss/cli";
+import { build } from "@teacss/cli";
 ```
 
-Run locally with `npx teacss`, `pnpm exec teacss`, `yarn teacss` or `bun run teacss`:
+Run it with the package manager's local-binary command:
 
 ```sh
 npx teacss "src/**/*.{js,jsx,ts,tsx,html}" -o tea.css --watch

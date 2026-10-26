@@ -83,26 +83,12 @@ const OFFICIAL_PRESET_PACKAGES: Readonly<Record<string, string>> = {
   standard: "@teacss/preset-standard",
 };
 
-function resolveOfficialPreset(packageName: string, requireFromBase: ReturnType<typeof createRequire>): string {
-  try {
-    return requireFromBase.resolve(packageName);
-  } catch (directError) {
-    let facadeManifest: string;
-    try {
-      facadeManifest = requireFromBase.resolve("teacss/package.json");
-    } catch {
-      throw directError;
-    }
-    return createRequire(facadeManifest).resolve(packageName);
-  }
-}
-
 /** Resolve a `@presets` specifier to an absolute entry file, relative to `base`. */
 function resolveSpecifier(specifier: string, base: string): string {
   if (specifier.startsWith(".") || isAbsolute(specifier)) return resolve(base, specifier);
   const requireFromBase = createRequire(resolve(base, "_"));
   const officialPackage = Object.hasOwn(OFFICIAL_PRESET_PACKAGES, specifier) ? OFFICIAL_PRESET_PACKAGES[specifier] : undefined;
-  return officialPackage ? resolveOfficialPreset(officialPackage, requireFromBase) : requireFromBase.resolve(specifier);
+  return requireFromBase.resolve(officialPackage ?? specifier);
 }
 
 function isLocalSpecifier(spec: string): boolean {

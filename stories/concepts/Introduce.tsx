@@ -72,7 +72,7 @@ export function Introduce() {
           </GuideStack>
           <GuideStack>
             <GuideSectionLabel>Development packages</GuideSectionLabel>
-            <GuideCode>{"bun add -d teacss @teacss/vite vite"}</GuideCode>
+            <GuideCode>{"bun add -d @teacss/vite vite @teacss/preset-standard"}</GuideCode>
           </GuideStack>
         </GuideSplit>
       </GuideStep>

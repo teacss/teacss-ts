@@ -332,7 +332,7 @@ CSS entries use defaults. When CSS or inline styles read variables directly, use
 a local module like `@presets "./teacss-standard.ts,official";`:
 
 ```ts
-import { presetStandard } from "teacss/preset-standard";
+import { presetStandard } from "@teacss/preset-standard";
 export default presetStandard({ preflight: true });
 ```
 
@@ -396,4 +396,3 @@ Import constants from `@teacss/preset-standard/constants`:
 import { breakpointKeywords, primaryColors } from "@teacss/preset-standard/constants";
 ```
 
-The `teacss` package has no root entry and no `teacss/constants` entry.

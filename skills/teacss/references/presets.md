@@ -24,8 +24,7 @@ and patterns. Materials and button variants use role steps; the CSS entry and
 
 - Official requires Standard and does not enable it. Unused classes emit no CSS.
 - Programmatic consumers import `presetOfficial` from `@teacss/preset-official`
-  or `teacss/preset-official` and pair it with `presetStandard()`. The direct
-  package also exports `shortcuts` and the `CustomShortcut` type. Install the
+  and pair it with `presetStandard()`. The package also exports `shortcuts` and the `CustomShortcut` type. Install the
   complete preset. If you replace its `shortcuts` array programmatically, keep
   the returned preset's other fields; `article` needs its rules.
 - Ordinary utilities emit after shortcuts and win at equal specificity. To

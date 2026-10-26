@@ -1,14 +1,14 @@
 # Setup
 
-Use Node.js 22.12.0 or later. Install `teacss`, the adapter and host tool as
-development dependencies; add `@teacss/classes` for runtime `cn` or `recipe`.
+Use Node.js 22.12.0 or later. Install the adapter, host tool and the entry's
+presets as dev dependencies; add `@teacss/classes` for runtime `cn` or `recipe`.
 
 ## Vite
 
 Use the project's package manager; for npm:
 
 ```sh
-npm install --save-dev teacss @teacss/vite vite
+npm install --save-dev @teacss/vite vite @teacss/preset-standard @teacss/preset-icons @teacss/preset-official
 ```
 
 ```ts

@@ -13,7 +13,7 @@
   },
   "devDependencies": {
     "@teacss/astro": "workspace:*",
-    "teacss": "workspace:*",
+    "@teacss/preset-standard": "workspace:*",
     "typescript": "^7.0.2",
     "vite": "catalog:"
   }

@@ -265,80 +265,51 @@ describe("resolvePresets", () => {
     expect((await bareNoJitiChain).status).toEqual(0);
   });
 
-  test("resolves standard through the all-in-one package dependency", async () => {
-    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-standard-facade-"));
-    const facadeDirectory = join(directory, "node_modules/teacss");
-    const presetDirectory = join(facadeDirectory, "node_modules/@teacss/preset-standard");
+  test.each([
+    ["standard", "@teacss/preset-standard"],
+    ["icons", "@teacss/preset-icons"],
+    ["official", "@teacss/preset-official"],
+  ])("resolves the %s alias from the project's own %s", async (alias, packageName) => {
+    const directory = mkdtempSync(join(tmpdir(), `teacss-preset-${alias}-`));
+    const presetDirectory = join(directory, "node_modules", packageName);
 
     try {
       mkdirSync(presetDirectory, { recursive: true });
-      writeFileSync(join(facadeDirectory, "package.json"), JSON.stringify({ name: "teacss", exports: { "./package.json": "./package.json" } }));
+      writeFileSync(join(presetDirectory, "package.json"), JSON.stringify({ name: packageName, type: "module", exports: "./index.mjs" }));
+      writeFileSync(join(presetDirectory, "index.mjs"), `export default { name: "installed-${alias}" };\n`);
+
+      const [preset] = await resolvePresets([alias], directory);
+
+      expect(preset.name).toEqual(`installed-${alias}`);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("does not look for official presets inside an unscoped teacss package", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-unscoped-"));
+    const unscopedDirectory = join(directory, "node_modules/teacss");
+    const presetDirectory = join(unscopedDirectory, "node_modules/@teacss/preset-standard");
+
+    try {
+      mkdirSync(presetDirectory, { recursive: true });
+      writeFileSync(join(unscopedDirectory, "package.json"), JSON.stringify({ name: "teacss", exports: { "./package.json": "./package.json" } }));
       writeFileSync(join(presetDirectory, "package.json"), JSON.stringify({ name: "@teacss/preset-standard", type: "module", exports: "./index.mjs" }));
       writeFileSync(join(presetDirectory, "index.mjs"), 'export default { name: "nested-standard" };\n');
 
-      const [preset] = await resolvePresets(["standard"], directory);
-
-      expect(preset.name).toEqual("nested-standard");
+      await expect(resolvePresets(["standard"], directory)).rejects.toThrow();
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }
   });
 
-  test("resolves icons through the all-in-one package dependency", async () => {
-    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-icons-facade-"));
-    const facadeDirectory = join(directory, "node_modules/teacss");
-    const presetDirectory = join(facadeDirectory, "node_modules/@teacss/preset-icons");
-
-    try {
-      mkdirSync(presetDirectory, { recursive: true });
-      writeFileSync(join(facadeDirectory, "package.json"), JSON.stringify({ name: "teacss", exports: { "./package.json": "./package.json" } }));
-      writeFileSync(join(presetDirectory, "package.json"), JSON.stringify({ name: "@teacss/preset-icons", type: "module", exports: "./index.mjs" }));
-      writeFileSync(join(presetDirectory, "index.mjs"), 'export default { name: "nested-icons" };\n');
-
-      const [preset] = await resolvePresets(["icons"], directory);
-
-      expect(preset.name).toEqual("nested-icons");
-    } finally {
-      rmSync(directory, { recursive: true, force: true });
-    }
-  });
-
-  test("does not resolve the retired articles alias through the facade", async () => {
-    const directory = mkdtempSync(join(tmpdir(), "teacss-retired-articles-"));
-    const facadeDirectory = join(directory, "node_modules/teacss");
-    const presetDirectory = join(facadeDirectory, "node_modules/@teacss/preset-articles");
-    try {
-      mkdirSync(presetDirectory, { recursive: true });
-      writeFileSync(join(facadeDirectory, "package.json"), JSON.stringify({ name: "teacss", exports: { "./package.json": "./package.json" } }));
-      writeFileSync(join(presetDirectory, "package.json"), JSON.stringify({ name: "@teacss/preset-articles", type: "module", exports: "./index.mjs" }));
-      writeFileSync(join(presetDirectory, "index.mjs"), 'export default { name: "retired-articles" };\n');
-      await expect(resolvePresets(["articles"], directory)).rejects.toThrow();
-    } finally {
-      rmSync(directory, { recursive: true, force: true });
-    }
-  });
-
-  test("resolves the official preset through its package and the all-in-one package dependency", async () => {
+  test("resolves the official preset by package name and rejects retired aliases", async () => {
     const [direct] = await resolvePresets(["@teacss/preset-official"], here);
-    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-official-facade-"));
-    const facadeDirectory = join(directory, "node_modules/teacss");
-    const presetDirectory = join(facadeDirectory, "node_modules/@teacss/preset-official");
 
-    try {
-      mkdirSync(presetDirectory, { recursive: true });
-      writeFileSync(join(facadeDirectory, "package.json"), JSON.stringify({ name: "teacss", exports: { "./package.json": "./package.json" } }));
-      writeFileSync(join(presetDirectory, "package.json"), JSON.stringify({ name: "@teacss/preset-official", type: "module", exports: "./index.mjs" }));
-      writeFileSync(join(presetDirectory, "index.mjs"), 'export default { name: "nested-official" };\n');
-
-      const [facade] = await resolvePresets(["official"], directory);
-
-      expect(direct.name).toEqual("@teacss/preset-official");
-      expect(facade.name).toEqual("nested-official");
-      expect(resolvePresets(["shortcuts"], directory)).rejects.toThrow();
-      expect(resolvePresets(["shortcut"], directory)).rejects.toThrow();
-    } finally {
-      rmSync(directory, { recursive: true, force: true });
-    }
+    expect(direct.name).toEqual("@teacss/preset-official");
+    await expect(resolvePresets(["articles"], here)).rejects.toThrow();
+    await expect(resolvePresets(["shortcuts"], here)).rejects.toThrow();
+    await expect(resolvePresets(["shortcut"], here)).rejects.toThrow();
   });
 
   test("reuses equivalent graph-analysis transforms during evaluation", async () => {

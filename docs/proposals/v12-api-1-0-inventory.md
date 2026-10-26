@@ -90,7 +90,7 @@ TeaCSS 自带的三个预设不受影响。
 | `@teacss/preset-standard` | `presetStandard`、默认导出、`defineConfig`、`transformerCompileClass`；`./constants` 的 296 个值表 |
 | `@teacss/preset-official` | `presetOfficial`、默认导出、`shortcuts` |
 | `@teacss/preset-icons` | `presetIcons`、默认导出、`icons`、`BUNDLED_COLLECTIONS`；`./browser`、`./core` |
-| `teacss` | `teacss/cli` 的 `build`、`checkProject`、`initializeConfig`；`teacss/core`、`teacss/preset-*` 子路径；没有主入口 |
+| `@teacss/cli` | `teacss` 命令；`build`、`checkProject`、`initializeConfig` |
 | `@teacss/config` | `resolveEntryConfig`、`loadConfig`、`parseEntry`、`EntryConfigError` |
 | `@teacss/runtime` | `createContext` |
 
@@ -103,8 +103,6 @@ TeaCSS 自带的三个预设不受影响。
 
 `@teacss/autocomplete`（9 个导出）、`@teacss/language-service`（23 个）、`@teacss/language-server`（5 个及 `./server`）、
 `@teacss/inspector`（6 个，`pluginInspector` 除外，它按稳定处理）、VS Code 扩展的 `teacss.*` 设置与命令。
-
-`@teacss/cli` 的编程接口也是工具级；稳定的导入路径是 `teacss/cli`。
 
 集成作者接口是工具级，Skill 的 `integration-authors.md` 教的就是这一组：`@teacss/directives/core`、
 `@teacss/runtime/source-generation`、`@teacss/core` 的 `splitClassTokens`、`expandVariantGroup`、`expandClassGroups`，
@@ -135,6 +133,7 @@ TeaCSS 自带的三个预设不受影响。
 5. 两个 `defineConfig` 都保留，类型不同：`@teacss/vite` 的约束插件选项，`@teacss/preset-standard` 的约束 `UserConfig`。不改代码。
 6. 默认导出与具名导出都保留：文档以具名导出为准，默认导出照顾按默认导出加载插件的宿主（如 PostCSS 配置）。不改代码。
 7. `@teacss/inspector` 的注释和警告改称 `pluginTeacss()`。
+8. 2026-10-26：不带作用域的 `teacss` 包让给 teacss-rs 发布 Rust 二进制，本仓库不再发布它。`teacss` 命令与编程接口改由 `@teacss/cli` 提供（取代第 3 条），预设从各自的包安装。
 
 ### 冻结条件
 

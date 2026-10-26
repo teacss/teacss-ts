@@ -13,7 +13,7 @@ export type { ClassValue, Merger, Reciper, ClassProp, VariantProps } from "@teac
 ```
 
 `@teacss/classes` owns fixed merging (including Official numbered typography) and recipes.
-The `teacss` development tool does not re-export it. Recipe extension requires
+No other package re-exports it. Recipe extension requires
 one loaded classes module; two physical copies cannot share parents. There is
 no global registry or external merger injection.
 

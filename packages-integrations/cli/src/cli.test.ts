@@ -9,7 +9,7 @@ import { ensureFreshBuild } from "../../../scripts/test-build-cache";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, "..", "..", "..");
-// The `teacss` package runs this module as its command.
+// `bin/teacss.mjs` runs this module as the `teacss` command.
 const bin = join(here, "..", "dist", "cli.mjs");
 
 function buildBin() {

@@ -16,7 +16,7 @@ const generator = await createGenerator({ presets: [presetStandard()] });
 const { css } = await generator.generate("p:4 bg-color:red-500@hover");
 ```
 
-Applications normally use `teacss` and a build adapter. Use Core directly when
+Applications normally use a build adapter or `@teacss/cli`. Use Core directly when
 authoring presets, generators, or tooling. Core does not discover CSS entries,
 manage a build tool, or compose runtime class strings.
 

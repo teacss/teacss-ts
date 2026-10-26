@@ -3,20 +3,12 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { build, checkProject, initializeConfig } from "@teacss/cli";
 import { ensureFreshBuild } from "../../../scripts/test-build-cache";
-import * as cliEntry from "./cli";
-import * as coreEntry from "./core";
-import { createGenerator } from "./core";
-import { presetIcons } from "./preset-icons";
-import presetOfficialDefault, { presetOfficial } from "./preset-official";
-import * as standardPresetEntry from "./preset-standard";
-import { defineConfig, presetStandard } from "./preset-standard";
 
 const repoRoot = join(import.meta.dir, "..", "..", "..");
 const packageRoot = join(import.meta.dir, "..");
 const bin = join(packageRoot, "bin", "teacss.mjs");
-const builtCli = join(repoRoot, "packages-integrations", "cli", "dist", "cli.mjs");
+const builtCli = join(packageRoot, "dist", "cli.mjs");
 const temporaryDirectories: string[] = [];
 
 afterEach(() => {
@@ -37,32 +29,13 @@ function ensureCliBuilt() {
       join(repoRoot, "packages-engine", "core", "src"),
       join(repoRoot, "packages-engine", "runtime", "src"),
     ],
-    missingMessage: "[teacss.test] CLI build is missing after `bun run --filter @teacss/cli build`",
+    missingMessage: "[bin.test] CLI build is missing after `bun run --filter @teacss/cli build`",
   });
   expect(existsSync(bin)).toEqual(true);
 }
 
-describe("teacss development package", () => {
-  it("has no root entry and keeps runtime classes out of the package dependencies", () => {
-    const manifest = JSON.parse(readFileSync(join(packageRoot, "package.json"), "utf8"));
-
-    expect(manifest.exports["."]).toEqual(undefined);
-    expect(manifest.types).toEqual(undefined);
-    expect(manifest.dependencies["@teacss/classes"]).toEqual(undefined);
-    expect(manifest.dependencies["@teacss/cli"]).toEqual("workspace:*");
-    expect(manifest.bin).toEqual({ teacss: "./bin/teacss.mjs" });
-  });
-
-  it("re-exports the CLI programmatic API on teacss/cli", () => {
-    const manifest = JSON.parse(readFileSync(join(packageRoot, "package.json"), "utf8"));
-
-    expect(manifest.exports["./cli"]).toEqual("./dist/cli.js");
-    expect(cliEntry.build).toBe(build);
-    expect(cliEntry.checkProject).toBe(checkProject);
-    expect(cliEntry.initializeConfig).toBe(initializeConfig);
-  });
-
-  it("runs the shared CLI through teacss's own executable", () => {
+describe("teacss executable", () => {
+  it("runs the CLI through the teacss executable", () => {
     ensureCliBuilt();
 
     const result = spawnSync("node", [bin, "--help"], { encoding: "utf8" });
@@ -71,10 +44,10 @@ describe("teacss development package", () => {
     expect(result.stdout).toContain("--check");
   });
 
-  it("generates CSS through teacss's own executable", () => {
+  it("generates CSS through the teacss executable", () => {
     ensureCliBuilt();
 
-    const directory = mkdtempSync(join(tmpdir(), "teacss-meta-cli-"));
+    const directory = mkdtempSync(join(tmpdir(), "teacss-bin-"));
     temporaryDirectories.push(directory);
     writeFileSync(join(directory, "index.html"), '<div class="p:4"></div>\n');
 
@@ -100,7 +73,7 @@ describe("teacss development package", () => {
     writeFileSync(join(directory, "src", "button.tsx"), 'export const button = <button className="d:flex" />;\n');
     writeFileSync(join(directory, "src", "styles.ts"), 'export const styles = "gap:5x";\n');
     const readme = readFileSync(join(packageRoot, "README.md"), "utf8");
-    const command = readme.match(/^npx teacss (.+)$/m)?.[1];
+    const command = readme.match(/^npx teacss (.+--preset standard.*)$/m)?.[1];
     expect(command).toBeDefined();
     const args = [...command!.matchAll(/"([^"]*)"|(\S+)/g)].map((match) => match[1] ?? match[2]);
 
@@ -119,35 +92,5 @@ describe("teacss development package", () => {
     expect(css).toContain("--spacing:");
     expect(existsSync(join(directory, "index.css"))).toEqual(false);
     expect(existsSync(join(directory, "src", "index.css"))).toEqual(false);
-  });
-
-  it("teacss/core exposes the engine API but no merger API", () => {
-    expect(typeof createGenerator).toEqual("function");
-    expect("cn" in coreEntry).toEqual(false);
-    expect("recipe" in coreEntry).toEqual(false);
-    expect("createMerger" in coreEntry).toEqual(false);
-  });
-
-  it("teacss/preset-standard re-exports the standard preset and config API", () => {
-    expect(typeof presetStandard).toEqual("function");
-    expect(typeof defineConfig).toEqual("function");
-    expect(presetStandard().name).toEqual("@teacss/preset-standard");
-    expect("conflicts" in standardPresetEntry).toEqual(false);
-  });
-
-  it("generates CSS through the engine and Standard preset facades", async () => {
-    const generator = await createGenerator({ presets: [presetStandard()] });
-    const css = (await generator.generate("p:4 bg-color:red-500", { preflights: false })).css;
-    expect(css).toContain("padding");
-    expect(css).toContain("background-color");
-  });
-
-  it("teacss/preset-icons re-exports presetIcons", () => {
-    expect(typeof presetIcons).toEqual("function");
-  });
-
-  it("teacss/preset-official re-exports its preset", () => {
-    expect(presetOfficialDefault).toBe(presetOfficial);
-    expect(presetOfficial().name).toEqual("@teacss/preset-official");
   });
 });

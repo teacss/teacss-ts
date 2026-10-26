@@ -1,19 +1,24 @@
 # @teacss/cli
 
-The implementation behind the `teacss` command. Install the `teacss`
-development tool to run the command; this package does not register it.
+The `teacss` command: scan source files and generate CSS, with watch mode.
 
 ```sh
-npm install --save-dev teacss
+npm install --save-dev @teacss/cli @teacss/preset-standard
 npx teacss "src/**/*.{ts,tsx,html}" -o tea.css
 npx teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
 npx teacss --check
 ```
 
 Use the equivalent local-binary command for pnpm, Yarn, or Bun. Run
-`teacss --help` for all options. Import the programmatic API from
-`teacss/cli`, which is the stable path. Imports from `@teacss/cli` itself are
-tooling API and may change in a minor version.
+`teacss --help` for all options. Install every preset package the CSS entry
+names; `@presets "standard,icons,official"` needs `@teacss/preset-standard`,
+`@teacss/preset-icons` and `@teacss/preset-official`.
+
+Without a CSS entry, the standalone command needs only this package:
+
+```sh
+npx teacss "src/**/*.{ts,tsx,html}" --preset standard -o tea.css
+```
 
 Configuration comes from `index.css`, `src/index.css`, or
 `package.json#teacss.entry`:
@@ -35,7 +40,7 @@ normal generation leaves the source file intact.
 ## Programmatic watch
 
 ```ts
-import { build } from "teacss/cli";
+import { build } from "@teacss/cli";
 
 const session = await build({
   patterns: ["src/**/*.{ts,tsx,html}"],

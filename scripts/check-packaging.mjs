@@ -49,11 +49,11 @@ const IO_CALLS = new Set(["Bun.file", "Bun.write", "Deno.readFile", "Deno.readTe
 const ENVIRONMENT_READS = new Set(["Bun.env", "Deno.env", "import.meta.env", "process.env"]);
 const HOST_GLOBALS = new Set(["Buffer", "Bun", "Deno", "__dirname", "__filename", "global", "process"]);
 const ROOT_LICENSE = readFileSync("LICENSE", "utf8");
-const REQUIRED_PACKED_PATHS = new Map([["teacss", ["bin/teacss.mjs", "dist/cli.js", "dist/cli.d.ts", "dist/preset-official.js", "dist/preset-official.d.ts"]]]);
+const REQUIRED_PACKED_PATHS = new Map([["@teacss/cli", ["bin/teacss.mjs", "dist/cli.mjs", "dist/index.mjs", "dist/index.d.mts"]]]);
 const EXACT_PACKED_PATHS = new Map([["@teacss/preset-official", ["LICENSE", "README.md", "dist/index.d.ts", "dist/index.js", "package.json"]]]);
 const REQUIRED_PACKED_BIN_MODES = new Map([
   ["@teacss/language-server", ["bin/teacss-language-server.js"]],
-  ["teacss", ["bin/teacss.mjs"]],
+  ["@teacss/cli", ["bin/teacss.mjs"]],
 ]);
 const DEPENDENCY_FIELDS = ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"];
 
@@ -391,7 +391,7 @@ function resolveRuntimeImport(importer, owner, specifier, workspacePackages, rep
 
   const packageName = pkgOf(specifier);
   const workspacePackage = packageName === null ? undefined : workspacePackages.get(packageName);
-  if (workspacePackage === undefined || (packageName !== "teacss" && !packageName.startsWith("@teacss/"))) {
+  if (workspacePackage === undefined || !packageName.startsWith("@teacss/")) {
     report(`reaches third-party bare runtime import "${specifier}" from ${relative(ROOT, importer)}`);
     return null;
   }
@@ -640,13 +640,11 @@ export function retiredMergeExportErrors(manifest) {
   return errors;
 }
 
-export function teacssToolBoundaryErrors(manifest) {
-  if (manifest.name !== "teacss") return [];
+export function cliToolBoundaryErrors(manifest) {
+  if (manifest.name !== "@teacss/cli") return [];
   const errors = [];
-  if (manifest.dependencies?.["@teacss/classes"] !== undefined) errors.push("teacss: dependencies must not include @teacss/classes");
-  if (manifest.dependencies?.["@teacss/cli"] === undefined) errors.push("teacss: dependencies must include @teacss/cli");
-  if (manifest.bin?.teacss !== "./bin/teacss.mjs") errors.push("teacss: bin.teacss must point to ./bin/teacss.mjs");
-  if (manifest.exports?.["./cli"] !== "./dist/cli.js") errors.push("teacss: ./cli must export ./dist/cli.js");
+  if (manifest.dependencies?.["@teacss/classes"] !== undefined) errors.push("@teacss/cli: dependencies must not include @teacss/classes");
+  if (manifest.bin?.teacss !== "./bin/teacss.mjs") errors.push("@teacss/cli: bin.teacss must point to ./bin/teacss.mjs");
   return errors;
 }
 
@@ -689,7 +687,7 @@ function main() {
     }
 
     errors.push(...retiredMergeExportErrors(manifest));
-    errors.push(...teacssToolBoundaryErrors(manifest));
+    errors.push(...cliToolBoundaryErrors(manifest));
   }
 
   checkRuntimeGraphs(workspacePackages, errors);
