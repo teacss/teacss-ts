@@ -69,7 +69,6 @@ describe("release configuration", () => {
       "@teacss/runtime@0.9.4",
       "@teacss/storybooks@0.9.4",
       "@teacss/vite@0.9.4",
-      "@teacss/vscode@0.9.4",
       "@teacss/workspace@0.9.4",
     ]);
   });
@@ -78,7 +77,7 @@ describe("release configuration", () => {
     const workspaceSection = readFileSync("bun.lock", "utf8").split('\n  "patchedDependencies":')[0];
     const versions = [...workspaceSection.matchAll(/^\s+"version": "([^"]+)",$/gm)].map((match) => match[1]);
 
-    expect(versions.length).toEqual(21);
+    expect(versions.length).toEqual(20);
     expect([...new Set(versions)]).toEqual(["0.9.4"]);
   });
 
@@ -122,9 +121,7 @@ describe("release configuration", () => {
     const root = JSON.parse(readFileSync("package.json", "utf8"));
 
     expect(root.packageManager).toEqual("bun@1.4.4");
-    expect(root.scripts["prepare:release"]).toEqual("node scripts/prepare-release.mjs");
     expect(root.scripts.release).toEqual("node scripts/release.mjs");
-    expect(root.scripts["release:vscode"]).toEqual("node scripts/release-vscode.mjs");
     expect(existsSync(".npmrc")).toEqual(false);
     expect(readFileSync(".gitignore", "utf8").split("\n")).toContain(".npmrc");
   });

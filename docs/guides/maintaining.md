@@ -469,12 +469,17 @@ when upgrading Astro, and keep the audit free of advisory allowances.
 
 ## Releases
 
-All versioned manifests share the root version. The root release publishes 19
-public npm packages, then the private `@teacss/vscode` workspace as
-`yiqilaitech.teacss` on the Visual Studio Code Marketplace.
-The unscoped `teacss` npm package belongs to the teacss-rs ecosystem, which
-publishes its Rust binary there. This repository does not publish it; the
-`teacss-cli` command comes from `@teacss/cli`.
+All versioned manifests share the root version. The root release publishes the
+10 public library packages to npm: `@teacss/core`, `config`, `runtime`,
+`directives`, `rule-helpers`, `autocomplete`, `classes`, `preset-standard`,
+`preset-official` and `preset-icons`.
+
+The build integrations (`@teacss/vite`, `astro`, `rsbuild`, `bun`, `postcss`,
+`inspector`), `@teacss/cli` and the language packages are private: they stay in
+the repository for examples and tests and are not published. From 0.10.0
+teacss-rs publishes those integration names, the `teacss` command and the
+`yiqilaitech.teacss` VS Code extension; 0.9.4 was the last teacss-ts release of
+them. Never publish a private package from this repository.
 
 teacss-ts is a pure TypeScript ecosystem. It depends on no teacss-rs package and
 pins none, so the two repositories release independently.
@@ -483,7 +488,6 @@ Authenticate outside the repository:
 
 ```sh
 npm login --registry=https://registry.npmjs.org/
-node packages-integrations/vscode/node_modules/@vscode/vsce/vsce login yiqilaitech
 ```
 
 Preview or publish the complete release:
@@ -495,34 +499,18 @@ bun run release
 
 The command requires a clean, unchanged Git commit and the pinned Bun version,
 checks that every target npm version is unpublished, installs the frozen
-lockfile, normalizes executable modes, and runs `verify` plus `check:browser`.
-It packs npm tarballs and the VSIX once, recording the commit and artifact
-integrities under `.cache/releases/`. It publishes those tarballs in dependency
-order, then uploads that VSIX. The orchestrator avoids Nx's same-version skip;
-an existing npm version stops the release and requires the recovery procedure.
-A dry run checks and packs both channels without login or uploading. A
-prerelease version such as `0.9.0-alpha.1` skips the VSIX: the Marketplace
-accepts only `major.minor.patch`, so the extension stays on its last release.
+lockfile, and runs `verify` plus `check:browser`. It packs the npm tarballs
+once, recording the commit and artifact integrities under `.cache/releases/`,
+and publishes those tarballs in dependency order. The orchestrator avoids Nx's
+same-version skip; an existing npm version stops the release and requires the
+recovery procedure. A dry run checks and packs without login or uploading.
 
 If npm publishing stops partway, use
 [Recovering a Partial npm Release](npm-release-recovery.md) from the exact
-release commit. If npm succeeds but Marketplace upload fails, check whether the
-version exists and retry the recorded VSIX as described in that guide.
+release commit.
 
-For a Marketplace-only preview or release:
-
-```sh
-bun run release:vscode --dry-run
-bun run release:vscode
-```
-
-The command builds `packages-integrations/vscode/teacss.vsix` and uploads it;
-it does not rerun the workspace gate. `vsce` reads its saved login or
-`VSCE_PAT`. The release scripts keep that token out of npm, verification,
-build, and packaging, exposing it only to the upload.
-
-Published npm and Marketplace versions are immutable. Release commands do not
-change versions, commit, or push.
+Published npm versions are immutable. Release commands do not change versions,
+commit, or push.
 
 ## TypeScript 7 transition
 

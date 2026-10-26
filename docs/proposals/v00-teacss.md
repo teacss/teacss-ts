@@ -4,7 +4,11 @@ This contract describes the verified repository implementation, pre-1.0.
 Published npm packages and the VS Code Marketplace extension are **0.9.4** (`latest`, with `@teacss/engine` 0.9.4,
 which defaults to the Rust engine), from `c2537b96` on 2026-10-26. 0.8.3 was skipped.
 The repository has since become pure TypeScript: `@teacss/core` no longer depends on `@teacss/engine`
-and has no `engine` option. Rust builds come from the teacss-rs packages. Publication is a separate step.
+and has no `engine` option. Rust builds come from the teacss-rs packages. From 0.10.0 this repository publishes
+only the 10 library packages (`core`, `config`, `runtime`, `directives`, `rule-helpers`, `autocomplete`, `classes` and
+the three presets); the build integrations, `@teacss/cli` and the language packages are private, `@teacss/vscode` is
+removed, and teacss-rs publishes the integration names, the `teacss` command and the VS Code extension. Publication is
+a separate step.
 Migration guidance is in the [0.8 upgrade guide](../guides/upgrading-to-0-8.md).
 
 TeaCSS generates CSS from a CSS entry and source tokens. `cn` and `recipe`

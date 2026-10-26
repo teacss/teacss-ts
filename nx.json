@@ -38,8 +38,7 @@
       "@teacss/rule-helpers",
       "@teacss/runtime",
       "@teacss/storybooks",
-      "@teacss/vite",
-      "@teacss/vscode"
+      "@teacss/vite"
     ],
     "projectsRelationship": "fixed",
     "version": {
