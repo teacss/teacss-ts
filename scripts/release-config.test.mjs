@@ -121,7 +121,7 @@ describe("release configuration", () => {
   it("uses the release orchestrators and keeps credentials out of the repository", () => {
     const root = JSON.parse(readFileSync("package.json", "utf8"));
 
-    expect(root.packageManager).toEqual("bun@1.4.3");
+    expect(root.packageManager).toEqual("bun@1.4.4");
     expect(root.scripts["prepare:release"]).toEqual("node scripts/prepare-release.mjs");
     expect(root.scripts.release).toEqual("node scripts/release.mjs");
     expect(root.scripts["release:vscode"]).toEqual("node scripts/release-vscode.mjs");
