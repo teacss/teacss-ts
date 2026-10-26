@@ -123,29 +123,9 @@ for its coverage and how to author presentation on top of it.
 
 ## Runtime classes
 
-Install `@teacss/classes` as an application dependency when components need
-conflict-aware class merging or typed variants. It is maintained in
-[teacss-rs](https://github.com/teacss/teacss-rs) since 0.10.1:
-
-```sh
-npm install @teacss/classes
-```
-
-```ts
-import { cn, recipe } from "@teacss/classes";
-
-cn("p:2 d:flex", "p:4"); // "d:flex p:4"
-
-const badge = recipe({
-  defaults: "d:inline-flex p:2",
-  variants: { tone: { accent: "bg-color:primary-800 text-color:primary-000" } },
-});
-```
-
-See [Runtime classes](skills/teacss/references/classes.md) for recipes,
-multi-element components, extension, and conflict boundaries. The engine comes
-from `@teacss/core` and each preset from its own package; runtime class helpers
-come only from `@teacss/classes`.
+`@teacss/classes` (`cn`, `recipe`) is maintained in
+[teacss-rs](https://github.com/teacss/teacss-rs/tree/master/packages/classes); install it as an application dependency when components need
+conflict-aware class merging or typed variants. Its usage reference lives there.
 
 ## Documentation
 

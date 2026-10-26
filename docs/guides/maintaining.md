@@ -332,7 +332,7 @@ least 1024px wide. Inspect `window.sizingResult` on `/`, `/optimized`, `/layers`
 and `/layers-optimized`. Each route checks 1,260 computed values covering
 individual and combined axis overrides, importance, responsive conditions,
 viewport units, physical/logical composition, and nested writing modes. Compare
-the specimens before and after `cn()` merging as well as the generated CSS.
+the specimens with the generated CSS.
 Chromium 153.0.8010.54, Firefox 156.0 and WebKit 26.6 each passed all four routes
 (5,040 checks per engine).
 

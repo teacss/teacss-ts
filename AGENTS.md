@@ -39,7 +39,7 @@ TeaCSS is a Bun workspace. `CLAUDE.md` points here.
   [Skill writing standard](docs/guides/maintaining.md#teacss-skill-writing).
 - Remove deprecated APIs and their compatibility paths; migrate callers and
   document replacements in the published Skill's upgrade guide.
-- Use `bun:test`; write direct `assertRule`, `assertMerge`, or `assertMatched`
+- Use `bun:test`; write direct `assertRule` or `assertMatched`
   assertions for Standard rule tests.
 
 ## Verify and submit

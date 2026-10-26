@@ -52,20 +52,8 @@ Programmatic integrations can call `preset.api.resolveIcon(name)`.
 
 ## Runtime merging
 
-Import the fixed Standard + Icons merger from `@teacss/classes`:
-
-```ts
-import { cn } from "@teacss/classes";
-
-cn("icon:lucide-check", "icon:lucide-x"); // "icon:lucide-x"
-cn("icon:bad icon:other icon:bad"); // "icon:bad"
-```
-
-All `icon:value` declarations share one conflict identity, without validating
-the value or checking whether the icon exists. With identical ordered conditions
-and importance, the last declaration wins. An important icon wins over ordinary
-icons under the same conditions. Bare `icon` has a separate keyword identity.
-CSS generation still requires a supported icon name; an invalid merge winner
-emits no icon CSS.
+`cn` from `@teacss/classes` merges all `icon:value` declarations by prefix
+without checking that the icon exists. That package is maintained in
+[teacss-rs](https://github.com/teacss/teacss-rs/tree/master/packages/classes). An invalid merge winner emits no icon CSS.
 
 Pre-1.0. Output follows the bundled Iconify datasets.

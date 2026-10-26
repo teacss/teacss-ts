@@ -273,30 +273,13 @@ is unsupported. Applications own translation, `dir`, and SSR's initial language.
 
 ## Class merging
 
-```ts
-import { cn } from "@teacss/classes";
+Runtime class merging (`cn`) lives in `@teacss/classes`, maintained in
+[teacss-rs](https://github.com/teacss/teacss-rs/tree/master/packages/classes).
 
-cn("p:4 d:flex", "p:8"); // "d:flex p:8"
-cn("p:4", "p:invalid"); // "p:invalid"
-cn("p:2@lang-en", "p:4@lang-en"); // "p:4@lang-en"
-cn("p:2@lang-ZH", "p:4@lang-zh"); // "p:4@lang-zh"
-```
-
-`cn` uses fixed Standard and Icons rules. Install and import `@teacss/classes`
-directly for runtime class composition.
-Merge uses prefix shape and ordered conditions, ignoring ASCII language-tag
-case while preserving each winning token's spelling. It does not validate values
-or condition support: malformed suffixes can merge but emit no CSS.
-Unknown declarations merge
-only by their own prefix; application shortcuts have no cross-prefix footprint.
-
-Native shorthands are emitted before their component overrides. For example,
-`cn("border:[1px_solid_red]", "border-t-width:4")` retains both classes and
-produces a 4px top border. Reversing those arguments leaves only the shorthand.
-The same ordering covers place/gap/columns, text families and corner shapes;
-explicit display and overflow can override `line-clamp`'s corresponding declarations.
-`animation-composition:` stays independent of `animation:` in either input order;
-merging a named animation preserves its additive or accumulating behavior.
+Native shorthands are emitted before their component overrides, so
+`border:[1px_solid_red] border-t-width:4` produces a 4px top border. The same
+ordering covers place/gap/columns, text families and corner shapes; explicit
+display and overflow can override `line-clamp`'s corresponding declarations.
 
 ## Source and condition boundaries
 

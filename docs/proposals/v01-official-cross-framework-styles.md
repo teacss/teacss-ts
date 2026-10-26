@@ -44,7 +44,7 @@ flowchart TD
 
 依据：[现有 commons 准入和边界](../specs/official-commons.md)、
 [当前 Official 契约](v00-teacss.md#official-and-icons)、
-[Classes 覆盖原则](../knowledge/classes-coverage-principles.md)、
+[Classes 覆盖原则](https://github.com/teacss/teacss-rs/blob/master/packages/classes/docs/coverage-principles.md)、
 [根级颜色和间距](../knowledge/role-schemes-and-density.md)。
 
 ## 2. 审查范围与证据

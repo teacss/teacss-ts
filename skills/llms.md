@@ -17,7 +17,6 @@ or [quick start](index.mdx) for a complete Vite setup. Read references as needed
 - [Standard](teacss/references/standard.md): seven roles, palette steps, scales and preflight.
 - [Property index](teacss/references/properties/index.md): exact prefixes and accepted values.
 - [Composition](teacss/references/composition.md): gradients, shadows, filters, transforms, animation, SVG.
-- [Classes](teacss/references/classes.md): `cn`, `recipe`, variants, types, extension.
 - [Icons](teacss/references/icons.md): collections, modes, scanning, accessibility, and missing glyphs.
 - [Presets](teacss/references/presets.md): Official components, patterns, prose.
 

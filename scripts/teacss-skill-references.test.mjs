@@ -94,7 +94,6 @@ describe("TeaCSS skill", () => {
     const openai = read(join(skillDir, "agents/openai.yaml"));
     const referenceTargets = [...new Set([...skill.matchAll(/\]\((references\/[^)#]+)(?:#[^)]+)?\)/g)].map((match) => match[1]))];
     const expectedTargets = [
-      "references/classes.md",
       "references/composition.md",
       "references/conditions.md",
       "references/design.md",
@@ -140,7 +139,6 @@ describe("TeaCSS skill", () => {
     expect(requiredIndexContent.filter((phrase) => !index.includes(phrase))).toEqual([]);
     expect(entries.includes("defineRecipe")).toEqual(false);
     expect(contract.includes("](teacss/SKILL.md)")).toEqual(true);
-    expect(/import \{[^}]*\bcn\b[^}]*\} from "@teacss\/classes"/.test(index)).toEqual(true);
     expect(index.includes("Design decisions:")).toEqual(false);
     expect(contract.includes("Make design decisions")).toEqual(false);
   });
@@ -201,15 +199,6 @@ describe("TeaCSS skill", () => {
 
     expect(requiredSyntax.filter((phrase) => !syntax.includes(phrase))).toEqual([]);
     expect(requiredLowLevel.filter((phrase) => !integrationAuthors.includes(phrase))).toEqual([]);
-  });
-
-  it("keeps the runtime API and recipe fields discoverable", () => {
-    const classes = read(join(referencesDir, "classes.md"));
-    const required = ["`cn`", "`recipe`", "`defaults`", "`variants`", "`defaultVariants`", "`compoundVariants`", "`className`", "`classKeys`", "`extend`", "`VariantProps`", "`ClassProp`", "`RecipeIntrospection`", "`__proto__`", "`toJSON`"];
-
-    expect(required.filter((name) => !classes.includes(name))).toEqual([]);
-    expect(classes.includes('from "@teacss/classes"')).toEqual(true);
-    expect(classes.includes("`@teacss/classes`")).toEqual(true);
   });
 
   it("distinguishes numeric spacing from named theme tokens", () => {

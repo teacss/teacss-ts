@@ -31,7 +31,6 @@ complete source tokens, safelist them, or pass them directly to Core.
 | `@teacss/core` | Parsing, matching, generation, preflights and layers; presets supply vocabulary. |
 | `@teacss/config`, `@teacss/runtime` | CSS entry resolution, source graph, transforms, watching and current-result publication. |
 | `@teacss/preset-*`, `@teacss/rule-helpers` | Utility vocabulary, defaults and rule-author support. |
-| `@teacss/classes` | Fixed Standard + Icons conflict rules and the numbered Official typography group, `cn`, `recipe`, `omitAttributes` and their types. |
 | Adapters and `@teacss/directives` | Host build lifecycle and CSS directives. |
 | Autocomplete, inspector and language tooling | Completion, diagnostics and editor integration. |
 | `@teacss/cli` | The `teacss-cli` command and the programmatic `build`, `checkProject` and `initializeConfig` API. |
@@ -543,78 +542,8 @@ These relation markers do not select colors or the global scheme.
 
 ## Runtime classes
 
-### `cn`
-
-Import `cn`, `recipe`, `omitAttributes`, and their types directly from
-`@teacss/classes`. No other package re-exports them. The runtime has fixed
-Standard + Icons semantics and one keyword group for Official's 54 numbered
-typography names; no external merger, conflict tables or injected recipe merger
-are supported. It composes strings without generating CSS or validating values.
-
-```ts
-cn("p-x:2", "p:4");                    // "p:4"
-cn("p:4", "p-x:2");                    // "p:4 p-x:2"
-cn("p:2", "p-x:4!");                   // "p:2 p-x:4!"
-cn("p:4", "p:invalid");                 // "p:invalid"
-cn("icon:bad icon:other icon:bad");     // "icon:bad"
-cn("p:1@lang-zh-CN", "p:2@lang-zh-cn"); // "p:2@lang-zh-cn"
-cn("label-3x", "heading-5x");           // "heading-5x"
-cn("label-3x!", "heading-5x");          // "label-3x!"
-```
-
-- Only identical ordered conditions compete; language-tag payloads alone ignore
-  ASCII case. Other case, condition order and repeated conditions stay significant.
-- A later token at equal importance removes a fully covered earlier token;
-  important effects defeat covered ordinary effects. Partial coverage keeps both,
-  subject to fixed composition rules. Several narrow tokens do not jointly remove
-  a broad token. Physical/logical axes remain distinct without element context.
-- `plc`, `pli` and `pls` cover their `alc`/`juc`, `ali`/`jui` and `als`/`jus`
-  pairs; a later single-axis token after a place token is kept.
-- `animation-composition:` is independent of `animation:` and survives either
-  argument order, including important animation declarations.
-- The exact bare names `label-Nx`, `prose-Nx` and `heading-Nx` (N = 1…9), including `-mono`, share one fixed keyword
-  group in `cn` and recipes, independently of enabled presets. Identical ordered
-  conditions compete across all three families: important wins over ordinary in
-  either order, otherwise the last token wins. Atomic `font-size:`,
-  `letter-spacing:` and `line-height:` remain independent and are retained in
-  either order, even when all three accompany a numbered token.
-- Unknown declarations and all `icon:value` declarations merge by prefix. Other
-  bare names have separate keyword identities, including semantic typography
-  names and unregistered steps. Shortcut internals and custom cross-prefix
-  relationships are opaque to the runtime. Invalid winners are not repaired.
-- Surviving expanded tokens keep their authored spelling and occurrence order.
-  Tokens are never split into residual utilities.
-
-Inputs include strings, nested arrays, truthy own dictionary keys, tagged
-templates, numbers and bigints. Ordinary zero values are ignored; template
-interpolation preserves them. Getters run on every applicable call, and user
-exceptions propagate. Caches are bounded private details, not configuration.
-
-Standard's private policy compiles into numeric descriptors and directional
-deletion tables. Filter, backdrop-filter, scrollbar-color and shadow also need
-sequence finalizers. Keep original fragments until one final merge: intermediate
-survivor strings lose information, so nested merges need not equal a flat call.
-
-### `recipe`
-
-| Field / operation | Contract |
-| --- | --- |
-| `defaults` | Base styles: string for one element, non-empty object for named slots. `root` is ordinary. |
-| `variants` | Additional styles when a choice is selected; multi-slot values target slot maps. |
-| `defaultVariants` | Initial choices used when a selection is omitted; `null` disables a selection. |
-| `compoundVariants` | Matching conditions plus `className`; multi-slot compounds use a map, or a string with unique non-empty `classKeys`. |
-| Caller `className` | Single-element call override; for multi-slot recipes, pass it to the returned slot resolver. |
-| `extend` | Inherits original fragments and choices from one recipe of the same loaded Classes module; cannot change single-/multi-slot mode. |
-
-Each resolved slot merges its fragments once. Safe static fragments may be
-preparsed, never premerged. Slot-local selections do not mutate siblings.
-Responsive styles use suffix conditions. Frozen `.config` exposes introspection;
-`VariantProps` extracts choices and `ClassProp` adds caller classes.
-
-Recipe libraries peer-depend on and externalize `@teacss/classes`. Libraries
-sharing that module share extension identity; separate physical Classes copies do not.
-`omitAttributes` removes owned HTML attributes case-insensitively without mutating
-input. `@teacss/classes` is maintained in teacss-rs from 0.10.1 on.
+`@teacss/classes` (`cn`, `recipe`, `omitAttributes`) is maintained in
+[teacss-rs](https://github.com/teacss/teacss-rs/tree/master/packages/classes) from 0.10.1 on; its contract and usage reference live there.
 
 ## Integrations and tooling
 
