@@ -315,7 +315,6 @@ follows `--spacing`.
 
 After adopting commons from [presets](presets.md), verify keyboard and pointer
 behavior, clipping, scaling, root colors, and the open and closed DOM states.
-`teacss-cli --check` prints the resolved configuration.
 
 ## Background patterns
 

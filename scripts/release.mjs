@@ -3,7 +3,6 @@ import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { assertArtifactIntegrity, assertUnpublished, npmRegistry, recordArtifacts, releasePackages } from "./release-artifacts.mjs";
-import { releaseVscode } from "./release-vscode.mjs";
 
 const workspaceRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -19,10 +18,8 @@ export function parseReleaseArguments(args) {
   throw new Error(`Unknown option: ${unknownOption}\nUsage: bun run release [--dry-run]`);
 }
 
-export async function releaseWorkspace({ dryRun = false, environment = process.env, root = workspaceRoot, fetchRegistry = fetch, log = console.log, releaseExtension = releaseVscode, runCommand = executeCommand } = {}) {
-  const localEnvironment = { ...environment };
-  delete localEnvironment.VSCE_PAT;
-  const localOptions = { cwd: root, env: localEnvironment };
+export async function releaseWorkspace({ dryRun = false, environment = process.env, root = workspaceRoot, fetchRegistry = fetch, log = console.log, runCommand = executeCommand } = {}) {
+  const localOptions = { cwd: root, env: { ...environment } };
   const readCommand = (command, args) => runCommand(command, args, { ...localOptions, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
   const commit = readCommand("git", ["rev-parse", "HEAD"]);
   const assertSnapshot = () => {
@@ -38,7 +35,6 @@ export async function releaseWorkspace({ dryRun = false, environment = process.e
   if (!dryRun) runCommand("npm", ["whoami", `--registry=${npmRegistry}`], localOptions);
   runCommand("bun", ["install", "--frozen-lockfile"], localOptions);
   assertSnapshot();
-  runCommand("bun", ["run", "prepare:release"], localOptions);
   runCommand("bun", ["run", "verify"], localOptions);
   assertSnapshot();
   runCommand("bun", ["run", "check:browser"], localOptions);
@@ -59,12 +55,6 @@ export async function releaseWorkspace({ dryRun = false, environment = process.e
     runCommand("bun", ["publish", join(directory, artifact.file), `--registry=${npmRegistry}`, "--tag=latest", "--access=public"], localOptions);
   }
   assertSnapshot();
-  if (!record.vscode) {
-    log(`[release] Skipped the VS Code Marketplace: it does not accept the prerelease version ${version}`);
-    return recordPath;
-  }
-  assertArtifactIntegrity(directory, record.vscode);
-  releaseExtension({ environment, artifactPath: join(directory, record.vscode.file) });
   return recordPath;
 }
 

@@ -158,7 +158,7 @@ describe("TeaCSS skill", () => {
     expect(integrations.includes('import "./index.css";')).toEqual(true);
     expect(integrations.includes("npm, pnpm, Yarn, or Bun")).toEqual(true);
     expect(integrations.includes("`@teacss/vite vite`")).toEqual(true);
-    expect(integrations.includes("include the generated `tea.css`")).toEqual(true);
+    expect(integrations.includes("Include the generated CSS file")).toEqual(true);
     expect(integrations.includes('{ pluginTeacss } from "@teacss/astro"')).toEqual(true);
     expect(integrations.includes('pluginTeacss } from "@teacss/rsbuild"')).toEqual(true);
     expect(integrations.includes('pluginTeacss } from "@teacss/bun"')).toEqual(true);

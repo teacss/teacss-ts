@@ -15,7 +15,11 @@ at-rules.
 
 ## Quick start
 
-Install the Vite adapter with the preset packages the CSS entry below names:
+From 0.10.0 the build adapters, such as `@teacss/vite`, and the `teacss` command
+are published by [teacss-rs](https://github.com/teacss/teacss-rs); this repository
+publishes the TypeScript libraries (`@teacss/core`, the presets, `@teacss/classes`
+and the other engine packages). Install the Vite adapter with the preset packages
+the CSS entry below names:
 
 ```sh
 npm install --save-dev vite @teacss/vite @teacss/preset-standard @teacss/preset-icons @teacss/preset-official
@@ -139,9 +143,9 @@ const badge = recipe({
 ```
 
 See [Runtime classes](skills/teacss/references/classes.md) for recipes,
-multi-element components, extension, and conflict boundaries. The `teacss-cli`
-command comes from `@teacss/cli`, the engine from `@teacss/core`, and each preset
-from its own package; runtime class helpers come only from `@teacss/classes`.
+multi-element components, extension, and conflict boundaries. The engine comes
+from `@teacss/core` and each preset from its own package; runtime class helpers
+come only from `@teacss/classes`.
 
 ## Documentation
 

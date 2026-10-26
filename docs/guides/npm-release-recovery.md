@@ -1,14 +1,12 @@
 # Recovering a Partial npm Release
 
-Use this runbook when only some of the 19 public packages reach npm. Work from
+Use this runbook when only some of the 10 public packages reach npm. Work from
 the exact clean commit recorded by the release command. Published versions are
 immutable: never overwrite, unpublish, or rebuild the same version from
 different contents.
 
 The main `bun run release` command rejects any already published target version,
-including during a dry run. Do not rerun it to recover a partial release. The
-private `@teacss/vscode` package is not part of the npm inventory; Marketplace
-upload starts only after every npm artifact uploads successfully.
+including during a dry run. Do not rerun it to recover a partial release.
 
 ## 1. Preserve the release snapshot and resolve the failure
 
@@ -20,7 +18,7 @@ directory printed by the command:
 ```
 
 Its `release.json` records the commit, version, Bun and Node versions, registry,
-tag, access, and SHA-512 integrity of each npm tarball and the VSIX. The saved
+tag, access, and SHA-512 integrity of each npm tarball. The saved
 `bun.lock` and browser report also have recorded SHA-512 integrity. The npm packages
 are listed in dependency order. These are the actual upload files, packed after
 both `bun run verify` and `bun run check:browser` passed. The record describes
@@ -48,7 +46,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 const directory = process.env.TEACSS_RELEASE_DIR;
 const record = JSON.parse(readFileSync(join(directory, 'release.json'), 'utf8'));
-for (const artifact of [...record.packages, record.vscode, record.lockfile, record.browser]) {
+for (const artifact of [...record.packages, record.lockfile, record.browser]) {
   const bytes = readFileSync(join(directory, artifact.file));
   const integrity = `sha512-${createHash('sha512').update(bytes).digest('base64')}`;
   if (integrity !== artifact.integrity) throw new Error(`Changed artifact: ${artifact.file}`);
@@ -72,25 +70,16 @@ check them against the saved record:
 release_version=0.9.4
 release_registry=https://registry.npmjs.org/
 release_packages=(
-  @teacss/astro
   @teacss/autocomplete
-  @teacss/bun
   @teacss/classes
-  @teacss/cli
   @teacss/config
   @teacss/core
   @teacss/directives
-  @teacss/inspector
-  @teacss/language-server
-  @teacss/language-service
-  @teacss/postcss
   @teacss/preset-icons
   @teacss/preset-official
   @teacss/preset-standard
-  @teacss/rsbuild
   @teacss/rule-helpers
   @teacss/runtime
-  @teacss/vite
 )
 published_packages=()
 missing_packages=()
@@ -142,9 +131,9 @@ dependencies. Remove only `--dry-run` to publish. Recheck the exact npm
 version and integrity before advancing. If it appeared meanwhile, inventory
 again; never use `--tolerate-republish`.
 
-## 5. Validate the release and upload the saved VSIX
+## 5. Validate the release
 
-Run the inventory again; `missing_packages` must be empty. For all 19
+Run the inventory again; `missing_packages` must be empty. For all 10
 packages, verify the exact version, `dist.integrity`, and `latest` tag:
 
 ```sh
@@ -159,20 +148,12 @@ npm dist-tag add "@teacss/core@0.9.4" latest \
   --registry=https://registry.npmjs.org/
 ```
 
-In a clean directory outside the repository, install one adapter, its host
-tool, `@teacss/preset-standard`, and `@teacss/classes`. Build a small consumer and verify generated
-CSS plus one `cn` or `recipe` result.
+In a clean directory outside the repository, install `@teacss/core`,
+`@teacss/preset-standard`, and `@teacss/classes`. Generate CSS with
+`createGenerator` and verify the output plus one `cn` or `recipe` result.
 
-Check whether the Marketplace version already exists. If missing, upload the
-saved VSIX instead of rebuilding the extension:
-
-```sh
-node packages-integrations/vscode/node_modules/@vscode/vsce/vsce publish \
-  --packagePath "$TEACSS_RELEASE_DIR/teacss.vsix"
-```
-
-Create and push the annotated release tag only after npm, Marketplace, and the
-consumer smoke test pass:
+Create and push the annotated release tag only after npm and the consumer smoke
+test pass:
 
 ```sh
 git tag -a v0.9.4 -m "TeaCSS 0.9.4"

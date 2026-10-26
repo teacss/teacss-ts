@@ -77,14 +77,6 @@ export function assertArtifactIntegrity(directory, artifact) {
   if (summarizeArtifact(directory, artifact.file).integrity !== artifact.integrity) throw new Error(`Artifact integrity changed: ${artifact.file}; restore the original release snapshot before continuing`);
 }
 
-export const isPrerelease = (version) => version.includes("-");
-
-function packVscode(root, directory, runCommand, localOptions) {
-  runCommand("bun", ["run", "--filter", "@teacss/vscode", "package"], localOptions);
-  copyFileSync(join(root, "packages-integrations", "vscode", "teacss.vsix"), join(directory, "teacss.vsix"));
-  return "teacss.vsix";
-}
-
 export function recordArtifacts({ root, packages, commit, version, packageManager, dryRun, runCommand, localOptions }) {
   const releases = join(root, ".cache", "releases");
   mkdirSync(releases, { recursive: true });
@@ -95,8 +87,6 @@ export function recordArtifacts({ root, packages, commit, version, packageManage
     runCommand("bun", ["pm", "pack", "--filename", join(directory, file), "--ignore-scripts", "--quiet"], { ...localOptions, cwd: packageRoot });
     return { name: manifest.name, version: manifest.version, ...summarize(file) };
   });
-  // The Marketplace accepts only major.minor.patch, so a prerelease ships npm packages alone.
-  const vscode = isPrerelease(version) ? null : packVscode(root, directory, runCommand, localOptions);
   copyFileSync(join(root, "bun.lock"), join(directory, "bun.lock"));
   copyFileSync(join(root, ".cache", "browser-checks", "report.json"), join(directory, "browser-report.json"));
   const record = {
@@ -110,7 +100,6 @@ export function recordArtifacts({ root, packages, commit, version, packageManage
     tag: "latest",
     access: "public",
     packages: artifacts,
-    vscode: vscode && summarize(vscode),
     lockfile: summarize("bun.lock"),
     browser: summarize("browser-report.json"),
   };

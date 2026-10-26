@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { cliToolBoundaryErrors, measurementRuntimeError, packedDependencyErrors, publicPackageDistError, recipeIdentityFailureError, recipeIdentityResultError, retiredMergeExportErrors, runtimeGraphBudgetErrors } from "./check-packaging.mjs";
+import { measurementRuntimeError, packedDependencyErrors, publicPackageDistError, recipeIdentityFailureError, recipeIdentityResultError, retiredMergeExportErrors, runtimeGraphBudgetErrors } from "./check-packaging.mjs";
 
 describe("packaging policy", () => {
   it("requires the pinned Bun compressor instead of the host Node zlib", () => {
@@ -46,12 +46,6 @@ describe("packaging policy", () => {
     ]);
     expect(retiredMergeExportErrors({ name: "@teacss/preset-icons", peerDependencies: { "@teacss/classes": "*" } })).toEqual(["@teacss/preset-icons: peerDependencies must not depend on the classes runtime"]);
     expect(retiredMergeExportErrors({ name: "@teacss/preset-standard", devDependencies: { "@teacss/classes": "workspace:*" } })).toEqual([]);
-  });
-
-  it("keeps the teacss-cli command on @teacss/cli without a Classes dependency", () => {
-    expect(cliToolBoundaryErrors({ name: "@teacss/core" })).toEqual([]);
-    expect(cliToolBoundaryErrors({ name: "@teacss/cli", bin: { "teacss-cli": "./bin/teacss-cli.mjs" } })).toEqual([]);
-    expect(cliToolBoundaryErrors({ name: "@teacss/cli", dependencies: { "@teacss/classes": "workspace:*" } })).toEqual(["@teacss/cli: dependencies must not include @teacss/classes", "@teacss/cli: bin.teacss-cli must point to ./bin/teacss-cli.mjs"]);
   });
 
   it("requires Bun tarballs to replace workspace and catalog protocols exactly", () => {

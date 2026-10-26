@@ -1,7 +1,7 @@
 # Build Integrations
 
 Install these adapters and the entry's presets as dev dependencies; runtime `@teacss/classes`
-is an application dependency. Use npm, pnpm, Yarn, or Bun.
+is an application dependency. From 0.10.0 teacss-rs publishes the adapters. Use npm, pnpm, Yarn, or Bun.
 All use the same [CSS entry](setup.md#css-entry).
 
 | Build system | Development packages | Load generated CSS |
@@ -12,7 +12,7 @@ All use the same [CSS entry](setup.md#css-entry).
 | Bun Build | `@teacss/bun` (requires Bun runtime) | Import `virtual:teacss.css` |
 | PostCSS | `@teacss/postcss postcss` | Include the processed CSS entry |
 | Next.js | `@teacss/postcss postcss` | Import the CSS entry in the root layout |
-| CLI | `@teacss/cli` | Link `-o` output |
+| CLI | `teacss` (teacss-rs, 0.10.0+) | Link the output file |
 
 ## Engine
 
@@ -164,25 +164,8 @@ The default and named `pluginTeacss` exports are identical.
 
 ## CLI
 
-`@teacss/cli` provides the `teacss-cli` command and the programmatic `build` API:
-
-```ts
-import { build } from "@teacss/cli";
-```
-
-Run it with the package manager's local-binary command:
-
-```sh
-npx teacss-cli "src/**/*.{js,jsx,ts,tsx,html}" -o tea.css --watch
-```
-
-Import, link, or otherwise include the generated `tea.css` in the application.
-
-- Without a CSS entry, select presets explicitly, such as `--preset standard`.
-- `--check` prints the resolved entry, presets, sources, rule count, and shortcut
-  count without generating CSS.
-- `--rewrite` writes source-transformer results (such as `:css:`) back to files.
-  An empty result contributes no original utility tokens and can empty that file.
+From 0.10.0 the standalone `teacss` command ships with teacss-rs (`teacss build`,
+`teacss watch`). Include the generated CSS file in the application.
 
 ### Source declarations during watch
 

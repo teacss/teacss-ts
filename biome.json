@@ -17,7 +17,6 @@
       "!stories/standard/_vocab/tableLoaders.generated.ts",
       "!index.css",
       "!examples/**/*.css",
-      "!packages-integrations/vscode/demo/**/*.css",
       "!stories/standard/_learning/*.generated.ts",
       "!stories/standard/_learning/*.generated.json",
       "!stories/standard/_learning/rules.generated/**/*",

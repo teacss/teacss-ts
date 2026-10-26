@@ -2,7 +2,6 @@ import { describe, expect, it } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import languageServerConfig from "../packages-integrations/language-server/tsdown.config.mts";
 import languageServiceConfig from "../packages-integrations/language-service/tsdown.config.mts";
-import vscodeConfigs from "../packages-integrations/vscode/tsdown.config.mts";
 import presetOfficialConfig from "../packages-presets/preset-official/tsdown.config.mts";
 
 const presetOfficialManifest = JSON.parse(readFileSync(new URL("../packages-presets/preset-official/package.json", import.meta.url), "utf8"));
@@ -91,10 +90,5 @@ describe("integration build configuration", () => {
     expect(languageServiceConfig.deps?.dts?.neverBundle).toEqual(["@teacss/autocomplete", "@teacss/config", "@teacss/core", "@teacss/preset-standard", "@teacss/runtime"]);
     expect(languageServiceManifest.dependencies["@teacss/core"]).toEqual("workspace:*");
     expect(languageServiceManifest.devDependencies["@teacss/core"]).toEqual(undefined);
-  });
-
-  it("explicitly allows dependency bundling for both self-contained VS Code applications", () => {
-    expect(vscodeConfigs[0].deps).toEqual({ neverBundle: ["vscode"], onlyBundle: false });
-    expect(vscodeConfigs[1].deps).toEqual({ neverBundle: ["vscode"], onlyBundle: false });
   });
 });
