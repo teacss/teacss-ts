@@ -1,7 +1,19 @@
-# Upgrade to 0.9.x
+# Upgrade to 0.10.x
 
 Check the installed version in the lockfile, then apply every section from
 that version forward. Removed names have no aliases.
+
+## From 0.9.4
+
+Output is unchanged. teacss-ts now publishes only the libraries (`@teacss/core`,
+`config`, `runtime`, `directives`, `rule-helpers`, `autocomplete`, `classes`
+and the presets).
+
+- From 0.10.0 teacss-rs publishes the adapters, the `teacss` command and the
+  VS Code extension under the same names.
+- Replace `teacss/core` and `teacss/preset-*` imports with `@teacss/*`, and
+  install every preset package the entry's `@presets` names.
+- Remove `engine` options and `TEACSS_ENGINE`; generation is TypeScript only.
 
 ## From 0.8.5
 

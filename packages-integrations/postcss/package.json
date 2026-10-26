@@ -1,6 +1,6 @@
 {
   "name": "@teacss/postcss",
-  "version": "0.9.4",
+  "version": "0.10.0",
   "private": true,
   "description": "PostCSS plugin for TeaCSS — generate utilities within a PostCSS pipeline.",
   "homepage": "https://css.teasim.com",

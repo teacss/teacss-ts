@@ -3,6 +3,7 @@
 This contract describes the verified repository implementation, pre-1.0.
 Published npm packages and the VS Code Marketplace extension are **0.9.4** (`latest`, with `@teacss/engine` 0.9.4,
 which defaults to the Rust engine), from `c2537b96` on 2026-10-26. 0.8.3 was skipped.
+The repository is prepared for **0.10.0** (npm only, the 10 library packages); publication is a separate step.
 The repository has since become pure TypeScript: `@teacss/core` no longer depends on `@teacss/engine`
 and has no `engine` option. Rust builds come from the teacss-rs packages. From 0.10.0 this repository publishes
 only the 10 library packages (`core`, `config`, `runtime`, `directives`, `rule-helpers`, `autocomplete`, `classes` and

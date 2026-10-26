@@ -1,6 +1,6 @@
 {
   "name": "@teacss/language-server",
-  "version": "0.9.4",
+  "version": "0.10.0",
   "private": true,
   "description": "Standalone LSP server for TeaCSS — completion, hover, color, and token highlighting over stdio.",
   "homepage": "https://css.teasim.com",

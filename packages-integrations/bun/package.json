@@ -1,6 +1,6 @@
 {
   "name": "@teacss/bun",
-  "version": "0.9.4",
+  "version": "0.10.0",
   "private": true,
   "description": "Bun plugin for TeaCSS — generate utilities and inline @apply via Bun.build.",
   "homepage": "https://css.teasim.com",
