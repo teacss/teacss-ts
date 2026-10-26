@@ -139,18 +139,6 @@ export function Using() {
               </td>
               <td>Vite apps that can import the generated virtual stylesheet.</td>
             </tr>
-            <tr>
-              <td>
-                <code>@teacss/rsbuild</code>
-              </td>
-              <td>Rsbuild apps that import the real CSS entry.</td>
-            </tr>
-            <tr>
-              <td>
-                <code>@teacss/astro</code>, <code>@teacss/postcss</code>, <code>@teacss/bun</code>
-              </td>
-              <td>Astro integration, CSS transforms, or Bun build plugins.</td>
-            </tr>
           </tbody>
         </GuideTable>
       </GuideStep>

@@ -1,7 +1,0 @@
-@presets "standard";
-@source "./**/*.{astro,ts,tsx}";
-@custom {
-  --color-brand-500: #4f46e5;
-  --color-brand-850: #312e81;
-}
-@teacss;

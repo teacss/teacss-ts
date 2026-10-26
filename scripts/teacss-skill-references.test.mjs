@@ -155,18 +155,10 @@ describe("TeaCSS skill", () => {
     const setupForms = ['pluginTeacss } from "@teacss/vite"', '@source "./**/*.{js,jsx,ts,tsx,html}"', "// @teacss-include", "@teacss;", "@custom", "--font-family-<name>", "@os-dark", "data-css-theme", "data-css-appearance"];
     expect(setupForms.filter((form) => !setup.includes(form))).toEqual([]);
     expect(conditions.includes("modeSelectors")).toEqual(true);
-    expect(integrations.includes('import "./index.css";')).toEqual(true);
     expect(integrations.includes("npm, pnpm, Yarn, or Bun")).toEqual(true);
     expect(integrations.includes("`@teacss/vite vite`")).toEqual(true);
     expect(integrations.includes("Include the generated CSS file")).toEqual(true);
-    expect(integrations.includes('{ pluginTeacss } from "@teacss/astro"')).toEqual(true);
-    expect(integrations.includes('pluginTeacss } from "@teacss/rsbuild"')).toEqual(true);
-    expect(integrations.includes('pluginTeacss } from "@teacss/bun"')).toEqual(true);
-    expect(integrations.includes('watchTeacssBuild } from "@teacss/bun"')).toEqual(true);
-    expect(integrations.includes('pluginTeacss } from "@teacss/postcss"')).toEqual(true);
     expect(tooling.includes('pluginTeacss } from "@teacss/vite"')).toEqual(true);
-    expect(integrations.includes("await session.dispose()")).toEqual(true);
-    expect(tooling.includes("Install `@teacss/inspector` as a development dependency")).toEqual(true);
     expect(adapterGuidance.includes('from "teacss/vite"')).toEqual(false);
     expect(adapterGuidance.includes('from "teacss/astro"')).toEqual(false);
     expect(adapterGuidance.includes('from "teacss/rsbuild"')).toEqual(false);

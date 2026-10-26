@@ -1,7 +1,0 @@
-@presets "standard";
-@source "./**/*.{ts,tsx}";
-@custom {
-  --color-brand-500: #0f766e;
-  --color-brand-850: #134e4a;
-}
-@teacss;

@@ -58,7 +58,7 @@ describe("release artifacts", () => {
   it("includes every public workspace in the actual release inventory", () => {
     const { version } = require("../package.json");
     const packages = releasePackages(process.cwd(), version);
-    expect(packages).toHaveLength(19);
+    expect(packages).toHaveLength(14);
     expect(packages.every(({ manifest }) => !manifest.private && manifest.version === version)).toBe(true);
     const positions = new Map(packages.map(({ manifest }, index) => [manifest.name, index]));
     for (const [index, { manifest }] of packages.entries()) {

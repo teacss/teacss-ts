@@ -1,19 +1,14 @@
 #!/usr/bin/env node
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdir, readdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
-import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
 import { build as viteBuild } from "vite";
 import { createGenerator } from "../packages-engine/core/dist/index.js";
-import { pluginTeacss as astroPlugin } from "../packages-integrations/astro/dist/index.js";
 import { build as cliBuild } from "../packages-integrations/cli/dist/index.mjs";
-import { pluginTeacss as postcssPlugin } from "../packages-integrations/postcss/dist/index.js";
-import { pluginTeacss as rsbuildPlugin } from "../packages-integrations/rsbuild/dist/index.js";
 import { pluginTeacss as vitePlugin } from "../packages-integrations/vite/dist/index.js";
 import { presetStandard } from "../packages-presets/preset-standard/dist/index.js";
 import { launchOptions } from "./lib/browser-launch.mjs";
@@ -29,7 +24,7 @@ const expectedFonts = new Map(
 const config = { presets: [presetStandard()], content: { filesystem: [] } };
 const body = '<main id="sample" style="font-family:var(--font-family-sans);font-size:24px">Hello 0123</main>';
 const html = (stylesheet) => `<!doctype html><html lang="en"><meta charset="utf-8"><link rel="stylesheet" href="${stylesheet}"><title>Geist font delivery</title>${body}</html>`;
-const hosts = ["vite", "astro", "rsbuild", "bun", "postcss", "cli"];
+const hosts = ["vite", "cli"];
 const dirs = new Map(hosts.map((host) => [host, join(output, host, "dist")]));
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
@@ -46,57 +41,6 @@ await writeFile(join(viteRoot, "index.html"), `<!doctype html><html lang="en"><m
 await writeFile(join(viteRoot, "main.js"), 'import "virtual:teacss.css";');
 await viteBuild({ root: viteRoot, base: "/vite/", configFile: false, logLevel: "silent", plugins: vitePlugin(config), build: { rollupOptions: { output: { assetFileNames: (asset) => (asset.names[0]?.endsWith(".woff2") ? "resources/[name]-[hash][extname]" : "styles/[name]-[hash][extname]") } } } });
 console.log("font fixture: Vite built");
-
-const astroRoot = await fixture("astro");
-await symlink(join(root, "packages-integrations/astro/node_modules"), join(astroRoot, "node_modules"), "dir");
-await mkdir(join(astroRoot, "src/pages"), { recursive: true });
-await writeFile(join(astroRoot, "src/pages/index.astro"), `<!doctype html><html lang="en"><head><meta charset="utf-8"/><title>Geist Astro</title></head><body>${body}</body></html>`);
-const astroRequire = createRequire(new URL("../packages-integrations/astro/package.json", import.meta.url));
-const { build: astroBuild } = await import(pathToFileURL(astroRequire.resolve("astro")).href);
-await astroBuild({ root: astroRoot, base: "/astro/", configFile: false, integrations: [astroPlugin(config)], build: { inlineStylesheets: "never" }, logLevel: "silent" });
-console.log("font fixture: Astro built");
-
-const rsbuildRoot = await fixture("rsbuild");
-await writeFile(join(rsbuildRoot, "main.js"), 'import "./index.css";');
-await writeFile(join(rsbuildRoot, "index.css"), "@teacss;");
-await writeFile(join(rsbuildRoot, "template.html"), `<!doctype html><html lang="en"><meta charset="utf-8"><body>${body}</body></html>`);
-const rsbuildRequire = createRequire(new URL("../packages-integrations/rsbuild/package.json", import.meta.url));
-const { createRsbuild } = await import(pathToFileURL(rsbuildRequire.resolve("@rsbuild/core")).href);
-const rsbuild = await createRsbuild({
-  cwd: rsbuildRoot,
-  rsbuildConfig: {
-    mode: "production",
-    source: { entry: { main: join(rsbuildRoot, "main.js") } },
-    html: { template: join(rsbuildRoot, "template.html") },
-    output: { distPath: { root: dirs.get("rsbuild") }, assetPrefix: "/rsbuild/", sourceMap: { css: true } },
-    plugins: [rsbuildPlugin({ config, contents: [] })],
-    logLevel: "silent",
-  },
-});
-await rsbuild.build();
-console.log("font fixture: Rsbuild built");
-
-const bunRoot = await fixture("bun");
-await writeFile(join(bunRoot, "main.ts"), 'import "virtual:teacss.css"; console.log("font fixture");');
-const bunScript = `import {pluginTeacss} from ${JSON.stringify(join(root, "packages-integrations/bun/dist/index.js"))};\nimport {presetStandard} from ${JSON.stringify(join(root, "packages-presets/preset-standard/dist/index.js"))};\nconst result=await Bun.build({root:${JSON.stringify(bunRoot)},entrypoints:[${JSON.stringify(join(bunRoot, "main.ts"))}],outdir:${JSON.stringify(dirs.get("bun"))},publicPath:"/bun/",naming:{entry:"styles/[name]-[hash].[ext]"},sourcemap:"external",plugins:[pluginTeacss({presets:[presetStandard()],content:{filesystem:[]}})]});if(!result.success)throw new Error(String(result.logs));`;
-const bunFile = join(bunRoot, "build.ts");
-await writeFile(bunFile, bunScript);
-const bunResult = spawnSync("bun", [bunFile], { cwd: root, encoding: "utf8", timeout: 60000 });
-assert.equal(bunResult.status, 0, bunResult.stdout + bunResult.stderr);
-const bunCss = (await readdir(join(dirs.get("bun"), "styles"))).find((name) => name.endsWith(".css"));
-assert.ok(bunCss);
-await writeFile(join(dirs.get("bun"), "index.html"), html(`./styles/${bunCss}`));
-console.log("font fixture: Bun built");
-
-const postcssRoot = await fixture("postcss");
-const postcssRequire = createRequire(new URL("../packages-integrations/postcss/package.json", import.meta.url));
-const { default: postcss } = await import(pathToFileURL(postcssRequire.resolve("postcss")).href);
-const postcssOutput = join(dirs.get("postcss"), "nested/style.css");
-const postcssResult = await postcss([postcssPlugin({ configOrPath: config })]).process("@teacss;", { from: join(postcssRoot, "input.css"), to: postcssOutput, map: { inline: false } });
-await writeFile(postcssOutput, postcssResult.css);
-await writeFile(`${postcssOutput}.map`, postcssResult.map.toString());
-await writeFile(join(dirs.get("postcss"), "index.html"), html("./nested/style.css"));
-console.log("font fixture: PostCSS built");
 
 const cliRoot = await fixture("cli");
 await writeFile(join(cliRoot, "index.css"), '@presets "standard"; @source "./source.html"; @teacss;');
@@ -119,7 +63,7 @@ const server = createServer(async (request, response) => {
       response.writeHead(404).end();
       return;
     }
-    const file = resolve(directory, rest.join("/") || (host === "rsbuild" ? "main.html" : "index.html"));
+    const file = resolve(directory, rest.join("/") || "index.html");
     if (!file.startsWith(`${directory}/`)) {
       response.writeHead(403).end();
       return;

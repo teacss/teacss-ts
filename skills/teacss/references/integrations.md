@@ -7,11 +7,6 @@ All use the same [CSS entry](setup.md#css-entry).
 | Build system | Development packages | Load generated CSS |
 | --- | --- | --- |
 | [Vite](setup.md#vite) | `@teacss/vite vite` | Import `virtual:teacss.css` |
-| Astro | `@teacss/astro astro vite` | Injected by default |
-| Rsbuild | `@teacss/rsbuild @rsbuild/core` | Import the CSS entry |
-| Bun Build | `@teacss/bun` (requires Bun runtime) | Import `virtual:teacss.css` |
-| PostCSS | `@teacss/postcss postcss` | Include the processed CSS entry |
-| Next.js | `@teacss/postcss postcss` | Import the CSS entry in the root layout |
 | CLI | `@teacss/cli` (`teacss-cli`) | Link the output file |
 
 ## Engine
@@ -23,12 +18,11 @@ Code extension as plain versions on `latest`.
 
 ## Authored easing and Lightning CSS
 
-Vite/Astro and Rsbuild preserve calculated Bézier x ranges before owned
-Lightning CSS optimization paths, without changing literal coordinates or y
-overshoot. This also covers CSS Modules and custom generated preflights.
-Vite's PostCSS path guards the resulting CSS after user PostCSS plugins run;
-Rsbuild guards imported CSS and PostCSS output before its native CSS loader
-and minifier. Source maps retain authored positions.
+Vite preserves calculated Bézier x ranges before owned Lightning CSS
+optimization paths, without changing literal coordinates or y overshoot. This
+also covers CSS Modules and custom generated preflights. Vite's PostCSS path
+guards the resulting CSS after user PostCSS plugins run. Source maps retain
+authored positions.
 
 Vite's native `css.transformer: "lightningcss"` also preserves calculated easing
 in imported `.css` files and compiled Sass and Less, including entry files,
@@ -37,7 +31,7 @@ functions are covered through their compiled CSS. User hooks run once; import
 conditions, asset URLs, source maps, compiler options and configured Lightning
 CSS visitors are retained. No configuration or transformer change is needed.
 Valid calculations remain valid syntax regardless of browser support.
-External optimizers after the CLI or PostCSS adapter need their own correction.
+External optimizers after the CLI need their own correction.
 
 `@teacss/vite` sets `css.transformer` and `build.cssMinify` to Lightning CSS
 for production builds. Since 0.9.1 the dev server keeps Vite's PostCSS
@@ -46,121 +40,6 @@ calculated easing stays repaired. `lightningcss: true` or an options object
 (`targets`, `drafts`) applies Lightning CSS to the dev server too;
 `lightningcss: false` keeps PostCSS and esbuild everywhere; your own
 `css.transformer` or `build.cssMinify` always wins.
-
-## Astro
-
-```ts
-import { defineConfig } from "astro/config";
-import { pluginTeacss } from "@teacss/astro";
-
-export default defineConfig({
-  integrations: [pluginTeacss()],
-});
-```
-
-`injectEntry: false` requires manually importing `virtual:teacss.css`.
-A string replaces the default statement and must retain that import;
-`injectExtra` adds modules.
-
-## Rsbuild
-
-```ts
-import { defineConfig } from "@rsbuild/core";
-import { pluginTeacss } from "@teacss/rsbuild";
-
-export default defineConfig({
-  plugins: [pluginTeacss()],
-});
-```
-
-For an entry at `src/index.css`, import it from `src/index.tsx` so Rsbuild
-replaces its `@teacss;` marker:
-
-```ts
-import "./index.css";
-```
-
-Rsbuild preserves native `:dir()`; custom CSS processing must not rewrite it to `:lang()`.
-
-Positive `@source` roots trigger rebuilds, including those from local CSS imports.
-Entries without sources use default discovery. `pluginTeacss({ contents: [...] })`
-replaces scanning; `contents: []` scans nothing. Imported configuration also
-supplies `@apply`.
-
-## Bun Build
-
-```ts
-import { pluginTeacss } from "@teacss/bun";
-
-await Bun.build({
-  entrypoints: ["./src/index.ts"],
-  outdir: "./dist",
-  plugins: [pluginTeacss()],
-});
-```
-
-Import `virtual:teacss.css` from the application entry. Bun Build does not run
-source transformers such as [`:css:`](syntax.md#compile-class-transformer).
-
-To watch both the CSS entry and source graph:
-
-```ts
-import { watchTeacssBuild } from "@teacss/bun";
-
-const session = await watchTeacssBuild(
-  {
-    entrypoints: ["./src/index.ts"],
-    outdir: "./dist",
-  },
-  {
-    configOrPath: "./index.css",
-    onBuild: (result) => console.log(result.outputs),
-    onError: (error) => console.error(error),
-  },
-);
-
-// Call during application shutdown:
-await session.dispose();
-```
-
-The session exposes the latest successful `result`/`version` and background
-`error`. `dispose()` stops watching and waits for active work.
-
-## PostCSS
-
-```js
-import { pluginTeacss } from "@teacss/postcss";
-
-export default {
-  plugins: [pluginTeacss()],
-};
-```
-
-Include the processed CSS entry in the application stylesheet pipeline.
-Utilities replace `@teacss;`; positive `@source` globs produce dependency
-messages for runners that support them.
-
-All stylesheets, including `@apply`/`theme()`/`@screen`-only files, share one entry
-per plugin instance. [Discovery](setup.md#entry-discovery) starts at plugin `cwd`,
-not stylesheet directories or ancestors. Outside the project root, set `cwd`
-or `configOrPath` explicitly.
-
-## Next.js
-
-Next.js serializes PostCSS configuration for build workers. Reference the plugin
-by package name:
-
-```js
-// postcss.config.mjs
-export default {
-  plugins: {
-    "@teacss/postcss": {},
-  },
-};
-```
-
-Import the CSS entry once from the root layout; no `virtual:teacss.css`.
-The default and named `pluginTeacss` exports are identical.
 
 ## CLI
 
@@ -177,11 +56,10 @@ Include the generated CSS file in the application. Without a CSS entry, pass
 ### Source declarations during watch
 
 `@shortcut` and `@safelist` declarations in `@source`-matched CSS update live.
-The CLI, Vite development and build watch, and `watchTeacssBuild` pick up files
+The CLI and Vite development and build watch pick up files
 and source roots that are created, changed, removed or recreated, including
 external absolute paths and symlinked files or directories; a 500 ms check
-catches changes the native watcher misses. A reused PostCSS processor sees the
-same changes on its next run. Exclusions still apply, and utility extraction
+catches changes the native watcher misses. Exclusions still apply, and utility extraction
 still follows the CLI entry patterns and Vite's loaded-module filter. A failed
 or partial read keeps the last accepted configuration until a complete
 replacement loads.

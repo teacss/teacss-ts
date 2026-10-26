@@ -26,21 +26,15 @@
       "@teacss/preset-standard/constants": ["./packages-presets/preset-standard/src/constants.ts"],
       "@teacss/preset-icons": ["./packages-presets/preset-icons/src/index.ts"],
       "@teacss/preset-official": ["./packages-presets/preset-official/src/index.ts"],
-      "@teacss/bun": ["./packages-integrations/bun/src/index.ts"],
       "@teacss/cli": ["./packages-integrations/cli/src/index.ts"],
-      "@teacss/postcss": ["./packages-integrations/postcss/src/index.ts"],
-      "@teacss/postcss/esm": ["./packages-integrations/postcss/src/esm.ts"],
-      "@teacss/rsbuild": ["./packages-integrations/rsbuild/src/index.ts"],
       "@teacss/storybooks": ["./packages-integrations/storybooks/src/index.ts"],
       "@teacss/storybooks/standard": ["./packages-integrations/storybooks/src/standard/index.ts"],
       "@teacss/storybooks/standard/*": ["./packages-integrations/storybooks/src/standard/*"],
       "@teacss/storybooks/testing": ["./packages-integrations/storybooks/src/testing.ts"],
       "@teacss/vite": ["./packages-integrations/vite/src/index.ts"],
-      "@teacss/astro": ["./packages-integrations/astro/src/index.ts"],
       "@teacss/directives": ["./packages-integrations/directives/src/index.ts"],
       "@teacss/directives/internal/easing": ["./packages-integrations/directives/src/internal/easing.ts"],
       "@teacss/directives/core": ["./packages-integrations/directives/src/core.ts"],
-      "@teacss/inspector": ["./packages-integrations/inspector/src/index.ts"],
       "@teacss/language-server": ["./packages-integrations/language-server/src/index.ts"],
       "@teacss/language-server/server": ["./packages-integrations/language-server/src/server.ts"],
       "@teacss/language-service": ["./packages-integrations/language-service/src/index.ts"],
@@ -56,5 +50,5 @@
     "strict": true,
     "skipLibCheck": true
   },
-  "exclude": ["**/build/**", "**/dist/**", "**/node_modules/**", "packages-integrations/inspector/client", "output"]
+  "exclude": ["**/build/**", "**/dist/**", "**/node_modules/**", "output"]
 }
