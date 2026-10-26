@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { pluginTeacss } from "@teacss/vite";
+import { pluginTeacss } from "@teacss/vite-ts";
 import { defineConfig } from "vite";
 
 const root = dirname(fileURLToPath(import.meta.url));

@@ -8,13 +8,13 @@ presets as dev dependencies; add `@teacss/classes` for runtime `cn` or `recipe`.
 Use the project's package manager; for npm:
 
 ```sh
-npm install --save-dev @teacss/vite@ts vite @teacss/preset-standard@ts @teacss/preset-icons@ts @teacss/preset-official@ts
+npm install --save-dev @teacss/vite-ts vite @teacss/preset-standard @teacss/preset-icons @teacss/preset-official
 ```
 
 ```ts
 // vite.config.ts
 import { defineConfig } from "vite";
-import { pluginTeacss } from "@teacss/vite";
+import { pluginTeacss } from "@teacss/vite-ts";
 
 export default defineConfig({
   plugins: [pluginTeacss()],

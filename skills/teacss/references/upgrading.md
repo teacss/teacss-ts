@@ -5,9 +5,10 @@ that version forward. Removed names have no aliases.
 
 ## From 0.9.4
 
-Output is unchanged. TypeScript packages are `0.10.0-ts.N` (from `-ts.0`) under the `ts` tag;
-install every `@teacss/*` with `@ts`. Plain versions and `latest` of the adapter
-names, the `teacss` command and the VS Code extension belong to teacss-rs.
+Output is unchanged. The Vite integration is now `@teacss/vite-ts`; Astro,
+Rsbuild, Bun, PostCSS and inspector integrations are no longer published here.
+The plain integration names, the `teacss` command and the VS Code extension
+belong to teacss-rs (Rust).
 
 - Replace `teacss/core` and `teacss/preset-*` imports with `@teacss/*`, and
   install every preset package the entry's `@presets` names.

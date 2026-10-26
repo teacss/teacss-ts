@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { assertArtifactIntegrity, assertUnpublished, isTsVersion, npmRegistry, recordArtifacts, releasePackages, releaseTag } from "./release-artifacts.mjs";
+import { assertArtifactIntegrity, assertUnpublished, npmRegistry, recordArtifacts, releasePackages, releaseTag } from "./release-artifacts.mjs";
 
 const workspaceRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -28,7 +28,6 @@ export async function releaseWorkspace({ dryRun = false, environment = process.e
   };
   assertSnapshot();
   const { version, packageManager } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-  if (!isTsVersion(version)) throw new Error(`Release version ${version} must be X.Y.Z-ts.N; plain versions and latest belong to teacss-rs`);
   const bunVersion = readCommand("bun", ["--version"]);
   if (packageManager !== `bun@${bunVersion}`) throw new Error(`Release requires ${packageManager}; actual Bun is ${bunVersion}`);
   const packages = releasePackages(root, version);

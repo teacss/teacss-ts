@@ -15,15 +15,14 @@ at-rules.
 
 ## Quick start
 
-This repository's packages are the TypeScript builds of TeaCSS, published as
-`0.10.0-ts.N` under the `ts` tag; install every `@teacss/*` package with `@ts`.
-Plain versions and `latest` of the adapter names, the `teacss` command and the VS
-Code extension belong to [teacss-rs](https://github.com/teacss/teacss-rs), the
-Rust builds. Install the Vite adapter with the preset packages the CSS entry below
-names:
+This repository publishes the TypeScript build of TeaCSS: the libraries, the
+`@teacss/vite-ts` Vite integration, `@teacss/cli` (`teacss-cli`) and the language
+packages. The Rust build, with the plain integration names, the `teacss` command and
+the VS Code extension, comes from [teacss-rs](https://github.com/teacss/teacss-rs).
+Install the Vite integration with the preset packages the CSS entry below names:
 
 ```sh
-npm install --save-dev vite @teacss/vite@ts @teacss/preset-standard@ts @teacss/preset-icons@ts @teacss/preset-official@ts
+npm install --save-dev vite @teacss/vite-ts @teacss/preset-standard @teacss/preset-icons @teacss/preset-official
 ```
 
 Create a CSS entry:
@@ -39,7 +38,7 @@ Register the adapter and import the generated stylesheet:
 ```ts
 // vite.config.ts
 import { defineConfig } from "vite";
-import { pluginTeacss } from "@teacss/vite";
+import { pluginTeacss } from "@teacss/vite-ts";
 
 export default defineConfig({ plugins: [pluginTeacss()] });
 
@@ -129,7 +128,7 @@ Install `@teacss/classes` as an application dependency when components need
 conflict-aware class merging or typed variants:
 
 ```sh
-npm install @teacss/classes@ts
+npm install @teacss/classes
 ```
 
 ```ts
@@ -155,7 +154,7 @@ come only from `@teacss/classes`.
   and behavior.
 - [Upgrade from 0.5.2 to 0.6.9](docs/guides/upgrading-to-0-6.md): dependencies, Classes, configuration, colors, and verification.
 - [Upgrade from 0.6.9 to 0.7.2](docs/guides/upgrading-to-0-7.md): alignment shorthands, `logo` icons, the Yiplex `lime`, the data-dense color and layout profiles, and the removal of `--scaling`.
-- [Upgrade to the 0.10.0-ts line](docs/guides/upgrading-to-0-10-ts.md): TypeScript packages on `0.10.0-ts.N` under the `ts` tag, installed with `@ts`.
+- [Upgrade to 0.10.x](docs/guides/upgrading-to-0-10.md): `@teacss/vite-ts`, `teacss-cli`, the removed packages and `engine` option.
 - [Upgrade to 0.8.x](docs/guides/upgrading-to-0-8.md): state looks, density context, dense tables, radius rules, `@custom` color aliases and the site-bound focus color in 0.8.0; the Astro `pluginTeacss` rename and the removed exports in 0.8.2; Geist fonts, typography roles, materials and buttons in 0.8.5.
 - [Guides](docs/guides/index.md): repository and release workflows.
 - [Design knowledge](docs/knowledge/index.md): reusable findings for future design.

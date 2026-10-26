@@ -72,7 +72,7 @@ For Vite, put diagnostic defaults in the second argument to keep CSS-entry
 discovery:
 
 ```ts
-import { pluginTeacss } from "@teacss/vite";
+import { pluginTeacss } from "@teacss/vite-ts";
 
 export default {
   plugins: [pluginTeacss(undefined, { unmatched: "error" })],

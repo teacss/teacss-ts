@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { parseReleaseArguments, releaseWorkspace } from "./release.mjs";
 
 const commit = "a".repeat(40);
-const defaultVersion = "0.10.0-ts.0";
+const defaultVersion = "0.10.1";
 const version = defaultVersion;
 const environment = { PATH: "/test/bin" };
 
@@ -123,7 +123,7 @@ describe("workspace release", () => {
     try {
       const recordPath = await releaseWorkspace(f.options);
       const record = JSON.parse(readFileSync(recordPath, "utf8"));
-      expect(record).toMatchObject({ commit, version, packageManager: "bun@1.4.2", dryRun: false, registry: "https://registry.npmjs.org/", tag: "ts" });
+      expect(record).toMatchObject({ commit, version, packageManager: "bun@1.4.2", dryRun: false, registry: "https://registry.npmjs.org/", tag: "latest" });
       expect(record.nodeVersion).toEqual(process.versions.node);
       expect(record.packages.map((pkg) => pkg.name)).toEqual(["@fixture/core", "@fixture/adapter"]);
       for (const artifact of [...record.packages, record.browser, record.lockfile]) {
@@ -132,7 +132,7 @@ describe("workspace release", () => {
       }
       const sent = uploads(f.events);
       expect(sent.length).toEqual(2);
-      expect(sent[0].args).toEqual(["publish", join(recordPath, "..", record.packages[0].file), "--registry=https://registry.npmjs.org/", "--tag=ts", "--access=public"]);
+      expect(sent[0].args).toEqual(["publish", join(recordPath, "..", record.packages[0].file), "--registry=https://registry.npmjs.org/", "--tag=latest", "--access=public"]);
       expect(sent[1].args[1]).toEqual(join(recordPath, "..", record.packages[1].file));
       expect(f.events.some((event) => event.args?.join(" ") === "install --frozen-lockfile")).toBe(true);
       const browserCheck = f.events.findIndex((event) => event.args?.join(" ") === "run check:browser");
@@ -174,7 +174,7 @@ describe("workspace release", () => {
   it("stops if a saved upload artifact changes", async () => {
     const f = fixture();
     f.state.afterCommand = (_command, args) => {
-      if (args[0] === "publish") writeFileSync(join(args[1], "..", "fixture-adapter-0.10.0-ts.0.tgz"), "changed after packaging");
+      if (args[0] === "publish") writeFileSync(join(args[1], "..", "fixture-adapter-0.10.1.tgz"), "changed after packaging");
     };
     try {
       await expect(releaseWorkspace(f.options)).rejects.toThrow("Artifact integrity changed");
@@ -183,19 +183,6 @@ describe("workspace release", () => {
       f.cleanup();
     }
   });
-
-  for (const plain of ["0.10.1", "0.11.0-alpha.1"]) {
-    it(`refuses a version without the -ts.N suffix: ${plain}`, async () => {
-      const f = fixture(plain);
-      try {
-        await expect(releaseWorkspace(f.options)).rejects.toThrow("must be X.Y.Z-ts.N");
-        expect(f.events.some((event) => event.type === "registry")).toBe(false);
-        expect(uploads(f.events)).toEqual([]);
-      } finally {
-        f.cleanup();
-      }
-    });
-  }
 
   it("accepts only the dry-run option", () => {
     expect(parseReleaseArguments([])).toEqual({ dryRun: false });

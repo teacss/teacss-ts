@@ -12,7 +12,7 @@ const principles = [
 
 const skillInstall = ["skills add teacss/skills --skill teacss", "skills update teacss"].join("\n");
 
-const viteExample = ['import { pluginTeacss } from "@teacss/vite";', "", "export default {", "  plugins: [pluginTeacss()],", "};"].join("\n");
+const viteExample = ['import { pluginTeacss } from "@teacss/vite-ts";', "", "export default {", "  plugins: [pluginTeacss()],", "};"].join("\n");
 
 const appImportExample = 'import "virtual:teacss.css";';
 
@@ -72,7 +72,7 @@ export function Introduce() {
           </GuideStack>
           <GuideStack>
             <GuideSectionLabel>Development packages</GuideSectionLabel>
-            <GuideCode>{"bun add -d @teacss/vite@ts vite @teacss/preset-standard@ts"}</GuideCode>
+            <GuideCode>{"bun add -d @teacss/vite-ts vite @teacss/preset-standard"}</GuideCode>
           </GuideStack>
         </GuideSplit>
       </GuideStep>

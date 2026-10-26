@@ -67,7 +67,7 @@ Run from zsh or bash. This release uses the following version and packages;
 check them against the saved record:
 
 ```sh
-release_version=0.10.0-ts.0
+release_version=0.10.1
 release_registry=https://registry.npmjs.org/
 release_packages=(
   @teacss/autocomplete
@@ -83,7 +83,7 @@ release_packages=(
   @teacss/preset-standard
   @teacss/rule-helpers
   @teacss/runtime
-  @teacss/vite
+  @teacss/vite-ts
 )
 published_packages=()
 missing_packages=()
@@ -110,7 +110,7 @@ Repeat once to allow for propagation. Only an explicit `E404` means missing;
 stop on every other lookup error. For each published package, record:
 
 ```sh
-npm view "@teacss/core@0.10.0-ts.0" name version dist.integrity dist.tarball --json \
+npm view "@teacss/core@0.10.1" name version dist.integrity dist.tarball --json \
   --registry=https://registry.npmjs.org/
 ```
 
@@ -123,9 +123,9 @@ Follow the package order in `release.json`, skipping verified published
 packages. Use the exact saved tarball, with the recorded registry, tag and access:
 
 ```sh
-bun publish "$TEACSS_RELEASE_DIR/teacss-core-0.10.0-ts.0.tgz" \
+bun publish "$TEACSS_RELEASE_DIR/teacss-core-0.10.1.tgz" \
   --registry=https://registry.npmjs.org/ \
-  --tag=ts \
+  --tag=latest \
   --access=public \
   --dry-run
 ```
@@ -138,30 +138,30 @@ again; never use `--tolerate-republish`.
 ## 5. Validate the release
 
 Run the inventory again; `missing_packages` must be empty. For all 14
-packages, verify the exact version, `dist.integrity`, and `ts` tag:
+packages, verify the exact version, `dist.integrity`, and `latest` tag:
 
 ```sh
-npm view "@teacss/core@0.10.0-ts.0" version dist.integrity --json --registry=https://registry.npmjs.org/
-npm view "@teacss/core" dist-tags.ts --registry=https://registry.npmjs.org/
+npm view "@teacss/core@0.10.1" version dist.integrity --json --registry=https://registry.npmjs.org/
+npm view "@teacss/core" dist-tags.latest --registry=https://registry.npmjs.org/
 ```
 
 If a verified tarball only lacks the tag:
 
 ```sh
-npm dist-tag add "@teacss/core@0.10.0-ts.0" ts \
+npm dist-tag add "@teacss/core@0.10.1" latest \
   --registry=https://registry.npmjs.org/
 ```
 
-In a clean directory outside the repository, install `@teacss/vite@ts`, `vite`,
-`@teacss/preset-standard@ts`, and `@teacss/classes@ts`. Build a small consumer and
+In a clean directory outside the repository, install `@teacss/vite-ts`, `vite`,
+`@teacss/preset-standard`, and `@teacss/classes`. Build a small consumer and
 verify generated CSS plus one `cn` or `recipe` result.
 
 Create and push the annotated release tag only after npm and the consumer smoke
 test pass:
 
 ```sh
-git tag -a v0.10.0-ts.0 -m "TeaCSS 0.10.0-ts.0"
-git push origin v0.10.0-ts.0
+git tag -a v0.10.1 -m "TeaCSS 0.10.1"
+git push origin v0.10.1
 ```
 
 ## Wrong tarball

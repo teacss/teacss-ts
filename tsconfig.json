@@ -31,7 +31,7 @@
       "@teacss/storybooks/standard": ["./packages-integrations/storybooks/src/standard/index.ts"],
       "@teacss/storybooks/standard/*": ["./packages-integrations/storybooks/src/standard/*"],
       "@teacss/storybooks/testing": ["./packages-integrations/storybooks/src/testing.ts"],
-      "@teacss/vite": ["./packages-integrations/vite/src/index.ts"],
+      "@teacss/vite-ts": ["./packages-integrations/vite/src/index.ts"],
       "@teacss/directives": ["./packages-integrations/directives/src/index.ts"],
       "@teacss/directives/internal/easing": ["./packages-integrations/directives/src/internal/easing.ts"],
       "@teacss/directives/core": ["./packages-integrations/directives/src/core.ts"],

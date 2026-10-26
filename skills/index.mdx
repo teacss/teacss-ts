@@ -8,14 +8,14 @@ selectors, and responsive conditions follow the utility with `@`.
 For Vite, install the adapter, host tool, and the presets the CSS entry names:
 
 ```sh
-npm install --save-dev @teacss/vite@ts vite @teacss/preset-standard@ts @teacss/preset-icons@ts @teacss/preset-official@ts
+npm install --save-dev @teacss/vite-ts vite @teacss/preset-standard @teacss/preset-icons @teacss/preset-official
 ```
 
 Register the plugin in `vite.config.ts`:
 
 ```ts
 import { defineConfig } from "vite";
-import { pluginTeacss } from "@teacss/vite";
+import { pluginTeacss } from "@teacss/vite-ts";
 
 export default defineConfig({
   plugins: [pluginTeacss()],
@@ -86,7 +86,7 @@ and [theme configuration](teacss/references/setup.md#global-role-palettes-and-co
 Install the separate runtime package when components need class composition:
 
 ```sh
-npm install @teacss/classes@ts
+npm install @teacss/classes
 ```
 
 ```ts

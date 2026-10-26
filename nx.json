@@ -33,7 +33,7 @@
       "@teacss/rule-helpers",
       "@teacss/runtime",
       "@teacss/storybooks",
-      "@teacss/vite"
+      "@teacss/vite-ts"
     ],
     "projectsRelationship": "fixed",
     "version": {

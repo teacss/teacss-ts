@@ -196,7 +196,7 @@ describe("Storybook preview config", () => {
     const buildFailure = buildSource.indexOf("if (result.status !== 0)");
     const entryRefresh = buildSource.indexOf("utimesSync(");
 
-    expect(manifest.scripts["build:docs"]).toEqual("node scripts/build.mjs --projects=@teacss/vite,@teacss/classes,@teacss/preset-official,@teacss/preset-icons");
+    expect(manifest.scripts["build:docs"]).toEqual("node scripts/build.mjs --projects=@teacss/vite-ts,@teacss/classes,@teacss/preset-official,@teacss/preset-icons");
     expect(buildSource).toContain("...process.argv.slice(2)");
     expect(buildSource).toContain("index.css");
     expect(buildFailure > buildStart).toEqual(true);

@@ -134,7 +134,7 @@ describe("TeaCSS skill", () => {
     const contract = read(join(skillsDir, "llms.md"));
     const entries = `${index}\n${contract}`;
     const forbidden = [/AGENTS\.md/, /README\.md/, /docs\//, /stories\//, /Storybook/i, /packages-(?:engine|integrations|presets)\//, /bun run (?:verify|test|build|typecheck|gen:)/];
-    const requiredIndexContent = ['pluginTeacss } from "@teacss/vite"', '@presets "standard,icons,official"', '@source "./src/**/*.{js,jsx,ts,tsx,html}"', "// @teacss-include", "@teacss;", "(property:value | keyword)[!](@condition)*", "Accepted values are prefix-specific"];
+    const requiredIndexContent = ['pluginTeacss } from "@teacss/vite-ts"', '@presets "standard,icons,official"', '@source "./src/**/*.{js,jsx,ts,tsx,html}"', "// @teacss-include", "@teacss;", "(property:value | keyword)[!](@condition)*", "Accepted values are prefix-specific"];
 
     expect(forbidden.filter((pattern) => pattern.test(entries))).toEqual([]);
     expect(requiredIndexContent.filter((phrase) => !index.includes(phrase))).toEqual([]);
@@ -152,13 +152,13 @@ describe("TeaCSS skill", () => {
     const tooling = read(join(referencesDir, "tooling.md"));
     const adapterGuidance = `${setup}\n${integrations}\n${tooling}`;
 
-    const setupForms = ['pluginTeacss } from "@teacss/vite"', '@source "./**/*.{js,jsx,ts,tsx,html}"', "// @teacss-include", "@teacss;", "@custom", "--font-family-<name>", "@os-dark", "data-css-theme", "data-css-appearance"];
+    const setupForms = ['pluginTeacss } from "@teacss/vite-ts"', '@source "./**/*.{js,jsx,ts,tsx,html}"', "// @teacss-include", "@teacss;", "@custom", "--font-family-<name>", "@os-dark", "data-css-theme", "data-css-appearance"];
     expect(setupForms.filter((form) => !setup.includes(form))).toEqual([]);
     expect(conditions.includes("modeSelectors")).toEqual(true);
     expect(integrations.includes("npm, pnpm, Yarn, or Bun")).toEqual(true);
-    expect(integrations.includes("`@teacss/vite vite`")).toEqual(true);
+    expect(integrations.includes("`@teacss/vite-ts vite`")).toEqual(true);
     expect(integrations.includes("Include the generated CSS file")).toEqual(true);
-    expect(tooling.includes('pluginTeacss } from "@teacss/vite"')).toEqual(true);
+    expect(tooling.includes('pluginTeacss } from "@teacss/vite-ts"')).toEqual(true);
     expect(adapterGuidance.includes('from "teacss/vite"')).toEqual(false);
     expect(adapterGuidance.includes('from "teacss/astro"')).toEqual(false);
     expect(adapterGuidance.includes('from "teacss/rsbuild"')).toEqual(false);
