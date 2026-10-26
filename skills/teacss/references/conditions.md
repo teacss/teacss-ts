@@ -179,8 +179,7 @@ unsupported. Applications supply translations, `dir` and SSR language.
 
 Language guards add `0,1,0` specificity before existing wrappers;
 `space-*` / `divide-*` remain zero. Conditions compose with shortcuts and
-`@apply`. For case-insensitive language identity in `cn`, see
-[merging](classes.md#merge-model); merging does not validate suffixes.
+`@apply`.
 
 For translations, use the [direct pattern](patterns.md#multilingual-content).
 

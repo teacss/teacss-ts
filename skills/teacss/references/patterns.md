@@ -52,29 +52,14 @@ document.documentElement.lang = resolveLanguage("zh-cn"); // zh-CN
 
 ## Button
 
-```ts
-import { recipe, type ClassProp, type VariantProps } from "@teacss/classes";
-
-export const button = recipe({
-  defaults: "btn",
-  variants: {
-    tone: {
-      primary: "btn--primary",
-      subtle: "btn--neutral",
-      ghost: "btn--minimal",
-      danger: "btn--failure",
-    },
-    size: {
-      compact: "compact",
-      md: "",
-      large: "btn--large",
-    },
-  },
-  defaultVariants: { tone: "primary", size: "md" },
-});
-
-export type ButtonProps = VariantProps<typeof button> & ClassProp;
+```html
+<button type="button" class="btn btn--primary">Save</button>
+<button type="button" class="btn btn--neutral compact">Cancel</button>
 ```
+
+Tones are `btn--primary`, `btn--neutral`, `btn--minimal` and `btn--failure`;
+sizes are `compact`, the default and `btn--large`. Components that need typed
+variants can map these classes with `recipe` from `@teacss/classes`.
 
 For an icon-only button, add `w:9 h:9 min-block-size:9 p:0`,
 `min-w:11@pointer-coarse min-h:11@pointer-coarse`, and an accessible name.

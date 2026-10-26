@@ -112,11 +112,8 @@ Breakpoints are wider than Tailwind's: `@xs` 520px, `@sm` 768px, `@md` 1024px,
   ([pattern](references/patterns.md#multilingual-content)). Relations need markers: `data-css-group`
   with `@group-hover`, `data-css-peer` with `@peer-checked`, and `@in-focus`
   for any ancestor without a marker.
-- **Runtime classes come from `@teacss/classes`.** `cn` merges conflicting
-  tokens by prefix and condition chain but validates nothing:
-  `cn("p:4", "p:bogus")` returns `"p:bogus"`. `recipe` takes `defaults`,
-  `variants`, `defaultVariants` and `compoundVariants` with `className`;
-  callers pass `className`, which is merged last.
+- **Runtime classes come from `@teacss/classes`,** maintained in teacss-rs.
+  `cn` and `recipe` are documented in its package README.
 
 ## Read by task
 
@@ -128,7 +125,6 @@ Breakpoints are wider than Tailwind's: `@xs` 520px, `@sm` 768px, `@md` 1024px,
 | Scales, density, edge letters, color steps, preflight, Tailwind translation | [Standard](references/standard.md) |
 | The exact prefix and accepted values for one CSS property | [Property index](references/properties/index.md), then its page |
 | Gradients, filters, shadows, transforms, animation, scrollbars, SVG paint | [Composition](references/composition.md) |
-| `cn`, `recipe`, variants, component props | [Classes](references/classes.md) |
 | Icon names, sizing, color modes, a missing glyph, custom collections | [Icons](references/icons.md) |
 | Official shortcuts (`btn`, `card`, `table`, looks, site frame), background patterns, prose | [Presets](references/presets.md) |
 | Vite, Astro, Rsbuild, Bun, PostCSS, Next.js, CLI, engine choice | [Integrations](references/integrations.md) |

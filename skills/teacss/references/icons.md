@@ -78,16 +78,6 @@ In Vite, plain `.js` and `.ts` modules containing these maps also need
 `// @teacss-include`; `@source` does not change the pipeline filter.
 See [Vite setup](setup.md#vite).
 
-`cn` from `@teacss/classes` replaces an earlier icon with a later icon under the
-same ordered conditions and importance:
-
-```ts
-cn("icon:lucide-check", "icon:lucide-x"); // "icon:lucide-x"
-```
-
-Merging does not check that a glyph exists. An invalid winning name generates
-no icon CSS. See [class merging](classes.md) for importance and conditions.
-
 ## Diagnose a missing glyph
 
 1. Check that the resolved entry includes `icons` and the complete token is

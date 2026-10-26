@@ -3,27 +3,12 @@
 For library and adapter authors. Application setup is in
 [build integrations](integrations.md).
 
-## Runtime identity
+## Runtime classes
 
-Libraries can re-export the runtime from `@teacss/classes`:
-
-```ts
-export { cn, recipe, omitAttributes } from "@teacss/classes";
-export type { ClassValue, Merger, Reciper, ClassProp, VariantProps } from "@teacss/classes";
-```
-
-`@teacss/classes` owns fixed merging (including Official numbered typography) and recipes.
-No other package re-exports it. Recipe extension requires
-one loaded classes module; two physical copies cannot share parents. There is
-no global registry or external merger injection.
-
-Peer-depend on and externalize `@teacss/classes` in extendable recipe libraries,
-and install it directly in applications. `VariantProps` is type-only; `Merger`
-and `Reciper` are callable type contracts.
-
-Custom presets and shortcuts affect generation, not the fixed merge policy.
-See [class merging](classes.md) before composing application-specific conflicts;
-keep built-in fragments intact until the final merge.
+`@teacss/classes` (`cn`, `recipe`) is maintained in teacss-rs.
+Extendable recipe libraries peer-depend on and externalize it; its README
+explains why one loaded copy is required. Custom presets and shortcuts affect
+generation, not its fixed merge policy.
 
 ## Rule ownership
 

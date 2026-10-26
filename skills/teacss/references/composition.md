@@ -1,8 +1,7 @@
 # Composing Standard Utilities
 
 Use this page when utilities share CSS state or need supporting declarations.
-The [property index](properties/index.md) lists accepted values;
-[runtime classes](classes.md) explains `cn` conflict resolution. Replacement
+The [property index](properties/index.md) lists accepted values. Replacement
 examples below assume identical condition sequences and equal importance.
 
 ## Gradients

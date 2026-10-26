@@ -82,7 +82,7 @@ Choose HTML heading levels separately.
 <span class="label-2x-mono">INV-0042</span>
 ```
 
-All 54 names share one [Classes merge group](classes.md#merge-model).
+All 54 names share one merge group in `@teacss/classes`.
 
 ### Materials
 

@@ -83,25 +83,9 @@ and [theme configuration](teacss/references/setup.md#global-role-palettes-and-co
 
 ## Runtime classes
 
-Install the separate runtime package when components need class composition:
-
-```sh
-npm install @teacss/classes
-```
-
-```ts
-import { cn, recipe } from "@teacss/classes";
-
-cn("p:2", "p:4"); // "p:4"
-
-const badge = recipe({
-  defaults: "d:inline-flex p:2",
-  variants: { tone: { accent: "bg-color:primary-200 text-color:primary-950" } },
-});
-```
-
-`cn` merges conflicts without validating values. See [classes](teacss/references/classes.md)
-for recipe choices, named elements, and extension.
+`cn` and `recipe` come from `@teacss/classes`, maintained in
+teacss-rs. Install it as an application dependency and follow its
+package README.
 
 ## Documentation
 
