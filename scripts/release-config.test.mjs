@@ -49,6 +49,7 @@ describe("release configuration", () => {
       .sort();
 
     expect(versions).toEqual([
+      "@teacss/autocomplete@0.10.1",
       "@teacss/classes@0.10.1",
       "@teacss/cli@0.10.1",
       "@teacss/config@0.10.1",
@@ -69,7 +70,7 @@ describe("release configuration", () => {
     const workspaceSection = readFileSync("bun.lock", "utf8").split('\n  "patchedDependencies":')[0];
     const versions = [...workspaceSection.matchAll(/^\s+"version": "([^"]+)",$/gm)].map((match) => match[1]);
 
-    expect(versions.length).toEqual(12);
+    expect(versions.length).toEqual(13);
     expect([...new Set(versions)]).toEqual(["0.10.1"]);
   });
 

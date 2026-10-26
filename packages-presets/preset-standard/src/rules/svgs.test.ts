@@ -1,5 +1,8 @@
-import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { describe, expect, it } from "bun:test";
+import { createAutocomplete } from "@teacss/autocomplete";
+import { createGenerator } from "@teacss/core";
+import { assertMerge, assertRule, testerPromise } from "../../tests/testers";
+import { presetStandard } from "../index";
 
 describe("fill-color (SVG fill color)", () => {
   assertRule("fill-color:none", "");
@@ -189,6 +192,28 @@ describe("stroke-color (SVG stroke color)", () => {
   assertRule("stroke-color:2", "");
 });
 
+it("suggests SVG palette leaves without exposing unparseable family nodes", async () => {
+  const autocomplete = createAutocomplete((await testerPromise).generator);
+  const fillSuggestions = await autocomplete.suggest("fill-color:mau");
+  const strokeSuggestions = await autocomplete.suggest("stroke-color:mau");
+  const namedColorSuggestions = await autocomplete.suggest("fill-color:re");
+
+  expect(fillSuggestions.includes("fill-color:mauve")).toEqual(false);
+  expect(fillSuggestions.includes("fill-color:mauve-500")).toEqual(true);
+  expect(strokeSuggestions.includes("stroke-color:mauve")).toEqual(false);
+  expect(strokeSuggestions.includes("stroke-color:mauve-500")).toEqual(true);
+  expect(namedColorSuggestions.includes("fill-color:red")).toEqual(true);
+
+  const customGenerator = await createGenerator({
+    presets: [presetStandard({ compileClass: false })],
+    theme: { colors: { brand: { "500": "#123456" } } },
+  });
+  const customSuggestions = await createAutocomplete(customGenerator).suggest("fill-color:bra");
+
+  expect(customSuggestions.includes("fill-color:brand")).toEqual(false);
+  expect(customSuggestions.includes("fill-color:brand-500")).toEqual(true);
+});
+
 describe("stroke-width (explicit) / stroke-color (explicit color escape)", () => {
   assertRule("stroke-width:2", ".stroke-width\\:2{stroke-width:2px;}");
   assertRule("stroke-width:thin", "");
@@ -329,6 +354,15 @@ describe("fill-rule / clip-rule / paint-order / stroke-miterlimit", () => {
   assertRule("stroke-miterlimit:[1%]", "");
   assertRule("stroke-miterlimit:[foo]", "");
   assertRule("stroke-miterlimit:inherit", ".stroke-miterlimit\\:inherit{stroke-miterlimit:inherit;}");
+});
+
+it("suggests numeric stroke miter limits", async () => {
+  const autocomplete = createAutocomplete((await testerPromise).generator);
+  const suggestions = await autocomplete.suggest("stroke-miterlimit:2");
+
+  expect(suggestions.includes("stroke-miterlimit:2")).toEqual(true);
+  expect(suggestions.includes("stroke-miterlimit:2.5")).toEqual(true);
+  expect(suggestions.includes("stroke-miterlimit:0")).toEqual(false);
 });
 
 describe("SVG marker presentation attributes", () => {

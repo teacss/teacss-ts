@@ -470,9 +470,9 @@ when upgrading Astro, and keep the audit free of advisory allowances.
 ## Releases
 
 All versioned manifests share the root version, and every release publishes the
-11 public npm packages on `latest` with normal semver: the 9 libraries
-(`@teacss/core`, `config`, `runtime`, `directives`, `rule-helpers`, `classes`
-and the three presets), the Vite integration `@teacss/vite-ts` and
+12 public npm packages on `latest` with normal semver: the 10 libraries
+(`@teacss/core`, `config`, `runtime`, `directives`, `rule-helpers`,
+`autocomplete`, `classes` and the three presets), the Vite integration `@teacss/vite-ts` and
 `@teacss/cli`.
 
 teacss-rs owns the integration names without the `-ts` suffix (`@teacss/vite`,

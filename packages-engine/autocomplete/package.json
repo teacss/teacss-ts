@@ -1,0 +1,32 @@
+{
+  "name": "@teacss/autocomplete",
+  "version": "0.10.1",
+  "description": "TeaCSS suggestion engine — utility-class completions for a partial token or a position in a file.",
+  "homepage": "https://css.teasim.com",
+  "funding": "https://github.com/sponsors/billgo",
+  "license": "MIT",
+  "author": "Billgo <hi@billgo.me>",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "bunx rimraf dist && bunx tsdown --config tsdown.config.mts",
+    "dev": "tsdown --config-loader unrun --watch"
+  },
+  "dependencies": {
+    "@teacss/core": "workspace:*",
+    "fzf": "catalog:",
+    "lru-cache": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
