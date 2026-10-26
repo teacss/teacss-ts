@@ -155,6 +155,7 @@ come only from `@teacss/classes`.
   and behavior.
 - [Upgrade from 0.5.2 to 0.6.9](docs/guides/upgrading-to-0-6.md): dependencies, Classes, configuration, colors, and verification.
 - [Upgrade from 0.6.9 to 0.7.2](docs/guides/upgrading-to-0-7.md): alignment shorthands, `logo` icons, the Yiplex `lime`, the data-dense color and layout profiles, and the removal of `--scaling`.
+- [Upgrade to the 0.10.0-ts line](docs/guides/upgrading-to-0-10-ts.md): TypeScript packages on `0.10.0-ts.N` under the `ts` tag, installed with `@ts`.
 - [Upgrade to 0.8.x](docs/guides/upgrading-to-0-8.md): state looks, density context, dense tables, radius rules, `@custom` color aliases and the site-bound focus color in 0.8.0; the Astro `pluginTeacss` rename and the removed exports in 0.8.2; Geist fonts, typography roles, materials and buttons in 0.8.5.
 - [Guides](docs/guides/index.md): repository and release workflows.
 - [Design knowledge](docs/knowledge/index.md): reusable findings for future design.

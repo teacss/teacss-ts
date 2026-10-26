@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { parseReleaseArguments, releaseWorkspace } from "./release.mjs";
 
 const commit = "a".repeat(40);
-const defaultVersion = "0.10.0-ts.1";
+const defaultVersion = "0.10.0-ts.0";
 const version = defaultVersion;
 const environment = { PATH: "/test/bin" };
 
@@ -174,7 +174,7 @@ describe("workspace release", () => {
   it("stops if a saved upload artifact changes", async () => {
     const f = fixture();
     f.state.afterCommand = (_command, args) => {
-      if (args[0] === "publish") writeFileSync(join(args[1], "..", "fixture-adapter-0.10.0-ts.1.tgz"), "changed after packaging");
+      if (args[0] === "publish") writeFileSync(join(args[1], "..", "fixture-adapter-0.10.0-ts.0.tgz"), "changed after packaging");
     };
     try {
       await expect(releaseWorkspace(f.options)).rejects.toThrow("Artifact integrity changed");

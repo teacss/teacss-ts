@@ -475,12 +475,14 @@ All versioned manifests share the root version, and every release publishes the
 the build integrations (`@teacss/vite`, `astro`, `rsbuild`, `bun`, `postcss`,
 `inspector`), `@teacss/cli` and the two language packages.
 
-teacss-ts versions are `0.10.0-ts.N`. Each release raises `N` by one and
-publishes under the `ts` dist-tag; it never moves `latest`. teacss-rs owns the
+teacss-ts versions are `0.10.0-ts.N`, starting at `0.10.0-ts.0`. Each release
+raises `N` by one and publishes under the `ts` dist-tag; it never moves `latest`.
+Every TypeScript feature stays and keeps iterating on this line. teacss-rs owns the
 plain semver versions and `latest` of the integration names, the unscoped
 `teacss` package and the `yiqilaitech.teacss` VS Code extension. The release
-command refuses any version without the `-ts.N` suffix. The libraries' last
-`latest` is 0.10.0, which stays as it is.
+command refuses any version without the `-ts.N` suffix. The 10 libraries'
+`latest` stays at 0.10.0, a transitional libraries-only release. See the
+[0.10.0-ts upgrade guide](upgrading-to-0-10-ts.md) for what users change.
 
 teacss-ts is a pure TypeScript ecosystem. It depends on no teacss-rs package and
 pins none, so the two repositories release independently.
