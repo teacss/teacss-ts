@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMatched, assertMerge, assertRule } from "../../tests/testers";
+import { assertMatched, assertRule } from "../../tests/testers";
 
 describe("transition", () => {
   assertRule("transition:full", "");
@@ -18,19 +18,6 @@ describe("transition", () => {
   assertRule("transition:constructor", "");
   assertRule("transition:toString", "");
   assertRule("transition:__proto__", "");
-
-  assertMerge(["transition:none", "transition-property:opacity"], "transition:none transition-property:opacity");
-  assertMerge(["transition-property:opacity", "transition:none"], "transition:none");
-  assertMerge(["transition:none", "transition-duration:300"], "transition:none transition-duration:300");
-  assertMerge(["transition-duration:300", "transition:none"], "transition:none");
-  assertMerge(["transition:none", "transition-timing:linear"], "transition:none transition-timing:linear");
-  assertMerge(["transition-timing:linear", "transition:none"], "transition:none");
-  assertMerge(["transition:none", "transition-delay:100"], "transition:none transition-delay:100");
-  assertMerge(["transition-delay:100", "transition:none"], "transition:none");
-  assertMerge(["transition:none!", "transition-duration:300"], "transition:none!");
-  assertMerge(["transition-duration:300", "transition:none!"], "transition:none!");
-  assertMerge(["transition:none@hover", "transition-duration:300"], "transition:none@hover transition-duration:300");
-  assertMerge(["transition-duration:300@hover", "transition:none@hover"], "transition:none@hover");
 });
 
 describe("transition-behavior", () => {
@@ -60,8 +47,6 @@ describe("transition-property", () => {
   assertRule("transition-property:width", "");
   assertRule("transition-property:constructor", "");
   assertRule("property:transform", "");
-
-  assertMerge(["transition-property:opacity", "transition-property:transform"], "transition-property:transform");
 });
 
 describe("transition-duration", () => {
@@ -81,8 +66,6 @@ describe("transition-duration", () => {
   assertRule("transition-duration:inherit", ".transition-duration\\:inherit{transition-duration:inherit;}");
   assertRule("transition-duration:foo", "");
   assertRule("duration:150", "");
-
-  assertMerge(["transition-duration:150", "transition-duration:300"], "transition-duration:300");
 });
 
 describe("transition-delay", () => {
@@ -97,8 +80,6 @@ describe("transition-delay", () => {
   assertRule("transition-delay:inherit", ".transition-delay\\:inherit{transition-delay:inherit;}");
   assertRule("transition-delay:foo", "");
   assertRule("delay:100", "");
-
-  assertMerge(["transition-delay:100", "transition-delay:200"], "transition-delay:200");
 });
 
 describe("transition-timing (transition-timing-function)", () => {
@@ -151,8 +132,6 @@ describe("transition-timing (transition-timing-function)", () => {
   assertRule("transition-timing:foo", "");
   assertRule("timing:linear", "");
   assertRule("transition-timing-function:linear", "");
-
-  assertMerge(["transition-timing:ease-in", "transition-timing:linear"], "transition-timing:linear");
 });
 
 describe("view-transition-name", () => {
@@ -169,8 +148,6 @@ describe("view-transition-name", () => {
   assertRule("view-transition-name:1header", "");
   assertRule("view-transition-name:header/card", "");
   assertRule("view-transition-name:DEFAULT", "");
-
-  assertMerge(["view-transition-name:none", "view-transition-name:header"], "view-transition-name:header");
 });
 
 describe("view-transition-class / group / scope", () => {
@@ -204,8 +181,4 @@ describe("view-transition-class / group / scope", () => {
   assertRule("view-transition-scope:local", "");
   assertRule("view-transition-scope:[none,_all]", ".view-transition-scope\\:\\[none\\,_all\\]{view-transition-scope:none, all;}");
   assertRule("view-transition-scope:[local]", ".view-transition-scope\\:\\[local\\]{view-transition-scope:local;}");
-
-  assertMerge(["view-transition-class:none", "view-transition-class:card"], "view-transition-class:card");
-  assertMerge(["view-transition-group:normal", "view-transition-group:contain"], "view-transition-group:contain");
-  assertMerge(["view-transition-scope:none", "view-transition-scope:all"], "view-transition-scope:all");
 });

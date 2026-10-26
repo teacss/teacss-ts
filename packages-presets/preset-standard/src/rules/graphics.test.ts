@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertRule } from "../../tests/testers";
 
 describe("aspect-ratio", () => {
   assertRule("aspect:square", "");
@@ -140,15 +140,4 @@ describe("dynamic-range-limit", () => {
   assertRule("dynamic-range-limit:dynamic-range-limit-mix(standard_40%,no-limit_60%)", "");
 });
 
-describe("merge behavior", () => {
-  assertMerge(["will-change:auto", "will-change:transform"], "will-change:transform");
-  assertMerge(["text-rendering:auto", "text-rendering:optimizeLegibility"], "text-rendering:optimizeLegibility");
-  assertMerge(["image-rendering:auto", "image-rendering:pixelated"], "image-rendering:pixelated");
-  assertMerge(["image-resolution:from-image", "image-resolution:300dpi"], "image-resolution:300dpi");
-  assertMerge(["dynamic-range-limit:standard", "dynamic-range-limit:constrained"], "dynamic-range-limit:constrained");
-
-  assertMerge(["will-change:auto!", "will-change:transform"], "will-change:auto!");
-  assertMerge(["will-change:auto@hover", "will-change:transform"], "will-change:auto@hover will-change:transform");
-  assertMerge(["will-change:auto@hover", "will-change:transform@hover"], "will-change:transform@hover");
-  assertMerge(["will-change:transform", "text-rendering:optimizeLegibility", "image-rendering:pixelated"], "will-change:transform text-rendering:optimizeLegibility image-rendering:pixelated");
-});
+describe("merge behavior", () => {});

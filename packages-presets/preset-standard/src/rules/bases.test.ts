@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { parse, walk } from "css-tree";
-import { assertMatched, assertMerge, assertRule, testerPromise } from "../../tests/testers";
+import { assertMatched, assertRule, testerPromise } from "../../tests/testers";
 
 describe("theme variables", () => {
   assertRule("m:$gap", ".m\\:\\$gap{margin:var(--gap);}");
@@ -64,13 +64,4 @@ describe("theme variables", () => {
       }
     }
   });
-
-  assertMerge(["m:$gap", "m:$my-var"], "m:$my-var");
-  assertMerge(["p:$my-var", "p:$gap"], "p:$gap");
-  assertMerge(["$gap:1rem", "$gap:2rem"], "$gap:2rem");
-  assertMerge(["$x:var(--y)", "$x:$y"], "$x:$y");
-  assertMerge(["$gap:1rem!", "$gap:2rem"], "$gap:1rem!");
-  assertMerge(["$gap:1rem@hover", "$gap:2rem"], "$gap:1rem@hover $gap:2rem");
-  assertMerge(["$gap:1rem@hover", "$gap:2rem@hover"], "$gap:2rem@hover");
-  assertMerge(["$size:2.5rem", "$gap:1rem", "$color-card-red:#f00"], "$size:2.5rem $gap:1rem $color-card-red:#f00");
 });

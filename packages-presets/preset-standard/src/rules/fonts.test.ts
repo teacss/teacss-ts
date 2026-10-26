@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertRule } from "../../tests/testers";
 
 describe("font: shorthand removed (use the longhands)", () => {
   assertRule("font:italic", "");
@@ -153,11 +153,6 @@ describe("font-variant-numeric (full prefix, no bare values)", () => {
 
   assertRule("tabular-nums", "");
   assertRule("slashed-zero", "");
-
-  assertMerge(["font-variant-numeric:normal", "font-variant-numeric:tabular-nums"], "font-variant-numeric:tabular-nums");
-  assertMerge(["font-variant-numeric:tabular-nums!", "font-variant-numeric:normal"], "font-variant-numeric:tabular-nums!");
-  assertMerge(["font-variant-numeric:normal@hover", "font-variant-numeric:tabular-nums"], "font-variant-numeric:normal@hover font-variant-numeric:tabular-nums");
-  assertMerge(["font-variant-numeric:normal@hover", "font-variant-numeric:tabular-nums@hover"], "font-variant-numeric:tabular-nums@hover");
 });
 
 describe("font-feature (prefix → font-feature-settings)", () => {
@@ -180,8 +175,6 @@ describe("font-variant shorthand is not provided", () => {
   assertRule("font-variant:[small-caps_tabular-nums]", "");
   assertRule("font-variant:$x", "");
   assertRule("font-variant:inherit", "");
-
-  assertMerge(["font-variant-caps:small-caps", "font-variant-numeric:tabular-nums"], "font-variant-caps:small-caps font-variant-numeric:tabular-nums");
 });
 
 describe("font-smoothing (font-smoothing / fsm)", () => {
@@ -210,14 +203,12 @@ describe("font-synthesis longhands", () => {
   assertRule("font-synthesis-weight:$x", ".font-synthesis-weight\\:\\$x{font-synthesis-weight:var(--x);}");
   assertRule("font-synthesis-weight:inherit", ".font-synthesis-weight\\:inherit{font-synthesis-weight:inherit;}");
   assertRule("font-synthesis-weight:style", "");
-  assertMerge(["font-synthesis-weight:auto", "font-synthesis-weight:none"], "font-synthesis-weight:none");
 
   assertRule("font-synthesis-small-caps:auto", ".font-synthesis-small-caps\\:auto{font-synthesis-small-caps:auto;}");
   assertRule("font-synthesis-small-caps:none", ".font-synthesis-small-caps\\:none{font-synthesis-small-caps:none;}");
   assertRule("font-synthesis-small-caps:$x", ".font-synthesis-small-caps\\:\\$x{font-synthesis-small-caps:var(--x);}");
   assertRule("font-synthesis-small-caps:inherit", ".font-synthesis-small-caps\\:inherit{font-synthesis-small-caps:inherit;}");
   assertRule("font-synthesis-small-caps:style", "");
-  assertMerge(["font-synthesis-small-caps:auto", "font-synthesis-small-caps:none"], "font-synthesis-small-caps:none");
 
   assertRule("font-synthesis-style:auto", ".font-synthesis-style\\:auto{font-synthesis-style:auto;}");
   assertRule("font-synthesis-style:none", ".font-synthesis-style\\:none{font-synthesis-style:none;}");
@@ -225,8 +216,6 @@ describe("font-synthesis longhands", () => {
   assertRule("font-synthesis-style:$x", ".font-synthesis-style\\:\\$x{font-synthesis-style:var(--x);}");
   assertRule("font-synthesis-style:inherit", ".font-synthesis-style\\:inherit{font-synthesis-style:inherit;}");
   assertRule("font-synthesis-style:weight", "");
-
-  assertMerge(["font-synthesis-style:auto", "font-synthesis-style:oblique-only"], "font-synthesis-style:oblique-only");
 });
 
 describe("font-kerning", () => {
@@ -363,10 +352,6 @@ describe("font palette, language override, and emoji variant", () => {
   assertRule("font-variant-emoji:$emoji", ".font-variant-emoji\\:\\$emoji{font-variant-emoji:var(--emoji);}");
   assertRule("font-variant-emoji:inherit", ".font-variant-emoji\\:inherit{font-variant-emoji:inherit;}");
   assertRule("font-variant-emoji:color", "");
-
-  assertMerge(["font-palette:light", "font-palette:dark"], "font-palette:dark");
-  assertMerge(["font-language-override:normal", 'font-language-override:["SRB"]'], 'font-language-override:["SRB"]');
-  assertMerge(["font-variant-emoji:text", "font-variant-emoji:emoji"], "font-variant-emoji:emoji");
 });
 
 describe("properties not provided without Chromium support", () => {

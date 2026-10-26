@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { parseCondition } from "@teacss/core";
 import { createTester } from "../../tests/tester";
-import { assertMatched, assertMerge, assertRule, testerPromise } from "../../tests/testers";
+import { assertMatched, assertRule, testerPromise } from "../../tests/testers";
 import { presetStandard } from "../index";
 import { languageConditionResolver } from "./language";
 
@@ -92,14 +92,4 @@ describe("language conditions preserve existing zero-specificity wrappers", () =
   assertRule("d:block@lang-en@[:where(&)]", ':where(.d\\:block\\@lang-en\\@\\[\\:where\\(\\&\\)\\]:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *)){display:block;}');
 });
 
-describe("language conditions merge case-insensitively without reordering", () => {
-  assertMerge(["p:2@lang-en", "p:4@lang-en"], "p:4@lang-en");
-  assertMerge(["p:2@lang-en", "p:4@lang-zh"], "p:2@lang-en p:4@lang-zh");
-  assertMerge(["p:2", "p:4@lang-en"], "p:2 p:4@lang-en");
-  assertMerge(["p:1@lang-zh-HK", "p:2@lang-zh-hk"], "p:2@lang-zh-hk");
-  assertMerge(["p:1@lang-zh-cn", "p:2@lang-zh-CN"], "p:2@lang-zh-CN");
-  assertMerge(["p:1@lang-ZH", "p:2@lang-zh"], "p:2@lang-zh");
-  assertMerge(["p:1!@!lang-ZH", "p:2@!lang-zh"], "p:1!@!lang-ZH");
-  assertMerge(["p:2@lang-en@hover", "p:4@hover@lang-en"], "p:2@lang-en@hover p:4@hover@lang-en");
-  assertMerge(["p:2@lang-en", "p:4@!lang-en"], "p:2@lang-en p:4@!lang-en");
-});
+describe("language conditions merge case-insensitively without reordering", () => {});

@@ -1,6 +1,5 @@
 #!/usr/bin/env bun
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
 // Packaging-correctness gate. Catches "passes locally via workspace hoisting,
 // breaks on publish" bugs that lint/typecheck/test can't see:
 //
@@ -11,81 +10,30 @@ import { createHash } from "node:crypto";
 //      fails here — the consumer never installs devDeps, so their runtime or
 //      typecheck breaks.
 //   2. The package's `types` / `main` / `exports` targets must exist in `dist`.
-//   3. The public merge-runtime entry and its reachable first-party
-//      graphs stay synchronous, browser-safe, I/O-free, and independent of
-//      internal Core helpers, Node builtins, and third-party runtime imports.
-//   4. The merge-runtime entry reports direct and deduplicated reachable raw
-//      / gzip sizes. The `@teacss/classes` graph and generated fixed policy
-//      stay within their budgets so lookup data cannot
-//      silently bloat consumers.
-//   5. Every public npm tarball carries the repository's MIT license.
-//   6. Consumers that import only merger APIs can tree-shake the recipe runtime
-//      from the actual minified package output.
+//   3. Every public npm tarball carries the repository's MIT license.
 //
 // Uses the workspace TypeScript scanner so import-like text inside bundled
 // strings cannot be mistaken for a dependency. Run AFTER `bun run build`.
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { builtinModules } from "node:module";
 import { tmpdir } from "node:os";
-import { dirname, join, relative, resolve, sep } from "node:path";
+import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { gzipSync } from "node:zlib";
-import ts from "typescript";
 import { importSpecifiers } from "./import-specifiers.mjs";
 
-const ROOT = resolve(".");
+const _ROOT = resolve(".");
 const GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
 // Node builtins + host runtime modules that package managers do not install.
 const BUILTINS = new Set([...builtinModules, ...builtinModules.map((m) => `node:${m}`), "bun", "vscode"]);
-// Whole-entry graphs include every exported API/constant. The consumer budgets
-// below are the strict 70% caps against the frozen unified 39a1d8d2 baseline.
-const RUNTIME_GRAPH_BUDGETS = new Map([["@teacss/classes", { raw: 125_713, gzip: 37_791 }]]);
-// Frozen consumption baseline: cn 42,216 / 13,740; cn+recipe 53,168 / 17,182.
-const CN_CONSUMER_BUDGET = { raw: 29_551, gzip: 9_618 };
-const RECIPE_CONSUMER_BUDGET = { raw: 37_217, gzip: 12_027 };
-const RUNTIME_ENTRIES = [{ label: "@teacss/classes", packageName: "@teacss/classes", subpath: "." }];
-const ASYNC_IO_CONSTRUCTORS = new Set(["EventSource", "SharedWorker", "WebSocket", "Worker", "XMLHttpRequest"]);
-const IO_CALLS = new Set(["Bun.file", "Bun.write", "Deno.readFile", "Deno.readTextFile", "Deno.writeFile", "Deno.writeTextFile", "fetch", "globalThis.fetch", "navigator.sendBeacon", "require", "self.fetch", "window.fetch"]);
-const ENVIRONMENT_READS = new Set(["Bun.env", "Deno.env", "import.meta.env", "process.env"]);
-const HOST_GLOBALS = new Set(["Buffer", "Bun", "Deno", "__dirname", "__filename", "global", "process"]);
 const ROOT_LICENSE = readFileSync("LICENSE", "utf8");
 const REQUIRED_PACKED_PATHS = new Map([["@teacss/cli", ["bin/teacss-cli.mjs", "dist/cli.mjs", "dist/index.mjs", "dist/index.d.mts"]]]);
 const EXACT_PACKED_PATHS = new Map([["@teacss/preset-official", ["LICENSE", "README.md", "dist/index.d.ts", "dist/index.js", "package.json"]]]);
 const REQUIRED_PACKED_BIN_MODES = new Map([["@teacss/cli", ["bin/teacss-cli.mjs"]]]);
 const DEPENDENCY_FIELDS = ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"];
 
-export function measurementRuntimeError(packageManager, versions) {
-  if (packageManager === `bun@${versions.bun}`) return;
-  return `Packaging measurements require ${packageManager}; received ${versions.bun ? `Bun ${versions.bun}` : `Node ${versions.node}`}. Run bun run check:packaging with the pinned Bun version.`;
-}
-
 export function publicPackageDistError(manifest, distExists) {
   if (manifest.private || distExists) return;
   return `${manifest.name}: dist directory does not exist`;
-}
-
-export function recipeIdentityResultError(label, result, expectedOutput) {
-  if (expectedOutput !== undefined) {
-    if (result?.threw === false && result.value === expectedOutput) return;
-    return `${label}: expected shared runtime extension to return ${JSON.stringify(expectedOutput)}, received ${JSON.stringify(result)}`;
-  }
-  if (result?.threw === true && result.isTypeError === true && typeof result.message === "string" && result.message.startsWith("[TeaCSS recipe] definition.extend:")) return;
-  const received = result?.threw === true ? `, received ${result.name}: ${JSON.stringify(result.message)}` : "";
-  return `${label}: expected extension to throw a contextual [TeaCSS recipe] TypeError${received}`;
-}
-
-export function recipeIdentityFailureError(label, operation) {
-  try {
-    operation();
-    return recipeIdentityResultError(label, { threw: false });
-  } catch (error) {
-    return recipeIdentityResultError(label, {
-      threw: true,
-      isTypeError: error instanceof TypeError,
-      name: error instanceof Error ? error.name : typeof error,
-      message: error instanceof Error ? error.message : String(error),
-    });
-  }
 }
 
 export function packedDependencyErrors(sourceManifest, packedManifest, workspaceVersions, catalog) {
@@ -243,404 +191,9 @@ function indexWorkspacePackages(packages, errors) {
   return indexed;
 }
 
-function runtimeExportValue(manifest, subpath) {
-  const exports = manifest.exports;
-  if (subpath !== ".") return exports?.[subpath];
-  if (typeof exports === "string" || Array.isArray(exports)) return exports;
-  if (!exports || typeof exports !== "object") return undefined;
-  return Object.keys(exports).some((key) => key.startsWith(".")) ? exports["."] : exports;
-}
-
-function runtimeExportTarget(value) {
-  if (typeof value === "string") return /\.[cm]?js$/.test(value) ? value : undefined;
-  if (Array.isArray(value)) {
-    for (const item of value) {
-      const target = runtimeExportTarget(item);
-      if (target !== undefined) return target;
-    }
-    return undefined;
-  }
-  if (!value || typeof value !== "object") return undefined;
-  for (const condition of ["browser", "import", "default"]) {
-    const target = runtimeExportTarget(value[condition]);
-    if (target !== undefined) return target;
-  }
-  for (const item of Object.values(value)) {
-    const target = runtimeExportTarget(item);
-    if (target !== undefined) return target;
-  }
-  return undefined;
-}
-
-function isInside(root, file) {
-  return file === root || file.startsWith(`${root}${sep}`);
-}
-
-function resolveWorkspaceExport(workspacePackage, subpath, report) {
-  const target = runtimeExportTarget(runtimeExportValue(workspacePackage.manifest, subpath));
-  if (target === undefined) {
-    report(`cannot resolve public runtime export "${subpath}" from ${workspacePackage.manifest.name}`);
-    return null;
-  }
-  if (!target.startsWith("./")) {
-    report(`${workspacePackage.manifest.name} runtime export "${subpath}" must use a relative dist target, received "${target}"`);
-    return null;
-  }
-
-  const file = resolve(workspacePackage.root, target);
-  if (!isInside(workspacePackage.distRoot, file)) {
-    report(`${workspacePackage.manifest.name} runtime export "${subpath}" escapes dist via "${target}"`);
-    return null;
-  }
-  if (!existsSync(file)) {
-    report(`${workspacePackage.manifest.name} runtime export "${subpath}" target "${target}" does not exist`);
-    return null;
-  }
-  return { file, owner: workspacePackage };
-}
-
-function expressionPath(node) {
-  if (ts.isIdentifier(node)) return node.text;
-  if (ts.isMetaProperty(node)) return node.getText();
-  if (ts.isPropertyAccessExpression(node)) {
-    const base = expressionPath(node.expression);
-    return base === undefined ? undefined : `${base}.${node.name.text}`;
-  }
-  if (ts.isElementAccessExpression(node) && node.argumentExpression && (ts.isStringLiteral(node.argumentExpression) || ts.isNoSubstitutionTemplateLiteral(node.argumentExpression))) {
-    const base = expressionPath(node.expression);
-    return base === undefined ? undefined : `${base}.${node.argumentExpression.text}`;
-  }
-  return undefined;
-}
-
-function isIdentifierReference(node) {
-  const parent = node.parent;
-  if (ts.isPropertyAccessExpression(parent) && parent.name === node) return false;
-  if (ts.isPropertyAssignment(parent) && parent.name === node) return false;
-  if (ts.isMethodDeclaration(parent) && parent.name === node) return false;
-  return true;
-}
-
-function runtimePurityIssues(code, file) {
-  const source = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
-  const issues = new Set();
-
-  function visit(node) {
-    if (ts.isAwaitExpression(node)) issues.add("await expression");
-    if (node.modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.AsyncKeyword)) issues.add("async function");
-    if (ts.isCallExpression(node)) {
-      if (node.expression.kind === ts.SyntaxKind.ImportKeyword) issues.add("dynamic import()");
-      const path = expressionPath(node.expression);
-      if (path !== undefined && IO_CALLS.has(path)) issues.add(`I/O call ${path}()`);
-    }
-    if (ts.isNewExpression(node)) {
-      const path = expressionPath(node.expression);
-      if (path !== undefined && ASYNC_IO_CONSTRUCTORS.has(path)) issues.add(`I/O constructor new ${path}()`);
-    }
-    const path = expressionPath(node);
-    if (path !== undefined) {
-      for (const environment of ENVIRONMENT_READS) {
-        if (path === environment || path.startsWith(`${environment}.`)) issues.add(`environment read ${environment}`);
-      }
-    }
-    if (ts.isIdentifier(node) && HOST_GLOBALS.has(node.text) && isIdentifierReference(node)) issues.add(`host global ${node.text}`);
-    ts.forEachChild(node, visit);
-  }
-
-  visit(source);
-  return issues;
-}
-
-function resolveRelativeRuntimeImport(importer, owner, specifier, report) {
-  const request = specifier.split(/[?#]/, 1)[0];
-  const candidate = resolve(dirname(importer), request);
-  const choices = [candidate, `${candidate}.js`, `${candidate}.mjs`, `${candidate}.cjs`, join(candidate, "index.js")];
-  const file = choices.find((choice) => existsSync(choice) && /\.[cm]?js$/.test(choice));
-  if (file === undefined) {
-    report(`cannot resolve relative runtime import "${specifier}" from ${relative(ROOT, importer)}`);
-    return null;
-  }
-  if (!isInside(owner.distRoot, file)) {
-    report(`relative runtime import "${specifier}" escapes ${owner.manifest.name}/dist from ${relative(ROOT, importer)}`);
-    return null;
-  }
-  return { file, owner };
-}
-
-function isInternalCoreImport(specifier) {
-  return specifier === "@teacss/core" || specifier.startsWith("@teacss/core/") || specifier === "@teacss/rule-helpers" || specifier.startsWith("@teacss/rule-helpers/") || specifier === "teacss/core" || specifier.startsWith("teacss/core/");
-}
-
-function resolveRuntimeImport(importer, owner, specifier, workspacePackages, report) {
-  if (specifier.startsWith(".")) return resolveRelativeRuntimeImport(importer, owner, specifier, report);
-  if (isInternalCoreImport(specifier)) {
-    report(`reaches internal Core import "${specifier}" from ${relative(ROOT, importer)}; parser/group helpers must be inlined at build time`);
-    return null;
-  }
-  if (BUILTINS.has(specifier) || specifier.startsWith("node:") || specifier.startsWith("bun:")) {
-    report(`reaches browser-unsafe host import "${specifier}" from ${relative(ROOT, importer)}`);
-    return null;
-  }
-  if (specifier.startsWith("/") || /^[a-z][a-z+.-]*:/i.test(specifier)) {
-    report(`reaches non-local runtime import "${specifier}" from ${relative(ROOT, importer)}`);
-    return null;
-  }
-
-  const packageName = pkgOf(specifier);
-  const workspacePackage = packageName === null ? undefined : workspacePackages.get(packageName);
-  if (workspacePackage === undefined || !packageName.startsWith("@teacss/")) {
-    report(`reaches third-party bare runtime import "${specifier}" from ${relative(ROOT, importer)}`);
-    return null;
-  }
-  const subpath = specifier === packageName ? "." : `.${specifier.slice(packageName.length)}`;
-  return resolveWorkspaceExport(workspacePackage, subpath, report);
-}
-
-function analyzeRuntimeEntry(entry, workspacePackages, errors) {
-  const reported = new Set();
-  const report = (detail) => {
-    if (reported.has(detail)) return;
-    reported.add(detail);
-    errors.push(`${entry.label}: ${detail}`);
-  };
-  const workspacePackage = workspacePackages.get(entry.packageName);
-  if (workspacePackage === undefined) {
-    report(`workspace package ${entry.packageName} does not exist`);
-    return null;
-  }
-  const resolvedEntry = resolveWorkspaceExport(workspacePackage, entry.subpath, report);
-  if (resolvedEntry === null) return null;
-
-  const queue = [{ ...resolvedEntry, trace: [entry.label] }];
-  const buffers = new Map();
-  while (queue.length > 0) {
-    const current = queue.shift();
-    if (current == null || buffers.has(current.file)) continue;
-    if (!existsSync(current.file)) {
-      report(`reachable file ${relative(ROOT, current.file)} does not exist via ${current.trace.join(" -> ")}`);
-      continue;
-    }
-
-    const buffer = readFileSync(current.file);
-    const code = buffer.toString("utf8");
-    buffers.set(current.file, buffer);
-    for (const issue of runtimePurityIssues(code, current.file)) report(`${relative(ROOT, current.file)} contains ${issue}`);
-    for (const specifier of importSpecifiers(code)) {
-      const resolved = resolveRuntimeImport(current.file, current.owner, specifier, workspacePackages, report);
-      if (resolved !== null && !buffers.has(resolved.file)) queue.push({ ...resolved, trace: [...current.trace, specifier] });
-    }
-  }
-
-  const files = [...buffers.keys()].sort();
-  const orderedBuffers = files.map((file) => buffers.get(file));
-  const direct = buffers.get(resolvedEntry.file);
-  if (direct === undefined) return null;
-  const joined = Buffer.concat(orderedBuffers.flatMap((buffer) => [buffer, Buffer.from("\n")]));
-  return {
-    ...entry,
-    directRawBytes: direct.byteLength,
-    directGzipBytes: gzipSync(direct, { level: 9 }).byteLength,
-    reachableRawBytes: orderedBuffers.reduce((total, buffer) => total + buffer.byteLength, 0),
-    reachableGzipBytes: gzipSync(joined, { level: 9 }).byteLength,
-    files,
-  };
-}
-
-export function runtimeGraphBudgetErrors(results, budgets = RUNTIME_GRAPH_BUDGETS) {
-  const errors = [];
-  for (const result of results) {
-    const budget = budgets.get(result.label);
-    if (budget === undefined) continue;
-    if (result.reachableRawBytes > budget.raw) {
-      errors.push(`${result.label}: deduplicated runtime graph is ${result.reachableRawBytes} raw bytes (baseline budget: ${budget.raw})`);
-    }
-    if (result.reachableGzipBytes > budget.gzip) {
-      errors.push(`${result.label}: deduplicated runtime graph is ${result.reachableGzipBytes} gzip bytes (baseline budget: ${budget.gzip})`);
-    }
-  }
-  return errors;
-}
-
-function checkRuntimeGraphs(workspacePackages, errors) {
-  const results = [];
-  for (const entry of RUNTIME_ENTRIES) {
-    const result = analyzeRuntimeEntry(entry, workspacePackages, errors);
-    if (result !== null) results.push(result);
-  }
-
-  console.log("minified merge runtime sizes (bytes):");
-  for (const result of results) {
-    console.log(`  ${result.label}: direct ${result.directRawBytes} raw / ${result.directGzipBytes} gzip; reachable ${result.reachableRawBytes} raw / ${result.reachableGzipBytes} gzip; ${result.files.length} deduplicated file(s)`);
-  }
-
-  errors.push(...runtimeGraphBudgetErrors(results));
-}
-
-function checkTreeShakenConsumerBundles(workspacePackages, errors) {
-  const probes = ["@teacss/classes"].flatMap((packageName) => [
-    { budget: CN_CONSUMER_BUDGET, exports: "cn", label: `${packageName} cn consumer`, packageName, recipe: false },
-    { budget: RECIPE_CONSUMER_BUDGET, exports: "cn, recipe", label: `${packageName} cn + recipe consumer`, packageName, recipe: true },
-  ]);
-  const fixtureRoot = mkdtempSync(join(tmpdir(), "teacss-tree-shaking-"));
-  const tsconfig = join(fixtureRoot, "tsconfig.json");
-  writeFileSync(tsconfig, JSON.stringify({ compilerOptions: {} }));
-  try {
-    for (const probe of probes) {
-      const workspacePackage = workspacePackages.get(probe.packageName);
-      if (workspacePackage === undefined) {
-        errors.push(`${probe.label}: workspace package does not exist`);
-        continue;
-      }
-      const resolved = resolveWorkspaceExport(workspacePackage, ".", (detail) => errors.push(`${probe.label}: ${detail}`));
-      if (resolved === null) continue;
-
-      const entry = join(fixtureRoot, `${probe.packageName.replaceAll("/", "-").replaceAll("@", "")}${probe.recipe ? "-recipe" : ""}.mjs`);
-      const output = `${entry}.bundle.js`;
-      writeFileSync(entry, `import { ${probe.exports} } from ${JSON.stringify(resolved.file)};\nglobalThis.__teacssTreeShakeProbe = ${probe.recipe ? "{ cn, recipe }" : "cn"};\n`);
-      const bundled = spawnSync("bun", ["build", entry, "--outfile", output, "--target=browser", "--minify", `--tsconfig-override=${tsconfig}`], {
-        cwd: ROOT,
-        encoding: "utf8",
-      });
-      if (bundled.status !== 0 || !existsSync(output)) {
-        errors.push(`${probe.label}: consumer bundle failed: ${(bundled.stderr || bundled.stdout).trim() || `exit ${String(bundled.status)}`}`);
-        continue;
-      }
-
-      const code = readFileSync(output, "utf8");
-      const bytes = Buffer.byteLength(code);
-      const gzip = gzipSync(code, { level: 9 }).byteLength;
-      console.log(`  ${probe.label}: ${bytes} raw / ${gzip} gzip bytes; sha256 ${createHash("sha256").update(code).digest("hex")}`);
-      if (!probe.recipe && code.includes("TeaCSS recipe")) errors.push(`${probe.label}: recipe runtime remains in the tree-shaken consumer bundle`);
-      if (bytes > probe.budget.raw) errors.push(`${probe.label}: tree-shaken bundle is ${bytes} raw bytes (70% baseline cap: ${probe.budget.raw})`);
-      if (gzip > probe.budget.gzip) errors.push(`${probe.label}: tree-shaken bundle is ${gzip} gzip bytes (70% baseline cap: ${probe.budget.gzip})`);
-    }
-  } catch (error) {
-    errors.push(`tree-shaken consumer fixture failed: ${error instanceof Error ? error.message : String(error)}`);
-  } finally {
-    rmSync(fixtureRoot, { recursive: true, force: true });
-  }
-}
-
-function copyBuiltPackage(workspacePackage, target) {
-  mkdirSync(target, { recursive: true });
-  cpSync(join(workspacePackage.root, "package.json"), join(target, "package.json"));
-  cpSync(workspacePackage.distRoot, join(target, "dist"), { recursive: true });
-}
-
-function checkRecipeRuntimeIdentity(workspacePackages, errors) {
-  const requiredNames = ["@teacss/classes", "@teacss/preset-standard"];
-  const requiredPackages = new Map();
-  for (const name of requiredNames) {
-    const workspacePackage = workspacePackages.get(name);
-    if (workspacePackage === undefined || !existsSync(workspacePackage.distRoot)) {
-      errors.push(`recipe runtime identity fixture requires built package ${name}`);
-      return;
-    }
-    requiredPackages.set(name, workspacePackage);
-  }
-
-  const fixtureRoot = mkdtempSync(join(tmpdir(), "teacss-recipe-identity-"));
-  try {
-    const classesPackage = requiredPackages.get("@teacss/classes");
-    const standardPackage = requiredPackages.get("@teacss/preset-standard");
-
-    copyBuiltPackage(classesPackage, join(fixtureRoot, "classes-a/node_modules/@teacss/classes"));
-    copyBuiltPackage(classesPackage, join(fixtureRoot, "classes-b/node_modules/@teacss/classes"));
-
-    copyBuiltPackage(classesPackage, join(fixtureRoot, "node_modules/@teacss/classes"));
-    copyBuiltPackage(standardPackage, join(fixtureRoot, "node_modules/@teacss/preset-standard"));
-
-    const providerSource = `import { recipe } from "@teacss/classes";
-export { recipe as defineProviderRecipe } from "@teacss/classes";
-export const providerRecipe = recipe({ defaults: { root: "p:1" } });
-`;
-    for (const provider of ["provider-a", "provider-b"]) {
-      const providerRoot = join(fixtureRoot, provider);
-      mkdirSync(providerRoot, { recursive: true });
-      writeFileSync(join(providerRoot, "package.json"), `${JSON.stringify({ name: "@fixture/shared-provider", private: true, type: "module" }, null, 2)}\n`);
-      writeFileSync(join(providerRoot, "index.js"), providerSource);
-    }
-
-    const fixtureSource = `import * as classesA from "./classes-a/node_modules/@teacss/classes/dist/index.js";
-import * as classesB from "./classes-b/node_modules/@teacss/classes/dist/index.js";
-import * as shared from "@teacss/classes";
-import * as providerA from "./provider-a/index.js";
-import * as providerB from "./provider-b/index.js";
-
-function capture(label, operation, expectedOutput) {
-  try {
-    return { label, expectedOutput, threw: false, value: operation() };
-  } catch (error) {
-    return {
-      label, expectedOutput, threw: true, isTypeError: error instanceof TypeError,
-      name: error instanceof Error ? error.name : typeof error,
-      message: error instanceof Error ? error.message : String(error),
-    };
-  }
-}
-
-const classesParent = classesA.recipe({ defaults: { root: "p:1" } });
-const results = [
-  capture("independent physical classes instances", () => classesB.recipe({ extend: classesParent })),
-  capture("same physical classes instance", () => classesA.recipe({ extend: classesParent, defaults: { root: "p:2" } })().root(), "p:2"),
-  capture("two provider copies sharing classes", () => providerB.defineProviderRecipe({ extend: providerA.providerRecipe, defaults: { root: "p:2" } })().root(), "p:2"),
-  capture("copied introspection cannot forge registry identity", () => shared.recipe({ extend: Object.assign(() => "", { config: classesParent.config }) })),
-  capture("public singleton identities and exports", () => {
-    if (classesA.recipe === classesB.recipe || classesA.recipe === shared.recipe) throw new Error("physical classes copies must have independent recipe identities");
-    if (JSON.stringify(Object.keys(shared).sort()) !== JSON.stringify(["cn", "omitAttributes", "recipe"])) throw new Error("unexpected public classes runtime exports");
-    for (const name of ["createMerger", "createReciper", "createRecipeRuntime", "createRuntime", "MERGE_OPAQUE", "MergerProtocolError"]) {
-      if (name in shared) throw new Error("retired or private runtime export: " + name);
-    }
-    return "shared";
-  }, "shared"),
-];
-process.stdout.write(JSON.stringify(results));
-`;
-    const fixtureFile = join(fixtureRoot, "fixture.mjs");
-    writeFileSync(fixtureFile, fixtureSource);
-
-    const executed = spawnSync(process.execPath, [fixtureFile], { cwd: fixtureRoot, encoding: "utf8" });
-    if (executed.status !== 0) {
-      errors.push(`recipe runtime identity fixture failed to execute: ${executed.stderr.trim() || executed.stdout.trim() || `exit ${String(executed.status)}`}`);
-      return;
-    }
-
-    let results;
-    try {
-      results = JSON.parse(executed.stdout);
-    } catch (error) {
-      errors.push(`recipe runtime identity fixture returned invalid JSON: ${error instanceof Error ? error.message : String(error)}`);
-      return;
-    }
-    if (!Array.isArray(results) || results.length !== 5) {
-      errors.push("recipe runtime identity fixture must report exactly five cases");
-      return;
-    }
-    for (const result of results) {
-      const error = recipeIdentityResultError(result?.label ?? "recipe runtime identity fixture", result, result?.expectedOutput);
-      if (error) errors.push(error);
-    }
-  } catch (error) {
-    errors.push(`recipe runtime identity fixture setup failed: ${error instanceof Error ? error.message : String(error)}`);
-  } finally {
-    rmSync(fixtureRoot, { recursive: true, force: true });
-  }
-}
-
-export function retiredMergeExportErrors(manifest) {
-  if (manifest.name !== "@teacss/preset-standard" && manifest.name !== "@teacss/preset-icons") return [];
-  const errors = [];
-  if (manifest.exports?.["./merge"] !== undefined) errors.push(`${manifest.name}: retired ./merge export remains published`);
-  for (const field of ["dependencies", "peerDependencies", "optionalDependencies"]) {
-    if (manifest[field]?.["@teacss/classes"] !== undefined) errors.push(`${manifest.name}: ${field} must not depend on the classes runtime`);
-  }
-  return errors;
-}
-
 export function cliToolBoundaryErrors(manifest) {
   if (manifest.name !== "@teacss/cli") return [];
   const errors = [];
-  if (manifest.dependencies?.["@teacss/classes"] !== undefined) errors.push("@teacss/cli: dependencies must not include @teacss/classes");
   if (manifest.bin?.["teacss-cli"] !== "./bin/teacss-cli.mjs") errors.push("@teacss/cli: bin.teacss-cli must point to ./bin/teacss-cli.mjs");
   return errors;
 }
@@ -648,13 +201,8 @@ export function cliToolBoundaryErrors(manifest) {
 function main() {
   const errors = [];
   const rootManifest = JSON.parse(readFileSync("package.json", "utf8"));
-  const runtimeError = measurementRuntimeError(rootManifest.packageManager, process.versions);
-  if (runtimeError) throw new Error(runtimeError);
-  // Bun owns both the consumer bundler and compressor. Host Node/zlib versions
-  // previously disagreed by >100 bytes on the same bytes near the frozen cap.
-  console.log(`Packaging toolchain: Bun ${process.versions.bun}; zlib ${process.versions.zlib}; gzip level 9`);
   const workspacePackageList = loadWorkspacePackages();
-  const workspacePackages = indexWorkspacePackages(workspacePackageList, errors);
+  indexWorkspacePackages(workspacePackageList, errors);
   const workspaceVersions = new Map(workspacePackageList.map(({ manifest }) => [manifest.name, manifest.version]));
   for (const { manifest, root, distRoot: dist } of workspacePackageList) {
     const distError = publicPackageDistError(manifest, existsSync(dist));
@@ -683,13 +231,8 @@ function main() {
       if (!existsSync(join(root, t))) errors.push(`${manifest.name}: exports/types target "${t}" does not exist`);
     }
 
-    errors.push(...retiredMergeExportErrors(manifest));
     errors.push(...cliToolBoundaryErrors(manifest));
   }
-
-  checkRuntimeGraphs(workspacePackages, errors);
-  checkTreeShakenConsumerBundles(workspacePackages, errors);
-  checkRecipeRuntimeIdentity(workspacePackages, errors);
 
   if (errors.length) {
     console.error(`✖ packaging check failed (${errors.length}):`);
@@ -697,7 +240,7 @@ function main() {
     process.exitCode = 1;
     return;
   }
-  console.log("✓ packaging: Bun tarballs, rewritten dependencies, executable modes, imports, exports, licenses, merge graphs, size budgets, and recipe runtime identities are valid");
+  console.log("✓ packaging: Bun tarballs, rewritten dependencies, executable modes, imports, exports and licenses are valid");
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

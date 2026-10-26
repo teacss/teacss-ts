@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertRule } from "../../tests/testers";
 
 describe("scroll-behavior", () => {
   assertRule("scroll-behavior:auto", ".scroll-behavior\\:auto{scroll-behavior:auto;}");
@@ -63,17 +63,6 @@ describe("overscroll-behavior + direction axes", () => {
   assertRule("overscroll-behavior:foo", "");
   assertRule("overscroll-behavior-x:foo", "");
   assertRule("overscroll-behavior-block:foo", "");
-
-  assertMerge(["overscroll-behavior:contain", "overscroll-behavior-x:none"], "overscroll-behavior:contain overscroll-behavior-x:none");
-  assertMerge(["overscroll-behavior-x:none", "overscroll-behavior:contain"], "overscroll-behavior:contain");
-  assertMerge(["overscroll-behavior:contain", "overscroll-behavior-inline:none"], "overscroll-behavior:contain overscroll-behavior-inline:none");
-  assertMerge(["overscroll-behavior-inline:none", "overscroll-behavior:contain"], "overscroll-behavior:contain");
-  assertMerge(["overscroll-behavior:auto", "overscroll-behavior:none"], "overscroll-behavior:none");
-  assertMerge(["overscroll-behavior-x:auto", "overscroll-behavior-x:none"], "overscroll-behavior-x:none");
-  assertMerge(["overscroll-behavior-block:auto", "overscroll-behavior-block:none"], "overscroll-behavior-block:none");
-  assertMerge(["overscroll-behavior:auto!", "overscroll-behavior:none"], "overscroll-behavior:auto!");
-  assertMerge(["overscroll-behavior:auto@hover", "overscroll-behavior:none"], "overscroll-behavior:auto@hover overscroll-behavior:none");
-  assertMerge(["overscroll-behavior:auto@hover", "overscroll-behavior:none@hover"], "overscroll-behavior:none@hover");
 });
 
 describe("scroll-snap-type", () => {
@@ -150,14 +139,6 @@ describe("scroll-margin", () => {
   assertRule("scroll-mx:4", "");
   assertRule("scroll-ms:4", "");
 
-  assertMerge(["scroll-m:4", "scroll-m-x:8"], "scroll-m:4 scroll-m-x:8");
-  assertMerge(["scroll-m-x:8", "scroll-m:4"], "scroll-m:4");
-  assertMerge(["scroll-m:4", "scroll-m-t:8"], "scroll-m:4 scroll-m-t:8");
-  assertMerge(["scroll-m-t:8", "scroll-m:4"], "scroll-m:4");
-  assertMerge(["scroll-m:4", "scroll-m-e:8"], "scroll-m:4 scroll-m-e:8");
-  assertMerge(["scroll-m-e:8", "scroll-m:4"], "scroll-m:4");
-  assertMerge(["scroll-m:4", "scroll-m:8"], "scroll-m:8");
-
   assertRule(["scroll-m:4", "scroll-m-x:8", "scroll-m-l:12"], ".scroll-m\\:4{scroll-margin:calc(var(--spacing) * 4);}.scroll-m-x\\:8{scroll-margin-left:calc(var(--spacing) * 8);scroll-margin-right:calc(var(--spacing) * 8);}.scroll-m-l\\:12{scroll-margin-left:calc(var(--spacing) * 12);}");
   assertRule(["scroll-m-l:12", "scroll-m-x:8", "scroll-m:4"], ".scroll-m\\:4{scroll-margin:calc(var(--spacing) * 4);}.scroll-m-x\\:8{scroll-margin-left:calc(var(--spacing) * 8);scroll-margin-right:calc(var(--spacing) * 8);}.scroll-m-l\\:12{scroll-margin-left:calc(var(--spacing) * 12);}");
 });
@@ -226,14 +207,6 @@ describe("scroll-padding", () => {
 
   assertRule("scroll-px:4", "");
   assertRule("scroll-ps:4", "");
-
-  assertMerge(["scroll-p:4", "scroll-p-x:8"], "scroll-p:4 scroll-p-x:8");
-  assertMerge(["scroll-p-x:8", "scroll-p:4"], "scroll-p:4");
-  assertMerge(["scroll-p:4", "scroll-p-t:8"], "scroll-p:4 scroll-p-t:8");
-  assertMerge(["scroll-p-t:8", "scroll-p:4"], "scroll-p:4");
-  assertMerge(["scroll-p:4", "scroll-p-e:8"], "scroll-p:4 scroll-p-e:8");
-  assertMerge(["scroll-p-e:8", "scroll-p:4"], "scroll-p:4");
-  assertMerge(["scroll-p:4", "scroll-p:8"], "scroll-p:8");
 
   assertRule(["scroll-p:4", "scroll-p-y:8", "scroll-p-t:12"], ".scroll-p\\:4{scroll-padding:calc(var(--spacing) * 4);}.scroll-p-y\\:8{scroll-padding-top:calc(var(--spacing) * 8);scroll-padding-bottom:calc(var(--spacing) * 8);}.scroll-p-t\\:12{scroll-padding-top:calc(var(--spacing) * 12);}");
   assertRule(["scroll-p-t:12", "scroll-p-y:8", "scroll-p:4"], ".scroll-p\\:4{scroll-padding:calc(var(--spacing) * 4);}.scroll-p-y\\:8{scroll-padding-top:calc(var(--spacing) * 8);scroll-padding-bottom:calc(var(--spacing) * 8);}.scroll-p-t\\:12{scroll-padding-top:calc(var(--spacing) * 12);}");
@@ -329,12 +302,6 @@ describe("scroll-timeline / view-timeline (definition side)", () => {
   assertRule("view-timeline-inset:$x", ".view-timeline-inset\\:\\$x{view-timeline-inset:var(--x);}");
   assertRule("scroll-timeline:--t", "");
   assertRule("view-timeline:--v", "");
-
-  assertMerge(["scroll-timeline-name:--reveal", "scroll-timeline-name:--page"], "scroll-timeline-name:--page");
-  assertMerge(["scroll-timeline-axis:block", "scroll-timeline-axis:inline"], "scroll-timeline-axis:inline");
-  assertMerge(["timeline-scope:--reveal", "timeline-scope:--page"], "timeline-scope:--page");
-  assertMerge(["view-timeline-name:--reveal", "view-timeline-name:--page"], "view-timeline-name:--page");
-  assertMerge(["view-timeline-axis:block", "view-timeline-axis:inline"], "view-timeline-axis:inline");
 });
 
 describe("scroll-marker-group / scroll-target-group", () => {
@@ -352,9 +319,6 @@ describe("scroll-marker-group / scroll-target-group", () => {
   assertRule("scroll-target-group:$group", ".scroll-target-group\\:\\$group{scroll-target-group:var(--group);}");
   assertRule("scroll-target-group:inherit", ".scroll-target-group\\:inherit{scroll-target-group:inherit;}");
   assertRule("scroll-target-group:tabs", "");
-
-  assertMerge(["scroll-marker-group:before", "scroll-marker-group:after"], "scroll-marker-group:after");
-  assertMerge(["scroll-target-group:none", "scroll-target-group:auto"], "scroll-target-group:auto");
 });
 
 describe("removed scroll-start-target", () => {
@@ -367,6 +331,4 @@ describe("scroll-initial-target", () => {
   assertRule("scroll-initial-target:$target", ".scroll-initial-target\\:\\$target{scroll-initial-target:var(--target);}");
   assertRule("scroll-initial-target:inherit", ".scroll-initial-target\\:inherit{scroll-initial-target:inherit;}");
   assertRule("scroll-initial-target:auto", "");
-
-  assertMerge(["scroll-initial-target:none", "scroll-initial-target:nearest"], "scroll-initial-target:nearest");
 });

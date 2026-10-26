@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
-import { assertMatched, assertMerge, assertRule, assertUtilities } from "../../tests/testers";
+import { assertMatched, assertRule, assertUtilities } from "../../tests/testers";
 import { presetStandard } from "../index";
 
 describe("line-height (full name only)", () => {
@@ -68,10 +68,6 @@ describe("CSS Line Grid properties", () => {
   assertRule("box-snap:[first-baseline]", "");
   assertRule("box-snap:inherit", ".box-snap\\:inherit{box-snap:inherit;}");
   assertRule("box-snap:first-baseline", "");
-
-  assertMerge(["line-grid:match-parent", "line-grid:create"], "line-grid:create");
-  assertMerge(["line-snap:none", "line-snap:baseline"], "line-snap:baseline");
-  assertMerge(["box-snap:none", "box-snap:center"], "box-snap:center");
 });
 
 describe("CSS Rhythm properties", () => {
@@ -132,18 +128,6 @@ describe("CSS Rhythm properties", () => {
   assertRule("line-height-step:-4", "");
   assertRule("line-height-step:[-4px]", ".line-height-step\\:\\[-4px\\]{line-height-step:-4px;}");
   assertRule("line-height-step:50%", "");
-
-  assertMerge(["block-step-size:none", "block-step-size:6"], "block-step-size:6");
-  assertMerge(["block-step-insert:margin-box", "block-step-insert:padding-box"], "block-step-insert:padding-box");
-  assertMerge(["block-step-align:start", "block-step-align:end"], "block-step-align:end");
-  assertMerge(["block-step-round:up", "block-step-round:nearest"], "block-step-round:nearest");
-  assertMerge(["block-step", "block-step-size:24px", "block-step-insert:padding-box", "block-step-align:start", "block-step-round:nearest"], "block-step block-step-size:24px block-step-insert:padding-box block-step-align:start block-step-round:nearest");
-  assertMerge(["block-step-size:24px", "block-step-insert:padding-box", "block-step-align:start", "block-step-round:nearest", "block-step"], "block-step-size:24px block-step-insert:padding-box block-step-align:start block-step-round:nearest block-step");
-  assertMerge(["block-step:[24px_padding-box_start_nearest]", "block-step-size:24px"], "block-step:[24px_padding-box_start_nearest] block-step-size:24px");
-  assertMerge(["block-step-size:24px", "block-step:[24px_padding-box_start_nearest]"], "block-step:[24px_padding-box_start_nearest]");
-  assertMerge(["block-step:[24px_padding-box_start_nearest]!", "block-step-align:start"], "block-step:[24px_padding-box_start_nearest]!");
-  assertMerge(["block-step-round:nearest@hover", "block-step:[24px_padding-box_start_nearest]@hover"], "block-step:[24px_padding-box_start_nearest]@hover");
-  assertMerge(["line-height-step:0", "line-height-step:6"], "line-height-step:6");
 });
 
 describe("letter-spacing (full name only)", () => {
@@ -192,8 +176,6 @@ describe("line-padding", () => {
   assertRule("line-padding:[50%]", ".line-padding\\:\\[50\\%\\]{line-padding:50%;}");
   assertRule("line-padding:$x", ".line-padding\\:\\$x{line-padding:var(--x);}");
   assertRule("line-padding:inherit", ".line-padding\\:inherit{line-padding:inherit;}");
-
-  assertMerge(["line-padding:inherit", "line-padding:unset"], "line-padding:unset");
 });
 
 describe("word-break", () => {
@@ -220,16 +202,6 @@ describe("white-space (full name only — no abbrev)", () => {
   assertRule("white-space:[pre]", ".white-space\\:\\[pre\\]{white-space:pre;}");
   assertRule("white-space:$x", ".white-space\\:\\$x{white-space:var(--x);}");
   assertRule("white-space:inherit", ".white-space\\:inherit{white-space:inherit;}");
-
-  assertMerge(["white-space:nowrap", "white-space-collapse:preserve"], "white-space:nowrap white-space-collapse:preserve");
-  assertMerge(["white-space-collapse:preserve", "white-space:nowrap"], "white-space:nowrap");
-  assertMerge(["white-space:nowrap", "text-wrap-mode:nowrap"], "white-space:nowrap text-wrap-mode:nowrap");
-  assertMerge(["text-wrap-mode:nowrap", "white-space:nowrap"], "white-space:nowrap");
-  assertMerge(["white-space:normal", "white-space:nowrap"], "white-space:nowrap");
-  assertMerge(["white-space:nowrap!", "white-space-collapse:preserve"], "white-space:nowrap!");
-  assertMerge(["white-space-collapse:preserve", "white-space:nowrap!"], "white-space:nowrap!");
-  assertMerge(["white-space:nowrap@hover", "white-space-collapse:preserve"], "white-space:nowrap@hover white-space-collapse:preserve");
-  assertMerge(["white-space-collapse:preserve@hover", "white-space:nowrap@hover"], "white-space:nowrap@hover");
 });
 
 describe("vertical-align (full name only)", () => {
@@ -274,11 +246,6 @@ describe("CSS Inline Layout Level 3 baseline controls", () => {
   assertRule("baseline-shift:-0.2em", ".baseline-shift\\:-0\\.2em{baseline-shift:-0.2em;}");
   assertRule("baseline-shift:50%", ".baseline-shift\\:50\\%{baseline-shift:50%;}");
   assertRule("baseline-shift:$x", ".baseline-shift\\:\\$x{baseline-shift:var(--x);}");
-
-  assertMerge(["vertical-align:top", "baseline-shift:super"], "vertical-align:top baseline-shift:super");
-  assertMerge(["baseline-shift:super", "vertical-align:top"], "vertical-align:top");
-  assertMerge(["vertical-align:baseline", "alignment-baseline:text-top"], "vertical-align:baseline alignment-baseline:text-top");
-  assertMerge(["alignment-baseline:text-top", "vertical-align:baseline"], "vertical-align:baseline");
 });
 
 describe("CSS Inline Layout Level 3 text-edge controls", () => {
@@ -396,8 +363,6 @@ describe("white-space-collapse", () => {
   assertRule("white-space-collapse:inherit", ".white-space-collapse\\:inherit{white-space-collapse:inherit;}");
   assertRule("white-space-collapse:[preserve]", ".white-space-collapse\\:\\[preserve\\]{white-space-collapse:preserve;}");
   assertRule("white-space-collapse:$x", ".white-space-collapse\\:\\$x{white-space-collapse:var(--x);}");
-
-  assertMerge(["white-space-collapse:collapse", "white-space-collapse:preserve"], "white-space-collapse:preserve");
 });
 
 describe("white-space trimming and text-wrapping controls", () => {
@@ -416,12 +381,6 @@ describe("white-space trimming and text-wrapping controls", () => {
   assertRule("wrap-after:flex", ".wrap-after\\:flex{wrap-after:flex;}");
   assertRule("wrap-inside:avoid", ".wrap-inside\\:avoid{wrap-inside:avoid;}");
   assertRule("wrap-before:[avoid-flex]", ".wrap-before\\:\\[avoid-flex\\]{wrap-before:avoid-flex;}");
-
-  assertMerge(["white-space-trim:inherit", "white-space-trim:unset"], "white-space-trim:unset");
-  assertMerge(["word-space-transform:inherit", "word-space-transform:unset"], "word-space-transform:unset");
-  assertMerge(["wrap-before:inherit", "wrap-before:unset"], "wrap-before:unset");
-  assertMerge(["wrap-after:inherit", "wrap-after:unset"], "wrap-after:unset");
-  assertMerge(["wrap-inside:inherit", "wrap-inside:unset"], "wrap-inside:unset");
 });
 
 describe("hyphenate-character", () => {
@@ -449,13 +408,6 @@ describe("hyphenation limit controls", () => {
 
   assertRule("hyphenate-limit-chars:0", ".hyphenate-limit-chars\\:0{hyphenate-limit-chars:0;}");
   assertRule("hyphenate-limit-lines:0", ".hyphenate-limit-lines\\:0{hyphenate-limit-lines:0;}");
-
-  assertMerge(["hyphenate-limit-zone:inherit", "hyphenate-limit-zone:unset"], "hyphenate-limit-zone:unset");
-  assertMerge(["hyphenate-limit-chars:inherit", "hyphenate-limit-chars:unset"], "hyphenate-limit-chars:unset");
-  assertMerge(["hyphenate-limit-chars:auto", "hyphenate-limit-chars:0"], "hyphenate-limit-chars:0");
-  assertMerge(["hyphenate-limit-lines:inherit", "hyphenate-limit-lines:unset"], "hyphenate-limit-lines:unset");
-  assertMerge(["hyphenate-limit-lines:no-limit", "hyphenate-limit-lines:0"], "hyphenate-limit-lines:0");
-  assertMerge(["hyphenate-limit-last:inherit", "hyphenate-limit-last:unset"], "hyphenate-limit-last:unset");
 });
 
 describe("text-combine-upright", () => {
@@ -468,10 +420,7 @@ describe("text-combine-upright", () => {
   assertRule("text-combine-upright:[digits_5]", ".text-combine-upright\\:\\[digits_5\\]{text-combine-upright:digits 5;}");
   assertRule("text-combine-upright:[digits_2_3]", "");
   assertRule("text-combine-upright:inherit", ".text-combine-upright\\:inherit{text-combine-upright:inherit;}");
-  assertMerge(["text-combine-upright:digits", "text-combine-upright:[digits_2]"], "text-combine-upright:[digits_2]");
-  assertMerge(["text-combine-upright:[digits_2]", "text-combine-upright:$combine"], "text-combine-upright:$combine");
   assertRule("text-combine-upright:$x", ".text-combine-upright\\:\\$x{text-combine-upright:var(--x);}");
-  assertMerge(["text-combine-upright:none", "text-combine-upright:digits"], "text-combine-upright:digits");
 });
 
 describe("ruby annotation and bidirectional text controls", () => {
@@ -486,12 +435,6 @@ describe("ruby annotation and bidirectional text controls", () => {
   assertRule("ruby-align:space-around", ".ruby-align\\:space-around{ruby-align:space-around;}");
   assertRule("ruby-overhang:spaces", ".ruby-overhang\\:spaces{ruby-overhang:spaces;}");
   assertRule("ruby-overhang:none", ".ruby-overhang\\:none{ruby-overhang:none;}");
-
-  assertMerge(["unicode-bidi:inherit", "unicode-bidi:unset"], "unicode-bidi:unset");
-  assertMerge(["ruby-position:inherit", "ruby-position:unset"], "ruby-position:unset");
-  assertMerge(["ruby-merge:inherit", "ruby-merge:unset"], "ruby-merge:unset");
-  assertMerge(["ruby-align:inherit", "ruby-align:unset"], "ruby-align:unset");
-  assertMerge(["ruby-overhang:inherit", "ruby-overhang:unset"], "ruby-overhang:unset");
 });
 
 describe("initial-letter", () => {

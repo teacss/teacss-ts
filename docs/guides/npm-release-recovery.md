@@ -1,6 +1,6 @@
 # Recovering a Partial npm Release
 
-Use this runbook when only some of the 12 public packages reach npm. Work from
+Use this runbook when only some of the 11 public packages reach npm. Work from
 the exact clean commit recorded by the release command. Published versions are
 immutable: never overwrite, unpublish, or rebuild the same version from
 different contents.
@@ -71,7 +71,6 @@ release_version=0.10.1
 release_registry=https://registry.npmjs.org/
 release_packages=(
   @teacss/autocomplete
-  @teacss/classes
   @teacss/cli
   @teacss/config
   @teacss/core
@@ -135,7 +134,7 @@ again; never use `--tolerate-republish`.
 
 ## 5. Validate the release
 
-Run the inventory again; `missing_packages` must be empty. For all 12
+Run the inventory again; `missing_packages` must be empty. For all 11
 packages, verify the exact version, `dist.integrity`, and `latest` tag:
 
 ```sh
@@ -150,9 +149,8 @@ npm dist-tag add "@teacss/core@0.10.1" latest \
   --registry=https://registry.npmjs.org/
 ```
 
-In a clean directory outside the repository, install `@teacss/vite-ts`, `vite`,
-`@teacss/preset-standard`, and `@teacss/classes`. Build a small consumer and
-verify generated CSS plus one `cn` or `recipe` result.
+In a clean directory outside the repository, install `@teacss/vite-ts`, `vite` and
+`@teacss/preset-standard`. Build a small consumer and verify the generated CSS.
 
 Create and push the annotated release tag only after npm and the consumer smoke
 test pass:

@@ -1,5 +1,4 @@
 import { describe, expect, test } from "bun:test";
-import { cn, recipe } from "@teacss/classes";
 import { createGenerator, type Preset } from "@teacss/core";
 import { presetStandard, type Theme } from "@teacss/preset-standard";
 import { generate, parse, walk } from "css-tree";
@@ -191,23 +190,5 @@ describe("Official background patterns", () => {
       expect(css).toContain(":hover");
       expect(declarations(css)).toEqual(declarations(expectedCss(name)).map(([property, value]) => [property, value, true]));
     }
-  });
-
-  test("preserves shortcut identities while recipe variants select one drawing and caller utilities override", async () => {
-    expect(cn(...names)).toBe(names.join(" "));
-    expect(cn("bg-pattern-graph-paper", "bg-pattern-dot-grid")).toBe("bg-pattern-graph-paper bg-pattern-dot-grid");
-    const pattern = recipe({
-      defaults: { root: "$bg-pattern-primary-color:$color-primary-700" },
-      variants: { drawing: { graph: { root: "bg-pattern-graph-paper" }, dots: { root: "bg-pattern-dot-grid" } } },
-      defaultVariants: { drawing: "graph" },
-    });
-    expect(pattern().root()).toBe("$bg-pattern-primary-color:$color-primary-700 bg-pattern-graph-paper");
-    const classes = pattern({ drawing: "dots" }).root({ className: "$bg-pattern-primary-color:$color-neutral-500 bg-size:[24px_24px] bg-image:none" });
-    expect(classes).toBe("bg-pattern-dot-grid $bg-pattern-primary-color:$color-neutral-500 bg-size:[24px_24px] bg-image:none");
-    const { css, matched } = await (await create()).generate(classes);
-    expect(matched).toEqual(new Set(classes.split(" ")));
-    expect(selectors(css)).toEqual([".bg-pattern-dot-grid"]);
-    expect(declarations(css)).toContainEqual(["background-image", "none", false]);
-    expect(declarations(css)).toContainEqual(["background-size", "24px 24px", false]);
   });
 });

@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertRule } from "../../tests/testers";
 
 describe("css speech aural box properties", () => {
   assertRule("pause-before:none", ".pause-before\\:none{pause-before:none;}");
@@ -149,20 +149,7 @@ describe("css speech speaking and voice properties", () => {
   assertRule("voice-volume:+2st", "");
 });
 
-describe("css speech merge behavior", () => {
-  assertMerge(["pause-before:100", "pause-before:200"], "pause-before:200");
-  assertMerge(["pause-before:100", "pause-after:200"], "pause-before:100 pause-after:200");
-  assertMerge(["rest-before:100", "rest-after:200"], "rest-before:100 rest-after:200");
-  assertMerge(["cue-before:none", "cue-after:url(#chime)"], "cue-before:none cue-after:url(#chime)");
-  assertMerge(["speak:auto", "speak:never"], "speak:never");
-  assertMerge(["voice-balance:left", "voice-balance:right"], "voice-balance:right");
-  assertMerge(["voice-pitch:low", "voice-pitch:high"], "voice-pitch:high");
-  assertMerge(["voice-range:low", "voice-range:high"], "voice-range:high");
-  assertMerge(["voice-rate:slow", "voice-rate:fast"], "voice-rate:fast");
-  assertMerge(["voice-stress:normal", "voice-stress:strong"], "voice-stress:strong");
-  assertMerge(["voice-volume:soft", "voice-volume:loud"], "voice-volume:loud");
-  assertMerge(["voice-family:male", "voice-rate:fast"], "voice-family:male voice-rate:fast");
-});
+describe("css speech merge behavior", () => {});
 
 describe("properties not provided without Chromium support", () => {
   assertRule("speak-as:digits", "");

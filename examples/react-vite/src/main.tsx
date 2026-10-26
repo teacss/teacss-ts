@@ -1,4 +1,3 @@
-import { cn } from "@teacss/classes";
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "virtual:teacss.css";
@@ -13,15 +12,13 @@ function App() {
         <p className="text:sm font-weight:6x text-color:brand-500">React + Vite</p>
         <h1 className="m-t:2 text:3xl font-weight:8x">TeaCSS through Vite</h1>
         <p className="m-t:3 line-height:relaxed text-color:slate-850">
-          This example imports the Vite integration from <code>@teacss/vite-ts</code>, the generated stylesheet from
-          <code>virtual:teacss.css</code>, and the runtime merger from <code>@teacss/classes</code>.
+          This example imports the Vite integration from <code>@teacss/vite-ts</code> and the generated stylesheet from
+          <code>virtual:teacss.css</code>.
         </p>
 
-        <div className={cn("m-t:5 rd:3x border-width:1 border-style:solid border-color:slate-500 p:4", expanded && "bg-color:brand-500 text-color:white")}>
-          <p className="font-weight:7x">Runtime merge demo</p>
-          <p className={cn("m-t:1 text-color:slate-850", expanded && "text-color:white")}>
-            The <code>cn</code> call lets the later expanded state override the base color classes.
-          </p>
+        <div className={`m-t:5 rd:3x border-width:1 border-style:solid border-color:slate-500 p:4 ${expanded ? "bg-color:brand-500 text-color:white" : ""}`}>
+          <p className="font-weight:7x">State demo</p>
+          <p className={`m-t:1 ${expanded ? "text-color:white" : "text-color:slate-850"}`}>The expanded state swaps the color classes.</p>
         </div>
 
         <button type="button" className="demo-button m-t:5" onClick={() => setExpanded((value) => !value)}>

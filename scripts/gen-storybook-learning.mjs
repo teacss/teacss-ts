@@ -2,7 +2,6 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
-import { cnLearningCandidates } from "../stories/concepts/Classes.tsx";
 import { contextualCandidates } from "../stories/standard/_learning/contextual.tsx";
 import { generatedSceneCandidates } from "../stories/standard/_learning/generated.tsx";
 import { spacingCandidates } from "../stories/standard/_learning/spacing.tsx";
@@ -41,15 +40,8 @@ for (const category of Object.keys(categories)) {
   options[category] = pageOptions;
   categoryOutputs[`stories/standard/_learning/rules.generated/${category}.json`] = `${JSON.stringify(pageRules, null, 2)}\n`;
 }
-const classesRules = {};
-for (const token of cnLearningCandidates) {
-  const { css } = await generator.generate(token, { preflights: false });
-  if (!css) throw new Error(`Classes candidate emits no CSS: ${token}`);
-  classesRules[token] = css;
-}
 const outputs = {
   ...categoryOutputs,
-  "stories/concepts/classes.rules.generated.json": `${JSON.stringify(classesRules, null, 2)}\n`,
   "stories/standard/_learning/choices.generated.json": `${JSON.stringify(options, null, 2)}\n`,
   "stories/standard/_learning/ruleLoaders.generated.ts": `// Generated category-scoped learning CSS loaders.\nexport const learningRuleLoaders = {\n${Object.keys(options)
     .map((category) => `  ${JSON.stringify(category)}: () => import("./rules.generated/${category}.json").then((module) => module.default),`)

@@ -85,7 +85,6 @@
     "examples/react-vite": {
       "name": "@example/react-vite",
       "dependencies": {
-        "@teacss/classes": "workspace:*",
         "react": "^19.2.8",
         "react-dom": "^19.2.8",
       },
@@ -105,13 +104,6 @@
         "@teacss/core": "workspace:*",
         "fzf": "catalog:",
         "lru-cache": "catalog:",
-      },
-    },
-    "packages-engine/classes": {
-      "name": "@teacss/classes",
-      "version": "0.10.1",
-      "devDependencies": {
-        "@teacss/core": "workspace:*",
       },
     },
     "packages-engine/config": {
@@ -234,9 +226,6 @@
         "@iconify/utils": "catalog:",
         "@teacss/core": "workspace:*",
       },
-      "devDependencies": {
-        "@teacss/classes": "workspace:*",
-      },
     },
     "packages-presets/preset-official": {
       "name": "@teacss/preset-official",
@@ -257,7 +246,6 @@
         "@teacss/rule-helpers": "workspace:*",
       },
       "devDependencies": {
-        "@teacss/classes": "workspace:*",
         "lightningcss": "catalog:",
         "magic-string": "catalog:",
       },
@@ -984,8 +972,6 @@
     "@tailwindcss/vite": ["@tailwindcss/vite@4.3.3", "", { "dependencies": { "@tailwindcss/node": "4.3.3", "@tailwindcss/oxide": "4.3.3", "tailwindcss": "4.3.3" }, "peerDependencies": { "vite": "^5.2.0 || ^6 || ^7 || ^8" } }, "sha512-yYU8cogLeSh/ms2jh8Fj7jaba/EWa7Ja6GoUqYZaraEuCI5YS6ms6ObZgjjedm+jm6XZjdNRWBpPP6Z86oOxcw=="],
 
     "@teacss/autocomplete": ["@teacss/autocomplete@workspace:packages-engine/autocomplete"],
-
-    "@teacss/classes": ["@teacss/classes@workspace:packages-engine/classes"],
 
     "@teacss/cli": ["@teacss/cli@workspace:packages-integrations/cli"],
 

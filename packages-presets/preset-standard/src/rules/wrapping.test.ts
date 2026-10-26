@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertRule } from "../../tests/testers";
 
 describe("shape-outside", () => {
   assertRule("shape-outside:none", ".shape-outside\\:none{shape-outside:none;}");
@@ -28,8 +28,6 @@ describe("shape-inside", () => {
   assertRule("shape-inside:inherit", ".shape-inside\\:inherit{shape-inside:inherit;}");
   assertRule("shape-inside:none", "");
   assertRule("shape-inside:foo", "");
-
-  assertMerge(["shape-inside:auto", "shape-inside:display"], "shape-inside:display");
 });
 
 describe("shape-margin", () => {
@@ -66,8 +64,6 @@ describe("border-boundary", () => {
   assertRule("border-boundary:inherit", ".border-boundary\\:inherit{border-boundary:inherit;}");
   assertRule("border-boundary:[display]", ".border-boundary\\:\\[display\\]{border-boundary:display;}");
   assertRule("border-boundary:auto", "");
-
-  assertMerge(["border-boundary:none", "border-boundary:display"], "border-boundary:display");
 });
 
 describe("CSS Exclusions wrap controls", () => {
@@ -89,7 +85,4 @@ describe("CSS Exclusions wrap controls", () => {
   assertRule("wrap-through:inherit", ".wrap-through\\:inherit{wrap-through:inherit;}");
   assertRule("wrap-through:[none]", ".wrap-through\\:\\[none\\]{wrap-through:none;}");
   assertRule("wrap-through:auto", "");
-
-  assertMerge(["wrap-flow:both", "wrap-flow:clear"], "wrap-flow:clear");
-  assertMerge(["wrap-through:wrap", "wrap-through:none"], "wrap-through:none");
 });

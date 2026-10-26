@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMatched, assertMerge, assertRule } from "../../tests/testers";
+import { assertMatched, assertRule } from "../../tests/testers";
 
 describe("removed typed mask gradient family", () => {
   assertMatched("mask-linear", []);
@@ -48,12 +48,7 @@ describe("standard mask properties", () => {
   assertRule("mask-mode:match", "");
 });
 
-describe("merge behavior", () => {
-  assertMerge(["mask-image:none", "mask-image:[url(x.png)]"], "mask-image:[url(x.png)]");
-  assertMerge(["mask-composite:add", "mask-composite:subtract"], "mask-composite:subtract");
-  assertMerge(["mask-linear", "mask-linear-to:right"], "mask-linear mask-linear-to:right");
-  assertMerge(["mask-g-linear:on", "mask-conic:[black,transparent]"], "mask-g-linear:on mask-conic:[black,transparent]");
-});
+describe("merge behavior", () => {});
 
 describe("removed mask-border vocabulary", () => {
   assertRule("mask-border-source:none", "");

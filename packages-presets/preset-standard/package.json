@@ -28,7 +28,6 @@
     "@teacss/rule-helpers": "workspace:*"
   },
   "devDependencies": {
-    "@teacss/classes": "workspace:*",
     "lightningcss": "catalog:",
     "magic-string": "catalog:"
   },

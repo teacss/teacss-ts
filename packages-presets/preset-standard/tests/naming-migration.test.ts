@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMatched, assertMerge, assertRule } from "./testers";
+import { assertMatched, assertRule } from "./testers";
 
 describe("0.6.1 removes retired declarations without aliases", () => {
   assertRule("p-a:4", "");
@@ -32,9 +32,4 @@ describe("0.6.1 removes retired declarations without aliases", () => {
   assertRule("overflow-clip-m-c:4", "");
   assertRule("border-repeat:repeat", "");
   assertMatched("{p-a:4;m-c:2}!@hover space-a-reverse:on@md border-a-width:1!@focus", []);
-
-  // Unknown declarations retain generic same-prefix merging only.
-  assertMerge(["p-a:2", "p-a:4"], "p-a:4");
-  assertMerge(["p-a:2", "p-inline:4"], "p-a:2 p-inline:4");
-  assertMerge(["p:4!", "p-a:2"], "p:4! p-a:2");
 });

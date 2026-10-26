@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertRule } from "../../tests/testers";
 
 describe("reading-flow", () => {
   assertRule("reading-flow:normal", ".reading-flow\\:normal{reading-flow:normal;}");
@@ -13,8 +13,6 @@ describe("reading-flow", () => {
   assertRule("reading-flow:inherit", ".reading-flow\\:inherit{reading-flow:inherit;}");
   assertRule("reading-flow:visual", "");
   assertRule("reading-flow:[visual]", ".reading-flow\\:\\[visual\\]{reading-flow:visual;}");
-
-  assertMerge(["reading-flow:normal", "reading-flow:grid-rows"], "reading-flow:grid-rows");
 });
 
 describe("reading-order", () => {
@@ -29,9 +27,6 @@ describe("reading-order", () => {
   assertRule("reading-order:[calc(1_+_1)]", ".reading-order\\:\\[calc\\(1_\\+_1\\)\\]{reading-order:calc(1 + 1);}");
   assertRule("reading-order:[1.5]", "");
   assertRule("reading-order:[1_2]", "");
-
-  assertMerge(["reading-order:0", "reading-order:-1"], "reading-order:-1");
-  assertMerge(["reading-order:0", "reading-order:[calc(1_+_1)]"], "reading-order:[calc(1_+_1)]");
 });
 
 describe("directional navigation", () => {
@@ -45,8 +40,6 @@ describe("directional navigation", () => {
   assertRule("nav-up:[#next_current_root]", "");
   assertRule("nav-up:[#next_sidebar]", ".nav-up\\:\\[\\#next_sidebar\\]{nav-up:#next sidebar;}");
   assertRule("nav-up:[next_current]", ".nav-up\\:\\[next_current\\]{nav-up:next current;}");
-
-  assertMerge(["nav-up:auto", "nav-up:[#next]"], "nav-up:[#next]");
 });
 
 describe("spatial navigation", () => {
@@ -75,10 +68,6 @@ describe("spatial navigation", () => {
   assertRule("spatial-navigation-contain:auto", "");
   assertRule("spatial-navigation-action:auto", "");
   assertRule("spatial-navigation-function:normal", "");
-
-  assertMerge(["spatial-nav-contain:auto", "spatial-nav-contain:contain"], "spatial-nav-contain:contain");
-  assertMerge(["spatial-nav-action:auto", "spatial-nav-action:focus"], "spatial-nav-action:focus");
-  assertMerge(["spatial-nav-function:normal", "spatial-nav-function:grid"], "spatial-nav-function:grid");
 });
 
 describe("screen-reader", () => {

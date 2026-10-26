@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertRule } from "../../tests/testers";
 
 describe("overflow", () => {
   assertRule("overflow:hidden", ".overflow\\:hidden{overflow:hidden;}");
@@ -41,21 +41,6 @@ describe("overflow", () => {
   assertRule("overflow-c:$x", "");
   assertRule("overflow-a:inherit", "");
   assertRule("overflow-c:unset", "");
-
-  assertMerge(["overflow:hidden", "overflow-x:scroll"], "overflow:hidden overflow-x:scroll");
-  assertMerge(["overflow-x:scroll", "overflow:hidden"], "overflow:hidden");
-  assertMerge(["overflow:hidden", "overflow-block:clip"], "overflow:hidden overflow-block:clip");
-  assertMerge(["overflow-block:clip", "overflow:hidden"], "overflow:hidden");
-  assertMerge(["overflow:hidden", "overflow:auto"], "overflow:auto");
-  assertMerge(["overflow-x:hidden", "overflow-x:scroll"], "overflow-x:scroll");
-  assertMerge(["overflow-block:hidden", "overflow-block:clip"], "overflow-block:clip");
-  assertMerge(["overflow-inline:hidden", "overflow-inline:clip"], "overflow-inline:clip");
-  assertMerge(["overflow:hidden", "overflow-inline:clip"], "overflow:hidden overflow-inline:clip");
-  assertMerge(["overflow-inline:clip", "overflow:hidden"], "overflow:hidden");
-  assertMerge(["overflow:hidden!", "overflow-x:scroll"], "overflow:hidden!");
-  assertMerge(["overflow-x:scroll", "overflow:hidden!"], "overflow:hidden!");
-  assertMerge(["overflow:hidden@hover", "overflow-x:scroll"], "overflow:hidden@hover overflow-x:scroll");
-  assertMerge(["overflow-x:scroll@hover", "overflow:hidden@hover"], "overflow:hidden@hover");
 });
 
 describe("overflow-anchor / overflow-clip-m", () => {
@@ -94,13 +79,6 @@ describe("overflow-anchor / overflow-clip-m", () => {
   assertRule("overflow-ms:5", "");
   assertRule("overflow-m-x:5", "");
 
-  assertMerge(["overflow-clip-m:4", "overflow-clip-m-x:8"], "overflow-clip-m:4 overflow-clip-m-x:8");
-  assertMerge(["overflow-clip-m-x:8", "overflow-clip-m:4"], "overflow-clip-m:4");
-  assertMerge(["overflow-clip-m-x:4", "overflow-clip-m-l:8"], "overflow-clip-m-x:4 overflow-clip-m-l:8");
-  assertMerge(["overflow-clip-m-l:8", "overflow-clip-m-x:4"], "overflow-clip-m-x:4");
-  assertMerge(["overflow-clip-m-inline:4", "overflow-clip-m-e:8"], "overflow-clip-m-inline:4 overflow-clip-m-e:8");
-  assertMerge(["overflow-clip-m-e:8", "overflow-clip-m-inline:4"], "overflow-clip-m-inline:4");
-
   assertRule(["overflow-clip-m:4", "overflow-clip-m-x:8", "overflow-clip-m-l:12"], ".overflow-clip-m\\:4{overflow-clip-margin:4px;}.overflow-clip-m-x\\:8{overflow-clip-margin-left:8px;overflow-clip-margin-right:8px;}.overflow-clip-m-l\\:12{overflow-clip-margin-left:12px;}");
   assertRule(["overflow-clip-m-l:12", "overflow-clip-m-x:8", "overflow-clip-m:4"], ".overflow-clip-m\\:4{overflow-clip-margin:4px;}.overflow-clip-m-x\\:8{overflow-clip-margin-left:8px;overflow-clip-margin-right:8px;}.overflow-clip-m-l\\:12{overflow-clip-margin-left:12px;}");
 });
@@ -114,8 +92,6 @@ describe("text-overflow", () => {
   assertRule("text-overflow:$x", ".text-overflow\\:\\$x{text-overflow:var(--x);}");
   assertRule("text-overflow:inherit", ".text-overflow\\:inherit{text-overflow:inherit;}");
   assertRule("text-overflow:unset", ".text-overflow\\:unset{text-overflow:unset;}");
-
-  assertMerge(["text-overflow:clip", "text-overflow:ellipsis"], "text-overflow:ellipsis");
 });
 
 describe("line-clamp", () => {
@@ -129,16 +105,6 @@ describe("line-clamp", () => {
   assertRule("line-clamp:0", "");
   assertRule("line-clamp:[0]", "");
   assertRule("line-clamp:[foo]", "");
-
-  assertMerge(["line-clamp:2", "overflow:visible"], "line-clamp:2 overflow:visible");
-  assertMerge(["overflow:visible", "line-clamp:2"], "line-clamp:2");
-  assertMerge(["line-clamp:2", "d:block"], "line-clamp:2 d:block");
-  assertMerge(["d:block", "line-clamp:2"], "line-clamp:2");
-  assertMerge(["line-clamp:2", "line-clamp:3"], "line-clamp:3");
-  assertMerge(["line-clamp:2!", "overflow:visible"], "line-clamp:2!");
-  assertMerge(["overflow:visible", "line-clamp:2!"], "line-clamp:2!");
-  assertMerge(["line-clamp:2@hover", "overflow:visible"], "line-clamp:2@hover overflow:visible");
-  assertMerge(["overflow:visible@hover", "line-clamp:2@hover"], "line-clamp:2@hover");
 });
 
 describe("properties not provided without Chromium support", () => {

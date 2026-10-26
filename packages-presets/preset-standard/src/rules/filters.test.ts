@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { createAutocomplete } from "@teacss/autocomplete";
-import { assertMerge, assertRule, testerPromise } from "../../tests/testers";
+import { assertRule, testerPromise } from "../../tests/testers";
 
 const F = "var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,)";
 const B = "var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,)";
@@ -14,55 +14,6 @@ describe("filter explicit values + globals", () => {
 
   assertRule("backdrop-filter:none", ".backdrop-filter\\:none{backdrop-filter:none;}");
   assertRule("backdrop-filter:inherit", ".backdrop-filter\\:inherit{backdrop-filter:inherit;}");
-
-  assertMerge(["filter:none", "filter:[blur(2px)]"], "filter:[blur(2px)]");
-  assertMerge(["backdrop-filter:none", "backdrop-filter:[blur(4px)]"], "backdrop-filter:[blur(4px)]");
-  assertMerge(["filter:none", "blur:2x"], "blur:2x");
-  assertMerge(["blur:2x", "filter:none"], "filter:none");
-  assertMerge(["filter:[contrast(2)]", "blur:2x"], "blur:2x");
-  assertMerge(["blur:2x", "filter:[contrast(2)]"], "filter:[contrast(2)]");
-  assertMerge(["backdrop-blur:3x", "backdrop-filter:none"], "backdrop-filter:none");
-  assertMerge(["filter:none!", "blur:2x"], "filter:none!");
-  assertMerge(["blur:2x", "filter:none!"], "filter:none!");
-  assertMerge(["filter:none@hover", "blur:2x"], "filter:none@hover blur:2x");
-  assertMerge(["filter:none@hover", "blur:2x@hover"], "blur:2x@hover");
-  assertMerge(["filter:none", "brightness:50"], "brightness:50");
-  assertMerge(["brightness:50", "filter:none"], "filter:none");
-  assertMerge(["filter:none", "contrast:50"], "contrast:50");
-  assertMerge(["contrast:50", "filter:none"], "filter:none");
-  assertMerge(["filter:none", "grayscale:100"], "grayscale:100");
-  assertMerge(["grayscale:100", "filter:none"], "filter:none");
-  assertMerge(["filter:none", "hue-rotate:90"], "hue-rotate:90");
-  assertMerge(["hue-rotate:90", "filter:none"], "filter:none");
-  assertMerge(["filter:none", "invert:100"], "invert:100");
-  assertMerge(["invert:100", "filter:none"], "filter:none");
-  assertMerge(["filter:none", "filter-opacity:50"], "filter-opacity:50");
-  assertMerge(["filter-opacity:50", "filter:none"], "filter:none");
-  assertMerge(["filter:none", "saturate:50"], "saturate:50");
-  assertMerge(["saturate:50", "filter:none"], "filter:none");
-  assertMerge(["filter:none", "sepia:100"], "sepia:100");
-  assertMerge(["sepia:100", "filter:none"], "filter:none");
-  assertMerge(["filter:none", "drop-shadow:2x"], "drop-shadow:2x");
-  assertMerge(["drop-shadow:2x", "filter:none"], "filter:none");
-
-  assertMerge(["backdrop-filter:none", "backdrop-brightness:50"], "backdrop-brightness:50");
-  assertMerge(["backdrop-brightness:50", "backdrop-filter:none"], "backdrop-filter:none");
-  assertMerge(["backdrop-filter:none", "backdrop-contrast:50"], "backdrop-contrast:50");
-  assertMerge(["backdrop-contrast:50", "backdrop-filter:none"], "backdrop-filter:none");
-  assertMerge(["backdrop-filter:none", "backdrop-grayscale:100"], "backdrop-grayscale:100");
-  assertMerge(["backdrop-grayscale:100", "backdrop-filter:none"], "backdrop-filter:none");
-  assertMerge(["backdrop-filter:none", "backdrop-hue-rotate:90"], "backdrop-hue-rotate:90");
-  assertMerge(["backdrop-hue-rotate:90", "backdrop-filter:none"], "backdrop-filter:none");
-  assertMerge(["backdrop-filter:none", "backdrop-invert:100"], "backdrop-invert:100");
-  assertMerge(["backdrop-invert:100", "backdrop-filter:none"], "backdrop-filter:none");
-  assertMerge(["backdrop-filter:none", "backdrop-opacity:50"], "backdrop-opacity:50");
-  assertMerge(["backdrop-opacity:50", "backdrop-filter:none"], "backdrop-filter:none");
-  assertMerge(["backdrop-filter:none", "backdrop-saturate:50"], "backdrop-saturate:50");
-  assertMerge(["backdrop-saturate:50", "backdrop-filter:none"], "backdrop-filter:none");
-  assertMerge(["backdrop-filter:none", "backdrop-sepia:100"], "backdrop-sepia:100");
-  assertMerge(["backdrop-sepia:100", "backdrop-filter:none"], "backdrop-filter:none");
-  assertMerge(["filter:none", "backdrop-blur:3x"], "filter:none backdrop-blur:3x");
-  assertMerge(["backdrop-filter:none", "blur:2x"], "backdrop-filter:none blur:2x");
 });
 
 describe("filter sub-filters (colon syntax)", () => {
@@ -214,11 +165,6 @@ describe("filter sub-filters (colon syntax)", () => {
   assertRule("filter-opacity:1e-1", `.filter-opacity\\:1e-1{--T-opacity:opacity(1e-1%);filter:${F};}`);
   assertRule("filter-opacity:[45deg]", `.filter-opacity\\:\\[45deg\\]{--T-opacity:opacity(45deg);filter:${F};}`);
   assertRule("filter-opacity:-.5", "");
-  assertMerge(["blur:2", "blur:4"], "blur:4");
-  assertMerge(["filter-opacity:50", "filter-opacity:75"], "filter-opacity:75");
-  assertMerge(["grayscale:100", "grayscale:50"], "grayscale:50");
-  assertMerge(["blur:2", "brightness:50"], "blur:2 brightness:50");
-  assertMerge(["grayscale:100", "invert:100", "sepia:100"], "grayscale:100 invert:100 sepia:100");
 });
 
 describe("backdrop sub-filters (colon syntax)", () => {
@@ -267,15 +213,6 @@ describe("backdrop sub-filters (colon syntax)", () => {
   assertRule("backdrop-brightness:none", "");
   assertRule("backdrop-grayscale:none", "");
   assertRule("backdrop-opacity:none", "");
-
-  assertMerge(["backdrop-blur:3x", "backdrop-blur:4"], "backdrop-blur:4");
-  assertMerge(["backdrop-grayscale:100", "backdrop-grayscale:50"], "backdrop-grayscale:50");
-  assertMerge(["backdrop-opacity:50", "backdrop-opacity:75"], "backdrop-opacity:75");
-  assertMerge(["backdrop-blur:3x", "backdrop-brightness:75"], "backdrop-blur:3x backdrop-brightness:75");
-  assertMerge(["backdrop-blur:3x", "blur:2x"], "backdrop-blur:3x blur:2x");
-  assertMerge(["backdrop-blur:3x!", "backdrop-blur:4"], "backdrop-blur:3x!");
-  assertMerge(["backdrop-blur:3x@hover", "backdrop-blur:4"], "backdrop-blur:3x@hover backdrop-blur:4");
-  assertMerge(["backdrop-blur:3x@hover", "backdrop-blur:4@hover"], "backdrop-blur:4@hover");
 });
 
 describe("drop-shadow (colon syntax)", () => {
@@ -313,12 +250,6 @@ describe("drop-shadow (colon syntax)", () => {
   assertRule("drop-shadow:[rgb(nope)_0_0]", `.drop-shadow\\:\\[rgb\\(nope\\)_0_0\\]{--T-drop-shadow:drop-shadow(rgb(nope) 0 0);filter:${F};}`);
   assertRule("drop-shadow:[hsl(0)_0_0]", `.drop-shadow\\:\\[hsl\\(0\\)_0_0\\]{--T-drop-shadow:drop-shadow(hsl(0) 0 0);filter:${F};}`);
   assertRule("filter-drop-shadow:2x", "");
-
-  assertMerge(["drop-shadow:1x", "drop-shadow:2x"], "drop-shadow:2x");
-  assertMerge(["drop-shadow:1x", "blur:2x"], "drop-shadow:1x blur:2x");
-  assertMerge(["drop-shadow:1x!", "drop-shadow:2x"], "drop-shadow:1x!");
-  assertMerge(["drop-shadow:2x@hover", "drop-shadow:1x@hover"], "drop-shadow:1x@hover");
-  assertMerge(["drop-shadow:1x", "drop-shadow:[var(--offsets)_red]"], "drop-shadow:[var(--offsets)_red]");
 });
 
 describe("arbitrary composite", () => {
@@ -327,11 +258,6 @@ describe("arbitrary composite", () => {
   assertRule("filter:$x", ".filter\\:\\$x{filter:var(--x);}");
   assertRule("backdrop-filter:[blur(4px)]", ".backdrop-filter\\:\\[blur\\(4px\\)\\]{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}");
   assertRule("backdrop-filter:$x", ".backdrop-filter\\:\\$x{-webkit-backdrop-filter:var(--x);backdrop-filter:var(--x);}");
-
-  assertMerge(["filter:[blur(2px)]", "filter:$x"], "filter:$x");
-  assertMerge(["backdrop-filter:[blur(4px)]", "backdrop-filter:$x"], "backdrop-filter:$x");
-  assertMerge(["filter:[blur(2px)]!", "filter:$x"], "filter:[blur(2px)]!");
-  assertMerge(["backdrop-filter:[blur(4px)]@hover", "backdrop-filter:$x@hover"], "backdrop-filter:$x@hover");
 });
 
 describe("namespace boundaries", () => {
@@ -395,12 +321,6 @@ describe("filter effects presentation attributes", () => {
   assertRule("lighting-color:none", "");
   assertRule("lighting-color:[none]", "");
   assertRule("lighting-color:red/nope", "");
-
-  assertMerge(["color-interpolation-filters:auto", "color-interpolation-filters:sRGB"], "color-interpolation-filters:sRGB");
-  assertMerge(["flood-color:red-800", "flood-color:blue-800"], "flood-color:blue-800");
-  assertMerge(["flood-opacity:0.5", "flood-opacity:75"], "flood-opacity:75");
-  assertMerge(["lighting-color:white", "lighting-color:amber-300"], "lighting-color:amber-300");
-  assertMerge(["flood-color:red-800", "lighting-color:amber-300"], "flood-color:red-800 lighting-color:amber-300");
 });
 
 describe("old dash syntax removed", () => {

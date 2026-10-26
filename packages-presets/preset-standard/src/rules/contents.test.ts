@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertRule } from "../../tests/testers";
 
 describe("list-style-position", () => {
   assertRule("list-style-position:inside", ".list-style-position\\:inside{list-style-position:inside;}");
@@ -150,27 +150,4 @@ describe("generated content for paged media", () => {
   assertRule("footnote-policy:compact", "");
 });
 
-describe("merge behavior", () => {
-  assertMerge(["list-style-position:inside", "list-style-position:outside"], "list-style-position:outside");
-  assertMerge(["list-style-type:disc", "list-style-type:decimal"], "list-style-type:decimal");
-  assertMerge(["list-style-image:none", "list-style-image:[url(x.png)]"], "list-style-image:[url(x.png)]");
-  assertMerge(["marker-side:match-self", "marker-side:match-parent"], "marker-side:match-parent");
-  assertMerge(["marker-side:match-self", "marker-start:none", "marker-mid:none", "marker-end:none"], "marker-side:match-self marker-start:none marker-mid:none marker-end:none");
-  assertMerge(["content:normal", "content:empty"], "content:empty");
-  assertMerge(["counter-reset:section", "counter-reset:[section_1]"], "counter-reset:[section_1]");
-  assertMerge(["counter-increment:[c_1]", "counter-increment:[c_2]"], "counter-increment:[c_2]");
-  assertMerge(["counter-set:[c_0]", "counter-set:[c_1]"], "counter-set:[c_1]");
-  assertMerge(["quotes:auto", "quotes:none"], "quotes:none");
-  assertMerge(["string-set:none", "string-set:[heading_content(text)]"], "string-set:[heading_content(text)]");
-  assertMerge(["bookmark-level:1", "bookmark-level:2"], "bookmark-level:2");
-  assertMerge(["bookmark-label:[content(text)]", "bookmark-label:[attr(title)]"], "bookmark-label:[attr(title)]");
-  assertMerge(["bookmark-state:open", "bookmark-state:closed"], "bookmark-state:closed");
-  assertMerge(["running:chapter", "running:appendix"], "running:appendix");
-  assertMerge(["footnote-display:block", "footnote-display:compact"], "footnote-display:compact");
-  assertMerge(["footnote-policy:auto", "footnote-policy:block"], "footnote-policy:block");
-
-  assertMerge(["content:normal!", "content:empty"], "content:normal!");
-  assertMerge(["content:normal@hover", "content:empty"], "content:normal@hover content:empty");
-  assertMerge(["content:normal@hover", "content:empty@hover"], "content:empty@hover");
-  assertMerge(["list-style-position:inside", "list-style-type:disc", "list-style-image:none"], "list-style-position:inside list-style-type:disc list-style-image:none");
-});
+describe("merge behavior", () => {});

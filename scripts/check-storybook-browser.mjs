@@ -221,7 +221,7 @@ for (const engine of requestedEngines) {
       );
     });
     await check("narrow viewport has no page overflow", async () => {
-      for (const id of ["standard-spacing--padding", "standard-spacing--margin", "standard-bases--condition", "standard-bases--responsive", "official-components--btn", "icons-lucide--lucide", "concepts-classes--classes-story"]) {
+      for (const id of ["standard-spacing--padding", "standard-spacing--margin", "standard-bases--condition", "standard-bases--responsive", "official-components--btn", "icons-lucide--lucide"]) {
         for (const width of [390, 320]) {
           await page.setViewportSize({ width, height: 844 });
           await page.goto(previewUrl(id, {}, { theme: "dark" }));
