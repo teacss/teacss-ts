@@ -5,7 +5,7 @@ tokens, resolves trailing conditions, matches preset rules, and emits layered
 CSS. Presets own the utility vocabulary.
 
 ```sh
-bun add @teacss/core @teacss/preset-standard
+bun add @teacss/core@ts @teacss/preset-standard@ts
 ```
 
 ```ts

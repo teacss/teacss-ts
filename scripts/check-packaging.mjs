@@ -49,7 +49,12 @@ const IO_CALLS = new Set(["Bun.file", "Bun.write", "Deno.readFile", "Deno.readTe
 const ENVIRONMENT_READS = new Set(["Bun.env", "Deno.env", "import.meta.env", "process.env"]);
 const HOST_GLOBALS = new Set(["Buffer", "Bun", "Deno", "__dirname", "__filename", "global", "process"]);
 const ROOT_LICENSE = readFileSync("LICENSE", "utf8");
+const REQUIRED_PACKED_PATHS = new Map([["@teacss/cli", ["bin/teacss-cli.mjs", "dist/cli.mjs", "dist/index.mjs", "dist/index.d.mts"]]]);
 const EXACT_PACKED_PATHS = new Map([["@teacss/preset-official", ["LICENSE", "README.md", "dist/index.d.ts", "dist/index.js", "package.json"]]]);
+const REQUIRED_PACKED_BIN_MODES = new Map([
+  ["@teacss/language-server", ["bin/teacss-language-server.js"]],
+  ["@teacss/cli", ["bin/teacss-cli.mjs"]],
+]);
 const DEPENDENCY_FIELDS = ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"];
 
 export function measurementRuntimeError(packageManager, versions) {
@@ -146,6 +151,9 @@ function checkPackedPackage({ manifest, root }, workspaceVersions, catalog, erro
         .map((path) => path.replace(/^package\//, "")),
     );
     if (![...paths].some((path) => /^licen[cs]e(?:\.|$)/i.test(path))) errors.push(`${manifest.name}: published tarball does not contain a LICENSE file`);
+    for (const requiredPath of REQUIRED_PACKED_PATHS.get(manifest.name) ?? []) {
+      if (!paths.has(requiredPath)) errors.push(`${manifest.name}: published tarball does not contain ${requiredPath}`);
+    }
     const exactPaths = EXACT_PACKED_PATHS.get(manifest.name);
     if (exactPaths && JSON.stringify([...paths].sort()) !== JSON.stringify(exactPaths)) {
       errors.push(`${manifest.name}: published tarball paths must equal ${exactPaths.join(", ")}`);
@@ -162,6 +170,20 @@ function checkPackedPackage({ manifest, root }, workspaceVersions, catalog, erro
         errors.push(...packedDependencyErrors(manifest, JSON.parse(packedManifestSource), workspaceVersions, catalog));
       } catch (error) {
         errors.push(`${manifest.name}: packed package.json is invalid JSON: ${error instanceof Error ? error.message : String(error)}`);
+      }
+    }
+
+    const requiredBins = REQUIRED_PACKED_BIN_MODES.get(manifest.name) ?? [];
+    if (requiredBins.length > 0) {
+      const verbose = spawnSync("tar", ["-tvf", archive], { encoding: "utf8" });
+      if (verbose.status !== 0) {
+        errors.push(`${manifest.name}: could not inspect Bun tarball modes: ${verbose.stderr.trim() || verbose.stdout.trim()}`);
+      } else {
+        for (const bin of requiredBins) {
+          const line = verbose.stdout.split(/\r?\n/).find((candidate) => candidate.trimEnd().endsWith(`package/${bin}`));
+          const mode = line?.trimStart().slice(0, 10);
+          if (mode !== "-rwxr-xr-x") errors.push(`${manifest.name}: packed ${bin} must use mode 0755, received ${mode ?? "missing"}`);
+        }
       }
     }
   } catch (error) {
@@ -618,6 +640,14 @@ export function retiredMergeExportErrors(manifest) {
   return errors;
 }
 
+export function cliToolBoundaryErrors(manifest) {
+  if (manifest.name !== "@teacss/cli") return [];
+  const errors = [];
+  if (manifest.dependencies?.["@teacss/classes"] !== undefined) errors.push("@teacss/cli: dependencies must not include @teacss/classes");
+  if (manifest.bin?.["teacss-cli"] !== "./bin/teacss-cli.mjs") errors.push("@teacss/cli: bin.teacss-cli must point to ./bin/teacss-cli.mjs");
+  return errors;
+}
+
 function main() {
   const errors = [];
   const rootManifest = JSON.parse(readFileSync("package.json", "utf8"));
@@ -657,6 +687,7 @@ function main() {
     }
 
     errors.push(...retiredMergeExportErrors(manifest));
+    errors.push(...cliToolBoundaryErrors(manifest));
   }
 
   checkRuntimeGraphs(workspacePackages, errors);

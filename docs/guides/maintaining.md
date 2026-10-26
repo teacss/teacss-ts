@@ -469,17 +469,18 @@ when upgrading Astro, and keep the audit free of advisory allowances.
 
 ## Releases
 
-All versioned manifests share the root version. The root release publishes the
-10 public library packages to npm: `@teacss/core`, `config`, `runtime`,
-`directives`, `rule-helpers`, `autocomplete`, `classes`, `preset-standard`,
-`preset-official` and `preset-icons`.
+All versioned manifests share the root version, and every release publishes the
+19 public npm packages: the libraries (`@teacss/core`, `config`, `runtime`,
+`directives`, `rule-helpers`, `autocomplete`, `classes` and the three presets),
+the build integrations (`@teacss/vite`, `astro`, `rsbuild`, `bun`, `postcss`,
+`inspector`), `@teacss/cli` and the two language packages.
 
-The build integrations (`@teacss/vite`, `astro`, `rsbuild`, `bun`, `postcss`,
-`inspector`), `@teacss/cli` and the language packages are private: they stay in
-the repository for examples and tests and are not published. From 0.10.0
-teacss-rs publishes those integration names, the `teacss` command and the
-`yiqilaitech.teacss` VS Code extension; 0.9.4 was the last teacss-ts release of
-them. Never publish a private package from this repository.
+teacss-ts versions are `0.10.0-ts.N`. Each release raises `N` by one and
+publishes under the `ts` dist-tag; it never moves `latest`. teacss-rs owns the
+plain semver versions and `latest` of the integration names, the unscoped
+`teacss` package and the `yiqilaitech.teacss` VS Code extension. The release
+command refuses any version without the `-ts.N` suffix. The libraries' last
+`latest` is 0.10.0, which stays as it is.
 
 teacss-ts is a pure TypeScript ecosystem. It depends on no teacss-rs package and
 pins none, so the two repositories release independently.
@@ -499,8 +500,8 @@ bun run release
 
 The command requires a clean, unchanged Git commit and the pinned Bun version,
 checks that every target npm version is unpublished, installs the frozen
-lockfile, and runs `verify` plus `check:browser`. It packs the npm tarballs
-once, recording the commit and artifact integrities under `.cache/releases/`,
+lockfile, normalizes executable modes, and runs `verify` plus `check:browser`.
+It packs the npm tarballs once, recording the commit and artifact integrities under `.cache/releases/`,
 and publishes those tarballs in dependency order. The orchestrator avoids Nx's
 same-version skip; an existing npm version stops the release and requires the
 recovery procedure. A dry run checks and packs without login or uploading.

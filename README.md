@@ -15,14 +15,15 @@ at-rules.
 
 ## Quick start
 
-From 0.10.0 the build adapters, such as `@teacss/vite`, and the `teacss` command
-are published by [teacss-rs](https://github.com/teacss/teacss-rs); this repository
-publishes the TypeScript libraries (`@teacss/core`, the presets, `@teacss/classes`
-and the other engine packages). Install the Vite adapter with the preset packages
-the CSS entry below names:
+This repository's packages are the TypeScript builds of TeaCSS, published as
+`0.10.0-ts.N` under the `ts` tag; install every `@teacss/*` package with `@ts`.
+Plain versions and `latest` of the adapter names, the `teacss` command and the VS
+Code extension belong to [teacss-rs](https://github.com/teacss/teacss-rs), the
+Rust builds. Install the Vite adapter with the preset packages the CSS entry below
+names:
 
 ```sh
-npm install --save-dev vite @teacss/vite @teacss/preset-standard @teacss/preset-icons @teacss/preset-official
+npm install --save-dev vite @teacss/vite@ts @teacss/preset-standard@ts @teacss/preset-icons@ts @teacss/preset-official@ts
 ```
 
 Create a CSS entry:
@@ -128,7 +129,7 @@ Install `@teacss/classes` as an application dependency when components need
 conflict-aware class merging or typed variants:
 
 ```sh
-npm install @teacss/classes
+npm install @teacss/classes@ts
 ```
 
 ```ts

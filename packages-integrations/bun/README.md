@@ -3,7 +3,7 @@
 Bun Build integration for TeaCSS.
 
 ```sh
-bun add --dev @teacss/bun @teacss/preset-standard
+bun add --dev @teacss/bun@ts @teacss/preset-standard@ts
 ```
 
 ```ts

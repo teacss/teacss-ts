@@ -8,7 +8,7 @@ Standard intentionally owns no shortcuts. Define product compositions with
 ## Usage
 
 ```sh
-bun add @teacss/preset-standard
+bun add @teacss/preset-standard@ts
 ```
 
 ```css
