@@ -195,11 +195,11 @@ dev 产物 20000 × 300：1 256 582 字节，sha256 前缀 `f331621ed7b8`。teac
 - [ ] T4 收口：复测、记录、发布后通知
   - Depends on：T1、T2、T3、T5；C1 若已发布则一并。发布与版本号由所有者决定。
   - 步骤：§2 全套在 master 上重跑（Vite `hook-timing.mjs`、`rsbuild-build.mjs`、`bun-build.mjs`、`facade-cost.mjs`，
-    两种引擎）并记入 §4；`docs/knowledge/vite-build-css-minify.md` 补 facade `extendedInfo` 与缓动守卫的结论，
-    或另开 knowledge 页并登记 `docs/knowledge/index.md`；所有者给出版本号后按维护指南发布（预发布版只发 npm）；
+    两种引擎）并记入 §4；`notes/knowledge/vite-build-css-minify.md` 补 facade `extendedInfo` 与缓动守卫的结论，
+    或另开 knowledge 页并登记 `notes/knowledge/index.md`；所有者给出版本号后按维护指南发布（预发布版只发 npm）；
     发布后通知 teacss-vs-tailwindcss 用发布包做正式运行，并把 Rsbuild、Bun、PostCSS 档也纳入对比。
   - Acceptance：§4 有 master 上的全套复测行；验收表每行都有实测值；正式报告的哈希与 §1 一致，ts 与 rs 逐字节相同；
-    计划状态改为 done 并更新 `docs/plans/index.md`。
+    计划状态改为 done 并更新 `notes/plans/index.md`。
 
 ### 不做与推迟
 

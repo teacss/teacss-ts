@@ -24,7 +24,7 @@ export async function releaseWorkspace({ dryRun = false, environment = process.e
   const commit = readCommand("git", ["rev-parse", "HEAD"]);
   const assertSnapshot = () => {
     if (readCommand("git", ["status", "--porcelain", "--untracked-files=all"])) throw new Error("Release requires a clean Git worktree; commit or move pending changes before publishing");
-    if (readCommand("git", ["rev-parse", "HEAD"]) !== commit) throw new Error(`Release HEAD changed; restore ${commit} and follow docs/guides/npm-release-recovery.md if any package was published`);
+    if (readCommand("git", ["rev-parse", "HEAD"]) !== commit) throw new Error(`Release HEAD changed; restore ${commit} and follow notes/guides/npm-release-recovery.md if any package was published`);
   };
   assertSnapshot();
   const { version, packageManager } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));

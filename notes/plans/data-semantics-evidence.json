@@ -4237,7 +4237,7 @@
     "command": "bun run verify",
     "exitCode": 1,
     "stage": "lint:check",
-    "file": "docs/plans/data-semantics-evidence.json",
+    "file": "notes/plans/data-semantics-evidence.json",
     "message": "Biome requires the four-SHA taskCommits array on one line",
     "repair": "Format only the evidence JSON with the repository formatter; product code unchanged"
   },

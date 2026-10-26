@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { resetPreflightCSS } from "../preflights/reset";
 import { fontFamily } from "./typography";
 
-// Dense layout profile (docs/specs/dense-layout-profile.md §3.2): Chinese is a
+// Dense layout profile (notes/specs/dense-layout-profile.md §3.2): Chinese is a
 // default, not an exception. Latin glyphs stay on Geist; Han glyphs fall back
 // to the platform's simplified Chinese face before the generic families.
 describe("default font stacks", () => {

@@ -32,5 +32,5 @@ accepted forms. Completion requires both repositories to be migrated and verifie
 a documentation update alone is not a code upgrade.
 
 Proposals are not shipped contracts. Before implementation, record the complete
-approved contract in `docs/specs/`; update the current contract only when the
+approved contract in `notes/specs/`; update the current contract only when the
 behavior is implemented.

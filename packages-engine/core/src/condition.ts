@@ -5,7 +5,7 @@
  * element)": pseudo-classes, pseudo-elements, target combinators, relations, media,
  * and arbitrary selectors are all the same axis. A token may carry many `@cond`
  * segments; they are always AND (there is no OR), and the rightmost element is the
- * one styled. See `docs/proposals/v00-teacss.md` for the current language contract.
+ * one styled. See `notes/proposals/v00-teacss.md` for the current language contract.
  *
  * This module is the **core parsing primitive**, consistent with `parseClassToken`:
  * it classifies each condition by first-character dispatch, resolves the

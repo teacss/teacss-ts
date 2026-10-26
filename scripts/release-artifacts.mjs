@@ -67,7 +67,7 @@ export async function assertUnpublished(packages, fetchRegistry = fetch) {
     }),
   );
   const published = existing.filter(Boolean);
-  if (published.length) throw new Error(`Already published: ${published.join(", ")}. Use a new release version, or follow docs/guides/npm-release-recovery.md for a partial release.`);
+  if (published.length) throw new Error(`Already published: ${published.join(", ")}. Use a new release version, or follow notes/guides/npm-release-recovery.md for a partial release.`);
 }
 
 function summarizeArtifact(directory, file) {

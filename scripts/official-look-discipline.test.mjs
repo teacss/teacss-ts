@@ -3,7 +3,7 @@ import { shortcuts } from "../packages-presets/preset-official/src/index.ts";
 import { componentLooks } from "./official-look-names.mjs";
 
 // Official looks describe a state's appearance without its trigger
-// (docs/specs/official-looks-modifiers-density.md §1.1): consumers attach the
+// (notes/specs/official-looks-modifiers-density.md §1.1): consumers attach the
 // trigger. A look may carry accessibility guards and target conditions (where
 // to paint: a pseudo-element, a part, a direction), never a state condition,
 // and never pointer, cursor or color policy.
