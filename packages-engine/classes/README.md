@@ -91,7 +91,7 @@ type-only and can infer types across package copies.
 ## Class merging
 
 ```sh
-bun add @teacss/classes
+bun add @teacss/classes@ts
 ```
 
 ```ts

@@ -3,7 +3,7 @@
 The `teacss-cli` command: scan source files and generate CSS, with watch mode.
 
 ```sh
-npm install --save-dev @teacss/cli @teacss/preset-standard
+npm install --save-dev @teacss/cli@ts @teacss/preset-standard@ts
 npx teacss-cli "src/**/*.{ts,tsx,html}" -o tea.css
 npx teacss-cli "src/**/*.{ts,tsx,html}" -o tea.css --watch
 npx teacss-cli --check

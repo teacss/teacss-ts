@@ -2,6 +2,10 @@ import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+/** teacss-ts publishes only `X.Y.Z-ts.N` versions under this tag; `latest` and plain versions belong to teacss-rs. */
+export const releaseTag = "ts";
+export const isTsVersion = (version) => /^\d+\.\d+\.\d+-ts\.\d+$/.test(version);
+
 export const npmRegistry = "https://registry.npmjs.org/";
 
 export function releasePackages(root, version) {
@@ -97,7 +101,7 @@ export function recordArtifacts({ root, packages, commit, version, packageManage
     dryRun,
     createdAt: new Date().toISOString(),
     registry: npmRegistry,
-    tag: "latest",
+    tag: releaseTag,
     access: "public",
     packages: artifacts,
     lockfile: summarize("bun.lock"),

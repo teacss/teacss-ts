@@ -311,3 +311,14 @@ npm 与 VS Code 扩展同时发布，`@teacss/core` 改为依赖 `@teacss/engine
   `@presets` 不再到 `node_modules/teacss` 里找预设。
 - 删除 `engine` 选项（配置与插件默认值）和 `TEACSS_ENGINE` 环境变量，`@teacss/core` 不再依赖 `@teacss/engine`。
   去掉这些设置即可，生成一律走 TypeScript 引擎。
+
+## 从 0.10.0 升级到 0.10.0-ts.1
+
+TypeScript 版改用固定的预发布版本线：之后每次发布都是 `0.10.0-ts.N`（`N` 递增），19 个包全部发布在 `ts` 标签下，
+不再动 `latest`。生成结果不变。
+
+- 用 `@ts` 安装每一个 `@teacss/*` 包，例如 `npm install --save-dev @teacss/vite@ts vite @teacss/preset-standard@ts`。
+  各包之间按精确版本互相依赖，混装 `@ts` 与 `latest` 会装出两份 `@teacss/core`。`^0.10.0` 这类范围不会选到预发布版本，
+  需要写精确版本或 `@ts` 标签。
+- 构建集成、`@teacss/cli`（命令 `teacss-cli`）与两个 language 包重新随 teacss-ts 发布。
+- 适配器同名包、`teacss` 命令与 VS Code 扩展的正式版本和 `latest` 归 teacss-rs（Rust 构建）。

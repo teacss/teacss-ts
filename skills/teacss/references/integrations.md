@@ -1,7 +1,7 @@
 # Build Integrations
 
 Install these adapters and the entry's presets as dev dependencies; runtime `@teacss/classes`
-is an application dependency. From 0.10.0 teacss-rs publishes the adapters. Use npm, pnpm, Yarn, or Bun.
+is an application dependency. Install every `@teacss/*` package with `@ts`. Use npm, pnpm, Yarn, or Bun.
 All use the same [CSS entry](setup.md#css-entry).
 
 | Build system | Development packages | Load generated CSS |
@@ -12,14 +12,14 @@ All use the same [CSS entry](setup.md#css-entry).
 | Bun Build | `@teacss/bun` (requires Bun runtime) | Import `virtual:teacss.css` |
 | PostCSS | `@teacss/postcss postcss` | Include the processed CSS entry |
 | Next.js | `@teacss/postcss postcss` | Import the CSS entry in the root layout |
-| CLI | `teacss` (teacss-rs, 0.10.0+) | Link the output file |
+| CLI | `@teacss/cli` (`teacss-cli`) | Link the output file |
 
 ## Engine
 
 These packages run only the TypeScript engine; there is no `engine` option and
-no `TEACSS_ENGINE`. The Rust engine ships separately from teacss-rs: from
-0.10.0, `@teacss/vite`, `astro`, `rsbuild`, `bun`, `postcss`, `inspector` and
-the `teacss` command are thin shells over it under those names.
+no `TEACSS_ENGINE`. They publish as `0.10.0-ts.N` under the `ts` tag. teacss-rs
+publishes the Rust builds of the adapter names, the `teacss` command and the VS
+Code extension as plain versions on `latest`.
 
 ## Authored easing and Lightning CSS
 
@@ -164,8 +164,15 @@ The default and named `pluginTeacss` exports are identical.
 
 ## CLI
 
-From 0.10.0 the standalone `teacss` command ships with teacss-rs (`teacss build`,
-`teacss watch`). Include the generated CSS file in the application.
+`@teacss/cli@ts` provides the `teacss-cli` command and the `build` API
+(`import { build } from "@teacss/cli"`):
+
+```sh
+npx teacss-cli "src/**/*.{js,jsx,ts,tsx,html}" -o tea.css --watch
+```
+
+Include the generated CSS file in the application. Without a CSS entry, pass
+`--preset standard`; `--check` prints the resolved project without writing CSS.
 
 ### Source declarations during watch
 
