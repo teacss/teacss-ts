@@ -88,6 +88,10 @@ function pseudoElementName(value: string, index: number): { end: number; name: s
   if (end === undefined) return;
   // Decode only for identity checks; selectors retain their authored spelling.
   const name = decodeIdentifier(value.slice(cursor, end));
+  // An escape that decodes to a non-name character (`\"` left by markup inside a JS or JSON
+  // string) names no pseudo-element a browser knows, and one unknown pseudo-element drops the
+  // whole selector list it is merged into. Valid escapes such as `be\66ore` still count.
+  if (![...name].every((char) => /[A-Za-z0-9_-]/.test(char) || char.codePointAt(0)! > 0x7f)) return;
   return { end, name: name.toLowerCase() };
 }
 

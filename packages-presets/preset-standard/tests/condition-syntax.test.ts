@@ -28,6 +28,10 @@ describe("self condition identifier validation", () => {
   assertRule("d:none@!.123", "");
   assertRule("d:none@.active.", "");
   assertRule("d:none@.123::before", "");
+  assertRule(String.raw`d:none@::before\"`, "");
+  assertRule(String.raw`d:none@.a::after\"`, "");
+  assertRule(String.raw`d:none@::before\'`, "");
+  assertRule(String.raw`d:none d:none@::before\"`, String.raw`.d\:none{display:none;}`);
   assertMatched(String.raw`d:none@.\00003123`, [String.raw`d:none@.\00003123`]);
 });
 
