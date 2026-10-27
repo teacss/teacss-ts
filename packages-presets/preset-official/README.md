@@ -139,18 +139,6 @@ Choose colors, wrapping and HTML heading levels separately.
 <span class="label-2x-mono">INV-0042</span>
 ```
 
-`cn` treats all 54 names as one group. With identical ordered conditions,
-importance wins first, then the last token wins. Atomic metrics remain.
-
-```ts
-cn("label-2x", "prose-3x-mono"); // "prose-3x-mono"
-cn("label-2x!", "heading-5x"); // "label-2x!"
-```
-
-Classes recognizes the names without enabling Official and neither generates nor
-validates CSS. Other bare names, such as `heading-inherit`, keep their own identity.
-`@teacss/classes` is maintained in [teacss-rs](https://github.com/teacss/teacss-rs).
-
 ### Reusable focus, disclosure and field fragments
 
 `field-row` wraps long label words beside fixed controls (`overflow-wrap:anywhere`).

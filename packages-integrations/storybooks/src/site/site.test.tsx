@@ -69,11 +69,11 @@ describe("documentation site navigation", () => {
 
   it("does not invent a next page after the last Concepts page", () => {
     const html = renderStoryNode(
-      <SiteFrame id="concepts-classes--classes-story" title="concepts/classes" name="classes">
-        <h1>classes</h1>
+      <SiteFrame id="concepts-installation--installation" title="concepts/installation" name="installation">
+        <h1>installation</h1>
       </SiteFrame>,
     );
-    expect(html).toContain("← editors");
+    expect(html).toContain("← coverage");
     expect(html).not.toContain(">Next</span>");
   });
 

@@ -10,8 +10,6 @@ const principles = [
   ["One model over exceptions", "States, breakpoints, relations, and arbitrary selectors share the same @ condition axis."],
 ] as const;
 
-const skillInstall = ["skills add teacss/skills --skill teacss", "skills update teacss"].join("\n");
-
 const viteExample = ['import { pluginTeacss } from "@teacss/vite-ts";', "", "export default {", "  plugins: [pluginTeacss()],", "};"].join("\n");
 
 const appImportExample = 'import "virtual:teacss.css";';
@@ -60,26 +58,14 @@ export function Introduce() {
         </GuideGrid>
       </GuideStep>
 
-      <GuideStep n={3} title="Install the skill and package">
-        <GuideParagraph>
-          The optional TeaCSS skill gives Codex compact, agent-facing instructions. Install the <code>teacss</code> development tool and the build adapter your application uses. Install <code>@teacss/classes</code> separately if components use runtime class helpers.
-        </GuideParagraph>
-        <GuideSplit>
-          <GuideStack>
-            <GuideSectionLabel>Codex skill</GuideSectionLabel>
-            <GuideCode>{skillInstall}</GuideCode>
-            <GuideNote>Restart Codex after installing the skill.</GuideNote>
-          </GuideStack>
-          <GuideStack>
-            <GuideSectionLabel>Development packages</GuideSectionLabel>
-            <GuideCode>{"bun add -d @teacss/vite-ts vite @teacss/preset-standard"}</GuideCode>
-          </GuideStack>
-        </GuideSplit>
+      <GuideStep n={3} title="Install the packages">
+        <GuideParagraph>Install the build adapter your application uses and each preset package the CSS entry names, as development dependencies.</GuideParagraph>
+        <GuideCode>{"bun add -d @teacss/vite-ts vite @teacss/preset-standard"}</GuideCode>
       </GuideStep>
 
       <GuideStep n={4} title="Wire the CSS entry">
         <GuideParagraph>
-          Use a direct <code>@teacss/*</code> build adapter with the <code>teacss</code> development tool, create a TeaCSS CSS entry, and import the generated virtual stylesheet once from your app entry.
+          Use the <code>@teacss/vite-ts</code> build adapter, create a TeaCSS CSS entry, and import the generated virtual stylesheet once from your app entry.
         </GuideParagraph>
         <GuideSplit>
           <GuideStack>

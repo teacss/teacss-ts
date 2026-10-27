@@ -27,12 +27,8 @@ import {
 const setupSummary = [
   {
     label: "package",
-    value: "teacss",
-    copy: (
-      <>
-        CLI and development-facing preset exports; runtime helpers live in <code>@teacss/classes</code>.
-      </>
-    ),
+    value: "@teacss/*",
+    copy: "A build adapter plus each preset package the CSS entry names.",
   },
   {
     label: "config",
@@ -43,7 +39,7 @@ const setupSummary = [
       </>
     ),
   },
-  { label: "build", value: "plugin", copy: "Vite, Rsbuild, Astro, PostCSS, Bun, or the CLI." },
+  { label: "build", value: "plugin", copy: "Vite or the CLI." },
   {
     label: "syntax",
     value: "property:value",
@@ -68,8 +64,7 @@ export function Using() {
 
       <GuideStep n={1} title="Install the package" first>
         <GuideParagraph>
-          Install the adapter and host used by the build, plus each preset package the CSS entry names, as development dependencies. Add <code>@teacss/classes</code> as an application dependency when components use <code>cn</code> or <code>recipe</code>. Each build adapter is owned and imported through its direct{" "}
-          <code>@teacss/*</code> package.
+          Install the adapter and host used by the build, plus each preset package the CSS entry names, as development dependencies. Each build adapter is owned and imported through its direct <code>@teacss/*</code> package.
         </GuideParagraph>
         <GuideChoiceGrid>
           <GuideChoice
@@ -87,7 +82,7 @@ export function Using() {
           </GuideChoice>
         </GuideChoiceGrid>
         <GuideNote>
-          For runtime class composition, install <code>@teacss/classes</code> separately and import helpers from that package. The plain integration names without <code>-ts</code> and the <code>teacss</code> command are the Rust builds from teacss-rs.
+          The plain integration names without <code>-ts</code> and the <code>teacss</code> command are the Rust builds from teacss-rs.
         </GuideNote>
       </GuideStep>
 
@@ -154,9 +149,6 @@ export function Using() {
           </GuideCard>
           <GuideCard title="Conditions">
             <code>bg-color:red-600@hover@md</code> means hover and the md breakpoint must both be true.
-          </GuideCard>
-          <GuideCard title="Runtime classes">
-            Import <code>cn</code> from <code>@teacss/classes</code> when a component needs conditional class strings.
           </GuideCard>
         </GuideGrid>
         <GuideNote>

@@ -6,7 +6,6 @@
       "!**/node_modules/**/*",
       "!**/dist/**/*",
       "!**/build/**/*",
-      "!**/.astro/**/*",
       "!.codex/**/*",
       "!**/.github/**/*",
       "!**/.vscode/**/*",
@@ -22,7 +21,6 @@
       "!stories/standard/_learning/rules.generated/**/*",
       "!stories/icons/rules.generated/**/*",
       "!stories/official/rules.generated/**/*",
-      "!stories/concepts/classes.rules.generated.json",
       "!.storybook/coverage.generated.json",
       "!.storybook/navigation-baseline.json",
       "!.storybook/acceptance.json"

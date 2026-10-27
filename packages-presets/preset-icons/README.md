@@ -50,10 +50,4 @@ Generation never downloads or installs collections. An unknown collection,
 missing icon, or failed loader emits nothing. Set `warn: true` to report it.
 Programmatic integrations can call `preset.api.resolveIcon(name)`.
 
-## Runtime merging
-
-`cn` from `@teacss/classes` merges all `icon:value` declarations by prefix
-without checking that the icon exists. That package is maintained in
-[teacss-rs](https://github.com/teacss/teacss-rs/tree/master/packages/classes). An invalid merge winner emits no icon CSS.
-
 Pre-1.0. Output follows the bundled Iconify datasets.

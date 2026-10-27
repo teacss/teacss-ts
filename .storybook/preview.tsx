@@ -85,7 +85,7 @@ const preview = definePreview({
         // biome-ignore format: keep each top-level group paired with its nested order.
         order: [
           "concepts",
-          ["introduce", "syntax", "palette", "density", "report", "coverage", "installation", "editors", "preflights"],
+          ["introduce", "syntax", "palette", "density", "report", "coverage", "installation", "preflights"],
           "standard",
           [
             // gen:vocab standard categories:start

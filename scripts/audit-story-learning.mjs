@@ -167,7 +167,6 @@ const companionStories = [
   { storyPath: "stories/concepts/introduce.stories.tsx", exportName: "IntroduceStory", displayName: "introduce", profile: "guide", minimumSections: 5, minimumCodeSamples: 4 },
   { storyPath: "stories/concepts/w3c-properties.stories.tsx", exportName: "Coverage", displayName: "coverage", profile: "coverage" },
   { storyPath: "stories/concepts/using/using.stories.tsx", exportName: "Installation", displayName: "installation", profile: "guide", minimumSections: 4, minimumCodeSamples: 4 },
-  { storyPath: "stories/concepts/using/editors.stories.tsx", exportName: "Editors", displayName: "editors", profile: "guide", minimumSections: 4, minimumCodeSamples: 3 },
 ];
 
 function textContent(value) {

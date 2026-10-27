@@ -593,7 +593,7 @@ function mergeIdenticalRuleBodies(ascendingRules: PreparedRule[]): void {
  * lexicographic order.
  *
  * Exported so tooling that re-serializes parsed utilities outside `generate()` —
- * the language service derives completion colors that way — orders parent blocks
+ * `@apply` in `@teacss/directives` does — orders parent blocks
  * exactly as generation does, instead of keeping a copy that drifts.
  */
 export function compareParentAtRules(parentOrders: ReadonlyMap<string, number>, a: string, b: string): number {

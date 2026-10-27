@@ -1,7 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Introduce } from "../../../../stories/concepts/Introduce";
-import { Editors } from "../../../../stories/concepts/using/Editors";
 import { Using } from "../../../../stories/concepts/using/Using";
 import { W3cProperties } from "../../../../stories/concepts/W3cProperties";
 import { cssEntryExample, GuideCode, GuideSummary, GuideTable } from "./GuideDocs";
@@ -38,16 +37,6 @@ describe("beginner guide pages", () => {
     expect(html.includes('aria-label="TeaCSS build integrations"')).toEqual(true);
     expect(html).toContain(">Copy code</button>");
     expect(html).not.toContain('inert=""');
-  });
-
-  it("renders editor guidance without guide-specific CSS classes", () => {
-    const html = renderToStaticMarkup(<Editors />);
-
-    expect(html.includes("<style")).toEqual(false);
-    expect(html.includes(" style=")).toEqual(false);
-    expect(html.includes('class="guide-')).toEqual(false);
-    expect(html.includes("Troubleshoot empty completions")).toEqual(true);
-    expect(html.includes('aria-label="TeaCSS editor settings"')).toEqual(true);
   });
 
   it("renders W3C coverage with stable and accessible row semantics", () => {

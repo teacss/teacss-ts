@@ -121,12 +121,6 @@ Standard includes a default element reset for headings, links, lists, media,
 tables, and control typography. See [Preflight](https://github.com/teacss/teacss-rs/blob/master/skills/teacss/references/standard.md#preflight)
 for its coverage and how to author presentation on top of it.
 
-## Runtime classes
-
-`@teacss/classes` (`cn`, `recipe`) is maintained in
-[teacss-rs](https://github.com/teacss/teacss-rs/tree/master/packages/classes); install it as an application dependency when components need
-conflict-aware class merging or typed variants. Its usage reference lives there.
-
 ## Documentation
 
 - [TeaCSS Skill](https://github.com/teacss/teacss-rs/blob/master/skills/teacss/SKILL.md): agent entry point and reference map.

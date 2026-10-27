@@ -64,7 +64,7 @@ the known Firefox count-clamping failures are logged and saved explicitly as
 [steps/Bézier audit](https://github.com/teacss/teacss-rs/blob/master/notes/knowledge/steps-and-cubic-bezier-easing.md).
 
 The authored integration gate, `check-authored-easing-browser.mjs`, builds real
-Vite and Rsbuild fixtures without Standard and samples their easing output in
+Vite fixtures without Standard and samples their easing output in
 all three engines. Its report is
 `.cache/browser-checks/authored-easing-report.json`. Native Vite Lightning CSS
 imports are mandatory regressions with and without minification. Every
@@ -176,7 +176,7 @@ Useful focused checks:
 | Change                        | Check                                                                        |
 | ----------------------------- | ---------------------------------------------------------------------------- |
 | Standard rules                | Affected `bun:test` file or `bun run test:rules`                             |
-| Built CLI or VS Code behavior | `bun run build` before the smoke test                                        |
+| Built CLI behavior            | `bun run build` before the smoke test                                        |
 | Documentation only            | Local-link and folder-index checks                                           |
 | Generated content             | `bun run check:generated`                                                    |
 | Storybook                     | Commands in [Authoring a Standard Gallery Page](storybook-gallery.md#verify) |
@@ -432,22 +432,11 @@ Nx 23.2.1 still pins 1.6.1. Remove the override when Nx accepts a patched releas
 The lockfile resolves `source-map-js@1.2.2` within its parents' existing ranges
 to fix [indexed map offsets](https://github.com/advisories/GHSA-68fv-2mgg-jv7q).
 
-Storybook uses the official `@storybook/react-vite` framework. Together with
-`@vscode/vsce` 4, this removes the old Rsbuild builder, TypeScript docgen plugin,
-and secretlint CLI dependency paths that brought in `braces`. Keep the
-documentation build and VSIX packaging green when updating these tools.
-`get-intrinsic@1.3.1` keeps VSCE's REST client dependency chain on the current
-patch instead of sharing Nx's exact `1.3.0` pin. Do not force VSCE's other
-transitive dependencies across the major versions accepted by its manifest.
-
-The lockfile resolves Astro's `http-cache-semantics` dependency to 4.3.0 within
-its `^4.2.0` range. The audit no longer reports the versions through 4.2.0 in
-[GHSA-ch52-4w7c-c8xp](https://github.com/advisories/GHSA-ch52-4w7c-c8xp), but the
-advisory has not identified a patched version; do not describe 4.3.0 as a confirmed
-security fix. Astro 7.3.5 uses `storable()` and `timeToLive()` for remote images
-with internally created requests, without calling the affected
-`satisfiesWithoutRevalidation()` / `evaluateRequest()` APIs. Recheck that usage
-when upgrading Astro, and keep the audit free of advisory allowances.
+Storybook uses the official `@storybook/react-vite` framework, which removes the
+old Rsbuild builder and TypeScript docgen plugin dependency paths that brought in
+`braces`. Keep the documentation build green when updating it.
+The `get-intrinsic@1.3.1` override keeps that package on the current patch
+instead of Nx's exact `1.3.0` pin.
 
 ## Releases
 
@@ -538,8 +527,8 @@ Use the default global roles for gallery design: primary (ink) for emphasis and
 neutral (gray) for surfaces, borders and text. Demo markers, code highlighting
 and shared presentation follow the same roles in light and dark; status examples
 use the default semantic roles. TeaCSS syntax tokens are an editor design: keep
-the Syntax page and shared token references synchronized with the VS Code
-extension's light/dark semantic-token palettes, independent of the gallery
+the Syntax page and shared token references synchronized with the teacss-rs
+VS Code extension's light/dark semantic-token palettes, independent of the gallery
 primary/neutral roles. Keep physical colors when the color itself is the lesson,
 such as palette catalogs, color syntax or hue/saturation filters.
 Self-contained image fixtures and native color-input values use neutral literals

@@ -94,7 +94,6 @@ describe("Storybook preview config", () => {
     expect(readFileSync("stories/concepts/colors/colors.stories.tsx", "utf8")).toContain('title: "concepts/palette"');
     expect(readFileSync("stories/concepts/w3c-properties.stories.tsx", "utf8")).toContain('title: "concepts/coverage"');
     expect(readFileSync("stories/concepts/using/using.stories.tsx", "utf8")).toContain('title: "concepts/installation"');
-    expect(readFileSync("stories/concepts/using/editors.stories.tsx", "utf8")).toContain('title: "concepts/editors"');
   });
 
   it("keeps manager-only panel layout out of preview parameters", () => {

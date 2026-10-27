@@ -3,7 +3,6 @@
   "entries": [
     ["concepts-coverage--coverage", "story", "concepts/coverage", "coverage"],
     ["concepts-density--density", "story", "concepts/density", "density"],
-    ["concepts-editors--editors", "story", "concepts/editors", "editors"],
     ["concepts-installation--installation", "story", "concepts/installation", "installation"],
     ["concepts-introduce--introduce-story", "story", "concepts/introduce", "introduce"],
     ["concepts-palette--palette", "story", "concepts/palette", "palette"],
