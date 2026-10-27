@@ -271,11 +271,6 @@ sources or safelists; do not escape `@` in HTML/JSX class strings. Each HTML ifr
 uses its own root; propagation across Shadow DOM or independent XML documents
 is unsupported. Applications own translation, `dir`, and SSR's initial language.
 
-## Class merging
-
-Runtime class merging (`cn`) lives in `@teacss/classes`, maintained in
-[teacss-rs](https://github.com/teacss/teacss-rs/tree/master/packages/classes).
-
 Native shorthands are emitted before their component overrides, so
 `border:[1px_solid_red] border-t-width:4` produces a 4px top border. The same
 ordering covers place/gap/columns, text families and corner shapes; explicit

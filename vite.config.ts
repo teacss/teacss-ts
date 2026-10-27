@@ -8,7 +8,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 
 // Shared TS helpers and dynamic specimens own literal utilities too, so the
 // pipeline covers the CSS entry's @source ranges. They are read here as data
-// rather than set in a configResolved hook, which the Rust engine cannot run.
+// rather than set in a configResolved hook.
 const sources = Array.from(readFileSync(resolve(root, "index.css"), "utf8").matchAll(/^@source\s+"([^"]+)";/gm), (match) => match[1]);
 
 export default defineConfig({

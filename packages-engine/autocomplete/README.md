@@ -22,4 +22,4 @@ Results are bounded to 1,000 suggestions and 600,000 characters. Candidate
 scanning, template concurrency, and caching also have independent limits.
 Completion output follows the generator's resolved configuration.
 
-Pre-1.0. Used by `@teacss/language-service`.
+Pre-1.0.

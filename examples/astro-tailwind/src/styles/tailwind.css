@@ -1,8 +1,0 @@
-@import "tailwindcss";
-
-@source "../**/*.{astro,ts,tsx}";
-
-@theme {
-  --color-brand-500: #0f766e;
-  --color-brand-850: #134e4a;
-}

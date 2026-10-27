@@ -316,7 +316,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
 
   await run("Narrow viewport and RTL", async () => {
     await page.setViewportSize({ width: 320, height: 844 });
-    for (const id of ["concepts-classes--classes-story", "official-components--btn", "icons-lucide--lucide"]) {
+    for (const id of ["concepts-installation--installation", "official-components--btn", "icons-lucide--lucide"]) {
       await open(id, {}, { theme: "dark", primary: "blue", neutral: "slate" });
       await page.locator("html").evaluate((node) => {
         node.dir = "rtl";
