@@ -19,6 +19,14 @@ it("keeps valid named pseudo-elements independent of preset vocabulary", () => {
   expect(resolveConditions(parseConditions([String.raw`::\-webkit-scrollbar`])).resolved).toEqual([{ pseudoElement: String.raw`::\-webkit-scrollbar` }]);
 });
 
+it("rejects structural conditions with anything but pseudo-classes after the pseudo-element", () => {
+  for (const condition of ["::before.x", "::before#y", "::before[x]", ">a::before[x]", ".a::before.x", "::part(x).y", ".a:before.x"]) {
+    expect(resolveConditions(parseConditions([condition])).resolved).toEqual([]);
+  }
+  expect(resolveConditions(parseConditions(["::part(x):hover"])).resolved).toEqual([{ pseudoElement: "::part(x):hover" }]);
+  expect(resolveConditions(parseConditions([">a::after/**/:focus/**/"])).resolved).toEqual([{ combinator: " > a", pseudoElement: "::after/**/:focus/**/" }]);
+});
+
 it("does not merge malformed pseudo-element names with valid generated rules", async () => {
   const generator = await createGenerator({
     variants: [createConditionVariant([])],

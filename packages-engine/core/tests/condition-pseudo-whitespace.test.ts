@@ -14,7 +14,7 @@ it("does not erase non-ASCII characters between pseudo-elements or before part s
   expect(() => resolveConditions(parseConditions(["::part(tab)\u00a0::before"]))).toThrow(/at most one pseudo-element/);
   expect(() => resolveConditions(parseConditions(["::slotted(*)\u2003::before"]))).toThrow(/at most one pseudo-element/);
   expect(() => resolveConditions(parseConditions(["::part(tab)\u00a0:hover::before"]))).toThrow(/at most one pseudo-element/);
-  expect(() => resolveConditions(parseConditions(["::part(tab)/**/\u00a0/**/", "::before"]))).toThrow(/at most one pseudo-element/);
+  expect(resolveConditions(parseConditions(["::part(tab)/**/\u00a0/**/", "::before"])).unresolved.map((condition) => condition.raw)).toEqual(["::part(tab)/**/\u00a0/**/"]);
 });
 
 it("rejects whitespace-separated chains from resolver hooks too", () => {

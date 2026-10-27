@@ -1,5 +1,5 @@
 import { defineArrayAppend as appendOwn } from "./array-internal";
-import { consumeIdentifier, decodeIdentifier, isValidPseudoClassSequence, skipComments } from "./utils/selector-target";
+import { consumeBalanced, consumeIdentifier, decodeIdentifier, isValidPseudoClassSequence, skipComments } from "./utils/selector-target";
 
 const LEGACY_PSEUDO_ELEMENTS = new Set(["before", "after", "first-line", "first-letter"]);
 
@@ -69,6 +69,28 @@ export function hasNamedTopLevelPseudoElements(value: string): boolean {
     return true;
   });
   return named;
+}
+
+/**
+ * Only pseudo-classes may follow the last top-level pseudo-element; a selector
+ * list holding `::before.x` or `::before[x]` is dropped whole.
+ */
+export function hasPseudoClassTail(value: string): boolean {
+  let last = -1;
+  scanTopLevelPseudoElements(value, (index) => {
+    last = index;
+    return false;
+  });
+  const token = last === -1 ? undefined : pseudoElementName(value, last);
+  if (!token) return true;
+  let end = token.end;
+  if (value[end] === "(") {
+    const close = consumeBalanced(value, end, "(", ")");
+    if (close === undefined) return false;
+    end = close;
+  }
+  const tail = value.slice(end);
+  return skipComments(tail, 0) === tail.length || isValidPseudoClassSequence(tail);
 }
 
 export function countTopLevelPseudoElements(value: string): number {

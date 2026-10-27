@@ -20,7 +20,7 @@
  */
 
 import { defineArrayAppend as appendOwn, ownArrayValues } from "./array-internal";
-import { countTopLevelPseudoElements, findTopLevelPseudoElement, hasNamedTopLevelPseudoElements, isSupportedTopLevelPseudoElementChain } from "./condition-pseudo-elements";
+import { countTopLevelPseudoElements, findTopLevelPseudoElement, hasNamedTopLevelPseudoElements, hasPseudoClassTail, isSupportedTopLevelPseudoElementChain } from "./condition-pseudo-elements";
 import { extensionValue } from "./extension-internal";
 import { toArray } from "./utils/basic";
 import { consumeSelectorEscape, consumeSelectorString, isValidTargetSelector, skipComments } from "./utils/selector-target";
@@ -166,7 +166,7 @@ function isInvalidStructuralCondition(cond: ParsedCondition): boolean {
   if (!value || (cond.kind === "self" && value.length === 1)) return true;
   // A pseudo-element with no name emits a selector the browser drops whole, on
   // any of the three structural paths — `@::`, `@>li::`, `@.cls::` alike.
-  if (!hasNamedTopLevelPseudoElements(value)) return true;
+  if (!hasNamedTopLevelPseudoElements(value) || !hasPseudoClassTail(value)) return true;
   if (!isSingleStructuralSelector(value)) return true;
   if (cond.kind === "self") {
     const pseudoElementStart = findTopLevelPseudoElement(value);

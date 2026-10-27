@@ -94,7 +94,7 @@ export function consumeSelectorString(value: string, start: number): number | un
 }
 
 /** Consume a balanced `(…)` or `[…]` region, returning the index after it. */
-function consumeBalanced(value: string, start: number, open: string, close: string): number | undefined {
+export function consumeBalanced(value: string, start: number, open: string, close: string): number | undefined {
   if (value[start] !== open) return;
   let depth = 0;
   for (let index = start; index < value.length; index++) {
