@@ -1367,7 +1367,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
       const record: SortRecord = {
         authored: authoredOutputOrders.get(item),
         body: item[2],
-        currentSelector: currentSelectors.get(item) ?? item[5]?.currentSelector,
+        currentSelector: currentSelectors.get(item),
         item,
         noMerge: !!(item[6] ?? ruleMetaValue(item[4], "noMerge")),
         noScope: !!ruleMetaValue(item[4], "noScope"),
@@ -1785,7 +1785,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   private recordStringifiedContext(target: StringifiedUtil<Theme>, context: RuleContext<Theme> | undefined) {
-    if (context?.currentSelector !== undefined) this._stringifiedCurrentSelectors.set(target, context.currentSelector);
+    if (context?.currentSelector === undefined) return;
+    const important = context.rawSelector.includes("!") && parseClassToken(context.rawSelector).important;
+    this._stringifiedCurrentSelectors.set(target, important ? `${context.currentSelector}!` : context.currentSelector);
   }
 
   private copyStringifiedUtil(item: StringifiedUtil<Theme>, transferMetadata: boolean, materializeMeta = false, shareContext = false, snapshots: Map<unknown, unknown> = new Map()): StringifiedUtil<Theme> {
@@ -3097,7 +3099,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       if (config.details && (config !== this.config || runtimeRevision === this._runtimeRevision)) appendOwn(context.rules!, rule);
       if (config === this.config && runtimeRevision === this._runtimeRevision) context.generator.activatedRules.add(rule);
       const meta = rule[2];
-      const ruleIndex = ruleMetaValue(meta, "__index")!;
+      const ruleIndex = ruleMetaValue(meta, "__order") ?? ruleMetaValue(meta, "__index")!;
       const outputGroup = {};
       let outputIndex = 0;
       const recordOutput = <T extends ParsedUtil | RawUtil>(parsed: T): T => {
@@ -3557,7 +3559,6 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           sort: constructed?.sort ?? ruleMetaValue(meta, "sort") ?? ruleMetaValue(item[2], "sort"),
         };
         const stringified: StringifiedUtil<Theme> = [item[0], constructed?.selector, constructed?.body ?? item[1], constructed?.parent, stringifiedMeta, config.details ? context : undefined, constructed?.noMerge];
-        this.recordStringifiedContext(stringified, context);
         if (constructed?.parent != null && constructed.parentOrder != null) this._stringifiedParentOrders.set(stringified, constructed.parentOrder);
         recordShortcutOutput(stringified);
         appendOwn(directStringifiedUtil, stringified);
@@ -3577,7 +3578,6 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           const body = entriesToCss(entries);
           if (!body) continue;
           const stringified: StringifiedUtil<Theme> = [item[0], selector, body, parent, { ...meta, noMerge: effectiveNoMerge, noScope: effectiveNoScope, sort: effectiveSort, layer: layer ?? metaLayer }, config.details ? context : undefined, undefined];
-          this.recordStringifiedContext(stringified, context);
           const parentOrder = this._utilParentOrders.get(util);
           if (parent != null && parentOrder != null) this._stringifiedParentOrders.set(stringified, parentOrder);
           recordShortcutOutput(stringified);
@@ -3618,7 +3618,6 @@ class TeacssGeneratorInternal<Theme extends object = object> {
             if (body) {
               const stringifiedMeta: RuleMeta = { ...meta, noMerge, noScope, sort: maxSort, layer };
               const stringified: StringifiedUtil<Theme> = [maxRuleIndex, selector, body, joinedParents, stringifiedMeta, config.details ? context : undefined, undefined];
-              this.recordStringifiedContext(stringified, context);
               if (joinedParents != null && parentOrder != null) this._stringifiedParentOrders.set(stringified, parentOrder);
 
               const componentPairs = flatten ? stableEntrySortPairs : [stableEntrySortPairs[outputIndex]];
@@ -3631,7 +3630,6 @@ class TeacssGeneratorInternal<Theme extends object = object> {
                       if (!componentBody) return;
                       const componentMeta: RuleMeta = { ...stringifiedMeta, sort: componentSort };
                       const component: StringifiedUtil<Theme> = [componentRuleIndex, selector, componentBody, joinedParents, componentMeta, config.details ? context : undefined, undefined];
-                      this.recordStringifiedContext(component, context);
                       if (joinedParents != null && parentOrder != null) this._stringifiedParentOrders.set(component, parentOrder);
                       this._shortcutMergeOrders.set(component, mergeOrder);
                       return component;

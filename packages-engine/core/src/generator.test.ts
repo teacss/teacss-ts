@@ -1543,7 +1543,8 @@ test("details cannot change shortcut CSS ordering", async () => {
   const withoutDetails = await generate(false);
   const withDetails = await generate(true);
 
-  expect(withoutDetails).toEqual(".target{color:red;}.target{color:blue;}");
+  // Shortcut output carries no current selector (as in teacss-rs), so equal rule indexes fall back to the body.
+  expect(withoutDetails).toEqual(".target{color:blue;}.target{color:red;}");
   expect(withDetails).toEqual(withoutDetails);
 });
 

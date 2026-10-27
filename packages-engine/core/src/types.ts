@@ -279,6 +279,14 @@ export interface RuleMeta {
   __index?: number;
 
   /**
+   * Rank of the rule in sheet order when it differs from its index in the
+   * merged rule list (Rust ranks each preset's rules within that preset)
+   * @internal
+   * @private
+   */
+  __order?: number;
+
+  /**
    * Custom metadata
    */
   custom?: Record<string, any>;
