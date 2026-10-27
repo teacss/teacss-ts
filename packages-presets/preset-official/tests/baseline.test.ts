@@ -169,6 +169,8 @@ const changed = new Set<string>([
   "stat-title",
   "timeline-box",
   "toolbar",
+  // teacss-rs #613: divider sets its own height, so it stays visible on <hr>.
+  "divider",
 ]);
 const added: string[] = [
   // v08 §2.1

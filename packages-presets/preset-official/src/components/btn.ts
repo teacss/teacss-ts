@@ -6,7 +6,7 @@ export const btnShortcuts: CustomShortcut[] = [
     "btn",
     [
       "control-base",
-      "pos:relative",
+      "pos:relative@[:where(&)]",
       "block-size:auto",
       ...controlSize("min-block-size", 9, 8),
       controlInline("p-inline", 3),

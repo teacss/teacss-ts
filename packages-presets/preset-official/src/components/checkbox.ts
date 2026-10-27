@@ -32,8 +32,8 @@ export const checkboxShortcuts: CustomShortcut[] = [
   ],
   // State looks: the checkbox composes them with native and ARIA state; a
   // framework attaches its own (`checkbox--checked@data-checked`).
-  ["checkbox--checked", ["opacity:100@::after", "clip-path:[polygon(20%_100%,20%_80%,50%_80%,50%_0%,70%_0%,70%_100%)]@::after"]],
-  ["checkbox--mixed", ["opacity:100@::after", "rotate:0@::after", "translate:[0_-35%]@::after", "clip-path:[polygon(20%_100%,20%_80%,50%_80%,50%_80%,80%_80%,80%_100%)]@::after"]],
+  ["checkbox--checked", ["opacity:100@::after", "clip-path:[polygon(20%_100%,20%_80%,50%_80%,50%_0%,70%_0%,70%_100%)]@::after"], { sort: 1 }],
+  ["checkbox--mixed", ["opacity:100@::after", "rotate:0@::after", "translate:[0_-35%]@::after", "clip-path:[polygon(20%_100%,20%_80%,50%_80%,50%_80%,80%_80%,80%_100%)]@::after"], { sort: 1 }],
   ["checkbox-control", ["pos:relative", "d:inline-flex", "flex-shrink:0"]],
   ["checkbox-indicator", ["fill-absolute", "m:auto", "w:3.5", "h:3.5", "w:3@sm", "h:3@sm", "pointer-events:none", "opacity:0", "transition-opacity", "transition:none@motion-reduce", "d:none@forced-colors"]],
   ["checkbox-indicator-mixed", ["fill-absolute", "m:auto", "w:3.5", "h:3.5", "w:3@sm", "h:3@sm", "pointer-events:none", "opacity:0", "transition-opacity", "transition:none@motion-reduce", "d:none@forced-colors"]],
