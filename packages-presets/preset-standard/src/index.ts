@@ -57,8 +57,7 @@ export const presetStandard = definePreset<object, PresetStandardOptions>((optio
   };
 
   // `:css: …` → hashed shortcut class, on by default (configurable / disable with
-  // `compileClass: false`). Runs in vite & cli; rsbuild's direct-transform path
-  // doesn't run source transformers.
+  // `compileClass: false`). Runs in the vite and cli pipelines.
   const compileClass = resolvedOptions.compileClass ?? true;
 
   const preset: Preset<object> = {

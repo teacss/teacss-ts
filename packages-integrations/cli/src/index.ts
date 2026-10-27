@@ -28,8 +28,7 @@ async function readFilesInOrder(files: readonly string[], consume: (file: string
     for (let index = 0; index < results.length; index++) {
       const result = results[index]!;
       if (result.status === "rejected") {
-        // Tolerate a file deleted between globbing and reading, like the
-        // rsbuild and postcss integrations do.
+        // Tolerate a file deleted between globbing and reading.
         if ((result.reason as NodeJS.ErrnoException | undefined)?.code === "ENOENT") continue;
         throw result.reason;
       }

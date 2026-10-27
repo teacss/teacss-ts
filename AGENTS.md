@@ -2,6 +2,13 @@
 
 TeaCSS is a Bun workspace. `CLAUDE.md` points here.
 
+This is the TypeScript build. teacss-rs is the main product; this repository
+proves ideas first and stays a working fallback when teacss-rs is incompatible.
+Judge changes by those two roles. Names and content that teacss-rs owns (plain
+integration names, `@teacss/classes`, the unscoped `teacss` package, the VS Code
+extension, the TeaCSS Skill) stay there. The Syntax page and its tokenizer stay
+here to check teacss-rs output.
+
 ## Read by task
 
 - Start with [README.md](README.md) and relevant code and tests. Use the

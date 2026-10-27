@@ -24,7 +24,7 @@ bound, including same-unit logical viewport (`svi`, `dvb`, etc.) and root-font
 prefix. Group syntax and attached `[]` values follow the same parsing rules as
 class lists.
 
-Official Vite, PostCSS, Rsbuild, Bun, and CLI pipelines use these transforms
+The `@teacss/vite-ts` and `@teacss/cli` pipelines use these transforms
 automatically.
 
 With Standard's `preflight: "on-demand"`, applied utilities carry their required
