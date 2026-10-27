@@ -4,7 +4,7 @@ import type { CustomShortcut } from "../types";
 export const toggleShortcuts: CustomShortcut[] = [
   // Container width minus the thumb and both fixed edge gaps; ordinary w/h
   // utilities can resize the track without changing its checked geometry.
-  ["toggle--checked", ["translate:[calc(100cqw_-_100%_-_0.25rem)_0]@::before", "translate:[calc(-100cqw_+_100%_+_0.25rem)_0]@[&:dir(rtl)]@::before"]],
+  ["toggle--checked", ["translate:[calc(100cqw_-_100%_-_0.25rem)_0]@::before", "translate:[calc(-100cqw_+_100%_+_0.25rem)_0]@[&:dir(rtl)]@::before"], { sort: 1 }],
   [
     "toggle",
     [

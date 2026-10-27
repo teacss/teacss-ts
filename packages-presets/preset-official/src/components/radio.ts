@@ -1,7 +1,7 @@
 import type { CustomShortcut } from "../types";
 
 export const radioShortcuts: CustomShortcut[] = [
-  ["radio--checked", ["scale:100@::before"]],
+  ["radio--checked", ["scale:100@::before"], { sort: 1 }],
   [
     "radio",
     [

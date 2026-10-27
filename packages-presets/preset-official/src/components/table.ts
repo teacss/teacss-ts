@@ -32,8 +32,8 @@ export const tableShortcuts: CustomShortcut[] = [
   // A sortable header reserves room for a 12px chevron at the inline end; the
   // consumer attaches the direction looks to aria-sort.
   ["table-sort", ["pos:relative", "p-e:7", "cursor:pointer", "user-select:none", "chevron-down", "pos:absolute@::after", "i-e:3@::after", "i-t:50%@::after", "translate-y:-50%@::after", "opacity:40@::after"]],
-  ["table-sort--ascending", ["opacity:100@::after", "rotate:225@::after"]],
-  ["table-sort--descending", ["opacity:100@::after", "rotate:45@::after"]],
+  ["table-sort--ascending", ["opacity:100@::after", "rotate:225@::after"], { sort: 1 }],
+  ["table-sort--descending", ["opacity:100@::after", "rotate:45@::after"], { sort: 1 }],
   ["table-caption", ["caption-side:bottom", "m-u:3", "text-align:start", "font-size:1x", "line-height:2x"]],
   ["table--pin-rows", ["pos:sticky@[:where(&)_>_thead]", "i-t:0@[:where(&)_>_thead]", "z-index:1@[:where(&)_>_thead]", "pos:sticky@[:where(&)_>_tfoot]", "i-b:0@[:where(&)_>_tfoot]", "z-index:1@[:where(&)_>_tfoot]"]],
   [
