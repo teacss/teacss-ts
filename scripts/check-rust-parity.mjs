@@ -200,7 +200,8 @@ async function main() {
     const next = buildBaseline(results, baseline);
     writeFileSync(BASELINE_PATH, `${JSON.stringify(next, null, 2)}\n`);
     printSummary(results.tokens, results.sheet, next, sources);
-    console.log(`wrote ${BASELINE_PATH}; replace every "${UNREVIEWED}" reason with a reviewed category`);
+    const serialized = JSON.stringify(next);
+    console.log(serialized.includes(`"${UNREVIEWED}"`) ? `wrote ${BASELINE_PATH}; replace every "${UNREVIEWED}" reason with a reviewed category` : `wrote ${BASELINE_PATH}`);
     return 0;
   }
 
