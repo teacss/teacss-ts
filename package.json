@@ -26,6 +26,7 @@
     "check:examples": "node scripts/check-examples.mjs",
     "check:generated": "bun run scripts/gen-vocab.mjs --check && bun run scripts/gen-syntax.mjs --check && bun run gen:learning --check && bun run gen:storybook-icons --check && bun run gen:storybook-coverage --check",
     "check:packaging": "bun scripts/check-packaging.mjs",
+    "check:rust-parity": "bun run scripts/check-rust-parity.mjs",
     "check:storybook-browser": "node scripts/check-storybook-browser.mjs",
     "docs:build": "bun run build:docs && bun run gen:vocab && bun run gen:syntax && bun run gen:learning && bun run gen:storybook-icons && bun run gen:storybook-coverage && bun run audit:story-structure && bun run audit:stories && bun run audit:learning && bunx --bun storybook build --disable-telemetry && bun run audit:storybook-navigation",
     "docs:start": "bun run build:docs && bun run gen:learning && bun run gen:storybook-icons && bunx storybook dev --host localhost --port 3000 --exact-port --no-version-updates --disable-telemetry",

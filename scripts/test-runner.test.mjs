@@ -28,7 +28,7 @@ function spawnFixture(resolveResult) {
 describe("test-runner gate", () => {
   it("declares every serial check from the previous test script plus the parallel suite", () => {
     const names = TEST_GATE_COMMANDS.map((entry) => entry.name);
-    expect(names).toEqual(["check-tests", "gen-vocab --check", "gen-syntax --check", "check-demo-classes", "bun test"]);
+    expect(names).toEqual(["check-tests", "gen-vocab --check", "gen-syntax --check", "check-demo-classes", "check-rust-parity", "bun test"]);
 
     const suite = TEST_GATE_COMMANDS.at(-1);
     expect(suite.command).toEqual(["bun", "test", "--parallel", "--only-failures"]);

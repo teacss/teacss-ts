@@ -12,6 +12,12 @@ const generatorPromise = createGenerator({
 } as never);
 
 describe("presetOfficial", () => {
+  it("emits the article scope first in the shortcuts layer", async () => {
+    const generator = await generatorPromise;
+    const layer = (await generator.generate("btn article", { preflights: false })).getLayer("shortcuts");
+    expect(layer?.split("\n")[1]).toStartWith(".article{overflow-wrap:anywhere;");
+  });
+
   it("registers every authored shortcut group exactly once", () => {
     const preset = presetOfficial();
 

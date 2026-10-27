@@ -467,5 +467,6 @@ export const articleRule: Rule<Theme> = [
     if (variant.scope) blocks.push(articleStyleBlock({ order: 1, target: "", declarations: variant.scope }));
     return blocks;
   },
-  { internal: true, noMerge: true },
+  // teacss-rs ranks rules within their preset, and this is Official's only rule.
+  { internal: true, noMerge: true, __order: 0 },
 ];

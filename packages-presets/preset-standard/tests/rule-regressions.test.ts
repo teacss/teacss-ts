@@ -1,6 +1,13 @@
 import { describe, it } from "bun:test";
 import { assertMatched, assertProperties, assertRule, testerPromise } from "./testers";
 
+describe("sheet order around important tokens", () => {
+  it("sorts an important token after its conditional siblings so they merge", async () => {
+    const tester = await testerPromise;
+    await tester.assertRule("p:4 p:4! p:4@hover", ".p\\:4,.p\\:4\\@hover:hover{padding:calc(var(--spacing) * 4);}.p\\:4\\!{padding:calc(var(--spacing) * 4) !important;}");
+  });
+});
+
 describe("merged shorthand and longhand output", () => {
   it("preserves an explicit border edge override after merging", async () => {
     const tester = await testerPromise;
