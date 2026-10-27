@@ -139,7 +139,7 @@ async function resolveEntry(entryCss: string, base: string, entryFile: string | 
   // snapshot off the config object itself; both stay non-enumerable so
   // mergeDefinedConfig/mergeConfigs never copy them into clones.
   // The entry text this resolution used, so an engine facade reads the same source instead of a
-  // possibly stale file (rsbuild resolves the current transform input, not the file on disk).
+  // possibly stale file on disk.
   const entryProvenance = Object.freeze({ base, entryFile, entryCss: entryFile === undefined ? undefined : entryCss, derivedKeys: Object.keys(config) });
   Object.defineProperty(config, Symbol.for("@teacss/config/entry-provenance"), { value: entryProvenance, configurable: true });
   attachSourceDeclarations(config, sourceScan.snapshot);

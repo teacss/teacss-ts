@@ -1,6 +1,6 @@
 export type { EntryColorAlias, EntrySourceRange } from "./customAlias";
 // Entry-config resolution primitives (css-tree-free) — config owns these so every
-// consumer (rsbuild, runtime→LSP/cli/postcss) resolves config from the CSS entry.
+// consumer (runtime, vite-ts, cli) resolves config from the CSS entry.
 export * from "./customToTheme";
 export * from "./diagnoseCustom";
 export * from "./entry-lists";

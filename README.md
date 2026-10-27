@@ -18,6 +18,8 @@ at-rules.
 This repository publishes the TypeScript build of TeaCSS: the libraries, the
 `@teacss/vite-ts` Vite integration and `@teacss/cli` (`teacss-cli`). The Rust build, with the plain integration names, the `teacss` command and
 the VS Code extension, comes from [teacss-rs](https://github.com/teacss/teacss-rs).
+teacss-rs is the main product. This repository is where new ideas are proven
+first, and it stays a working fallback for projects the Rust build can't serve yet.
 Install the Vite integration with the preset packages the CSS entry below names:
 
 ```sh

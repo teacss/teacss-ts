@@ -81,7 +81,7 @@ export interface PresetStandardOptions extends PresetOptions {
   /**
    * Compile `:css: tok…` strings into a single hashed shortcut class
    * (`transformerCompileClass`). `false` disables it; an object passes options.
-   * Runs in the vite & cli pipelines (not rsbuild's direct-transform path).
+   * Runs in the vite and cli pipelines.
    * @default true
    */
   compileClass?: boolean | CompileClassOptions;
