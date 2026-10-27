@@ -475,7 +475,7 @@ function lastShortcutNoMergeValue(entries: CSSEntriesInput): unknown {
   }
 }
 
-function mergeShortcutVariantHandlers(innerHandlers: VariantHandler[], outerHandlers: VariantHandler[]): VariantHandler[] {
+function mergeShortcutVariantHandlers(innerHandlers: VariantHandler[], outerHandlers: VariantHandler[]): VariantHandler[] | undefined {
   const combined = [...innerHandlers, ...outerHandlers];
   const conditionHandlers: VariantHandler[] = [];
   for (let index = outerHandlers.length - 1; index >= 0; index--) {
@@ -490,7 +490,9 @@ function mergeShortcutVariantHandlers(innerHandlers: VariantHandler[], outerHand
 
   let mergedCondition = conditionHandlers[0];
   for (let index = 1; index < conditionHandlers.length; index++) {
-    mergedCondition = mergeConditionVariantHandlers(mergedCondition, conditionHandlers[index]) ?? mergedCondition;
+    const merged = mergeConditionVariantHandlers(mergedCondition, conditionHandlers[index]);
+    if (merged === null) return;
+    mergedCondition = merged ?? mergedCondition;
   }
 
   const result: VariantHandler[] = [];
@@ -2938,10 +2940,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           return this.constructNormalizedCSS(scopeContext, normalizedBody, args[1]);
         }
         if (!shortcutConstructContext) {
-          shortcutConstructContext = {
-            ...scopeContext,
-            variantHandlers: mergeShortcutVariantHandlers(scopeContext.variantHandlers, context.variantHandlers),
-          };
+          const variantHandlers = mergeShortcutVariantHandlers(scopeContext.variantHandlers, context.variantHandlers);
+          if (!variantHandlers) return "";
+          shortcutConstructContext = { ...scopeContext, variantHandlers };
           this._contextConfigs.set(shortcutConstructContext, config);
         }
         const rendered = this.constructNormalizedCSS(shortcutConstructContext, normalizedBody, args[1]);
@@ -3567,6 +3568,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
       const shortcutNoMerge = lastShortcutNoMergeValue(item[2]);
       const variants = shortcutNoMerge ? item[4] : mergeShortcutVariantHandlers(item[4], parentVariants);
+      if (!variants) continue;
       for (const util of this.applyVariants(item, variants, raw, undefined, context)) {
         const { selector, entries, parent, sort, noMerge, layer } = util;
         const effectiveNoMerge = !!(noMerge ?? ruleMetaValue(meta, "noMerge") ?? ruleMetaValue(item[3], "noMerge"));

@@ -103,14 +103,15 @@ describe("createConditionVariant (core, vocabulary-free skeleton)", () => {
     expect(await css("p:4@::before,body", [])).toEqual("");
   });
 
-  test("shortcut composition rejects multiple pseudo-elements across condition handlers", async () => {
+  test("shortcut composition leaves a member unmatched when pseudo-elements add up to more than one", async () => {
     const gen = await createGenerator({
       variants: [createConditionVariant([])],
-      shortcuts: { decorated: "p:4@>span::before" },
+      shortcuts: { decorated: "p:4@>span::before", sd: "p:1 p:4@::before" },
       rules: [[/^p:(\d+)$/, ([, n]) => ({ padding: `${n}px` })]],
     });
 
-    expect(gen.generate("decorated@::after", { preflights: false, minify: true })).rejects.toThrow(/at most one pseudo-element/);
+    expect((await gen.generate("decorated@::after", { preflights: false, minify: true })).css).toEqual("");
+    expect((await gen.generate("sd@::part(tab)", { preflights: false, minify: true })).css).toEqual(".sd\\@\\:\\:part\\(tab\\)::part(tab){padding:1px;}");
   });
 
   test("shortcut composition recognizes legacy target pseudo-elements", async () => {
@@ -120,7 +121,7 @@ describe("createConditionVariant (core, vocabulary-free skeleton)", () => {
       rules: [[/^p:(\d+)$/, ([, n]) => ({ padding: `${n}px` })]],
     });
 
-    expect(gen.generate("decorated@::after", { preflights: false, minify: true })).rejects.toThrow(/at most one pseudo-element/);
+    expect((await gen.generate("decorated@::after", { preflights: false, minify: true })).css).toEqual("");
   });
 
   test("shortcut composition keeps a validated pseudo-element chain as one contribution", async () => {
