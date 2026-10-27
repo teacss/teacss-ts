@@ -2339,6 +2339,19 @@ test("scope lists target descendants in every scope without styling the scope ro
   expect(result.css).toEqual(".app-a .foo\\:test,.app-b .foo\\:test{color:red;}");
 });
 
+test("scope leaves @keyframes and @property blocks unscoped", async () => {
+  const generator = await createGenerator({
+    rules: [
+      ["spin:test", { [symbols.selector]: () => "@keyframes spin", [symbols.body]: "from{opacity:0}" }],
+      ["prop:test", { [symbols.selector]: () => "@property --x", syntax: '"*"' }],
+      ["foo:test", { color: "red" }],
+    ],
+  });
+  const result = await generator.generate(["spin:test", "prop:test", "foo:test"], { minify: true, preflights: false, scope: ".s" });
+
+  expect(result.css).toEqual('@keyframes spin{from{opacity:0}}@property --x{syntax:"*";}.s .foo\\:test{color:red;}');
+});
+
 test("scope lists reject empty arms instead of emitting unscoped selectors", async () => {
   const generator = await createGenerator({ rules: [["foo:test", { color: "red" }]] });
 
@@ -3337,6 +3350,52 @@ test("compareParentAtRules places a chain by its own prelude, not a nested at-ru
 
   expect(compareParentAtRules(none, chain, "@media (max-width: 400px)") < 0).toEqual(true);
   expect(compareParentAtRules(none, "@media (max-width: 900px)", chain) < 0).toEqual(true);
+});
+
+test("compareParentAtRules cascades container widths mobile-first, apart from viewport widths", () => {
+  const none = new Map<string, number>();
+  const parents = [
+    "@container (min-width: 2000px)",
+    "@media (min-width: 1024px)",
+    "@container (min-width: 32rem)",
+    "@container side (min-width: 24rem)",
+    "@container (min-width: 300px)",
+    "@container (max-width: 24rem)",
+    "@container (min-width: 8rem)",
+    "@media print",
+    "@container (max-width: 32rem)",
+    "@container not (min-width: 4rem)",
+  ];
+
+  expect(parents.sort((a, b) => compareParentAtRules(none, a, b))).toEqual([
+    "@container not (min-width: 4rem)",
+    "@media print",
+    "@container (max-width: 32rem)",
+    "@container (max-width: 24rem)",
+    "@container (min-width: 8rem)",
+    "@container (min-width: 300px)",
+    "@container side (min-width: 24rem)",
+    "@container (min-width: 32rem)",
+    "@container (min-width: 2000px)",
+    "@media (min-width: 1024px)",
+  ]);
+});
+
+test("generated container blocks cascade mobile-first in either input order", async () => {
+  const generator = await createGenerator({
+    rules: [["p:test", { padding: "1px" }]],
+    variants: [(matcher) => (matcher.startsWith("cq-") ? { matcher: matcher.slice(matcher.indexOf(":") + 1), parent: `@container (min-width: ${matcher.slice(3, matcher.indexOf(":"))})` } : undefined)],
+  });
+  const tokens = ["cq-2000px:p:test", "cq-32rem:p:test", "cq-300px:p:test", "cq-8rem:p:test"];
+  const emit = async (list: string[]) => (await generator.generate(list, { minify: true, preflights: false })).css;
+  const css = await emit(tokens);
+
+  // Lexical order put `2000px` before `300px` and every `rem` width after them, so
+  // a narrower container query overrode a wider one wherever both matched.
+  expect(await emit([...tokens].reverse())).toEqual(css);
+  expect(css.indexOf("(min-width: 8rem)") < css.indexOf("(min-width: 300px)")).toEqual(true);
+  expect(css.indexOf("(min-width: 300px)") < css.indexOf("(min-width: 32rem)")).toEqual(true);
+  expect(css.indexOf("(min-width: 32rem)") < css.indexOf("(min-width: 2000px)")).toEqual(true);
 });
 
 test("media width ordering ignores comments rather than treating them as bounds or negation", () => {

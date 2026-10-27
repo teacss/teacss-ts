@@ -197,12 +197,22 @@ export function comparableWidth(size: string): ComparableWidth | null {
 }
 
 /**
- * Sort key for a width media query, so at-rule blocks cascade mobile-first regardless
- * of unit or digit count: `min-width` ascending (larger overrides), `max-width`
- * descending (smaller, more specific, last). Returns `null` for anything that is not a
- * width media query, so those parents keep their existing (lexicographic) ordering.
+ * Viewport and container widths measure different boxes, so each sorts only against
+ * its own kind; a container name does not split its widths, as a media type does not
+ * split `@media`'s.
  */
-function mediaWidthSortKey(parent: string): ComparableWidth | null {
+interface WidthSortKey {
+  query: "container" | "media";
+  width: ComparableWidth;
+}
+
+/**
+ * Sort key for a width `@media` or `@container` query, so at-rule blocks cascade
+ * mobile-first regardless of unit or digit count: `min-width` ascending (larger
+ * overrides), `max-width` descending (smaller, more specific, last). Returns `null` for
+ * anything else, so those parents keep their existing (lexicographic) ordering.
+ */
+function widthSortKey(parent: string): WidthSortKey | null {
   // Only the block's own prelude decides where it sits. A chain carries its
   // descendants' at-rules too, and a nested `@container (min-width: …)` must not
   // place the `@media` wrapping it — the container's width is not the viewport's.
@@ -221,21 +231,21 @@ function mediaWidthSortKey(parent: string): ComparableWidth | null {
       return identifier.includes("\\") ? "_" : identifier;
     });
   }
-  // `@container (min-width: …)` is not a media query, and `@media not (…)` matches
-  // the complement of its width, so ordering either one by that number places it
-  // wrong — and mixing them into the numeric group is what let the comparison cycle.
-  if (!/^@media(?=[ \t\n\r\f(])/i.test(head) || negated) return null;
+  // A negated query matches the complement of its width, so ordering it by that
+  // number places it wrong.
+  const query = /^@media(?=[ \t\n\r\f(])/i.test(head) ? "media" : /^@container(?=[ \t\n\r\f(])/i.test(head) ? "container" : null;
+  if (!query || negated) return null;
   // A prelude can carry several bounds, only some of them readable. Take the first
   // width that resolves rather than letting an unreadable one hide the rest.
   let maximum: ComparableWidth | null = null;
   for (const match of head.matchAll(/\([ \t\n\r\f]*(min|max)-width[ \t\n\r\f]*:([^)]*)\)/gi)) {
     const width = comparableWidth(match[2]);
     if (!width) continue;
-    if (/min/i.test(match[1])) return width;
+    if (/min/i.test(match[1])) return { query, width };
     // Minimums take precedence even when a maximum appears first.
     maximum ??= { unit: width.unit, value: -width.value };
   }
-  return maximum;
+  return maximum && { query, width: maximum };
 }
 
 function compareCodeUnits(left: string, right: string): number {
@@ -587,10 +597,11 @@ function mergeIdenticalRuleBodies(ascendingRules: PreparedRule[]): void {
 
 /**
  * Order two parent (at-rule) selectors for the emitted sheet: an explicit
- * `parentOrders` delta wins; otherwise width media queries cascade numerically
- * (`min-width` ascending, `max-width` descending, via {@link mediaWidthSortKey}),
- * each against the widths sharing its scale, and everything else falls back to
- * lexicographic order.
+ * `parentOrders` delta wins; otherwise width `@container` and `@media` queries
+ * cascade numerically (`min-width` ascending, `max-width` descending, via
+ * {@link widthSortKey}), each against the widths sharing its query kind and scale,
+ * container widths before media widths, and everything else, ordered
+ * lexicographically, before both.
  *
  * Exported so tooling that re-serializes parsed utilities outside `generate()` —
  * `@apply` in `@teacss/directives` does — orders parent blocks
@@ -599,8 +610,8 @@ function mergeIdenticalRuleBodies(ascendingRules: PreparedRule[]): void {
 export function compareParentAtRules(parentOrders: ReadonlyMap<string, number>, a: string, b: string): number {
   const explicit = (parentOrders.get(a) ?? 0) - (parentOrders.get(b) ?? 0);
   if (explicit) return explicit;
-  const ka = mediaWidthSortKey(a);
-  const kb = mediaWidthSortKey(b);
+  const ka = widthSortKey(a);
+  const kb = widthSortKey(b);
   // Comparing a width query against a non-width parent lexically made this
   // relation intransitive: A could precede B numerically while B preceded C and
   // C preceded A lexically. `Array#sort` is then free to return different orders
@@ -611,12 +622,13 @@ export function compareParentAtRules(parentOrders: ReadonlyMap<string, number>, 
   // exist to express has the final word.
   if ((ka == null) !== (kb == null)) return ka == null ? -1 : 1;
   if (ka != null && kb != null) {
+    if (ka.query !== kb.query) return ka.query === "container" ? -1 : 1;
     // Two widths compare only on a shared scale. Ordering the scales by name
     // rather than interleaving them keeps this a strict weak ordering: `50vw`
     // and `640px` have no static answer, so any relation that claimed one
     // would be the same intransitivity described above, wearing a unit.
-    if (ka.unit !== kb.unit) return compareCodeUnits(ka.unit, kb.unit);
-    if (ka.value !== kb.value) return ka.value - kb.value;
+    if (ka.width.unit !== kb.width.unit) return compareCodeUnits(ka.width.unit, kb.width.unit);
+    if (ka.width.value !== kb.width.value) return ka.width.value - kb.width.value;
   }
   return compareCodeUnits(a, b);
 }
@@ -1491,7 +1503,9 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
         const sorted: PreparedRule[] = [];
         for (const [, selector, body, , meta, , variantNoMerge] of sortUtilities(items)) {
           if (selector === "") continue;
-          const effectiveScope = ruleMetaValue(meta, "noScope") ? undefined : scopes;
+          // A selector that starts with `@` is an at-rule head such as `@keyframes` or
+          // `@property`; a scope before it is invalid CSS and drops the whole block.
+          const effectiveScope = selector?.startsWith("@") || ruleMetaValue(meta, "noScope") ? undefined : scopes;
           const scopedSelector = selector ? applyScope(selector, effectiveScope) : selector;
           const selectorSortPair: [string, number][] = scopedSelector == null ? [] : [[scopedSelector, ruleMetaValue(meta, "sort") ?? 0]];
           appendOwn(sorted, [selectorSortPair, body, !!(variantNoMerge ?? ruleMetaValue(meta, "noMerge")) || (scopedSelector != null && hasFragileVendorPseudo(scopedSelector))]);
