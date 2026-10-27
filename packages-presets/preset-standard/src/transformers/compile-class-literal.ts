@@ -11,7 +11,7 @@ function regexEnd(source: string, start: number, limit: number): number | undefi
 }
 
 /** Quoted markup attributes contain CSS escapes, not JavaScript escapes. */
-function isMarkupAttribute(source: string, start: number): boolean {
+export function isMarkupAttribute(source: string, start: number): boolean {
   let previous = start - 1;
   while (previous >= 0 && /\s/.test(source[previous])) previous--;
   if (source[previous] !== "=") return false;

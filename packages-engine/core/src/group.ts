@@ -1708,6 +1708,11 @@ function isDirectClassAttributeLiteral(code: string, literal: number): boolean {
   return isClassAttributeBefore(code, before);
 }
 
+/** `class="…"` written straight after `=`: a markup attribute value, which may span lines. */
+function isMarkupClassAttributeLiteral(code: string, literal: number): boolean {
+  return isClassAttributeBefore(code, literal - 1);
+}
+
 function isInsideClassHelperCall(state: HostExpressionState): boolean {
   for (let index = state.classParenRoles.length - 1; index >= 0; index--) {
     const role = state.classParenRoles[index];
@@ -1725,7 +1730,7 @@ function isClassAttributeExpressionLiteral(code: string, literal: number, state:
   return (code[before] === "&" && code[before - 1] === "&") || (code[before] === "|" && code[before - 1] === "|");
 }
 
-function hostLiteralGroupLimit(code: string, from: number, quote: HostQuote | undefined, comment: "block" | "line" | undefined, templateText: boolean): number {
+function hostLiteralGroupLimit(code: string, from: number, quote: HostQuote | undefined, quoteSpansLines: boolean, comment: "block" | "line" | undefined, templateText: boolean): number {
   if (comment === "block") {
     const close = code.indexOf("*/", from);
     return close === -1 ? code.length : close;
@@ -1741,7 +1746,7 @@ function hostLiteralGroupLimit(code: string, from: number, quote: HostQuote | un
     for (let index = from; index < code.length; index++) {
       const ch = code[index];
       if (ch === "\\") index = escapedSequenceEnd(code, index) - 1;
-      else if (ch === quote || ch === "\n" || ch === "\r" || ch === "\u2028" || ch === "\u2029") return index;
+      else if (ch === quote || (!quoteSpansLines && (ch === "\n" || ch === "\r" || ch === "\u2028" || ch === "\u2029"))) return index;
     }
     return code.length;
   }
@@ -1770,6 +1775,7 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
   let copiedUntil = 0;
   let i = 0;
   let hostQuote: HostQuote | undefined;
+  let hostQuoteSpansLines = false;
   let hostComment: "block" | "line" | undefined;
   let hostClassLiteral = false;
   let hostLiteralLimit = -1;
@@ -1822,7 +1828,7 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
         continue;
       }
     } else if (hostQuote) {
-      if (ch === "\n" || ch === "\r" || ch === "\u2028" || ch === "\u2029") {
+      if (!hostQuoteSpansLines && (ch === "\n" || ch === "\r" || ch === "\u2028" || ch === "\u2029")) {
         hostQuote = undefined;
         hostClassLiteral = false;
         hostLiteralLimit = -1;
@@ -1970,6 +1976,7 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
       }
     } else if (ch === "'" || ch === '"') {
       hostQuote = ch;
+      hostQuoteSpansLines = isMarkupClassAttributeLiteral(code, i);
       hostClassLiteral = isDirectClassAttributeLiteral(code, i) || isInsideClassHelperCall(hostExpression) || (jsxMode === undefined && jsxClassExpressionRoles.at(-1) === true && isClassAttributeExpressionLiteral(code, i, hostExpression));
       hostLiteralLimit = -1;
       hostLiteralCssBoundary = i + 1;
@@ -2086,10 +2093,10 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
     const template = templates.at(-1);
     let literalLimit = code.length;
     if (hostQuote || hostComment) {
-      if (hostLiteralLimit < i) hostLiteralLimit = hostLiteralGroupLimit(code, i + 1, hostQuote, hostComment, false);
+      if (hostLiteralLimit < i) hostLiteralLimit = hostLiteralGroupLimit(code, i + 1, hostQuote, hostQuoteSpansLines, hostComment, false);
       literalLimit = hostLiteralLimit;
     } else if (template?.inText) {
-      if (template.groupLimit < i) template.groupLimit = hostLiteralGroupLimit(code, i + 1, undefined, undefined, true);
+      if (template.groupLimit < i) template.groupLimit = hostLiteralGroupLimit(code, i + 1, undefined, false, undefined, true);
       literalLimit = template.groupLimit;
     }
     if ((code[i - 1] === "#" || code[i - 1] === "@") && !isEscapedAt(code, i - 1)) {

@@ -416,6 +416,24 @@ describe("transformerCompileClass — enabled by default in presetStandard", () 
   });
 });
 
+describe("transformerCompileClass — markup attribute bodies", () => {
+  it("keeps a quoted space inside a structural condition", async () => {
+    const { out, shortcuts } = await run(`<div class=":css: p:4@_li[title='x y'] m:2"></div>`, undefined, { generator: await makeGen(), tokens: new Set(), id: "a.html" });
+    const name = compiledName(out)!;
+    expect(out).toBe(`<div class="${name}"></div>`);
+    expect(shortcuts.find((s) => s[0] === name)?.[1]).toBe("p:4@_li[title='x y'] m:2");
+  });
+
+  it("leaves Svelte interpolations after the compiled class", async () => {
+    for (const kept of ["{active ? 'd:flex' : 'd:none'}", "{cls}"]) {
+      const { out, shortcuts } = await run(`<div class=":css: p:4 ${kept} m:2"></div>`, undefined, { generator: await makeGen(), tokens: new Set(), id: "/p/a.svelte" });
+      const name = compiledName(out)!;
+      expect(out).toBe(`<div class="${name} ${kept}"></div>`);
+      expect(shortcuts.find((s) => s[0] === name)?.[1]).toBe("p:4 m:2");
+    }
+  });
+});
+
 describe("transformerCompileClass — host string semantics", () => {
   for (const id of ["/src/test.ts", "/src/test.tsx", "/src/test.js", "/src/test.mjs?direct", "/src/test.jsx", "/src/test.astro"]) {
     it(`decodes quoted JS content before generating CSS (${id})`, async () => {

@@ -383,7 +383,11 @@ function bracketRanges(code: string, preserveHostComputedKeys = false): Array<re
     if ((blockComment || quote) && /\s/.test(ch)) {
       rootEnd ??= balancedLiteralEnd(code, stack.at(-1)!, false, structuralCondition ? code.length : i);
       if (rootEnd === undefined) {
+        // The quote may hold a whole class token (a host string array element), so
+        // rescan its text as code instead of dropping its bracket literals.
+        if (quote) i = quoteStart;
         resetBracket();
+        tokenHasSlash = false;
         continue;
       }
     }

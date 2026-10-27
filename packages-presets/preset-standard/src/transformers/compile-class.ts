@@ -1,6 +1,6 @@
 import type { SourceCodeTransformer, StaticShortcut, TeacssGenerator } from "@teacss/core";
 import { escapeRegExp, expandClassGroups, expandVariantGroup, hash, splitClassTokens } from "@teacss/core";
-import { decodeJavaScriptLiteral, encodeJavaScriptLiteral, hasTemplateExpressions, isJavaScriptLiteral } from "./compile-class-literal";
+import { decodeJavaScriptLiteral, encodeJavaScriptLiteral, hasTemplateExpressions, isJavaScriptLiteral, isMarkupAttribute } from "./compile-class-literal";
 
 interface RegisteredCompileClass {
   body: string;
@@ -27,6 +27,39 @@ function sameDefinitions(left: Map<string, string> | undefined, right: Map<strin
   if (left.size !== right.size) return false;
   for (const [name, body] of right) if (left.get(name) !== body) return false;
   return true;
+}
+
+/** Length of the `{…}` at the start of `source`, or all of it when the brace never closes. */
+function svelteExpressionLength(source: string): number {
+  let depth = 0;
+  let quote = "";
+  for (let index = 0; index < source.length; index++) {
+    const char = source[index];
+    if (quote) {
+      if (char === "\\") index++;
+      else if (char === quote) quote = "";
+    } else if (char === '"' || char === "'" || char === "`") quote = char;
+    else if (char === "{") depth++;
+    else if (char === "}" && --depth === 0) return index + 1;
+  }
+  return source.length;
+}
+
+/**
+ * Svelte reads every `{…}` in a markup attribute as an expression: those spans
+ * are cut out whole and only the text around them compiles.
+ */
+function takeSvelteExpressions(body: string): [text: string, expressions: string[]] {
+  let text = "";
+  const expressions: string[] = [];
+  let rest = body;
+  for (let open = rest.indexOf("{"); open >= 0; open = rest.indexOf("{")) {
+    text += `${rest.slice(0, open)} `;
+    const end = open + svelteExpressionLength(rest.slice(open));
+    expressions.push(rest.slice(open, end));
+    rest = rest.slice(end);
+  }
+  return [text + rest, expressions];
 }
 
 function duplicateCompileClass(name: string, body: string, existingBody: string): Error {
@@ -218,8 +251,9 @@ export default function transformerCompileClass(options: CompileClassOptions = {
           const rawBody = match.length === 4 && match.groups ? match[3] : match[2];
           if (match[1] === "`" && hasTemplateExpressions(rawBody)) continue;
           const javascript = rawBody.includes("\\") && isJavaScriptLiteral(s.original, start, id);
-          const literalBody = javascript ? decodeJavaScriptLiteral(rawBody, match[1]) : rawBody;
-          if (literalBody == null) continue;
+          const decodedBody = javascript ? decodeJavaScriptLiteral(rawBody, match[1]) : rawBody;
+          if (decodedBody == null) continue;
+          const [literalBody, expressions] = !javascript && decodedBody.includes("{") && /^[^?#]*\.svelte(?:[?#]|$)/i.test(id) && isMarkupAttribute(s.original, start) ? takeSvelteExpressions(decodedBody) : [decodedBody, []];
           const expandedBody = expandVariantGroup(literalBody.trim());
           const bodyTokens = splitClassTokens(expandClassGroups(expandedBody));
           let body = bodyTokens.join(" ");
@@ -254,6 +288,7 @@ export default function transformerCompileClass(options: CompileClassOptions = {
             if (tokens) tokens.add(className);
           }
 
+          replacements.push(...expressions);
           const replacement = replacements.join(" ");
           s.overwrite(start + 1, start + match[0].length - 1, javascript ? encodeJavaScriptLiteral(replacement, match[1]) : replacement);
         }
