@@ -775,14 +775,6 @@
       "css": "position-visibility:always;"
     },
     {
-      "class": "position-vis:anchor-valid",
-      "css": "position-visibility:anchor-valid;"
-    },
-    {
-      "class": "position-vis:anchor-visible",
-      "css": "position-visibility:anchor-visible;"
-    },
-    {
       "class": "position-vis:anchors-valid",
       "css": "position-visibility:anchors-valid;"
     },
@@ -795,8 +787,8 @@
       "css": "position-visibility:no-overflow;"
     },
     {
-      "class": "position-vis:[anchor-valid_no-overflow]",
-      "css": "position-visibility:anchor-valid no-overflow;"
+      "class": "position-vis:[anchors-valid_no-overflow]",
+      "css": "position-visibility:anchors-valid no-overflow;"
     },
     {
       "class": "position-vis:$visibility",

@@ -1,3 +1,4 @@
+import { mathFunctionNames } from "@teacss/core";
 import { cssLengthUnits } from "./constants";
 import { consumeCssEscape, consumeCssIdentifier, decodeCssIdentifier, isCssIdentifier, isCssNameCharacter, isCssWhitespace } from "./css-identifier";
 import { bracketTypeRe } from "./css-value-patterns";
@@ -244,13 +245,15 @@ function normalizeCalculation(calculation: string): string {
       variables.push(name);
       return variable.replace(name, "--calc");
     })
-    .replace(/(-?\d*\.?\d(?!-\d.+[,)](?![^+\-/*])\D)(?:%|[a-z]+)?|\))([+\-/*])/g, "$1 $2 ")
+    .replace(/(-?\d*\.?\d(?!-\d.+[,)](?![^+\-/*])\D)(?:%|[a-z]+)?|\))(?!(?<=\d[eE])[+-]\d)([+\-/*])/g, "$1 $2 ")
     .replace(/--calc/g, () => variables.shift()!);
 }
 
+const mathFunctionSource = `(?:${[...mathFunctionNames].join("|")})\\(`;
+
 function normalizeMathFunctions(value: string): string {
   const output: string[] = [];
-  const mathFunctionRe = /(?:calc|clamp|max|min)\(/gi;
+  const mathFunctionRe = new RegExp(mathFunctionSource, "gi");
   let copiedUntil = 0;
   let match: RegExpExecArray | null;
 

@@ -4013,8 +4013,8 @@
       "css": "hyphenate-limit-chars:auto;"
     },
     {
-      "class": "hyphenate-limit-chars:0",
-      "css": "hyphenate-limit-chars:0;"
+      "class": "hyphenate-limit-chars:1",
+      "css": "hyphenate-limit-chars:1;"
     },
     {
       "class": "hyphenate-limit-chars:2",

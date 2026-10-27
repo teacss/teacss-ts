@@ -622,16 +622,18 @@ const positionVisibilityExampleGroups: readonly StandardGeneratedExampleGroup[] 
     note: "always uses a real anchor-positioned panel. The conditional anchor-state guards stay explicit references when this compact static card cannot prove their required invalid, scrolled, or occluded state.",
     samples: [
       {
-        key: "position-visibility-anchor-valid-reference",
-        node: <AnchorStructureReference tokens={["position-vis:anchor-valid"]} message="this compact card keeps the emitted class inspectable without fabricating a missing-anchor result." support={<BrowserGatedCssNote property="position-visibility" value="anchor-valid" effect="a live invalid-anchor suppression" />} />,
+        key: "position-visibility-anchors-valid-reference",
+        node: (
+          <AnchorStructureReference tokens={["position-vis:anchors-valid"]} message="this compact card keeps the emitted class inspectable without fabricating a missing-anchor result." support={<BrowserGatedCssNote property="position-visibility" value="anchors-valid" effect="a live invalid-anchor suppression" />} />
+        ),
       },
       {
-        key: "position-visibility-anchor-visible-reference",
+        key: "position-visibility-anchors-visible-reference",
         node: (
           <AnchorStructureReference
-            tokens={["position-vis:anchor-visible"]}
-            message="anchor-visible needs a real scrolling or occlusion context. A visibility:hidden anchor would trigger separate anchor hiding behavior, so this card does not use that shortcut as fake proof."
-            support={<BrowserGatedCssNote property="position-visibility" value="anchor-visible" effect="a guaranteed scroll or occlusion suppression in this static card" />}
+            tokens={["position-vis:anchors-visible"]}
+            message="anchors-visible needs a real scrolling or occlusion context. A visibility:hidden anchor would trigger separate anchor hiding behavior, so this card does not use that shortcut as fake proof."
+            support={<BrowserGatedCssNote property="position-visibility" value="anchors-visible" effect="a guaranteed scroll or occlusion suppression in this static card" />}
           />
         ),
       },
@@ -681,9 +683,9 @@ const positionVisibilityExampleGroups: readonly StandardGeneratedExampleGroup[] 
         key: "position-visibility-combined",
         node: (
           <AnchorStructureReference
-            tokens={["position-vis:[anchor-valid_no-overflow]"]}
+            tokens={["position-vis:[anchors-valid_no-overflow]"]}
             message="the combined value requires both anchor validity and overflow setup; no hand-hidden panel stands in for that environment-dependent behavior."
-            support={<BrowserGatedCssNote property="position-visibility" value="anchor-valid no-overflow" effect="a live two-condition guard" />}
+            support={<BrowserGatedCssNote property="position-visibility" value="anchors-valid no-overflow" effect="a live two-condition guard" />}
           />
         ),
       },
@@ -726,7 +728,7 @@ export function PositionVisibilityDemo() {
       property="position-visibility"
       label="position-vis:"
       note="Position visibility guards anchor-positioned UI when its default anchor cannot be resolved or is invisible, and when the positioned box still overflows its inset-modified containing block after position-try."
-      sourceHint="position-vis:anchor-valid position-vis:anchor-visible position-vis:[anchor-valid_no-overflow] position-vis:inherit position-vis:initial position-vis:revert position-vis:revert-layer position-vis:unset"
+      sourceHint="position-vis:anchors-valid position-vis:anchors-visible position-vis:[anchors-valid_no-overflow] position-vis:inherit position-vis:initial position-vis:revert position-vis:revert-layer position-vis:unset"
       exampleGroups={positionVisibilityExampleGroups}
     />
   );

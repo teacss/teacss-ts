@@ -528,12 +528,12 @@
         "token": "position-vis:always"
       },
       {
-        "key": "token-d492e14f84",
-        "token": "position-vis:anchors-valid"
+        "key": "token-454992ae64",
+        "token": "position-vis:anchors-visible"
       },
       {
-        "key": "token-8840f66b65",
-        "token": "position-vis:[anchor-valid_no-overflow]"
+        "key": "token-b499fae6e8",
+        "token": "position-vis:[anchors-valid_no-overflow]"
       }
     ],
     "position-try": [

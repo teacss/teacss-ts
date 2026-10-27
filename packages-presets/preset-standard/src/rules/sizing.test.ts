@@ -52,6 +52,15 @@ describe("width sizing rules", () => {
   assertRule("w:1/0", "");
   assertRule("w:[-2px]", "");
   assertRule("w:[calc(-2px)]", ".w\\:\\[calc\\(-2px\\)\\]{width:calc(-2px);}");
+  // An exponent's sign is part of the number, not an operator.
+  assertRule("w:[calc(1e-3px*2)]", ".w\\:\\[calc\\(1e-3px\\*2\\)\\]{width:calc(1e-3px * 2);}");
+  assertRule("w:[calc(1e-3px_*_2)]", ".w\\:\\[calc\\(1e-3px_\\*_2\\)\\]{width:calc(1e-3px * 2);}");
+  assertRule("w:[min(1e-2px,1px)]", ".w\\:\\[min\\(1e-2px\\,1px\\)\\]{width:min(1e-2px,1px);}");
+  assertRule("w:[calc(2.5e-1*1rem)]", ".w\\:\\[calc\\(2\\.5e-1\\*1rem\\)\\]{width:calc(2.5e-1 * 1rem);}");
+  // Every CSS Values 4 math function spaces its operators; keywords keep their hyphens.
+  assertRule("w:[round(100%-2px,1px)]", ".w\\:\\[round\\(100\\%-2px\\,1px\\)\\]{width:round(100% - 2px,1px);}");
+  assertRule("w:[round(to-zero,100%-2px,1px)]", ".w\\:\\[round\\(to-zero\\,100\\%-2px\\,1px\\)\\]{width:round(to-zero,100% - 2px,1px);}");
+  assertRule("w:[abs(1px-2px)]", ".w\\:\\[abs\\(1px-2px\\)\\]{width:abs(1px - 2px);}");
   assertRule("w:[NONE]", "");
 
   // Sizing properties are single-value; multi-component lists never match.

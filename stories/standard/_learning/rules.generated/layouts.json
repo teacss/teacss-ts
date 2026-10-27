@@ -32,8 +32,8 @@
   "position-area:y-start": "/* layer: utilities */\n.position-area\\:y-start{position-area:y-start;}",
   "position-area:[bottom_right]": "/* layer: utilities */\n.position-area\\:\\[bottom_right\\]{position-area:bottom right;}",
   "position-vis:always": "/* layer: utilities */\n.position-vis\\:always{position-visibility:always;}",
-  "position-vis:anchors-valid": "/* layer: utilities */\n.position-vis\\:anchors-valid{position-visibility:anchors-valid;}",
-  "position-vis:[anchor-valid_no-overflow]": "/* layer: utilities */\n.position-vis\\:\\[anchor-valid_no-overflow\\]{position-visibility:anchor-valid no-overflow;}",
+  "position-vis:anchors-visible": "/* layer: utilities */\n.position-vis\\:anchors-visible{position-visibility:anchors-visible;}",
+  "position-vis:[anchors-valid_no-overflow]": "/* layer: utilities */\n.position-vis\\:\\[anchors-valid_no-overflow\\]{position-visibility:anchors-valid no-overflow;}",
   "position-try:none": "/* layer: utilities */\n.position-try\\:none{position-try:none;}",
   "position-try:self-x-end": "/* layer: utilities */\n.position-try\\:self-x-end{position-try:self-x-end;}",
   "position-try:[most-width_flip-inline,_--fallback]": "/* layer: utilities */\n.position-try\\:\\[most-width_flip-inline\\,_--fallback\\]{position-try:most-width flip-inline, --fallback;}"

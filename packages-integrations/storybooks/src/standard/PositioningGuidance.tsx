@@ -152,10 +152,10 @@ function positionVisibilityGuidance(value: string) {
   const cascade = cascadeGuidance("position-visibility", value);
   if (cascade) return cascade;
   if (value === "always") return "Keeps the anchor-positioned element represented regardless of anchor validity, visibility, or overflow checks.";
-  if (value === "anchor-valid") return "Hides the positioned element when it references a default anchor box that cannot be resolved.";
-  if (value === "anchor-visible") return "Hides the positioned element when its default anchor box is invisible or clipped by intervening boxes.";
+  if (value === "anchors-valid") return "Hides the positioned element when it references a default anchor box that cannot be resolved.";
+  if (value === "anchors-visible") return "Hides the positioned element when its default anchor box is invisible or clipped by intervening boxes.";
   if (value === "no-overflow") return "Hides the positioned element when it still overflows its inset-modified containing block after position-try fallbacks.";
-  if (value === "[anchor-valid_no-overflow]") return "Combines anchor validity and overflow checks; underscores become spaces in the emitted CSS.";
+  if (value === "[anchors-valid_no-overflow]") return "Combines anchor validity and overflow checks; underscores become spaces in the emitted CSS.";
   if (value.startsWith("$")) return "Reads the conditional visibility checks from a CSS variable.";
   return `Sets position-visibility to ${value}.`;
 }

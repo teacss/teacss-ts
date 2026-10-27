@@ -62,7 +62,7 @@ function resolveHyphenateLimitChars(value: string): string | undefined {
   if (indirect != null) return indirect;
   const candidate = h.bracket(value) ?? value;
   const components = splitTopLevelWhitespace(candidate);
-  return components.length >= 1 && components.length <= 3 && components.every((component) => component === "auto" || /^\d+$/.test(component)) ? candidate : undefined;
+  return components.length >= 1 && components.length <= 3 && components.every((component) => component === "auto" || /^\d*[1-9]\d*$/.test(component)) ? candidate : undefined;
 }
 
 function resolveNonNegativeInteger(value: string, keyword?: string): string | undefined {
@@ -235,9 +235,9 @@ export const typography: Rule<Theme>[] = [
   makeGlobalValueRule(/^hyphens:(.+)$/, "hyphens", "hyphens:[]"),
   // hyphenate-character: `hyphenate-character:` — W3C `auto | <string>`. `auto` direct; otherwise `[…]`/`$var`/globals. Custom strings use quoted brackets such as `["‐"]` or a `$var`.
   [/^hyphenate-character:(.+)$/, ([, s]) => ({ "hyphenate-character": s === "auto" ? "auto" : h.bracket.cssvar.global(s) }), { autocomplete: ["hyphenate-character:auto"] }],
-  // hyphenate limit properties: zone takes a length-percentage; chars/lines use non-negative integer grammar.
+  // hyphenate limit properties: zone takes a length-percentage; chars takes positive integers, lines non-negative ones.
   [/^hyphenate-limit-zone:(.+)$/, ([, s]) => ({ "hyphenate-limit-zone": h.bracket.cssvar.global.px(s) }), { autocomplete: "hyphenate-limit-zone:<num>" }],
-  [/^hyphenate-limit-chars:(.+)$/, ([, s]) => ({ "hyphenate-limit-chars": resolveHyphenateLimitChars(s) }), { autocomplete: ["hyphenate-limit-chars:auto", "hyphenate-limit-chars:<num>", "hyphenate-limit-chars:[]"] }],
+  [/^hyphenate-limit-chars:(.+)$/, ([, s]) => ({ "hyphenate-limit-chars": resolveHyphenateLimitChars(s) }), { autocomplete: ["hyphenate-limit-chars:auto", "hyphenate-limit-chars:<integer>", "hyphenate-limit-chars:[]"] }],
   [/^hyphenate-limit-lines:(.+)$/, ([, s]) => ({ "hyphenate-limit-lines": resolveNonNegativeInteger(s, "no-limit") }), { autocomplete: ["hyphenate-limit-lines:no-limit", "hyphenate-limit-lines:<num>"] }],
   makeGlobalValueRule(/^hyphenate-limit-last:(.+)$/, "hyphenate-limit-last", ["hyphenate-limit-last:(none|always|column|page|spread)"]),
   // tab-size: `tab-size:`. W3C `<number> | <length>` + globals; bare number → unitless integer, length passthrough; `[…]`/`$var`/globals.

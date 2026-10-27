@@ -62,5 +62,5 @@ export const layouts: Rule<Theme>[] = [
   [/^anchor-scope:(.+)$/, ([, v]) => ({ "anchor-scope": h.bracket.cssvar.none.global(v) ?? dashedIdent(v) }), { autocomplete: ["anchor-scope:none", "anchor-scope:all", "anchor-scope:[]"] }],
   [/^position-area:(.+)$/, ([, v]) => ({ "position-area": h.bracket.cssvar.none.global(v) }), { autocomplete: ["position-area:top", "position-area:none", "position-area:[]"] }],
   [/^position-try:(.+)$/, ([, v]) => ({ "position-try": positionTryValue(v) }), { autocomplete: ["position-try:flip-block", "position-try:[most-height_flip-block]", "position-try:[]"] }],
-  [/^position-vis:(.+)$/, ([, v]) => ({ "position-visibility": positionVisibilityValue(v) }), { autocomplete: ["position-vis:always", "position-vis:anchor-visible", "position-vis:anchors-visible", "position-vis:[anchor-valid_no-overflow]", "position-vis:[]"] }],
+  [/^position-vis:(.+)$/, ([, v]) => ({ "position-visibility": positionVisibilityValue(v) }), { autocomplete: ["position-vis:always", "position-vis:anchors-visible", "position-vis:[anchors-valid_no-overflow]", "position-vis:[]"] }],
 ];
