@@ -15,6 +15,7 @@ export const TEST_GATE_COMMANDS = [
   { name: "gen-vocab --check", command: ["bun", "run", "scripts/gen-vocab.mjs", "--check"] },
   { name: "gen-syntax --check", command: ["bun", "run", "scripts/gen-syntax.mjs", "--check"] },
   { name: "check-demo-classes", command: ["bun", "run", "scripts/check-demo-classes.mjs"] },
+  { name: "check-rust-parity", command: ["bun", "run", "scripts/check-rust-parity.mjs"] },
   { name: "bun test", command: ["bun", "test", "--parallel", "--only-failures"], stream: true, forwardArguments: true },
 ];
 

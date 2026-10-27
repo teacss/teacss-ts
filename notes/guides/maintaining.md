@@ -113,6 +113,36 @@ Run `docs:build` and `verify` sequentially: the focused documentation build
 recreates package output and cannot share its build directories with release
 packaging checks. Rebuild all packages via `verify` after a documentation build.
 
+### Parity with the Rust engine
+
+[teacss-rs](https://github.com/teacss/teacss-rs) is the primary implementation;
+this repository must emit the same CSS. `check:rust-parity` compares both
+generators on about 38,000 tokens: the vocabulary tables, autocomplete
+enumeration, the literal tokens of the preset rule tests and every bundled icon,
+with Standard, Icons and Official loaded. For each token it compares the layer,
+sort, merge flag, parent at-rule, selector and declarations. It then compares the
+assembled sheet layer by layer, so a selector merge or rule order that differs
+shows up too. It needs a teacss-rs checkout with a built napi binding
+(`npm run build` in its `packages/engine`):
+
+```sh
+TEACSS_RS=/path/to/teacss-rs bun run check:rust-parity
+```
+
+Without `TEACSS_RS` the check reports skipped and passes, which is how it runs
+inside `bun run verify` on most machines. Set the variable to make `verify`
+run it as well.
+
+Reviewed differences are recorded in `scripts/rust-parity-baseline.json`, each
+with a reason category. The check fails on any difference the baseline does not
+cover, including a recorded token whose output changed, and on any entry still
+marked `TODO`. When a difference is fixed, the check lists the baseline entries
+that no longer differ. Because teacss-rs is primary, fix a difference on the TS
+side when you can, or confirm it is intended in teacss-rs. Otherwise record it:
+run `bun run check:rust-parity --update-baseline`, which keeps the existing
+reasons and marks new entries `TODO`, replace each `TODO` with a category, and
+review the baseline diff with the change.
+
 ### History-informed change checks
 
 For resumed requests and migrations, compare current implementation with the
