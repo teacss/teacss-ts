@@ -850,3 +850,44 @@ it("reads // as a line comment in Sass, Less and Stylus stylesheets", async () =
     expect(code.toString()).toEqual(".a {\n  // note; more\n  padding:calc(var(--spacing) * 4); // tail; x\n  background: url(//cdn/a.png);\n}");
   }
 });
+
+it("applies inside an at-rule nested in a style rule to the enclosing rule", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const margin = "margin:calc(var(--spacing) * 2);";
+  for (const [source, expected] of [
+    [".a{ color:red; @media (min-width:1px) { @apply m:2; } }", `.a{ color:red; @media (min-width:1px) { ${margin} } }`],
+    [".a{ @supports (x:y) { @apply m:2@hover; } }", `.a{ @supports (x:y) {  &:hover{${margin}}} }`],
+  ]) {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, "test.css");
+    expect(code.toString()).toEqual(expected);
+  }
+});
+
+it("applies inside @scope to the scoping root", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const padding = "padding:calc(var(--spacing) * 4);";
+  const margin = "margin:calc(var(--spacing) * 2);";
+  for (const [source, expected] of [
+    ["@scope (.card) { @apply p:4 m:2@hover; color: red; }", `@scope (.card) { ${padding} color: red; :scope:hover{${margin}}}`],
+    ["@scope (.card) { @media (x) { @apply m:2@hover; } }", `@scope (.card) { @media (x) {  :scope:hover{${margin}}} }`],
+    [".a{ @scope (.b) { @apply m:2; } }", `.a{ @scope (.b) { ${margin} } }`],
+    ["@scope (.card) { --at-apply: m:2; }", `@scope (.card) { ${margin} }`],
+  ]) {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, "test.css");
+    expect(code.toString()).toEqual(expected);
+  }
+});
+
+it("throws on @apply outside a style rule or @scope", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  for (const [source, body] of [
+    ["@apply p:4;", "p:4"],
+    ["@layer x { @apply p:4 }", "p:4"],
+    ["@media (x) { --at-apply: m:2; }", "m:2"],
+  ]) {
+    const code = new MagicString(source);
+    await expect(transformDirectives(code, generator, {}, "test.css")).rejects.toThrow(`[@teacss] @apply: "${body}" is outside a style rule or @scope in test.css`);
+  }
+});

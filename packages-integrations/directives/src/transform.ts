@@ -1,9 +1,9 @@
 import type { MagicStringLike, StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { toArray } from "@teacss/core";
 import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
-import type { Rule } from "css-tree";
+import type { CssNode, DeclarationList, Rule, WalkContext } from "css-tree";
 import { parse, walk } from "css-tree";
-import { handleApply } from "./apply";
+import { applyDirectiveBody, applyNoHostError, handleApply } from "./apply";
 import { generateApplyPreflights } from "./apply-preflights";
 import { handleFunction } from "./functions";
 import { handleScreen } from "./screen";
@@ -64,7 +64,7 @@ function parseSource(css: string, filename?: string): string {
   return copied ? output + css.slice(copied) : css;
 }
 
-async function transformStylesheet(code: MagicStringLike, source: string, generator: TeacssGenerator, options: TransformerDirectivesOptions, applyUtilities: Map<number, StringifiedUtil[]>, filename?: string, originalCode?: string, offset?: number) {
+async function transformStylesheet(code: MagicStringLike, source: string, generator: TeacssGenerator, options: TransformerDirectivesOptions, applyUtilities: Map<number, StringifiedUtil[]>, filename?: string, originalCode?: string, offset?: number, host?: string) {
   const applyVariable = toArray((options.applyVariable ?? ["--at-apply"]) || []);
 
   const containsApplySyntax = (code: string) => code.includes("@apply") || applyVariable.some((s) => code.includes(s));
@@ -107,7 +107,8 @@ async function transformStylesheet(code: MagicStringLike, source: string, genera
     applyUtilities,
   };
 
-  const transformRaw = (value: string, nestedOffset: number) => transformStylesheet(code, source, generator, options, applyUtilities, filename, value, nestedOffset);
+  // A raw re-entry is read from inside a style rule.
+  const transformRaw = (value: string, nestedOffset: number) => transformStylesheet(code, source, generator, options, applyUtilities, filename, value, nestedOffset, "&");
 
   const transformRawChildren = async (rule: Rule) => {
     for (const child of rule.block.children) {
@@ -115,19 +116,48 @@ async function transformStylesheet(code: MagicStringLike, source: string, genera
     }
   };
 
-  walk(ast, function (node) {
-    if (hasScreen && node.type === "Atrule" && node.name === "screen") handleScreen(ctx, node);
-    else if (hasFn && node.type === "Function" && (node.name === "theme" || node.name === "icon")) {
-      stack.push(handleFunction(ctx, node));
-      return this.skip;
-    } else if (hasApply && node.type === "Rule" && containsApplySyntax(source.slice(node.loc!.start.offset, node.loc!.end.offset))) {
-      applyRules.add(node);
-      stack.push(handleApply(ctx, node, transformRaw));
-    } else if (node.type === "Raw" && this.rule && !applyRules.has(this.rule) && !scheduledRawRules.has(this.rule)) {
-      scheduledRawRules.add(this.rule);
-      stack.push(transformRawChildren(this.rule));
-    }
+  // What an `@apply` resolves against at each depth: `&` in a style rule and
+  // the at-rules nested in it, `:scope` in `@scope` (CSS Cascade 6 §2.5).
+  const hosts: (string | undefined)[] = [host];
+  let noHost: Error | undefined;
+
+  walk(ast, {
+    enter(this: WalkContext, node: CssNode) {
+      if (node.type === "Rule") hosts.push("&");
+      else if (node.type === "Atrule") {
+        if (hasApply && node.name === "apply" && hosts.at(-1) === undefined) {
+          noHost = applyNoHostError(applyDirectiveBody(source, node.loc!.start.offset), filename);
+          return walk.break;
+        }
+        hosts.push(node.name === "scope" ? ":scope" : hosts.at(-1));
+      }
+
+      if (hasScreen && node.type === "Atrule" && node.name === "screen") handleScreen(ctx, node);
+      if (hasFn && node.type === "Function" && (node.name === "theme" || node.name === "icon")) {
+        stack.push(handleFunction(ctx, node));
+        return this.skip;
+      } else if (hasApply && node.type === "Rule" && containsApplySyntax(source.slice(node.loc!.start.offset, node.loc!.end.offset))) {
+        applyRules.add(node);
+        stack.push(handleApply(ctx, { rule: node }, transformRaw));
+      } else if (hasApply && node.type === "Atrule" && node.name !== "apply" && node.block && containsApplySyntax(source.slice(node.block.loc!.start.offset, node.block.loc!.end.offset))) {
+        const blockHost = hosts.at(-1);
+        if (blockHost !== undefined) stack.push(handleApply(ctx, { block: node.block, host: blockHost }, transformRaw));
+      } else if (hasApply && node.type === "Raw" && hosts.at(-1) === undefined && applyVariable.some((variable) => node.value.includes(variable))) {
+        const variable = (parse(node.value, { context: "declarationList", parseCustomProperty: true, positions: true, offset: node.loc!.start.offset }) as DeclarationList).children.toArray().find((child) => child.type === "Declaration" && applyVariable.includes(child.property));
+        if (variable?.type === "Declaration") {
+          noHost = applyNoHostError(source.slice(variable.value.loc!.start.offset, variable.value.loc!.end.offset).trim(), filename);
+          return walk.break;
+        }
+      } else if (node.type === "Raw" && this.rule && !applyRules.has(this.rule) && !scheduledRawRules.has(this.rule)) {
+        scheduledRawRules.add(this.rule);
+        stack.push(transformRawChildren(this.rule));
+      }
+    },
+    leave(node: CssNode) {
+      if (node.type === "Rule" || node.type === "Atrule") hosts.pop();
+    },
   });
 
   await Promise.all(stack);
+  if (noHost) throw noHost;
 }

@@ -1,24 +1,60 @@
 import { expandClassGroups, expandVariantGroup, splitClassTokens } from "@teacss/core";
 import { transformThemeFn } from "@teacss/rule-helpers";
-import type { CssNode, Rule, SelectorList } from "css-tree";
-import { generate } from "css-tree";
+import type { Block, CssNode, DeclarationList, Rule, SelectorList } from "css-tree";
+import { generate, parse } from "css-tree";
 import { type ApplyHost, formatMissingApplyTokens, missingApplyTokens, prepareApplyUtilities, renderStandaloneApplyUtility, resolveApplyTokens } from "./apply-core";
 import type { TransformerDirectivesContext } from "./types";
 
 type TransformRawDirective = (value: string, offset: number) => Promise<void>;
 
-export async function handleApply(ctx: TransformerDirectivesContext, node: Rule, transformRaw: TransformRawDirective) {
+/**
+ * The block an `@apply` is written in: a style rule's, or that of an at-rule
+ * with a host, the enclosing rule (`&`) for one nested in a style rule and the
+ * scoping root (`:scope`) in `@scope`.
+ */
+export type ApplyTarget = { readonly rule: Rule } | { readonly block: Block; readonly host: string };
+
+/** The text after `@apply` up to its end, for an `@apply` at `start`. */
+export function applyDirectiveBody(source: string, start: number, limit = source.length): string {
+  const bodyStart = start + "@apply".length;
+  return source.slice(bodyStart, applyDirectiveEnd(source, bodyStart, limit)).trim();
+}
+
+export function applyNoHostError(body: string, filename?: string): Error {
+  return new Error(`[@teacss] @apply: "${body}" is outside a style rule or @scope${filename ? ` in ${filename}` : ""}`);
+}
+
+function blockEnd(source: string, block: Block): number {
+  const end = block.loc!.end.offset;
+  return source[end - 1] === "}" ? end - 1 : end;
+}
+
+/** A nested at-rule's block as declarations: css-tree reads it as rules, with declarations left raw. */
+function blockChildren({ source }: TransformerDirectivesContext, target: ApplyTarget): Iterable<CssNode> {
+  if ("rule" in target) return target.rule.block.children;
+  const start = target.block.loc!.start.offset + 1;
+  const declarations = parse(source.slice(start, blockEnd(source, target.block)), { context: "declarationList", parseCustomProperty: true, parseAtrulePrelude: false, positions: true, offset: start }) as DeclarationList;
+  return declarations.children;
+}
+
+/**
+ * Every directive in the block. A style rule is removed when nothing of it is
+ * left and its standalone CSS placed after it; a nested at-rule keeps its
+ * standalone CSS inside its block.
+ */
+export async function handleApply(ctx: TransformerDirectivesContext, target: ApplyTarget, transformRaw: TransformRawDirective) {
   const consumedRanges: [start: number, end: number][] = [];
   const standaloneCss: string[] = [];
   let hasInlineUtility = false;
   let consumedUntil = 0;
 
-  for (const childNode of node.block.children) {
+  for (const childNode of blockChildren(ctx, target)) {
     // css-tree ends a bare `@apply` at a group's `}`; what follows up to its `;` was consumed with it.
     if (childNode.loc!.start.offset < consumedUntil) continue;
-    if (childNode.type === "Raw") await transformRaw(childNode.value, childNode.loc!.start.offset);
-    else {
-      const result = await parseApply(ctx, node, childNode);
+    if (childNode.type === "Raw") {
+      if ("rule" in target) await transformRaw(childNode.value, childNode.loc!.start.offset);
+    } else {
+      const result = await parseApply(ctx, target, childNode);
       if (!result) continue;
       consumedRanges.push(result.consumedRange);
       consumedUntil = result.consumedRange[1];
@@ -28,6 +64,13 @@ export async function handleApply(ctx: TransformerDirectivesContext, node: Rule,
   }
 
   const { source } = ctx;
+  if (!("rule" in target)) {
+    const end = blockEnd(source, target.block);
+    for (const css of standaloneCss) ctx.code.appendLeft(end, css);
+    return;
+  }
+
+  const node = target.rule;
   let cursor = node.block.loc!.start.offset + 1;
   let hasPreservedContent = false;
   for (const [start, end] of consumedRanges) {
@@ -49,19 +92,28 @@ export async function handleApply(ctx: TransformerDirectivesContext, node: Rule,
   }
 }
 
+function applyHost(code: TransformerDirectivesContext["code"], target: ApplyTarget): ApplyHost {
+  if (!("rule" in target)) return { prelude: parse(target.host, { context: "selectorList" }) as SelectorList, selector: target.host, replacementSelector: target.host };
+  const prelude = target.rule.prelude as SelectorList;
+  return {
+    prelude,
+    selector: generate(prelude),
+    replacementSelector: code.slice(prelude.loc!.start.offset, prelude.loc!.end.offset),
+  };
+}
+
 interface ParsedApply {
   consumedRange: [start: number, end: number];
   hasInlineUtility: boolean;
   standaloneCss: string[];
 }
 
-async function parseApply({ code, source, generator, applyVariable, options, filename, applyUtilities }: TransformerDirectivesContext, node: Rule, childNode: CssNode): Promise<ParsedApply | undefined> {
-
+async function parseApply({ code, source, generator, applyVariable, options, filename, applyUtilities }: TransformerDirectivesContext, target: ApplyTarget, childNode: CssNode): Promise<ParsedApply | undefined> {
   let body: string | undefined;
   let directiveEnd = childNode.loc!.end.offset;
   if (childNode.type === "Atrule" && childNode.name === "apply") {
     const bodyStart = childNode.loc!.start.offset + "@apply".length;
-    directiveEnd = applyDirectiveEnd(source, bodyStart, node.block.loc!.end.offset - 1);
+    directiveEnd = applyDirectiveEnd(source, bodyStart, blockEnd(source, "rule" in target ? target.rule.block : target.block));
     body = removeQuotes(source.slice(bodyStart, directiveEnd).trim());
   } else if (childNode!.type === "Declaration" && applyVariable.includes(childNode.property) && (childNode.value.type === "Value" || childNode.value.type === "Raw")) {
     // Get raw value of the declaration
@@ -107,22 +159,15 @@ async function parseApply({ code, source, generator, applyVariable, options, fil
     return { consumedRange, hasInlineUtility: false, standaloneCss: [] };
   }
 
-  let applyHost: ApplyHost | undefined;
+  let host: ApplyHost | undefined;
   let hasInlineUtility = false;
   const standaloneCss: string[] = [];
   for (const utility of utils) {
     if (utility.kind === "top-level") {
       standaloneCss.push(utility.body);
     } else if (utility.kind === "standalone") {
-      if (!applyHost) {
-        const prelude = node.prelude as SelectorList;
-        applyHost = {
-          prelude,
-          selector: generate(prelude),
-          replacementSelector: code.slice(node.prelude.loc!.start.offset, node.prelude.loc!.end.offset),
-        };
-      }
-      const css = renderStandaloneApplyUtility(applyHost, utility, filename);
+      host ??= applyHost(code, target);
+      const css = renderStandaloneApplyUtility(host, utility, filename);
       standaloneCss.push(css);
     } else {
       hasInlineUtility = true;
