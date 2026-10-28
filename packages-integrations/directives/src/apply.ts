@@ -11,13 +11,17 @@ export async function handleApply(ctx: TransformerDirectivesContext, node: Rule,
   const consumedRanges: [start: number, end: number][] = [];
   const standaloneCss: string[] = [];
   let hasInlineUtility = false;
+  let consumedUntil = 0;
 
   for (const childNode of node.block.children) {
+    // css-tree ends a bare `@apply` at a group's `}`; what follows up to its `;` was consumed with it.
+    if (childNode.loc!.start.offset < consumedUntil) continue;
     if (childNode.type === "Raw") await transformRaw(childNode.value, childNode.loc!.start.offset);
     else {
       const result = await parseApply(ctx, node, childNode);
       if (!result) continue;
       consumedRanges.push(result.consumedRange);
+      consumedUntil = result.consumedRange[1];
       standaloneCss.push(...result.standaloneCss);
       hasInlineUtility ||= result.hasInlineUtility;
     }
@@ -55,15 +59,11 @@ async function parseApply({ code, generator, applyVariable, options, filename, a
   const original = code.original;
 
   let body: string | undefined;
-  // Where the directive ends. A `{…}` group is read as the at-rule's own block,
-  // so the trailing `@cond` lands past `loc` as a separate node and the range
-  // this directive consumes has to be measured from the source.
   let directiveEnd = childNode.loc!.end.offset;
-  if (childNode.type === "Atrule" && childNode.name === "apply" && childNode.prelude && childNode.prelude.type === "Raw") {
-    body = removeQuotes(childNode.prelude.value.trim());
-  } else if (childNode.type === "Atrule" && childNode.name === "apply" && !childNode.prelude && childNode.block) {
-    directiveEnd = trailingConditionEnd(original, directiveEnd);
-    body = original.slice(childNode.loc!.start.offset + "@apply".length, directiveEnd).trim();
+  if (childNode.type === "Atrule" && childNode.name === "apply") {
+    const bodyStart = childNode.loc!.start.offset + "@apply".length;
+    directiveEnd = applyDirectiveEnd(original, bodyStart, node.block.loc!.end.offset - 1);
+    body = removeQuotes(original.slice(bodyStart, directiveEnd).trim());
   } else if (childNode!.type === "Declaration" && applyVariable.includes(childNode.property) && (childNode.value.type === "Value" || childNode.value.type === "Raw")) {
     // Get raw value of the declaration
     // as csstree would try to parse the content with operators, but we don't need them.
@@ -135,21 +135,31 @@ async function parseApply({ code, generator, applyVariable, options, filename, a
   return { consumedRange, hasInlineUtility, standaloneCss };
 }
 
-/** Walk the `@cond` run that follows a group's closing `}`. */
-function trailingConditionEnd(code: string, from: number): number {
-  let end = from;
-  while (code[end] === "@") {
-    let depth = 0;
-    end++;
-    while (end < code.length) {
-      const character = code[end];
-      if (character === "[" || character === "(") depth++;
-      else if (character === "]" || character === ")") depth--;
-      else if (depth === 0 && (/\s/.test(character) || character === ";" || character === "{" || character === "}")) break;
-      end++;
-    }
+/**
+ * Where a bare `@apply` ends: before its `;` or the block's closing `}`, outside
+ * strings, comments and brackets, and before trailing whitespace. css-tree reads
+ * a `{…}` group as the at-rule's block, so tokens and conditions around it are
+ * measured from the source.
+ */
+function applyDirectiveEnd(code: string, from: number, limit: number): number {
+  let depth = 0;
+  let quote: string | undefined;
+  let index = from;
+  for (; index < limit; index++) {
+    const character = code[index];
+    if (quote) {
+      if (character === "\\") index++;
+      else if (character === quote) quote = undefined;
+    } else if (character === "/" && code[index + 1] === "*") {
+      const close = code.indexOf("*/", index + 2);
+      index = close === -1 || close >= limit ? limit : close + 1;
+    } else if (character === "\\") index++;
+    else if (character === '"' || character === "'") quote = character;
+    else if (character === "(" || character === "[" || character === "{") depth++;
+    else if (character === ")" || character === "]" || (character === "}" && depth > 0)) depth--;
+    else if (depth <= 0 && (character === ";" || character === "}")) break;
   }
-  return end;
+  return from + code.slice(from, Math.min(index, limit)).trimEnd().length;
 }
 
 function removeQuotes(value: string) {

@@ -810,3 +810,18 @@ it("rewrites an @screen head followed by any whitespace", async () => {
     expect(code.toString()).toEqual(".a{@media (min-width: 1024px){color:red}}");
   }
 });
+
+it("reads a bare @apply to its end, mixing tokens with conditioned groups", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const padding = "padding:calc(var(--spacing) * 4);";
+  const margin = "margin:calc(var(--spacing) * 2);";
+  for (const [source, expected] of [
+    [".btn{ @apply p:4 {m:2}@hover; }", `.btn{ ${padding} }.btn:hover{${margin}}`],
+    [".btn{ @apply {m:2}@hover p:4; color: red }", `.btn{ ${padding} color: red }.btn:hover{${margin}}`],
+    [".btn{ color: red; @apply {p:4;m:2}@hover }", `.btn{ color: red;  }.btn:hover{${padding}${margin}}`],
+    [".a{ @apply {p:4} m:2@hover; }", `.a{ ${padding} }.a:hover{${margin}}`],  ]) {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, "test.css");
+    expect(code.toString()).toEqual(expected);
+  }
+});
