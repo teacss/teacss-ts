@@ -16,6 +16,11 @@ describe("filter explicit values + globals", () => {
   assertRule("backdrop-filter:inherit", ".backdrop-filter\\:inherit{backdrop-filter:inherit;}");
 });
 
+describe("filter functions take a value; there is no empty form", () => {
+  assertRule(["blur:", "brightness:", "contrast:", "grayscale:", "hue-rotate:", "invert:", "filter-opacity:", "saturate:", "sepia:", "drop-shadow:"], "");
+  assertRule(["backdrop-blur:", "backdrop-brightness:", "backdrop-contrast:", "backdrop-grayscale:", "backdrop-hue-rotate:", "backdrop-invert:", "backdrop-opacity:", "backdrop-saturate:", "backdrop-sepia:"], "");
+});
+
 describe("filter sub-filters (colon syntax)", () => {
   assertRule("blur:2x", `.blur\\:2x{--T-blur:blur(var(--blur-2x));filter:${F};}`);
   assertRule("blur:[2px]", `.blur\\:\\[2px\\]{--T-blur:blur(2px);filter:${F};}`);
