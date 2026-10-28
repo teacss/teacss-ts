@@ -1,7 +1,7 @@
 import type { StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { compareParentAtRules, DEFAULT_LAYERS, LAYER_UTILITIES, notNull } from "@teacss/core";
-import type { CssNode, DeclarationList, List, ListItem, Rule, Selector, SelectorList, WalkContext } from "css-tree";
-import { clone, generate, ident, parse, walk } from "css-tree";
+import type { CssNode, DeclarationList, ListItem, Rule, Selector, SelectorList, WalkContext } from "css-tree";
+import { clone, generate, ident, List, parse, walk } from "css-tree";
 import { globalizeModuleContext, isRootContextGuard } from "./css-modules";
 
 type Writeable<T> = { -readonly [P in keyof T]: T[P] };
@@ -262,17 +262,41 @@ function renderScopedSelector(hostPrelude: SelectorList, selector: string): { se
   expandedPrelude.children.clear();
 
   hostPrelude.children.forEach((hostSelector) => {
+    // The host's pseudo-element ends the selector, after the conditions, as in the token form.
+    const hostNodes = (hostSelector as Selector).children.toArray();
+    const elementStart = pseudoElementStart(hostNodes);
+    const element = hostNodes.slice(elementStart);
     templatePrelude.children.forEach((templateSelector) => {
       const expandedSelector = clone(templateSelector) as Selector;
       walk(expandedSelector, {
         enter(this: WalkContext, node: CssNode, item: ListItem<CssNode>, list: List<CssNode>) {
           if (isRootContextGuard(node)) return this.skip;
-          if (node.type === "ClassSelector" && ident.decode(node.name) === "-") list.replace(item, (clone(hostSelector) as Selector).children);
+          if (node.type === "ClassSelector" && ident.decode(node.name) === "-") list.replace(item, new List<CssNode>().fromArray(hostNodes.slice(0, elementStart).map((hostNode) => clone(hostNode))));
         },
       });
+      if (element.length) {
+        const nodes = expandedSelector.children.toArray();
+        const at = pseudoElementStart(nodes);
+        expandedSelector.children = new List<CssNode>().fromArray([...nodes.slice(0, at), ...element.map((node) => clone(node)), ...nodes.slice(at)]);
+      }
       expandedPrelude.children.appendData(expandedSelector);
     });
   });
 
   return { selector: generate(expandedPrelude), hasHost };
+}
+
+const LEGACY_PSEUDO_ELEMENTS = new Set(["before", "after", "first-line", "first-letter"]);
+
+/** A pseudo-element, in `::` or the legacy single-colon spelling. */
+function isPseudoElement(node: CssNode): boolean {
+  return node.type === "PseudoElementSelector" || (node.type === "PseudoClassSelector" && node.children === null && LEGACY_PSEUDO_ELEMENTS.has(ident.decode(node.name).toLowerCase()));
+}
+
+/** Where the pseudo-element that ends the last compound starts; the length when there is none. */
+function pseudoElementStart(nodes: readonly CssNode[]): number {
+  let compound = nodes.length;
+  while (compound > 0 && nodes[compound - 1].type !== "Combinator") compound--;
+  const offset = nodes.slice(compound).findIndex(isPseudoElement);
+  return offset === -1 ? nodes.length : compound + offset;
 }

@@ -158,3 +158,14 @@ test("root aliases resembling the apply placeholder remain literal selectors", (
   expect(renderStandaloneApplyUtility(host, utility, "panel.css")).toEqual(`.panel${guard}{color:red;}`);
   expect(renderStandaloneApplyUtility(host, utility, "panel.module.css")).toEqual(`.panel:global(${guard}){color:red}`);
 });
+
+test("renderStandaloneApplyUtility keeps the host's pseudo-element after the conditions", () => {
+  const rendered = (host: string, selector: string) => renderStandaloneApplyUtility({ prelude: parse(host, { context: "selectorList" }) as SelectorList, selector: host, replacementSelector: host }, { kind: "standalone", selector, body: "color:red;", parent: undefined, noMerge: false });
+  expect(rendered(".a::placeholder", ".\\-:focus")).toEqual(".a:focus::placeholder{color:red;}");
+  expect(rendered(".a::before", ".\\-:is(.dark *)")).toEqual(".a:is(.dark *)::before{color:red;}");
+  expect(rendered(".a:before", ".\\-:hover")).toEqual(".a:hover:before{color:red;}");
+  expect(rendered(".a::before, .b", ".\\-:hover")).toEqual(".a:hover::before,.b:hover{color:red;}");
+  expect(rendered(".a::part(x):hover", ".\\- > li")).toEqual(".a>li::part(x):hover{color:red;}");
+  expect(rendered(".a::before", ".\\-::marker")).toEqual(".a::before::marker{color:red;}");
+  expect(rendered(".a\\:\\:before", ".\\-:hover")).toEqual(".a\\:\\:before:hover{color:red;}");
+});

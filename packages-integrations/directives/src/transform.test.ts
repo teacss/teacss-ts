@@ -891,3 +891,16 @@ it("throws on @apply outside a style rule or @scope", async () => {
     await expect(transformDirectives(code, generator, {}, "test.css")).rejects.toThrow(`[@teacss] @apply: "${body}" is outside a style rule or @scope in test.css`);
   }
 });
+
+it("applies conditions before the host's pseudo-element, as the token form does", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const run = async (source: string) => {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, "test.css");
+    return code.toString();
+  };
+  expect(await run(".a::placeholder{@apply text-color:red-500@focus;}")).toEqual(".a:focus::placeholder{color:var(--color-red-500);}");
+  const host = await run(".a::before{@apply text-color:red-500@dark;}");
+  expect(host).toEqual(await run(".a{@apply text-color:red-500@::before@dark;}"));
+  expect(host.endsWith(")::before{color:var(--color-red-500);}")).toEqual(true);
+});
