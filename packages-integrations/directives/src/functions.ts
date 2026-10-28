@@ -2,7 +2,11 @@ import type { FunctionNode } from "css-tree";
 import { resolveCssFunction } from "./function-core";
 import type { TransformerDirectivesContext } from "./types";
 
-export async function handleFunction({ code, generator, options }: TransformerDirectivesContext, node: FunctionNode) {
-  const value = await resolveCssFunction(generator, node, (start, end) => code.slice(start, end), options.throwOnMissing ?? true);
-  if (value !== undefined) code.overwrite(node.loc!.start.offset, node.loc!.end.offset, value);
+/** `property` names the declaration the call is in; `literalColors` is set in descriptor blocks. */
+export async function handleFunction({ code, generator, options, applyUtilities }: TransformerDirectivesContext, node: FunctionNode, property: string | undefined, literalColors: boolean) {
+  const value = await resolveCssFunction(generator, node, (start, end) => code.slice(start, end), options.throwOnMissing ?? true, literalColors);
+  if (value === undefined) return;
+  code.overwrite(node.loc!.start.offset, node.loc!.end.offset, value);
+  // The variables a resolved value reads get their preflight definitions, as an applied utility's would.
+  if (property !== undefined && value.includes("var(")) applyUtilities?.set(node.loc!.start.offset, [[0, undefined, `${property}:${value};`, undefined, undefined, undefined, undefined]]);
 }

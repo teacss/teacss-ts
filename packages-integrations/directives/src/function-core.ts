@@ -10,8 +10,26 @@ interface IconPresetAPI {
 
 type ReadSourceRange = (start: number, end: number) => string;
 
-/** Resolve a TeaCSS declaration-value function without mutating an adapter's source. */
-export async function resolveCssFunction(generator: TeacssGenerator, node: FunctionNode, readSourceRange: ReadSourceRange, throwOnMissing = true): Promise<string | undefined> {
+/**
+ * With Standard, the variable its palette and role utilities write for a step
+ * the theme defines, so `theme()` reaches modes and role switching.
+ */
+export function themeColorVariable(generator: TeacssGenerator): ((name: string, step: string) => string | undefined) | undefined {
+  if (!generator.config.presets?.flat().some((preset) => preset.name === "@teacss/preset-standard")) return;
+  const theme = generator.config.theme as Record<string, unknown>;
+  const colors = Object.hasOwn(theme, "colors") ? theme.colors : undefined;
+  return (name, step) => {
+    const family = colors != null && typeof colors === "object" && Object.hasOwn(colors, name) ? (colors as Record<string, unknown>)[name] : undefined;
+    if (family != null && typeof family === "object" && Object.hasOwn(family, step) && (family as Record<string, unknown>)[step] != null) return `var(--color-${name}-${step})`;
+  };
+}
+
+/**
+ * Resolve a TeaCSS declaration-value function without mutating an adapter's
+ * source. `literalColors` keeps theme colors literal where `var()` is rejected,
+ * such as `@property` descriptors.
+ */
+export async function resolveCssFunction(generator: TeacssGenerator, node: FunctionNode, readSourceRange: ReadSourceRange, throwOnMissing = true, literalColors = false): Promise<string | undefined> {
   switch (node.name) {
     case "theme": {
       if (!node.children.size) throw new Error("theme() expect exact one argument");
@@ -24,10 +42,10 @@ export async function resolveCssFunction(generator: TeacssGenerator, node: Funct
         if (remains.length > 1) defaultValueLoc = [remains[1].loc!.start.offset, node.children.last!.loc!.end.offset];
       }
 
-      let value = transformThemeString(node.children.first.value, generator.config.theme, !defaultValueLoc && throwOnMissing);
+      let value = transformThemeString(node.children.first.value, generator.config.theme, !defaultValueLoc && throwOnMissing, literalColors ? undefined : themeColorVariable(generator));
       if (value === undefined && defaultValueLoc) {
         const fallback = readSourceRange(defaultValueLoc[0], defaultValueLoc[1]);
-        value = await resolveNestedCssFunctions(generator, fallback, throwOnMissing);
+        value = await resolveNestedCssFunctions(generator, fallback, throwOnMissing, literalColors);
       }
       return value;
     }
@@ -46,7 +64,7 @@ export async function resolveCssFunction(generator: TeacssGenerator, node: Funct
   }
 }
 
-async function resolveNestedCssFunctions(generator: TeacssGenerator, value: string, throwOnMissing: boolean) {
+async function resolveNestedCssFunctions(generator: TeacssGenerator, value: string, throwOnMissing: boolean, literalColors: boolean) {
   if (!hasThemeFn(value) && !hasIconFn(value)) return value;
 
   const replacements: Array<{ end: number; start: number; value: string }> = [];
@@ -60,7 +78,7 @@ async function resolveNestedCssFunctions(generator: TeacssGenerator, value: stri
   walk(ast, function (node) {
     if (node.type !== "Function" || (node.name !== "theme" && node.name !== "icon") || !node.loc) return;
     tasks.push(
-      resolveCssFunction(generator, node, (start, end) => value.slice(start, end), throwOnMissing).then((replacement) => {
+      resolveCssFunction(generator, node, (start, end) => value.slice(start, end), throwOnMissing, literalColors).then((replacement) => {
         if (replacement === undefined) return;
         replacements.push({ start: node.loc!.start.offset, end: node.loc!.end.offset, value: replacement });
       }),

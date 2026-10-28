@@ -21,6 +21,11 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
   if (preflights) code.appendLeft(code.original.length, `\n${preflights}`);
 }
 
+/** At-rules whose block holds descriptors, which reject `var()`. */
+function isDescriptorAtRule(name: string): boolean {
+  return /^(?:property|font-face|font-palette-values|counter-style)$/i.test(name);
+}
+
 /** Sass, Less and Stylus read `//` to the end of the line as a comment. */
 function hasLineComments(filename: string): boolean {
   return filename.split("?").some((part) => /\.(?:scss|sass|less|styl|stylus)$/.test(part));
@@ -119,6 +124,7 @@ async function transformStylesheet(code: MagicStringLike, source: string, genera
   // What an `@apply` resolves against at each depth: `&` in a style rule and
   // the at-rules nested in it, `:scope` in `@scope` (CSS Cascade 6 §2.5).
   const hosts: (string | undefined)[] = [host];
+  let descriptorDepth = 0;
   let noHost: Error | undefined;
 
   walk(ast, {
@@ -130,11 +136,12 @@ async function transformStylesheet(code: MagicStringLike, source: string, genera
           return walk.break;
         }
         hosts.push(node.name === "scope" ? ":scope" : hosts.at(-1));
+        if (isDescriptorAtRule(node.name)) descriptorDepth++;
       }
 
       if (hasScreen && node.type === "Atrule" && node.name === "screen") handleScreen(ctx, node);
       if (hasFn && node.type === "Function" && (node.name === "theme" || node.name === "icon")) {
-        stack.push(handleFunction(ctx, node));
+        stack.push(handleFunction(ctx, node, this.declaration?.property, descriptorDepth > 0));
         return this.skip;
       } else if (hasApply && node.type === "Rule" && containsApplySyntax(source.slice(node.loc!.start.offset, node.loc!.end.offset))) {
         applyRules.add(node);
@@ -155,6 +162,7 @@ async function transformStylesheet(code: MagicStringLike, source: string, genera
     },
     leave(node: CssNode) {
       if (node.type === "Rule" || node.type === "Atrule") hosts.pop();
+      if (node.type === "Atrule" && isDescriptorAtRule(node.name)) descriptorDepth--;
     },
   });
 

@@ -153,18 +153,18 @@ it("resolves theme() inside @apply arbitrary values", async () => {
 
   const plain = new MagicString('.btn{ @apply bg-color:[theme("colors.brand.500")]; }');
   await transformDirectives(plain, generator, {}, "test.css");
-  expect(plain.toString()).toContain("background-color:#0f766e");
+  expect(plain.toString()).toMatch(/^\.btn\{ background-color:var\(--color-brand-500\); \}\n[\s\S]*--color-brand-500:#0f766e;/);
   expect(plain.toString()).not.toContain("theme(");
 
   const variable = new MagicString('.btn{ --at-apply: bg-color:[theme("colors.brand.500")]; }');
   await transformDirectives(variable, generator, {}, "test.css");
-  expect(variable.toString()).toContain("background-color:#0f766e");
+  expect(variable.toString()).toMatch(/^\.btn\{ background-color:var\(--color-brand-500\); \}\n[\s\S]*--color-brand-500:#0f766e;/);
   expect(variable.toString()).not.toContain("theme(");
 
   const conditioned = new MagicString('.btn{ @apply bg-color:[theme("colors.brand.500")]@hover; }');
   await transformDirectives(conditioned, generator, {}, "test.css");
   expect(conditioned.toString()).toContain(":hover");
-  expect(conditioned.toString()).toContain("background-color:#0f766e");
+  expect(conditioned.toString()).toMatch(/^\.btn:hover\{background-color:var\(--color-brand-500\);\}\n[\s\S]*--color-brand-500:#0f766e;/);
   expect(conditioned.toString()).not.toContain("theme(");
 });
 
@@ -219,7 +219,7 @@ it("resolves a theme() fallback inside @apply arbitrary values", async () => {
 
   const present = new MagicString('.btn{ @apply bg-color:[theme("colors.brand.500",#ff0000)]; }');
   await transformDirectives(present, generator, {}, "test.css");
-  expect(present.toString()).toContain("background-color:#0f766e");
+  expect(present.toString()).toMatch(/^\.btn\{ background-color:var\(--color-brand-500\); \}\n[\s\S]*--color-brand-500:#0f766e;/);
   expect(present.toString()).not.toContain("theme(");
 
   const missing = new MagicString('.btn{ @apply bg-color:[theme("colors.brand.900",#ff0000)]; }');
@@ -925,4 +925,42 @@ it("meets a compound modifier's base class with the host when both are applied",
     expect(css).toContain(".x:is(.x)");
     expect(await run(`.x{@apply ${modifier};}`)).toContain(`.${base}.x`);
   }
+});
+
+it("reads a theme() palette or role step as the variable its utility writes", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const run = async (source: string) => {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, "test.css");
+    return code.toString();
+  };
+  for (const [theme, token] of [
+    ["colors.primary.500", "text-color:primary-500"],
+    ["colors.red.500/50", "text-color:red-500/50"],
+  ]) {
+    expect(await run(`.x{color:theme('${theme}');}`)).toEqual(await run(`.x{@apply ${token};}`));
+  }
+  expect(await run(".x{color:theme('colors.red.500')}")).toMatch(/^\.x\{color:var\(--color-red-500\)\}\n[\s\S]*--color-red-500:oklch\(85\.7% 0\.075 17\.868\);/);
+});
+
+it("mixes a theme() color variable at a percentage alpha", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  for (const [alpha, percentage] of [
+    ["0.4", "40%"],
+    [".5", "50%"],
+    ["50", "50%"],
+    ["25%", "25%"],
+    ["var(--a)", "calc(var(--a) * 100%)"],
+  ]) {
+    const code = new MagicString(`.x{color:theme('colors.blue.300 / ${alpha}')}`);
+    await transformDirectives(code, generator, {}, "test.css");
+    expect(code.toString()).toStartWith(`.x{color:color-mix(in oklab, var(--color-blue-300) ${percentage}, transparent)}`);
+  }
+});
+
+it("keeps theme() colors literal in descriptor blocks", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(`@property --brand{syntax:"<color>";inherits:false;initial-value:theme('colors.red.500')}@font-palette-values --p{font-family:X;override-colors:0 theme('colors.red.500/50')}.x{color:theme('colors.red.500')}`);
+  await transformDirectives(code, generator, {}, "test.css");
+  expect(code.toString()).toStartWith(`@property --brand{syntax:"<color>";inherits:false;initial-value:oklch(85.7% 0.075 17.868)}@font-palette-values --p{font-family:X;override-colors:0 oklch(85.7% 0.075 17.868 / 50%)}.x{color:var(--color-red-500)}`);
 });

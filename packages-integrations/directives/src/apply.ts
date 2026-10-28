@@ -3,6 +3,7 @@ import { transformThemeFn } from "@teacss/rule-helpers";
 import type { Block, CssNode, DeclarationList, Rule, SelectorList } from "css-tree";
 import { generate, parse } from "css-tree";
 import { type ApplyHost, formatMissingApplyTokens, missingApplyTokens, prepareApplyUtilities, renderStandaloneApplyUtility, resolveApplyTokens } from "./apply-core";
+import { themeColorVariable } from "./function-core";
 import type { TransformerDirectivesContext } from "./types";
 
 type TransformRawDirective = (value: string, offset: number) => Promise<void>;
@@ -131,7 +132,7 @@ async function parseApply({ code, source, generator, applyVariable, options, fil
   // Resolve `theme()` before token parsing: the utility bodies are emitted
   // from this text, and the tree-walking function handler cannot reach into a
   // removed declaration.
-  body = transformThemeFn(body, generator.config.theme, options.throwOnMissing ?? true);
+  body = transformThemeFn(body, generator.config.theme, options.throwOnMissing ?? true, themeColorVariable(generator));
 
   const classNames = splitClassTokens(expandVariantGroup(expandClassGroups(body)));
 
