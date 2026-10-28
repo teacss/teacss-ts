@@ -276,8 +276,9 @@ minimum block sizes, with padding that leaves room for their text. At the defaul
 root font and spacing, the single-line baseline remains 36px below `sm` and 32px
 from `sm`. `compact` makes every control inside it 24px with 14/20 text at every
 width: set it on a table, a toolbar or a single control. It sets
-`--teacss-official-control-*` properties that `btn`, `input`, `input-shell` and
-its affixes, `select`, `tab` and `pagination-link` read; non-portalled popups
+`--teacss-official-control-*` properties that `btn`, `input`, `file-input`,
+`input-shell` (also `input-shell--grid`) and its affixes, `select`, `tab` and
+`pagination-link` read; non-portalled popups
 inside a compact region follow too. An ordinary utility such as `min-h:8`
 restores one control. Reducing
 root `--spacing` reduces spacing while content can keep the control taller than

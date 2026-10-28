@@ -171,6 +171,8 @@ const changed = new Set<string>([
   "toolbar",
   // teacss-rs #613: divider sets its own height, so it stays visible on <hr>.
   "divider",
+  // teacss-rs #632: the grid shell's input and affixes follow compact density.
+  "input-shell--grid",
 ]);
 const added: string[] = [
   // v08 §2.1
