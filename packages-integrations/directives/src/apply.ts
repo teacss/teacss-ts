@@ -27,18 +27,18 @@ export async function handleApply(ctx: TransformerDirectivesContext, node: Rule,
     }
   }
 
-  const original = ctx.code.original;
+  const { source } = ctx;
   let cursor = node.block.loc!.start.offset + 1;
   let hasPreservedContent = false;
   for (const [start, end] of consumedRanges) {
-    if (original.slice(cursor, start).trim()) {
+    if (source.slice(cursor, start).trim()) {
       hasPreservedContent = true;
       break;
     }
     cursor = end;
   }
   if (!hasPreservedContent) {
-    hasPreservedContent = Boolean(original.slice(cursor, node.block.loc!.end.offset - 1).trim());
+    hasPreservedContent = Boolean(source.slice(cursor, node.block.loc!.end.offset - 1).trim());
   }
 
   if (!hasInlineUtility && !hasPreservedContent && consumedRanges.length > 0) {
@@ -55,19 +55,18 @@ interface ParsedApply {
   standaloneCss: string[];
 }
 
-async function parseApply({ code, generator, applyVariable, options, filename, applyUtilities }: TransformerDirectivesContext, node: Rule, childNode: CssNode): Promise<ParsedApply | undefined> {
-  const original = code.original;
+async function parseApply({ code, source, generator, applyVariable, options, filename, applyUtilities }: TransformerDirectivesContext, node: Rule, childNode: CssNode): Promise<ParsedApply | undefined> {
 
   let body: string | undefined;
   let directiveEnd = childNode.loc!.end.offset;
   if (childNode.type === "Atrule" && childNode.name === "apply") {
     const bodyStart = childNode.loc!.start.offset + "@apply".length;
-    directiveEnd = applyDirectiveEnd(original, bodyStart, node.block.loc!.end.offset - 1);
-    body = removeQuotes(original.slice(bodyStart, directiveEnd).trim());
+    directiveEnd = applyDirectiveEnd(source, bodyStart, node.block.loc!.end.offset - 1);
+    body = removeQuotes(source.slice(bodyStart, directiveEnd).trim());
   } else if (childNode!.type === "Declaration" && applyVariable.includes(childNode.property) && (childNode.value.type === "Value" || childNode.value.type === "Raw")) {
     // Get raw value of the declaration
     // as csstree would try to parse the content with operators, but we don't need them.
-    let rawValue = original.slice(childNode.value.loc!.start.offset, childNode.value.loc!.end.offset).trim();
+    let rawValue = source.slice(childNode.value.loc!.start.offset, childNode.value.loc!.end.offset).trim();
     rawValue = removeQuotes(rawValue);
     const items = splitClassTokens(rawValue).map((i) => removeQuotes(i));
     body = items.join(" ");
@@ -98,7 +97,7 @@ async function parseApply({ code, generator, applyVariable, options, filename, a
     parsed.flatMap(([, utilities]) => utilities ?? []),
   );
 
-  const semicolonOffset = original[directiveEnd] === ";" ? 1 : 0;
+  const semicolonOffset = source[directiveEnd] === ";" ? 1 : 0;
   const consumedRange: [number, number] = [childNode.loc!.start.offset, directiveEnd + semicolonOffset];
 
   // Nothing resolved (and not throwing) — strip the directive so raw `@apply`

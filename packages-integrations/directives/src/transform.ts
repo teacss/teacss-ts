@@ -12,7 +12,7 @@ import type { TransformerDirectivesContext, TransformerDirectivesOptions } from 
 
 export async function transformDirectives(code: MagicStringLike, generator: TeacssGenerator, options: TransformerDirectivesOptions, filename?: string, originalCode?: string, offset?: number) {
   const applyUtilities = new Map<number, StringifiedUtil[]>();
-  await transformStylesheet(code, generator, options, applyUtilities, filename, originalCode, offset);
+  await transformStylesheet(code, parseSource(code.original, filename), generator, options, applyUtilities, filename, originalCode, offset);
   // Keep dependencies with the CSS module that consumes them. Bundlers may
   // generate the entry before visiting this module, and removing/replacing it
   // must not retain old dependencies in a generator-wide cache.
@@ -21,12 +21,55 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
   if (preflights) code.appendLeft(code.original.length, `\n${preflights}`);
 }
 
-async function transformStylesheet(code: MagicStringLike, generator: TeacssGenerator, options: TransformerDirectivesOptions, applyUtilities: Map<number, StringifiedUtil[]>, filename?: string, originalCode?: string, offset?: number) {
+/** Sass, Less and Stylus read `//` to the end of the line as a comment. */
+function hasLineComments(filename: string): boolean {
+  return filename.split("?").some((part) => /\.(?:scss|sass|less|styl|stylus)$/.test(part));
+}
+
+/**
+ * `css` with each line break inside a string read as a space, so a quoted
+ * `@apply` list may span lines, and, for Sass, Less and Stylus, each `//`
+ * comment outside strings, block comments and parentheses (`url(//cdn…)`)
+ * blanked. The length is kept, so offsets still address `css`.
+ */
+function parseSource(css: string, filename?: string): string {
+  const lineComments = filename !== undefined && hasLineComments(filename);
+  let output = "";
+  let copied = 0;
+  let depth = 0;
+  let quote: string | undefined;
+  for (let index = 0; index < css.length; index++) {
+    const character = css[index];
+    if (quote) {
+      if (character === "\\") index++;
+      else if (character === quote) quote = undefined;
+      else if (character === "\n" || character === "\r" || character === "\f") {
+        output += `${css.slice(copied, index)} `;
+        copied = index + 1;
+      }
+    } else if (character === "/" && css[index + 1] === "*") {
+      const close = css.indexOf("*/", index + 2);
+      index = close === -1 ? css.length : close + 1;
+    } else if (lineComments && depth === 0 && character === "/" && css[index + 1] === "/") {
+      const lineEnd = css.indexOf("\n", index);
+      const end = lineEnd === -1 ? css.length : lineEnd;
+      output += css.slice(copied, index) + " ".repeat(end - index);
+      copied = end;
+      index = end - 1;
+    } else if (character === "\\") index++;
+    else if (character === '"' || character === "'") quote = character;
+    else if (character === "(") depth++;
+    else if (character === ")" && depth > 0) depth--;
+  }
+  return copied ? output + css.slice(copied) : css;
+}
+
+async function transformStylesheet(code: MagicStringLike, source: string, generator: TeacssGenerator, options: TransformerDirectivesOptions, applyUtilities: Map<number, StringifiedUtil[]>, filename?: string, originalCode?: string, offset?: number) {
   const applyVariable = toArray((options.applyVariable ?? ["--at-apply"]) || []);
 
   const containsApplySyntax = (code: string) => code.includes("@apply") || applyVariable.some((s) => code.includes(s));
 
-  const parseCode = originalCode || code.original;
+  const parseCode = originalCode || source;
   const hasApply = containsApplySyntax(parseCode);
   const hasScreen = parseCode.includes("@screen");
   const hasFn = hasThemeFn(parseCode) || hasIconFn(parseCode);
@@ -58,12 +101,13 @@ async function transformStylesheet(code: MagicStringLike, generator: TeacssGener
     applyVariable,
     generator,
     code,
+    source,
     filename,
     offset,
     applyUtilities,
   };
 
-  const transformRaw = (value: string, nestedOffset: number) => transformStylesheet(code, generator, options, applyUtilities, filename, value, nestedOffset);
+  const transformRaw = (value: string, nestedOffset: number) => transformStylesheet(code, source, generator, options, applyUtilities, filename, value, nestedOffset);
 
   const transformRawChildren = async (rule: Rule) => {
     for (const child of rule.block.children) {
@@ -76,7 +120,7 @@ async function transformStylesheet(code: MagicStringLike, generator: TeacssGener
     else if (hasFn && node.type === "Function" && (node.name === "theme" || node.name === "icon")) {
       stack.push(handleFunction(ctx, node));
       return this.skip;
-    } else if (hasApply && node.type === "Rule" && containsApplySyntax(code.original.slice(node.loc!.start.offset, node.loc!.end.offset))) {
+    } else if (hasApply && node.type === "Rule" && containsApplySyntax(source.slice(node.loc!.start.offset, node.loc!.end.offset))) {
       applyRules.add(node);
       stack.push(handleApply(ctx, node, transformRaw));
     } else if (node.type === "Raw" && this.rule && !applyRules.has(this.rule) && !scheduledRawRules.has(this.rule)) {

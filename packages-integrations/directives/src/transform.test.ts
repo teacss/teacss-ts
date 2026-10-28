@@ -825,3 +825,28 @@ it("reads a bare @apply to its end, mixing tokens with conditioned groups", asyn
     expect(code.toString()).toEqual(expected);
   }
 });
+
+it("reads a quoted @apply list across lines", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const padding = "padding:calc(var(--spacing) * 4);";
+  const margin = "margin:calc(var(--spacing) * 2);";
+  for (const [source, expected] of [
+    ['.a{ @apply "p:4\n m:2"; }', `.a{ ${padding}${margin} }`],
+    ['.a{ --at-apply: "{m:2}@hover\n p:4"; }', `.a{ ${padding} }.a:hover{${margin}}`],
+    ['.a{ @apply "p:4\n m:2"; }\n.b{ color: red; }', `.a{ ${padding}${margin} }\n.b{ color: red; }`],
+  ]) {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, "test.css");
+    expect(code.toString()).toEqual(expected);
+  }
+});
+
+it("reads // as a line comment in Sass, Less and Stylus stylesheets", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const source = ".a {\n  // note; more\n  @apply p:4; // tail; x\n  background: url(//cdn/a.png);\n}";
+  for (const filename of ["/p/a.scss", "/p/a.less", "/p/a.styl", "/p/App.vue?vue&type=style&index=0&lang.scss"]) {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, filename);
+    expect(code.toString()).toEqual(".a {\n  // note; more\n  padding:calc(var(--spacing) * 4); // tail; x\n  background: url(//cdn/a.png);\n}");
+  }
+});
