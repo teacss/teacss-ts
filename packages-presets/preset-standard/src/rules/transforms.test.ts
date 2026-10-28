@@ -128,17 +128,17 @@ describe("rotate", () => {
   assertRule("rotate:45", ".rotate\\:45{rotate:45deg;}");
   // The rotate PROPERTY grammar has no unitless zero, so bare 0 emits as 0deg.
   assertRule("rotate:0", ".rotate\\:0{rotate:0deg;}");
-  // Raw escape hatch: brackets emit verbatim within the native budget; the
-  // rotate grammar repairs bind bare spellings only.
-  assertRule("rotate:[0]", ".rotate\\:\\[0\\]{rotate:0;}");
+  // Raw escape hatch: brackets emit verbatim within the native budget, except
+  // that a unitless zero angle still becomes 0deg (teacss-rs #641).
+  assertRule("rotate:[0]", ".rotate\\:\\[0\\]{rotate:0deg;}");
   assertRule("rotate:[none]", ".rotate\\:\\[none\\]{rotate:none;}");
   assertRule("rotate:-45", ".rotate\\:-45{rotate:-45deg;}");
   assertRule("rotate:none", ".rotate\\:none{rotate:none;}");
   assertRule("rotate:[0.5turn]", ".rotate\\:\\[0\\.5turn\\]{rotate:0.5turn;}");
   assertRule("rotate:[x_45deg]", ".rotate\\:\\[x_45deg\\]{rotate:x 45deg;}");
-  assertRule("rotate:[x_0]", ".rotate\\:\\[x_0\\]{rotate:x 0;}");
+  assertRule("rotate:[x_0]", ".rotate\\:\\[x_0\\]{rotate:x 0deg;}");
   assertRule("rotate:[1_1_0_45deg]", ".rotate\\:\\[1_1_0_45deg\\]{rotate:1 1 0 45deg;}");
-  assertRule("rotate:[1_1_0_0]", ".rotate\\:\\[1_1_0_0\\]{rotate:1 1 0 0;}");
+  assertRule("rotate:[1_1_0_0]", ".rotate\\:\\[1_1_0_0\\]{rotate:1 1 0 0deg;}");
   assertRule("rotate:[1deg_2deg]", ".rotate\\:\\[1deg_2deg\\]{rotate:1deg 2deg;}");
   assertRule("rotate:[calc(1px)]", ".rotate\\:\\[calc\\(1px\\)\\]{rotate:calc(1px);}");
   assertRule("rotate:[1_1_0_45deg_x]", "");

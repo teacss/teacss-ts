@@ -154,7 +154,7 @@ const rotateMatcher: DynamicMatcher<Theme> = ([, axis, value]) => {
     // Raw escape hatch: structural checks plus the native component budget
     // (css-transforms-2 rotate: none | <angle> | [x|y|z|<number>{3}] && <angle>).
     const components = splitTopLevelWhitespace(arbitrary).length;
-    if (!axis) return components <= 4 ? { rotate: arbitrary } : undefined;
+    if (!axis) return components <= 4 ? { rotate: normalizeRotateProperty(arbitrary) } : undefined;
     return components === 1 ? [{ [`--T-rotate-${axis}`]: `rotate${axis.toUpperCase()}(${arbitrary})`, transform: TRANSFORM_CSS }, ...transformProps] : undefined;
   }
   const resolved = h.cssvar.global.degree(value);
