@@ -1022,3 +1022,15 @@ it("follows a role through roles and var() fallbacks to its palette literal", as
   await transformDirectives(code, generator, {}, "test.css");
   expect(code.toString()).toEqual("@property --a{initial-value:#123456}@property --b{initial-value:rgb(18 52 86 / 50%)}@property --c{initial-value:#fff}@property --d{initial-value:white}");
 });
+
+const TRANSLATE_PROPERTIES = '@property --T-translate-x{syntax:"*";inherits:false;}@property --T-translate-y{syntax:"*";inherits:false;}@property --T-translate-z{syntax:"*";inherits:false;}';
+
+it("writes a rule two applied utilities share once", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const repeated = new MagicString('.x{@apply "p:4 m:2 p:4"}');
+  await transformDirectives(repeated, generator, {}, "test.css");
+  expect(repeated.toString()).toEqual(".x{padding:calc(var(--spacing) * 4);margin:calc(var(--spacing) * 2);}");
+  const axes = new MagicString(".x{@apply translate-x:2 translate-y:2}");
+  await transformDirectives(axes, generator, {}, "test.css");
+  expect(axes.toString()).toEndWith(`}${TRANSLATE_PROPERTIES}`);
+});
