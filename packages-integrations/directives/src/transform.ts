@@ -1,6 +1,6 @@
 import type { MagicStringLike, StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { toArray } from "@teacss/core";
-import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
+import { hasIconFn, hasThemeFn, isCssNameCharacter } from "@teacss/rule-helpers";
 import type { CssNode, DeclarationList, Rule, WalkContext } from "css-tree";
 import { parse, walk } from "css-tree";
 import { applyDirectiveBody, applyNoHostError, handleApply } from "./apply";
@@ -34,16 +34,17 @@ function hasLineComments(filename: string): boolean {
 /**
  * `css` with each line break inside a closed string read as a space, so a
  * quoted `@apply` list may span lines, and, for Sass, Less and Stylus, each
- * `//` comment outside strings, block comments and parentheses
- * (`url(//cdn…)`) blanked. A string still open at the end keeps its line
- * breaks, so css-tree ends it at the line as before instead of reading the
- * rest of the file into it. The length is kept, so offsets still address `css`.
+ * `//` comment outside strings, block comments and an unquoted `url(//cdn…)`
+ * blanked; Sass maps and argument lists may hold one. A string still open at
+ * the end keeps its line breaks, so css-tree ends it at the line as before
+ * instead of reading the rest of the file into it. The length is kept, so
+ * offsets still address `css`.
  */
 function parseSource(css: string, filename?: string): string {
   const lineComments = filename !== undefined && hasLineComments(filename);
   let output = "";
   let copied = 0;
-  let depth = 0;
+  let inUrl = false;
   let quote: string | undefined;
   let lineBreaks: number[] = [];
   for (let index = 0; index < css.length; index++) {
@@ -61,7 +62,7 @@ function parseSource(css: string, filename?: string): string {
     } else if (character === "/" && css[index + 1] === "*") {
       const close = css.indexOf("*/", index + 2);
       index = close === -1 ? css.length : close + 1;
-    } else if (lineComments && depth === 0 && character === "/" && css[index + 1] === "/") {
+    } else if (lineComments && !inUrl && character === "/" && css[index + 1] === "/") {
       const lineEnd = css.indexOf("\n", index);
       const end = lineEnd === -1 ? css.length : lineEnd;
       output += css.slice(copied, index) + " ".repeat(end - index);
@@ -69,8 +70,8 @@ function parseSource(css: string, filename?: string): string {
       index = end - 1;
     } else if (character === "\\") index++;
     else if (character === '"' || character === "'") quote = character;
-    else if (character === "(") depth++;
-    else if (character === ")" && depth > 0) depth--;
+    else if (character === "(") inUrl = /url$/i.test(css.slice(Math.max(0, index - 3), index)) && !isCssNameCharacter(css[index - 4]);
+    else if (character === ")") inUrl = false;
   }
   return copied ? output + css.slice(copied) : css;
 }
@@ -89,7 +90,7 @@ async function transformStylesheet(code: MagicStringLike, source: string, genera
   // shortcut/safelist file) are config input, not CSS — drop them from the
   // output. Top-level invocation only: nested Raw re-entries carry offsets
   // into the same MagicString.
-  if (originalCode === undefined && hasStrayEntryDirectives(parseCode)) stripStrayEntryDirectives(code);
+  if (originalCode === undefined && hasStrayEntryDirectives(parseCode)) stripStrayEntryDirectives(code, parseCode);
 
   if (!hasApply && !hasFn && !hasScreen) return;
 

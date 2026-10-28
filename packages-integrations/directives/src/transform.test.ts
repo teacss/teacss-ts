@@ -987,3 +987,17 @@ it("ends an unclosed string at its line, so later rules still transform", async 
   await transformDirectives(code, generator, {}, "test.css");
   expect(code.toString()).toEqual('.a { content: "oops; }\n}\n.b { padding:calc(var(--spacing) * 4); }\n');
 });
+
+it("reads a Sass line comment inside a map and past a quote in a comment", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const code = new MagicString("// don't\n.a {\n  $m: (a: 1, // isn't\n    b: 2);\n  // a; b\n  @apply p:4;\n  background: url(//cdn/a.png);\n}");
+  await transformDirectives(code, generator, {}, "/p/a.scss");
+  expect(code.toString()).toEqual("// don't\n.a {\n  $m: (a: 1, // isn't\n    b: 2);\n  // a; b\n  padding:calc(var(--spacing) * 4);\n  background: url(//cdn/a.png);\n}");
+});
+
+it("strips a stray entry directive after a Sass line comment holding a quote", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const code = new MagicString("// don't\n@safelist p:4;\n.a { color: red; }");
+  await transformDirectives(code, generator, {}, "/p/a.scss");
+  expect(code.toString()).toEqual("// don't\n\n.a { color: red; }");
+});
