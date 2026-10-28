@@ -3,6 +3,7 @@ import * as nativeFs from "node:fs";
 import { existsSync, promises as fs, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { consola } from "consola";
 import { captureLogs } from "../../../scripts/test-logs";
 import { build } from "./index";
 
@@ -480,3 +481,25 @@ it("replaces an errored native declaration watcher before observing a future nes
     nativeFs.rmSync(external, { recursive: true, force: true });
   }
 }, 15000);
+
+it.skipIf(process.getuid?.() === 0)("warns about a source directory it cannot list and builds the rest", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-unreadable-"));
+  const locked = join(root, "src/locked");
+  const output = join(root, "tea.css");
+  nativeFs.mkdirSync(locked, { recursive: true });
+  writeFileSync(join(root, "src/page.html"), '<div class="test:read"></div>');
+  writeFileSync(join(locked, "page.html"), '<div class="test:locked"></div>');
+  writeFileSync(join(root, "index.css"), '@presets "./preset.mjs"; @teacss;');
+  writeFileSync(join(root, "preset.mjs"), 'export default { name: "unreadable", rules: [[/^test:(.+)$/, ([, name]) => ({ "--name": name })]] };');
+  nativeFs.chmodSync(locked, 0o000);
+  const warn = spyOn(consola, "warn").mockImplementation(Object.assign(() => undefined, { raw: () => undefined }));
+  try {
+    await build({ cwd: root, patterns: ["src/**/*.html"], outFile: output, preflights: false });
+    expect(readFileSync(output, "utf8")).toContain("--name:read");
+    expect(warn.mock.calls.map((call) => String(call[0]))).toEqual([`Could not list ${locked}; its files were not scanned.`]);
+  } finally {
+    warn.mockRestore();
+    nativeFs.chmodSync(locked, 0o755);
+    rmSync(root, { recursive: true, force: true });
+  }
+});
