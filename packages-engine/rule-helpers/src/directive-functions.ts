@@ -150,11 +150,22 @@ export function transformThemeString(code: string, theme: Record<string, any>, t
     if (!rawAlpha) return value;
     const alpha = normalizeThemeAlpha(rawAlpha);
     const color = parseCssColor(value);
-    return color ? colorToString(color, alpha) : `color-mix(in oklab, ${value} ${alpha}, transparent)`;
+    return color ? colorToString(color, alpha) : `color-mix(in oklab, ${value} ${colorMixPercentage(alpha)}, transparent)`;
   }
   if (throwOnMissing) {
     throw new Error(`theme("${code}") was not found`);
   }
+}
+
+/**
+ * A `color-mix()` percentage for a normalized alpha: a number is the 0–1
+ * fraction it is in a color's alpha slot, and anything else, such as
+ * `var(--a)`, is scaled as one.
+ */
+function colorMixPercentage(alpha: string): string {
+  if (alpha.endsWith("%")) return alpha;
+  if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(alpha)) return `calc(${alpha} * 100%)`;
+  return `${Math.round(Math.min(Math.max(Number(alpha), 0), 1) * 1e8) / 1e6}%`;
 }
 
 function normalizeThemeAlpha(alpha: string): string {
