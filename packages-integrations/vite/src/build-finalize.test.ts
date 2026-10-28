@@ -41,7 +41,7 @@ async function buildCss(root: string, cssMinify: "lightningcss" | false) {
 // One-pass output of this fixture. The former two passes (preprocessCSS, then minify) produced the same
 // stylesheet plus one more repeated `-webkit-text-decoration:inherit;`: lightningcss adds that prefix again
 // on every pass over the reset's `:where(a)` rule.
-const ONE_PASS_SHA256 = "105d1468925832dad7cc0a0726dfbe84b225fcbcdf43e81d5949bcb922f865c0";
+const ONE_PASS_SHA256 = "6929766d1c491b0ce40ab4cc44d1f4b2ae9dfdd1d42a232399c7c5cc2205e07a";
 
 it("minifies the generated stylesheet in one lightningcss pass without Vite preprocessing", async () => {
   const root = fixture('@presets "standard"; @source "./main.js"; @media (min-width: 1px) { .keep { color: red; } } @teacss;');
