@@ -76,7 +76,11 @@ Use utilities or Official's `article` family to author their visible presentatio
 
 Small text, sub/sup, titled abbreviations, and progress have consistent baselines.
 Dialogs and popovers retain native auto-margin centering after the universal
-spacing reset; opening and closing remain browser-controlled.
+spacing reset; opening and closing remain browser-controlled. They inherit the
+page text color instead of the browser's `CanvasText`. An explicit `dark` or
+`light` mode on html (attribute or `modeSelectors` alias) also sets
+`color-scheme`, so native controls and scrollbars follow it; without one, the
+browser default stays.
 File-selector buttons inherit input typography and color while keeping native
 appearance. Fieldsets use `min-inline-size: 0` so their boxes can shrink inside
 narrow containers; oversized descendants still need responsive sizing.

@@ -22,7 +22,8 @@ export function themeRegions(input: string | null | undefined) {
       const roots = where?.type === "PseudoClassSelector" && where.name === "where" ? where.children?.first : undefined;
       if (selectors.length !== 1 || parts.length !== 1 || roots?.type !== "SelectorList") throw new Error("Expected one zero-specificity selector");
       return { roots: roots.children.toArray().map(source), body: source(node.block).slice(1, -1) };
-    });
+    })
+    .filter((region) => !/^color-scheme:(?:light|dark);$/.test(region.body));
 }
 
 export function themeBodies(css: string | null | undefined): string[] {
