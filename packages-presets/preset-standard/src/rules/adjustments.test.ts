@@ -218,6 +218,11 @@ describe("CSS UI interaction properties", () => {
   assertRule("interest-delay-end:[0.4s]", ".interest-delay-end\\:\\[0\\.4s\\]{interest-delay-end:0.4s;}");
   assertRule("interest-delay-end:normal", ".interest-delay-end\\:normal{interest-delay-end:normal;}");
   assertRule("interest-delay-end:inherit", ".interest-delay-end\\:inherit{interest-delay-end:inherit;}");
+  // The delays take non-negative times only.
+  assertRule("interest-delay-start:-4", "");
+  assertRule("interest-delay-end:-4ms", "");
+  assertRule("interest-delay-start:[-4ms]", "");
+  assertRule("interest-delay-end:[calc(-4ms)]", ".interest-delay-end\\:\\[calc\\(-4ms\\)\\]{interest-delay-end:calc(-4ms);}");
 
   assertRule("window-drag:none", ".window-drag\\:none{window-drag:none;}");
   assertRule("window-drag:move", ".window-drag\\:move{window-drag:move;}");

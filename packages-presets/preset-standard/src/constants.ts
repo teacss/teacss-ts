@@ -342,10 +342,7 @@ export const wrapThroughValues = ["wrap", "none"] as const;
 export const pageValues = ["auto"] as const;
 export const anchorScopeValues = ["none", "all"] as const;
 export const positionTryOrderValues = ["normal", "most-width", "most-height", "most-block-size", "most-inline-size"] as const;
-// Anchor Positioning renamed the plural keywords to singular; shipped
-// browsers still implement the plural generation, so both pass through
-// verbatim until major engines accept the singular forms.
-export const positionVisibilityValues = ["always", "anchor-valid", "anchor-visible", "anchors-valid", "anchors-visible", "no-overflow"] as const;
+export const positionVisibilityValues = ["always", "anchors-valid", "anchors-visible", "no-overflow"] as const;
 export const minIntrinsicSizingValues = ["legacy", "zero-if-scroll", "zero-if-extrinsic"] as const;
 export const interpolateSizeValues = ["numeric-only", "allow-keywords"] as const;
 export const scrollMarkerGroupValues = ["none", "before", "after", "links", "tabs"] as const;

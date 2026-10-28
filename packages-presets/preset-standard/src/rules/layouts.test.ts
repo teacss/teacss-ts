@@ -171,7 +171,9 @@ describe("position-area", () => {
 
 describe("position-visibility", () => {
   assertRule("position-vis:always", ".position-vis\\:always{position-visibility:always;}");
-  assertRule("position-vis:anchor-visible", ".position-vis\\:anchor-visible{position-visibility:anchor-visible;}");
+  // The spec spells the keywords `anchors-valid` and `anchors-visible`.
+  assertRule("position-vis:anchor-visible", "");
+  assertRule("position-vis:anchor-valid", "");
   assertRule("position-vis:[anchor-valid_no-overflow]", ".position-vis\\:\\[anchor-valid_no-overflow\\]{position-visibility:anchor-valid no-overflow;}");
   assertRule("position-vis:[ANCHOR-VALID_NO-OVERFLOW]", ".position-vis\\:\\[ANCHOR-VALID_NO-OVERFLOW\\]{position-visibility:ANCHOR-VALID NO-OVERFLOW;}");
   assertRule("position-vis:[ALWAYS]", ".position-vis\\:\\[ALWAYS\\]{position-visibility:ALWAYS;}");

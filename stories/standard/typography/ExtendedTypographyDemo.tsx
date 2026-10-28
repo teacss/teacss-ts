@@ -183,10 +183,10 @@ export function HyphenateLimitCharsDemo() {
     <SimpleTypographyDemo
       property="hyphenate-limit-chars"
       intro="Controls the minimum word length and before/after fragments allowed for hyphenation."
-      note="Use auto for browser defaults, 0 to remove a numeric minimum, another integer for minimum word length, or bracket syntax for full before/after control."
+      note="Use auto for browser defaults, a positive integer for minimum word length, or bracket syntax for full before/after control."
       samples={[
         { label: "hyphenate-limit-chars:auto", className: "hyphens:auto hyphenate-limit-chars:auto", children: hyphenationComparisonText, layoutClassName: "w:[150px]", lang: "en" },
-        { label: "hyphenate-limit-chars:0", className: "hyphens:auto hyphenate-limit-chars:0", children: hyphenationComparisonText, layoutClassName: "w:[150px]", lang: "en" },
+        { label: "hyphenate-limit-chars:1", className: "hyphens:auto hyphenate-limit-chars:1", children: hyphenationComparisonText, layoutClassName: "w:[150px]", lang: "en" },
         { label: "hyphenate-limit-chars:6", className: "hyphens:auto hyphenate-limit-chars:6", children: hyphenationComparisonText, layoutClassName: "w:[150px]", lang: "en" },
         { label: "hyphenate-limit-chars:[auto_3_4]", className: "hyphens:auto hyphenate-limit-chars:[auto_3_4]", children: hyphenationComparisonText, layoutClassName: "w:[150px]", lang: "en" },
       ]}

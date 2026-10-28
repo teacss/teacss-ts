@@ -398,7 +398,7 @@ describe("hyphenation limit controls", () => {
   assertRule("hyphenate-limit-chars:auto", ".hyphenate-limit-chars\\:auto{hyphenate-limit-chars:auto;}");
   assertRule("hyphenate-limit-chars:6", ".hyphenate-limit-chars\\:6{hyphenate-limit-chars:6;}");
   assertRule("hyphenate-limit-chars:[auto_3_4]", ".hyphenate-limit-chars\\:\\[auto_3_4\\]{hyphenate-limit-chars:auto 3 4;}");
-  assertRule("hyphenate-limit-chars:[auto_0_4]", ".hyphenate-limit-chars\\:\\[auto_0_4\\]{hyphenate-limit-chars:auto 0 4;}");
+  assertRule("hyphenate-limit-chars:[auto_0_4]", "");
   assertRule("hyphenate-limit-chars:[auto_3_4_5]", "");
   assertRule("hyphenate-limit-lines:no-limit", ".hyphenate-limit-lines\\:no-limit{hyphenate-limit-lines:no-limit;}");
   assertRule("hyphenate-limit-lines:2", ".hyphenate-limit-lines\\:2{hyphenate-limit-lines:2;}");
@@ -406,7 +406,8 @@ describe("hyphenation limit controls", () => {
   assertRule("hyphenate-limit-lines:[2_3]", "");
   assertRule("hyphenate-limit-last:spread", ".hyphenate-limit-last\\:spread{hyphenate-limit-last:spread;}");
 
-  assertRule("hyphenate-limit-chars:0", ".hyphenate-limit-chars\\:0{hyphenate-limit-chars:0;}");
+  assertRule("hyphenate-limit-chars:0", "");
+  assertRule("hyphenate-limit-chars:1", ".hyphenate-limit-chars\\:1{hyphenate-limit-chars:1;}");
   assertRule("hyphenate-limit-lines:0", ".hyphenate-limit-lines\\:0{hyphenate-limit-lines:0;}");
 });
 

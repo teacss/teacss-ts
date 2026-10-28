@@ -16,6 +16,8 @@ describe("opacity (规范名,删 op)", () => {
   assertRule("opacity:50%", ".opacity\\:50\\%{opacity:50%;}");
   assertRule("opacity:[0.5]", ".opacity\\:\\[0\\.5\\]{opacity:0.5;}");
   assertRule("opacity:[calc(1_-_0.5)]", ".opacity\\:\\[calc\\(1_-_0\\.5\\)\\]{opacity:calc(1 - 0.5);}");
+  // An exponent's sign is part of the number, not an operator.
+  assertRule("opacity:[calc(1e-1)]", ".opacity\\:\\[calc\\(1e-1\\)\\]{opacity:calc(1e-1);}");
   assertRule("opacity:[1px]", "");
   assertRule("opacity:[1_2]", "");
   assertRule("opacity:$x", ".opacity\\:\\$x{opacity:var(--x);}");

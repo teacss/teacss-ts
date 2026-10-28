@@ -120,9 +120,9 @@ describe("gen-vocab script", () => {
     expect(embeddedGlobals).toEqual([]);
     expect(mismatchedGlobals).toEqual([]);
     // Includes the native box-shadow:none reset alongside the whole-property forms.
-    expect(generatedClasses.length).toEqual(25_048);
-    expect(new Set(generatedClasses).size).toEqual(24_484);
-    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("bf90e7f428aa2cca452cc63f01cc559838bd14b497d6f5dccc5b02cdf28131d0");
+    expect(generatedClasses.length).toEqual(25_046);
+    expect(new Set(generatedClasses).size).toEqual(24_482);
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("5b0a46be52e00a7add88eb5d7a5581cc2fc0eb7eb37109cc5e5ba9acd741f894");
   });
 
   it("keeps removed preset shortcuts out of property vocabulary", () => {
@@ -185,7 +185,7 @@ describe("gen-vocab script", () => {
     expect(typographyTokens.has("text-combine-upright:[digits]")).toEqual(false);
     expect(typographyTokens.has("text-combine-upright:[digits_2]")).toEqual(true);
     expect(typographyTokens.has("ruby-overhang:spaces")).toEqual(true);
-    expect(typographyTokens.has("hyphenate-limit-chars:0")).toEqual(true);
+    expect(typographyTokens.has("hyphenate-limit-chars:1")).toEqual(true);
     expect(typographyTokens.has("hyphenate-limit-lines:0")).toEqual(true);
     expect(typographyTokens.has("text-orientation:use-glyph-orientation")).toEqual(false);
   });

@@ -6,8 +6,8 @@
  * act at depth 0 in the token and condition parsers. This module turns the
  * *contents* of those regions into their final CSS form:
  *
- * - `()` = CSS function: `_` stays literal (`var(--my_var)`), and `calc` / `clamp` /
- *   `min` / `max` operators get surrounding spaces the engine fills in.
+ * - `()` = CSS function: `_` stays literal (`var(--my_var)`), and math-function
+ *   operators get surrounding spaces the engine fills in.
  * - `[]` = arbitrary value / selector: `_` means a space, `\_` means a literal
  *   underscore (`|` is NOT used for spaces). `_` inside a nested `()` stays literal.
  *
@@ -115,7 +115,8 @@ export function expandUnderscores(content: string): string {
   return out;
 }
 
-const mathFunctionNames = new Set(["calc", "clamp", "max", "min"]);
+/** The math functions of CSS Values 4 §10, whose binary `+ - * /` need surrounding spaces. */
+export const mathFunctionNames: ReadonlySet<string> = new Set(["calc", "min", "max", "clamp", "round", "mod", "rem", "sin", "cos", "tan", "asin", "acos", "atan", "atan2", "pow", "sqrt", "hypot", "log", "exp", "abs", "sign"]);
 
 interface FunctionStart {
   name: string;
@@ -218,8 +219,8 @@ function isExponentSign(value: string, index: number, output: string): boolean {
 }
 
 /**
- * Add surrounding spaces to `+ - * /` operators inside balanced `calc()` /
- * `clamp()` / `min()` / `max()` functions without rewriting adjacent values,
+ * Add surrounding spaces to `+ - * /` operators inside balanced math functions
+ * (`mathFunctionNames`) without rewriting adjacent values,
  * quoted text, URLs, custom-property names, or numeric exponent signs.
  */
 export function spaceCalcOperators(str: string): string {
@@ -282,7 +283,7 @@ export function isArbitrary(value: string): boolean {
 
 export interface NormalizeArbitraryOptions {
   /**
-   * Apply `calc` / `clamp` / `min` / `max` operator spacing.
+   * Apply math-function operator spacing.
    * @default true
    */
   calc?: boolean;
@@ -293,7 +294,7 @@ export interface NormalizeArbitraryOptions {
  *
  * - A `[…]` arbitrary value has its brackets stripped and underscores expanded
  *   (`_`→space, `\_`→`_`, `_` inside `()` kept).
- * - `calc` / `clamp` / `min` / `max` operators get spacing (in both arbitrary and
+ * - Math-function operators get spacing (in both arbitrary and
  *   raw function values).
  * - A raw value (no brackets) keeps `_` literal — only `[]` uses `_` for spaces.
  *

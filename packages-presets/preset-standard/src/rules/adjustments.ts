@@ -58,9 +58,11 @@ function resolveInterestDelay(value: string): string | number | undefined {
   const arbitrary = h.bracket(value);
   if (arbitrary != null) {
     const components = splitTopLevelWhitespace(arbitrary);
-    return components.length === 1 && components.every((component) => component === "normal" || isCssTimeValue(component)) ? arbitrary : undefined;
+    return components.length === 1 && components.every((component) => component === "normal" || (isCssTimeValue(component) && !component.startsWith("-"))) ? arbitrary : undefined;
   }
-  return value === "normal" ? value : h.time(value);
+  if (value === "normal") return value;
+  const time = h.time(value);
+  return time?.startsWith("-") ? undefined : time;
 }
 
 function validatedColorHandler(property: "accent-color" | "caret-color") {

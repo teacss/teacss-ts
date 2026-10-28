@@ -105,6 +105,19 @@ describe("decodeArbitraryValue", () => {
     expect(decodeArbitraryValue("[calc(1px+2px)_url(a1+b.svg)]")).toEqual("calc(1px + 2px) url(a1+b.svg)");
   });
 
+  it("keeps exponent signs in math functions", () => {
+    expect(decodeArbitraryValue("[calc(1e-3px*2)]")).toEqual("calc(1e-3px * 2)");
+    expect(decodeArbitraryValue("[calc(2.5E+1-1e2)]")).toEqual("calc(2.5E+1 - 1e2)");
+    expect(decodeArbitraryValue("[min(1e-2px,1px)]")).toEqual("min(1e-2px,1px)");
+  });
+
+  it("spaces operators in every math function", () => {
+    expect(decodeArbitraryValue("[round(to-zero,100%-2px,1px)]")).toEqual("round(to-zero,100% - 2px,1px)");
+    expect(decodeArbitraryValue("[ATAN2(1px-2px,3px)]")).toEqual("ATAN2(1px - 2px,3px)");
+    expect(decodeArbitraryValue("[rem(10px+1px,3px)]")).toEqual("rem(10px + 1px,3px)");
+    expect(decodeArbitraryValue("[1rem-2px]")).toEqual("1rem-2px");
+  });
+
   it("keeps type-hint handling unchanged", () => {
     expect(decodeArbitraryValue("[string:hello_world]")).toEqual("hello world");
     expect(decodeArbitraryValue("[string:hello__world]")).toEqual("hello  world");

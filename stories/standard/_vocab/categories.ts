@@ -157,7 +157,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "anchor-scope", prefixes: ["anchor-scope"], values: ["none", "all", "--anchor", "[--anchor,_--tooltip]", "$scope"], globals: true },
     { property: "position-anchor", prefixes: ["position-anchor"], values: ["normal", "none", "auto", "match-parent", "--anchor", "--tooltip", "$anchor"], globals: true },
     { property: "position-area", prefixes: ["position-area"], values: [...c.positionAreaValues, "none", "[top_left]", "[bottom_right]", "$area"], globals: true },
-    { property: "position-visibility", prefixes: ["position-vis"], values: [...c.positionVisibilityValues, "[anchor-valid_no-overflow]", "$visibility"], globals: true },
+    { property: "position-visibility", prefixes: ["position-vis"], values: [...c.positionVisibilityValues, "[anchors-valid_no-overflow]", "$visibility"], globals: true },
     { property: "position-try", prefixes: ["position-try"], values: [...c.positionTryValues, "--fallback", "[most-height_flip-block]", "[most-width_flip-inline,_--fallback]", "$try"], globals: true },
   ],
 
@@ -552,7 +552,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "hyphens", prefixes: ["hyphens"], values: [...c.hyphensValues, "[manual]", "$hyphens"], globals: true },
     { property: "hyphenate-character", prefixes: ["hyphenate-character"], values: ["auto", "$hy"], globals: true },
     { property: "hyphenate-limit-zone", prefixes: ["hyphenate-limit-zone"], values: ["0", "2", "25%", "[4em]", "$zone"], globals: true },
-    { property: "hyphenate-limit-chars", prefixes: ["hyphenate-limit-chars"], values: ["auto", "0", "2", "6", "[auto_3_4]", "$chars"], globals: true },
+    { property: "hyphenate-limit-chars", prefixes: ["hyphenate-limit-chars"], values: ["auto", "1", "2", "6", "[auto_3_4]", "$chars"], globals: true },
     { property: "hyphenate-limit-lines", prefixes: ["hyphenate-limit-lines"], values: ["no-limit", "0", "1", "2", "$lines"], globals: true },
     { property: "hyphenate-limit-last", prefixes: ["hyphenate-limit-last"], values: [...c.hyphenateLimitLastValues, "[spread]", "$last"], globals: true },
     { property: "vertical-align", prefixes: ["vertical-align"], values: [...c.verticalAlignValues, "10px", "-0.2em", "50%", "[middle]", "$verticalAlign"], globals: true },

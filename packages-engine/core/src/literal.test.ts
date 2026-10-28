@@ -158,6 +158,11 @@ describe("spaceCalcOperators", () => {
     expect(spaceCalcOperators("calc(1px/* keep */+2px)")).toEqual("calc(1px/* keep */ + 2px)");
   });
 
+  test("spaces operators in every CSS Values 4 math function", () => {
+    expect(spaceCalcOperators("round(to-zero,100%-2px,1px)")).toEqual("round(to-zero,100% - 2px,1px)");
+    expect(spaceCalcOperators("Hypot(1e-3px*2,3px)")).toEqual("Hypot(1e-3px * 2,3px)");
+  });
+
   test("normalizes each math function in a compound value", () => {
     expect(spaceCalcOperators("min(100%-1rem,50px) max(20px+1rem,30px)")).toEqual("min(100% - 1rem,50px) max(20px + 1rem,30px)");
   });

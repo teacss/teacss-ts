@@ -32,7 +32,7 @@ describe("value handler", () => {
     expect(h.bracket("[calc(1*2)]")).toEqual("calc(1 * 2)");
 
     expect(h.bracket("[calc(var(--min-width)_-_2_*_var(--col-gap))]")).toEqual("calc(var(--min-width) - 2 * var(--col-gap))");
-    expect(h.bracket("[calc(1e-3px+2px)]")).toEqual("calc(1e - 3px + 2px)");
+    expect(h.bracket("[calc(1e-3px+2px)]")).toEqual("calc(1e-3px + 2px)");
   });
 
   it("bracket curly", () => {
