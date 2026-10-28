@@ -1,7 +1,7 @@
 {
   "bg-color:neutral-100": "/* layer: utilities */\n.bg-color\\:neutral-100{background-color:var(--color-neutral-100);}",
   "bg-color:neutral-150": "/* layer: utilities */\n.bg-color\\:neutral-150{background-color:var(--color-neutral-150);}",
-  "bg-color:neutral-200@aria-[current=page]": "/* layer: utilities */\n.bg-color\\:neutral-200\\@aria-\\[current\\=page\\][aria-current=\"page\"]{background-color:var(--color-neutral-200);}",
+  "bg-color:primary-200@aria-[current=page]": "/* layer: utilities */\n.bg-color\\:primary-200\\@aria-\\[current\\=page\\][aria-current=\"page\"]{background-color:var(--color-primary-200);}",
   "border-color:neutral-500": "/* layer: utilities */\n.border-color\\:neutral-500{border-color:var(--color-neutral-500);}",
   "border-e-width:1": "/* layer: utilities */\n.border-e-width\\:1{border-inline-end-width:1px;}",
   "border-width:1": "/* layer: utilities */\n.border-width\\:1{border-width:1px;}",
@@ -37,7 +37,6 @@
   "stack-column": "/* layer: shortcuts */\n.stack-column{display:flex;flex-direction:column;}",
   "text-color:neutral-900": "/* layer: utilities */\n.text-color\\:neutral-900{color:var(--color-neutral-900);}",
   "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",
-  "text-color:primary-900@aria-[current=page]": "/* layer: utilities */\n.text-color\\:primary-900\\@aria-\\[current\\=page\\][aria-current=\"page\"]{color:var(--color-primary-900);}",
   "w:[10rem]": "/* layer: utilities */\n.w\\:\\[10rem\\]{width:10rem;}",
   "w:[11rem]": "/* layer: utilities */\n.w\\:\\[11rem\\]{width:11rem;}",
   "w:[30rem]": "/* layer: utilities */\n.w\\:\\[30rem\\]{width:30rem;}",
