@@ -25,6 +25,42 @@ export function themeColorVariable(generator: TeacssGenerator): ((name: string, 
 }
 
 /**
+ * Where `var()` cannot be read, a role step (`var(--color-ink-500)`,
+ * `var(--color-ink-000, white)`) followed to the palette step it names, whose
+ * theme value is the light-mode literal; a role may name another role.
+ */
+function themeColorLiteral(generator: TeacssGenerator): (name: string, step: string) => string | undefined {
+  const theme = generator.config.theme as Record<string, unknown>;
+  const colors = Object.hasOwn(theme, "colors") && theme.colors != null && typeof theme.colors === "object" ? (theme.colors as Record<string, unknown>) : {};
+  const lookup = (name: string, step: string) => {
+    const family = Object.hasOwn(colors, name) ? colors[name] : undefined;
+    return family != null && typeof family === "object" && Object.hasOwn(family, step) ? (family as Record<string, unknown>)[step] : undefined;
+  };
+  return (name, step) => {
+    let value = lookup(name, step);
+    // A chain longer than the number of families is a cycle.
+    for (let hop = 0; hop <= Object.keys(colors).length && typeof value === "string"; hop++) {
+      const reference = roleReference(value, step);
+      if (!reference) break;
+      const next = lookup(reference.palette, step) ?? reference.fallback;
+      if (next === undefined) break;
+      value = next;
+    }
+    return typeof value === "string" ? value : undefined;
+  };
+}
+
+/** The palette and fallback of `var(--color-<palette>-<step>[, <fallback>])`. */
+function roleReference(value: string, step: string): { palette: string; fallback?: string } | undefined {
+  if (!value.startsWith("var(--color-") || !value.endsWith(")")) return;
+  const inner = value.slice("var(--color-".length, -1);
+  const comma = inner.indexOf(",");
+  const variable = comma === -1 ? inner : inner.slice(0, comma).trimEnd();
+  if (!variable.endsWith(`-${step}`)) return;
+  return { palette: variable.slice(0, -step.length - 1), fallback: comma === -1 ? undefined : inner.slice(comma + 1).trim() };
+}
+
+/**
  * Resolve a TeaCSS declaration-value function without mutating an adapter's
  * source. `literalColors` keeps theme colors literal where `var()` is rejected,
  * such as `@property` descriptors.
@@ -42,7 +78,7 @@ export async function resolveCssFunction(generator: TeacssGenerator, node: Funct
         if (remains.length > 1) defaultValueLoc = [remains[1].loc!.start.offset, node.children.last!.loc!.end.offset];
       }
 
-      let value = transformThemeString(node.children.first.value, generator.config.theme, !defaultValueLoc && throwOnMissing, literalColors ? undefined : themeColorVariable(generator));
+      let value = transformThemeString(node.children.first.value, generator.config.theme, !defaultValueLoc && throwOnMissing, literalColors ? themeColorLiteral(generator) : themeColorVariable(generator));
       if (value === undefined && defaultValueLoc) {
         const fallback = readSourceRange(defaultValueLoc[0], defaultValueLoc[1]);
         value = await resolveNestedCssFunctions(generator, fallback, throwOnMissing, literalColors);
@@ -58,7 +94,7 @@ export async function resolveCssFunction(generator: TeacssGenerator, node: Funct
       if (params.length === 0) throw new Error("icon() expects at least one argument");
 
       let [icon, color] = params as [string, string?];
-      if (color) color = encodeURIComponent(transformThemeFn(color, generator.config.theme, throwOnMissing));
+      if (color) color = encodeURIComponent(transformThemeFn(color, generator.config.theme, throwOnMissing, themeColorLiteral(generator)));
       return resolveIconValue(generator, icon, color);
     }
   }

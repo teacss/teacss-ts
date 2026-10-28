@@ -1001,3 +1001,24 @@ it("strips a stray entry directive after a Sass line comment holding a quote", a
   await transformDirectives(code, generator, {}, "/p/a.scss");
   expect(code.toString()).toEqual("// don't\n\n.a { color: red; }");
 });
+
+it("reads a role color as its palette literal in descriptors and icon() colors", async () => {
+  const generator = await createGenerator({ presets: [presetStandard(), presetIcons({ collections: { test: { tea: ICON_SVG } } })] });
+  const code = new MagicString(
+    `@property --a{syntax:"<color>";inherits:false;initial-value:theme('colors.primary.500')}@property --b{syntax:"<color>";inherits:false;initial-value:theme('colors.neutral.100')}.x{background-image:icon("test-tea", "theme(colors.red.500)")}.y{background-image:icon("test-tea", "theme(colors.primary.500)")}`,
+  );
+  await transformDirectives(code, generator as any, {}, "test.css");
+  const out = code.toString();
+  expect(out).toStartWith('@property --a{syntax:"<color>";inherits:false;initial-value:oklch(88.4% 0 0)}@property --b{syntax:"<color>";inherits:false;initial-value:oklch(99.1% 0 0)}');
+  expect(out).not.toContain("var(");
+  expect(out).toContain("fill='oklch(85.7%25%200.075%2017.868)'");
+  expect(out).toContain("fill='oklch(88.4%25%200%200)'");
+});
+
+it("follows a role through roles and var() fallbacks to its palette literal", async () => {
+  const colors = { ink: { "000": "#fff", "500": "#123456" }, primary: { "000": "var(--color-ink-000, white)", "500": "var(--color-ink-500)" }, focused: { "500": "var(--color-primary-500)" }, lost: { "000": "var(--color-gone-000, white)" } };
+  const generator = await createGenerator<object>({ theme: { colors } });
+  const code = new MagicString("@property --a{initial-value:theme('colors.primary.500')}@property --b{initial-value:theme('colors.focused.500/50')}@property --c{initial-value:theme('colors.primary.000')}@property --d{initial-value:theme('colors.lost.000')}");
+  await transformDirectives(code, generator, {}, "test.css");
+  expect(code.toString()).toEqual("@property --a{initial-value:#123456}@property --b{initial-value:rgb(18 52 86 / 50%)}@property --c{initial-value:#fff}@property --d{initial-value:white}");
+});
