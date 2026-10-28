@@ -104,22 +104,53 @@ function findHostGroupBoundary(code: string, open: number, limit = code.length):
 
 const trailingConditionBoundaryRE = /[\s'"`;{},\])]/;
 
+function isTrailingConditionBoundary(code: string, index: number): boolean {
+  const ch = code[index]!;
+  return trailingConditionBoundaryRE.test(ch) || (ch === "/" && (code[index + 1] === "/" || code[index + 1] === "*"));
+}
+
 /** Read the `@cond` run immediately after `}`, stopping at a host boundary. */
 function readTrailingConditions(code: string, from: number, limit = code.length): { conds: string; end: number } {
   if (code[from] !== "@") return { conds: "", end: from };
   const state: LiteralState = { closers: [] };
   let i = from;
   for (; i < limit; i++) {
-    const ch = code[i];
     const consumed = consumeLiteral(code, i, state);
     if (consumed !== undefined) {
       i = consumed;
       continue;
     }
-    if (ch === "/" && (code[i + 1] === "/" || code[i + 1] === "*") && state.closers.length === 0) break;
-    if (trailingConditionBoundaryRE.test(ch) && state.closers.length === 0) break;
+    if (state.closers.length === 0 && isTrailingConditionBoundary(code, i)) break;
   }
   return { conds: code.slice(from, i), end: i };
+}
+
+/** A group's `!` and `@` conditions after its `}`; the `!` makes every member important. */
+function readGroupSuffix(code: string, from: number, limit = code.length): { conds: string; end: number; important: boolean } {
+  const important = code[from] === "!" && (from + 1 >= limit || code[from + 1] === "@" || isTrailingConditionBoundary(code, from + 1));
+  return { ...readTrailingConditions(code, from + Number(important), limit), important };
+}
+
+const skipKeyRE = /@teacss-skip-bracket-[\da-z]{6}/y;
+
+/** The member with `!` before its own conditions, as `p:4@md` becomes `p:4!@md`; a masked bracket's key is part of the declaration. */
+function groupMember(member: string, important: boolean): string {
+  if (!important) return member;
+  const state: LiteralState = { closers: [] };
+  let index = 0;
+  for (; index < member.length; index++) {
+    const consumed = consumeLiteral(member, index, state);
+    if (consumed !== undefined) {
+      index = consumed;
+      continue;
+    }
+    if (state.closers.length > 0 || member[index] !== "@") continue;
+    skipKeyRE.lastIndex = index;
+    if (!skipKeyRE.test(member)) break;
+    index = skipKeyRE.lastIndex - 1;
+  }
+  const declaration = member.slice(0, index);
+  return `${declaration}${declaration.endsWith("!") ? "" : "!"}${member.slice(index)}`;
 }
 
 /** Keep host classification semicolon-only; expansion also splits settled inner members. */
@@ -178,10 +209,10 @@ function expandUnambiguousJsxTextGroup(code: string, open: number): ExpandedJsxT
   if (!isUnambiguousJsxTextGroupBody(body)) return;
   const declarations = splitDeclarations(body, true);
   if (declarations.length === 0) return;
-  const { conds, end } = readTrailingConditions(code, boundary.index + 1);
+  const { conds, end, important } = readGroupSuffix(code, boundary.index + 1);
   return {
     end,
-    value: declarations.map((declaration) => `${declaration}${conds}`).join(" "),
+    value: declarations.map((declaration) => `${groupMember(declaration, important)}${conds}`).join(" "),
   };
 }
 
@@ -992,6 +1023,8 @@ function updateExpressionEndState(code: string, index: number, current: boolean,
 
 function startsRegexLiteral(code: string, slash: number, forceRegex = false, canEndExpression?: boolean): boolean {
   if (code[slash + 1] === "/" || code[slash + 1] === "*") return false;
+  // `</` opens a closing tag in markup; comparing against a regex literal is never meant.
+  if (code[slash - 1] === "<") return false;
   if (forceRegex) return true;
   if (canEndExpression !== undefined) return !canEndExpression;
   let before = slash - 1;
@@ -1096,6 +1129,16 @@ function jsxTagCandidate(code: string, start: number): JsxTagCandidate | undefin
     if (!/[\s/>]/.test(boundary ?? "") && !(boundary === "<" && !closing)) return;
   }
   return { closing, name: code.slice(nameStart, nameEnd), nameEnd };
+}
+
+const htmlVoidElements = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
+
+/**
+ * An HTML void element never has a closing tag, so in markup hosts its `>` closes it. Only the
+ * lowercase name counts: `<Link>` or `<Input>` is a component with children.
+ */
+function isHtmlVoidTag(jsxPolicy: SourceJsxPolicy, name: string): boolean {
+  return jsxPolicy === "auto" && htmlVoidElements.has(name);
 }
 
 function jsxTypeArgumentsEnd(code: string, start: number, cachedEnds: Map<number, number>): number {
@@ -1519,7 +1562,7 @@ function indexMatchedJsxOpenings(code: string, typeArgumentEnds: Map<number, num
 
       let before = index - 1;
       while (/\s/.test(code[before] ?? "")) before--;
-      const selfClosing = !frame.closing && code[before] === "/";
+      const selfClosing = !frame.closing && (code[before] === "/" || isHtmlVoidTag(jsxPolicy, frame.name));
       frames.pop();
       if (frame.closing) {
         const element = frames.at(-1);
@@ -1680,6 +1723,20 @@ function indexMatchedJsxOpenings(code: string, typeArgumentEnds: Map<number, num
   return matched;
 }
 
+interface JsxTagFacts {
+  /** `-1` without type arguments. */
+  typeEnd: number;
+  void: boolean;
+}
+
+const noJsxTag: JsxTagFacts = { typeEnd: -1, void: false };
+
+function jsxTagFacts(code: string, start: number, jsxPolicy: SourceJsxPolicy, typeArgumentEnds: Map<number, number>): JsxTagFacts {
+  const candidate = jsxTagCandidate(code, start);
+  if (!candidate) return noJsxTag;
+  return { typeEnd: indexedTagTypeEnd(code, candidate, typeArgumentEnds), void: !candidate.closing && isHtmlVoidTag(jsxPolicy, candidate.name) };
+}
+
 function isLikelyJsxRootOpening(start: number, canEndExpression: boolean, matchedOpenings: ReadonlySet<number>): boolean {
   return !canEndExpression && matchedOpenings.has(start);
 }
@@ -1790,7 +1847,7 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
   let jsxDepth = 0;
   let jsxExpressionBraceDepth = 0;
   let jsxMode: "tag" | "text" | undefined;
-  let jsxTagTypeEnd = -1;
+  let jsxTag = noJsxTag;
   const jsxClassExpressionRoles: boolean[] = [];
   const jsxResumeModes: Array<"G" | "T"> = [];
   const jsxRoots: JsxRootFrame[] = [];
@@ -1917,12 +1974,11 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
       } else if (ch === "<" && (code[i + 1] === "/" || code[i + 1] === ">" || /[A-Z_$a-z]/.test(code[i + 1] ?? ""))) {
         jsxClosingTag = code[i + 1] === "/";
         jsxMode = "tag";
-        const candidate = jsxTagCandidate(code, i);
-        jsxTagTypeEnd = candidate ? indexedTagTypeEnd(code, candidate, jsxTypeArgumentEnds) : -1;
+        jsxTag = jsxTagFacts(code, i, jsxPolicy, jsxTypeArgumentEnds);
       }
       i++;
       continue;
-    } else if (jsxMode === "tag" && i <= jsxTagTypeEnd) {
+    } else if (jsxMode === "tag" && i <= jsxTag.typeEnd) {
       i++;
       continue;
     } else if (jsxMode === "tag" && ch === "{") {
@@ -1940,7 +1996,7 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
     } else if (jsxMode === "tag" && ch === ">") {
       let before = i - 1;
       while (/\s/.test(code[before] ?? "")) before--;
-      const selfClosing = code[before] === "/";
+      const selfClosing = code[before] === "/" || jsxTag.void;
       if (jsxClosingTag) jsxDepth = Math.max(0, jsxDepth - 1);
       else if (!selfClosing) jsxDepth++;
 
@@ -1953,7 +2009,7 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
         jsxMode = "text";
       }
       jsxClosingTag = false;
-      jsxTagTypeEnd = -1;
+      jsxTag = noJsxTag;
       i++;
       continue;
     } else if (jsxMode === "tag" && ch !== "'" && ch !== '"') {
@@ -1963,8 +2019,7 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
       appendOwn(jsxRoots, { baseDepth: jsxDepth, resumeExpression: jsxExpressionBraceDepth > 0 });
       jsxClosingTag = false;
       jsxMode = "tag";
-      const candidate = jsxTagCandidate(code, i);
-      jsxTagTypeEnd = candidate ? indexedTagTypeEnd(code, candidate, jsxTypeArgumentEnds) : -1;
+      jsxTag = jsxTagFacts(code, i, jsxPolicy, jsxTypeArgumentEnds);
       i++;
       continue;
     } else if (ch === "\\") {
@@ -2132,7 +2187,7 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
     }
 
     const body = code.slice(i + 1, end);
-    const { conds, end: after } = readTrailingConditions(code, end + 1, literalLimit);
+    const { conds, end: after, important } = readGroupSuffix(code, end + 1, literalLimit);
     const decls = splitDeclarations(body, true);
     if (decls.length === 0) {
       i++;
@@ -2141,7 +2196,7 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
     out += code.slice(copiedUntil, i);
     copiedUntil = after;
     if (previousExpansionEnd === i && out.length > 0 && !/\s/.test(out.at(-1)!)) out += " ";
-    out += decls.map((d) => `${d}${conds}`).join(" ");
+    out += decls.map((d) => `${groupMember(d, important)}${conds}`).join(" ");
     previousExpansionEnd = after;
     if (inTemplateText) template.cssBoundary = after;
     else if (hostQuote || hostComment) hostLiteralCssBoundary = after;
@@ -2332,7 +2387,7 @@ function expandClassGroupPass(code: string, nesting?: NestedGroupSignal): string
     }
     const end = boundary.index;
     const body = code.slice(index + 1, end);
-    const { conds, end: after } = readTrailingConditions(code, end + 1);
+    const { conds, end: after, important } = readGroupSuffix(code, end + 1);
     const declarations = splitDeclarations(body, true);
     if (declarations.length === 0) {
       out += ch;
@@ -2340,7 +2395,7 @@ function expandClassGroupPass(code: string, nesting?: NestedGroupSignal): string
       continue;
     }
     if (previousExpansionEnd === index && out.length > 0 && !/\s/.test(out.at(-1)!)) out += " ";
-    out += declarations.map((declaration) => `${declaration}${conds}`).join(" ");
+    out += declarations.map((declaration) => `${groupMember(declaration, important)}${conds}`).join(" ");
     previousExpansionEnd = after;
     index = after;
   }

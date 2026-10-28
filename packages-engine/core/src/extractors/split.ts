@@ -1,5 +1,5 @@
 import { expandGroupsReportingNesting, MAX_GROUP_NESTING, type SourceJsxPolicy } from "../group";
-import { appendOwnArrayValue, balancedLiteralEnd, isHostArrayStart, isHostStringArrayStart } from "../literal-internal";
+import { appendOwnArrayValue, balancedLiteralEnd, isHostArrayStart, isHostStringArrayStart, isStringList } from "../literal-internal";
 import type { Extractor } from "../types";
 import { hash } from "../utils/source";
 
@@ -338,6 +338,8 @@ function bracketRanges(code: string, preserveHostComputedKeys = false): Array<re
   let lastSplitBoundary = -1;
   let tokenHasSlash = false;
   let structuralCondition = false;
+  // The `:` right after a host string array or computed key, as in `c?["p:4"]:["m:2"]`.
+  let hostListColon = -1;
 
   function resetBracket() {
     structuralCondition = false;
@@ -437,8 +439,13 @@ function bracketRanges(code: string, preserveHostComputedKeys = false): Array<re
       const end = i + 1;
       let candidate = false;
       if (lastSplitBoundary > start) {
-        const attachedToValue = structuralCondition || code[start - 1] === ":" || code[start - 1] === "@";
-        const attachedToDeclaration = code[end] === ":" && !!code[end + 1] && !splitBoundaryRE.test(code[end + 1]);
+        const attachedToValue = structuralCondition || (code[start - 1] === ":" && hostListColon !== start - 1) || code[start - 1] === "@";
+        // `[&]:content:…` prefixes a declaration; `["p:4"]:` is a host array or key.
+        let colon = end;
+        while (/\s/.test(code[colon] ?? "")) colon++;
+        const hostList = code[colon] === ":" && isStringList(code, start, end);
+        if (hostList) hostListColon = colon;
+        const attachedToDeclaration = code[end] === ":" && !!code[end + 1] && !splitBoundaryRE.test(code[end + 1]) && !hostList;
         candidate = (attachedToValue && !isHostArrayStart(code, start)) || (attachedToDeclaration && !(preserveHostComputedKeys && isHostComputedKeyBeforeStringArray(code, end)));
         if (candidate) appendOwnArrayValue(candidates, [start, end]);
       }
