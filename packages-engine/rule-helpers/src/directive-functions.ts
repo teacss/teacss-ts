@@ -10,8 +10,16 @@ export function hasIconFn(str: string): boolean {
   return hasCssFunction(str, "icon");
 }
 
+/** Each fallback level is a stack frame, so its depth is bounded like CSS block nesting. */
+const maxFallbackNesting = 512;
+
 export function transformThemeFn(code: string, theme: Record<string, any>, throwOnMissing = true, colorVariable?: ThemeColorVariable) {
+  return transformThemeFnAt(code, theme, throwOnMissing, colorVariable, 0);
+}
+
+function transformThemeFnAt(code: string, theme: Record<string, any>, throwOnMissing: boolean, colorVariable: ThemeColorVariable | undefined, depth: number): string {
   if (!hasThemeFn(code)) return code;
+  if (depth > maxFallbackNesting) throw new Error("theme() fallbacks nest too deeply");
 
   const output: string[] = [];
   let copiedUntil = 0;
@@ -29,7 +37,7 @@ export function transformThemeFn(code: string, theme: Record<string, any>, throw
 
     // A declared fallback answers a missing key, so only a call without one reports.
     const resolved = transformThemeString(call.argument, theme, call.fallback === undefined && throwOnMissing, colorVariable);
-    const value = resolved ?? (call.fallback === undefined ? undefined : transformThemeFn(call.fallback, theme, throwOnMissing, colorVariable));
+    const value = resolved ?? (call.fallback === undefined ? undefined : transformThemeFnAt(call.fallback, theme, throwOnMissing, colorVariable, depth + 1));
     if (value !== undefined) {
       output.push(code.slice(copiedUntil, start), value);
       copiedUntil = call.end;
