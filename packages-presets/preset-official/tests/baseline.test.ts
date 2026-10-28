@@ -173,6 +173,11 @@ const changed = new Set<string>([
   "divider",
   // teacss-rs #632: the grid shell's input and affixes follow compact density.
   "input-shell--grid",
+  // teacss-rs #638: the sticky footer paints the dialog surface, pinned rows sit
+  // above cell components, and the step scroller is capped by its container.
+  "modal-footer",
+  "table--pin-rows",
+  "step-group",
 ]);
 const added: string[] = [
   // v08 §2.1

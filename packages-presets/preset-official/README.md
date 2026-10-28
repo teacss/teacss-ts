@@ -78,8 +78,8 @@ For Skeleton, put sizing text inside a child and mark the decorative container
 `aria-hidden="true"`; transparent direct text can reappear in forced colors.
 Its default `rd:1x` does not depend on sibling position; override the root radius
 explicitly when a different outline is needed.
-Keep a visible loading explanation outside it. Supply a static background for
-reduced motion and an outline in forced colors; do not put focusable controls
+Keep a visible loading explanation outside it. Under reduced motion it keeps a
+static `neutral-200` fill. Supply an outline in forced colors; do not put focusable controls
 inside the placeholder or rely on CSS to hide sensitive content.
 
 `reset-checkbox` and `reset-radio` remove native presentation. Add labelled

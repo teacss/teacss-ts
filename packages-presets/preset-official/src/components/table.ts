@@ -35,7 +35,7 @@ export const tableShortcuts: CustomShortcut[] = [
   ["table-sort--ascending", ["opacity:100@::after", "rotate:225@::after"], { sort: 1 }],
   ["table-sort--descending", ["opacity:100@::after", "rotate:45@::after"], { sort: 1 }],
   ["table-caption", ["caption-side:bottom", "m-u:3", "text-align:start", "font-size:1x", "line-height:2x"]],
-  ["table--pin-rows", ["pos:sticky@[:where(&)_>_thead]", "i-t:0@[:where(&)_>_thead]", "z-index:1@[:where(&)_>_thead]", "pos:sticky@[:where(&)_>_tfoot]", "i-b:0@[:where(&)_>_tfoot]", "z-index:1@[:where(&)_>_tfoot]"]],
+  ["table--pin-rows", ["pos:sticky@[:where(&)_>_thead]", "i-t:0@[:where(&)_>_thead]", "z-index:2@[:where(&)_>_thead]", "pos:sticky@[:where(&)_>_tfoot]", "i-b:0@[:where(&)_>_tfoot]", "z-index:2@[:where(&)_>_tfoot]"]],
   [
     "table--pin-cols",
     ["pos:sticky@[:where(&)_>_tbody_>_tr_>_th]", "i-s:0@[:where(&)_>_tbody_>_tr_>_th]", "z-index:1@[:where(&)_>_tbody_>_tr_>_th]", "pos:sticky@[:where(&)_>_:is(thead,tfoot)_>_tr_>_:first-child]", "i-s:0@[:where(&)_>_:is(thead,tfoot)_>_tr_>_:first-child]", "z-index:2@[:where(&)_>_:is(thead,tfoot)_>_tr_>_:first-child]"],

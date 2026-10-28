@@ -80,3 +80,42 @@ describe("physical sheet edges", () => {
     });
   }
 });
+
+describe("teacss-rs #638 surfaces and layering", () => {
+  const declaration = (rules: string, property: string) => new RegExp(`[{;]${property}:([^;}]+)`, "u").exec(rules)?.[1];
+  const plainRule = (output: string, name: string) => new RegExp(`(?:^|\\})\\.${name}\\{([^}]*)\\}`, "u").exec(output)?.[1] ?? "";
+
+  test("a sticky modal footer paints the dialog surface", async () => {
+    const footer = plainRule(await css("modal-footer"), "modal-footer");
+    const surface = plainRule(await css("material-dialog"), "material-dialog");
+    expect(declaration(`{${footer}`, "position")).toBe("sticky");
+    expect(declaration(`{${surface}`, "background-color")).toBeString();
+    expect(declaration(`{${footer}`, "background-color")).toBe(declaration(`{${surface}`, "background-color"));
+  });
+
+  test("step-group scrolls inside its container", async () => {
+    const group = `{${plainRule(await css("step-group"), "step-group")}`;
+    expect(declaration(group, "overflow-x")).toBe("auto");
+    expect(declaration(group, "max-width")).toBe("100%");
+  });
+
+  test("skeleton keeps a static fill under reduced motion", async () => {
+    const reduced = /@media \(prefers-reduced-motion: reduce\)\{([^@]*)\}/u.exec(await css("skeleton"))?.[1] ?? "";
+    expect(declaration(reduced, "animation")).toBe("none !important");
+    expect(declaration(reduced, "background-color")).toEndWith("!important");
+  });
+
+  test("pinned table rows paint above the layered components a cell can hold", () => {
+    const zIndexes = (name: string, scope = "") =>
+      body(name)
+        .filter((token) => token.startsWith("z-index:") && token.includes(scope))
+        .map((token) => Number(token.slice("z-index:".length).split("@")[0]));
+    const pinned = zIndexes("table--pin-rows");
+    expect(pinned).toHaveLength(2);
+    for (const [name, scope] of [["avatar"], ["avatar-image"], ["indicator-item"], ["step-marker"], ["floating-label"], ["filter"], ["join"], ["table--pin-cols", "tbody"]] as const) {
+      const layers = zIndexes(name, scope);
+      expect({ name, layers: layers.length > 0 }).toEqual({ name, layers: true });
+      for (const layer of layers) expect({ name, layer, below: pinned.every((pin) => pin > layer) }).toEqual({ name, layer, below: true });
+    }
+  });
+});
