@@ -22,6 +22,8 @@ export interface TransformerDirectivesOptions {
 
 export interface TransformerDirectivesContext {
   code: MagicStringLike;
+  /** The stylesheet as css-tree reads it, offset for offset with `code.original`. */
+  source: string;
   generator: TeacssGenerator;
   options: TransformerDirectivesOptions;
   applyVariable: string[];

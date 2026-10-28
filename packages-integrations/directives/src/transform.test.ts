@@ -153,18 +153,18 @@ it("resolves theme() inside @apply arbitrary values", async () => {
 
   const plain = new MagicString('.btn{ @apply bg-color:[theme("colors.brand.500")]; }');
   await transformDirectives(plain, generator, {}, "test.css");
-  expect(plain.toString()).toContain("background-color:#0f766e");
+  expect(plain.toString()).toMatch(/^\.btn\{ background-color:var\(--color-brand-500\); \}\n[\s\S]*--color-brand-500:#0f766e;/);
   expect(plain.toString()).not.toContain("theme(");
 
   const variable = new MagicString('.btn{ --at-apply: bg-color:[theme("colors.brand.500")]; }');
   await transformDirectives(variable, generator, {}, "test.css");
-  expect(variable.toString()).toContain("background-color:#0f766e");
+  expect(variable.toString()).toMatch(/^\.btn\{ background-color:var\(--color-brand-500\); \}\n[\s\S]*--color-brand-500:#0f766e;/);
   expect(variable.toString()).not.toContain("theme(");
 
   const conditioned = new MagicString('.btn{ @apply bg-color:[theme("colors.brand.500")]@hover; }');
   await transformDirectives(conditioned, generator, {}, "test.css");
   expect(conditioned.toString()).toContain(":hover");
-  expect(conditioned.toString()).toContain("background-color:#0f766e");
+  expect(conditioned.toString()).toMatch(/^\.btn:hover\{background-color:var\(--color-brand-500\);\}\n[\s\S]*--color-brand-500:#0f766e;/);
   expect(conditioned.toString()).not.toContain("theme(");
 });
 
@@ -219,7 +219,7 @@ it("resolves a theme() fallback inside @apply arbitrary values", async () => {
 
   const present = new MagicString('.btn{ @apply bg-color:[theme("colors.brand.500",#ff0000)]; }');
   await transformDirectives(present, generator, {}, "test.css");
-  expect(present.toString()).toContain("background-color:#0f766e");
+  expect(present.toString()).toMatch(/^\.btn\{ background-color:var\(--color-brand-500\); \}\n[\s\S]*--color-brand-500:#0f766e;/);
   expect(present.toString()).not.toContain("theme(");
 
   const missing = new MagicString('.btn{ @apply bg-color:[theme("colors.brand.900",#ff0000)]; }');
@@ -800,4 +800,190 @@ it("keeps a generated fixed dependency global beside its local apply host", asyn
   const code = new MagicString(".panel{@apply fixture:local fixture:dependency;}");
   await transformDirectives(code, generator, {}, "panel.module.css");
   expect(code.toString()).toEqual(".panel{color:red;}:global(:where(.night,.night *)){--context:initial}");
+});
+
+it("rewrites an @screen head followed by any whitespace", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  for (const source of [".a{@screen\tmd{color:red}}", ".a{@screen\nmd{color:red}}"]) {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, "test.css");
+    expect(code.toString()).toEqual(".a{@media (min-width: 1024px){color:red}}");
+  }
+});
+
+it("reads a bare @apply to its end, mixing tokens with conditioned groups", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const padding = "padding:calc(var(--spacing) * 4);";
+  const margin = "margin:calc(var(--spacing) * 2);";
+  for (const [source, expected] of [
+    [".btn{ @apply p:4 {m:2}@hover; }", `.btn{ ${padding} }.btn:hover{${margin}}`],
+    [".btn{ @apply {m:2}@hover p:4; color: red }", `.btn{ ${padding} color: red }.btn:hover{${margin}}`],
+    [".btn{ color: red; @apply {p:4;m:2}@hover }", `.btn{ color: red;  }.btn:hover{${padding}${margin}}`],
+    [".a{ @apply {p:4} m:2@hover; }", `.a{ ${padding} }.a:hover{${margin}}`],
+    [".a{ @apply d:flex {p:4;m:2@md}!@hover; }", ".a{ display:flex; }.a:hover{padding:calc(var(--spacing) * 4) !important;}@media (min-width: 1024px){.a:hover{margin:calc(var(--spacing) * 2) !important;}}"],
+  ]) {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, "test.css");
+    expect(code.toString()).toEqual(expected);
+  }
+});
+
+it("reads a quoted @apply list across lines", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const padding = "padding:calc(var(--spacing) * 4);";
+  const margin = "margin:calc(var(--spacing) * 2);";
+  for (const [source, expected] of [
+    ['.a{ @apply "p:4\n m:2"; }', `.a{ ${padding}${margin} }`],
+    ['.a{ --at-apply: "{m:2}@hover\n p:4"; }', `.a{ ${padding} }.a:hover{${margin}}`],
+    ['.a{ @apply "p:4\n m:2"; }\n.b{ color: red; }', `.a{ ${padding}${margin} }\n.b{ color: red; }`],
+  ]) {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, "test.css");
+    expect(code.toString()).toEqual(expected);
+  }
+});
+
+it("reads // as a line comment in Sass, Less and Stylus stylesheets", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const source = ".a {\n  // note; more\n  @apply p:4; // tail; x\n  background: url(//cdn/a.png);\n}";
+  for (const filename of ["/p/a.scss", "/p/a.less", "/p/a.styl", "/p/App.vue?vue&type=style&index=0&lang.scss"]) {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, filename);
+    expect(code.toString()).toEqual(".a {\n  // note; more\n  padding:calc(var(--spacing) * 4); // tail; x\n  background: url(//cdn/a.png);\n}");
+  }
+});
+
+it("applies inside an at-rule nested in a style rule to the enclosing rule", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const margin = "margin:calc(var(--spacing) * 2);";
+  for (const [source, expected] of [
+    [".a{ color:red; @media (min-width:1px) { @apply m:2; } }", `.a{ color:red; @media (min-width:1px) { ${margin} } }`],
+    [".a{ @supports (x:y) { @apply m:2@hover; } }", `.a{ @supports (x:y) {  &:hover{${margin}}} }`],
+  ]) {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, "test.css");
+    expect(code.toString()).toEqual(expected);
+  }
+});
+
+it("applies inside @scope to the scoping root", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const padding = "padding:calc(var(--spacing) * 4);";
+  const margin = "margin:calc(var(--spacing) * 2);";
+  for (const [source, expected] of [
+    ["@scope (.card) { @apply p:4 m:2@hover; color: red; }", `@scope (.card) { ${padding} color: red; :scope:hover{${margin}}}`],
+    ["@scope (.card) { @media (x) { @apply m:2@hover; } }", `@scope (.card) { @media (x) {  :scope:hover{${margin}}} }`],
+    [".a{ @scope (.b) { @apply m:2; } }", `.a{ @scope (.b) { ${margin} } }`],
+    ["@scope (.card) { --at-apply: m:2; }", `@scope (.card) { ${margin} }`],
+  ]) {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, "test.css");
+    expect(code.toString()).toEqual(expected);
+  }
+});
+
+it("throws on @apply outside a style rule or @scope", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  for (const [source, body] of [
+    ["@apply p:4;", "p:4"],
+    ["@layer x { @apply p:4 }", "p:4"],
+    ["@media (x) { --at-apply: m:2; }", "m:2"],
+  ]) {
+    const code = new MagicString(source);
+    await expect(transformDirectives(code, generator, {}, "test.css")).rejects.toThrow(`[@teacss] @apply: "${body}" is outside a style rule or @scope in test.css`);
+  }
+});
+
+it("applies conditions before the host's pseudo-element, as the token form does", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const run = async (source: string) => {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, "test.css");
+    return code.toString();
+  };
+  expect(await run(".a::placeholder{@apply text-color:red-500@focus;}")).toEqual(".a:focus::placeholder{color:var(--color-red-500);}");
+  const host = await run(".a::before{@apply text-color:red-500@dark;}");
+  expect(host).toEqual(await run(".a{@apply text-color:red-500@::before@dark;}"));
+  expect(host.endsWith(")::before{color:var(--color-red-500);}")).toEqual(true);
+});
+
+it("meets a compound modifier's base class with the host when both are applied", async () => {
+  const generator = await createGenerator<Theme>({ presets: [presetStandard({ preflight: true }) as unknown as Preset<Theme>, presetOfficial()] });
+  const run = async (source: string) => {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, "test.css");
+    return code.toString();
+  };
+  for (const [base, modifier] of [
+    ["menu", "menu--horizontal"],
+    ["card", "card--side"],
+    ["field-group", "field-group--inline"],
+    ["input-shell", "input-shell--grid"],
+    ["popover-content", "popover-content--block-end"],
+  ]) {
+    const css = await run(`.x{@apply ${base} ${modifier};}`);
+    expect(css).not.toContain(`.${base}.x`);
+    expect(css).toContain(".x:is(.x)");
+    expect(await run(`.x{@apply ${modifier};}`)).toContain(`.${base}.x`);
+  }
+});
+
+it("reads a theme() palette or role step as the variable its utility writes", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const run = async (source: string) => {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, "test.css");
+    return code.toString();
+  };
+  for (const [theme, token] of [
+    ["colors.primary.500", "text-color:primary-500"],
+    ["colors.red.500/50", "text-color:red-500/50"],
+  ]) {
+    expect(await run(`.x{color:theme('${theme}');}`)).toEqual(await run(`.x{@apply ${token};}`));
+  }
+  expect(await run(".x{color:theme('colors.red.500')}")).toMatch(/^\.x\{color:var\(--color-red-500\)\}\n[\s\S]*--color-red-500:oklch\(85\.7% 0\.075 17\.868\);/);
+});
+
+it("mixes a theme() color variable at a percentage alpha", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  for (const [alpha, percentage] of [
+    ["0.4", "40%"],
+    [".5", "50%"],
+    ["50", "50%"],
+    ["25%", "25%"],
+    ["var(--a)", "calc(var(--a) * 100%)"],
+  ]) {
+    const code = new MagicString(`.x{color:theme('colors.blue.300 / ${alpha}')}`);
+    await transformDirectives(code, generator, {}, "test.css");
+    expect(code.toString()).toStartWith(`.x{color:color-mix(in oklab, var(--color-blue-300) ${percentage}, transparent)}`);
+  }
+});
+
+it("keeps theme() colors literal in descriptor blocks", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(`@property --brand{syntax:"<color>";inherits:false;initial-value:theme('colors.red.500')}@font-palette-values --p{font-family:X;override-colors:0 theme('colors.red.500/50')}.x{color:theme('colors.red.500')}`);
+  await transformDirectives(code, generator, {}, "test.css");
+  expect(code.toString()).toStartWith(`@property --brand{syntax:"<color>";inherits:false;initial-value:oklch(85.7% 0.075 17.868)}@font-palette-values --p{font-family:X;override-colors:0 oklch(85.7% 0.075 17.868 / 50%)}.x{color:var(--color-red-500)}`);
+});
+
+it("resolves @apply in style rules nested inside an at-rule block", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const padding = "padding:calc(var(--spacing) * 4);";
+  const margin = "margin:calc(var(--spacing) * 2);";
+  for (const [source, expected] of [
+    [".a { @media (x) { .b { @apply m:2; } } }", `.a { @media (x) { .b { ${margin} } } }`],
+    [".a { @media (x) { @apply m:2; .b { @apply p:4; } } }", `.a { @media (x) { ${margin} .b { ${padding} } } }`],
+    [".a { @scope (.b) { .x { @apply m:2; } } }", `.a { @scope (.b) { .x { ${margin} } } }`],
+  ]) {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, "test.css");
+    expect(code.toString()).toEqual(expected);
+  }
+});
+
+it("ends an unclosed string at its line, so later rules still transform", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const code = new MagicString('.a { content: "oops; }\n}\n.b { @apply p:4; }\n');
+  await transformDirectives(code, generator, {}, "test.css");
+  expect(code.toString()).toEqual('.a { content: "oops; }\n}\n.b { padding:calc(var(--spacing) * 4); }\n');
 });

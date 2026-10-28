@@ -45,6 +45,18 @@ describe("transformThemeString", () => {
     expect(transformThemeString("variable/50", { variable: "var(--brand)" })).toBe("color-mix(in oklab, var(--brand) 50%, transparent)");
   });
 
+  it("mixes a fractional or variable /alpha at a percentage", () => {
+    for (const [alpha, percentage] of [
+      ["0.4", "40%"],
+      [".5", "50%"],
+      ["1.5", "100%"],
+      ["25%", "25%"],
+      ["var(--a)", "calc(var(--a) * 100%)"],
+    ]) {
+      expect(transformThemeString(`variable/${alpha}`, { variable: "var(--brand)" })).toBe(`color-mix(in oklab, var(--brand) ${percentage}, transparent)`);
+    }
+  });
+
   it("resolves numeric theme values", () => {
     expect(transformThemeString("zero", { zero: 0 })).toBe("0");
     expect(transformThemeString("half", { half: 0.5 })).toBe("0.5");

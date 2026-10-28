@@ -2,7 +2,7 @@ import type { Atrule } from "css-tree";
 import { resolveScreenQuery } from "./screen-core";
 import type { TransformerDirectivesContext } from "./types";
 
-const screenRuleRE = /(@screen [^{]+).+/g;
+const screenRuleRE = /(@screen[ \t\n\r\f][^{]+).+/g;
 
 export function handleScreen({ code, generator }: TransformerDirectivesContext, node: Atrule) {
   if (node.prelude?.type !== "Raw") return;

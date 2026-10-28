@@ -10,7 +10,7 @@ export function hasIconFn(str: string): boolean {
   return hasCssFunction(str, "icon");
 }
 
-export function transformThemeFn(code: string, theme: Record<string, any>, throwOnMissing = true) {
+export function transformThemeFn(code: string, theme: Record<string, any>, throwOnMissing = true, colorVariable?: ThemeColorVariable) {
   if (!hasThemeFn(code)) return code;
 
   const output: string[] = [];
@@ -28,8 +28,8 @@ export function transformThemeFn(code: string, theme: Record<string, any>, throw
     if (!call.argument) throw new Error("theme() expect exact one argument, but got 0");
 
     // A declared fallback answers a missing key, so only a call without one reports.
-    const resolved = transformThemeString(call.argument, theme, call.fallback === undefined && throwOnMissing);
-    const value = resolved ?? (call.fallback === undefined ? undefined : transformThemeFn(call.fallback, theme, throwOnMissing));
+    const resolved = transformThemeString(call.argument, theme, call.fallback === undefined && throwOnMissing, colorVariable);
+    const value = resolved ?? (call.fallback === undefined ? undefined : transformThemeFn(call.fallback, theme, throwOnMissing, colorVariable));
     if (value !== undefined) {
       output.push(code.slice(copiedUntil, start), value);
       copiedUntil = call.end;
@@ -127,7 +127,14 @@ function skipMalformedThemeCall(code: string, cursor: number): number {
   return closing === -1 ? code.length : closing + 1;
 }
 
-export function transformThemeString(code: string, theme: Record<string, any>, throwOnMissing = true): string | undefined {
+/**
+ * The variable a palette or role utility writes for `colors.<name>.<step>`,
+ * which `theme()` reads instead of the theme value so modes and role switching
+ * reach it.
+ */
+export type ThemeColorVariable = (name: string, step: string) => string | undefined;
+
+export function transformThemeString(code: string, theme: Record<string, any>, throwOnMissing = true, colorVariable?: ThemeColorVariable): string | undefined {
   const alphaSeparator = code.indexOf("/");
   const rawKey = alphaSeparator < 0 ? code : code.slice(0, alphaSeparator);
   const rawAlpha = alphaSeparator < 0 ? undefined : code.slice(alphaSeparator + 1);
@@ -143,18 +150,31 @@ export function transformThemeString(code: string, theme: Record<string, any>, t
   }
 
   if (value != null && typeof value === "object") {
+    keys.push("DEFAULT");
     value = getOwn(value as Record<string, unknown>, "DEFAULT");
   }
+  if (colorVariable && keys.length === 3 && keys[0] === "colors") value = colorVariable(keys[1], keys[2]) ?? value;
   if (typeof value === "number" && Number.isFinite(value) && rawAlpha == null) return String(value);
   if (typeof value === "string") {
     if (!rawAlpha) return value;
     const alpha = normalizeThemeAlpha(rawAlpha);
     const color = parseCssColor(value);
-    return color ? colorToString(color, alpha) : `color-mix(in oklab, ${value} ${alpha}, transparent)`;
+    return color ? colorToString(color, alpha) : `color-mix(in oklab, ${value} ${colorMixPercentage(alpha)}, transparent)`;
   }
   if (throwOnMissing) {
     throw new Error(`theme("${code}") was not found`);
   }
+}
+
+/**
+ * A `color-mix()` percentage for a normalized alpha: a number is the 0–1
+ * fraction it is in a color's alpha slot, and anything else, such as
+ * `var(--a)`, is scaled as one.
+ */
+function colorMixPercentage(alpha: string): string {
+  if (alpha.endsWith("%")) return alpha;
+  if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(alpha)) return `calc(${alpha} * 100%)`;
+  return `${Math.round(Math.min(Math.max(Number(alpha), 0), 1) * 1e8) / 1e6}%`;
 }
 
 function normalizeThemeAlpha(alpha: string): string {

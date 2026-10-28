@@ -1,9 +1,9 @@
 import type { MagicStringLike, StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { toArray } from "@teacss/core";
 import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
-import type { Rule } from "css-tree";
+import type { CssNode, DeclarationList, Rule, WalkContext } from "css-tree";
 import { parse, walk } from "css-tree";
-import { handleApply } from "./apply";
+import { applyDirectiveBody, applyNoHostError, handleApply } from "./apply";
 import { generateApplyPreflights } from "./apply-preflights";
 import { handleFunction } from "./functions";
 import { handleScreen } from "./screen";
@@ -12,7 +12,7 @@ import type { TransformerDirectivesContext, TransformerDirectivesOptions } from 
 
 export async function transformDirectives(code: MagicStringLike, generator: TeacssGenerator, options: TransformerDirectivesOptions, filename?: string, originalCode?: string, offset?: number) {
   const applyUtilities = new Map<number, StringifiedUtil[]>();
-  await transformStylesheet(code, generator, options, applyUtilities, filename, originalCode, offset);
+  await transformStylesheet(code, parseSource(code.original, filename), generator, options, applyUtilities, filename, originalCode, offset);
   // Keep dependencies with the CSS module that consumes them. Bundlers may
   // generate the entry before visiting this module, and removing/replacing it
   // must not retain old dependencies in a generator-wide cache.
@@ -21,12 +21,66 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
   if (preflights) code.appendLeft(code.original.length, `\n${preflights}`);
 }
 
-async function transformStylesheet(code: MagicStringLike, generator: TeacssGenerator, options: TransformerDirectivesOptions, applyUtilities: Map<number, StringifiedUtil[]>, filename?: string, originalCode?: string, offset?: number) {
+/** At-rules whose block holds descriptors, which reject `var()`. */
+function isDescriptorAtRule(name: string): boolean {
+  return /^(?:property|font-face|font-palette-values|counter-style)$/i.test(name);
+}
+
+/** Sass, Less and Stylus read `//` to the end of the line as a comment. */
+function hasLineComments(filename: string): boolean {
+  return filename.split("?").some((part) => /\.(?:scss|sass|less|styl|stylus)$/.test(part));
+}
+
+/**
+ * `css` with each line break inside a closed string read as a space, so a
+ * quoted `@apply` list may span lines, and, for Sass, Less and Stylus, each
+ * `//` comment outside strings, block comments and parentheses
+ * (`url(//cdn…)`) blanked. A string still open at the end keeps its line
+ * breaks, so css-tree ends it at the line as before instead of reading the
+ * rest of the file into it. The length is kept, so offsets still address `css`.
+ */
+function parseSource(css: string, filename?: string): string {
+  const lineComments = filename !== undefined && hasLineComments(filename);
+  let output = "";
+  let copied = 0;
+  let depth = 0;
+  let quote: string | undefined;
+  let lineBreaks: number[] = [];
+  for (let index = 0; index < css.length; index++) {
+    const character = css[index];
+    if (quote) {
+      if (character === "\\") index++;
+      else if (character === quote) {
+        quote = undefined;
+        for (const lineBreak of lineBreaks) {
+          output += `${css.slice(copied, lineBreak)} `;
+          copied = lineBreak + 1;
+        }
+        lineBreaks = [];
+      } else if (character === "\n" || character === "\r" || character === "\f") lineBreaks.push(index);
+    } else if (character === "/" && css[index + 1] === "*") {
+      const close = css.indexOf("*/", index + 2);
+      index = close === -1 ? css.length : close + 1;
+    } else if (lineComments && depth === 0 && character === "/" && css[index + 1] === "/") {
+      const lineEnd = css.indexOf("\n", index);
+      const end = lineEnd === -1 ? css.length : lineEnd;
+      output += css.slice(copied, index) + " ".repeat(end - index);
+      copied = end;
+      index = end - 1;
+    } else if (character === "\\") index++;
+    else if (character === '"' || character === "'") quote = character;
+    else if (character === "(") depth++;
+    else if (character === ")" && depth > 0) depth--;
+  }
+  return copied ? output + css.slice(copied) : css;
+}
+
+async function transformStylesheet(code: MagicStringLike, source: string, generator: TeacssGenerator, options: TransformerDirectivesOptions, applyUtilities: Map<number, StringifiedUtil[]>, filename?: string, originalCode?: string, offset?: number, host?: string) {
   const applyVariable = toArray((options.applyVariable ?? ["--at-apply"]) || []);
 
   const containsApplySyntax = (code: string) => code.includes("@apply") || applyVariable.some((s) => code.includes(s));
 
-  const parseCode = originalCode || code.original;
+  const parseCode = originalCode || source;
   const hasApply = containsApplySyntax(parseCode);
   const hasScreen = parseCode.includes("@screen");
   const hasFn = hasThemeFn(parseCode) || hasIconFn(parseCode);
@@ -58,12 +112,14 @@ async function transformStylesheet(code: MagicStringLike, generator: TeacssGener
     applyVariable,
     generator,
     code,
+    source,
     filename,
     offset,
     applyUtilities,
   };
 
-  const transformRaw = (value: string, nestedOffset: number) => transformStylesheet(code, generator, options, applyUtilities, filename, value, nestedOffset);
+  // A raw re-entry is read from inside a style rule.
+  const transformRaw = (value: string, nestedOffset: number) => transformStylesheet(code, source, generator, options, applyUtilities, filename, value, nestedOffset, "&");
 
   const transformRawChildren = async (rule: Rule) => {
     for (const child of rule.block.children) {
@@ -71,19 +127,51 @@ async function transformStylesheet(code: MagicStringLike, generator: TeacssGener
     }
   };
 
-  walk(ast, function (node) {
-    if (hasScreen && node.type === "Atrule" && node.name === "screen") handleScreen(ctx, node);
-    else if (hasFn && node.type === "Function" && (node.name === "theme" || node.name === "icon")) {
-      stack.push(handleFunction(ctx, node));
-      return this.skip;
-    } else if (hasApply && node.type === "Rule" && containsApplySyntax(code.original.slice(node.loc!.start.offset, node.loc!.end.offset))) {
-      applyRules.add(node);
-      stack.push(handleApply(ctx, node, transformRaw));
-    } else if (node.type === "Raw" && this.rule && !applyRules.has(this.rule) && !scheduledRawRules.has(this.rule)) {
-      scheduledRawRules.add(this.rule);
-      stack.push(transformRawChildren(this.rule));
-    }
+  // What an `@apply` resolves against at each depth: `&` in a style rule and
+  // the at-rules nested in it, `:scope` in `@scope` (CSS Cascade 6 §2.5).
+  const hosts: (string | undefined)[] = [host];
+  let descriptorDepth = 0;
+  let noHost: Error | undefined;
+
+  walk(ast, {
+    enter(this: WalkContext, node: CssNode) {
+      if (node.type === "Rule") hosts.push("&");
+      else if (node.type === "Atrule") {
+        if (hasApply && node.name === "apply" && hosts.at(-1) === undefined) {
+          noHost = applyNoHostError(applyDirectiveBody(source, node.loc!.start.offset), filename);
+          return walk.break;
+        }
+        hosts.push(node.name === "scope" ? ":scope" : hosts.at(-1));
+        if (isDescriptorAtRule(node.name)) descriptorDepth++;
+      }
+
+      if (hasScreen && node.type === "Atrule" && node.name === "screen") handleScreen(ctx, node);
+      if (hasFn && node.type === "Function" && (node.name === "theme" || node.name === "icon")) {
+        stack.push(handleFunction(ctx, node, this.declaration?.property, descriptorDepth > 0));
+        return this.skip;
+      } else if (hasApply && node.type === "Rule" && containsApplySyntax(source.slice(node.loc!.start.offset, node.loc!.end.offset))) {
+        applyRules.add(node);
+        stack.push(handleApply(ctx, { rule: node }, transformRaw));
+      } else if (hasApply && node.type === "Atrule" && node.name !== "apply" && node.block && containsApplySyntax(source.slice(node.block.loc!.start.offset, node.block.loc!.end.offset))) {
+        const blockHost = hosts.at(-1);
+        if (blockHost !== undefined) stack.push(handleApply(ctx, { block: node.block, host: blockHost }, transformRaw));
+      } else if (hasApply && node.type === "Raw" && hosts.at(-1) === undefined && applyVariable.some((variable) => node.value.includes(variable))) {
+        const variable = (parse(node.value, { context: "declarationList", parseCustomProperty: true, positions: true, offset: node.loc!.start.offset }) as DeclarationList).children.toArray().find((child) => child.type === "Declaration" && applyVariable.includes(child.property));
+        if (variable?.type === "Declaration") {
+          noHost = applyNoHostError(source.slice(variable.value.loc!.start.offset, variable.value.loc!.end.offset).trim(), filename);
+          return walk.break;
+        }
+      } else if (node.type === "Raw" && this.rule && !applyRules.has(this.rule) && !scheduledRawRules.has(this.rule)) {
+        scheduledRawRules.add(this.rule);
+        stack.push(transformRawChildren(this.rule));
+      }
+    },
+    leave(node: CssNode) {
+      if (node.type === "Rule" || node.type === "Atrule") hosts.pop();
+      if (node.type === "Atrule" && isDescriptorAtRule(node.name)) descriptorDepth--;
+    },
   });
 
   await Promise.all(stack);
+  if (noHost) throw noHost;
 }
