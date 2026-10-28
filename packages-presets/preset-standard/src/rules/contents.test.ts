@@ -71,6 +71,7 @@ describe("content (CSS content property)", () => {
   assertRule("content:[attr(data-x)]", ".content\\:\\[attr\\(data-x\\)\\]{content:attr(data-x);}");
   assertRule("content:[counter(n)]", ".content\\:\\[counter\\(n\\)\\]{content:counter(n);}");
   assertRule('content:["]"]', '.content\\:\\[\\"\\]\\"\\]{content:"]";}');
+  assertRule("content:['round(1-2)']", ".content\\:\\[\\'round\\(1-2\\)\\'\\]{content:'round(1-2)';}");
   assertRule("content:$x", ".content\\:\\$x{content:var(--x);}");
   assertRule("content:inherit", ".content\\:inherit{content:inherit;}");
 });

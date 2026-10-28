@@ -253,18 +253,34 @@ const mathFunctionSource = `(?:${[...mathFunctionNames].join("|")})\\(`;
 
 function normalizeMathFunctions(value: string): string {
   const output: string[] = [];
-  const mathFunctionRe = new RegExp(mathFunctionSource, "gi");
+  const mathFunctionRe = new RegExp(mathFunctionSource, "iy");
   let copiedUntil = 0;
-  let match: RegExpExecArray | null;
 
-  while ((match = mathFunctionRe.exec(value)) !== null) {
-    if (!hasIdentifierBoundary(value, match.index)) continue;
-    const end = findFunctionEnd(value, mathFunctionRe.lastIndex);
-    if (end == null) continue;
+  for (let index = 0; index < value.length; ) {
+    if (value[index] === "\\") {
+      index += 2;
+      continue;
+    }
+    const literalEnd = nonStructuralEnd(value, index);
+    if (literalEnd != null) {
+      index = literalEnd;
+      continue;
+    }
+    mathFunctionRe.lastIndex = index;
+    if (!mathFunctionRe.test(value)) {
+      index++;
+      continue;
+    }
+    const matchEnd = mathFunctionRe.lastIndex;
+    const end = hasIdentifierBoundary(value, index) ? findFunctionEnd(value, matchEnd) : undefined;
+    if (end == null) {
+      index = matchEnd;
+      continue;
+    }
 
-    output.push(value.slice(copiedUntil, match.index), normalizeCalculation(value.slice(match.index, end)));
+    output.push(value.slice(copiedUntil, index), normalizeCalculation(value.slice(index, end)));
     copiedUntil = end;
-    mathFunctionRe.lastIndex = end;
+    index = end;
   }
 
   if (copiedUntil === 0) return value;
