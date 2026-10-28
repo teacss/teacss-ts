@@ -4363,6 +4363,62 @@ test("escaped vendor-pseudo text inside a class name alone still merges", async 
   expect(css).toEqual(".x\\:\\:-moz-thing,.y\\:test{color:red;}");
 });
 
+test("pseudos outside the portable lists never join a merged selector list", async () => {
+  // A browser that does not know one pseudo drops a whole merged list, however
+  // the name is escaped or commented.
+  const merges = async (selector: string) => {
+    const generator = await createGenerator({
+      mergeSelectors: true,
+      rules: [
+        ["a:test", { color: "red" }],
+        ["b:test", { color: "red" }],
+      ],
+      variants: [(matcher) => (matcher === "b:test" ? { matcher, selector: () => selector } : undefined)],
+    });
+    const css = (await generator.generate(["a:test", "b:test"], { minify: true, preflights: false })).css;
+    return css.split("{color:red;}").length === 2;
+  };
+  for (const selector of [String.raw`.a\@\:\:scroll-marker::scroll-marker`, ".a:has-slotted", ".a::picker(select)", ".a::checkmark", ".a:popover-open", String.raw`.a::\73 croll-marker`, ".a:/**/has-slotted", ".a::/* c */details-content", ".a:HAS-SLOTTED", ":where(.a):not(:open)"]) {
+    expect({ selector, merges: await merges(selector) }).toEqual({ selector, merges: false });
+  }
+  for (const selector of [
+    ".a",
+    String.raw`.a\@hover:hover`,
+    String.raw`.a\:b`,
+    String.raw`.x\3a open`,
+    ".a::before",
+    ".a:BEFORE",
+    String.raw`.a::\62 efore`,
+    ".a:/**/hover",
+    '.a[title=":popover-open"]',
+    ".a/* :popover-open */",
+    ":where(.a>:not(:last-child))::marker",
+    ".a:has(>:is(:checked,[aria-pressed=true])):focus-visible",
+    ".a:nth-child(2n+1)::file-selector-button",
+    ":host(.a)::slotted(p)",
+  ]) {
+    expect({ selector, merges: await merges(selector) }).toEqual({ selector, merges: true });
+  }
+});
+
+test("a shortcut modifier sorts after its block whatever conditions both carry", async () => {
+  const generator = await createGenerator({
+    rules: [
+      [/^p:(\d)$/, ([, value]) => ({ padding: `${value}px` })],
+      ["d:block", { display: "block" }],
+    ],
+    shortcuts: [
+      ["card", "p:4 d:block"],
+      ["card--flat", "p:2"],
+    ],
+    variants: [(matcher) => (matcher.endsWith("@hover") ? { matcher: matcher.slice(0, -"@hover".length), selector: (s) => `${s}:hover` } : undefined), (matcher) => (matcher.endsWith("@md") ? { matcher: matcher.slice(0, -"@md".length), parent: "@media (min-width: 1024px)" } : undefined)],
+  });
+  const css = async (tokens: string[]) => (await generator.generate(tokens, { minify: true, preflights: false })).css.replace(/\/\*.*?\*\//g, "");
+
+  expect(await css(["card@md", "card--flat@md"])).toEqual(String.raw`@media (min-width: 1024px){.card\@md{padding:4px;}.card--flat\@md{padding:2px;}.card\@md{display:block;}}`);
+  expect(await css(["card@hover", "card--flat@hover"])).toEqual(String.raw`.card\@hover:hover{padding:4px;}.card--flat\@hover:hover{padding:2px;}.card\@hover:hover{display:block;}`);
+});
+
 test("generated results snapshot mergeSelectors before lazy CSS rendering", async () => {
   const generator = await createGenerator();
   const prepared = await generator.prepareConfig({

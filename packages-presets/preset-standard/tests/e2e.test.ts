@@ -199,4 +199,28 @@ describe("unmatched diagnostics against the real vocabulary", () => {
     expect(byToken.get("ali:centr")?.[0]).toEqual("ali:center");
     expect(byToken.get("letter-spacng:1x")?.[0]).toEqual("letter-spacing:1x");
   });
+
+  test("direction prefixes are known", async () => {
+    const tokens = ["p:4@hovr", "p:foo", "m-t:zz", "i-inline:zz", "scroll-m-x:zz", "overflow-clip-m-b:zz"];
+    const gen = await createGenerator({ presets: [presetStandard()], unmatched: "warn", warn: false });
+    const result = await gen.generate(tokens, { preflights: false });
+
+    expect(result.diagnostics.unmatched.map((entry) => entry.token)).toEqual(tokens);
+  });
+
+  test("suggestions compile with the written importance and conditions", async () => {
+    const gen = await createGenerator({ presets: [presetStandard()], unmatched: "warn", warn: false });
+    const result = await gen.generate(["d:flx@hover", "ali:centr!@md", "display:flex", "border-radius:4", "position:absolute"], { preflights: false });
+
+    expect(result.diagnostics.unmatched).toEqual([
+      { token: "d:flx@hover", suggestions: ["d:flex@hover", "d:flow@hover"] },
+      { token: "ali:centr!@md", suggestions: ["ali:center!@md"] },
+      { token: "display:flex", suggestions: [] },
+      { token: "border-radius:4", suggestions: [] },
+      { token: "position:absolute", suggestions: [] },
+    ]);
+    for (const { suggestions } of result.diagnostics.unmatched) {
+      for (const suggestion of suggestions) expect([...(await gen.generate([suggestion], { preflights: false })).matched]).toEqual([suggestion]);
+    }
+  });
 });

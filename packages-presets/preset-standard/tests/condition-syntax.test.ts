@@ -74,6 +74,10 @@ describe("trailing condition syntax", () => {
   assertRule("d:none@!print", "@media not print{.d\\:none\\@\\!print{display:none;}}");
 });
 
+describe("pseudos outside the portable lists", () => {
+  assertRule(["p:4", "p:4@::checkmark", "p:4@[&:has-slotted]", "p:4@hover"], String.raw`.p\:4,.p\:4\@hover:hover{padding:calc(var(--spacing) * 4);}.p\:4\@\:\:checkmark::checkmark{padding:calc(var(--spacing) * 4);}.p\:4\@\[\&\:has-slotted\]:has-slotted{padding:calc(var(--spacing) * 4);}`);
+});
+
 describe("arbitrary condition :has() body validation", () => {
   assertRule("d:none@[:has(>img)]", ".d\\:none\\@\\[\\:has\\(\\>img\\)\\]:has(>img){display:none;}");
   assertRule("d:none@[:has(+img)]", ".d\\:none\\@\\[\\:has\\(\\+img\\)\\]:has(+img){display:none;}");
