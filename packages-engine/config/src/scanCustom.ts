@@ -106,6 +106,7 @@ function findClosingBrace(css: string, open: number): number {
   for (let i = open + 1; i < css.length; i++) {
     if (css[i] === "/" && css[i + 1] === "*") i = skipComment(css, i, css.length) - 1;
     else if (css[i] === '"' || css[i] === "'") i = skipString(css, i, css.length) - 1;
+    else if (css[i] === "\\") i++;
     else if (css[i] === "{") depth++;
     else if (css[i] === "}" && --depth === 0) return i;
   }
@@ -124,6 +125,10 @@ export function scanTopLevelAtRules(css: string, includeNested = false): Scanned
     }
     if (css[i] === '"' || css[i] === "'") {
       i = skipString(css, i, css.length) - 1;
+      continue;
+    }
+    if (css[i] === "\\") {
+      i++;
       continue;
     }
     if (css[i] === "{") {
@@ -151,6 +156,8 @@ export function scanTopLevelAtRules(css: string, includeNested = false): Scanned
         j = skipComment(css, j, css.length) - 1;
       } else if (char === '"' || char === "'") {
         j = skipString(css, j, css.length) - 1;
+      } else if (char === "\\") {
+        j++;
       } else if (char === "(") {
         closers.push(")");
       } else if (char === "[") {
