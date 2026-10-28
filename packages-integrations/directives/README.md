@@ -33,6 +33,14 @@ This does not generate additional utility selectors or repeat static resets
 and full-theme preflights. Replacing or removing the module removes its
 dependencies too.
 
+A rule that two applied utilities both write is written once. An `@apply`
+inside a nested rule writes the `@property` registrations it needs at the end
+of the stylesheet, because browsers drop `@property` inside a style rule. In
+the descriptors of `@property`, `@font-face`, `@font-palette-values`, and
+`@counter-style`, and in an `icon()` color, `theme()` writes a color as its
+literal value. A role step there is the light value of the palette step it
+names, so it does not follow modes or runtime role switching.
+
 Integration authors can reuse adapter-neutral semantics from the Core subpath:
 
 ```ts

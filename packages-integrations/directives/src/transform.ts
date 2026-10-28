@@ -12,13 +12,21 @@ import type { TransformerDirectivesContext, TransformerDirectivesOptions } from 
 
 export async function transformDirectives(code: MagicStringLike, generator: TeacssGenerator, options: TransformerDirectivesOptions, filename?: string, originalCode?: string, offset?: number) {
   const applyUtilities = new Map<number, StringifiedUtil[]>();
-  await transformStylesheet(code, parseSource(code.original, filename), generator, options, applyUtilities, filename, originalCode, offset);
+  const hoisted = new Map<number, string[]>();
+  await transformStylesheet(code, parseSource(code.original, filename), generator, options, applyUtilities, hoisted, filename, originalCode, offset);
+  const atRules = [...new Set([...hoisted].sort(([a], [b]) => a - b).flatMap(([, css]) => css.flatMap(topLevelItems)))];
+  if (atRules.length) code.appendLeft(code.original.length, `\n${atRules.join("")}`);
   // Keep dependencies with the CSS module that consumes them. Bundlers may
   // generate the entry before visiting this module, and removing/replacing it
   // must not retain old dependencies in a generator-wide cache.
   const generated = [...applyUtilities].sort(([a], [b]) => a - b).flatMap(([, utilities]) => utilities);
   const preflights = await generateApplyPreflights(generator, generated, filename);
   if (preflights) code.appendLeft(code.original.length, `\n${preflights}`);
+}
+
+function topLevelItems(css: string): string[] {
+  const ast = parse(css, { positions: true });
+  return ast.type === "StyleSheet" ? ast.children.toArray().map((node) => css.slice(node.loc!.start.offset, node.loc!.end.offset)) : [css];
 }
 
 /** At-rules whose block holds descriptors, which reject `var()`. */
@@ -76,7 +84,7 @@ function parseSource(css: string, filename?: string): string {
   return copied ? output + css.slice(copied) : css;
 }
 
-async function transformStylesheet(code: MagicStringLike, source: string, generator: TeacssGenerator, options: TransformerDirectivesOptions, applyUtilities: Map<number, StringifiedUtil[]>, filename?: string, originalCode?: string, offset?: number, host?: string) {
+async function transformStylesheet(code: MagicStringLike, source: string, generator: TeacssGenerator, options: TransformerDirectivesOptions, applyUtilities: Map<number, StringifiedUtil[]>, hoisted: Map<number, string[]>, filename?: string, originalCode?: string, offset?: number, host?: string) {
   const applyVariable = toArray((options.applyVariable ?? ["--at-apply"]) || []);
 
   const containsApplySyntax = (code: string) => code.includes("@apply") || applyVariable.some((s) => code.includes(s));
@@ -117,10 +125,11 @@ async function transformStylesheet(code: MagicStringLike, source: string, genera
     filename,
     offset,
     applyUtilities,
+    hoisted,
   };
 
   // A raw re-entry is read from inside a style rule.
-  const transformRaw = (value: string, nestedOffset: number) => transformStylesheet(code, source, generator, options, applyUtilities, filename, value, nestedOffset, "&");
+  const transformRaw = (value: string, nestedOffset: number) => transformStylesheet(code, source, generator, options, applyUtilities, hoisted, filename, value, nestedOffset, "&");
 
   const transformRawChildren = async (rule: Rule) => {
     for (const child of rule.block.children) {
@@ -131,13 +140,16 @@ async function transformStylesheet(code: MagicStringLike, source: string, genera
   // What an `@apply` resolves against at each depth: `&` in a style rule and
   // the at-rules nested in it, `:scope` in `@scope` (CSS Cascade 6 §2.5).
   const hosts: (string | undefined)[] = [host];
+  let styleRuleDepth = host === "&" ? 1 : 0;
   let descriptorDepth = 0;
   let noHost: Error | undefined;
 
   walk(ast, {
     enter(this: WalkContext, node: CssNode) {
-      if (node.type === "Rule") hosts.push("&");
-      else if (node.type === "Atrule") {
+      if (node.type === "Rule") {
+        hosts.push("&");
+        styleRuleDepth++;
+      } else if (node.type === "Atrule") {
         if (hasApply && node.name === "apply" && hosts.at(-1) === undefined) {
           noHost = applyNoHostError(applyDirectiveBody(source, node.loc!.start.offset), filename);
           return walk.break;
@@ -152,10 +164,10 @@ async function transformStylesheet(code: MagicStringLike, source: string, genera
         return this.skip;
       } else if (hasApply && node.type === "Rule" && containsApplySyntax(source.slice(node.loc!.start.offset, node.loc!.end.offset))) {
         applyRules.add(node);
-        stack.push(handleApply(ctx, { rule: node }, transformRaw));
+        stack.push(handleApply(ctx, { rule: node }, transformRaw, styleRuleDepth > 1));
       } else if (hasApply && node.type === "Atrule" && node.name !== "apply" && node.block && containsApplySyntax(source.slice(node.block.loc!.start.offset, node.block.loc!.end.offset))) {
         const blockHost = hosts.at(-1);
-        if (blockHost !== undefined) stack.push(handleApply(ctx, { block: node.block, host: blockHost }, transformRaw));
+        if (blockHost !== undefined) stack.push(handleApply(ctx, { block: node.block, host: blockHost }, transformRaw, styleRuleDepth > 0));
       } else if (hasApply && node.type === "Raw" && hosts.at(-1) === undefined && applyVariable.some((variable) => node.value.includes(variable))) {
         const variable = (parse(node.value, { context: "declarationList", parseCustomProperty: true, positions: true, offset: node.loc!.start.offset }) as DeclarationList).children.toArray().find((child) => child.type === "Declaration" && applyVariable.includes(child.property));
         if (variable?.type === "Declaration") {
@@ -169,6 +181,7 @@ async function transformStylesheet(code: MagicStringLike, source: string, genera
     },
     leave(node: CssNode) {
       if (node.type === "Rule" || node.type === "Atrule") hosts.pop();
+      if (node.type === "Rule") styleRuleDepth--;
       if (node.type === "Atrule" && isDescriptorAtRule(node.name)) descriptorDepth--;
     },
   });

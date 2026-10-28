@@ -31,4 +31,6 @@ export interface TransformerDirectivesContext {
   filename?: string;
   /** Applied payloads owned by this stylesheet, keyed by source offset. */
   applyUtilities?: Map<number, StringifiedUtil[]>;
+  /** At-rules an `@apply` inside a style rule writes, keyed by source offset, for the stylesheet's top level. */
+  hoisted?: Map<number, string[]>;
 }

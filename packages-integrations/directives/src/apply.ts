@@ -41,9 +41,10 @@ function blockChildren({ source }: TransformerDirectivesContext, target: ApplyTa
 /**
  * Every directive in the block. A style rule is removed when nothing of it is
  * left and its standalone CSS placed after it; a nested at-rule keeps its
- * standalone CSS inside its block.
+ * standalone CSS inside its block. Inside a style rule, where browsers drop
+ * `@property`, at-rule utilities go to `ctx.hoisted` instead.
  */
-export async function handleApply(ctx: TransformerDirectivesContext, target: ApplyTarget, transformRaw: TransformRawDirective) {
+export async function handleApply(ctx: TransformerDirectivesContext, target: ApplyTarget, transformRaw: TransformRawDirective, inStyleRule: boolean) {
   const consumedRanges: [start: number, end: number][] = [];
   const standaloneCss: string[] = [];
   let hasInlineUtility = false;
@@ -55,7 +56,7 @@ export async function handleApply(ctx: TransformerDirectivesContext, target: App
     if (childNode.type === "Raw") {
       await transformRaw(childNode.value, childNode.loc!.start.offset);
     } else {
-      const result = await parseApply(ctx, target, childNode);
+      const result = await parseApply(ctx, target, childNode, inStyleRule);
       if (!result) continue;
       consumedRanges.push(result.consumedRange);
       consumedUntil = result.consumedRange[1];
@@ -109,7 +110,7 @@ interface ParsedApply {
   standaloneCss: string[];
 }
 
-async function parseApply({ code, source, generator, applyVariable, options, filename, applyUtilities }: TransformerDirectivesContext, target: ApplyTarget, childNode: CssNode): Promise<ParsedApply | undefined> {
+async function parseApply({ code, source, generator, applyVariable, options, filename, applyUtilities, hoisted }: TransformerDirectivesContext, target: ApplyTarget, childNode: CssNode, inStyleRule: boolean): Promise<ParsedApply | undefined> {
   let body: string | undefined;
   let directiveEnd = childNode.loc!.end.offset;
   if (childNode.type === "Atrule" && childNode.name === "apply") {
@@ -163,19 +164,22 @@ async function parseApply({ code, source, generator, applyVariable, options, fil
   let host: ApplyHost | undefined;
   let hasInlineUtility = false;
   const standaloneCss: string[] = [];
+  const atRules: string[] = [];
   for (const utility of utils) {
     if (utility.kind === "top-level") {
-      standaloneCss.push(utility.body);
+      (inStyleRule ? atRules : standaloneCss).push(utility.body);
     } else if (utility.kind === "standalone") {
       host ??= applyHost(code, target);
       const css = renderStandaloneApplyUtility(host, utility, filename);
-      standaloneCss.push(css);
+      // An at-rule utility (`@property --x`), not a rule wrapped in a nested `@media`.
+      (inStyleRule && utility.selector?.startsWith("@") ? atRules : standaloneCss).push(css);
     } else {
       hasInlineUtility = true;
       // Keep the insertion anchored outside the range removed for this directive.
       code.appendLeft(childNode.loc!.start.offset, utility.body);
     }
   }
+  if (atRules.length) hoisted?.set(childNode.loc!.start.offset, atRules);
   code.remove(...consumedRange);
   return { consumedRange, hasInlineUtility, standaloneCss };
 }

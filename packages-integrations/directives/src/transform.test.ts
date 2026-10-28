@@ -1034,3 +1034,14 @@ it("writes a rule two applied utilities share once", async () => {
   await transformDirectives(axes, generator, {}, "test.css");
   expect(axes.toString()).toEndWith(`}${TRANSLATE_PROPERTIES}`);
 });
+
+it("registers the @property of an @apply nested in a style rule at the top level", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const translate = "translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);";
+  const code = new MagicString(".card { &.on { @apply translate-x:2; } @media (width > 1px) { @apply translate-y:2; } }");
+  await transformDirectives(code, generator, {}, "test.css");
+  expect(code.toString()).toEqual(`.card { &.on { --T-translate-x:calc(var(--spacing) * 2);${translate} } @media (width > 1px) { --T-translate-y:calc(var(--spacing) * 2);${translate} } }\n${TRANSLATE_PROPERTIES}`);
+  const top = new MagicString(".card { @apply translate-x:2; }");
+  await transformDirectives(top, generator, {}, "test.css");
+  expect(top.toString()).toEqual(`.card { --T-translate-x:calc(var(--spacing) * 2);${translate} }${TRANSLATE_PROPERTIES}`);
+});
