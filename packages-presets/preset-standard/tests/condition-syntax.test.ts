@@ -87,3 +87,10 @@ describe("arbitrary condition :has() body validation", () => {
   assertRule("d:none@[:has()]", "");
   assertMatched("d:none@[:has()]", []);
 });
+
+describe("only pseudo-classes after a pseudo-element", () => {
+  assertRule(["p:4@::before.x", "p:4@::before", "p:4@hover", "p:4@>a::before[x]"], String.raw`.p\:4\@\:\:before::before,.p\:4\@hover:hover{padding:calc(var(--spacing) * 4);}`);
+  assertMatched("p:4@::before.x p:4@>a::before[x]", []);
+  assertRule(["d:none@.a::before.x", "d:none@::part(x).y", "d:none@::before#y"], "");
+  assertRule([String.raw`d:none@::be\66ore:hover`, "d:none@::part(x):hover", "d:none@>a::after/**/:focus/**/"], String.raw`.d\:none\@\:\:be\\66ore\:hover::be\66ore:hover,.d\:none\@\:\:part\(x\)\:hover::part(x):hover,.d\:none\@\>a\:\:after\/\*\*\/\:focus\/\*\*\/ > a::after/**/:focus/**/{display:none;}`);
+});

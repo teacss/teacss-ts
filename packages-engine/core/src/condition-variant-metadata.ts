@@ -48,7 +48,8 @@ export function isConditionVariantHandler(handler: VariantHandler): boolean {
   return metadata.has(handler);
 }
 
-export function mergeConditionVariantHandlers(outer: VariantHandler, inner: VariantHandler): VariantHandler | undefined {
+/** Returns `null` when the joined condition names more than one pseudo-element; that shortcut member matches nothing. */
+export function mergeConditionVariantHandlers(outer: VariantHandler, inner: VariantHandler): VariantHandler | null | undefined {
   const outerParts = metadata.get(outer);
   const innerParts = metadata.get(inner);
   if (!outerParts || !innerParts) return;
@@ -58,7 +59,7 @@ export function mergeConditionVariantHandlers(outer: VariantHandler, inner: Vari
   // contribution before it (`::part(tab)` then `::before`).
   const pseudoElement = `${innerParts.pseudoElement}${outerParts.pseudoElement}`;
   const pseudoElements = countTopLevelPseudoElements(pseudoElement);
-  if (pseudoElements > 1 && !isSupportedTopLevelPseudoElementChain(pseudoElement)) throw new Error(`[Teacss] a token may use at most one pseudo-element, found ${pseudoElements}`);
+  if (pseudoElements > 1 && !isSupportedTopLevelPseudoElementChain(pseudoElement)) return null;
 
   const parts: ConditionVariantParts = {
     prefix: `${outerParts.prefix}${innerParts.prefix}`,
