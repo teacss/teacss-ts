@@ -820,6 +820,7 @@ it("reads a bare @apply to its end, mixing tokens with conditioned groups", asyn
     [".btn{ @apply {m:2}@hover p:4; color: red }", `.btn{ ${padding} color: red }.btn:hover{${margin}}`],
     [".btn{ color: red; @apply {p:4;m:2}@hover }", `.btn{ color: red;  }.btn:hover{${padding}${margin}}`],
     [".a{ @apply {p:4} m:2@hover; }", `.a{ ${padding} }.a:hover{${margin}}`],
+    [".a{ @apply d:flex {p:4;m:2@md}!@hover; }", ".a{ display:flex; }.a:hover{padding:calc(var(--spacing) * 4) !important;}@media (min-width: 1024px){.a:hover{margin:calc(var(--spacing) * 2) !important;}}"],
   ]) {
     const code = new MagicString(source);
     await transformDirectives(code, generator, {}, "test.css");
