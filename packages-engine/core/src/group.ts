@@ -1206,13 +1206,34 @@ function isHtmlScriptTag(jsxPolicy: SourceJsxPolicy, name: string): boolean {
   return jsxPolicy === "auto" && name === "script";
 }
 
-/** The `</script>` after a `<script>` opening tag that ends before `from`, or `-1`. */
-function scriptBodyEnd(code: string, from: number): number {
-  for (let close = code.indexOf("</script", from); close !== -1; close = code.indexOf("</script", close + 1)) {
-    const after = code[close + 8];
-    if (after !== undefined && (/\s/.test(after) || after === "/" || after === ">")) return close;
-  }
-  return -1;
+/**
+ * Finds the `</script>` after a `<script>` opening tag that ends before `from`, or `-1`. Bodies
+ * are looked up in source order, so once no closing tag follows one opening, none follows a
+ * later one either.
+ */
+function scriptBodyEnds(code: string): (from: number) => number {
+  let unclosed = false;
+  return (from) => {
+    if (unclosed) return -1;
+    for (let close = code.indexOf("</script", from); close !== -1; close = code.indexOf("</script", close + 1)) {
+      const after = code[close + 8];
+      if (after !== undefined && (/\s/.test(after) || after === "/" || after === ">")) return close;
+    }
+    unclosed = true;
+    return -1;
+  };
+}
+
+const svelteClosingBlockRE = /\{\/[A-Za-z]+\s*\}/y;
+
+/**
+ * The end of a Svelte closing block tag such as `{/if}` or `{/each}` at `open`, or `-1`. Read as
+ * host code it is a brace and a regular expression that runs to the next `</` on the line.
+ */
+function svelteClosingBlockEnd(jsxPolicy: SourceJsxPolicy, code: string, open: number): number {
+  if (jsxPolicy !== "auto" || code[open + 1] !== "/") return -1;
+  svelteClosingBlockRE.lastIndex = open;
+  return svelteClosingBlockRE.test(code) ? svelteClosingBlockRE.lastIndex : -1;
 }
 
 function jsxTypeArgumentsEnd(code: string, start: number, cachedEnds: Map<number, number>): number {
@@ -1519,6 +1540,7 @@ function indexMatchedJsxOpenings(code: string, typeArgumentEnds: Map<number, num
   // constructing provisional element stacks across an entire TS source file.
   if (!code.includes("</") && !/\/\s*>/.test(code)) return matched;
   const frames: IndexedJsxFrame[] = [createIndexedHostFrame(false)];
+  const scriptBodyEnd = scriptBodyEnds(code);
   let index = 0;
 
   while (index < code.length) {
@@ -1562,6 +1584,11 @@ function indexMatchedJsxOpenings(code: string, typeArgumentEnds: Map<number, num
         frame.failedBlockCommentUntil = code.length;
       }
       if (char === "{") {
+        const closingBlockEnd = svelteClosingBlockEnd(jsxPolicy, code, index);
+        if (closingBlockEnd !== -1) {
+          index = closingBlockEnd;
+          continue;
+        }
         appendOwn(frames, createIndexedHostFrame(true, index + 1));
         index++;
         continue;
@@ -1656,7 +1683,7 @@ function indexMatchedJsxOpenings(code: string, typeArgumentEnds: Map<number, num
           name: frame.name,
           opening: frame.opening,
         });
-        const bodyEnd = isHtmlScriptTag(jsxPolicy, frame.name) ? scriptBodyEnd(code, index + 1) : -1;
+        const bodyEnd = isHtmlScriptTag(jsxPolicy, frame.name) ? scriptBodyEnd(index + 1) : -1;
         if (bodyEnd !== -1) {
           index = bodyEnd;
           continue;
@@ -1752,6 +1779,11 @@ function indexMatchedJsxOpenings(code: string, typeArgumentEnds: Map<number, num
       }
     }
     if (char === "{") {
+      const closingBlockEnd = svelteClosingBlockEnd(jsxPolicy, code, index);
+      if (closingBlockEnd !== -1) {
+        index = closingBlockEnd;
+        continue;
+      }
       const pendingBraceKind = pendingFunctionBraceKind(frame.expression);
       const labeledBlock = frame.expression.labelColon >= 0;
       const statementBlock = frame.expression.statementStart && (frame.braceKinds.at(-1) === "B" || frame.declarationBoundary > 0 || (frame.braceKinds.length === 0 && isClearlyHostStatementBlock(code, index)));
@@ -1910,6 +1942,7 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
 
   const jsxTypeArgumentEnds = new Map<number, number>();
   const matchedJsxOpenings = jsxPolicy !== "none" && code.includes("<") ? indexMatchedJsxOpenings(code, jsxTypeArgumentEnds, jsxPolicy) : new Set<number>();
+  const scriptBodyEnd = scriptBodyEnds(code);
   let out = "";
   // Copy unchanged source spans only when a group expands. Per-character
   // concatenation otherwise builds a large rope even for a single final edit.
@@ -2035,6 +2068,11 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
         continue;
       }
     } else if (jsxMode === "text") {
+      const closingBlockEnd = ch === "{" ? svelteClosingBlockEnd(jsxPolicy, code, i) : -1;
+      if (closingBlockEnd !== -1) {
+        i = closingBlockEnd;
+        continue;
+      }
       if (ch === "{") {
         const group = jsxPolicy === "auto" ? expandUnambiguousJsxTextGroup(code, i) : undefined;
         if (group) {
@@ -2102,7 +2140,7 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
       const script = jsxTag.script && !selfClosing && jsxMode === "text";
       jsxTag = noJsxTag;
       i++;
-      const bodyEnd = script ? scriptBodyEnd(code, i) : -1;
+      const bodyEnd = script ? scriptBodyEnd(i) : -1;
       if (bodyEnd !== -1) {
         if (code.slice(i, bodyEnd).includes("{")) {
           out += code.slice(copiedUntil, i) + expandHostGroups(code.slice(i, bodyEnd), jsxPolicy, nesting);
@@ -2213,6 +2251,11 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
       continue;
     }
     const hostLexicalBrace = hostComment === undefined && hostQuote === undefined && !templates.at(-1)?.inText;
+    const closingBlockEnd = hostLexicalBrace ? svelteClosingBlockEnd(jsxPolicy, code, i) : -1;
+    if (closingBlockEnd !== -1) {
+      i = closingBlockEnd;
+      continue;
+    }
     const pendingBraceKind = hostLexicalBrace ? pendingFunctionBraceKind(hostExpression) : undefined;
     const labeledBlock = hostLexicalBrace && hostExpression.labelColon >= 0;
     const statementBlock = hostLexicalBrace && hostExpression.statementStart && (hostBraceKinds.at(-1) === "B" || hostDeclarationBoundary > 0 || (hostBraceKinds.length === 0 && isClearlyHostStatementBlock(code, i)));
