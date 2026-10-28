@@ -216,6 +216,36 @@ function expandUnambiguousJsxTextGroup(code: string, open: number): ExpandedJsxT
   };
 }
 
+/**
+ * The first nested `{` of the text group opened at `open`, when its own members, the body
+ * without the nested groups, read as unambiguously as a flat group's.
+ */
+function nestedJsxTextGroupOpening(code: string, open: number): number | undefined {
+  let own = "";
+  let firstNested: number | undefined;
+  let depth = 0;
+  for (let from = open; ; ) {
+    const boundary = findHostGroupBoundary(code, from);
+    if (boundary.kind === "open") {
+      if (depth === 0) {
+        own += code.slice(from + 1, boundary.index);
+        firstNested ??= boundary.index;
+      }
+      depth++;
+    } else if (boundary.kind === "close") {
+      if (depth === 0) {
+        own += code.slice(from + 1, boundary.index);
+        break;
+      }
+      depth--;
+    } else {
+      return;
+    }
+    from = boundary.index;
+  }
+  return isUnambiguousJsxTextGroupBody(own) ? firstNested : undefined;
+}
+
 type HostQuote = "'" | '"';
 
 interface CssBlockState {
@@ -302,6 +332,36 @@ function findCssBlockEnd(code: string, open: number, limit: number): number {
     if (state.depth === 0) return current;
   }
   return -1;
+}
+
+/**
+ * Whether the block from `open` to its `}` at `end` can only be a TeaCSS group: a `}` followed by
+ * `!` or `@`, or a `{` right after `{` or `;` with no selector, is never CSS. A `${…}`
+ * interpolation's `}` proves nothing.
+ */
+function isTeaGroupBlock(code: string, open: number, end: number): boolean {
+  const state: CssBlockState = { blockComment: false, depth: 1, lineComment: false, parenDepth: 0 };
+  const interpolations = [false];
+  let previous = "{";
+  for (let index = open + 1; index <= end; ) {
+    const ch = code[index];
+    const inLiteral = state.quote !== undefined || state.blockComment || state.lineComment;
+    const parenDepth = state.parenDepth;
+    const after = consumeCssBlock(code, index, state);
+    if (inLiteral || after !== index + 1) {
+      index = after;
+      continue;
+    }
+    if (parenDepth === 0 && ch === "{") {
+      if (previous === "{" || previous === ";") return true;
+      appendOwn(interpolations, previous === "$");
+    } else if (parenDepth === 0 && ch === "}" && interpolations.pop() === false && (code[index + 1] === "!" || code[index + 1] === "@")) {
+      return true;
+    }
+    if (!/\s/.test(ch)) previous = ch;
+    index = after;
+  }
+  return false;
 }
 
 const hostExpressionBoundaryChars = "=([{,:>)$?|&.!~+-*/%^<";
@@ -1141,6 +1201,20 @@ function isHtmlVoidTag(jsxPolicy: SourceJsxPolicy, name: string): boolean {
   return jsxPolicy === "auto" && htmlVoidElements.has(name);
 }
 
+/** In markup hosts a `<script>` body is script code up to its `</script>`, never markup text. */
+function isHtmlScriptTag(jsxPolicy: SourceJsxPolicy, name: string): boolean {
+  return jsxPolicy === "auto" && name === "script";
+}
+
+/** The `</script>` after a `<script>` opening tag that ends before `from`, or `-1`. */
+function scriptBodyEnd(code: string, from: number): number {
+  for (let close = code.indexOf("</script", from); close !== -1; close = code.indexOf("</script", close + 1)) {
+    const after = code[close + 8];
+    if (after !== undefined && (/\s/.test(after) || after === "/" || after === ">")) return close;
+  }
+  return -1;
+}
+
 function jsxTypeArgumentsEnd(code: string, start: number, cachedEnds: Map<number, number>): number {
   const cached = cachedEnds.get(start);
   if (cached !== undefined) return cached;
@@ -1582,6 +1656,11 @@ function indexMatchedJsxOpenings(code: string, typeArgumentEnds: Map<number, num
           name: frame.name,
           opening: frame.opening,
         });
+        const bodyEnd = isHtmlScriptTag(jsxPolicy, frame.name) ? scriptBodyEnd(code, index + 1) : -1;
+        if (bodyEnd !== -1) {
+          index = bodyEnd;
+          continue;
+        }
       }
       index++;
       continue;
@@ -1724,17 +1803,22 @@ function indexMatchedJsxOpenings(code: string, typeArgumentEnds: Map<number, num
 }
 
 interface JsxTagFacts {
+  script: boolean;
   /** `-1` without type arguments. */
   typeEnd: number;
   void: boolean;
 }
 
-const noJsxTag: JsxTagFacts = { typeEnd: -1, void: false };
+const noJsxTag: JsxTagFacts = { script: false, typeEnd: -1, void: false };
 
 function jsxTagFacts(code: string, start: number, jsxPolicy: SourceJsxPolicy, typeArgumentEnds: Map<number, number>): JsxTagFacts {
   const candidate = jsxTagCandidate(code, start);
   if (!candidate) return noJsxTag;
-  return { typeEnd: indexedTagTypeEnd(code, candidate, typeArgumentEnds), void: !candidate.closing && isHtmlVoidTag(jsxPolicy, candidate.name) };
+  return {
+    script: !candidate.closing && isHtmlScriptTag(jsxPolicy, candidate.name),
+    typeEnd: indexedTagTypeEnd(code, candidate, typeArgumentEnds),
+    void: !candidate.closing && isHtmlVoidTag(jsxPolicy, candidate.name),
+  };
 }
 
 function isLikelyJsxRootOpening(start: number, canEndExpression: boolean, matchedOpenings: ReadonlySet<number>): boolean {
@@ -1962,6 +2046,12 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
           i = group.end;
           continue;
         }
+        const nested = jsxPolicy === "auto" ? nestedJsxTextGroupOpening(code, i) : undefined;
+        if (nested !== undefined) {
+          if (nesting) nesting.seen = true;
+          i = nested;
+          continue;
+        }
         appendOwn(jsxResumeModes, "T");
         jsxMode = undefined;
         appendOwn(hostBraceKinds, "J");
@@ -2009,8 +2099,17 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
         jsxMode = "text";
       }
       jsxClosingTag = false;
+      const script = jsxTag.script && !selfClosing && jsxMode === "text";
       jsxTag = noJsxTag;
       i++;
+      const bodyEnd = script ? scriptBodyEnd(code, i) : -1;
+      if (bodyEnd !== -1) {
+        if (code.slice(i, bodyEnd).includes("{")) {
+          out += code.slice(copiedUntil, i) + expandHostGroups(code.slice(i, bodyEnd), jsxPolicy, nesting);
+          copiedUntil = bodyEnd;
+        }
+        i = bodyEnd;
+      }
       continue;
     } else if (jsxMode === "tag" && ch !== "'" && ch !== '"') {
       i++;
@@ -2170,7 +2269,7 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
     const cssPrefix = cssContext && !hostClassLiteral && !(inTemplateText && template.classLiteral) && hasHostCssBlockPrefix(code, i, inTemplateText, cssLowerBound);
     const cssEnd = cssPrefix ? findCssBlockEnd(code, i, literalLimit) : -1;
     const crossesBoundedHostLiteral = (hostQuote !== undefined || hostComment !== undefined) && cssEnd === -1;
-    if (cssPrefix && !crossesBoundedHostLiteral && (cssEnd === -1 || code[cssEnd + 1] !== "@")) {
+    if (cssPrefix && !crossesBoundedHostLiteral && (cssEnd === -1 || !isTeaGroupBlock(code, i, cssEnd))) {
       const css: CssBlockState = { blockComment: false, depth: 1, lineComment: false, parenDepth: 0 };
       if (inTemplateText) template.css = css;
       else rootCss = css;
