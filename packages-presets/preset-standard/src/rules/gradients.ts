@@ -1,4 +1,4 @@
-import { type CSSObject, type CSSValueInput, type DynamicMatcher, LAYER_PRIMITIVES, type Rule, type RuleContext, symbols } from "@teacss/core";
+import { type CSSObject, type CSSValueInput, type DynamicMatcher, type Rule, type RuleContext } from "@teacss/core";
 import { angleRE, type CSSCustomPropertyName, defineProperty, h, lengthRE, percentRE } from "@teacss/rule-helpers";
 import { splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { resolveGradientAngleValue, resolveGradientAtComponent, resolveGradientFromComponent, resolveGradientInComponent, resolveGradientShapeComponent, resolveGradientSideComponent, resolveStopColor } from "../helpers";
@@ -231,19 +231,9 @@ function generatedMaskSource(family: MaskGradientType): (CSSValueInput | string)
   return withGradientProperties(css);
 }
 
-function primitiveDeclaration(property: string, value: string): CSSValueInput {
-  return {
-    [symbols.layer]: LAYER_PRIMITIVES,
-    [property]: value,
-  } as CSSValueInput;
-}
-
 function surfaceGradient(surface: GradientSurface, type: GradientType): (CSSValueInput | string)[] {
-  const css: CSSObject = surface === "bg" ? { "background-image": gradientValue(surface, type) } : surface === "border" ? { "border-image-source": gradientValue(surface, type) } : { "mask-image": gradientValue(surface, type) };
-
-  const out: (CSSValueInput | string)[] = withGradientProperties(css);
-  if (surface === "border") out.push(primitiveDeclaration("border-image-slice", "1"));
-  return out;
+  const css: CSSObject = surface === "bg" ? { "background-image": gradientValue(surface, type) } : surface === "border" ? { "border-image-source": gradientValue(surface, type), "border-image-slice": "1" } : { "mask-image": gradientValue(surface, type) };
+  return withGradientProperties(css);
 }
 
 function maskFamilyComponentRule(family: MaskGradientType, name: string, value: string): (CSSValueInput | string)[] {
@@ -385,10 +375,12 @@ function maskFamilyStopRule([, rawFamily, rawIndex, field, value]: string[], { t
   return withGradientProperties(css);
 }
 
+/** `rules/index.ts` places these after the `border` shorthands, which reset `border-image`, and before the `border-image-*` longhands that adjust the generated one. */
+export const borderGradients: Rule<Theme>[] = GRADIENT_TYPES.map((type) => [`border-g:${type}`, surfaceGradient("border", type)] as Rule<Theme>);
+
 export const gradients: Rule<Theme>[] = [
   [/^mask-(x|y|t|b|l|r)-([19])-(color|position):(.+)$/, indexedEdgeStop, { autocomplete: ["mask-(x|y|t|b|l|r)-(1|9)-color:$colors", "mask-(x|y|t|b|l|r)-(1|9)-position:(0%|50%|100%|24px)", "mask-(x|y|t|b|l|r)-(1|9)-position:[]"] }],
   ...GRADIENT_TYPES.map((type) => [`bg-g:${type}`, surfaceGradient("bg", type)] as Rule<Theme>),
-  ...GRADIENT_TYPES.map((type) => [`border-g:${type}`, surfaceGradient("border", type)] as Rule<Theme>),
   ...MASK_GRADIENT_TYPES.map((type) => [`mask-g:${type}`, surfaceGradient("mask", type)] as Rule<Theme>),
   ...MASK_GRADIENT_TYPES.map((type) => [`mask-g-${type}:on`, generatedMaskSource(type)] as Rule<Theme>),
 

@@ -131,9 +131,10 @@ const css = `
   vertical-align: baseline;
 }
 
-/* Restore native dialog/popover centering without overriding open/closed display. */
+/* Restore native dialog/popover centering without overriding open/closed display; inherit the page text color instead of CanvasText. */
 :where(dialog, [popover]) {
   margin: auto;
+  color: inherit;
 }
 
 /* Inherit text styling without suppressing native controls or keyboard focus. */

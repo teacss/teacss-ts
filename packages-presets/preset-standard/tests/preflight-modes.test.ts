@@ -90,3 +90,24 @@ describe("color mode preflights", () => {
     expect(css).not.toContain("@media (prefers-color-scheme");
   });
 });
+
+describe("color-scheme preflight (teacss-rs #638)", () => {
+  async function preflightLayer(options: object) {
+    const gen = await createGenerator({ presets: [presetStandard(options)] });
+    return (await gen.generate("", { preflights: true, minify: true })).getLayer("preflights") ?? "";
+  }
+
+  test("an explicit light or dark html mode sets color-scheme", async () => {
+    expect(await preflightLayer({ preflight: "on-demand" })).toEndWith(':where(html[data-css-appearance="light"]){color-scheme:light;}:where(html[data-css-appearance="dark"]){color-scheme:dark;}');
+  });
+
+  test("mode selector aliases set it too", async () => {
+    expect(await preflightLayer({ preflight: true, modeSelectors: { dark: ".night", light: ".day" } })).toEndWith(
+      ':where(html:is([data-css-appearance="light"],:not([data-css-appearance]):is(.day):not(.night))){color-scheme:light;}:where(html:is([data-css-appearance="dark"],:not([data-css-appearance]):is(.night):not(.day))){color-scheme:dark;}',
+    );
+  });
+
+  test("a disabled preflight emits none", async () => {
+    expect(await preflightLayer({ preflight: false })).not.toContain("color-scheme");
+  });
+});

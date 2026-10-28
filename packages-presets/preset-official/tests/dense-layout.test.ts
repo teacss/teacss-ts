@@ -38,6 +38,14 @@ describe("dense layout geometry", () => {
     });
   }
 
+  // teacss-rs #632: `textarea` keeps its own 20-unit minimum.
+  for (const control of ["field-base", "input-shell--grid", "file-input"]) {
+    it(`${control} sizes its text controls from the control properties`, () => {
+      const literal = (shortcuts.get(control) ?? []).filter((token) => !token.includes("textarea") && ((token.startsWith("min-block-size:") && !token.includes("--teacss-official-control-size")) || (token.startsWith("p-block:") && !token.includes("--teacss-official-control-p-block"))));
+      expect(literal).toEqual([]);
+    });
+  }
+
   it("narrows the button gap with density", async () => {
     const { css } = await generator.generate("btn", { preflights: false });
     expect(css).toContain("gap:var(--teacss-official-control-gap,calc(var(--spacing) * 2))");

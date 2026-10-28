@@ -50,7 +50,7 @@ function bgImage(type: string, head: string, stop1 = bgStop1, stop9 = bgStop9) {
 
 function borderImage(type: string, head: string, stop1 = borderStop1, stop9 = borderStop9) {
   const middle = type.endsWith("conic") ? borderMiddleAngle : borderMiddlePosition;
-  return `border-image-source:${type}-gradient(${head}${stop1}${middle}${stop9});`;
+  return `border-image-source:${type}-gradient(${head}${stop1}${middle}${stop9});border-image-slice:1;`;
 }
 
 function maskImage(type: string, head: string, stop1 = maskStop1, stop9 = maskStop9) {
@@ -142,6 +142,8 @@ describe("generated gradient surface tokens", () => {
   assertUtilities("border-g:repeating-linear", `.border-g\\:repeating-linear{${borderImage("repeating-linear", borderLinearHead)}}`);
   assertUtilities("border-g:repeating-radial", `.border-g\\:repeating-radial{${borderImage("repeating-radial", borderRadialHead)}}`);
   assertUtilities("border-g:repeating-conic", `.border-g\\:repeating-conic{${borderImage("repeating-conic", borderConicHead, borderConicStop1, borderConicStop9)}}`);
+  // A `border:` shorthand resets `border-image`, so the gradient sorts after it and the longhands after the gradient.
+  assertRule(["border-image-slice:2", "border-g:linear", "border:[2px_solid_transparent]"], `.border\\:\\[2px_solid_transparent\\]{border:2px solid transparent;}.border-g\\:linear{${borderImage("linear", borderLinearHead)}}.border-image-slice\\:2{border-image-slice:2;}`);
 
   assertUtilities("mask-g-linear:on", `.mask-g-linear\\:on{${generatedMaskImage("linear", "var(--T-g-mask-linear-linear,var(--T-g-mask-linear-direction,var(--T-g-linear,))) var(--T-g-mask-linear-in,var(--T-g-mask-in,var(--T-g-in,in oklab)))")}}`);
   assertUtilities("mask-g-radial:on", `.mask-g-radial\\:on{${generatedMaskImage("radial", "var(--T-g-mask-radial-shape,var(--T-g-mask-shape,var(--T-g-shape,))) var(--T-g-mask-radial-at,var(--T-g-mask-at,var(--T-g-at,))) var(--T-g-mask-radial-in,var(--T-g-mask-in,var(--T-g-in,in oklab)))")}}`);
@@ -153,7 +155,7 @@ describe("generated gradient surface tokens", () => {
   assertMatched("mask-g:repeating-radial", []);
   assertMatched("mask-g:repeating-conic", []);
 
-  assertPrimitives("border-g:linear", ".border-g\\:linear{border-image-slice:1;}");
+  assertPrimitives("border-g:linear", "");
 });
 
 describe("generated mask gradient fixed family layers", () => {

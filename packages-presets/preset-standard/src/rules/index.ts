@@ -6,7 +6,7 @@ import { alignments } from "./alignments";
 import { animations } from "./animations";
 import { backgrounds } from "./backgrounds";
 import { bases } from "./bases";
-import { borders } from "./borders";
+import { borderImages, borders } from "./borders";
 import { compositing } from "./compositing";
 import { containments } from "./containments";
 import { contents } from "./contents";
@@ -15,7 +15,7 @@ import { dividers } from "./dividers";
 import { filters } from "./filters";
 import { flexbox } from "./flexbox";
 import { fonts } from "./fonts";
-import { gradients } from "./gradients";
+import { borderGradients, gradients } from "./gradients";
 import { graphics } from "./graphics";
 import { grids } from "./grids";
 import { gutters } from "./gutters";
@@ -63,7 +63,7 @@ export const ruleGroups = [
   ["speech", speech],
   ["gradients", gradients],
   ["backgrounds", backgrounds],
-  ["borders", borders],
+  ["borders", [...borders, ...borderGradients, ...borderImages]],
   ["outlines", outlines],
   ["dividers", dividers],
   ["shadows", shadows],

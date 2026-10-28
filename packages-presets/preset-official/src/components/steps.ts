@@ -1,7 +1,7 @@
 import type { CustomShortcut } from "../types";
 
 export const stepsShortcuts: CustomShortcut[] = [
-  ["step-group", ["plain-list", "d:inline-grid", "grid-auto-flow:column", "grid-auto-columns:[1fr]", "overflow-x:auto", "overflow-y:hidden"]],
+  ["step-group", ["plain-list", "d:inline-grid", "max-w:100%", "grid-auto-flow:column", "grid-auto-columns:[1fr]", "overflow-x:auto", "overflow-y:hidden"]],
   [
     "step-group--vertical",
     [

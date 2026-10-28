@@ -17,6 +17,13 @@ function declarationSelector(root: string, points: string[]): string {
   return `:where(${[root, ...points.map((point) => `${root} :is(${point})`)].join(",")})`;
 }
 
+/** An explicit `light` or `dark` html mode also switches native controls and scrollbars. */
+export function preflightColorScheme(options: PresetStandardOptions): Preflight<Theme> {
+  return {
+    getCSS: () => (["light", "dark"] as const).map((mode) => `${declarationSelector(rootModeSelector(mode, options.modeSelectors), [])}{color-scheme:${mode};}`).join(""),
+  };
+}
+
 export function preflightTheme(options: PresetStandardOptions): Preflight<Theme> {
   return {
     getCSS({ generated = [], theme, generator }) {

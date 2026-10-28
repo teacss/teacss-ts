@@ -16,6 +16,7 @@ export const skeletonShortcuts: CustomShortcut[] = [
       "cursor:default!",
       "animation:skeleton!",
       "animation:none!@motion-reduce",
+      "bg-color:neutral-200!@motion-reduce",
       "vis:hidden!@::after",
       "vis:hidden!@::before",
       "vis:hidden!@>*",
