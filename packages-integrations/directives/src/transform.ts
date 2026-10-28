@@ -39,6 +39,9 @@ function hasLineComments(filename: string): boolean {
   return filename.split("?").some((part) => /\.(?:scss|sass|less|styl|stylus)$/.test(part));
 }
 
+// css-tree parses blocks recursively; past this depth it overflows the stack.
+const MAX_CSS_NESTING = 512;
+
 /**
  * `css` with each line break inside a closed string read as a space, so a
  * quoted `@apply` list may span lines, and, for Sass, Less and Stylus, each
@@ -46,12 +49,13 @@ function hasLineComments(filename: string): boolean {
  * blanked; Sass maps and argument lists may hold one. A string still open at
  * the end keeps its line breaks, so css-tree ends it at the line as before
  * instead of reading the rest of the file into it. The length is kept, so
- * offsets still address `css`.
+ * offsets still address `css`. Throws past MAX_CSS_NESTING block levels.
  */
 function parseSource(css: string, filename?: string): string {
   const lineComments = filename !== undefined && hasLineComments(filename);
   let output = "";
   let copied = 0;
+  let depth = 0;
   let inUrl = false;
   let quote: string | undefined;
   let lineBreaks: number[] = [];
@@ -80,6 +84,8 @@ function parseSource(css: string, filename?: string): string {
     else if (character === '"' || character === "'") quote = character;
     else if (character === "(") inUrl = /url$/i.test(css.slice(Math.max(0, index - 3), index)) && !isCssNameCharacter(css[index - 4]);
     else if (character === ")") inUrl = false;
+    else if (character === "}") depth--;
+    else if (character === "{" && ++depth > MAX_CSS_NESTING) throw new Error(`[@teacss] CSS blocks nest deeper than ${MAX_CSS_NESTING} levels${filename ? ` in ${filename}` : ""}`);
   }
   return copied ? output + css.slice(copied) : css;
 }

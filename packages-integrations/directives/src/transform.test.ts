@@ -1045,3 +1045,13 @@ it("registers the @property of an @apply nested in a style rule at the top level
   await transformDirectives(top, generator, {}, "test.css");
   expect(top.toString()).toEqual(`.card { --T-translate-x:calc(var(--spacing) * 2);${translate} }${TRANSLATE_PROPERTIES}`);
 });
+
+it("reports CSS blocks nested past 512 levels instead of overflowing the stack", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const nested = (depth: number) => new MagicString(`${".a{".repeat(depth)}@apply p:4;${"}".repeat(depth)}`);
+  const atLimit = nested(512);
+  await transformDirectives(atLimit, generator, {}, "test.css");
+  expect(atLimit.toString()).toContain("padding:calc(var(--spacing) * 4);");
+  await expect(transformDirectives(nested(513), generator, {}, "test.css")).rejects.toThrow("CSS blocks nest deeper than 512 levels in test.css");
+  await expect(transformDirectives(nested(20000), generator, {}, "test.css")).rejects.toThrow("CSS blocks nest deeper than 512 levels in test.css");
+});
