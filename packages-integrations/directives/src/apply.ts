@@ -53,7 +53,7 @@ export async function handleApply(ctx: TransformerDirectivesContext, target: App
     // css-tree ends a bare `@apply` at a group's `}`; what follows up to its `;` was consumed with it.
     if (childNode.loc!.start.offset < consumedUntil) continue;
     if (childNode.type === "Raw") {
-      if ("rule" in target) await transformRaw(childNode.value, childNode.loc!.start.offset);
+      await transformRaw(childNode.value, childNode.loc!.start.offset);
     } else {
       const result = await parseApply(ctx, target, childNode);
       if (!result) continue;

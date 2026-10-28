@@ -32,10 +32,12 @@ function hasLineComments(filename: string): boolean {
 }
 
 /**
- * `css` with each line break inside a string read as a space, so a quoted
- * `@apply` list may span lines, and, for Sass, Less and Stylus, each `//`
- * comment outside strings, block comments and parentheses (`url(//cdn…)`)
- * blanked. The length is kept, so offsets still address `css`.
+ * `css` with each line break inside a closed string read as a space, so a
+ * quoted `@apply` list may span lines, and, for Sass, Less and Stylus, each
+ * `//` comment outside strings, block comments and parentheses
+ * (`url(//cdn…)`) blanked. A string still open at the end keeps its line
+ * breaks, so css-tree ends it at the line as before instead of reading the
+ * rest of the file into it. The length is kept, so offsets still address `css`.
  */
 function parseSource(css: string, filename?: string): string {
   const lineComments = filename !== undefined && hasLineComments(filename);
@@ -43,15 +45,19 @@ function parseSource(css: string, filename?: string): string {
   let copied = 0;
   let depth = 0;
   let quote: string | undefined;
+  let lineBreaks: number[] = [];
   for (let index = 0; index < css.length; index++) {
     const character = css[index];
     if (quote) {
       if (character === "\\") index++;
-      else if (character === quote) quote = undefined;
-      else if (character === "\n" || character === "\r" || character === "\f") {
-        output += `${css.slice(copied, index)} `;
-        copied = index + 1;
-      }
+      else if (character === quote) {
+        quote = undefined;
+        for (const lineBreak of lineBreaks) {
+          output += `${css.slice(copied, lineBreak)} `;
+          copied = lineBreak + 1;
+        }
+        lineBreaks = [];
+      } else if (character === "\n" || character === "\r" || character === "\f") lineBreaks.push(index);
     } else if (character === "/" && css[index + 1] === "*") {
       const close = css.indexOf("*/", index + 2);
       index = close === -1 ? css.length : close + 1;

@@ -965,3 +965,25 @@ it("keeps theme() colors literal in descriptor blocks", async () => {
   await transformDirectives(code, generator, {}, "test.css");
   expect(code.toString()).toStartWith(`@property --brand{syntax:"<color>";inherits:false;initial-value:oklch(85.7% 0.075 17.868)}@font-palette-values --p{font-family:X;override-colors:0 oklch(85.7% 0.075 17.868 / 50%)}.x{color:var(--color-red-500)}`);
 });
+
+it("resolves @apply in style rules nested inside an at-rule block", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const padding = "padding:calc(var(--spacing) * 4);";
+  const margin = "margin:calc(var(--spacing) * 2);";
+  for (const [source, expected] of [
+    [".a { @media (x) { .b { @apply m:2; } } }", `.a { @media (x) { .b { ${margin} } } }`],
+    [".a { @media (x) { @apply m:2; .b { @apply p:4; } } }", `.a { @media (x) { ${margin} .b { ${padding} } } }`],
+    [".a { @scope (.b) { .x { @apply m:2; } } }", `.a { @scope (.b) { .x { ${margin} } } }`],
+  ]) {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, "test.css");
+    expect(code.toString()).toEqual(expected);
+  }
+});
+
+it("ends an unclosed string at its line, so later rules still transform", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const code = new MagicString('.a { content: "oops; }\n}\n.b { @apply p:4; }\n');
+  await transformDirectives(code, generator, {}, "test.css");
+  expect(code.toString()).toEqual('.a { content: "oops; }\n}\n.b { padding:calc(var(--spacing) * 4); }\n');
+});
