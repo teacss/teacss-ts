@@ -77,7 +77,8 @@ same payload.
 `outputToCssLayers: { allLayers: true }` declares configured and emitted layers
 in cascade order, including unused configured layers. The experimental `scope`
 option accepts a selector or selector list and scopes generated utility
-selectors, but not raw CSS or preflights. Rule metadata `noScope` bypasses it.
+selectors, but not raw CSS or preflights. Rule metadata `noScope` bypasses it,
+and so does an at-rule head such as `@keyframes` or `@property`.
 
 Adapters that extract tokens outside Core can pass a synchronous
 `isInputCurrent: () => boolean` check. If it returns `false`, generation rejects
