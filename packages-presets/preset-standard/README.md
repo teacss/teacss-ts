@@ -294,6 +294,7 @@ The default `:css:` transformer decodes static JS/TS string escapes once before
 compilation. JSX/HTML attribute values and `String.raw` retain their CSS escapes.
 Dynamic template literals are left unchanged; use complete static strings for
 compiled classes. Kept unknown classes are escaped back into the original JS quote.
+In a Svelte attribute, each `{expression}` stays as written after the generated class.
 
 ## Value and composition boundaries
 

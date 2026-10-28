@@ -258,7 +258,7 @@ export function attachedBracketRanges(input: string): BracketRange[] {
     } else if (char === "]") {
       const start = stack.pop()!;
       const resume = resumes.get(start);
-      if (/[:@]/.test(input[start - 1]) || input[index + 1] === ":") {
+      if ((start > 0 && !/\s/.test(input[start - 1])) || input[index + 1] === ":") {
         appendOwnArrayValue(ranges, { end: index + 1, start });
       }
       if (resume === true) blockComment = true;

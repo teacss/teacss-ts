@@ -32,6 +32,16 @@ it("applies complete background patterns and local role colors without emitted s
   expect(updated.toString()).not.toContain("--color-neutral-700:");
 });
 
+it("applies a structural condition whose attribute value holds a quoted space", async () => {
+  const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>] });
+  const spaced = new MagicString(".a { @apply d:none@_[data-state='a b']; }");
+  const joined = new MagicString(".a { @apply d:none@_[data-state='ab']; }");
+  await transformDirectives(spaced, generator, {}, "test.css");
+  await transformDirectives(joined, generator, {}, "test.css");
+  expect(spaced.toString()).toBe('.a [data-state="a b"]{display:none;}');
+  expect(spaced.toString().replace("a b", "ab")).toBe(joined.toString());
+});
+
 it("applies Official display to the final target and preserves importance", async () => {
   const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>, presetOfficial()] });
   const code = new MagicString(".panel{ @apply stack-row!@>button; }");

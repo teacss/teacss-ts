@@ -6,6 +6,16 @@ describe("splitClassTokens", () => {
     expect(splitClassTokens('content:["hello world"] grid-cols:[repeat(2, minmax(0, 1fr))] p:4')).toEqual(['content:["hello world"]', "grid-cols:[repeat(2, minmax(0, 1fr))]", "p:4"]);
   });
 
+  test("keeps a quoted space inside a bracket attached to any token character", () => {
+    expect(splitClassTokens("d:none@_[data-state='a b'] p:4")).toEqual(["d:none@_[data-state='a b']", "p:4"]);
+    expect(splitClassTokens("p:4@_li[title='x y'] m:2")).toEqual(["p:4@_li[title='x y']", "m:2"]);
+  });
+
+  test("does not attach a bracket that follows whitespace", () => {
+    expect(splitClassTokens("p:4 [a b] m:2")).toEqual(["p:4", "[a", "b]", "m:2"]);
+    expect(splitClassTokens("[a b]")).toEqual(["[a", "b]"]);
+  });
+
   test("ignores closing brackets inside CSS comments", () => {
     expect(splitClassTokens("x:[/*]*/a b] p:4")).toEqual(["x:[/*]*/a b]", "p:4"]);
   });
