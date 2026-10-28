@@ -1054,4 +1054,14 @@ it("reports CSS blocks nested past 512 levels instead of overflowing the stack",
   expect(atLimit.toString()).toContain("padding:calc(var(--spacing) * 4);");
   await expect(transformDirectives(nested(513), generator, {}, "test.css")).rejects.toThrow("CSS blocks nest deeper than 512 levels in test.css");
   await expect(transformDirectives(nested(20000), generator, {}, "test.css")).rejects.toThrow("CSS blocks nest deeper than 512 levels in test.css");
+  // Stray closing braces do not buy extra depth.
+  await expect(transformDirectives(new MagicString(`${"}".repeat(600)}${nested(600).original}`), generator, {}, "test.css")).rejects.toThrow("CSS blocks nest deeper than 512 levels in test.css");
+  // A stylesheet with no directives is not parsed, and braces inside parentheses are not blocks.
+  const plain = `${".a{".repeat(600)}color:red${"}".repeat(600)}`;
+  const noDirectives = new MagicString(plain);
+  await transformDirectives(noDirectives, generator, {}, "test.css");
+  expect(noDirectives.toString()).toEqual(plain);
+  const inUrl = new MagicString(`.a{background:url(data:x${"{".repeat(600)});@apply p:4;}`);
+  await transformDirectives(inUrl, generator, {}, "test.css");
+  expect(inUrl.toString()).toContain("padding:calc(var(--spacing) * 4);");
 });

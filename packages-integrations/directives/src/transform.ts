@@ -13,7 +13,8 @@ import type { TransformerDirectivesContext, TransformerDirectivesOptions } from 
 export async function transformDirectives(code: MagicStringLike, generator: TeacssGenerator, options: TransformerDirectivesOptions, filename?: string, originalCode?: string, offset?: number) {
   const applyUtilities = new Map<number, StringifiedUtil[]>();
   const hoisted = new Map<number, string[]>();
-  await transformStylesheet(code, parseSource(code.original, filename), generator, options, applyUtilities, hoisted, filename, originalCode, offset);
+  const { source, blockDepth } = parseSource(code.original, filename);
+  await transformStylesheet(code, source, generator, options, applyUtilities, hoisted, filename, originalCode, offset, undefined, blockDepth);
   const atRules = [...new Set([...hoisted].sort(([a], [b]) => a - b).flatMap(([, css]) => css.flatMap(topLevelItems)))];
   if (atRules.length) code.appendLeft(code.original.length, `\n${atRules.join("")}`);
   // Keep dependencies with the CSS module that consumes them. Bundlers may
@@ -49,14 +50,18 @@ const MAX_CSS_NESTING = 512;
  * blanked; Sass maps and argument lists may hold one. A string still open at
  * the end keeps its line breaks, so css-tree ends it at the line as before
  * instead of reading the rest of the file into it. The length is kept, so
- * offsets still address `css`. Throws past MAX_CSS_NESTING block levels.
+ * offsets still address `css`. Also returns the deepest block nesting outside
+ * parentheses, which css-tree recurses on.
  */
-function parseSource(css: string, filename?: string): string {
+function parseSource(css: string, filename?: string): { source: string; blockDepth: number } {
   const lineComments = filename !== undefined && hasLineComments(filename);
   let output = "";
   let copied = 0;
   let depth = 0;
-  let inUrl = false;
+  let blockDepth = 0;
+  let parens = 0;
+  // The parenthesis depth an unquoted `url(` opened at; `//` inside it is a URL, not a comment.
+  let urlParens = 0;
   let quote: string | undefined;
   let lineBreaks: number[] = [];
   for (let index = 0; index < css.length; index++) {
@@ -74,7 +79,7 @@ function parseSource(css: string, filename?: string): string {
     } else if (character === "/" && css[index + 1] === "*") {
       const close = css.indexOf("*/", index + 2);
       index = close === -1 ? css.length : close + 1;
-    } else if (lineComments && !inUrl && character === "/" && css[index + 1] === "/") {
+    } else if (lineComments && !urlParens && character === "/" && css[index + 1] === "/") {
       const lineEnd = css.indexOf("\n", index);
       const end = lineEnd === -1 ? css.length : lineEnd;
       output += css.slice(copied, index) + " ".repeat(end - index);
@@ -82,15 +87,20 @@ function parseSource(css: string, filename?: string): string {
       index = end - 1;
     } else if (character === "\\") index++;
     else if (character === '"' || character === "'") quote = character;
-    else if (character === "(") inUrl = /url$/i.test(css.slice(Math.max(0, index - 3), index)) && !isCssNameCharacter(css[index - 4]);
-    else if (character === ")") inUrl = false;
-    else if (character === "}") depth--;
-    else if (character === "{" && ++depth > MAX_CSS_NESTING) throw new Error(`[@teacss] CSS blocks nest deeper than ${MAX_CSS_NESTING} levels${filename ? ` in ${filename}` : ""}`);
+    else if (character === "(") {
+      parens++;
+      if (!urlParens && /url$/i.test(css.slice(Math.max(0, index - 3), index)) && !isCssNameCharacter(css[index - 4])) urlParens = parens;
+    } else if (character === ")" && parens) {
+      if (parens === urlParens) urlParens = 0;
+      parens--;
+    } else if (parens) continue;
+    else if (character === "}") depth = Math.max(0, depth - 1);
+    else if (character === "{") blockDepth = Math.max(blockDepth, ++depth);
   }
-  return copied ? output + css.slice(copied) : css;
+  return { source: copied ? output + css.slice(copied) : css, blockDepth };
 }
 
-async function transformStylesheet(code: MagicStringLike, source: string, generator: TeacssGenerator, options: TransformerDirectivesOptions, applyUtilities: Map<number, StringifiedUtil[]>, hoisted: Map<number, string[]>, filename?: string, originalCode?: string, offset?: number, host?: string) {
+async function transformStylesheet(code: MagicStringLike, source: string, generator: TeacssGenerator, options: TransformerDirectivesOptions, applyUtilities: Map<number, StringifiedUtil[]>, hoisted: Map<number, string[]>, filename?: string, originalCode?: string, offset?: number, host?: string, blockDepth = 0) {
   const applyVariable = toArray((options.applyVariable ?? ["--at-apply"]) || []);
 
   const containsApplySyntax = (code: string) => code.includes("@apply") || applyVariable.some((s) => code.includes(s));
@@ -107,6 +117,7 @@ async function transformStylesheet(code: MagicStringLike, source: string, genera
   if (originalCode === undefined && hasStrayEntryDirectives(parseCode)) stripStrayEntryDirectives(code, parseCode);
 
   if (!hasApply && !hasFn && !hasScreen) return;
+  if (blockDepth > MAX_CSS_NESTING) throw new Error(`[@teacss] CSS blocks nest deeper than ${MAX_CSS_NESTING} levels${filename ? ` in ${filename}` : ""}`);
 
   const ast = parse(parseCode, {
     parseCustomProperty: true,
