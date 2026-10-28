@@ -24,4 +24,13 @@ describe("scanTopLevelAtRules", () => {
     expect(scanTopLevelAtRules(terminated)).toEqual([{ name: "teacss", prelude: "", start: 0, end: terminated.length, terminator: "eof" }]);
     expect(scanTopLevelAtRules(unterminated)).toEqual([{ name: "teacss", prelude: "", start: 0, end: unterminated.length, terminator: "eof" }]);
   });
+
+  test("escaped braces, quotes and at signs are not structure", () => {
+    const css = '.x\\{ { color: red }\n.y\\\' { color: red }\n.p\\@md { color: red }\n@source "./a";\n@media (a\\)) { .z\\} {} }\n@teacss;';
+    const rules = scanTopLevelAtRules(css);
+    expect(rules.map((rule) => rule.name)).toEqual(["source", "media", "teacss"]);
+    expect(rules[0]!.prelude).toBe('"./a"');
+    expect(rules[1]!.terminator).toBe("block");
+    expect(rules[2]!.terminator).toBe(";");
+  });
 });

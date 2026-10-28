@@ -705,6 +705,21 @@ describe("expandClassGroups", () => {
     expect(expandClassGroups("{p:4;{custom:fn({a;b})}@hover}@md")).toEqual("p:4@md custom:fn({a;b})@hover@md");
   });
 
+  test("a trailing bang makes every member important before its conditions", () => {
+    for (const [input, expected] of [
+      ["{p:4;m:2}!", "p:4! m:2!"],
+      ["{p:4;m:2}!@hover@md", "p:4!@hover@md m:2!@hover@md"],
+      ["{p:4@md;m:2!}!@hover", "p:4!@md@hover m:2!@hover"],
+      ["{content:[a@b];w:calc(1px)@md}!", "content:[a@b]! w:calc(1px)!@md"],
+      ["{p:4;{m:2}@hover}!@md", "p:4!@md m:2!@hover@md"],
+      ["{p:4;m:2}! flex", "p:4! m:2! flex"],
+      ["{p:4;m:2}@hover!", "p:4@hover! m:2@hover!"],
+      ["{p:4}!=x", "p:4!=x"],
+    ]) {
+      expect(expandClassGroups(input!), input).toEqual(expected!);
+    }
+  });
+
   test("recovers valid groups after an unmatched literal in an earlier class token", () => {
     expect(expandClassGroups("x:[{a;b} p:4")).toEqual("x:[{a;b} p:4");
     expect(expandClassGroups("broken:fn( p:4 {m:2;mt:1}@hover")).toEqual("broken:fn( p:4 m:2@hover mt:1@hover");

@@ -18,7 +18,7 @@ const PALETTE_STEPS = COLOR_STEPS.join(" ");
 function messageFor(property: string, reason: CustomDiagnostic["reason"]): string {
   switch (reason) {
     case "unknown-prefix":
-      return `@custom var "${property}" matches no theme namespace — not registered (emitted as a plain :root var).`;
+      return `@custom var "${property}" matches no theme namespace — ignored (not registered and not emitted); define application variables in native CSS.`;
     case "illegal-color-step":
       return `@custom var "${property}" has an illegal color step — palette steps are ${PALETTE_STEPS}.`;
     case "removed-theme":

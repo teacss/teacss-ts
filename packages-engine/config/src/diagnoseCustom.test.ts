@@ -16,6 +16,7 @@ describe("diagnoseCustom", () => {
     expect(out[0].reason).toBe("unknown-prefix");
     // range points at the property name in the source
     expect(css.slice(out[0].start, out[0].end)).toBe("--totally-random");
+    expect(out[0].message).toBe('@custom var "--totally-random" matches no theme namespace — ignored (not registered and not emitted); define application variables in native CSS.');
   });
 
   test("illegal color step → diagnostic", () => {
