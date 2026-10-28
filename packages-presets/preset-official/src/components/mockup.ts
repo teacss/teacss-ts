@@ -56,6 +56,7 @@ export const mockupShortcuts: CustomShortcut[] = [
       "content:empty@[:where(&)_>_pre]@::before",
       "content:[attr(data-prefix)]@[:where(&)_>_pre[data-prefix]]@::before",
       "text-align:end@[:where(&)_>_pre]@::before",
+      "overflow:visible@print",
     ],
   ],
   ["mockup-phone", ["d:inline-grid", "jui:center", "w:100%", "max-w:462px", "aspect-ratio:[462/978]", "p:1.5", "rd:65px", "border-width:5", "overflow:hidden"]],

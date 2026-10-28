@@ -1558,7 +1558,7 @@ describe("catalogue correctness", () => {
   });
 
   test("Official colors use role steps or CSS context colors, never physical palettes", () => {
-    const allowed = /:(?:(?:primary|neutral|focused|success|warning|failure|general)-[0-9]{3}|transparent|current|inherit|\[Highlight\])!?(?:@|$)/u;
+    const allowed = /:(?:(?:primary|neutral|focused|success|warning|failure|general)-[0-9]{3}|transparent|current|inherit|\[(?:Highlight|ButtonBorder)\])!?(?:@|$)/u;
     const offenders = Object.entries(shortcuts)
       .flatMap(([name, body]) => body.split(/\s+/u).map((token) => ({ name, token })))
       .filter(({ token }) => COLOUR.test(token) && !allowed.test(token));

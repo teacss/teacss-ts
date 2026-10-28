@@ -12,7 +12,7 @@
   "font-weight:6x": "/* layer: utilities */\n.font-weight\\:6x{font-weight:var(--font-weight-6x);}",
   "frame": "/* layer: shortcuts */\n.frame{width:100%;min-inline-size:calc(var(--spacing) * 0);display:flex;}",
   "frame-main": "/* layer: shortcuts */\n.frame-main{min-inline-size:calc(var(--spacing) * 0);flex:1 1 0%;}",
-  "frame-side": "/* layer: shortcuts */\n.frame-side{top:var(--frame-offset,0px);height:calc(100dvh - var(--frame-offset,0px));overflow-y:auto;position:sticky;flex-shrink:0;overscroll-behavior:contain;}",
+  "frame-side": "/* layer: shortcuts */\n.frame-side{top:var(--frame-offset,0px);height:calc(100dvh - var(--frame-offset,0px));overflow-y:auto;position:sticky;flex-shrink:0;overscroll-behavior:contain;}\n@media print{\n.frame-side{height:auto;overflow:visible;position:static;}\n}",
   "gap:1": "/* layer: utilities */\n.gap\\:1{gap:calc(var(--spacing) * 1);}",
   "h:[11rem]": "/* layer: utilities */\n.h\\:\\[11rem\\]{height:11rem;}",
   "h:[13rem]": "/* layer: utilities */\n.h\\:\\[13rem\\]{height:13rem;}",

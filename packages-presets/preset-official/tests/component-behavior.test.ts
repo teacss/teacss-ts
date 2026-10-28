@@ -176,9 +176,9 @@ describe("component selector behavior", () => {
     expect(await declarations("frame", "width")).toEqual([".frame{width:100%}"]);
     expect(await declarations("frame frame-main", "min-inline-size")).toEqual([".frame,.frame-main{min-inline-size:calc(var(--spacing)*0)}"]);
     expect(await declarations("frame-side", "flex-shrink")).toEqual([".frame-side{flex-shrink:0}"]);
-    expect(await declarations("frame-side", "position")).toEqual([".frame-side{position:sticky}"]);
+    expect(await declarations("frame-side", "position")).toEqual([".frame-side{position:sticky}", "@media print .frame-side{position:static}"]);
     expect(await declarations("frame-side", "top")).toEqual([".frame-side{top:var(--frame-offset,0px)}"]);
-    expect(await declarations("frame-side", "height")).toEqual([".frame-side{height:calc(100dvh - var(--frame-offset,0px))}"]);
+    expect(await declarations("frame-side", "height")).toEqual([".frame-side{height:calc(100dvh - var(--frame-offset,0px))}", "@media print .frame-side{height:auto}"]);
     expect(await declarations("frame-side", "overflow-y")).toEqual([".frame-side{overflow-y:auto}"]);
     expect(await declarations("frame-side", "overscroll-behavior")).toEqual([".frame-side{overscroll-behavior:contain}"]);
     expect(await declarations("frame-main", "flex")).toEqual([".frame-main{flex:1 1 0%}"]);
@@ -293,6 +293,38 @@ describe("component selector behavior", () => {
     expect(await declarations("dropdown--top", "bottom")).toEqual([".dropdown--top>.dropdown-content{bottom:100%}"]);
     expect(await declarations("dropdown--top", "margin-top")).toEqual([".dropdown--top>.dropdown-content{margin-top:0}"]);
     expect(await declarations("dropdown--top", "margin-bottom")).toEqual([".dropdown--top>.dropdown-content{margin-bottom:calc(var(--spacing)*1)}"]);
+  });
+
+  it("paints the sticky modal footer over body layers and the fixed dock at the fab layer", async () => {
+    expect(await declarations("modal-footer", "z-index")).toEqual([".modal-footer{z-index:2}"]);
+    expect(await declarations("dock", "z-index")).toEqual([".dock{z-index:40}"]);
+    expect(await declarations("fab", "z-index")).toEqual([".fab{z-index:40}"]);
+  });
+
+  it("keeps a focused item's ring inside scrolling and collapsing panels", async () => {
+    expect(await declarations("dropdown-panel", "scroll-padding")).toEqual([".dropdown-panel{scroll-padding:calc(var(--spacing)*1)}"]);
+    expect(await declarations("collapse-content", "overflow")).toEqual([".collapse-content{overflow:clip}"]);
+    expect(await declarations("collapse-content", "overflow-clip-margin")).toEqual([".collapse-content{overflow-clip-margin:4px}"]);
+    expect((await declarations("collapse", "overflow")).filter((entry) => !entry.startsWith("@"))).toEqual([".collapse::details-content{overflow:clip}"]);
+    expect(await declarations("collapse", "overflow-clip-margin")).toEqual([".collapse::details-content{overflow-clip-margin:4px}"]);
+  });
+
+  it("gives the color input a system border in forced colors", async () => {
+    expect(await declarations("color-input", "border-color")).toEqual(["@media (forced-colors:active) .color-input{border-color:ButtonBorder}"]);
+  });
+
+  it("prints the whole content of scrolling regions", async () => {
+    for (const name of ["frame-side", "table-scroll", "tab-list", "mockup-code-body"]) {
+      expect((await declarations(name, "overflow")).filter((entry) => entry.startsWith("@media print"))).toEqual([`@media print .${name}{overflow:visible}`]);
+    }
+    expect((await declarations("tab-list", "flex-wrap")).filter((entry) => entry.startsWith("@media print"))).toEqual(["@media print .tab-list{flex-wrap:wrap}"]);
+  });
+
+  it("fits a button in an input affix to the shell height", async () => {
+    const pull = "calc(var(--teacss-official-control-p-block,calc(var(--spacing) * 1))*-1)";
+    expect(await declarations("input-affix", "padding-block")).toEqual([".input-affix{padding-block:var(--teacss-official-control-p-block,calc(var(--spacing) * 1))}"]);
+    expect(await declarations("input-affix", "margin-block")).toEqual([`.input-affix{margin-block:${pull}}`, `.input-affix>.btn{margin-block:${pull}}`]);
+    expect(await declarations("input-affix", "min-block-size")).toEqual([".input-affix>.btn{min-block-size:calc(var(--spacing)*0)}"]);
   });
 });
 
