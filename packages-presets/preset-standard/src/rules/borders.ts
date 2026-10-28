@@ -422,8 +422,10 @@ export const borders: Rule<Theme>[] = [
     },
     { autocomplete: ["rd-(tl|tr|br|bl|ss|se|es|ee):$radius", "rd-(tl|tr|br|bl|ss|se|es|ee):[]"] },
   ],
+];
 
-  // ── border-image (source / slice / width / outset / repeat + shorthand) ──────
+/** The `border-image-*` longhands; `rules/index.ts` places them after `border-g:*` so they adjust a generated border image. */
+export const borderImages: Rule<Theme>[] = [
   // Mostly arbitrary-value territory: `[…]` (underscores → spaces) carries the multi-value forms.
   [/^border-image-source:(.+)$/, ([, value]) => ({ "border-image-source": h.bracket.cssvar.none.global(value) }), { autocomplete: ["border-image-source:none", "border-image-source:[]"] }],
   [/^border-image-slice:(.+)$/, ([, value]) => ({ "border-image-slice": resolveBorderImageSlice(value) }), { autocomplete: "border-image-slice:<num>" }],
