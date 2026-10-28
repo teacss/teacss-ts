@@ -819,7 +819,8 @@ it("reads a bare @apply to its end, mixing tokens with conditioned groups", asyn
     [".btn{ @apply p:4 {m:2}@hover; }", `.btn{ ${padding} }.btn:hover{${margin}}`],
     [".btn{ @apply {m:2}@hover p:4; color: red }", `.btn{ ${padding} color: red }.btn:hover{${margin}}`],
     [".btn{ color: red; @apply {p:4;m:2}@hover }", `.btn{ color: red;  }.btn:hover{${padding}${margin}}`],
-    [".a{ @apply {p:4} m:2@hover; }", `.a{ ${padding} }.a:hover{${margin}}`],  ]) {
+    [".a{ @apply {p:4} m:2@hover; }", `.a{ ${padding} }.a:hover{${margin}}`],
+  ]) {
     const code = new MagicString(source);
     await transformDirectives(code, generator, {}, "test.css");
     expect(code.toString()).toEqual(expected);
@@ -903,4 +904,25 @@ it("applies conditions before the host's pseudo-element, as the token form does"
   const host = await run(".a::before{@apply text-color:red-500@dark;}");
   expect(host).toEqual(await run(".a{@apply text-color:red-500@::before@dark;}"));
   expect(host.endsWith(")::before{color:var(--color-red-500);}")).toEqual(true);
+});
+
+it("meets a compound modifier's base class with the host when both are applied", async () => {
+  const generator = await createGenerator<Theme>({ presets: [presetStandard({ preflight: true }) as unknown as Preset<Theme>, presetOfficial()] });
+  const run = async (source: string) => {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, "test.css");
+    return code.toString();
+  };
+  for (const [base, modifier] of [
+    ["menu", "menu--horizontal"],
+    ["card", "card--side"],
+    ["field-group", "field-group--inline"],
+    ["input-shell", "input-shell--grid"],
+    ["popover-content", "popover-content--block-end"],
+  ]) {
+    const css = await run(`.x{@apply ${base} ${modifier};}`);
+    expect(css).not.toContain(`.${base}.x`);
+    expect(css).toContain(".x:is(.x)");
+    expect(await run(`.x{@apply ${modifier};}`)).toContain(`.${base}.x`);
+  }
 });

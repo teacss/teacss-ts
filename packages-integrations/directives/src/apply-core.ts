@@ -155,6 +155,7 @@ export function prepareApplyUtilities(tokens: readonly ResolvedApplyToken[], par
     });
   if (!utilities.length) return [];
 
+  const applied = tokens.map(([name]) => name);
   const merged: MergedApplyUtility[] = [];
   let layerGroups: MergedApplyUtility[] = [];
   let currentLayer: string | undefined;
@@ -175,7 +176,8 @@ export function prepareApplyUtilities(tokens: readonly ResolvedApplyToken[], par
       for (const group of layerGroups) addApplyGroup(groupIndex, group);
     }
 
-    const selector = utility[1];
+    const rawSelector = utility[1];
+    const selector = rawSelector?.includes(".\\-") ? (meetAppliedClasses(rawSelector, applied) ?? rawSelector) : rawSelector;
     const parent = utility[3];
     const topLevel = selector === undefined && parent === undefined && isTopLevelAtRuleBody(utility[2]);
     const target = groupIndex ? groupIndex.get(parent)?.get(selector)?.get(topLevel) : layerGroups.find((candidate) => candidate.value[1] === selector && candidate.value[3] === parent && candidate.topLevel === topLevel);
@@ -184,7 +186,9 @@ export function prepareApplyUtilities(tokens: readonly ResolvedApplyToken[], par
       continue;
     }
 
-    const prepared: MergedApplyUtility = { topLevel, value: [...utility] };
+    const value: Writeable<StringifiedUtil> = [...utility];
+    value[1] = selector;
+    const prepared: MergedApplyUtility = { topLevel, value };
     merged.push(prepared);
     layerGroups.push(prepared);
 
@@ -200,6 +204,63 @@ export function prepareApplyUtilities(tokens: readonly ResolvedApplyToken[], par
     }
     return { kind: "inline", body };
   });
+}
+
+const isHostClass = (node: CssNode) => node.type === "ClassSelector" && ident.decode(node.name) === "-";
+
+/**
+ * A class in the host placeholder's compound that names an applied token is a
+ * requirement the host meets: `menu--horizontal` is `.menu.\-`, and applied
+ * with `menu` the host is the menu. The class becomes `:is(.\-)` after the
+ * placeholder, which keeps its specificity. `undefined` when the template has
+ * no such class.
+ */
+function meetAppliedClasses(template: string, applied: readonly string[]): string | undefined {
+  const list = parse(template, { context: "selectorList" }) as SelectorList;
+  return meetInList(list, applied) ? generate(list) : undefined;
+}
+
+function meetInList(list: SelectorList, applied: readonly string[]): boolean {
+  let changed = false;
+  list.children.forEach((selector) => {
+    if (selector.type === "Selector") changed = meetInSelector(selector, applied) || changed;
+  });
+  return changed;
+}
+
+function meetInSelector(selector: Selector, applied: readonly string[]): boolean {
+  const namesToken = (node: CssNode) => node.type === "ClassSelector" && !isHostClass(node) && applied.includes(ident.decode(node.name));
+  const nodes = selector.children.toArray();
+  const output: CssNode[] = [];
+  let changed = false;
+  for (let start = 0; start < nodes.length; ) {
+    let end = nodes.findIndex((node, index) => index >= start && node.type === "Combinator");
+    end = end === -1 ? nodes.length : end + 1;
+    const compound = nodes.slice(start, end);
+    start = end;
+    const met = compound.filter(namesToken).length;
+    if (!met || !compound.some(isHostClass)) {
+      for (const node of compound) {
+        if (node.type === "PseudoClassSelector" && node.children && !isRootContextGuard(node)) {
+          node.children.forEach((child) => {
+            if (child.type === "SelectorList") changed = meetInList(child, applied) || changed;
+          });
+        }
+        output.push(node);
+      }
+      continue;
+    }
+    changed = true;
+    for (const node of compound) {
+      if (namesToken(node)) continue;
+      output.push(node);
+      if (isHostClass(node)) {
+        for (let index = 0; index < met; index++) output.push((parse(":is(.\\-)", { context: "selector" }) as Selector).children.first!);
+      }
+    }
+  }
+  if (changed) selector.children = new List<CssNode>().fromArray(output);
+  return changed;
 }
 
 function addApplyGroup(index: ApplyGroupIndex, group: MergedApplyUtility): void {
