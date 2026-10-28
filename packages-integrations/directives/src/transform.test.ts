@@ -801,3 +801,12 @@ it("keeps a generated fixed dependency global beside its local apply host", asyn
   await transformDirectives(code, generator, {}, "panel.module.css");
   expect(code.toString()).toEqual(".panel{color:red;}:global(:where(.night,.night *)){--context:initial}");
 });
+
+it("rewrites an @screen head followed by any whitespace", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  for (const source of [".a{@screen\tmd{color:red}}", ".a{@screen\nmd{color:red}}"]) {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, "test.css");
+    expect(code.toString()).toEqual(".a{@media (min-width: 1024px){color:red}}");
+  }
+});
