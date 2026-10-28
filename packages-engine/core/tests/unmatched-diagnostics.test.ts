@@ -149,15 +149,15 @@ describe("generate() diagnostics", () => {
 
   it("keeps preset prefixes in dynamic-rule diagnostics and typo suggestions", async () => {
     const generator = await createGenerator({
-      presets: [{ name: "prefixed", prefix: "x-", rules: [[/^spacing:(.+)$/, () => undefined]] }],
+      presets: [{ name: "prefixed", prefix: "x-", rules: [[/^spacing:(.+)$/, ([, value]) => (value === "bad" ? undefined : { padding: value })]] }],
       unmatched: "warn",
       warn: false,
     });
-    const result = await generator.generate(["x-spacing:bad", "x-spcing:4", "spacing:bad"], { preflights: false });
+    const result = await generator.generate(["x-spacing:bad", "x-spcing:4", "spacing:4"], { preflights: false });
     expect(result.diagnostics.unmatched).toEqual([
       { token: "x-spacing:bad", suggestions: [] },
       { token: "x-spcing:4", suggestions: ["x-spacing:4"] },
-      { token: "spacing:bad", suggestions: ["x-spacing:bad"] },
+      { token: "spacing:4", suggestions: ["x-spacing:4"] },
     ]);
   });
 
@@ -187,10 +187,29 @@ describe("generate() diagnostics", () => {
     ]);
   });
 
-  it("retains importance in spelling suggestions while excluding conditions", async () => {
-    const generator = await createGenerator({ rules: RULES, unmatched: "warn", warn: false });
-    const result = await generator.generate(["ali:centerr!@hover"], { preflights: false });
-    expect(result.diagnostics.unmatched).toEqual([{ token: "ali:centerr!@hover", suggestions: ["ali:center!"] }]);
+  it("keeps the written conditions in spelling suggestions", async () => {
+    const generator = await createGenerator({
+      rules: RULES,
+      variants: [(matcher) => (matcher.endsWith("@hover") ? { matcher: matcher.slice(0, -"@hover".length), selector: (s) => `${s}:hover` } : undefined)],
+      unmatched: "warn",
+      warn: false,
+    });
+    const result = await generator.generate(["ali:centerr@hover"], { preflights: false });
+    expect(result.diagnostics.unmatched).toEqual([{ token: "ali:centerr@hover", suggestions: ["ali:center@hover"] }]);
+  });
+
+  it("offers only suggestions that compile", async () => {
+    const generator = await createGenerator({
+      rules: [...RULES, [/^spacing:(.+)$/, ([, value]) => (value === "bad" ? undefined : { padding: value })]],
+      unmatched: "warn",
+      warn: false,
+    });
+    const result = await generator.generate(["spcing:bad", "spcing:4", "ali:centerr@unsupported"], { preflights: false });
+    expect(result.diagnostics.unmatched).toEqual([
+      { token: "spcing:bad", suggestions: [] },
+      { token: "spcing:4", suggestions: ["spacing:4"] },
+      { token: "ali:centerr@unsupported", suggestions: [] },
+    ]);
   });
 
   it("diagnoses rejected values with frozen global and sticky rule matchers", async () => {
@@ -236,7 +255,7 @@ describe("generate() diagnostics", () => {
         throw new Error("shadow flags must not be read");
       },
     });
-    const generator = await createGenerator({ rules: [[matcher, () => undefined]], unmatched: "warn", warn: false });
+    const generator = await createGenerator({ rules: [[matcher, ([, value]) => ({ padding: value })]], unmatched: "warn", warn: false });
     expect((await generator.generate(["spcing:4"], { preflights: false })).diagnostics.unmatched).toEqual([{ token: "spcing:4", suggestions: ["spacing:4"] }]);
   });
 

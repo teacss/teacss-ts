@@ -43,6 +43,7 @@ describe("dividers", () => {
 
 describe("logical divider ownership and conditions", () => {
   // Configurations never activate borders, including when important or conditional.
+  assertRule("divide-x-width:1@::marker", `:where(.divide-x-width\\:1\\@\\:\\:marker>:not(:last-child))::marker{--T-divide-x-width:1px;${DIVIDE_X}}`);
   assertRule("divide-inline-color:transparent!@hover", ":where(.divide-inline-color\\:transparent\\!\\@hover:hover>:not(:last-child)){--T-divide-inline-color:transparent !important;}");
   assertRule("divide-block-style:none!@md", "@media (min-width: 1024px){:where(.divide-block-style\\:none\\!\\@md>:not(:last-child)){--T-divide-block-style:none !important;}}");
   assertRule("divide-color:red!", ":where(.divide-color\\:red\\!>:not(:last-child)){--T-divide-color:red !important;}");

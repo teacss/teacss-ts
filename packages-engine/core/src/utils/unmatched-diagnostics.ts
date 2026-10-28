@@ -21,7 +21,7 @@ export interface GenerateDiagnostics {
 }
 
 const TOKEN_PREFIX_RE = /^[a-z][a-z0-9-]*$/;
-const MAX_SUGGESTIONS = 3;
+export const MAX_SUGGESTIONS = 3;
 const MAX_EDIT_DISTANCE = 2;
 const MIN_SHARED_AFFIX = 4;
 /**
@@ -235,13 +235,14 @@ function nearMissScore(written: string, candidate: string, gate: NearMissGate): 
 
 /**
  * Decide whether an unmatched, token-shaped candidate deserves a diagnostic
- * and compute its suggestions in one pass. Returns `undefined` for candidates
- * the vocabulary cannot say anything useful about — extracted source text is
- * full of `word:word` shapes, and silence beats noise when no known or
- * near-known prefix is involved.
+ * and rank every suggestion, each keeping the written `!` and conditions.
+ * Returns `undefined` for candidates the vocabulary cannot say anything useful
+ * about — extracted source text is full of `word:word` shapes, and silence
+ * beats noise when no known or near-known prefix is involved.
  */
-export function diagnoseUnmatchedToken(token: string, config: SuggestionSource, options: { confirmedIntent?: boolean } = {}): string[] | undefined {
-  const { body: base, important } = parseClassToken(token);
+export function rankUnmatchedSuggestions(token: string, config: SuggestionSource, options: { confirmedIntent?: boolean } = {}): string[] | undefined {
+  const { body: base } = parseClassToken(token);
+  const suffix = token.slice(base.length);
   const separator = base.indexOf(":");
   if (separator <= 0) return undefined;
   const prefix = base.slice(0, separator);
@@ -279,8 +280,19 @@ export function diagnoseUnmatchedToken(token: string, config: SuggestionSource, 
   for (const { suggestion } of ranked) {
     if (seen.has(suggestion) || suggestion === base) continue;
     seen.add(suggestion);
-    appendOwn(suggestions, important ? `${suggestion}!` : suggestion);
-    if (suggestions.length === MAX_SUGGESTIONS) break;
+    appendOwn(suggestions, `${suggestion}${suffix}`);
   }
   return suggestions;
+}
+
+/**
+ * The diagnostic for an unmatched candidate: at most three ranked suggestions
+ * that `compiles` accepts. A known or near-known prefix is reported even when
+ * none of its suggestions compiles.
+ */
+export function diagnoseUnmatchedToken(token: string, config: SuggestionSource, options: { compiles?: (suggestion: string) => boolean; confirmedIntent?: boolean } = {}): string[] | undefined {
+  const compiles = options.compiles;
+  return rankUnmatchedSuggestions(token, config, options)
+    ?.filter((suggestion) => !compiles || compiles(suggestion))
+    .slice(0, MAX_SUGGESTIONS);
 }

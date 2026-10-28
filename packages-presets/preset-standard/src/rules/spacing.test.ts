@@ -349,6 +349,12 @@ describe("space rules", () => {
   // suffix landed on the child (`:where(…>:not(:last-child)):hover`), a rule
   // only a hovered non-last child could match.
   assertRule("space-x:2@hover", ":where(.space-x\\:2\\@hover:hover>:not(:last-child)){--T-space-x-reverse:0;margin-left: calc(calc(var(--spacing) * 2) * var(--T-space-x-reverse));margin-right: calc(calc(var(--spacing) * 2) * calc(1 - var(--T-space-x-reverse)));}");
+  // A pseudo-element condition styles the children's pseudo-element, after the wrapper.
+  assertRule("space-inline:4@::before", ":where(.space-inline\\:4\\@\\:\\:before>:not(:last-child))::before{--T-space-inline-reverse:0;margin-inline-start: calc(calc(var(--spacing) * 4) * var(--T-space-inline-reverse));margin-inline-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--T-space-inline-reverse)));}");
+  assertRule(
+    "space-block:4@hover@::after",
+    ":where(.space-block\\:4\\@hover\\@\\:\\:after:hover>:not(:last-child))::after{--T-space-block-reverse:0;margin-block-start: calc(calc(var(--spacing) * 4) * var(--T-space-block-reverse));margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--T-space-block-reverse)));}",
+  );
   assertProperties("space-inline:1x", '@property --T-space-inline-reverse{syntax:"*";inherits:false;initial-value:0;}');
   assertRule("space-x:0.5", ":where(.space-x\\:0\\.5>:not(:last-child)){--T-space-x-reverse:0;margin-left: calc(calc(var(--spacing) * 0.5) * var(--T-space-x-reverse));margin-right: calc(calc(var(--spacing) * 0.5) * calc(1 - var(--T-space-x-reverse)));}");
   assertRule("space-y:[12px]", ":where(.space-y\\:\\[12px\\]>:not(:last-child)){--T-space-y-reverse:0;margin-top: calc(12px * var(--T-space-y-reverse));margin-bottom: calc(12px * calc(1 - var(--T-space-y-reverse)));}");

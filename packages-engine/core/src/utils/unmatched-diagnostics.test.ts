@@ -15,6 +15,11 @@ it("uses a relaxed prefix gate only when tooling confirms TeaCSS intent", () => 
   expect(diagnoseUnmatchedToken("flexx:1", config, { confirmedIntent: true })).toEqual(["flex:1"]);
 });
 
+it("keeps the written importance and conditions and offers only suggestions that compile", () => {
+  expect(diagnoseUnmatchedToken("juc:centr!@md", config)).toEqual(["juc:center!@md"]);
+  expect(diagnoseUnmatchedToken("juc:centr!@md", config, { compiles: (suggestion) => suggestion !== "juc:center!@md" })).toEqual([]);
+});
+
 it("does not suggest static entries whose rule is absent", () => {
   const source: Parameters<typeof diagnoseUnmatchedToken>[1] = {
     rulesStaticMap: { "color:blue": undefined },

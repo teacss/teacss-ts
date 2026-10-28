@@ -29,7 +29,6 @@ import type {
   ExpansionValue,
   ExtendedTokenInfo,
   ExtractorContext,
-  GenerateDiagnostics,
   GenerateOptions,
   GenerateResult,
   ParsedUtil,
@@ -56,7 +55,7 @@ import type {
 import { BetterMap, CountableSet, clone, e, entriesToCss, expandVariantGroup, isCountableSet, isRawUtil, isStaticRule, isString, noop, normalizeCSSEntries, normalizeCSSValues, notNull, toArray, uniq, VirtualKey, warnOnce } from "./utils";
 import { createNanoEvents } from "./utils/events";
 import { decodeIdentifier } from "./utils/selector-target";
-import { diagnoseUnmatchedToken, isTokenShaped } from "./utils/unmatched-diagnostics";
+import { isTokenShaped, MAX_SUGGESTIONS, rankUnmatchedSuggestions } from "./utils/unmatched-diagnostics";
 
 export const symbols: ControlSymbols = Object.freeze({
   shortcutsNoMerge: Symbol.for("@teacss/core/shortcut-no-merge") as unknown as ControlSymbols["shortcutsNoMerge"],
@@ -562,6 +561,140 @@ function hasFragileVendorPseudo(selector: string): boolean {
     state = token === ":" ? 1 : state === 1 && code === 45 ? 2 : 0;
   }
   return false;
+}
+
+// Pseudo-classes every evergreen browser has parsed for years (Baseline widely
+// available, or older), and the pseudo-elements admitted by the same rule. A
+// merged list drops whole when a browser does not know one name, so a selector
+// naming anything else keeps a rule of its own.
+const PORTABLE_PSEUDO_CLASSES = new Set([
+  "active",
+  "after",
+  "any-link",
+  "autofill",
+  "before",
+  "checked",
+  "default",
+  "defined",
+  "dir",
+  "disabled",
+  "empty",
+  "enabled",
+  "first-child",
+  "first-letter",
+  "first-line",
+  "first-of-type",
+  "focus",
+  "focus-visible",
+  "focus-within",
+  "has",
+  "host",
+  "hover",
+  "in-range",
+  "indeterminate",
+  "invalid",
+  "is",
+  "lang",
+  "last-child",
+  "last-of-type",
+  "link",
+  "modal",
+  "not",
+  "nth-child",
+  "nth-last-child",
+  "nth-last-of-type",
+  "nth-of-type",
+  "only-child",
+  "only-of-type",
+  "optional",
+  "out-of-range",
+  "placeholder-shown",
+  "read-only",
+  "read-write",
+  "required",
+  "root",
+  "scope",
+  "target",
+  "user-invalid",
+  "user-valid",
+  "valid",
+  "visited",
+  "where",
+]);
+const PORTABLE_PSEUDO_ELEMENTS = new Set(["after", "backdrop", "before", "file-selector-button", "first-letter", "first-line", "marker", "part", "placeholder", "selection", "slotted"]);
+
+// The character of the escape at `start` and the index after it, consuming the
+// one whitespace that ends a hex escape; undefined for a trailing backslash.
+function readSelectorEscape(selector: string, start: number): [string, number] | undefined {
+  const hex = /^[\da-f]{1,6}/i.exec(selector.slice(start + 1, start + 7))?.[0];
+  if (!hex) {
+    const code = selector.codePointAt(start + 1);
+    if (code === undefined) return;
+    const character = String.fromCodePoint(code);
+    return [character, start + 1 + character.length];
+  }
+  let end = start + 1 + hex.length;
+  if (selector.startsWith("\r\n", end)) end += 2;
+  else if (/^[ \t\n\r\f]/.test(selector.slice(end, end + 1))) end += 1;
+  const code = Number.parseInt(hex, 16);
+  return [code <= 0x10ffff && (code < 0xd800 || code > 0xdfff) ? String.fromCodePoint(code) : "�", end];
+}
+
+function skipSelectorComments(selector: string, index: number): number {
+  while (selector.startsWith("/*", index)) {
+    const end = selector.indexOf("*/", index + 2);
+    index = end < 0 ? selector.length : end + 2;
+  }
+  return index;
+}
+
+// Reads escapes, strings and comments as `hasFragileVendorPseudo` does.
+function hasUnportablePseudo(selector: string): boolean {
+  const quoted = /(["'])(?:\\[\s\S]|(?!\1)[^\\])*\1/y;
+  let index = 0;
+  while (index < selector.length) {
+    const character = selector[index];
+    if (character === "\\") {
+      const escape = readSelectorEscape(selector, index);
+      if (!escape) return false;
+      index = escape[1];
+    } else if (character === '"' || character === "'") {
+      quoted.lastIndex = index;
+      index = quoted.test(selector) ? quoted.lastIndex : index + 1;
+    } else if (selector.startsWith("/*", index)) {
+      index = skipSelectorComments(selector, index);
+    } else if (character === ":") {
+      index = skipSelectorComments(selector, index + 1);
+      const element = selector[index] === ":";
+      if (element) index = skipSelectorComments(selector, index + 1);
+      let name = "";
+      while (index < selector.length) {
+        const unit = selector[index];
+        if (unit === "\\") {
+          const escape = readSelectorEscape(selector, index);
+          if (!escape) break;
+          name += escape[0].toLowerCase();
+          index = escape[1];
+        } else if (/^[\w-]$/.test(unit)) {
+          name += unit.toLowerCase();
+          index++;
+        } else if (unit.charCodeAt(0) >= 0x80) {
+          name += unit;
+          index++;
+        } else {
+          break;
+        }
+      }
+      if (name && !(element ? PORTABLE_PSEUDO_ELEMENTS : PORTABLE_PSEUDO_CLASSES).has(name)) return true;
+    } else {
+      index++;
+    }
+  }
+  return false;
+}
+
+function hasFragilePseudo(selector: string): boolean {
+  return selector.includes(":") && (hasFragileVendorPseudo(selector) || hasUnportablePseudo(selector));
 }
 
 function mergeIdenticalRuleBodies(ascendingRules: PreparedRule[]): void {
@@ -1289,7 +1422,7 @@ interface GenerateResultOptions<Theme extends object, Matched> {
   scope: string | undefined;
   sheet: Map<string, StringifiedUtil<Theme>[]>;
   shortcutMergeOrders: WeakMap<object, ShortcutMergeOrder<Theme>>;
-  resolveUnmatched: () => UnmatchedTokenDiagnostic[];
+  unmatched: UnmatchedTokenDiagnostic[];
 }
 
 interface AuthoredOutputOrder {
@@ -1312,9 +1445,12 @@ interface ShortcutMergeOrder<Theme extends object> {
   flatten: boolean;
   group: object;
   original?: StringifiedUtil<Theme>;
+  // The selector with the shortcut's class cut to its name and a NUL, so a block
+  // sorts before its modifiers whatever conditions both carry.
+  shortcut: string;
 }
 
-function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrders, config, currentSelectors, layerSet, matched, minify, parentOrders, preflights, preflightsMap, scope, sheet, shortcutMergeOrders, resolveUnmatched }: GenerateResultOptions<Theme, Matched>): GenerateResult<Matched> {
+function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrders, config, currentSelectors, layerSet, matched, minify, parentOrders, preflights, preflightsMap, scope, sheet, shortcutMergeOrders, unmatched }: GenerateResultOptions<Theme, Matched>): GenerateResult<Matched> {
   const nl = minify ? "" : "\n";
   const scopes = scope ? (scope.includes(",") ? splitTopLevelSelectors(scope) : [scope]) : undefined;
   if (scopes?.some((selector) => !/[^ \t\n\r\f]/.test(selector.replace(/\/\*[\s\S]*?\*\//g, "")))) {
@@ -1358,6 +1494,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
       noScope: boolean;
       ruleIndex: number;
       selector: string | undefined;
+      shortcut: string | undefined;
       sort: number;
     }
     interface SortBlock {
@@ -1367,7 +1504,15 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
     }
 
     const compareRecords = (a: SortRecord, b: SortRecord) =>
-      a.ruleIndex - b.ruleIndex || a.sort - b.sort || comparePresentCodeUnits(a.currentSelector, b.currentSelector) || Number(b.noScope) - Number(a.noScope) || Number(b.noMerge) - Number(a.noMerge) || comparePresentCodeUnits(a.selector, b.selector) || comparePresentCodeUnits(a.body, b.body) || 0;
+      a.ruleIndex - b.ruleIndex ||
+      a.sort - b.sort ||
+      comparePresentCodeUnits(a.currentSelector, b.currentSelector) ||
+      Number(b.noScope) - Number(a.noScope) ||
+      Number(b.noMerge) - Number(a.noMerge) ||
+      comparePresentCodeUnits(a.shortcut, b.shortcut) ||
+      comparePresentCodeUnits(a.selector, b.selector) ||
+      comparePresentCodeUnits(a.body, b.body) ||
+      0;
     const sameAuthoredPriority = (a: SortRecord, b: SortRecord) => a.ruleIndex === b.ruleIndex && a.sort === b.sort;
     const blocks: SortBlock[] = [];
     const authoredBlocks = new Map<object, SortBlock[]>();
@@ -1387,6 +1532,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
         noScope: !!ruleMetaValue(item[4], "noScope"),
         ruleIndex: item[0],
         selector: item[1],
+        shortcut: shortcutMergeOrders.get(item)?.shortcut,
         sort: ruleMetaValue(item[4], "sort") || 0,
       };
       const group = record.authored?.group;
@@ -1510,7 +1656,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
           const effectiveScope = selector?.startsWith("@") || ruleMetaValue(meta, "noScope") ? undefined : scopes;
           const scopedSelector = selector ? applyScope(selector, effectiveScope) : selector;
           const selectorSortPair: [string, number][] = scopedSelector == null ? [] : [[scopedSelector, ruleMetaValue(meta, "sort") ?? 0]];
-          appendOwn(sorted, [selectorSortPair, body, !!(variantNoMerge ?? ruleMetaValue(meta, "noMerge")) || (scopedSelector != null && hasFragileVendorPseudo(scopedSelector))]);
+          appendOwn(sorted, [selectorSortPair, body, !!(variantNoMerge ?? ruleMetaValue(meta, "noMerge")) || (scopedSelector != null && hasFragilePseudo(scopedSelector))]);
         }
         if (!sorted.length) return undefined;
         if (mergeSelectors) mergeIdenticalRuleBodies(sorted);
@@ -1572,7 +1718,6 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
     return content;
   };
 
-  let diagnostics: GenerateDiagnostics | undefined;
   return {
     get css() {
       return getLayers();
@@ -1582,12 +1727,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
     getLayers,
     getLayer,
     setLayer,
-    // Suggestions are computed on first read only — the non-diagnostic path
-    // pays nothing beyond carrying the unmatched token list.
-    get diagnostics() {
-      diagnostics ??= { unmatched: resolveUnmatched() };
-      return diagnostics;
-    },
+    diagnostics: { unmatched },
   };
 }
 
@@ -2600,17 +2740,25 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       throw error;
     }
     if (isStale()) return retry();
-    let resolvedUnmatched: UnmatchedTokenDiagnostic[] | undefined;
+    let diagnosed: UnmatchedTokenDiagnostic[] = [];
     let publishWarnings: (() => void) | undefined;
-    const resolveUnmatched = () => {
-      resolvedUnmatched ??= unmatchedTokens.flatMap((token) => {
-        const suggestions = diagnoseUnmatchedToken(token, config);
-        return suggestions === undefined ? [] : [{ token, suggestions }];
-      });
-      return resolvedUnmatched;
+    const resolveUnmatched = async () => {
+      const resolved: UnmatchedTokenDiagnostic[] = [];
+      for (const token of unmatchedTokens) {
+        const ranked = rankUnmatchedSuggestions(token, config);
+        if (ranked === undefined) continue;
+        const suggestions: string[] = [];
+        for (const suggestion of ranked) {
+          const payload = await this.parseTokenForGeneration(suggestion, checkInput);
+          if (payload == null || (payload.length === 0 && this._emptyStaticPayloads.has(payload))) continue;
+          appendOwn(suggestions, suggestion);
+          if (suggestions.length === MAX_SUGGESTIONS) break;
+        }
+        appendOwn(resolved, { token, suggestions });
+      }
+      return resolved;
     };
     if (unmatchedTokens.length && config.unmatched !== "off" && config.unmatched !== undefined) {
-      let diagnosed: UnmatchedTokenDiagnostic[];
       try {
         // Diagnostic matchers are callbacks too: observe their queued commits
         // before publishing warnings or errors from this config snapshot.
@@ -2653,7 +2801,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         scope,
         sheet,
         shortcutMergeOrders: this._shortcutMergeOrders,
-        resolveUnmatched,
+        unmatched: diagnosed,
       });
       // Let a callback-scheduled commit run before accepting this materialization.
       await Promise.resolve();
@@ -3544,6 +3692,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     }
 
     const [raw, , parentVariants] = parent;
+    const shortcutClass = toEscapedSelector(raw);
+    const shortcutName = `${toEscapedSelector(raw.slice(0, raw.length - parseClassToken(raw).conditions.reduce((length, condition) => length + condition.length + 1, 0)))}\0`;
     const hasRawOutput = parsed.some(isRawUtil);
     const shortcutOutputGroup = {};
     let shortcutOutputIndex = 0;
@@ -3637,7 +3787,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
               if (joinedParents != null && parentOrder != null) this._stringifiedParentOrders.set(stringified, parentOrder);
 
               const componentPairs = flatten ? stableEntrySortPairs : [stableEntrySortPairs[outputIndex]];
-              const mergeOrder: ShortcutMergeOrder<Theme> = { flatten, group: {} };
+              const mergeOrder: ShortcutMergeOrder<Theme> = { flatten, group: {}, shortcut: selector.replace(shortcutClass, () => shortcutName) };
               const needsComponents = flatten && componentPairs.length > 1;
               const components = needsComponents
                 ? componentPairs
