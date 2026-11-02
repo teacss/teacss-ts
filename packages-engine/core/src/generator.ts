@@ -56,8 +56,9 @@ import type {
 import { BetterMap, CountableSet, clone, e, entriesToCss, expandVariantGroup, isCountableSet, isRawUtil, isStaticRule, isString, noop, normalizeCSSEntries, normalizeCSSValues, notNull, toArray, uniq, VirtualKey, warnOnce } from "./utils";
 import { createNanoEvents } from "./utils/events";
 import { decodeIdentifier } from "./utils/selector-target";
+import { splitTopLevelDelimiter } from "./utils/css-syntax";
 import { hasFragileSelector } from "./utils/selector-fragility";
-import { isTokenShaped, MAX_SUGGESTIONS, rankUnmatchedSuggestions } from "./utils/unmatched-diagnostics";
+import { createPropertyPrefixes, isTokenShaped, MAX_SUGGESTIONS, type PropertyPrefixes, rankUnmatchedSuggestions, suggestedPrefixes } from "./utils/unmatched-diagnostics";
 
 export const symbols: ControlSymbols = Object.freeze({
   shortcutsNoMerge: Symbol.for("@teacss/core/shortcut-no-merge") as unknown as ControlSymbols["shortcutsNoMerge"],
@@ -1636,6 +1637,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   private _matchedStaticContexts = new WeakSet<RuleContext<Theme>>();
   /** Tagged empty cache payloads retain match evidence without retaining contexts or raw token keys. */
   private _emptyStaticPayloads = new WeakSet<StringifiedUtil<Theme>[]>();
+  private _propertyPrefixes = new WeakMap<object, PropertyPrefixes>();
   private _configVersion = 0;
   private _collectionGeneration = 0;
   private _preparedConfigs = new WeakSet<PreparedGeneratorConfig<Theme>>();
@@ -2150,6 +2152,32 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     return (context && this._contextConfigs.get(context as RuleContext<Theme>)) || this.config;
   }
 
+  /**
+   * The prefixes that set a CSS property written under its own name, for
+   * `diagnoseUnmatchedToken` on tokens read from class values. A prefix whose
+   * `inherit` value compiles to one declaration sets that declaration's property.
+   */
+  propertyPrefixes(): Promise<PropertyPrefixes> {
+    return this.collectPropertyPrefixes(this.config, (token) => this.parseToken(token));
+  }
+
+  private async collectPropertyPrefixes(config: ResolvedConfig<Theme>, compile: (token: string) => Promise<StringifiedUtil<Theme>[] | undefined | null>): Promise<PropertyPrefixes> {
+    // Keyed on the static rule map, as the suggestion index it extends is.
+    const cached = this._propertyPrefixes.get(config.rulesStaticMap);
+    if (cached) return cached;
+    const pairs: [property: string, prefix: string][] = [];
+    for (const prefix of suggestedPrefixes(config)) {
+      const payload = await compile(`${prefix}:inherit`);
+      if (payload?.length !== 1) continue;
+      const body = payload[0][2];
+      const declarations = splitTopLevelDelimiter(body, ";").filter(Boolean);
+      if (declarations.length === 1) appendOwn(pairs, [declarations[0].slice(0, declarations[0].indexOf(":")), prefix]);
+    }
+    const prefixes = createPropertyPrefixes(pairs, config);
+    this._propertyPrefixes.set(config.rulesStaticMap, prefixes);
+    return prefixes;
+  }
+
   async parseToken(raw: string, alias?: string): Promise<StringifiedUtil<Theme>[] | undefined | null> {
     const generationCall = this._startingGenerationParse > 0;
     const result = await this.parseTokenInternal(raw, alias, generationCall, this._startingInputCheck);
@@ -2595,8 +2623,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     let publishWarnings: (() => void) | undefined;
     const resolveUnmatched = async () => {
       const resolved: UnmatchedTokenDiagnostic[] = [];
+      const propertyPrefixes = await this.collectPropertyPrefixes(config, (token) => this.parseTokenForGeneration(token, checkInput));
       for (const token of unmatchedTokens) {
-        const ranked = rankUnmatchedSuggestions(token, config);
+        const ranked = rankUnmatchedSuggestions(token, config, { propertyPrefixes });
         if (ranked === undefined) continue;
         const suggestions: string[] = [];
         for (const suggestion of ranked) {
