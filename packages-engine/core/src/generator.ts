@@ -1,6 +1,7 @@
 import { version } from "../package.json";
 import { ownArrayValues } from "./array-internal";
 import { addBoundedSetValue, BoundedMap, BoundedSet, MAX_RUNTIME_CACHE_ENTRIES, setBoundedMapValue } from "./bounded-cache";
+import { TooManyPseudoElementsError } from "./condition-pseudo-elements";
 import { isConditionVariantHandler, mergeConditionVariantHandlers, registerVariantContextConfig } from "./condition-variant-metadata";
 import { resolveConfig } from "./config";
 import { validateResolvedConfig } from "./config-validation";
@@ -2855,6 +2856,16 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     return result;
   }
 
+  /** A member with too many pseudo-elements is unmatched, so the shortcut's other members still apply. */
+  private async matchShortcutMemberVariants(raw: string, config: ResolvedConfig<Theme>): Promise<readonly VariantMatchedResult<Theme>[]> {
+    try {
+      return await this.matchVariantsForConfig(raw, undefined, config);
+    } catch (error) {
+      if (error instanceof TooManyPseudoElementsError) return [];
+      throw error;
+    }
+  }
+
   private async matchVariantsForConfig(raw: string, current: string | undefined, config: ResolvedConfig<Theme>): Promise<readonly VariantMatchedResult<Theme>[]> {
     const context: VariantContext<Theme> = {
       rawSelector: raw,
@@ -3226,7 +3237,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     // A wrapper distinguishes throwing undefined from successful parsing.
     let failure: [error: unknown] | undefined;
     try {
-      const variantResults = isString(input) ? await this.matchVariantsForConfig(input, undefined, config) : [input];
+      const variantResults = isString(input) ? await (internal ? this.matchShortcutMemberVariants(input, config) : this.matchVariantsForConfig(input, undefined, config)) : [input];
       // Common case is a single variant result — skip the Promise.all/flat alloc.
       parsed = variantResults.length === 1 ? await parse(variantResults[0]) : (await Promise.all(variantResults.map(parse))).flat().filter(notNull);
     } catch (error) {
@@ -3553,7 +3564,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     }
 
     if (!result && isString(input)) {
-      const matched = await this.matchVariantsForConfig(input, undefined, config);
+      const matched = await this.matchShortcutMemberVariants(input, config);
       for (const match of matched) {
         const [raw, inputWithoutVariant, handles] = match;
         if (raw !== inputWithoutVariant) {

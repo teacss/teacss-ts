@@ -20,7 +20,7 @@
  */
 
 import { defineArrayAppend as appendOwn, ownArrayValues } from "./array-internal";
-import { countTopLevelPseudoElements, findTopLevelPseudoElement, hasNamedTopLevelPseudoElements, hasPseudoClassTail, isSupportedTopLevelPseudoElementChain } from "./condition-pseudo-elements";
+import { countTopLevelPseudoElements, findTopLevelPseudoElement, hasNamedTopLevelPseudoElements, hasPseudoClassTail, isSupportedTopLevelPseudoElementChain, TooManyPseudoElementsError } from "./condition-pseudo-elements";
 import { extensionValue } from "./extension-internal";
 import { toArray } from "./utils/basic";
 import { consumeSelectorEscape, consumeSelectorString, isValidTargetSelector, skipComments } from "./utils/selector-target";
@@ -249,7 +249,7 @@ function validatePseudoElementContribution(condition: ResolvedCondition): Resolv
   const pseudoElement = condition.pseudoElement;
   if (!pseudoElement) return condition;
   const pseudoElements = countTopLevelPseudoElements(pseudoElement);
-  if (pseudoElements > 1 && !isSupportedTopLevelPseudoElementChain(pseudoElement)) throw new Error(`[Teacss] a token may use at most one pseudo-element, found ${pseudoElements}`);
+  if (pseudoElements > 1 && !isSupportedTopLevelPseudoElementChain(pseudoElement)) throw new TooManyPseudoElementsError(pseudoElements);
   return condition;
 }
 
@@ -283,7 +283,7 @@ export function resolveConditions(conditions: ParsedCondition[], resolvers: Cond
     if (cond.kind === "self" || cond.kind === "pseudo-element" || cond.kind === "target") {
       const value = cond.kind === "target" ? cond.value.slice(1) : cond.value;
       const pseudoElements = countTopLevelPseudoElements(value);
-      if (pseudoElements > 1 && !isSupportedTopLevelPseudoElementChain(value)) throw new Error(`[Teacss] a token may use at most one pseudo-element, found ${pseudoElements}`);
+      if (pseudoElements > 1 && !isSupportedTopLevelPseudoElementChain(value)) throw new TooManyPseudoElementsError(pseudoElements);
     }
     let result = resolveStructural(cond);
     if (!result) {
@@ -302,7 +302,7 @@ export function resolveConditions(conditions: ParsedCondition[], resolvers: Cond
 
   const pseudoElement = resolved.map((condition) => condition.pseudoElement ?? "").join("");
   const pseudoElements = countTopLevelPseudoElements(pseudoElement);
-  if (pseudoElements > 1 && !isSupportedTopLevelPseudoElementChain(pseudoElement)) throw new Error(`[Teacss] a token may use at most one pseudo-element, found ${pseudoElements}`);
+  if (pseudoElements > 1 && !isSupportedTopLevelPseudoElementChain(pseudoElement)) throw new TooManyPseudoElementsError(pseudoElements);
 
   return { resolved, unresolved };
 }
