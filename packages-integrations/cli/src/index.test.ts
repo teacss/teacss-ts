@@ -209,6 +209,59 @@ it("refuses an output that would destroy an authored source and replaces an earl
   });
 });
 
+for (const [label, source, carried] of [
+  ["an @import", '@import url("https://x.test/y.css");\n.a{@apply p:4;}', '@import url("https://x.test/y.css");'],
+  ["a block @shortcut", "@shortcut card { p:4; }\n.a{@apply p:4;}", "@shortcut card { p:4; }"],
+  ["an entry's @teacss and @shortcut", '@teacss;\n@shortcut card "p:4";\n.a{@apply p:4;}', '@shortcut card "p:4";'],
+] as const) {
+  it(`rebuilds over its own output when a merged CSS source carries ${label} through`, async () => {
+    const root = mkdtempSync(join(tmpdir(), "teacss-cli-rebuild-"));
+    const output = join(root, "src/tea.css");
+    mkdirSync(join(root, "src"));
+    writeFileSync(join(root, "src/a.css"), source);
+    try {
+      for (const minify of [false, true]) {
+        const options = { cwd: root, patterns: ["src/**/*"], outFile: "src/tea.css", preset: "standard", minify };
+        await build(options);
+        const first = readFileSync(output, "utf8");
+        expect(first).toContain(carried);
+        await build(options);
+        expect(readFileSync(output, "utf8")).toEqual(first);
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+}
+
+it("refuses an output carrying a directive once it is edited by hand", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-edited-"));
+  const output = join(root, "src/tea.css");
+  mkdirSync(join(root, "src"));
+  writeFileSync(join(root, "src/a.css"), '@import url("https://x.test/y.css");\n.a{@apply p:4;}');
+  const options = { cwd: root, patterns: ["src/**/*"], outFile: "src/tea.css", preset: "standard" };
+  try {
+    await build(options);
+    writeFileSync(output, readFileSync(output, "utf8").replace(".a{", ".edited{"));
+    expect(await build(options).catch((error: Error) => error.message)).toEqual(`--out-file cannot be ${output}, which declares TeaCSS directives`);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("adds nothing to an output that carries no directive", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-plain-"));
+  writeFileSync(join(root, "a.css"), ".a{@apply p:4;}");
+  try {
+    await build({ cwd: root, patterns: ["a.css"], outFile: "tea.css", preset: "standard", preflights: false });
+    const css = readFileSync(join(root, "tea.css"), "utf8");
+    expect(css).toStartWith(".a{padding:calc(var(--spacing) * 4);}");
+    expect(css).not.toContain("teacss-cli");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("replaces the output in one step, keeps its mode and leaves no temporary file", async () => {
   await withProject(async (root) => {
     const output = join(root, "out.css");

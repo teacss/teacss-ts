@@ -142,10 +142,31 @@ function isMultiOutputPath(file: string): boolean {
 
 const OUTPUT_DIRECTIVES = new Set<string>(["teacss", "import", "presets", "source", "shortcut", "safelist", "custom", ...ROLE_DIRECTIVES]);
 
-/** A file with a directive is authored; generated CSS has none. */
+const carriesDirectives = (css: string) => scanTopLevelAtRules(css).some((rule) => OUTPUT_DIRECTIVES.has(rule.name));
+
+const OUTPUT_SEAL = /\n\/\* teacss-cli output ([\da-z]{6}) \*\/\n$/;
+
+/**
+ * Merged CSS sources can carry a directive into the output, where it looks authored. Such an
+ * output ends with a hash of what precedes it, so the next build can tell the file is still what
+ * a build wrote: the name and content of an output cannot, and `Source:` headers are not always
+ * written. It stands last because `@charset` and `@import` must lead. An output with no directive
+ * needs no seal and keeps its bytes.
+ */
+function sealOutput(css: string) {
+  return carriesDirectives(css) ? `${css}\n/* teacss-cli output ${hash(css)} */\n` : css;
+}
+
+function isSealedOutput(css: string) {
+  const seal = OUTPUT_SEAL.exec(css);
+  return seal !== null && hash(css.slice(0, seal.index)) === seal[1];
+}
+
+/** A file with a directive is authored, unless a build sealed it and nobody has edited it since. */
 async function declaresDirectives(file: string) {
   try {
-    return scanTopLevelAtRules(await fs.readFile(file, "utf8")).some((rule) => OUTPUT_DIRECTIVES.has(rule.name));
+    const css = await fs.readFile(file, "utf8");
+    return carriesDirectives(css) && !isSealedOutput(css);
   } catch {
     return true;
   }
@@ -158,8 +179,8 @@ async function outputPath(file: string) {
 
 /**
  * Refuse an output that would destroy an authored file: anything the project is configured from,
- * a matched source that is not CSS, or matched CSS with a directive. Matched CSS without one may
- * be the output of the last build, which is left out of the scan and replaced.
+ * a matched source that is not CSS, or matched CSS with an unsealed directive. Other matched CSS
+ * may be the output of the last build, which is left out of the scan and replaced.
  */
 async function assertOutputReplaceable(options: ResolvedCliOptions, outFile: string, matched: readonly string[]) {
   const out = resolve(options.cwd, outFile);
@@ -649,7 +670,7 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
   const outFileResolved = resolve(options.cwd, outFile);
   const dir = dirname(outFileResolved);
   if (!existsSync(dir)) await fs.mkdir(dir, { recursive: true });
-  await writeOutput(outFileResolved, await writeBundledAssets(finalCss, outFileResolved));
+  await writeOutput(outFileResolved, sealOutput(await writeBundledAssets(finalCss, outFileResolved)));
 
   if (!options.watch) {
     const duration = (performance.now() - start).toFixed(2);
