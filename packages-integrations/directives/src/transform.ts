@@ -28,6 +28,17 @@ function preprocessorExtension(filename: string | undefined): string | undefined
 // The walk recurses once per block level; past this depth it overflows the stack.
 const MAX_CSS_NESTING = 512;
 
+/** The closing quote of the string opened at `start`, on any line, and the line breaks before it. */
+function closedString(css: string, start: number): { close: number; lineBreaks: number[] } | undefined {
+  const lineBreaks: number[] = [];
+  for (let index = start + 1; index < css.length; index++) {
+    const character = css[index];
+    if (character === "\\") index++;
+    else if (character === css[start]) return { close: index, lineBreaks };
+    else if (character === "\n" || character === "\r" || character === "\f") lineBreaks.push(index);
+  }
+}
+
 /**
  * `css` with each line break inside a closed string read as a space, so a
  * quoted `@apply` list may span lines, and, for Sass, Less and Stylus, each
@@ -45,21 +56,9 @@ function parseSource(css: string, lineComments: boolean): { source: string; bloc
   let blockDepth = 0;
   let parens = 0;
   let unclosedUrl = false;
-  let quote: string | undefined;
-  let lineBreaks: number[] = [];
   for (let index = 0; index < css.length; index++) {
     const character = css[index];
-    if (quote) {
-      if (character === "\\") index++;
-      else if (character === quote) {
-        quote = undefined;
-        for (const lineBreak of lineBreaks) {
-          output += `${css.slice(copied, lineBreak)} `;
-          copied = lineBreak + 1;
-        }
-        lineBreaks = [];
-      } else if (character === "\n" || character === "\r" || character === "\f") lineBreaks.push(index);
-    } else if (character === "/" && css[index + 1] === "*") {
+    if (character === "/" && css[index + 1] === "*") {
       const close = css.indexOf("*/", index + 2);
       index = close === -1 ? css.length : close + 1;
     } else if (lineComments && character === "/" && css[index + 1] === "/") {
@@ -69,8 +68,16 @@ function parseSource(css: string, lineComments: boolean): { source: string; bloc
       copied = end;
       index = end - 1;
     } else if (character === "\\") index++;
-    else if (character === '"' || character === "'") quote = character;
-    else if (opensUrl(css, index)) {
+    else if (character === '"' || character === "'") {
+      const string = closedString(css, index);
+      if (string) {
+        for (const lineBreak of string.lineBreaks) {
+          output += `${css.slice(copied, lineBreak)} `;
+          copied = lineBreak + 1;
+        }
+        index = string.close;
+      } else index = stringEnd(css, index, css.length) - 1;
+    } else if (opensUrl(css, index)) {
       const end = urlEnd(css, index, css.length, lineComments);
       unclosedUrl = end === -1;
       index = (unclosedUrl ? css.length : end) - 1;

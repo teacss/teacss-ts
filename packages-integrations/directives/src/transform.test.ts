@@ -1118,3 +1118,16 @@ it("leaves the next selector alone when a stripped @custom holds theme()", async
   expect(code.toString()).toStartWith(".a{margin:calc(var(--spacing) * 2);}");
   expect(code.toString()).not.toContain("--color-red-500");
 });
+
+it("limits nesting the way the walk reads an unclosed string", async () => {
+  const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>] });
+  const css = `.a{content:"\n${".b{".repeat(20000)}@apply m:2;${"}".repeat(20001)}`;
+  await expect(transformDirectives(new MagicString(css), generator, {}, "test.css")).rejects.toThrow("[@teacss] CSS blocks nest deeper than 512 levels in test.css");
+});
+
+it("does not count blocks inside a closed string that spans lines", async () => {
+  const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>] });
+  const code = new MagicString(`.a{content:"\n${"{".repeat(600)}";@apply m:2;}`);
+  await transformDirectives(code, generator, {}, "test.css");
+  expect(code.toString()).toContain("margin:calc(var(--spacing) * 2);");
+});
