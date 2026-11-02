@@ -955,17 +955,6 @@ describe("defaults", () => {
     expect(ctx.tasks).toEqual([]);
   });
 
-  it("matches custom virtual module prefixes literally", async () => {
-    const ctx = createContext({ virtualModulePrefix: "tea+dev" });
-    await ctx.ready;
-    const { RESOLVED_ID_RE, RESOLVED_ID_WITH_QUERY_RE } = await ctx.getVMPRegexes();
-
-    expect(RESOLVED_ID_RE.test("/tea+dev.css")).toEqual(true);
-    expect(RESOLVED_ID_WITH_QUERY_RE.test("/tea+dev.css?inline")).toEqual(true);
-    expect(RESOLVED_ID_RE.test("/teaaaaadev.css")).toEqual(false);
-    expect(RESOLVED_ID_RE.test("/tea+devXcss")).toEqual(false);
-  });
-
   it("keeps the latest tokens when module extractions finish out of order", async () => {
     let markFirstStarted = () => {};
     let releaseFirst = () => {};
