@@ -139,7 +139,7 @@ it("warns about a source file it cannot read and builds the rest", async () => {
     return await readFile(...arguments_);
   };
   const readSource = spyOn(fs, "readFile").mockImplementation(mockReadFile as typeof fs.readFile);
-  const warn = spyOn(consola, "warn").mockImplementation(() => {});
+  const warn = spyOn(consola, "warn").mockImplementation((() => {}) as unknown as typeof consola.warn);
 
   try {
     await build({ cwd: root, patterns: ["*.html"], outFile: output, preset: "standard", preflights: false });

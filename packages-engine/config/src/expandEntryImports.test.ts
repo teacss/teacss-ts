@@ -89,7 +89,8 @@ describe("resolveEntryConfig — @import following", () => {
     const { config, sources } = await resolveEntryConfig(['@import "./missing.css";', '@import "https://example.com/remote.css";', "@import url(//cdn.example.com/x.css);", '@import "./real.css" screen and (min-width: 640px);', '@import "./real.css" layer(base);', "@teacss;"].join("\n"), dir);
 
     expect(config.shortcuts).toEqual(undefined);
-    expect(sources).toEqual([]);
+    // A followable import that names no file still counts: a watcher reloads when it appears.
+    expect(sources).toEqual([join(dir, "missing.css")]);
   });
 
   test("follows the url() form", async () => {

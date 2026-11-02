@@ -1,5 +1,5 @@
 import { expect, it, setDefaultTimeout, spyOn } from "bun:test";
-import { existsSync, promises as fs, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, promises as fs, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { consola } from "consola";
@@ -464,6 +464,34 @@ it("keeps compiled-class ownership after a rewrite watcher event", async () => {
   } finally {
     rmSync(root, { recursive: true, force: true });
     rmSync(outputRoot, { recursive: true, force: true });
+  }
+});
+
+it("reloads when a missing @import outside the root appears, in a directory that does not exist yet", async () => {
+  const workspace = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-missing-import-")));
+  const root = join(workspace, "proj");
+  const output = join(root, "tea.css");
+  mkdirSync(root);
+  writeFileSync(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [[/^w:(\\d+)$/, ([, width]) => ({ width: width + "px" })]] };');
+  writeFileSync(join(root, "index.css"), '@presets "./preset.mjs"; @import "../later/deep/theme.css"; @teacss;');
+  writeFileSync(join(root, "index.html"), '<div class="w:4"></div>\n');
+
+  try {
+    const session = await build({ cwd: root, patterns: ["*.html"], outFile: output, watch: true, preflights: false });
+    try {
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("4px"), "the first write");
+      mkdirSync(join(workspace, "later", "deep"), { recursive: true });
+      // A file written just as the watcher enters a new directory can go unreported; save it again.
+      for (let attempt = 0; attempt < 50 && !readFileSync(output, "utf8").includes("19px"); attempt++) {
+        writeFileSync(join(workspace, "later", "deep", "theme.css"), `@safelist "w:19"; /* ${attempt} */\n`);
+        await Bun.sleep(200);
+      }
+      expect(readFileSync(output, "utf8")).toContain("19px");
+    } finally {
+      await session.dispose();
+    }
+  } finally {
+    rmSync(workspace, { recursive: true, force: true });
   }
 });
 

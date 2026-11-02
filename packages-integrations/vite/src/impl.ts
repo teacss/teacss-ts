@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, posix, resolve } from "node:path";
 import process from "node:process";
@@ -278,8 +278,12 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
 
   function addConfigWatchFiles(add: (file: string) => void) {
     const sourced = new Set(sourceDeclarationMemberPaths(declarationState).map(normalizePath));
-    for (const file of configSources) if (!sourced.has(file)) add(file);
+    const files = [...configSources].filter((file) => !sourced.has(file));
+    for (const file of files) add(file);
     if (watchTrigger) add(watchTrigger);
+    // Vite's own addWatchFile skips a file that does not exist yet, such as a missing `@import`.
+    const missing = files.filter((file) => !existsSync(file));
+    if (missing.length) server?.watcher?.add(missing);
   }
   const latestTransforms = new Map<string, object>();
   const moduleSources = new Map<string, string>();
