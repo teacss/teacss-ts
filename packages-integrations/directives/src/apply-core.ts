@@ -142,9 +142,27 @@ function splitParentChain(parent: string): string[] {
   return parents;
 }
 
+/**
+ * Utilities that write the same rule (a repeated token, shortcuts sharing a
+ * component, the `@property` of two utilities) once, at the last one's place,
+ * as the sheet keeps the last of identical rules.
+ */
+function withoutRepeats(utilities: readonly StringifiedUtil[]): StringifiedUtil[] {
+  const seen = new Set<string>();
+  const kept: StringifiedUtil[] = [];
+  for (let index = utilities.length - 1; index >= 0; index--) {
+    const [, selector, body, parent, meta] = utilities[index];
+    const key = JSON.stringify([meta?.layer ?? LAYER_UTILITIES, selector, parent, body, Boolean(meta?.noMerge)]);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    kept.push(utilities[index]);
+  }
+  return kept.reverse();
+}
+
 export function prepareApplyUtilities(tokens: readonly ResolvedApplyToken[], parentOrders: ReadonlyMap<string, number>, layers: Readonly<Record<string, number>> = DEFAULT_LAYERS): PreparedApplyUtility[] {
   const layerOrder = (layer: string) => (Object.hasOwn(layers, layer) ? (layers[layer] ?? 0) : 0);
-  const utilities = tokens
+  const sorted = tokens
     .flatMap(([, utilities]) => utilities ?? [])
     .filter(notNull)
     .sort((a, b) => {
@@ -153,6 +171,7 @@ export function prepareApplyUtilities(tokens: readonly ResolvedApplyToken[], par
       const nameOrder = aLayer === bLayer ? 0 : aLayer < bLayer ? -1 : 1;
       return layerOrder(aLayer) - layerOrder(bLayer) || nameOrder || compareParentAtRules(parentOrders, a[3] ?? "", b[3] ?? "") || a[0] - b[0];
     });
+  const utilities = withoutRepeats(sorted);
   if (!utilities.length) return [];
 
   const applied = tokens.map(([name]) => name);

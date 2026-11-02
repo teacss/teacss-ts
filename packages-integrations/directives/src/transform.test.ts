@@ -987,3 +987,81 @@ it("ends an unclosed string at its line, so later rules still transform", async 
   await transformDirectives(code, generator, {}, "test.css");
   expect(code.toString()).toEqual('.a { content: "oops; }\n}\n.b { padding:calc(var(--spacing) * 4); }\n');
 });
+
+it("reads a Sass line comment inside a map and past a quote in a comment", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const code = new MagicString("// don't\n.a {\n  $m: (a: 1, // isn't\n    b: 2);\n  // a; b\n  @apply p:4;\n  background: url(//cdn/a.png);\n}");
+  await transformDirectives(code, generator, {}, "/p/a.scss");
+  expect(code.toString()).toEqual("// don't\n.a {\n  $m: (a: 1, // isn't\n    b: 2);\n  // a; b\n  padding:calc(var(--spacing) * 4);\n  background: url(//cdn/a.png);\n}");
+});
+
+it("strips a stray entry directive after a Sass line comment holding a quote", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const code = new MagicString("// don't\n@safelist p:4;\n.a { color: red; }");
+  await transformDirectives(code, generator, {}, "/p/a.scss");
+  expect(code.toString()).toEqual("// don't\n\n.a { color: red; }");
+});
+
+it("reads a role color as its palette literal in descriptors and icon() colors", async () => {
+  const generator = await createGenerator({ presets: [presetStandard(), presetIcons({ collections: { test: { tea: ICON_SVG } } })] });
+  const code = new MagicString(
+    `@property --a{syntax:"<color>";inherits:false;initial-value:theme('colors.primary.500')}@property --b{syntax:"<color>";inherits:false;initial-value:theme('colors.neutral.100')}.x{background-image:icon("test-tea", "theme(colors.red.500)")}.y{background-image:icon("test-tea", "theme(colors.primary.500)")}`,
+  );
+  await transformDirectives(code, generator as any, {}, "test.css");
+  const out = code.toString();
+  expect(out).toStartWith('@property --a{syntax:"<color>";inherits:false;initial-value:oklch(88.4% 0 0)}@property --b{syntax:"<color>";inherits:false;initial-value:oklch(99.1% 0 0)}');
+  expect(out).not.toContain("var(");
+  expect(out).toContain("fill='oklch(85.7%25%200.075%2017.868)'");
+  expect(out).toContain("fill='oklch(88.4%25%200%200)'");
+});
+
+it("follows a role through roles and var() fallbacks to its palette literal", async () => {
+  const colors = { ink: { "000": "#fff", "500": "#123456" }, primary: { "000": "var(--color-ink-000, white)", "500": "var(--color-ink-500)" }, focused: { "500": "var(--color-primary-500)" }, lost: { "000": "var(--color-gone-000, white)" } };
+  const generator = await createGenerator<object>({ theme: { colors } });
+  const code = new MagicString("@property --a{initial-value:theme('colors.primary.500')}@property --b{initial-value:theme('colors.focused.500/50')}@property --c{initial-value:theme('colors.primary.000')}@property --d{initial-value:theme('colors.lost.000')}");
+  await transformDirectives(code, generator, {}, "test.css");
+  expect(code.toString()).toEqual("@property --a{initial-value:#123456}@property --b{initial-value:rgb(18 52 86 / 50%)}@property --c{initial-value:#fff}@property --d{initial-value:white}");
+});
+
+const TRANSLATE_PROPERTIES = '@property --T-translate-x{syntax:"*";inherits:false;}@property --T-translate-y{syntax:"*";inherits:false;}@property --T-translate-z{syntax:"*";inherits:false;}';
+
+it("writes a rule two applied utilities share once", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const repeated = new MagicString('.x{@apply "p:4 m:2 p:4"}');
+  await transformDirectives(repeated, generator, {}, "test.css");
+  expect(repeated.toString()).toEqual(".x{padding:calc(var(--spacing) * 4);margin:calc(var(--spacing) * 2);}");
+  const axes = new MagicString(".x{@apply translate-x:2 translate-y:2}");
+  await transformDirectives(axes, generator, {}, "test.css");
+  expect(axes.toString()).toEndWith(`}${TRANSLATE_PROPERTIES}`);
+});
+
+it("registers the @property of an @apply nested in a style rule at the top level", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const translate = "translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);";
+  const code = new MagicString(".card { &.on { @apply translate-x:2; } @media (width > 1px) { @apply translate-y:2; } }");
+  await transformDirectives(code, generator, {}, "test.css");
+  expect(code.toString()).toEqual(`.card { &.on { --T-translate-x:calc(var(--spacing) * 2);${translate} } @media (width > 1px) { --T-translate-y:calc(var(--spacing) * 2);${translate} } }\n${TRANSLATE_PROPERTIES}`);
+  const top = new MagicString(".card { @apply translate-x:2; }");
+  await transformDirectives(top, generator, {}, "test.css");
+  expect(top.toString()).toEqual(`.card { --T-translate-x:calc(var(--spacing) * 2);${translate} }${TRANSLATE_PROPERTIES}`);
+});
+
+it("reports CSS blocks nested past 512 levels instead of overflowing the stack", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const nested = (depth: number) => new MagicString(`${".a{".repeat(depth)}@apply p:4;${"}".repeat(depth)}`);
+  const atLimit = nested(512);
+  await transformDirectives(atLimit, generator, {}, "test.css");
+  expect(atLimit.toString()).toContain("padding:calc(var(--spacing) * 4);");
+  await expect(transformDirectives(nested(513), generator, {}, "test.css")).rejects.toThrow("CSS blocks nest deeper than 512 levels in test.css");
+  await expect(transformDirectives(nested(20000), generator, {}, "test.css")).rejects.toThrow("CSS blocks nest deeper than 512 levels in test.css");
+  // Stray closing braces do not buy extra depth.
+  await expect(transformDirectives(new MagicString(`${"}".repeat(600)}${nested(600).original}`), generator, {}, "test.css")).rejects.toThrow("CSS blocks nest deeper than 512 levels in test.css");
+  // A stylesheet with no directives is not parsed, and braces inside parentheses are not blocks.
+  const plain = `${".a{".repeat(600)}color:red${"}".repeat(600)}`;
+  const noDirectives = new MagicString(plain);
+  await transformDirectives(noDirectives, generator, {}, "test.css");
+  expect(noDirectives.toString()).toEqual(plain);
+  const inUrl = new MagicString(`.a{background:url(data:x${"{".repeat(600)});@apply p:4;}`);
+  await transformDirectives(inUrl, generator, {}, "test.css");
+  expect(inUrl.toString()).toContain("padding:calc(var(--spacing) * 4);");
+});
