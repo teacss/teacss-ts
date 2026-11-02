@@ -10,6 +10,8 @@ export interface ExpandedEntryImports {
   css: string;
   /** Absolute paths of every followed file, in first-visit order. */
   files: string[];
+  /** Absolute paths of the followable imports that name no file yet; a watcher reloads when one appears. */
+  missing: string[];
   /** @internal Alias origins in expanded source order, before any path rebasing. */
   aliases: EntryColorAlias[];
 }
@@ -119,7 +121,7 @@ function rebaseDirectivePaths(css: string, childDir: string, parentDir: string):
   return applyEdits(css, edits);
 }
 
-function expand(css: string, base: string, visited: Set<string>, files: string[], aliases: EntryColorAlias[], depth: number, sourceOverrides?: ReadonlyMap<string, string>, sourceFile?: string): string {
+function expand(css: string, base: string, visited: Set<string>, files: string[], missing: string[], aliases: EntryColorAlias[], depth: number, sourceOverrides?: ReadonlyMap<string, string>, sourceFile?: string): string {
   assertEntryDirectives(css, sourceFile);
   if (depth > IMPORT_DEPTH_LIMIT) {
     // Text at the import limit still reaches parseEntry; retain its alias origins.
@@ -144,6 +146,7 @@ function expand(css: string, base: string, visited: Set<string>, files: string[]
       try {
         if (!fs.statSync(file).isFile()) continue;
       } catch {
+        missing.push(file);
         continue; // missing → stays a native @import
       }
     }
@@ -156,7 +159,7 @@ function expand(css: string, base: string, visited: Set<string>, files: string[]
     visited.add(file);
     files.push(file);
     const childDir = dirname(file);
-    let childCss = expand(sourceOverrides?.get(file) ?? fs.readFileSync(file, "utf8"), childDir, visited, files, aliases, depth + 1, sourceOverrides, file);
+    let childCss = expand(sourceOverrides?.get(file) ?? fs.readFileSync(file, "utf8"), childDir, visited, files, missing, aliases, depth + 1, sourceOverrides, file);
     childCss = rebaseDirectivePaths(childCss, childDir, base);
     edits.push({ start: rule.start, end: rule.end, replacement: childCss });
   }
@@ -173,12 +176,13 @@ function expand(css: string, base: string, visited: Set<string>, files: string[]
  */
 export function expandEntryImports(css: string, base: string, entryFile?: string, sourceOverrides?: ReadonlyMap<string, string>): ExpandedEntryImports {
   const files: string[] = [];
+  const missing: string[] = [];
   const aliases: EntryColorAlias[] = [];
   const visited = new Set(entryFile ? [resolve(base, entryFile)] : []);
   try {
-    return { css: expand(css, base, visited, files, aliases, 0, sourceOverrides, entryFile ? resolve(base, entryFile) : undefined), files, aliases };
+    return { css: expand(css, base, visited, files, missing, aliases, 0, sourceOverrides, entryFile ? resolve(base, entryFile) : undefined), files, missing, aliases };
   } catch (error) {
-    addPresetSourcesToError(error, files);
+    addPresetSourcesToError(error, [...files, ...missing]);
     throw error;
   }
 }

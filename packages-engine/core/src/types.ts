@@ -762,13 +762,6 @@ export interface UserOnlyOptions<Theme extends object = object> {
    * @default 'build'
    */
   envMode?: "dev" | "build";
-
-  /**
-   * Custom prefix for virtual modules
-   *
-   * @default '__tea'
-   */
-  virtualModulePrefix?: string;
 }
 
 /**

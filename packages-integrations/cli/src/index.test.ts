@@ -1,6 +1,6 @@
 import { expect, it, spyOn } from "bun:test";
 import * as nativeFs from "node:fs";
-import { existsSync, promises as fs, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, promises as fs, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { consola } from "consola";
@@ -125,41 +125,147 @@ it("tolerates a source file deleted between globbing and reading", async () => {
   }
 });
 
-it("reports the first source read error in scan order", async () => {
+it("warns about a source file it cannot read and builds the rest", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-read-error-"));
   const first = join(root, "first.html");
   const second = join(root, "second.html");
-  const sourceFiles = new Set([first, second]);
+  const output = join(root, "tea.css");
   const readFile = fs.readFile.bind(fs);
-  const firstError = new Error("first source read failed");
-  const laterError = new Error("later source read failed");
-  let sawSource = false;
   writeFileSync(first, '<div class="p:4"></div>\n');
   writeFileSync(second, '<div class="m:2"></div>\n');
 
   const mockReadFile = async (...arguments_: Parameters<typeof fs.readFile>) => {
-    if (!sourceFiles.has(String(arguments_[0]))) return await readFile(...arguments_);
-    if (!sawSource) {
-      sawSource = true;
-      await Bun.sleep(10);
-      throw firstError;
-    }
-    throw laterError;
+    if (String(arguments_[0]) === first) throw Object.assign(new Error(`EACCES: permission denied, open '${first}'`), { code: "EACCES" });
+    return await readFile(...arguments_);
   };
   const readSource = spyOn(fs, "readFile").mockImplementation(mockReadFile as typeof fs.readFile);
+  const warn = spyOn(consola, "warn").mockImplementation((() => {}) as unknown as typeof consola.warn);
 
   try {
-    let rejection: unknown;
-    try {
-      await build({ cwd: root, patterns: ["first.html", "second.html"], outFile: join(root, "tea.css"), preset: "standard", preflights: false });
-    } catch (error) {
-      rejection = error;
-    }
-    expect(rejection === firstError).toEqual(true);
+    await build({ cwd: root, patterns: ["*.html"], outFile: output, preset: "standard", preflights: false });
+    const css = readFileSync(output, "utf8");
+
+    expect(css.includes("margin:")).toEqual(true);
+    expect(css.includes("padding:")).toEqual(false);
+    expect(warn.mock.calls.map(([message]) => message)).toEqual([`Could not read ${first}; it was not scanned.`]);
   } finally {
+    warn.mockRestore();
     readSource.mockRestore();
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+const ENTRY = '@teacss;\n@presets "./preset.mjs";\n';
+
+/** A project with the entry and `a.html`, removed when `run` finishes. */
+async function withProject(run: (root: string) => Promise<void>) {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-out-")));
+  writeFileSync(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [["p:4", { padding: "1rem" }]] };');
+  writeFileSync(join(root, "index.css"), ENTRY);
+  writeFileSync(join(root, "a.html"), '<div class="p:4"></div>\n');
+  try {
+    await run(root);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}
+
+const refused = (root: string, outFile: string, patterns = ["*.html"]) =>
+  build({ cwd: root, patterns, outFile, preflights: false }).then(
+    () => undefined,
+    (error: Error) => error.message,
+  );
+
+it("refuses an output that would destroy a file the project is configured from", async () => {
+  await withProject(async (root) => {
+    writeFileSync(join(root, "theme.css"), '@safelist "m:2";\n');
+    writeFileSync(join(root, "index.css"), `@import "./theme.css";\n${ENTRY}`);
+    writeFileSync(join(root, "package.json"), "{}\n");
+    for (const file of ["index.css", "theme.css", "package.json"]) {
+      const before = readFileSync(join(root, file), "utf8");
+      expect(await refused(root, join(root, file))).toEqual(`--out-file cannot be ${join(root, file)}, which configures the project`);
+      expect(readFileSync(join(root, file), "utf8")).toEqual(before);
+    }
+  });
+});
+
+it("refuses an output that would destroy an authored source and replaces an earlier output", async () => {
+  await withProject(async (root) => {
+    const shared = join(root, "shared.css");
+    const page = join(root, "a.html");
+    const html = readFileSync(page, "utf8");
+    expect(await refused(root, page)).toEqual(`--out-file cannot be ${page}, a source file that is not CSS`);
+    expect(readFileSync(page, "utf8")).toEqual(html);
+
+    writeFileSync(shared, '@shortcut card "p:4";\n');
+    expect(await refused(root, shared, ["*.html", "*.css"])).toEqual(`--out-file cannot be ${shared}, which declares TeaCSS directives`);
+    expect(readFileSync(shared, "utf8")).toEqual('@shortcut card "p:4";\n');
+
+    writeFileSync(shared, ".p\\:9 { padding: 9rem; }\n");
+    expect(await refused(root, shared, ["*.html", "*.css"])).toBeUndefined();
+    const css = readFileSync(shared, "utf8");
+    expect(css).toContain("padding:1rem");
+    expect(css).not.toContain("9rem");
+  });
+});
+
+it("replaces the output in one step, keeps its mode and leaves no temporary file", async () => {
+  await withProject(async (root) => {
+    const output = join(root, "out.css");
+    writeFileSync(output, "old\n");
+    chmodSync(output, 0o640);
+    const before = statSync(output).ino;
+    await build({ cwd: root, patterns: ["*.html"], outFile: output, preflights: false });
+    expect(readFileSync(output, "utf8")).toContain("padding:1rem");
+    expect(statSync(output).ino === before).toEqual(false);
+    expect(statSync(output).mode & 0o777).toEqual(0o640);
+    expect(readdirSync(root).filter((name) => name.endsWith(".tmp"))).toEqual([]);
+  });
+});
+
+it("leaves an output whose content would not change untouched", async () => {
+  await withProject(async (root) => {
+    const output = join(root, "out.css");
+    await build({ cwd: root, patterns: ["*.html"], outFile: output, preflights: false });
+    const before = statSync(output);
+    await build({ cwd: root, patterns: ["*.html"], outFile: output, preflights: false });
+    const after = statSync(output);
+    expect(after.ino).toEqual(before.ino);
+    expect(after.mtimeMs).toEqual(before.mtimeMs);
+  });
+});
+
+it("writes in place when the output's directory is read-only and fails on a read-only output", async () => {
+  await withProject(async (root) => {
+    const dist = join(root, "dist");
+    const output = join(dist, "out.css");
+    mkdirSync(dist);
+    writeFileSync(output, "old\n");
+    chmodSync(dist, 0o555);
+    try {
+      await build({ cwd: root, patterns: ["*.html"], outFile: output, preflights: false });
+      expect(readFileSync(output, "utf8")).toContain("padding:1rem");
+    } finally {
+      chmodSync(dist, 0o755);
+    }
+    writeFileSync(output, "old\n");
+    chmodSync(output, 0o444);
+    const failure = await refused(root, output);
+    expect(failure).toContain("EACCES");
+    expect(readFileSync(output, "utf8")).toEqual("old\n");
+  });
+});
+
+it("writes through a symbolic link to the output instead of replacing the link", async () => {
+  await withProject(async (root) => {
+    const real = join(root, "real.css");
+    const link = join(root, "link.css");
+    writeFileSync(real, "old\n");
+    symlinkSync(real, link);
+    await build({ cwd: root, patterns: ["*.html"], outFile: link, preflights: false });
+    expect(lstatSync(link).isSymbolicLink()).toEqual(true);
+    expect(readFileSync(real, "utf8")).toContain("padding:1rem");
+  });
 });
 
 it("builds external absolute entry patterns with identical generated CSS across overlapping patterns", async () => {
