@@ -54,10 +54,10 @@ import type {
   VariantMatchedResult,
 } from "./types";
 import { BetterMap, CountableSet, clone, e, entriesToCss, expandVariantGroup, isCountableSet, isRawUtil, isStaticRule, isString, noop, normalizeCSSEntries, normalizeCSSValues, notNull, toArray, uniq, VirtualKey, warnOnce } from "./utils";
-import { createNanoEvents } from "./utils/events";
-import { decodeIdentifier } from "./utils/selector-target";
 import { splitTopLevelDelimiter } from "./utils/css-syntax";
+import { createNanoEvents } from "./utils/events";
 import { hasFragileSelector } from "./utils/selector-fragility";
+import { decodeIdentifier } from "./utils/selector-target";
 import { createPropertyPrefixes, isTokenShaped, MAX_SUGGESTIONS, type PropertyPrefixes, rankUnmatchedSuggestions, suggestedPrefixes } from "./utils/unmatched-diagnostics";
 
 export const symbols: ControlSymbols = Object.freeze({

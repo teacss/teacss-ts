@@ -23752,7 +23752,7 @@
           },
           "expected": {
             "code": "<div\n  style={{\"minHeight\":144,\"padding\":16,\"position\":\"relative\",\"transform\":\"translateZ(0)\",\"background\":\"repeating-linear-gradient(45deg,var(--color-neutral-200) 0 10px,var(--color-neutral-300) 10px 20px)\",\"overflow\":\"hidden\"}}\n>\n  <div\n    className=\"backdrop-filter:none\"\n    style={{\"width\":180,\"maxWidth\":\"100%\",\"minHeight\":88,\"padding\":12,\"background\":\"var(--color-primary-300)\",\"border\":\"1px solid var(--color-primary-600)\"}}\n  >\n    Target surface\n    <br />\n    TeaCSS\n  </div>\n</div>",
-            "css": "/* layer: utilities */\n.backdrop-filter\\:none{backdrop-filter:none;}",
+            "css": "/* layer: utilities */\n.backdrop-filter\\:none{-webkit-backdrop-filter:none;backdrop-filter:none;}",
             "preview": "<div style=\"min-height:144px;padding:16px;position:relative;transform:translateZ(0);background:repeating-linear-gradient(45deg,var(--color-neutral-200) 0 10px,var(--color-neutral-300) 10px 20px);overflow:hidden\"><div class=\"backdrop-filter:none\" data-learning-target=\"\" style=\"width:180px;max-width:100%;min-height:88px;padding:12px;background:var(--color-primary-300);border:1px solid var(--color-primary-600)\">Target surface<br/>TeaCSS</div></div>",
             "tokens": [
               "backdrop-filter:none"

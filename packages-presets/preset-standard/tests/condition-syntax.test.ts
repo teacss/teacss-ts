@@ -98,11 +98,20 @@ describe("only pseudo-classes after a pseudo-element", () => {
   assertRule(["d:none@.a::before.x", "d:none@::part(x).y", "d:none@::before#y"], "");
   // Chromium drops a pseudo-class after a pseudo-element, except one after `::part()` that
   // reads the element's own state, so such a selector keeps a rule of its own.
-  assertRule([String.raw`d:none@::be\66ore:hover`, "d:none@::part(x):hover", "d:none@>a::after/**/:focus/**/"], String.raw`.d\:none\@\:\:be\\66ore\:hover::be\66ore:hover{display:none;}.d\:none\@\:\:part\(x\)\:hover::part(x):hover{display:none;}.d\:none\@\>a\:\:after\/\*\*\/\:focus\/\*\*\/ > a::after/**/:focus/**/{display:none;}`);
+  assertRule(
+    [String.raw`d:none@::be\66ore:hover`, "d:none@::part(x):hover", "d:none@>a::after/**/:focus/**/"],
+    String.raw`.d\:none\@\:\:be\\66ore\:hover::be\66ore:hover{display:none;}.d\:none\@\:\:part\(x\)\:hover::part(x):hover{display:none;}.d\:none\@\>a\:\:after\/\*\*\/\:focus\/\*\*\/ > a::after/**/:focus/**/{display:none;}`,
+  );
   assertRule(["p:4@::before:hover", "p:4@hover", "p:4@::part(x):hover", "p:4@focus"], String.raw`.p\:4\@\:\:before\:hover::before:hover{padding:calc(var(--spacing) * 4);}.p\:4\@\:\:part\(x\)\:hover::part(x):hover,.p\:4\@focus:focus,.p\:4\@hover:hover{padding:calc(var(--spacing) * 4);}`);
-  assertRule(["p:4", "p:4@::part(x):first-child", "p:4@::part(x):empty", "p:4@::part(x):focus-visible"], String.raw`.p\:4,.p\:4\@\:\:part\(x\)\:focus-visible::part(x):focus-visible{padding:calc(var(--spacing) * 4);}.p\:4\@\:\:part\(x\)\:empty::part(x):empty{padding:calc(var(--spacing) * 4);}.p\:4\@\:\:part\(x\)\:first-child::part(x):first-child{padding:calc(var(--spacing) * 4);}`);
+  assertRule(
+    ["p:4", "p:4@::part(x):first-child", "p:4@::part(x):empty", "p:4@::part(x):focus-visible"],
+    String.raw`.p\:4,.p\:4\@\:\:part\(x\)\:focus-visible::part(x):focus-visible{padding:calc(var(--spacing) * 4);}.p\:4\@\:\:part\(x\)\:empty::part(x):empty{padding:calc(var(--spacing) * 4);}.p\:4\@\:\:part\(x\)\:first-child::part(x):first-child{padding:calc(var(--spacing) * 4);}`,
+  );
   assertRule(["p:4", "p:4@::slotted(p):hover", "p:4@::slotted(p:hover)", "p:4@hover"], String.raw`.p\:4,.p\:4\@\:\:slotted\(p\:hover\)::slotted(p:hover),.p\:4\@hover:hover{padding:calc(var(--spacing) * 4);}.p\:4\@\:\:slotted\(p\)\:hover::slotted(p):hover{padding:calc(var(--spacing) * 4);}`);
-  assertRule(["p:4", "p:4@[&::part(x):only-child]", "p:4@[&::part(x):not(:empty)]", "p:4@hover"], String.raw`.p\:4,.p\:4\@hover:hover{padding:calc(var(--spacing) * 4);}.p\:4\@\[\&\:\:part\(x\)\:not\(\:empty\)\]::part(x):not(:empty){padding:calc(var(--spacing) * 4);}.p\:4\@\[\&\:\:part\(x\)\:only-child\]::part(x):only-child{padding:calc(var(--spacing) * 4);}`);
+  assertRule(
+    ["p:4", "p:4@[&::part(x):only-child]", "p:4@[&::part(x):not(:empty)]", "p:4@hover"],
+    String.raw`.p\:4,.p\:4\@hover:hover{padding:calc(var(--spacing) * 4);}.p\:4\@\[\&\:\:part\(x\)\:not\(\:empty\)\]::part(x):not(:empty){padding:calc(var(--spacing) * 4);}.p\:4\@\[\&\:\:part\(x\)\:only-child\]::part(x):only-child{padding:calc(var(--spacing) * 4);}`,
+  );
 });
 
 describe("targets and subjects follow selector syntax", () => {
@@ -115,13 +124,31 @@ describe("targets and subjects follow selector syntax", () => {
   assertRule('d:none@>li[data-x="a"i]', String.raw`.d\:none\@\>li\[data-x\=\"a\"i\] > li[data-x="a"i]{display:none;}`);
   assertRule("d:none@>li:nth-child(2n+1)", String.raw`.d\:none\@\>li\:nth-child\(2n\+1\) > li:nth-child(2n+1){display:none;}`);
   assertRule("d:none@.a:not(.b)", String.raw`.d\:none\@\.a\:not\(\.b\).a:not(.b){display:none;}`);
-  for (const token of ["d:none@>li[data-index=1]", "d:none@_[aria-level=2]", "d:none@+span[data-x=-1]", "d:none@~a[href=#x]", "d:none@>li[2]", "d:none@.a[2]", "d:none@#x[2]", "d:none@>li:nth-child(foo)", "d:none@>li:not(>a)", "d:none@>li:has(:has(a))", "d:none@>li:hover(x)", "d:none@::part(x):lang()", "d:none@::before(x)", "d:none@[&:hover(x)]"]) {
+  for (const token of [
+    "d:none@>li[data-index=1]",
+    "d:none@_[aria-level=2]",
+    "d:none@+span[data-x=-1]",
+    "d:none@~a[href=#x]",
+    "d:none@>li[2]",
+    "d:none@.a[2]",
+    "d:none@#x[2]",
+    "d:none@>li:nth-child(foo)",
+    "d:none@>li:not(>a)",
+    "d:none@>li:has(:has(a))",
+    "d:none@>li:hover(x)",
+    "d:none@::part(x):lang()",
+    "d:none@::before(x)",
+    "d:none@[&:hover(x)]",
+  ]) {
     assertMatched(token, []);
   }
 });
 
 describe("Selectors 4 forms Chromium does not parse", () => {
-  assertRule(["p:4", "p:4@>li:lang(en,fr)", 'p:4@>li:lang("en")', 'p:4@>li[data-x="a"s]', "p:4@hover", "p:4@>li:lang(en)", 'p:4@>li[data-x="a"i]'], String.raw`.p\:4,.p\:4\@\>li\:lang\(en\) > li:lang(en),.p\:4\@\>li\[data-x\=\"a\"i\] > li[data-x="a"i],.p\:4\@hover:hover{padding:calc(var(--spacing) * 4);}.p\:4\@\>li\:lang\(\"en\"\) > li:lang("en"){padding:calc(var(--spacing) * 4);}.p\:4\@\>li\:lang\(en\,fr\) > li:lang(en,fr){padding:calc(var(--spacing) * 4);}.p\:4\@\>li\[data-x\=\"a\"s\] > li[data-x="a"s]{padding:calc(var(--spacing) * 4);}`);
+  assertRule(
+    ["p:4", "p:4@>li:lang(en,fr)", 'p:4@>li:lang("en")', 'p:4@>li[data-x="a"s]', "p:4@hover", "p:4@>li:lang(en)", 'p:4@>li[data-x="a"i]'],
+    String.raw`.p\:4,.p\:4\@\>li\:lang\(en\) > li:lang(en),.p\:4\@\>li\[data-x\=\"a\"i\] > li[data-x="a"i],.p\:4\@hover:hover{padding:calc(var(--spacing) * 4);}.p\:4\@\>li\:lang\(\"en\"\) > li:lang("en"){padding:calc(var(--spacing) * 4);}.p\:4\@\>li\:lang\(en\,fr\) > li:lang(en,fr){padding:calc(var(--spacing) * 4);}.p\:4\@\>li\[data-x\=\"a\"s\] > li[data-x="a"s]{padding:calc(var(--spacing) * 4);}`,
+  );
 });
 
 describe("view-transition arguments, cue lists and namespace prefixes", () => {

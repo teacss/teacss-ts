@@ -1194,27 +1194,27 @@
   "backdrop-filter": [
     {
       "class": "backdrop-filter:none",
-      "css": "backdrop-filter:none;"
+      "css": "-webkit-backdrop-filter:none;backdrop-filter:none;"
     },
     {
       "class": "backdrop-filter:inherit",
-      "css": "backdrop-filter:inherit;"
+      "css": "-webkit-backdrop-filter:inherit;backdrop-filter:inherit;"
     },
     {
       "class": "backdrop-filter:initial",
-      "css": "backdrop-filter:initial;"
+      "css": "-webkit-backdrop-filter:initial;backdrop-filter:initial;"
     },
     {
       "class": "backdrop-filter:revert",
-      "css": "backdrop-filter:revert;"
+      "css": "-webkit-backdrop-filter:revert;backdrop-filter:revert;"
     },
     {
       "class": "backdrop-filter:revert-layer",
-      "css": "backdrop-filter:revert-layer;"
+      "css": "-webkit-backdrop-filter:revert-layer;backdrop-filter:revert-layer;"
     },
     {
       "class": "backdrop-filter:unset",
-      "css": "backdrop-filter:unset;"
+      "css": "-webkit-backdrop-filter:unset;backdrop-filter:unset;"
     }
   ],
   "color-interpolation-filters": [

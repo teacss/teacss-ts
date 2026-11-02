@@ -46,7 +46,38 @@ function skipSelectorComments(selector: string, index: number): number {
 // element's own state rather than its place in the tree. Chromium also drops
 // `:not()` holding a class or a type, and `:is()` / `:where()` would need their
 // arguments read, so those three are left out.
-const PART_PSEUDO_CLASSES = new Set(["active", "any-link", "autofill", "checked", "default", "defined", "dir", "disabled", "enabled", "focus", "focus-visible", "focus-within", "hover", "in-range", "indeterminate", "invalid", "lang", "link", "modal", "optional", "out-of-range", "placeholder-shown", "read-only", "read-write", "required", "target", "user-invalid", "user-valid", "valid", "visited"]);
+const PART_PSEUDO_CLASSES = new Set([
+  "active",
+  "any-link",
+  "autofill",
+  "checked",
+  "default",
+  "defined",
+  "dir",
+  "disabled",
+  "enabled",
+  "focus",
+  "focus-visible",
+  "focus-within",
+  "hover",
+  "in-range",
+  "indeterminate",
+  "invalid",
+  "lang",
+  "link",
+  "modal",
+  "optional",
+  "out-of-range",
+  "placeholder-shown",
+  "read-only",
+  "read-write",
+  "required",
+  "target",
+  "user-invalid",
+  "user-valid",
+  "valid",
+  "visited",
+]);
 
 // The pseudo-elements a single colon also names.
 const LEGACY_PSEUDO_ELEMENTS = new Set(["after", "before", "first-letter", "first-line"]);
