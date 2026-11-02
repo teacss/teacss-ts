@@ -12,8 +12,8 @@ describe("filter explicit values + globals", () => {
   assertRule("filter:none", ".filter\\:none{filter:none;}");
   assertRule("filter:inherit", ".filter\\:inherit{filter:inherit;}");
 
-  assertRule("backdrop-filter:none", ".backdrop-filter\\:none{backdrop-filter:none;}");
-  assertRule("backdrop-filter:inherit", ".backdrop-filter\\:inherit{backdrop-filter:inherit;}");
+  assertRule("backdrop-filter:none", ".backdrop-filter\\:none{-webkit-backdrop-filter:none;backdrop-filter:none;}");
+  assertRule("backdrop-filter:inherit", ".backdrop-filter\\:inherit{-webkit-backdrop-filter:inherit;backdrop-filter:inherit;}");
 });
 
 describe("filter functions take a value; there is no empty form", () => {

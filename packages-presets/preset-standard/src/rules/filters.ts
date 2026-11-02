@@ -106,7 +106,7 @@ const dropShadowMatcher: DynamicMatcher<Theme> = ([, input], { theme }) => {
 
 export const filters: Rule<Theme>[] = [
   ...makeGlobalRules("filter", constants.filterValues),
-  ...makeGlobalRules("backdrop-filter", constants.filterValues),
+  ...makeGlobalRules("backdrop-filter", constants.filterValues, { valueMap: (value) => ({ "-webkit-backdrop-filter": value, "backdrop-filter": value }) }),
   ...makeGlobalRules("color-interpolation-filters", constants.colorInterpolationFiltersValues),
 
   // component utilities emit the composed pipeline; explicit property values reset or replace it.
