@@ -209,6 +209,57 @@ it("refuses an output that would destroy an authored source and replaces an earl
   });
 });
 
+it("refuses an output that reaches a source through a link", async () => {
+  await withProject(async (project) => {
+    const root = join(project, "real");
+    const linkedRoot = join(project, "linked");
+    mkdirSync(join(root, "src"), { recursive: true });
+    symlinkSync(root, linkedRoot);
+    writeFileSync(join(root, "src/app.ts"), 'export const a = "p:4";\n');
+    writeFileSync(join(root, "real.ts"), 'export const b = "m:2";\n');
+    symlinkSync("src/app.ts", join(root, "out.css"));
+    symlinkSync("../real.ts", join(root, "src/link.ts"));
+    const refusedIn = (outFile: string) =>
+      build({ cwd: linkedRoot, patterns: ["src/**/*"], outFile, preset: "standard", preflights: false }).then(
+        () => undefined,
+        (error: Error) => error.message,
+      );
+
+    expect(await refusedIn("out.css")).toEqual(`--out-file cannot be ${join(linkedRoot, "src/app.ts")}, a source file that is not CSS`);
+    expect(await refusedIn("real.ts")).toEqual(`--out-file cannot be ${join(linkedRoot, "src/link.ts")}, a source file that is not CSS`);
+    expect(readFileSync(join(root, "src/app.ts"), "utf8")).toEqual('export const a = "p:4";\n');
+    expect(readFileSync(join(root, "real.ts"), "utf8")).toEqual('export const b = "m:2";\n');
+  });
+});
+
+it("refuses an output that reaches the project's configuration through a link", async () => {
+  await withProject(async (project) => {
+    const root = join(project, "real");
+    const linkedRoot = join(project, "linked");
+    mkdirSync(root);
+    symlinkSync(root, linkedRoot);
+    writeFileSync(join(root, "a.html"), '<div class="p:4"></div>\n');
+    writeFileSync(join(root, "package.json"), "{}\n");
+    symlinkSync("package.json", join(root, "out.css"));
+    const message = await build({ cwd: linkedRoot, patterns: ["*.html"], outFile: "out.css", preset: "standard", preflights: false }).catch((error: Error) => error.message);
+    expect(message).toEqual(`--out-file cannot be ${join(linkedRoot, "package.json")}, which configures the project`);
+    expect(readFileSync(join(root, "package.json"), "utf8")).toEqual("{}\n");
+  });
+});
+
+it("leaves a link to the last output out of the sources", async () => {
+  await withProject(async (root) => {
+    mkdirSync(join(root, "src"));
+    writeFileSync(join(root, "src/a.css"), ".a{color:red}\n");
+    symlinkSync("../tea.css", join(root, "src/link.css"));
+    writeFileSync(join(root, "tea.css"), ".stale{color:blue}\n");
+    await build({ cwd: root, patterns: ["src/**/*"], outFile: "tea.css", preflights: false });
+    const css = readFileSync(join(root, "tea.css"), "utf8");
+    expect(css).toContain(".a{color:red}");
+    expect(css).not.toContain(".stale");
+  });
+});
+
 for (const [label, source, carried] of [
   ["an @import", '@import url("https://x.test/y.css");\n.a{@apply p:4;}', '@import url("https://x.test/y.css");'],
   ["a block @shortcut", "@shortcut card { p:4; }\n.a{@apply p:4;}", "@shortcut card { p:4; }"],

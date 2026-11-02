@@ -177,21 +177,32 @@ async function outputPath(file: string) {
   return await fs.realpath(file).catch(() => file);
 }
 
+/** What `file` reaches, comparable across links in the path or the working directory. */
+async function realPath(file: string) {
+  return normalize(await outputPath(file));
+}
+
+/** The first of `files` that reaches `target`. */
+async function findReaching(files: readonly string[], target: string) {
+  for (const file of files) {
+    if ((await realPath(file)) === target) return file;
+  }
+}
+
 /**
  * Refuse an output that would destroy an authored file: anything the project is configured from,
  * a matched source that is not CSS, or matched CSS with an unsealed directive. Other matched CSS
  * may be the output of the last build, which is left out of the scan and replaced.
  */
-async function assertOutputReplaceable(options: ResolvedCliOptions, outFile: string, matched: readonly string[]) {
-  const out = resolve(options.cwd, outFile);
-  const paths = new Set([out, await outputPath(out)]);
+async function assertOutputReplaceable(options: ResolvedCliOptions, outFile: string, matched: ReadonlyMap<string, string>) {
+  const out = await realPath(resolve(options.cwd, outFile));
   const refuse = (file: string, reason: string) => new PrettyError(`--out-file cannot be ${file}, ${reason}`);
   const declarations = sourceDeclarationMemberPaths(declarationSnapshots.get(options.ctx)).map(normalize);
   const manifest = resolve(options.cwd, "package.json");
   const configured = [...options.ctx.getConfigFileList(), ...(existsSync(manifest) ? [manifest] : [])].map(normalize);
-  const config = configured.find((file) => paths.has(file) && !declarations.includes(file));
-  if (config) throw refuse(config, "which configures the project");
-  const source = [...matched, ...declarations].find((file) => paths.has(file));
+  const config = await findReaching(configured, out);
+  if (config && !(await findReaching(declarations, out))) throw refuse(config, "which configures the project");
+  const source = [...matched].find(([, real]) => real === out)?.[0] ?? (await findReaching(declarations, out));
   if (!source) return;
   if (!source.toLowerCase().endsWith(".css")) throw refuse(source, "a source file that is not CSS");
   if (await declaresDirectives(source)) throw refuse(source, "which declares TeaCSS directives");
@@ -246,14 +257,15 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
     const files = await scanSourceFiles(entry.patterns, { cwd: options.cwd, expandDirectories: false, onUnreadableDirectory: (directory) => unreadable.add(directory) });
     for (const directory of [...unreadable].sort()) consola.warn(`Could not list ${directory}; its files were not scanned.`);
     const singleKey = outFile.replace(/(\.css)?$/, "-merged.css");
+    const realFiles = new Map(await Promise.all(files.map(async (file) => [file, await realPath(file)] as const)));
     if (!options.stdout) {
-      await assertOutputReplaceable(options, outFile, files);
-      if (entry.splitCss === "single") await assertOutputReplaceable(options, singleKey, files);
+      await assertOutputReplaceable(options, outFile, realFiles);
+      if (entry.splitCss === "single") await assertOutputReplaceable(options, singleKey, realFiles);
     }
-    const resolvedOutFile = resolve(options.cwd, outFile);
-    const resolvedSingleFile = resolve(options.cwd, singleKey);
+    const realOutFile = await realPath(resolve(options.cwd, outFile));
+    const realSingleFile = await realPath(resolve(options.cwd, singleKey));
     const isMultiOutput = entry.splitCss === "multi" ? isMultiOutputPath : () => false;
-    const sourceFiles = files.filter((file) => file !== resolvedOutFile && file !== resolvedSingleFile && !isMultiOutput(file));
+    const sourceFiles = files.filter((file) => realFiles.get(file) !== realOutFile && realFiles.get(file) !== realSingleFile && !isMultiOutput(file));
     const cssFiles = sourceFiles.filter((file) => file.endsWith(".css"));
     const otherFiles = sourceFiles.filter((file) => !file.endsWith(".css"));
 
