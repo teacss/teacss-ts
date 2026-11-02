@@ -1065,3 +1065,48 @@ it("reports CSS blocks nested past 512 levels instead of overflowing the stack",
   await transformDirectives(inUrl, generator, {}, "test.css");
   expect(inUrl.toString()).toContain("padding:calc(var(--spacing) * 4);");
 });
+
+for (const [label, css] of [
+  ["a comment opener", ".a{background:url(/img/*.png);@apply p:4;}.b{@apply m:2;}"],
+  ["a comment opener and a semicolon, with a comment after it", ".a{background:url(data:image/*;base64,AAA);@apply p:4;}\n.b{@apply m:2;}\n/* c */"],
+  ["an open bracket", ".a{background:url(a[.png);@apply p:4;}.b{@apply m:2;}"],
+  ["an escaped parenthesis", ".a{background:url(a\\)[b.png);@apply p:4;}.b{@apply m:2;}"],
+  ["space around it and an uppercase name", ".a{background:URL( a[b.png );@apply p:4;}.b{@apply m:2;}"],
+] as const) {
+  it(`reads an unquoted url() holding ${label} as one token`, async () => {
+    const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>] });
+    const code = new MagicString(css);
+    await transformDirectives(code, generator, {}, "test.css");
+    const out = code.toString();
+    expect(out).not.toContain("@apply");
+    expect(out).toContain("padding:calc(var(--spacing) * 4);}");
+    expect(out).toContain(".b{margin:calc(var(--spacing) * 2);}");
+    expect(out).toContain(css.slice(css.indexOf("background"), css.indexOf(";@apply") + 1));
+  });
+}
+
+it("keeps a preprocessor's interpolation in an unquoted url() whole", async () => {
+  const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>] });
+  const code = new MagicString('.a{background:url(#{f(")")}/*.png);@apply p:4;}.b{@apply m:2;}');
+  await transformDirectives(code, generator, {}, "test.scss");
+  expect(code.toString()).not.toContain("@apply");
+  expect(code.toString()).toContain('.a{background:url(#{f(")")}/*.png);padding:calc(var(--spacing) * 4);}');
+});
+
+it("keeps a Less mixin named url as a call with ruleset arguments", async () => {
+  const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>] });
+  const code = new MagicString(".a{.url({@apply p:4;});}");
+  await transformDirectives(code, generator, {}, "test.less");
+  expect(code.toString()).not.toContain("@apply");
+});
+
+it("rejects an unquoted url() that never closes instead of shipping the @apply it swallowed", async () => {
+  const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>] });
+  await expect(transformDirectives(new MagicString(".a{background:url(foo;@apply p:4;}.b{@apply m:2;}"), generator, {}, "test.css")).rejects.toThrow("[@teacss] url() is not closed in test.css");
+});
+
+it("counts blocks past an unquoted url() holding a comment opener", async () => {
+  const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>] });
+  const css = `.a{background:url(/*.png);${".b{".repeat(20000)}@apply m:2;${"}".repeat(20001)}`;
+  await expect(transformDirectives(new MagicString(css), generator, {}, "test.css")).rejects.toThrow("nest deeper than 512");
+});

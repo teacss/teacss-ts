@@ -1,3 +1,5 @@
+import { isCssNameCharacter, isCssWhitespace } from "@teacss/rule-helpers";
+
 /** A range of the stylesheet text. */
 export type Span = readonly [start: number, end: number];
 
@@ -33,14 +35,49 @@ export function stringEnd(text: string, start: number, limit: number): number {
   return limit;
 }
 
-/** Past the escape, comment or string at `index`; `index` when none starts there. */
-function skipOpaque(text: string, index: number, limit: number): number {
+/** Whether an unquoted `url(` starts at `index`. A name after `.` or `#` is a Less mixin call. */
+export function opensUrl(text: string, index: number): boolean {
+  if ((text[index] !== "u" && text[index] !== "U") || text.slice(index, index + 4).toLowerCase() !== "url(") return false;
+  const previous = text[index - 1];
+  if (previous === "." || previous === "#" || isCssNameCharacter(previous)) return false;
+  let argument = index + 4;
+  while (isCssWhitespace(text[argument])) argument++;
+  return text[argument] !== '"' && text[argument] !== "'";
+}
+
+/**
+ * Past the `)` of the unquoted `url(` at `start`, or -1 when the text ends first.
+ * Everything before it is one token (CSS Syntax 3 §4.3.6), so `/*`, `[`, `;` and
+ * quotes there open nothing; only an interpolation can hold a `)`.
+ */
+export function urlEnd(text: string, start: number, limit: number, interpolation: boolean): number {
+  let braces = 0;
+  for (let index = start + 4; index < limit; index++) {
+    const character = text[index];
+    if (character === "\\") index++;
+    else if (interpolation && opensInterpolation(text, index)) {
+      braces++;
+      index++;
+    } else if (!braces) {
+      if (character === ")") return index + 1;
+    } else if (character === "}") braces--;
+    else if (character === '"' || character === "'") index = stringEnd(text, index, limit) - 1;
+  }
+  return -1;
+}
+
+/** Past the escape, comment, string or unquoted `url()` at `index`; `index` when none starts there. */
+function skipOpaque(text: string, index: number, limit: number, interpolation: boolean): number {
   const character = text[index];
   if (character === "\\") return Math.min(index + 2, limit);
   if (character === '"' || character === "'") return stringEnd(text, index, limit);
   if (character === "/" && text[index + 1] === "*") {
     const close = text.indexOf("*/", index + 2);
     return close === -1 || close + 2 > limit ? limit : close + 2;
+  }
+  if (opensUrl(text, index)) {
+    const end = urlEnd(text, index, limit, interpolation);
+    return end === -1 ? limit : end;
   }
   return index;
 }
@@ -55,7 +92,7 @@ function scanHeader(text: string, start: number, limit: number, nestBraces: bool
   const closers: string[] = [];
   let index = start;
   while (index < limit) {
-    const past = skipOpaque(text, index, limit);
+    const past = skipOpaque(text, index, limit, interpolation);
     if (past !== index) {
       index = past;
       continue;
@@ -86,7 +123,7 @@ function findBlockEnd(text: string, open: number, limit: number, interpolation: 
   let depth = 1;
   let index = open + 1;
   while (index < limit) {
-    const past = skipOpaque(text, index, limit);
+    const past = skipOpaque(text, index, limit, interpolation);
     if (past !== index) {
       index = past;
       continue;
@@ -114,7 +151,7 @@ function findDeclarationColon(text: string, start: number, limit: number, interp
   const closers: string[] = [];
   let index = start;
   while (index < limit) {
-    const past = skipOpaque(text, index, limit);
+    const past = skipOpaque(text, index, limit, interpolation);
     if (past !== index) {
       index = past;
       continue;
@@ -161,7 +198,7 @@ function detachedRulesets(text: string, start: number, limit: number): Span[] {
   const rulesets: Span[] = [];
   let index = start;
   while (index < limit) {
-    const past = skipOpaque(text, index, limit);
+    const past = skipOpaque(text, index, limit, true);
     if (past !== index) {
       index = past;
       continue;
@@ -198,7 +235,7 @@ export function parseItems(text: string, start: number, limit: number, preproces
   let index = start;
   while (index < limit) {
     if (text.startsWith("/*", index)) {
-      index = skipOpaque(text, index, limit);
+      index = skipOpaque(text, index, limit, preprocessor);
       continue;
     }
     if (/[\s;}]/.test(text[index])) {

@@ -1,12 +1,12 @@
 import type { MagicStringLike, StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { toArray } from "@teacss/core";
-import { hasIconFn, hasThemeFn, isCssNameCharacter } from "@teacss/rule-helpers";
+import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
 import type { CssNode, FunctionNode, WalkContext } from "css-tree";
 import { parse, walk as walkCss } from "css-tree";
 import { type ApplyTarget, applyNoHostError, Enclosing, handleApply, placeStandalone } from "./apply";
 import { hasPseudoElement } from "./apply-core";
 import { generateApplyPreflights } from "./apply-preflights";
-import { type AtRuleItem, type CssItem, type DeclarationItem, parseItems, type RuleItem, type Span, stringEnd } from "./css-items";
+import { type AtRuleItem, type CssItem, type DeclarationItem, opensUrl, parseItems, type RuleItem, type Span, stringEnd, urlEnd } from "./css-items";
 import { handleFunction } from "./functions";
 import { handleScreen } from "./screen";
 import { resolveScreenQuery } from "./screen-core";
@@ -35,16 +35,16 @@ const MAX_CSS_NESTING = 512;
  * blanked; Sass maps and argument lists may hold one. A string still open at
  * the end keeps its line breaks, so it ends at the line as CSS reads it instead
  * of taking in the rest of the file. The length is kept, so offsets still
- * address `css`. Also returns the deepest block nesting.
+ * address `css`. Also returns the deepest block nesting, and whether an unquoted
+ * `url(` runs to the end of the text.
  */
-function parseSource(css: string, lineComments: boolean): { source: string; blockDepth: number } {
+function parseSource(css: string, lineComments: boolean): { source: string; blockDepth: number; unclosedUrl: boolean } {
   let output = "";
   let copied = 0;
   let depth = 0;
   let blockDepth = 0;
   let parens = 0;
-  // The parenthesis depth an unquoted `url(` opened at; `//` inside it is a URL, not a comment.
-  let urlParens = 0;
+  let unclosedUrl = false;
   let quote: string | undefined;
   let lineBreaks: number[] = [];
   for (let index = 0; index < css.length; index++) {
@@ -62,7 +62,7 @@ function parseSource(css: string, lineComments: boolean): { source: string; bloc
     } else if (character === "/" && css[index + 1] === "*") {
       const close = css.indexOf("*/", index + 2);
       index = close === -1 ? css.length : close + 1;
-    } else if (lineComments && !urlParens && character === "/" && css[index + 1] === "/") {
+    } else if (lineComments && character === "/" && css[index + 1] === "/") {
       const lineEnd = css.indexOf("\n", index);
       const end = lineEnd === -1 ? css.length : lineEnd;
       output += css.slice(copied, index) + " ".repeat(end - index);
@@ -70,22 +70,22 @@ function parseSource(css: string, lineComments: boolean): { source: string; bloc
       index = end - 1;
     } else if (character === "\\") index++;
     else if (character === '"' || character === "'") quote = character;
-    else if (character === "(") {
-      parens++;
-      if (!urlParens && /url$/i.test(css.slice(Math.max(0, index - 3), index)) && !isCssNameCharacter(css[index - 4])) urlParens = parens;
-    } else if (character === ")" && parens) {
-      if (parens === urlParens) urlParens = 0;
-      parens--;
-    } else if (parens && !lineComments) continue;
+    else if (opensUrl(css, index)) {
+      const end = urlEnd(css, index, css.length, lineComments);
+      unclosedUrl = end === -1;
+      index = (unclosedUrl ? css.length : end) - 1;
+    } else if (character === "(") parens++;
+    else if (character === ")" && parens) parens--;
+    else if (parens && !lineComments) continue;
     else if (character === "}") depth = Math.max(0, depth - 1);
     else if (character === "{") blockDepth = Math.max(blockDepth, ++depth);
   }
-  return { source: copied ? output + css.slice(copied) : css, blockDepth };
+  return { source: copied ? output + css.slice(copied) : css, blockDepth, unclosedUrl };
 }
 
 export async function transformDirectives(code: MagicStringLike, generator: TeacssGenerator, options: TransformerDirectivesOptions, filename?: string) {
   const preprocessor = preprocessorExtension(filename);
-  const { source, blockDepth } = parseSource(code.original, preprocessor !== undefined);
+  const { source, blockDepth, unclosedUrl } = parseSource(code.original, preprocessor !== undefined);
   const applyVariable = toArray((options.applyVariable ?? ["--at-apply"]) || []);
   const hasApply = source.includes("@apply") || applyVariable.some((variable) => source.includes(variable));
   const hasScreen = source.includes("@screen");
@@ -98,6 +98,7 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
   if (!hasApply && !hasFn && !hasScreen) return;
   if (preprocessor === "sass") throw new Error(`TeaCSS directives need braces; indented Sass is not supported, write it as SCSS${filename ? ` in ${filename}` : ""}`);
   if (blockDepth > MAX_CSS_NESTING) throw new Error(`[@teacss] CSS blocks nest deeper than ${MAX_CSS_NESTING} levels${filename ? ` in ${filename}` : ""}`);
+  if (unclosedUrl) throw new Error(`[@teacss] url() is not closed${filename ? ` in ${filename}` : ""}`);
 
   const applyUtilities = new Map<number, StringifiedUtil[]>();
   const hoisted: string[] = [];
