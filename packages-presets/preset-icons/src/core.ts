@@ -194,6 +194,7 @@ export const presetIcons = /* @__PURE__ */ definePreset((options: IconsOptions =
               "background-image": "none",
               // for Safari https://github.com/elk-zone/elk/pull/264
               color: "inherit",
+              "forced-color-adjust": "preserve-parent-color",
               ...usedProps,
             };
           } else {

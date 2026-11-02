@@ -368,6 +368,43 @@ it("does not consult a collection loader for malformed icon names", async () => 
   expect(calls).toEqual(0);
 });
 
+it("lets a mask icon inherit the parent's forced text color, and leaves background icons alone", async () => {
+  const generator = await createGenerator({ presets: [presetIcons({ collections: { test: { box: SVG } } })] });
+
+  const mask = await generator.generate("icon:test-box?mask", { preflights: false });
+  const background = await generator.generate("icon:test-box?bg", { preflights: false });
+
+  expect(mask.css).toContain("color:inherit;forced-color-adjust:preserve-parent-color;");
+  expect(background.css).not.toContain("forced-color-adjust");
+});
+
+it("applies Iconify flips and rotations from icons, aliases and the collection", async () => {
+  const body = '<path d="M0 0h1v1H0z"/>';
+  const wide = { body, left: 1, top: 2, width: 24, height: 16 };
+  const preset = presetIcons({
+    collections: {
+      flipped: () => ({
+        prefix: "flipped",
+        icons: { wide, hf: { ...wide, hFlip: true }, r1: { ...wide, rotate: 1 }, hr: { ...wide, hFlip: true, rotate: 1 } },
+        aliases: { "wide-h": { parent: "wide", hFlip: true }, "hf-h": { parent: "hf", hFlip: true } },
+      }),
+      spun: () => ({ prefix: "spun", rotate: 1, hFlip: true, width: 24, height: 12, icons: { a: { body } } }),
+    },
+  });
+  const api = preset.api as IconsAPI;
+  const svg = async (name: string) => (await api.resolveIcon(name))?.svg;
+  const viewed = (viewBox: string, size: string, content: string) => `<svg viewBox="${viewBox}" ${size} xmlns="http://www.w3.org/2000/svg" >${content}</svg>`;
+  const wideSize = 'width="1.5em" height="1em"';
+  const tallSize = 'width="0.67em" height="1em"';
+
+  expect(await svg("flipped-hf")).toBe(viewed("0 0 24 16", wideSize, `<g transform="translate(25 -2) scale(-1 1)">${body}</g>`));
+  expect(await svg("flipped-r1")).toBe(viewed("2 1 16 24", tallSize, `<g transform="rotate(90 10 10)">${body}</g>`));
+  expect(await svg("flipped-hr")).toBe(viewed("0 0 16 24", tallSize, `<g transform="rotate(90 8 8) translate(25 -2) scale(-1 1)">${body}</g>`));
+  expect(await svg("flipped-wide-h")).toBe(viewed("0 0 24 16", wideSize, `<g transform="translate(25 -2) scale(-1 1)">${body}</g>`));
+  expect(await svg("flipped-hf-h")).toBe(viewed("1 2 24 16", wideSize, body));
+  expect(await svg("spun-a")).toBe(viewed("0 0 12 24", 'width="0.5em" height="1em"', `<g transform="rotate(90 6 6) translate(24 0) scale(-1 1)">${body}</g>`));
+});
+
 it("resolves a locally supplied collection alongside the bundled data", async () => {
   const generator = await createGenerator({
     presets: [
