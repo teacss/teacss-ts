@@ -196,35 +196,43 @@ export function bracket(str: string) {
 }
 
 export function cssvar(str: string): string | undefined {
-  if (!/^\$[^\s'"`;{}]/.test(str)) return;
-  const body = str.slice(1);
-  const fallbackSeparator = body.indexOf("|");
-  const name = fallbackSeparator === -1 ? body : body.slice(0, fallbackSeparator);
-  const fallback = fallbackSeparator === -1 ? undefined : body.slice(fallbackSeparator + 1);
+  const names: string[] = [];
+  let rest = str;
+  let defaultValue: string | undefined;
+  // A fallback that is itself a `$var` token chains into nested `var()` fallbacks,
+  // so `$a|$b|2px` gives `var(--a, var(--b, 2px))`. The chain is walked in a loop:
+  // its depth is author input and must not cost stack. A `$`-prefixed fallback
+  // that fails to resolve rejects the whole token rather than leaking a literal
+  // `$` into the emitted CSS.
+  for (;;) {
+    if (!/^\$[^\s'"`;{}]/.test(rest)) return;
+    const body = rest.slice(1);
+    const fallbackSeparator = body.indexOf("|");
+    const name = fallbackSeparator === -1 ? body : body.slice(0, fallbackSeparator);
+    const fallback = fallbackSeparator === -1 ? undefined : body.slice(fallbackSeparator + 1);
 
-  // `@` starts the condition axis, so a name may not contain one: without this
-  // an unresolved condition (`rd:$a@_5`) is absorbed into the variable name and
-  // emits a rule for a property that can never resolve. Exotic names keep the
-  // bracket escape hatch (`[var(--a\\@b)]`).
-  if (!name || /[,@\s'"`;{}]/.test(name)) return;
-  if (fallbackSeparator !== -1 && !fallback) return;
+    // `@` starts the condition axis, so a name may not contain one: without this
+    // an unresolved condition (`rd:$a@_5`) is absorbed into the variable name and
+    // emits a rule for a property that can never resolve. Exotic names keep the
+    // bracket escape hatch (`[var(--a\\@b)]`).
+    if (!name || /[,@\s'"`;{}]/.test(name)) return;
+    if (fallbackSeparator !== -1 && !fallback) return;
+    names.push(name);
 
-  // A fallback that is itself a `$var` token resolves recursively, so
-  // `$a|$b|2px` chains into nested `var()` fallbacks. A `$`-prefixed
-  // fallback that fails to resolve rejects the whole token rather than
-  // leaking a literal `$` into the emitted CSS.
-  let defaultValue = fallback;
-  if (fallback?.startsWith("$")) {
-    defaultValue = cssvar(fallback);
-    if (defaultValue == null) return;
-  } else if (fallback != null && !hasSafeDeclarationStructure(fallback)) {
+    if (fallback?.startsWith("$")) {
+      rest = fallback;
+      continue;
+    }
     // The fallback is spliced straight into `var(…, …)`, so it gets the same
     // structural guard as a bracket value: no unbalanced `(`/`)`/`{`/`}`, no
     // top-level `;`, no comment delimiter.
-    return;
+    if (fallback != null && !hasSafeDeclarationStructure(fallback)) return;
+    defaultValue = fallback;
+    break;
   }
 
-  return `var(--${escapeSelector(name)}${defaultValue ? `, ${defaultValue}` : ""})`;
+  const variables = names.map((name) => `var(--${escapeSelector(name)}`).join(", ");
+  return `${variables}${defaultValue ? `, ${defaultValue}` : ""}${")".repeat(names.length)}`;
 }
 
 export function time(str: string) {

@@ -114,6 +114,19 @@ describe("value handlers (individual)", () => {
     expect(v.cssvar("$color-foreground")).toBe("var(--color-foreground)");
   });
 
+  it("cssvar: a fallback chain costs no stack", () => {
+    expect(v.cssvar("$a|$b|2px")).toBe("var(--a, var(--b, 2px))");
+    expect(v.cssvar("$a|$b")).toBe("var(--a, var(--b))");
+    expect(v.cssvar("$a|$b|")).toBeUndefined();
+    expect(v.cssvar("$a|$")).toBeUndefined();
+    expect(v.cssvar("$a|$b|;")).toBeUndefined();
+    const levels = 100_000;
+    const css = v.cssvar(`${"$a|".repeat(levels)}2px`);
+    expect(css?.length).toBe(levels * "var(--a, )".length + "2px".length);
+    expect(css?.startsWith("var(--a, var(--a, ")).toBe(true);
+    expect(css?.endsWith(`2px${")".repeat(levels)}`)).toBe(true);
+  });
+
   it("cssvar: rejects a fallback that could break out of the declaration", () => {
     // The fallback is spliced into `var(…, …)`, so it gets the bracket guard.
     expect(v.cssvar("$a|)}html{display:none}")).toBeUndefined();
