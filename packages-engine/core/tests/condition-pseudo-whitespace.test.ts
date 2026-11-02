@@ -11,9 +11,9 @@ it("keeps non-ASCII identifier characters as meaningful functional arguments", (
 });
 
 it("does not erase non-ASCII characters between pseudo-elements or before part states", () => {
-  expect(() => resolveConditions(parseConditions(["::part(tab)\u00a0::before"]))).toThrow(/at most one pseudo-element/);
-  expect(() => resolveConditions(parseConditions(["::slotted(*)\u2003::before"]))).toThrow(/at most one pseudo-element/);
-  expect(() => resolveConditions(parseConditions(["::part(tab)\u00a0:hover::before"]))).toThrow(/at most one pseudo-element/);
+  expect(resolveConditions(parseConditions(["::part(tab)\u00a0::before"])).unresolved).toHaveLength(1);
+  expect(resolveConditions(parseConditions(["::slotted(*)\u2003::before"])).unresolved).toHaveLength(1);
+  expect(resolveConditions(parseConditions(["::part(tab)\u00a0:hover::before"])).unresolved).toHaveLength(1);
   expect(resolveConditions(parseConditions(["::part(tab)/**/\u00a0/**/", "::before"])).unresolved.map((condition) => condition.raw)).toEqual(["::part(tab)/**/\u00a0/**/"]);
 });
 
@@ -40,5 +40,5 @@ it("generates a Unicode-named part chain without changing the authored selector"
   const result = await generator.generate([token], { minify: true, preflights: false });
   expect([...result.matched]).toEqual([token]);
   expect(result.css.endsWith("::part(\u00a0)::before{color:red;}")).toEqual(true);
-  await expect(generator.generate(["probe:test", "probe:test@::part(tab) ::before"], { minify: true, preflights: false })).rejects.toThrow(/at most one pseudo-element/);
+  expect([...(await generator.generate(["probe:test", "probe:test@::part(tab) ::before"], { minify: true, preflights: false })).matched]).toEqual(["probe:test"]);
 });

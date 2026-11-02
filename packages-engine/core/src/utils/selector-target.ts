@@ -142,7 +142,13 @@ function consumePseudoClass(value: string, start: number): number | undefined {
 function consumeCompound(value: string, start: number): number | undefined {
   let index = skipComments(value, start);
   const bodyStart = index;
-  if (value[index] === "*" && !(value[index + 1] === "/" && index > start)) index++;
+  // `*|` and `|` need no `@namespace`; a named prefix is undeclared, as in `@[…]`.
+  const local = value[index] === "|" ? index + 1 : value[index] === "*" && value[index + 1] === "|" ? index + 2 : undefined;
+  if (local !== undefined) {
+    const end = value[local] === "*" ? local + 1 : consumeIdentifier(value, local);
+    if (end === undefined) return;
+    index = end;
+  } else if (value[index] === "*" && !(value[index + 1] === "/" && index > start)) index++;
   else {
     const type = consumeIdentifier(value, index);
     if (type !== undefined) index = type;

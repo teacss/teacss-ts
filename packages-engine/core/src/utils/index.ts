@@ -1,11 +1,14 @@
 export * from "./basic";
 export * from "./countable-set";
+export * from "./css-identifier";
+export * from "./css-syntax";
 export * from "./escape";
 export * from "./events";
 export * from "./helpers";
 export * from "./layer";
 export * from "./map";
 export * from "./object";
+export { isValidCssSelector, isValidNthArgument, isWithinSelectorNestingBudget } from "./selector-syntax";
 export { isValidTargetSelector } from "./selector-target";
 export * from "./source";
 export { diagnoseUnmatchedToken, isTokenShaped, tokenConditionBase } from "./unmatched-diagnostics";

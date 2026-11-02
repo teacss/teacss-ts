@@ -180,8 +180,8 @@ describe("resolveConditions — core resolves structural kinds", () => {
     expect(resolveConditions(parseConditions([">li::part(tab)::before"])).resolved).toEqual([{ combinator: " > li", pseudoElement: "::part(tab)::before" }]);
     expect(resolveConditions(parseConditions(["::slotted(*)::before"])).resolved).toEqual([{ pseudoElement: "::slotted(*)::before" }]);
     expect(() => resolveConditions(parseConditions([">li::before", "::after"]))).toThrow(/at most one pseudo-element/);
-    expect(() => resolveConditions(parseConditions([">li::before::after"]))).toThrow(/at most one pseudo-element/);
-    expect(() => resolveConditions(parseConditions([">li::slotted(*)::first-line"]))).toThrow(/at most one pseudo-element/);
+    expect(resolveConditions(parseConditions([">li::before::after"])).unresolved).toHaveLength(1);
+    expect(resolveConditions(parseConditions([">li::slotted(*)::first-line"])).unresolved).toHaveLength(1);
   });
 
   test("supports functional pseudo-element chains split across condition segments", () => {
@@ -194,7 +194,7 @@ describe("resolveConditions — core resolves structural kinds", () => {
     expect(resolveConditions(parseConditions(["::part(tab)/*gap*/::before"])).resolved).toEqual([{ pseudoElement: "::part(tab)/*gap*/::before" }]);
     expect(resolveConditions(parseConditions(["::slotted(*)/*gap*//*more*/::after"])).resolved).toEqual([{ pseudoElement: "::slotted(*)/*gap*//*more*/::after" }]);
     expect(resolveConditions(parseConditions(["::part(tab)/*::ignored[*/", "::before"])).resolved).toEqual([{ pseudoElement: "::part(tab)/*::ignored[*/" }, { pseudoElement: "::before" }]);
-    expect(() => resolveConditions(parseConditions(["::before/*gap*/::after"]))).toThrow(/at most one pseudo-element/);
+    expect(resolveConditions(parseConditions(["::before/*gap*/::after"])).unresolved).toHaveLength(1);
   });
 
   test("part pseudo-element chains preserve intervening pseudo-classes", () => {
@@ -204,10 +204,10 @@ describe("resolveConditions — core resolves structural kinds", () => {
   });
 
   test("part chain states cannot introduce another selector or an incomplete pseudo-class", () => {
-    expect(() => resolveConditions(parseConditions(["::part(tab).active::before"]))).toThrow(/at most one pseudo-element/);
-    expect(() => resolveConditions(parseConditions(["::part(tab)[open]::before"]))).toThrow(/at most one pseudo-element/);
-    expect(() => resolveConditions(parseConditions(["::part(tab):hover#active::before"]))).toThrow(/at most one pseudo-element/);
-    expect(() => resolveConditions(parseConditions(["::part(tab):123::before"]))).toThrow(/at most one pseudo-element/);
+    expect(resolveConditions(parseConditions(["::part(tab).active::before"])).unresolved).toHaveLength(1);
+    expect(resolveConditions(parseConditions(["::part(tab)[open]::before"])).unresolved).toHaveLength(1);
+    expect(resolveConditions(parseConditions(["::part(tab):hover#active::before"])).unresolved).toHaveLength(1);
+    expect(resolveConditions(parseConditions(["::part(tab):123::before"])).unresolved).toHaveLength(1);
     expect(() => resolveConditions(parseConditions(["::slotted(*):hover::before"]))).toThrow(/at most one pseudo-element/);
   });
 
@@ -226,7 +226,7 @@ describe("resolveConditions — core resolves structural kinds", () => {
     expect(resolveConditions(parseConditions([">li:First-Line"])).resolved).toEqual([{ combinator: " > li", pseudoElement: ":First-Line" }]);
     expect(() => resolveConditions(parseConditions([">li:before", "::after"]))).toThrow(/at most one pseudo-element/);
     expect(() => resolveConditions(parseConditions([">li:AFTER", "::before"]))).toThrow(/at most one pseudo-element/);
-    expect(() => resolveConditions(parseConditions([">li:first-line:first-letter"]))).toThrow(/at most one pseudo-element/);
+    expect(resolveConditions(parseConditions([">li:first-line:first-letter"])).unresolved).toHaveLength(1);
   });
 
   test("target pseudo-element scanning ignores CSS block comment contents", () => {

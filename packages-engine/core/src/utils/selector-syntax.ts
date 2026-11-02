@@ -1,5 +1,6 @@
-import { consumeCssEscape, consumeCssIdentifier, decodeCssIdentifier, isCssWhitespace } from "@teacss/rule-helpers";
-import { findClosingParenthesis, splitTopLevelCommas } from "@teacss/rule-helpers/css-syntax";
+import { defineArrayAppend as appendOwn } from "../array-internal";
+import { consumeCssEscape, consumeCssIdentifier, decodeCssIdentifier, isCssWhitespace } from "./css-identifier";
+import { findClosingParenthesis, splitTopLevelCommas } from "./css-syntax";
 
 interface CompoundResult {
   end: number;
@@ -13,6 +14,74 @@ interface PseudoResult {
 }
 
 const MAX_SELECTOR_NESTING = 32;
+
+// Pseudo-classes every evergreen browser has parsed for years (Baseline widely
+// available, or older), and the pseudo-elements admitted by the same rule. A
+// merged list drops whole when a browser does not know one name, so a selector
+// naming anything else keeps a rule of its own.
+export const PORTABLE_PSEUDO_CLASSES = new Set([
+  "active",
+  "after",
+  "any-link",
+  "autofill",
+  "before",
+  "checked",
+  "default",
+  "defined",
+  "dir",
+  "disabled",
+  "empty",
+  "enabled",
+  "first-child",
+  "first-letter",
+  "first-line",
+  "first-of-type",
+  "focus",
+  "focus-visible",
+  "focus-within",
+  "has",
+  "host",
+  "hover",
+  "in-range",
+  "indeterminate",
+  "invalid",
+  "is",
+  "lang",
+  "last-child",
+  "last-of-type",
+  "link",
+  "modal",
+  "not",
+  "nth-child",
+  "nth-last-child",
+  "nth-last-of-type",
+  "nth-of-type",
+  "only-child",
+  "only-of-type",
+  "optional",
+  "out-of-range",
+  "placeholder-shown",
+  "read-only",
+  "read-write",
+  "required",
+  "root",
+  "scope",
+  "target",
+  "user-invalid",
+  "user-valid",
+  "valid",
+  "visited",
+  "where",
+]);
+export const PORTABLE_PSEUDO_ELEMENTS = new Set(["after", "backdrop", "before", "file-selector-button", "first-letter", "first-line", "marker", "part", "placeholder", "selection", "slotted"]);
+
+/** The portable names that take an argument. */
+const FUNCTIONAL_PSEUDOS = new Set(["dir", "has", "host", "is", "lang", "not", "nth-child", "nth-last-child", "nth-last-of-type", "nth-of-type", "part", "slotted", "where"]);
+
+/** `:hover(x)` drops its selector list as an unknown name does, but is not isolated like one. */
+function isArgumentlessPseudo(name: string, element: boolean): boolean {
+  return (element ? PORTABLE_PSEUDO_ELEMENTS : PORTABLE_PSEUDO_CLASSES).has(name) && !FUNCTIONAL_PSEUDOS.has(name);
+}
 
 type NthToken =
   | { end: number; kind: "delim"; start: number; value: string }
@@ -30,6 +99,13 @@ function isAsciiDigit(character: string | undefined): boolean {
 function consumeComment(value: string, start: number): number | undefined {
   const end = value.indexOf("*/", start + 2);
   return end === -1 ? undefined : end + 2;
+}
+
+// Comments are no tokens: `:/**/:before` is `::before` and `./**/a` is `.a`, but `#/**/a` is no hash.
+function skipComments(value: string, start: number): number | undefined {
+  let cursor: number | undefined = start;
+  while (cursor != null && value[cursor] === "/" && value[cursor + 1] === "*") cursor = consumeComment(value, cursor);
+  return cursor;
 }
 
 function skipTrivia(value: string, start: number): { end: number; whitespace: boolean } | undefined {
@@ -83,18 +159,24 @@ function consumeQualifiedName(value: string, start: number, allowUniversalLocal:
     if (value[cursor] !== "|" || value[cursor + 1] === "|") return allowUniversalLocal ? cursor : undefined;
     cursor++;
   } else {
+    // The engine writes no `@namespace`, so a named prefix is undeclared and
+    // every browser drops its selector list.
     const end = consumeCssIdentifier(value, cursor);
     if (end == null) return;
-    cursor = end;
-    if (value[cursor] !== "|" || value[cursor + 1] === "|" || value[cursor + 1] === "=") return cursor;
-    cursor++;
+    return value[end] !== "|" || value[end + 1] === "|" || value[end + 1] === "=" ? end : undefined;
   }
 
   if (allowUniversalLocal && value[cursor] === "*") return cursor + 1;
   return consumeCssIdentifier(value, cursor);
 }
 
-function consumeAttribute(value: string, start: number): number | undefined {
+interface AttributeResult {
+  end: number;
+  /** The `s` flag: Selectors 4 has it, Chromium does not parse it. */
+  caseSensitive: boolean;
+}
+
+export function consumeAttribute(value: string, start: number): AttributeResult | undefined {
   let trivia = skipTrivia(value, start + 1);
   if (trivia == null) return;
   let cursor = trivia.end;
@@ -106,7 +188,7 @@ function consumeAttribute(value: string, start: number): number | undefined {
   trivia = skipTrivia(value, cursor);
   if (trivia == null) return;
   cursor = trivia.end;
-  if (value[cursor] === "]") return cursor + 1;
+  if (value[cursor] === "]") return { end: cursor + 1, caseSensitive: false };
 
   if ("~|^$*".includes(value[cursor] ?? "") && value[cursor + 1] === "=") cursor += 2;
   else if (value[cursor] === "=") cursor++;
@@ -128,12 +210,14 @@ function consumeAttribute(value: string, start: number): number | undefined {
   trivia = skipTrivia(value, cursor);
   if (trivia == null) return;
   cursor = trivia.end;
-  if (value[cursor] === "]") return cursor + 1;
+  if (value[cursor] === "]") return { end: cursor + 1, caseSensitive: false };
 
   const modifierEnd = consumeCssIdentifier(value, cursor);
-  if (modifierEnd == null || !["i", "s"].includes(decodeCssIdentifier(value.slice(cursor, modifierEnd)).toLowerCase())) return;
+  if (modifierEnd == null) return;
+  const modifier = decodeCssIdentifier(value.slice(cursor, modifierEnd)).toLowerCase();
+  if (modifier !== "i" && modifier !== "s") return;
   trivia = skipTrivia(value, modifierEnd);
-  return trivia != null && value[trivia.end] === "]" ? trivia.end + 1 : undefined;
+  return trivia != null && value[trivia.end] === "]" ? { end: trivia.end + 1, caseSensitive: modifier === "s" } : undefined;
 }
 
 function hasForbiddenSelectorToken(value: string): boolean {
@@ -175,13 +259,9 @@ export function isWithinSelectorNestingBudget(value: string): boolean {
   for (let index = 0; index < value.length; index++) {
     const character = value[index];
     if (quote != null) {
-      if (character === "\\") {
-        const end = consumeCssEscape(value, index);
-        if (end == null) return false;
-        index = end - 1;
-      } else if (character === quote) {
-        quote = undefined;
-      }
+      // A backslash before a newline continues the string.
+      if (character === "\\") index = (consumeCssEscape(value, index) ?? index + 2) - 1;
+      else if (character === quote) quote = undefined;
       continue;
     }
     if (character === "'" || character === '"') {
@@ -220,7 +300,7 @@ function tokenizeNthArgument(value: string): NthToken[] | undefined {
     if (value[cursor] === "'" || value[cursor] === '"') {
       const end = consumeString(value, cursor);
       if (end == null) return;
-      tokens.push({ start, end, kind: "delim", value: value[cursor] });
+      appendOwn(tokens, { start, end, kind: "delim", value: value[cursor] });
       cursor = end;
       continue;
     }
@@ -235,7 +315,7 @@ function tokenizeNthArgument(value: string): NthToken[] | undefined {
         if (end == null) return;
         cursor = end;
       }
-      tokens.push({ start, end: cursor, kind: "whitespace" });
+      appendOwn(tokens, { start, end: cursor, kind: "whitespace" });
       continue;
     }
 
@@ -246,7 +326,7 @@ function tokenizeNthArgument(value: string): NthToken[] | undefined {
       const number = value.slice(start, cursor);
       const unitEnd = consumeCssIdentifier(value, cursor);
       if (unitEnd != null) {
-        tokens.push({
+        appendOwn(tokens, {
           start,
           end: unitEnd,
           kind: "dimension",
@@ -255,14 +335,14 @@ function tokenizeNthArgument(value: string): NthToken[] | undefined {
         });
         cursor = unitEnd;
       } else {
-        tokens.push({ start, end: cursor, kind: "number", value: number });
+        appendOwn(tokens, { start, end: cursor, kind: "number", value: number });
       }
       continue;
     }
 
     const identifierEnd = consumeCssIdentifier(value, cursor);
     if (identifierEnd != null) {
-      tokens.push({
+      appendOwn(tokens, {
         start,
         end: identifierEnd,
         kind: "ident",
@@ -273,7 +353,7 @@ function tokenizeNthArgument(value: string): NthToken[] | undefined {
     }
 
     cursor++;
-    tokens.push({ start, end: cursor, kind: "delim", value: value[start] });
+    appendOwn(tokens, { start, end: cursor, kind: "delim", value: value[start] });
   }
 
   return tokens;
@@ -406,28 +486,84 @@ function isValidCompoundSelector(value: string, depth: number): boolean {
   return trailing != null && trailing.end === value.length;
 }
 
-function isValidNameArgument(value: string, allowUniversal = false): boolean {
-  if (allowUniversal) {
-    const leading = skipTrivia(value, 0);
-    if (leading != null && value[leading.end] === "*") {
-      const trailing = skipTrivia(value, leading.end + 1);
-      return trailing != null && trailing.end === value.length;
-    }
-  }
-  return consumeSingleIdentifier(value) != null;
-}
-
 const FORBIDDEN_CUSTOM_IDENTIFIERS = new Set(["default", "inherit", "initial", "revert", "revert-layer", "unset"]);
 
-function isValidCustomIdentArgument(value: string, allowUniversal = false): boolean {
-  if (allowUniversal && isValidNameArgument(value, true) && consumeSingleIdentifier(value) == null) return true;
+function isValidCustomIdentArgument(value: string): boolean {
   const identifier = consumeSingleIdentifier(value);
   return identifier != null && !FORBIDDEN_CUSTOM_IDENTIFIERS.has(identifier.toLowerCase());
+}
+
+function consumeCustomIdent(value: string, start: number): number | undefined {
+  const end = consumeCssIdentifier(value, start);
+  if (end == null) return;
+  return FORBIDDEN_CUSTOM_IDENTIFIERS.has(decodeCssIdentifier(value.slice(start, end)).toLowerCase()) ? undefined : end;
+}
+
+/**
+ * `<pt-name-and-class-selector>` (View Transitions 2): `*` or a name, then
+ * classes, or classes alone, as one compound without whitespace between the
+ * parts (comments add no token).
+ */
+function isValidViewTransitionArgument(value: string): boolean {
+  const leading = skipTrivia(value, 0);
+  if (leading == null) return false;
+  let cursor = leading.end;
+  let hasPart = false;
+  if (value[cursor] === "*") {
+    cursor++;
+    hasPart = true;
+  } else {
+    const end = consumeCustomIdent(value, cursor);
+    if (end != null) {
+      cursor = end;
+      hasPart = true;
+    }
+  }
+  for (;;) {
+    const next = skipComments(value, cursor);
+    if (next == null) return false;
+    if (value[next] !== ".") break;
+    const start = skipComments(value, next + 1);
+    const end = start == null ? undefined : consumeCustomIdent(value, start);
+    if (end == null) return false;
+    cursor = end;
+    hasPart = true;
+  }
+  const trailing = skipTrivia(value, cursor);
+  return hasPart && trailing != null && trailing.end === value.length;
 }
 
 function isValidCustomIdentListArgument(value: string): boolean {
   const names = splitTopLevelCommas(value);
   return names.length > 0 && names.every((item) => isValidCustomIdentArgument(item));
+}
+
+/**
+ * Whether `value` names `:has` at any depth: `:has()` does not nest (Selectors 4),
+ * and Chromium drops it outside a forgiving `:is()` / `:where()`, where it matches nothing.
+ */
+function namesHas(value: string): boolean {
+  let cursor = 0;
+  while (cursor < value.length) {
+    const character = value[cursor];
+    if (character === "'" || character === '"') {
+      cursor = consumeString(value, cursor) ?? value.length;
+    } else if (character === "\\") {
+      cursor = consumeCssEscape(value, cursor) ?? value.length;
+    } else if (character === "/" && value[cursor + 1] === "*") {
+      cursor = consumeComment(value, cursor) ?? value.length;
+    } else if (character === ":") {
+      let nameStart = skipComments(value, cursor + 1);
+      if (nameStart == null) return false;
+      if (value[nameStart] === ":") nameStart = skipComments(value, nameStart + 1) ?? value.length;
+      const nameEnd = consumeCssIdentifier(value, nameStart);
+      if (nameEnd != null && decodeCssIdentifier(value.slice(nameStart, nameEnd)).toLowerCase() === "has") return true;
+      cursor = nameEnd ?? Math.max(nameStart, cursor + 1);
+    } else {
+      cursor++;
+    }
+  }
+  return false;
 }
 
 /** Pseudos whose argument can nest further selectors, so they draw on the nesting budget. */
@@ -450,29 +586,27 @@ const pseudoArgumentValidators = new Map<string, PseudoArgumentValidator>([
   ["not", (body, nestedDepth) => isValidSelectorList(body, true, false, false, nestedDepth)],
   // `:has()` takes an unforgiving relative selector list; unlike `:is()`/`:where()`
   // (forgiving lists), an invalid body invalidates the whole selector.
-  ["has", (body, nestedDepth) => isValidSelectorList(body, true, true, false, nestedDepth)],
+  ["has", (body, nestedDepth) => !namesHas(body) && isValidSelectorList(body, true, true, false, nestedDepth)],
   ...sharedValidator(["host", "slotted"], (body, nestedDepth) => isValidCompoundSelector(body, nestedDepth)),
   ...(["nth-child", "nth-last-child", "nth-of-type", "nth-last-of-type", "nth-col", "nth-last-col"] as const).map((name) => [name, (body: string, nestedDepth: number) => isValidNthArgumentAtDepth(name, body, nestedDepth)] as [string, PseudoArgumentValidator]),
   ["lang", (body) => isValidLangArgument(body)],
   ["dir", (body) => dirKeywords.has(consumeSingleIdentifier(body)?.toLowerCase() ?? "")],
   ["active-view-transition-type", (body) => isValidCustomIdentListArgument(body)],
   ["part", (body) => isValidPartArgument(body)],
-  ...sharedValidator(["cue", "cue-region"], (body, nestedDepth) => isValidSelectorList(body, false, false, true, nestedDepth)),
+  ...sharedValidator(["cue", "cue-region"], (body, nestedDepth) => isValidSelectorList(body, true, false, true, nestedDepth)),
   ...sharedValidator(["highlight", "state"], (body) => isValidCustomIdentArgument(body)),
-  ["picker", (body) => isValidNameArgument(body)],
-  ...sharedValidator(["view-transition-group", "view-transition-image-pair", "view-transition-old", "view-transition-new"], (body) => isValidCustomIdentArgument(body, true)),
+  ["picker", (body) => consumeSingleIdentifier(body) != null],
+  ...sharedValidator(["view-transition-group", "view-transition-group-children", "view-transition-image-pair", "view-transition-old", "view-transition-new"], (body) => isValidViewTransitionArgument(body)),
 ]);
 
 const dirKeywords = new Set(["ltr", "rtl"]);
 
 function consumePseudo(value: string, start: number, depth: number): PseudoResult | undefined {
-  const doubleColon = value[start + 1] === ":";
-  let nameStart = start + (doubleColon ? 2 : 1);
-  while (value[nameStart] === "/" && value[nameStart + 1] === "*") {
-    const end = consumeComment(value, nameStart);
-    if (end == null) return;
-    nameStart = end;
-  }
+  const afterColon = skipComments(value, start + 1);
+  if (afterColon == null) return;
+  const doubleColon = value[afterColon] === ":";
+  const nameStart = doubleColon ? skipComments(value, afterColon + 1) : afterColon;
+  if (nameStart == null) return;
   const nameEnd = consumeCssIdentifier(value, nameStart);
   if (nameEnd == null) return;
 
@@ -480,6 +614,7 @@ function consumePseudo(value: string, start: number, depth: number): PseudoResul
   const pseudoElement = doubleColon || ["before", "after", "first-line", "first-letter"].includes(name);
   if (value[nameEnd] !== "(") return { end: nameEnd, name, pseudoElement };
 
+  if (isArgumentlessPseudo(name, doubleColon)) return;
   const close = findClosingParenthesis(value, nameEnd);
   if (close == null) return;
   const body = value.slice(nameEnd + 1, close);
@@ -521,7 +656,8 @@ function consumeCompound(value: string, start: number, depth: number): CompoundR
     }
     if (character === "." || character === "#") {
       if (pseudoElement) return;
-      const end = consumeCssIdentifier(value, cursor + 1);
+      const nameStart = character === "." ? skipComments(value, cursor + 1) : cursor + 1;
+      const end = nameStart == null ? undefined : consumeCssIdentifier(value, nameStart);
       if (end == null) return;
       cursor = end;
       hasSimple = true;
@@ -530,9 +666,9 @@ function consumeCompound(value: string, start: number, depth: number): CompoundR
     }
     if (character === "[") {
       if (pseudoElement) return;
-      const end = consumeAttribute(value, cursor);
-      if (end == null) return;
-      cursor = end;
+      const attribute = consumeAttribute(value, cursor);
+      if (attribute == null) return;
+      cursor = attribute.end;
       hasSimple = true;
       typeAllowed = false;
       continue;
@@ -621,6 +757,6 @@ function isValidSelectorList(value: string, allowList: boolean, allowRelative: b
   return (allowList || selectors.length === 1) && selectors.length > 0 && selectors.every((selector) => isValidComplexSelector(selector, allowRelative, allowPseudoElement, depth));
 }
 
-export function isValidSelector(value: string, allowList = false): boolean {
+export function isValidCssSelector(value: string, allowList = false): boolean {
   return isWithinSelectorNestingBudget(value) && isValidSelectorList(value, allowList, false);
 }
