@@ -13,7 +13,7 @@ import { resolveScreenQuery } from "./screen-core";
 import { hasStrayEntryDirectives, stripStrayEntryDirectives } from "./stripEntryDirectives";
 import type { Nesting, TransformerDirectivesContext, TransformerDirectivesOptions } from "./types";
 
-type Walk = TransformerDirectivesContext & { readonly hasApply: boolean; readonly hasScreen: boolean; readonly hasFn: boolean };
+type Walk = TransformerDirectivesContext & { readonly hasApply: boolean; readonly hasScreen: boolean; readonly hasFn: boolean; readonly stripped: ReadonlySet<number> };
 
 /** At-rules whose block holds descriptors, which reject `var()`. */
 function isDescriptorAtRule(name: string): boolean {
@@ -93,7 +93,7 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
 
   // Entry directives strayed into a non-entry stylesheet (an @import'ed
   // shortcut/safelist file) are config input, not CSS — drop them from the output.
-  if (hasStrayEntryDirectives(source)) stripStrayEntryDirectives(code, source);
+  const stripped = hasStrayEntryDirectives(source) ? stripStrayEntryDirectives(code, source) : new Set<number>();
 
   if (!hasApply && !hasFn && !hasScreen) return;
   if (preprocessor === "sass") throw new Error(`TeaCSS directives need braces; indented Sass is not supported, write it as SCSS${filename ? ` in ${filename}` : ""}`);
@@ -102,7 +102,7 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
 
   const applyUtilities = new Map<number, StringifiedUtil[]>();
   const hoisted: string[] = [];
-  const walkState: Walk = { options, applyVariable, generator, code, source, filename, preprocessor: preprocessor !== undefined, applyUtilities, hoisted, nesting: "top-level", literalColors: false, hasApply, hasScreen, hasFn };
+  const walkState: Walk = { options, applyVariable, generator, code, source, filename, preprocessor: preprocessor !== undefined, applyUtilities, hoisted, nesting: "top-level", literalColors: false, hasApply, hasScreen, hasFn, stripped };
   await walkItems(walkState, parseItems(source, 0, source.length, walkState.preprocessor), undefined);
 
   if (hoisted.length) code.appendLeft(code.original.length, `\n${hoisted.join("")}`);
@@ -135,6 +135,7 @@ async function within(walk: Walk, state: Pick<Walk, "nesting" | "enclosing"> & P
 /** `host` is what an `@apply` in a nested at-rule resolves against; a directive reached here has none. */
 async function walkItems(walk: Walk, items: readonly CssItem[], host: string | undefined) {
   for (const item of items) {
+    if (walk.stripped.has(item.start)) continue;
     if (item.kind === "rule") await walkRule(walk, item);
     else if (item.kind === "at-rule") {
       if (item.name === "apply") throw applyNoHostError(walk.source.slice(...item.prelude), walk.filename);

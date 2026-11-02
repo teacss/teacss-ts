@@ -1110,3 +1110,11 @@ it("counts blocks past an unquoted url() holding a comment opener", async () => 
   const css = `.a{background:url(/*.png);${".b{".repeat(20000)}@apply m:2;${"}".repeat(20001)}`;
   await expect(transformDirectives(new MagicString(css), generator, {}, "test.css")).rejects.toThrow("nest deeper than 512");
 });
+
+it("leaves the next selector alone when a stripped @custom holds theme()", async () => {
+  const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>] });
+  const code = new MagicString("@custom --x{color:theme('colors.red.500');}.a{@apply m:2}");
+  await transformDirectives(code, generator, {}, "test.css");
+  expect(code.toString()).toStartWith(".a{margin:calc(var(--spacing) * 2);}");
+  expect(code.toString()).not.toContain("--color-red-500");
+});
