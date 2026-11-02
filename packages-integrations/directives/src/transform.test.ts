@@ -1131,3 +1131,10 @@ it("does not count blocks inside a closed string that spans lines", async () => 
   await transformDirectives(code, generator, {}, "test.css");
   expect(code.toString()).toContain("margin:calc(var(--spacing) * 2);");
 });
+
+it("rewrites a statement @screen", async () => {
+  const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>] });
+  const code = new MagicString("@screen md;\n.a{color:red}");
+  await transformDirectives(code, generator, {}, "test.css");
+  expect(code.toString()).toBe("@media (min-width: 1024px);\n.a{color:red}");
+});
