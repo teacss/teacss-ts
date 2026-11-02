@@ -35,7 +35,8 @@ export const collapseShortcuts: CustomShortcut[] = [
     [
       "interpolate-size:allow-keywords@[details&]@supports(interpolate-size:allow-keywords)@motion-safe",
       "h:0@[details&::details-content]@supports(interpolate-size:allow-keywords)@motion-safe",
-      "overflow:hidden@[details&::details-content]@supports(interpolate-size:allow-keywords)@motion-safe",
+      "overflow:clip@[details&::details-content]@supports(interpolate-size:allow-keywords)@motion-safe",
+      "overflow-clip-m:4@[details&::details-content]@supports(interpolate-size:allow-keywords)@motion-safe",
       "transition:[height_200ms_ease-out,content-visibility_200ms_allow-discrete]@[details&::details-content]@supports(interpolate-size:allow-keywords)@motion-safe",
       "h:auto@[details&[open]::details-content]@supports(interpolate-size:allow-keywords)@motion-safe",
     ],

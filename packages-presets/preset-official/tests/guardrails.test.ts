@@ -6,6 +6,7 @@ import { presetStandard, type Theme } from "@teacss/preset-standard";
 import { accessibilityShortcuts } from "../src/commons/accessibility";
 import { backgroundPatternShortcuts } from "../src/commons/background-pattern";
 import { chevronShortcuts } from "../src/commons/chevron";
+import { svgOrIconGlyph } from "../src/commons/control";
 import { layoutShortcuts } from "../src/commons/layout";
 import { resetShortcuts } from "../src/commons/reset";
 import { skeletonShortcuts } from "../src/commons/skeleton";
@@ -744,7 +745,7 @@ describe("catalogue correctness", () => {
     const title = shortcuts["alert-title"] ?? "";
 
     expect(base).toContain("grid-columns:[max-content_minmax(0,1fr)_auto]");
-    expect(base).toContain("@[&:has(>svg):has(>:is(button,a))]");
+    expect(base).toContain(`@[&:has(>${svgOrIconGlyph}):has(>:is(button,a))]`);
     expect(base).not.toContain("@[:where(&:");
     expect(base).not.toContain(">*:not(svg)");
     expect(base).not.toContain("grid-column-start:");

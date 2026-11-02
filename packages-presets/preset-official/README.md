@@ -437,17 +437,26 @@ Runtime-mode consumers own dismissal and focus return; native mode uses the
 Popover API. The base `dropdown-panel` remains independent of both modes.
 
 `sheet-motion` is a standalone `[open]` transition fragment, already included by
-`sheet`. The transition takes 150ms; direction modifiers add a 4px entry offset.
+`sheet`. The transition takes 150ms; direction modifiers add a 4px entry offset,
+through the outer margin on logical sides and `translate` on physical sides.
 It does not impose display, placement, slide direction, focus or backdrop.
 Use native dialog state; setting opacity does not make closed content inert.
 `sheet sheet--safe-area` opts into physical four-edge `max(2rem, env(...))`
 padding. It preserves logical placement and requires the base on the same element.
 Override its padding with matching `.sheet` specificity if needed.
 `sheet--top`, `sheet--right`, `sheet--bottom` and `sheet--left` place a sheet on a
-fixed viewport edge with the same size, border and motion as the logical sides in
+fixed viewport edge with the same placement and border as the logical sides in
 LTR horizontal text, but never mirror with direction. Use the logical sides for
-text-flow placement. All eight edge modifiers set `rd:0` because every corner
-touches a viewport edge. The base `sheet` retains its dialog radius.
+text-flow placement, including vertical writing modes: they size with
+`inline-size`, `block-size` and `dvb`/`vi` units. Their safe-area padding reads
+the horizontal insets, so vertical pages add `sheet--safe-area`. All eight edge
+modifiers set `rd:0` because every corner touches a viewport edge. The base
+`sheet` retains its dialog radius.
+
+Layers follow one scale: parts inside content (avatar images, indicators, step
+markers, joined controls, where focus sits above hover) use `z-index` 1-2, pinned
+table columns 3, pinned table rows and the sticky modal footer 4, `dock` and `fab`
+40, and dropdowns, tooltips and toasts 50. Put your own layers in the same bands.
 
 ```txt
 block             card
@@ -487,6 +496,16 @@ padding at both the base and sm breakpoints.
 
 `carousel` contains scrolling on the horizontal axis; `carousel--vertical`
 reuses `scroll-y` to contain vertical scrolling and allow block-axis shrinking.
+Both pad `p:1 scroll-p:1`, so an edge item's focus ring stays in view without a
+negative margin; `tab-list` does the same.
+
+Icon slots take an `svg` or an Icons glyph, an element whose class list has a
+token starting with `icon:`: `alert`, `alert-title`, `badge`, `control-icon` and
+the controls built on it (`btn`, `tab`, `menu-action`, `listbox-option`,
+`join-text`), `dock-item`, `kbd`, `list-media--icon` and `menu-indicator`. A slot
+sizes an `svg` with width and height and a glyph with `font-size`, so
+`font-size:24px` or `w:5 h:5` on the glyph still wins. Write the `icon:` token
+itself on the glyph; a shortcut that expands to it is not recognized.
 
 `textarea--autosize` disables manual resizing only when `field-sizing:content`
 is supported; otherwise the base textarea retains vertical manual resizing.
@@ -533,6 +552,15 @@ and state.
 the direct `img` inside a direct `picture`. Icons and nested media inside
 `card-overlay` keep their own sizes. In side cards, the direct `picture` and
 its image fill the media height, including images with intrinsic size attributes.
+
+`card` clips its content to its corners with `overflow:clip`, so it is not a
+scroll container and sticky children pin to the page. A menu or tip opened inside
+it is a native `popover` element with `dropdown-panel--popover` or
+`popover-content`, which renders in the top layer; `dropdown-content` and
+`tooltip-content` stay clipped. A focusable child at the card edge, such as
+`a.card-media`, takes `look-ring-inset@focus-visible` so the clip keeps its ring.
+A card keeps its content height, so one whose body scrolls inside a fixed-height
+grid or flex slot takes `min-h:0`.
 
 `tab-group` uses a shrinkable grid column so `tab-list` can scroll within a narrow
 container. Preserve the tab strip's overflow and reveal the selected tab when
@@ -710,7 +738,8 @@ parts such as badges, kbd, checkboxes and tree rows `rd:1x` (3px); surfaces
 `rd:4x` (8px). Pills use `rd:9999px` and square circles `rd:50%`. Nested layers
 with up to 8px between them are concentric: outer radius = inner radius +
 padding + border, so a 4px row inside an 8px panel with 4px padding lines up.
-`tab-list` is `rd:3x` so 4px tabs inset by 2px stay concentric. Write `rd:Nx` in
+`tab-list` is `rd:3x` with a 4px inset that holds an edge tab's focus ring, which
+trades the concentric corner for a visible ring. Write `rd:Nx` in
 markup; `$radius-*` belongs in CSS templates. `--T-radius-factor` scales all of
 them together.
 

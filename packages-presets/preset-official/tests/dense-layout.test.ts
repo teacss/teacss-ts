@@ -82,9 +82,10 @@ describe("dense layout geometry", () => {
       expect({ outer, padding: (shortcuts.get(outer) ?? []).find((token) => /^p:\d/.test(token)) }).toEqual({ outer, padding: "p:1" });
       expect({ inner, radius: radius(inner) }).toEqual({ inner, radius: "rd:2x" });
     }
-    // Concentric: a 6px tab-list around 4px tabs inset by 2px.
+    // The tab-list inset holds an edge tab's 4px focus ring, so it is 4px
+    // rather than the 2px a concentric 6px corner around 4px tabs would ask for.
     expect(radius("tab-list")).toBe("rd:3x");
-    expect((shortcuts.get("tab-list") ?? []).includes("p:0.5")).toBe(true);
+    expect((shortcuts.get("tab-list") ?? []).includes("p:1")).toBe(true);
     // join's outer corners match the 4px controls it joins.
     expect((shortcuts.get("join") ?? []).filter((token) => /^rd-[se]:/.test(token) && !token.startsWith("rd-s:0") && !token.startsWith("rd-e:0")).every((token) => token.startsWith("rd-s:2x") || token.startsWith("rd-e:2x"))).toBe(true);
     for (const name of ["material-surface", "material-menu", "tab-content", "popover-content"]) expect({ name, radius: radius(name) }).toEqual({ name, radius: "rd:4x" });

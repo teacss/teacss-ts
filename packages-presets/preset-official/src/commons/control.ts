@@ -18,9 +18,28 @@ export const nativeFieldDisabled = ["look-dimmed@disabled", "cursor:not-allowed@
 // A wrapper shows the ring while its direct native input has keyboard focus.
 export const nativeFocusProxy = ["look-ring@[&:has(>:is(input,textarea,select):focus-visible)]"];
 
+// An Icons glyph: an element with a class token starting `icon:`, at the start
+// of the attribute or after any CSS whitespace. Its own rule sets `width` and
+// `height` to `1em`, so a slot sizes it through `font-size`.
+export const iconGlyph = ':where([class^="icon:"],[class*="\\20icon:"],[class*="\\9icon:"],[class*="\\aicon:"],[class*="\\cicon:"],[class*="\\dicon:"])';
+export const svgOrIconGlyph = `:is(svg,${iconGlyph})`;
+export const iconGlyphSize = (n: number) => `font-size:[${step(n)}]`;
+
 export const controlShortcuts: CustomShortcut[] = [
   ["choice-marker", ["center-flex-inline", "transition-opacity", "flex-shrink:0", "w:4", "h:4", "opacity:0", "pointer-events:none"]],
-  ["control-icon", ["w:4.5@[:where(&)_:where(svg)]", "h:4.5@[:where(&)_:where(svg)]", "flex-shrink:0@[:where(&)_svg]", "pointer-events:none@[:where(&)_svg]", "w:4@[:where(&)_:where(svg)]@sm", "h:4@[:where(&)_:where(svg)]@sm"]],
+  [
+    "control-icon",
+    [
+      "w:4.5@[:where(&)_:where(svg)]",
+      "h:4.5@[:where(&)_:where(svg)]",
+      `${iconGlyphSize(4.5)}@[:where(&)_${iconGlyph}]`,
+      `flex-shrink:0@[:where(&)_${svgOrIconGlyph}]`,
+      `pointer-events:none@[:where(&)_${svgOrIconGlyph}]`,
+      "w:4@[:where(&)_:where(svg)]@sm",
+      "h:4@[:where(&)_:where(svg)]@sm",
+      `${iconGlyphSize(4)}@[:where(&)_${iconGlyph}]@sm`,
+    ],
+  ],
   ["checkable-base", [...nativeFieldDisabled, "appearance:none", "box-sizing:border-box", "d:inline-block", "pos:relative", "vertical-align:middle", "flex-shrink:0", "cursor:pointer"]],
   ["control-base", ["center-flex-inline", "control-icon", ...nativeControlDisabled, ...responsiveControlText, "flex-shrink:0", controlGap(2), "white-space:nowrap", "rd:2x", "border-width:1", "font-weight:5x", "cursor:pointer"]],
   ["field-base", [...responsiveControlText, "font-family:inherit", ...nativeFieldDisabled, "inline-size:100%", "min-inline-size:0", "rd:2x", "border-width:1", controlInline("p-inline", 3), controlBlock("p-block", 1), "block-size:auto", ...controlSize("min-block-size", 9, 8)]],
