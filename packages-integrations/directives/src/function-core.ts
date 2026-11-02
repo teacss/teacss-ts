@@ -1,7 +1,8 @@
 import type { TeacssGenerator } from "@teacss/core";
-import { hasIconFn, hasThemeFn, transformThemeFn, transformThemeString } from "@teacss/rule-helpers";
-import type { FunctionNode } from "css-tree";
-import { parse, walk } from "css-tree";
+import { findCssFunctionStart, hasIconFn, hasThemeFn, transformThemeFn, transformThemeString } from "@teacss/rule-helpers";
+import type { FunctionNode, Value } from "css-tree";
+import { parse } from "css-tree";
+import { stringEnd } from "./css-items";
 
 interface IconPresetAPI {
   encodeSvgForCss: (svg: string) => string;
@@ -61,6 +62,47 @@ function roleReference(value: string, step: string): { palette: string; fallback
 }
 
 /**
+ * The call at `start`, whose `(` is at `open`, with the inside of each nested
+ * parenthesis masked at its length: a fallback is read from the source, and its
+ * `url(theme('…'))` is nothing the value grammar reads. `undefined` when the
+ * call never closes.
+ */
+function maskedCall(value: string, start: number, open: number): string | undefined {
+  let text = value.slice(start, open);
+  let depth = 0;
+  for (let index = open; index < value.length; ) {
+    const character = value[index];
+    let end = index + 1;
+    if (character === "\\") end = index + 2;
+    else if (character === '"' || character === "'") end = stringEnd(value, index, value.length);
+    else if (character === "(") depth++;
+    else if (character === ")") depth--;
+    const opensNested = character === "(" && depth === 2;
+    text += depth > 1 && !opensNested ? "_".repeat(end - index) : value.slice(index, end);
+    if (depth === 0) return text;
+    index = end;
+  }
+}
+
+/**
+ * Every `theme()` and `icon()` call of a value, with locations from `offset`.
+ * The calls are found in the text and only they are parsed: the value around
+ * them may be nothing the value grammar reads, such as a `{…}` custom property,
+ * an unquoted `url()` or a stray `)`.
+ */
+export function findFunctionNodes(value: string, offset = 0): FunctionNode[] {
+  const nodes: FunctionNode[] = [];
+  for (let from = 0; ; ) {
+    const [start, name] = (["theme", "icon"] as const).map((name) => [findCssFunctionStart(value, name, from), name] as const).reduce((first, next) => (first[0] === -1 || (next[0] !== -1 && next[0] < first[0]) ? next : first));
+    if (start === -1) return nodes;
+    const call = maskedCall(value, start, start + name.length);
+    if (call === undefined) return nodes;
+    nodes.push((parse(call, { context: "value", positions: true, offset: offset + start }) as Value).children.first as FunctionNode);
+    from = start + call.length;
+  }
+}
+
+/**
  * Resolve a TeaCSS declaration-value function without mutating an adapter's
  * source. `literalColors` keeps theme colors literal where `var()` is rejected,
  * such as `@property` descriptors.
@@ -111,30 +153,10 @@ async function resolveNestedCssFunctions(generator: TeacssGenerator, value: stri
   if (!hasThemeFn(value) && !hasIconFn(value)) return value;
   if (depth > maxFallbackNesting) throw new Error("theme() fallbacks nest too deeply");
 
-  const replacements: Array<{ end: number; start: number; value: string }> = [];
-  const tasks: Promise<void>[] = [];
-  const ast = parse(value, {
-    context: "value",
-    parseCustomProperty: true,
-    positions: true,
-  });
-
-  walk(ast, function (node) {
-    if (node.type !== "Function" || (node.name !== "theme" && node.name !== "icon") || !node.loc) return;
-    tasks.push(
-      resolveCssFunctionAt(generator, node, (start, end) => value.slice(start, end), throwOnMissing, literalColors, depth).then((replacement) => {
-        if (replacement === undefined) return;
-        replacements.push({ start: node.loc!.start.offset, end: node.loc!.end.offset, value: replacement });
-      }),
-    );
-    return this.skip;
-  });
-
-  await Promise.all(tasks);
-
   let output = value;
-  for (const replacement of replacements.sort((a, b) => b.start - a.start)) {
-    output = `${output.slice(0, replacement.start)}${replacement.value}${output.slice(replacement.end)}`;
+  for (const node of findFunctionNodes(value).reverse()) {
+    const replacement = await resolveCssFunctionAt(generator, node, (start, end) => value.slice(start, end), throwOnMissing, literalColors, depth);
+    if (replacement !== undefined) output = `${output.slice(0, node.loc!.start.offset)}${replacement}${output.slice(node.loc!.end.offset)}`;
   }
   return output;
 }

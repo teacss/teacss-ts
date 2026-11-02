@@ -1138,3 +1138,33 @@ it("rewrites a statement @screen", async () => {
   await transformDirectives(code, generator, {}, "test.css");
   expect(code.toString()).toBe("@media (min-width: 1024px);\n.a{color:red}");
 });
+
+for (const [label, css, expected] of [
+  ["a block in a custom property", ".a{--x:{a:theme('colors.red.500')};}", ".a{--x:{a:var(--color-red-500)};}"],
+  ["an unquoted url()", ".a{background:url(theme('colors.red.500'))}", ".a{background:url(var(--color-red-500))}"],
+  ["a stray parenthesis after it", ".a{width:theme('colors.red.500')) ;}", ".a{width:var(--color-red-500)) ;}"],
+  ["a fallback whose url() holds a semicolon", ".a{width:theme('nope.x', url(a;b));}", ".a{width:url(a;b);}"],
+  ["an escape and a nested call in a fallback", ".a{width:theme('nope.x', calc(1px + (2px * 3)) \\) );}", ".a{width:calc(1px + (2px * 3)) \\);}"],
+  ["a fallback that needs resolving", ".a{--x:{a:theme('nope.x', url(theme('colors.red.500')))};}", ".a{--x:{a:url(var(--color-red-500))};}"],
+] as const) {
+  it(`resolves theme() in ${label}`, async () => {
+    const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>] });
+    const code = new MagicString(css);
+    await transformDirectives(code, generator, {}, "test.css");
+    expect(code.toString().split("\n")[0]).toBe(expected);
+  });
+}
+
+it("leaves theme() in a string and a comment, and a call that never closes", async () => {
+  const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>] });
+  for (const css of [".a{content:\"theme('colors.red.500')\"}", ".a{color:/* theme('colors.red.500') */red}", ".a{width:theme('colors.red.500'}"]) {
+    const code = new MagicString(css);
+    await transformDirectives(code, generator, {}, "test.css");
+    expect(code.toString()).toBe(css);
+  }
+});
+
+it("reports a malformed theme() the value grammar cannot read", async () => {
+  const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>] });
+  await expect(transformDirectives(new MagicString(".a{--x:{a:theme(x)};}"), generator, {}, "test.css")).rejects.toThrow("theme() expect a string argument");
+});

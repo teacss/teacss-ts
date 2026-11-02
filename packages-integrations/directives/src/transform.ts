@@ -1,12 +1,11 @@
 import type { MagicStringLike, StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { toArray } from "@teacss/core";
 import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
-import type { CssNode, FunctionNode, WalkContext } from "css-tree";
-import { parse, walk as walkCss } from "css-tree";
 import { type ApplyTarget, applyNoHostError, Enclosing, handleApply, placeStandalone } from "./apply";
 import { hasPseudoElement } from "./apply-core";
 import { generateApplyPreflights } from "./apply-preflights";
 import { type AtRuleItem, type CssItem, type DeclarationItem, opensUrl, parseItems, type RuleItem, type Span, stringEnd, urlEnd } from "./css-items";
+import { findFunctionNodes } from "./function-core";
 import { handleFunction } from "./functions";
 import { handleScreen } from "./screen";
 import { resolveScreenQuery } from "./screen-core";
@@ -299,17 +298,5 @@ async function walkDeclaration(walk: Walk, { name, value }: DeclarationItem) {
   if (!walk.hasFn) return;
   const text = walk.source.slice(...value);
   if (!hasThemeFn(text) && !hasIconFn(text)) return;
-  const nodes: FunctionNode[] = [];
-  let ast: CssNode;
-  try {
-    ast = parse(text, { context: "value", parseCustomProperty: true, positions: true, offset: value[0] });
-  } catch {
-    return;
-  }
-  walkCss(ast, function (this: WalkContext, node: CssNode) {
-    if (node.type !== "Function" || (node.name !== "theme" && node.name !== "icon")) return;
-    nodes.push(node);
-    return this.skip;
-  });
-  for (const node of nodes) await handleFunction(walk, node, name, walk.literalColors);
+  for (const node of findFunctionNodes(text, value[0])) await handleFunction(walk, node, name, walk.literalColors);
 }
