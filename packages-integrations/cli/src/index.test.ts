@@ -272,7 +272,7 @@ for (const [label, source, carried] of [
     writeFileSync(join(root, "src/a.css"), source);
     try {
       for (const minify of [false, true]) {
-        const options = { cwd: root, patterns: ["src/**/*"], outFile: "src/tea.css", preset: "standard", minify };
+        const options = { cwd: root, patterns: ["src/**/*"], outFile: "src/tea.css", preset: "standard" as const, minify };
         await build(options);
         const first = readFileSync(output, "utf8");
         expect(first).toContain(carried);
@@ -290,7 +290,7 @@ it("refuses an output carrying a directive once it is edited by hand", async () 
   const output = join(root, "src/tea.css");
   mkdirSync(join(root, "src"));
   writeFileSync(join(root, "src/a.css"), '@import url("https://x.test/y.css");\n.a{@apply p:4;}');
-  const options = { cwd: root, patterns: ["src/**/*"], outFile: "src/tea.css", preset: "standard" };
+  const options = { cwd: root, patterns: ["src/**/*"], outFile: "src/tea.css", preset: "standard" as const };
   try {
     await build(options);
     writeFileSync(output, readFileSync(output, "utf8").replace(".a{", ".edited{"));
