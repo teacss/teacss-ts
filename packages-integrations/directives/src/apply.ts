@@ -1,138 +1,265 @@
 import { expandClassGroups, expandVariantGroup, splitClassTokens } from "@teacss/core";
 import { transformThemeFn } from "@teacss/rule-helpers";
-import type { Block, CssNode, DeclarationList, Rule, SelectorList } from "css-tree";
-import { generate, parse } from "css-tree";
-import { type ApplyHost, formatMissingApplyTokens, missingApplyTokens, prepareApplyUtilities, renderStandaloneApplyUtility, resolveApplyTokens } from "./apply-core";
+import type { CssNode } from "css-tree";
+import { type ApplyHost, anchorToParent, formatMissingApplyTokens, generateSelectors, missingApplyTokens, parseApplyHost, prepareApplyUtilities, pseudoElementHosts, renderStandaloneApplyUtility, resolveApplyTokens, splitNestedSelectors, substituteNesting, withElement } from "./apply-core";
+import { type CssItem, parseItems, type RuleItem, type Span } from "./css-items";
 import { themeColorVariable } from "./function-core";
-import type { TransformerDirectivesContext } from "./types";
+import type { Nesting, TransformerDirectivesContext } from "./types";
 
-type TransformRawDirective = (value: string, offset: number) => Promise<void>;
+/** The block an `@apply` is written in: a style rule's, or that of an at-rule with a `host`. */
+export type ApplyTarget =
+  | {
+      readonly kind: "rule";
+      readonly rule: RuleItem;
+      /** Set when the rule's `&` takes a pseudo-element: its standalone CSS follows that rule. */
+      readonly enclosing?: Enclosing;
+    }
+  | {
+      readonly kind: "nested";
+      readonly block: Span;
+      /** The enclosing rule (`&`) for an at-rule nested in a style rule, the scoping root (`:scope`) in `@scope`. */
+      readonly host: string;
+      /** Set when `&` cannot take a condition in place: its standalone CSS follows this rule. */
+      readonly enclosing?: Enclosing;
+    };
+
+/** An applied utility's CSS outside the block's declarations: in place, or after the enclosing rule under its `moved` host. */
+export interface StandaloneRule {
+  readonly css: string;
+  readonly moved?: number;
+}
 
 /**
- * The block an `@apply` is written in: a style rule's, or that of an at-rule
- * with a host, the enclosing rule (`&`) for one nested in a style rule and the
- * scoping root (`:scope`) in `@scope`.
+ * The rules written after an enclosing rule so far, and the at-rule heads still
+ * open in them, outermost first: rules placed in the same at-rule share one
+ * copy of its head.
  */
-export type ApplyTarget = { readonly rule: Rule } | { readonly block: Block; readonly host: string };
+interface MovedRules {
+  readonly end: number;
+  css: string;
+  open: Condition[];
+}
 
-/** The text after `@apply` up to its end, for an `@apply` at `start`. */
-export function applyDirectiveBody(source: string, start: number, limit = source.length): string {
-  const bodyStart = start + "@apply".length;
-  return source.slice(bodyStart, applyDirectiveEnd(source, bodyStart, limit)).trim();
+/**
+ * An at-rule between an enclosing rule and an `@apply`, linked to the one
+ * around it, so nested at-rules share the chain rather than copy it per level.
+ * The rule itself is the root, at depth 0.
+ */
+class Condition {
+  private constructor(
+    readonly moved: MovedRules,
+    private readonly head: string,
+    private readonly outer: Condition | undefined,
+    private readonly depth: number,
+  ) {}
+
+  static root(end: number): Condition {
+    return new Condition({ end, css: "", open: [] }, "", undefined, 0);
+  }
+
+  within(head: string): Condition {
+    return new Condition(this.moved, head, this, this.depth + 1);
+  }
+
+  /** `css` after the enclosing rule, inside this at-rule and the ones around it: the heads open on this chain stay open, the others are closed. */
+  place(css: string): void {
+    const { moved } = this;
+    const opening: Condition[] = [];
+    let node: Condition = this;
+    while (node.depth > 0 && moved.open[node.depth - 1] !== node) {
+      opening.push(node);
+      node = node.outer!;
+    }
+    moved.css += "}".repeat(moved.open.length - node.depth);
+    moved.open.length = node.depth;
+    for (const condition of opening.reverse()) {
+      moved.css += `${condition.head}{`;
+      moved.open.push(condition);
+    }
+    moved.css += css;
+  }
+}
+
+/**
+ * A host selector the standalone CSS is moved under, in `condition`. Below the
+ * enclosing rule it is the nested rule's selectors that take the element,
+ * followed by it; the next nested rule is written in `nested`, `&` standing for
+ * them, which keeps the output linear in the nesting.
+ */
+interface MovedHost {
+  readonly condition: Condition;
+  readonly selector: string;
+  /** `undefined` for the enclosing rule itself. */
+  readonly nested?: string;
+  readonly element: string;
+}
+
+/**
+ * Where a block's standalone CSS goes when its `&` takes a pseudo-element:
+ * after the rule that writes the element, under each of `hosts`, and in place
+ * under `inPlace`, the selector a rule nested here keeps its own CSS under.
+ * `plain` when a selector of the enclosing rule has no pseudo-element.
+ */
+export class Enclosing {
+  private constructor(
+    readonly hosts: readonly MovedHost[],
+    private readonly inPlace: string | undefined,
+    private readonly plain: boolean,
+    private readonly nesting: Nesting,
+  ) {}
+
+  static root(selector: string, end: number, nesting: Nesting): Enclosing {
+    return new Enclosing([{ condition: Condition.root(end), selector, element: "" }], undefined, false, nesting);
+  }
+
+  within(head: string): Enclosing {
+    const hosts = this.hosts.map((host) => ({ ...host, condition: host.condition.within(head) }));
+    return new Enclosing(hosts, this.inPlace === undefined ? undefined : "&", this.plain, this.nesting);
+  }
+
+  /**
+   * A rule nested here with `prelude`, when `&` in a selector of it takes the
+   * pseudo-element. `textual` for a preprocessor, which joins `&` as text over
+   * the whole enclosing list, so its selectors without a pseudo-element move too.
+   */
+  nested(prelude: string, textual: boolean): Enclosing | undefined {
+    const split = splitNestedSelectors(prelude);
+    if (!split) return;
+    const { taking, others } = split;
+    let hosts: MovedHost[];
+    let plain = this.plain;
+    if (this.hosts.every((host) => host.nested === undefined)) {
+      const root = this.hosts[0];
+      const { groups, plain: plainBases } = pseudoElementHosts(root.selector);
+      plain = !textual && plainBases.length > 0;
+      if (textual && plainBases.length) groups.push({ bases: plainBases, element: "" });
+      hosts = groups.map(({ bases, element }) => {
+        const resolved = substituteNesting(taking, this.anchored(bases, taking), textual);
+        return { condition: root.condition, selector: withElement(resolved, element), nested: generateSelectors(resolved), element };
+      });
+    } else {
+      const nested = generateSelectors(taking);
+      hosts = this.hosts.map((host) => ({ condition: host.condition.within(host.nested ?? ""), selector: withElement(taking, host.element), nested, element: host.element }));
+    }
+    const inPlace = plain ? prelude.trim() : others.length ? generateSelectors(others) : undefined;
+    return new Enclosing(hosts, inPlace, plain, this.nesting);
+  }
+
+  private anchored(bases: CssNode[][], taking: CssNode[][]): CssNode[][] {
+    if (this.nesting === "style-rule") return anchorToParent(bases, taking, false);
+    if (this.nesting === "scope") return anchorToParent(bases, taking, true);
+    return bases;
+  }
+
+  /** The host selectors of a block's standalone CSS, by the moved host each one goes to. */
+  standaloneHosts(): [moved: number | undefined, selector: string][] {
+    const hosts = this.hosts.map((host, index): [number, string] => [index, host.selector]);
+    return this.inPlace === undefined ? hosts : [...hosts, [undefined, this.inPlace]];
+  }
+}
+
+function targetBlock(target: ApplyTarget): Span {
+  return target.kind === "rule" ? target.rule.block : target.block;
+}
+
+function standaloneHosts(source: string, target: ApplyTarget): [moved: number | undefined, selector: string][] {
+  if (target.enclosing) return target.enclosing.standaloneHosts();
+  return [[undefined, target.kind === "rule" ? source.slice(...target.rule.prelude) : target.host]];
 }
 
 export function applyNoHostError(body: string, filename?: string): Error {
   return new Error(`[@teacss] @apply: "${body}" is outside a style rule or @scope${filename ? ` in ${filename}` : ""}`);
 }
 
-function blockEnd(source: string, block: Block): number {
-  const end = block.loc!.end.offset;
-  return source[end - 1] === "}" ? end - 1 : end;
-}
-
-/** A nested at-rule's block as declarations: css-tree reads it as rules, with declarations left raw. */
-function blockChildren({ source }: TransformerDirectivesContext, target: ApplyTarget): Iterable<CssNode> {
-  if ("rule" in target) return target.rule.block.children;
-  const start = target.block.loc!.start.offset + 1;
-  const declarations = parse(source.slice(start, blockEnd(source, target.block)), { context: "declarationList", parseCustomProperty: true, parseAtrulePrelude: false, positions: true, offset: start }) as DeclarationList;
-  return declarations.children;
+function applyInKeyframesError(body: string, filename?: string): Error {
+  return new Error(`[@teacss] @apply: "${body}" needs a selector or condition, which a @keyframes block cannot hold${filename ? ` in ${filename}` : ""}`);
 }
 
 /**
  * Every directive in the block. A style rule is removed when nothing of it is
- * left and its standalone CSS placed after it; a nested at-rule keeps its
- * standalone CSS inside its block. Inside a style rule, where browsers drop
- * `@property`, at-rule utilities go to `ctx.hoisted` instead.
+ * left. The block's standalone CSS comes back for `placeStandalone`, once the
+ * walk is done with its at-rules.
  */
-export async function handleApply(ctx: TransformerDirectivesContext, target: ApplyTarget, transformRaw: TransformRawDirective, inStyleRule: boolean) {
-  const consumedRanges: [start: number, end: number][] = [];
-  const standaloneCss: string[] = [];
+export async function handleApply(ctx: TransformerDirectivesContext, target: ApplyTarget, walkNestedRule: (item: RuleItem) => Promise<void>): Promise<StandaloneRule[]> {
+  const consumedRanges: Span[] = [];
+  const standalone: StandaloneRule[] = [];
   let hasInlineUtility = false;
-  let consumedUntil = 0;
+  const [blockStart, blockEnd] = targetBlock(target);
 
-  for (const childNode of blockChildren(ctx, target)) {
-    // css-tree ends a bare `@apply` at a group's `}`; what follows up to its `;` was consumed with it.
-    if (childNode.loc!.start.offset < consumedUntil) continue;
-    if (childNode.type === "Raw") {
-      await transformRaw(childNode.value, childNode.loc!.start.offset);
-    } else {
-      const result = await parseApply(ctx, target, childNode, inStyleRule);
-      if (!result) continue;
-      consumedRanges.push(result.consumedRange);
-      consumedUntil = result.consumedRange[1];
-      standaloneCss.push(...result.standaloneCss);
-      hasInlineUtility ||= result.hasInlineUtility;
+  for (const child of parseItems(ctx.source, blockStart, blockEnd, ctx.preprocessor)) {
+    if (child.kind === "rule") {
+      await walkNestedRule(child);
+      continue;
     }
+    const result = await parseApply(ctx, target, child);
+    if (!result) continue;
+    consumedRanges.push(result.consumedRange);
+    standalone.push(...result.standalone);
+    hasInlineUtility ||= result.hasInlineUtility;
   }
 
-  const { source } = ctx;
-  if (!("rule" in target)) {
-    const end = blockEnd(source, target.block);
-    for (const css of standaloneCss) ctx.code.appendLeft(end, css);
-    return;
+  if (target.kind === "rule" && !hasInlineUtility && consumedRanges.length > 0) {
+    let cursor = blockStart;
+    const emptied = consumedRanges.every(([start, end]) => {
+      const blank = !ctx.source.slice(cursor, start).trim();
+      cursor = end;
+      return blank;
+    });
+    if (emptied && !ctx.source.slice(cursor, blockEnd).trim()) ctx.code.remove(target.rule.start, target.rule.end);
   }
-
-  const node = target.rule;
-  let cursor = node.block.loc!.start.offset + 1;
-  let hasPreservedContent = false;
-  for (const [start, end] of consumedRanges) {
-    if (source.slice(cursor, start).trim()) {
-      hasPreservedContent = true;
-      break;
-    }
-    cursor = end;
-  }
-  if (!hasPreservedContent) {
-    hasPreservedContent = Boolean(source.slice(cursor, node.block.loc!.end.offset - 1).trim());
-  }
-
-  if (!hasInlineUtility && !hasPreservedContent && consumedRanges.length > 0) {
-    ctx.code.remove(node.loc!.start.offset, node.loc!.end.offset);
-  }
-  for (const css of standaloneCss) {
-    ctx.code.appendLeft(node.loc!.end.offset, css);
-  }
+  return standalone;
 }
 
-function applyHost(code: TransformerDirectivesContext["code"], target: ApplyTarget): ApplyHost {
-  if (!("rule" in target)) return { prelude: parse(target.host, { context: "selectorList" }) as SelectorList, selector: target.host, replacementSelector: target.host };
-  const prelude = target.rule.prelude as SelectorList;
-  return {
-    prelude,
-    selector: generate(prelude),
-    replacementSelector: code.slice(prelude.loc!.start.offset, prelude.loc!.end.offset),
-  };
+/**
+ * A block's standalone CSS. A style rule's follows it, after the rules moved
+ * out of its nested at-rules and rules when it is an enclosing rule, as a rule
+ * without a pseudo-element keeps those in place. A nested at-rule's stays at
+ * its block end. A block with an enclosing rule places it after that rule,
+ * after the rules moved out of the block.
+ */
+export function placeStandalone({ code }: TransformerDirectivesContext, target: ApplyTarget, enclosing: Enclosing | undefined, standalone: readonly StandaloneRule[]) {
+  const inPlace = target.kind === "rule" ? target.rule.end : target.block[1];
+  if (target.kind === "rule" && !target.enclosing && enclosing) {
+    const { moved } = enclosing.hosts[0].condition;
+    if (moved.css) {
+      code.appendLeft(moved.end, moved.css + "}".repeat(moved.open.length));
+      moved.css = "";
+      moved.open = [];
+    }
+  }
+  for (const rule of standalone) {
+    if (rule.moved !== undefined && target.enclosing) target.enclosing.hosts[rule.moved].condition.place(rule.css);
+    else code.appendLeft(inPlace, rule.css);
+  }
 }
 
 interface ParsedApply {
-  consumedRange: [start: number, end: number];
+  consumedRange: Span;
   hasInlineUtility: boolean;
-  standaloneCss: string[];
+  standalone: StandaloneRule[];
 }
 
-async function parseApply({ code, source, generator, applyVariable, options, filename, applyUtilities, hoisted }: TransformerDirectivesContext, target: ApplyTarget, childNode: CssNode, inStyleRule: boolean): Promise<ParsedApply | undefined> {
-  let body: string | undefined;
-  let directiveEnd = childNode.loc!.end.offset;
-  if (childNode.type === "Atrule" && childNode.name === "apply") {
-    const bodyStart = childNode.loc!.start.offset + "@apply".length;
-    directiveEnd = applyDirectiveEnd(source, bodyStart, blockEnd(source, "rule" in target ? target.rule.block : target.block));
-    body = removeQuotes(source.slice(bodyStart, directiveEnd).trim());
-  } else if (childNode!.type === "Declaration" && applyVariable.includes(childNode.property) && (childNode.value.type === "Value" || childNode.value.type === "Raw")) {
-    // Get raw value of the declaration
-    // as csstree would try to parse the content with operators, but we don't need them.
-    let rawValue = source.slice(childNode.value.loc!.start.offset, childNode.value.loc!.end.offset).trim();
-    rawValue = removeQuotes(rawValue);
-    const items = splitClassTokens(rawValue).map((i) => removeQuotes(i));
-    body = items.join(" ");
-  }
+const hasOuterRule = (nesting: Nesting) => nesting === "style-rule" || nesting === "keyframes";
+
+async function parseApply(ctx: TransformerDirectivesContext, target: ApplyTarget, child: CssItem): Promise<ParsedApply | undefined> {
+  const { code, source, generator, applyVariable, options, filename, applyUtilities, hoisted, nesting } = ctx;
+  let body: string;
+  let directiveEnd: number;
+  if (child.kind === "at-rule" && child.name === "apply") {
+    directiveEnd = child.prelude[1];
+    body = removeQuotes(source.slice(...child.prelude));
+  } else if (child.kind === "declaration" && applyVariable.includes(child.name)) {
+    directiveEnd = source[child.end - 1] === ";" ? child.end - 1 : child.end;
+    body = splitClassTokens(removeQuotes(source.slice(...child.value).trim()))
+      .map((item) => removeQuotes(item))
+      .join(" ");
+  } else return;
 
   if (!body) return;
 
   body = removeComments(body);
 
-  // Resolve `theme()` before token parsing: the utility bodies are emitted
-  // from this text, and the tree-walking function handler cannot reach into a
-  // removed declaration.
+  // Resolve `theme()` before token parsing: the utility bodies are emitted from this text.
   body = transformThemeFn(body, generator.config.theme, options.throwOnMissing ?? true, themeColorVariable(generator));
 
   const classNames = splitClassTokens(expandVariantGroup(expandClassGroups(body)));
@@ -145,70 +272,55 @@ async function parseApply({ code, source, generator, applyVariable, options, fil
     throw new Error(`${formatMissingApplyTokens(missing)}${filename ? ` in ${filename}` : ""}`);
   }
 
-  const utils = prepareApplyUtilities(parsed, generator.parentOrders, generator.config.layers);
-  applyUtilities?.set(
-    childNode.loc!.start.offset,
+  const utils = prepareApplyUtilities(parsed, generator.parentOrders, generator.config.layers, (utilities) => generator.sheetOrder(utilities));
+  applyUtilities.set(
+    child.start,
     parsed.flatMap(([, utilities]) => utilities ?? []),
   );
 
-  const semicolonOffset = source[directiveEnd] === ";" ? 1 : 0;
-  const consumedRange: [number, number] = [childNode.loc!.start.offset, directiveEnd + semicolonOffset];
+  const consumedRange: Span = [child.start, directiveEnd + (source[directiveEnd] === ";" ? 1 : 0)];
 
   // Nothing resolved (and not throwing) — strip the directive so raw `@apply`
   // never ships to the browser.
   if (!utils.length) {
     code.remove(...consumedRange);
-    return { consumedRange, hasInlineUtility: false, standaloneCss: [] };
+    return { consumedRange, hasInlineUtility: false, standalone: [] };
   }
 
-  let host: ApplyHost | undefined;
+  let hosts: [moved: number | undefined, host: ApplyHost][] | undefined;
   let hasInlineUtility = false;
-  const standaloneCss: string[] = [];
-  const atRules: string[] = [];
+  const standalone: StandaloneRule[] = [];
   for (const utility of utils) {
     if (utility.kind === "top-level") {
-      (inStyleRule ? atRules : standaloneCss).push(utility.body);
+      if (nesting === "top-level" || nesting === "scope") standalone.push({ css: utility.body });
+      else hoist(hoisted, utility.body);
     } else if (utility.kind === "standalone") {
-      host ??= applyHost(code, target);
-      const css = renderStandaloneApplyUtility(host, utility, filename);
+      hosts ??= standaloneHosts(source, target).map(([moved, prelude]) => [moved, parseApplyHost(prelude)]);
       // An at-rule utility (`@property --x`), not a rule wrapped in a nested `@media`.
-      (inStyleRule && utility.selector?.startsWith("@") ? atRules : standaloneCss).push(css);
+      const atRule = utility.selector?.startsWith("@") ?? false;
+      for (const [moved, host] of hosts) {
+        const css = renderStandaloneApplyUtility(host, utility, filename);
+        if (!css) continue;
+        if (nesting === "keyframes" && !atRule) throw applyInKeyframesError(body, filename);
+        if (atRule && hasOuterRule(nesting)) hoist(hoisted, css);
+        else standalone.push({ css, moved });
+      }
     } else {
       hasInlineUtility = true;
       // Keep the insertion anchored outside the range removed for this directive.
-      code.appendLeft(childNode.loc!.start.offset, utility.body);
+      code.appendLeft(child.start, utility.body);
     }
   }
-  if (atRules.length) hoisted?.set(childNode.loc!.start.offset, atRules);
   code.remove(...consumedRange);
-  return { consumedRange, hasInlineUtility, standaloneCss };
+  return { consumedRange, hasInlineUtility, standalone };
 }
 
-/**
- * Where a bare `@apply` ends: before its `;` or the block's closing `}`, outside
- * strings, comments and brackets, and before trailing whitespace. css-tree reads
- * a `{…}` group as the at-rule's block, so tokens and conditions around it are
- * measured from the source.
- */
-function applyDirectiveEnd(code: string, from: number, limit: number): number {
-  let depth = 0;
-  let quote: string | undefined;
-  let index = from;
-  for (; index < limit; index++) {
-    const character = code[index];
-    if (quote) {
-      if (character === "\\") index++;
-      else if (character === quote) quote = undefined;
-    } else if (character === "/" && code[index + 1] === "*") {
-      const close = code.indexOf("*/", index + 2);
-      index = close === -1 || close >= limit ? limit : close + 1;
-    } else if (character === "\\") index++;
-    else if (character === '"' || character === "'") quote = character;
-    else if (character === "(" || character === "[" || character === "{") depth++;
-    else if (character === ")" || character === "]" || (character === "}" && depth > 0)) depth--;
-    else if (depth <= 0 && (character === ";" || character === "}")) break;
+/** Each at-rule of `css` not hoisted yet. */
+function hoist(hoisted: string[], css: string) {
+  for (const item of parseItems(css, 0, css.length, false)) {
+    const rule = css.slice(item.start, item.end);
+    if (!hoisted.includes(rule)) hoisted.push(rule);
   }
-  return from + code.slice(from, Math.min(index, limit)).trimEnd().length;
 }
 
 function removeQuotes(value: string) {

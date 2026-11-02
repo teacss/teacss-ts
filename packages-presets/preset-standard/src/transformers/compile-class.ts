@@ -29,37 +29,125 @@ function sameDefinitions(left: Map<string, string> | undefined, right: Map<strin
   return true;
 }
 
-/** Length of the `{…}` at the start of `source`, or all of it when the brace never closes. */
-function svelteExpressionLength(source: string): number {
-  let depth = 0;
-  let quote = "";
-  for (let index = 0; index < source.length; index++) {
+/** Words after which `/` starts a regular expression rather than dividing. */
+const OPERATOR_KEYWORDS = new Set(["await", "case", "delete", "in", "instanceof", "new", "of", "return", "typeof", "void", "yield"]);
+
+/**
+ * The offset after the string or regular expression opened at `start`, which
+ * ends with its `close` or, except a template, at a line break. A `/` inside a
+ * regular expression's `[…]` class does not close it.
+ */
+function literalEnd(source: string, start: number, close: string): number {
+  let inClass = false;
+  for (let index = start + 1; index < source.length; index++) {
     const char = source[index];
-    if (quote) {
-      if (char === "\\") index++;
-      else if (char === quote) quote = "";
-    } else if (char === '"' || char === "'" || char === "`") quote = char;
-    else if (char === "{") depth++;
-    else if (char === "}" && --depth === 0) return index + 1;
+    if (char === "\\") index++;
+    else if (close === "`" && char === "$" && source[index + 1] === "{") index += svelteExpressionLength(source.slice(index + 1));
+    else if ((char === "\n" || char === "\r") && close !== "`") return index;
+    else if (close === "/" && char === "[") inClass = true;
+    else if (close === "/" && char === "]") inClass = false;
+    else if (char === close && !inClass) return index + 1;
   }
   return source.length;
 }
 
 /**
- * Svelte reads every `{…}` in a markup attribute as an expression: those spans
- * are cut out whole and only the text around them compiles.
+ * Length of the `{…}` at the start of `source`, or all of it when the brace
+ * never closes. Braces inside strings, templates, comments and regular
+ * expressions do not count. An operand is expected after punctuation, a prefix
+ * `++` or `--` and a keyword such as `return`, but not after another word, a
+ * closing bracket or a postfix `++` or `--`; there a `/` starts a regular
+ * expression rather than dividing.
  */
-function takeSvelteExpressions(body: string): [text: string, expressions: string[]] {
-  let text = "";
-  const expressions: string[] = [];
-  let rest = body;
-  for (let open = rest.indexOf("{"); open >= 0; open = rest.indexOf("{")) {
-    text += `${rest.slice(0, open)} `;
-    const end = open + svelteExpressionLength(rest.slice(open));
-    expressions.push(rest.slice(open, end));
-    rest = rest.slice(end);
+function svelteExpressionLength(source: string): number {
+  let depth = 0;
+  let operandExpected = true;
+  for (let index = 0; index < source.length; ) {
+    const char = source[index];
+    if (char === '"' || char === "'" || char === "`") {
+      index = literalEnd(source, index, char);
+      operandExpected = false;
+    } else if (source.startsWith("//", index)) {
+      const lineEnd = /[\n\r]/.exec(source.slice(index));
+      index = lineEnd ? index + lineEnd.index : source.length;
+    } else if (source.startsWith("/*", index)) {
+      const close = source.indexOf("*/", index + 2);
+      index = close === -1 ? source.length : close + 2;
+    } else if (char === "/" && operandExpected) {
+      index = literalEnd(source, index, "/");
+      operandExpected = false;
+    } else if (source.startsWith("++", index) || source.startsWith("--", index)) {
+      index += 2;
+    } else if (/[\p{ID_Continue}$]/u.test(char)) {
+      const word = /^[\p{ID_Continue}$]+/u.exec(source.slice(index))![0];
+      index += word.length;
+      operandExpected = OPERATOR_KEYWORDS.has(word);
+    } else {
+      if (char === "{") depth++;
+      else if (char === "}" && --depth === 0) return index + 1;
+      if (char === "}" || char === ")" || char === "]") operandExpected = false;
+      else if (!/\s/.test(char)) operandExpected = true;
+      index++;
+    }
   }
-  return [text + rest, expressions];
+  return source.length;
+}
+
+/**
+ * The offsets of the `(` and `[` outside expressions that no later `)` or `]`
+ * closes: they must not join the words after them (`[x {a} m:1` keeps `m:1` static).
+ */
+function unclosedBrackets(body: string): Set<number> {
+  const open: number[] = [];
+  for (let index = 0; index < body.length; ) {
+    const char = body[index];
+    if (char === "{") {
+      index += svelteExpressionLength(body.slice(index));
+      continue;
+    }
+    if (char === "(" || char === "[") open.push(index);
+    else if (char === ")" || char === "]") open.pop();
+    index++;
+  }
+  return new Set(open);
+}
+
+/**
+ * Svelte reads every `{…}` in a markup attribute as an expression. Each
+ * whitespace-separated word that holds one is dynamic, so it is taken out whole,
+ * with any group or bracket around the expression, and only the static words compile.
+ */
+function takeSvelteExpressions(body: string): [text: string, dynamic: string[]] {
+  const unclosed = unclosedBrackets(body);
+  const dynamic: string[] = [];
+  let text = "";
+  let wordStart = 0;
+  let hasExpression = false;
+  let depth = 0;
+  const endWord = (end: number) => {
+    const word = body.slice(wordStart, end);
+    if (hasExpression) dynamic.push(word);
+    else text += word;
+  };
+  for (let index = 0; index < body.length; ) {
+    const char = body[index];
+    if (char === "{") {
+      hasExpression = true;
+      index += svelteExpressionLength(body.slice(index));
+      continue;
+    }
+    if ((char === "(" || char === "[") && !unclosed.has(index)) depth++;
+    else if (char === ")" || char === "]") depth = Math.max(0, depth - 1);
+    else if (depth === 0 && /\s/.test(char)) {
+      endWord(index);
+      text += char;
+      wordStart = index + 1;
+      hasExpression = false;
+    }
+    index++;
+  }
+  endWord(body.length);
+  return [text, dynamic];
 }
 
 function duplicateCompileClass(name: string, body: string, existingBody: string): Error {

@@ -100,6 +100,11 @@ export function hasPseudoClassTail(value: string): boolean {
   return skipComments(tail, 0) === tail.length || isValidPseudoClassSequence(tail);
 }
 
+/** Whether a selector may end with these pseudo-elements, written one after another. */
+export function isPseudoElementChain(value: string): boolean {
+  return countTopLevelPseudoElements(value) <= 1 || isSupportedTopLevelPseudoElementChain(value);
+}
+
 export function countTopLevelPseudoElements(value: string): number {
   let count = 0;
   scanTopLevelPseudoElements(value, () => {

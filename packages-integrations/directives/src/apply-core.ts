@@ -1,7 +1,8 @@
 import type { StringifiedUtil, TeacssGenerator } from "@teacss/core";
-import { compareParentAtRules, DEFAULT_LAYERS, LAYER_UTILITIES, notNull } from "@teacss/core";
+import { compareParentAtRules, DEFAULT_LAYERS, isPseudoElementChain, LAYER_UTILITIES, notNull } from "@teacss/core";
 import type { CssNode, DeclarationList, ListItem, Rule, Selector, SelectorList, WalkContext } from "css-tree";
 import { clone, generate, ident, List, parse, walk } from "css-tree";
+import { opensInterpolation, stringEnd } from "./css-items";
 import { globalizeModuleContext, isRootContextGuard } from "./css-modules";
 
 type Writeable<T> = { -readonly [P in keyof T]: T[P] };
@@ -29,6 +30,73 @@ export interface ApplyHost {
   readonly prelude: SelectorList;
   readonly selector: string;
   readonly replacementSelector: string;
+}
+
+const INTERPOLATION_OPEN = "";
+const INTERPOLATION_CLOSE = "";
+const MASKED_INTERPOLATION = /([0-9a-f]*)/g;
+
+/** Past the interpolation opened at `start`; `undefined` when it does not close. */
+function interpolationEnd(text: string, start: number): number | undefined {
+  let depth = 0;
+  for (let index = start + 1; index < text.length; index++) {
+    const character = text[index];
+    if (character === "\\") index++;
+    else if (character === '"' || character === "'") index = stringEnd(text, index, text.length) - 1;
+    else if (character === "{") depth++;
+    else if (character === "}" && --depth === 0) return index + 1;
+  }
+}
+
+/** `selector` with each `#{…}` and `@{…}` as identifier text, which css-tree reads as part of a name. */
+function maskInterpolation(selector: string): string {
+  if (!selector.includes("{")) return selector;
+  let masked = "";
+  let copied = 0;
+  for (let index = 0; index < selector.length; index++) {
+    const character = selector[index];
+    if (character === "\\") index++;
+    else if (character === '"' || character === "'") index = stringEnd(selector, index, selector.length) - 1;
+    else if (opensInterpolation(selector, index)) {
+      const end = interpolationEnd(selector, index);
+      if (end === undefined) return selector;
+      const units = Array.from({ length: end - index }, (_, offset) =>
+        selector
+          .charCodeAt(index + offset)
+          .toString(16)
+          .padStart(4, "0"),
+      );
+      masked += `${selector.slice(copied, index)}${INTERPOLATION_OPEN}${units.join("")}${INTERPOLATION_CLOSE}`;
+      copied = end;
+      index = end - 1;
+    }
+  }
+  return masked + selector.slice(copied);
+}
+
+function restoreInterpolation(selector: string): string {
+  return selector.replace(MASKED_INTERPOLATION, (_, hex: string) => String.fromCharCode(...hex.match(/.{4}/g)!.map((unit) => Number.parseInt(unit, 16))));
+}
+
+/** A prelude that does not parse is kept as one type selector of its trimmed text. */
+function parseSelectorList(text: string): SelectorList {
+  try {
+    return parse(maskInterpolation(text), { context: "selectorList" }) as SelectorList;
+  } catch {
+    const name: CssNode = { type: "TypeSelector", name: text.trim() };
+    const selector: CssNode = { type: "Selector", children: new List<CssNode>().fromArray([name]) };
+    return { type: "SelectorList", children: new List<CssNode>().fromArray([selector]) };
+  }
+}
+
+export function parseApplyHost(prelude: string): ApplyHost {
+  const list = parseSelectorList(prelude);
+  return { prelude: list, selector: restoreInterpolation(generate(list)), replacementSelector: prelude };
+}
+
+/** Whether a selector of the host ends with a pseudo-element. */
+export function hasPseudoElement(prelude: string): boolean {
+  return selectorsOf(parseSelectorList(prelude)).some((nodes) => pseudoElementStart(nodes) < nodes.length);
 }
 
 function isTopLevelAtRuleBody(body: string): boolean {
@@ -160,18 +228,32 @@ function withoutRepeats(utilities: readonly StringifiedUtil[]): StringifiedUtil[
   return kept.reverse();
 }
 
-export function prepareApplyUtilities(tokens: readonly ResolvedApplyToken[], parentOrders: ReadonlyMap<string, number>, layers: Readonly<Record<string, number>> = DEFAULT_LAYERS): PreparedApplyUtility[] {
+function byIndex(utilities: readonly StringifiedUtil[]): StringifiedUtil[] {
+  return [...utilities].sort((a, b) => a[0] - b[0]);
+}
+
+/**
+ * The utilities by layer order, layer name and parent, each layer and parent in
+ * the sheet's order; utilities of one layer with the same selector, parent and
+ * top-level kind merged into the first; then each classified as inline,
+ * top-level or standalone.
+ */
+export function prepareApplyUtilities(tokens: readonly ResolvedApplyToken[], parentOrders: ReadonlyMap<string, number>, layers: Readonly<Record<string, number>> = DEFAULT_LAYERS, sheetOrder: (utilities: readonly StringifiedUtil[]) => StringifiedUtil[] = byIndex): PreparedApplyUtility[] {
   const layerOrder = (layer: string) => (Object.hasOwn(layers, layer) ? (layers[layer] ?? 0) : 0);
-  const sorted = tokens
-    .flatMap(([, utilities]) => utilities ?? [])
-    .filter(notNull)
-    .sort((a, b) => {
-      const aLayer = a[4]?.layer ?? LAYER_UTILITIES;
-      const bLayer = b[4]?.layer ?? LAYER_UTILITIES;
-      const nameOrder = aLayer === bLayer ? 0 : aLayer < bLayer ? -1 : 1;
-      return layerOrder(aLayer) - layerOrder(bLayer) || nameOrder || compareParentAtRules(parentOrders, a[3] ?? "", b[3] ?? "") || a[0] - b[0];
-    });
-  const utilities = withoutRepeats(sorted);
+  const blocks = new Map<string, { layer: string; parent: string; utilities: StringifiedUtil[] }>();
+  for (const utility of tokens.flatMap(([, utilities]) => utilities ?? []).filter(notNull)) {
+    const layer = utility[4]?.layer ?? LAYER_UTILITIES;
+    const parent = utility[3] ?? "";
+    const key = JSON.stringify([layer, parent]);
+    const block = blocks.get(key);
+    if (block) block.utilities.push(utility);
+    else blocks.set(key, { layer, parent, utilities: [utility] });
+  }
+  const sorted = [...blocks.values()].sort((a, b) => {
+    const nameOrder = a.layer === b.layer ? 0 : a.layer < b.layer ? -1 : 1;
+    return layerOrder(a.layer) - layerOrder(b.layer) || nameOrder || compareParentAtRules(parentOrders, a.parent, b.parent);
+  });
+  const utilities = sorted.flatMap((block) => withoutRepeats(sheetOrder(block.utilities)));
   if (!utilities.length) return [];
 
   const applied = tokens.map(([name]) => name);
@@ -305,6 +387,7 @@ export function renderStandaloneApplyUtility(host: ApplyHost, utility: Standalon
   if (utility.selector && utility.selector !== ".\\-") {
     const rendered = renderScopedSelector(host.prelude, utility.selector);
     newSelector = rendered.selector;
+    if (!rendered.selector) return "";
     fixedSelector = !rendered.hasHost;
   }
 
@@ -342,7 +425,8 @@ function renderScopedSelector(hostPrelude: SelectorList, selector: string): { se
   expandedPrelude.children.clear();
 
   hostPrelude.children.forEach((hostSelector) => {
-    // The host's pseudo-element ends the selector, after the conditions, as in the token form.
+    // The host's pseudo-element ends the selector, after the conditions, as in the token form;
+    // a host selector whose pseudo-element cannot precede the template's is left out.
     const hostNodes = (hostSelector as Selector).children.toArray();
     const elementStart = pseudoElementStart(hostNodes);
     const element = hostNodes.slice(elementStart);
@@ -357,13 +441,24 @@ function renderScopedSelector(hostPrelude: SelectorList, selector: string): { se
       if (element.length) {
         const nodes = expandedSelector.children.toArray();
         const at = pseudoElementStart(nodes);
-        expandedSelector.children = new List<CssNode>().fromArray([...nodes.slice(0, at), ...element.map((node) => clone(node)), ...nodes.slice(at)]);
+        const tail = [...element.map((node) => clone(node)), ...nodes.slice(at)];
+        if (!endsWithPseudoElementChain(tail)) return;
+        expandedSelector.children = new List<CssNode>().fromArray([...nodes.slice(0, at), ...tail]);
       }
       expandedPrelude.children.appendData(expandedSelector);
     });
   });
 
-  return { selector: generate(expandedPrelude), hasHost };
+  return { selector: restoreInterpolation(generate(expandedPrelude)), hasHost };
+}
+
+/**
+ * A selector may end with these pseudo-elements and the pseudo-classes after
+ * them: those a token may write, or the `::marker` of generated content.
+ */
+function endsWithPseudoElementChain(chain: readonly CssNode[]): boolean {
+  const names = chain.filter(isPseudoElement).map((node) => ident.decode((node as { name: string } & CssNode).name).toLowerCase());
+  return (names.length === 2 && (names[0] === "before" || names[0] === "after") && names[1] === "marker") || isPseudoElementChain(generateNodes(chain));
 }
 
 const LEGACY_PSEUDO_ELEMENTS = new Set(["before", "after", "first-line", "first-letter"]);
@@ -379,4 +474,135 @@ function pseudoElementStart(nodes: readonly CssNode[]): number {
   while (compound > 0 && nodes[compound - 1].type !== "Combinator") compound--;
   const offset = nodes.slice(compound).findIndex(isPseudoElement);
   return offset === -1 ? nodes.length : compound + offset;
+}
+
+function generateNodes(nodes: readonly CssNode[]): string {
+  return restoreInterpolation(generate({ type: "Selector", children: new List<CssNode>().fromArray([...nodes]) }));
+}
+
+function selectorsOf(list: SelectorList): CssNode[][] {
+  return list.children.toArray().map((selector) => (selector as Selector).children.toArray());
+}
+
+export function generateSelectors(selectors: readonly CssNode[][]): string {
+  return selectors.map(generateNodes).join(",");
+}
+
+function lastCompoundStart(nodes: readonly CssNode[]): number {
+  let compound = nodes.length;
+  while (compound > 0 && nodes[compound - 1].type !== "Combinator") compound--;
+  return compound;
+}
+
+/** The selectors of a pseudo-class argument such as `:is(…)`. */
+function selectorArguments(node: CssNode): CssNode[][] | undefined {
+  if (node.type !== "PseudoClassSelector") return;
+  const argument = node.children?.first;
+  return argument?.type === "SelectorList" ? selectorsOf(argument) : undefined;
+}
+
+/** Whether a selector holds `&`, or `:scope` when `scope`, also in a pseudo-class argument. */
+function namesRoot(selectors: readonly CssNode[][], scope: boolean): boolean {
+  return selectors.some((nodes) =>
+    nodes.some((node) => {
+      if (node.type === "NestingSelector") return true;
+      if (node.type !== "PseudoClassSelector") return false;
+      if (node.children === null) return scope && ident.decode(node.name).toLowerCase() === "scope";
+      const inner = selectorArguments(node);
+      return inner !== undefined && namesRoot(inner, scope);
+    }),
+  );
+}
+
+/**
+ * Whether `&` in a selector nested in a pseudo-element rule takes that element:
+ * it is written only in the last compound, which has no pseudo-element of its
+ * own, and neither joined to a name (`&div`, Sass `&-x`) nor in a pseudo-class
+ * argument.
+ */
+function takesElement(nodes: readonly CssNode[]): boolean {
+  const compound = lastCompoundStart(nodes);
+  let nesting = false;
+  for (const [index, node] of nodes.entries()) {
+    if (node.type === "Combinator" && index === 0) return false;
+    if (node.type === "NestingSelector") {
+      const next = nodes[index + 1]?.type;
+      if (index < compound || next === "TypeSelector" || next === "Percentage") return false;
+      nesting = true;
+      continue;
+    }
+    const inner = selectorArguments(node);
+    if (inner && namesRoot(inner, false)) return false;
+    if (index >= compound && isPseudoElement(node)) return false;
+  }
+  return nesting;
+}
+
+/**
+ * The selectors of a rule nested in a pseudo-element rule, split by whether `&`
+ * takes the element; `undefined` when none takes it.
+ */
+export function splitNestedSelectors(nested: string): { taking: CssNode[][]; others: CssNode[][] } | undefined {
+  const selectors = selectorsOf(parseSelectorList(nested));
+  const taking = selectors.filter(takesElement);
+  return taking.length ? { taking, others: selectors.filter((nodes) => !takesElement(nodes)) } : undefined;
+}
+
+/**
+ * The selectors of `parent` that end with a pseudo-element, each before it,
+ * grouped by the element and its pseudo-classes; and those without one.
+ */
+export function pseudoElementHosts(parent: string): { groups: { bases: CssNode[][]; element: string }[]; plain: CssNode[][] } {
+  const groups: { bases: CssNode[][]; element: string }[] = [];
+  const plain: CssNode[][] = [];
+  for (const nodes of selectorsOf(parseSelectorList(parent))) {
+    const at = pseudoElementStart(nodes);
+    if (at === nodes.length) {
+      plain.push(nodes);
+      continue;
+    }
+    const element = generateNodes(nodes.slice(at));
+    const base = nodes.slice(0, at);
+    if (!base.length || base.at(-1)!.type === "Combinator") base.push({ type: "TypeSelector", name: "*" });
+    const group = groups.find((known) => known.element === element);
+    if (group) group.bases.push(base);
+    else groups.push({ bases: [base], element });
+  }
+  return { groups, plain };
+}
+
+/**
+ * `bases` of a rule nested in a style rule, or directly in a CSS `@scope` when
+ * `scope`, for `taking`: where `&` does not lead a selector of it, a base
+ * without `&` (in `@scope`, nor `:scope`) is written as `& base`, which reads
+ * the parent it is relative to.
+ */
+export function anchorToParent(bases: readonly CssNode[][], taking: readonly CssNode[][], scope: boolean): CssNode[][] {
+  if (taking.every((nodes) => nodes[0]?.type === "NestingSelector")) return [...bases];
+  return bases.map((base) => (namesRoot([base], scope) ? base : [{ type: "NestingSelector" }, { type: "Combinator", name: " " }, ...base]));
+}
+
+function replaceNesting(nodes: readonly CssNode[], replacement: readonly CssNode[]): CssNode[] {
+  return nodes.flatMap((node) => (node.type === "NestingSelector" ? [...replacement] : [node]));
+}
+
+/**
+ * `taking` with `&` standing for `bases`. A preprocessor joins `&` as text, one
+ * selector per base; in CSS `&` is `:is(bases)`, written as the base itself
+ * where that reads the same: one compound that `&` does not follow a name in.
+ */
+export function substituteNesting(taking: readonly CssNode[][], bases: readonly CssNode[][], textual: boolean): CssNode[][] {
+  if (textual) return bases.flatMap((base) => taking.map((nodes) => replaceNesting(nodes, base)));
+  const [base] = bases;
+  const nestingStartsCompounds = taking.every((nodes) => nodes.every((node, index) => node.type !== "NestingSelector" || index === 0 || nodes[index - 1].type === "Combinator"));
+  if (bases.length === 1 && !base.some((node) => node.type === "Combinator") && (base[0]?.type !== "TypeSelector" || nestingStartsCompounds)) return taking.map((nodes) => replaceNesting(nodes, base));
+  const selectors = bases.map((nodes): CssNode => ({ type: "Selector", children: new List<CssNode>().fromArray(nodes) }));
+  const list: CssNode = { type: "SelectorList", children: new List<CssNode>().fromArray(selectors) };
+  const is: CssNode = { type: "PseudoClassSelector", name: "is", children: new List<CssNode>().fromArray([list]) };
+  return taking.map((nodes) => replaceNesting(nodes, [is]));
+}
+
+/** Each selector followed by `element`. */
+export function withElement(selectors: readonly CssNode[][], element: string): string {
+  return selectors.map((nodes) => generateNodes(nodes) + element).join(",");
 }

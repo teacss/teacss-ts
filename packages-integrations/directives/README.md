@@ -41,6 +41,18 @@ the descriptors of `@property`, `@font-face`, `@font-palette-values`, and
 literal value. A role step there is the light value of the palette step it
 names, so it does not follow modes or runtime role switching.
 
+The directives also work in SCSS, Less and Stylus source written with braces,
+including a Vue `<style lang="scss">` block, and leave the rest of the source
+as written. A Sass `@mixin` body or `@include` content block, a Less detached
+ruleset, mixin, guard or `:extend()` rule hosts `@apply` as `&`. A `.sass` file
+that uses a directive fails the transform; write it as `.scss`. A keyframe block
+takes only tokens without a selector or condition.
+
+When a host selector ends with a pseudo-element, a condition goes before it, also
+for an `@apply` in a nested `@media`, `@supports`, `@container`, `@layer`,
+`@starting-style`, `@screen` or `&` rule: `.a::before { @media (x) { @apply
+p:4@hover; } }` writes `@media (x) { .a:hover::before { … } }` after the rule.
+
 Integration authors can reuse adapter-neutral semantics from the Core subpath:
 
 ```ts

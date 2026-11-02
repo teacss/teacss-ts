@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import type { StringifiedUtil } from "@teacss/core";
 import type { Rule, SelectorList } from "css-tree";
 import { parse } from "css-tree";
-import { prepareApplyUtilities, type ResolvedApplyToken, renderStandaloneApplyUtility } from "./apply-core";
+import { parseApplyHost, prepareApplyUtilities, type ResolvedApplyToken, renderStandaloneApplyUtility } from "./apply-core";
 
 test("prepareApplyUtilities keeps parent order, utility order, and first-seen groups", () => {
   const utilities = [
@@ -179,4 +179,20 @@ test("renderStandaloneApplyUtility keeps the host's pseudo-element after the con
   expect(rendered(".a::part(x):hover", ".\\- > li")).toEqual(".a>li::part(x):hover{color:red;}");
   expect(rendered(".a::before", ".\\-::marker")).toEqual(".a::before::marker{color:red;}");
   expect(rendered(".a\\:\\:before", ".\\-:hover")).toEqual(".a\\:\\:before:hover{color:red;}");
+});
+
+test("renderStandaloneApplyUtility leaves out a host pseudo-element that cannot precede the template's", () => {
+  const rendered = (host: string, selector: string) => renderStandaloneApplyUtility(parseApplyHost(host), { kind: "standalone", selector, body: "color:red;", parent: undefined, noMerge: false });
+
+  expect(rendered(".a::before, .b", ".\\-::after")).toBe(".b::after{color:red;}");
+  expect(rendered(".a::before", ".\\-::after")).toBe("");
+  expect(rendered(".a::part(x), .b", ".\\-::before")).toBe(".a::part(x)::before,.b::before{color:red;}");
+  expect(rendered(".a::before", ".\\-::marker")).toBe(".a::before::marker{color:red;}");
+});
+
+test("parseApplyHost reads interpolation as part of a name", () => {
+  expect(parseApplyHost('.a-#{f("}x")}::before, .b').selector).toBe('.a-#{f("}x")}::before,.b');
+  expect(parseApplyHost(".a-@{n}, @{m}").selector).toBe(".a-@{n},@{m}");
+  expect(parseApplyHost(".a, /* legacy */\n.b").selector).toBe(".a,.b");
+  expect(parseApplyHost(" a ( ").selector).toBe("a (");
 });
