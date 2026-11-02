@@ -87,6 +87,15 @@ it("passes only the user's visitor to the final minify, whose input is already g
   }
 });
 
+it("keeps the generated stylesheet when esbuild minifies, which drops legal comments", async () => {
+  const root = fixture('@presets "standard"; @teacss;');
+  await vite.build({ root, configFile: false, logLevel: "silent", build: { cssMinify: "esbuild" }, plugins: pluginTeacss(join(root, "index.css")) });
+  const assets = join(root, "dist/assets");
+  const css = readFileSync(join(assets, readdirSync(assets).find((file) => file.endsWith(".css"))!), "utf8");
+  expect(css).toContain(".p\\:4{");
+  expect(css).not.toContain("@teacss-placeholder");
+});
+
 describe("build.cssMinify set by the plugin", () => {
   const resolved = (config: vite.InlineConfig = {}, plugins: vite.PluginOption[] = []) => vite.resolveConfig({ configFile: false, logLevel: "silent", ...config, plugins: [pluginTeacss(), ...plugins] }, "build");
 

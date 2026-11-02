@@ -24,6 +24,12 @@ const ENTRY_IDS = new Set(["virtual:teacss.css", "teacss.css"]);
 /** A build-time marker the finalized generated CSS replaces in `generateBundle`. */
 const BUILD_PLACEHOLDER = `/*! ${CSS_PLACEHOLDER} */`;
 
+/**
+ * The marker for a build whose `cssMinify` is esbuild: Vite minifies with `legalComments: "none"`,
+ * which drops the comment, while an unknown at-rule passes esbuild untouched.
+ */
+const MINIFIED_PLACEHOLDER = `${CSS_PLACEHOLDER};`;
+
 /** Collapse the initial module crawl and bursty source transforms into one CSS update. */
 const ENTRY_INVALIDATION_DEBOUNCE_MS = 20;
 
@@ -802,7 +808,7 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
       // `generateBundle` rewrites once every module has been scanned.
       if (isDev) return await generateDevCss();
       buildEntryLoaded = true;
-      return BUILD_PLACEHOLDER;
+      return (this.environment?.config?.build?.cssMinify ?? resolvedViteConfig?.build?.cssMinify) === "esbuild" ? MINIFIED_PLACEHOLDER : BUILD_PLACEHOLDER;
     },
 
     async transform(code, id) {
@@ -854,12 +860,13 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
       for (const [bundleName, file] of Object.entries(bundle)) {
         if (file.type !== "asset" || !file.fileName.endsWith(".css")) continue;
         const source = typeof file.source === "string" ? file.source : new TextDecoder().decode(file.source);
-        if (!source.includes(BUILD_PLACEHOLDER) && !source.includes(";teacss=v1-")) continue;
-        if (source.includes(BUILD_PLACEHOLDER)) css ??= finalizedBuildCss ?? (await finalizeBuildCss(this.environment?.config?.build?.cssMinify));
+        const hasPlaceholder = source.includes(CSS_PLACEHOLDER);
+        if (!hasPlaceholder && !source.includes(";teacss=v1-")) continue;
+        if (hasPlaceholder) css ??= finalizedBuildCss ?? (await finalizeBuildCss(this.environment?.config?.build?.cssMinify));
         const fontFiles = new Set<string>();
         const renderFonts = async (cssFileName: string) =>
           (
-            await rewriteBundledAssets(source.replaceAll(BUILD_PLACEHOLDER, css ?? ""), (asset) => {
+            await rewriteBundledAssets(source.replaceAll(BUILD_PLACEHOLDER, css ?? "").replaceAll(MINIFIED_PLACEHOLDER, css ?? ""), (asset) => {
               let reference = fontReferences.get(asset.digest);
               if (!reference) {
                 reference = this.emitFile({ type: "asset", name: bundledAssetName(asset), source: asset.bytes });
