@@ -1,4 +1,5 @@
 export * from "./condition";
+export { isSupportedTopLevelPseudoElementChain } from "./condition-pseudo-elements";
 export * from "./condition-variant";
 export * from "./config";
 export * from "./constants";
