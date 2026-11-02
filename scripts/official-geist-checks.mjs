@@ -280,7 +280,14 @@ export async function checkGeist(page, fixture, result, check) {
         const nodes = [...document.querySelectorAll('[id^="sheet-"]')];
         const readSheet = (node) => {
           const s = getComputedStyle(node);
-          return { id: node.id, corners: [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomLeftRadius, s.borderBottomRightRadius], translate: s.translate, margins: { "block-start": s.marginBlockStart, "block-end": s.marginBlockEnd, "inline-start": s.marginInlineStart, "inline-end": s.marginInlineEnd }, opacity: s.opacity, duration: s.transitionDuration };
+          return {
+            id: node.id,
+            corners: [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomLeftRadius, s.borderBottomRightRadius],
+            translate: s.translate,
+            margins: { "block-start": s.marginBlockStart, "block-end": s.marginBlockEnd, "inline-start": s.marginInlineStart, "inline-end": s.marginInlineEnd },
+            opacity: s.opacity,
+            duration: s.transitionDuration,
+          };
         };
         for (const node of nodes) {
           node.dir = direction;
