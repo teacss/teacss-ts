@@ -96,5 +96,72 @@ describe("only pseudo-classes after a pseudo-element", () => {
   assertRule(["p:4@::before.x", "p:4@::before", "p:4@hover", "p:4@>a::before[x]"], String.raw`.p\:4\@\:\:before::before,.p\:4\@hover:hover{padding:calc(var(--spacing) * 4);}`);
   assertMatched("p:4@::before.x p:4@>a::before[x]", []);
   assertRule(["d:none@.a::before.x", "d:none@::part(x).y", "d:none@::before#y"], "");
-  assertRule([String.raw`d:none@::be\66ore:hover`, "d:none@::part(x):hover", "d:none@>a::after/**/:focus/**/"], String.raw`.d\:none\@\:\:be\\66ore\:hover::be\66ore:hover,.d\:none\@\:\:part\(x\)\:hover::part(x):hover,.d\:none\@\>a\:\:after\/\*\*\/\:focus\/\*\*\/ > a::after/**/:focus/**/{display:none;}`);
+  // Chromium drops a pseudo-class after a pseudo-element, except one after `::part()` that
+  // reads the element's own state, so such a selector keeps a rule of its own.
+  assertRule(
+    [String.raw`d:none@::be\66ore:hover`, "d:none@::part(x):hover", "d:none@>a::after/**/:focus/**/"],
+    String.raw`.d\:none\@\:\:be\\66ore\:hover::be\66ore:hover{display:none;}.d\:none\@\:\:part\(x\)\:hover::part(x):hover{display:none;}.d\:none\@\>a\:\:after\/\*\*\/\:focus\/\*\*\/ > a::after/**/:focus/**/{display:none;}`,
+  );
+  assertRule(["p:4@::before:hover", "p:4@hover", "p:4@::part(x):hover", "p:4@focus"], String.raw`.p\:4\@\:\:before\:hover::before:hover{padding:calc(var(--spacing) * 4);}.p\:4\@\:\:part\(x\)\:hover::part(x):hover,.p\:4\@focus:focus,.p\:4\@hover:hover{padding:calc(var(--spacing) * 4);}`);
+  assertRule(
+    ["p:4", "p:4@::part(x):first-child", "p:4@::part(x):empty", "p:4@::part(x):focus-visible"],
+    String.raw`.p\:4,.p\:4\@\:\:part\(x\)\:focus-visible::part(x):focus-visible{padding:calc(var(--spacing) * 4);}.p\:4\@\:\:part\(x\)\:empty::part(x):empty{padding:calc(var(--spacing) * 4);}.p\:4\@\:\:part\(x\)\:first-child::part(x):first-child{padding:calc(var(--spacing) * 4);}`,
+  );
+  assertRule(["p:4", "p:4@::slotted(p):hover", "p:4@::slotted(p:hover)", "p:4@hover"], String.raw`.p\:4,.p\:4\@\:\:slotted\(p\:hover\)::slotted(p:hover),.p\:4\@hover:hover{padding:calc(var(--spacing) * 4);}.p\:4\@\:\:slotted\(p\)\:hover::slotted(p):hover{padding:calc(var(--spacing) * 4);}`);
+  assertRule(
+    ["p:4", "p:4@[&::part(x):only-child]", "p:4@[&::part(x):not(:empty)]", "p:4@hover"],
+    String.raw`.p\:4,.p\:4\@hover:hover{padding:calc(var(--spacing) * 4);}.p\:4\@\[\&\:\:part\(x\)\:not\(\:empty\)\]::part(x):not(:empty){padding:calc(var(--spacing) * 4);}.p\:4\@\[\&\:\:part\(x\)\:only-child\]::part(x):only-child{padding:calc(var(--spacing) * 4);}`,
+  );
+});
+
+describe("targets and subjects follow selector syntax", () => {
+  // A target the browser rejects stays unmatched instead of dropping the merged rule.
+  assertRule(["p:4", "p:4@hover", "p:4@>li[data-index=1]"], String.raw`.p\:4,.p\:4\@hover:hover{padding:calc(var(--spacing) * 4);}`);
+  assertRule('d:none@>li[data-index="1"]', String.raw`.d\:none\@\>li\[data-index\=\"1\"\] > li[data-index="1"]{display:none;}`);
+  assertRule("d:none@_[aria-level='2']", String.raw`.d\:none\@_\[aria-level\=\'2\'\] [aria-level='2']{display:none;}`);
+  assertRule('d:none@+span[data-x="-1"]', String.raw`.d\:none\@\+span\[data-x\=\"-1\"\] + span[data-x="-1"]{display:none;}`);
+  assertRule('d:none@~a[href="#x"]', String.raw`.d\:none\@\~a\[href\=\"\#x\"\] ~ a[href="#x"]{display:none;}`);
+  assertRule('d:none@>li[data-x="a"i]', String.raw`.d\:none\@\>li\[data-x\=\"a\"i\] > li[data-x="a"i]{display:none;}`);
+  assertRule("d:none@>li:nth-child(2n+1)", String.raw`.d\:none\@\>li\:nth-child\(2n\+1\) > li:nth-child(2n+1){display:none;}`);
+  assertRule("d:none@.a:not(.b)", String.raw`.d\:none\@\.a\:not\(\.b\).a:not(.b){display:none;}`);
+  for (const token of [
+    "d:none@>li[data-index=1]",
+    "d:none@_[aria-level=2]",
+    "d:none@+span[data-x=-1]",
+    "d:none@~a[href=#x]",
+    "d:none@>li[2]",
+    "d:none@.a[2]",
+    "d:none@#x[2]",
+    "d:none@>li:nth-child(foo)",
+    "d:none@>li:not(>a)",
+    "d:none@>li:has(:has(a))",
+    "d:none@>li:hover(x)",
+    "d:none@::part(x):lang()",
+    "d:none@::before(x)",
+    "d:none@[&:hover(x)]",
+  ]) {
+    assertMatched(token, []);
+  }
+});
+
+describe("Selectors 4 forms Chromium does not parse", () => {
+  assertRule(
+    ["p:4", "p:4@>li:lang(en,fr)", 'p:4@>li:lang("en")', 'p:4@>li[data-x="a"s]', "p:4@hover", "p:4@>li:lang(en)", 'p:4@>li[data-x="a"i]'],
+    String.raw`.p\:4,.p\:4\@\>li\:lang\(en\) > li:lang(en),.p\:4\@\>li\[data-x\=\"a\"i\] > li[data-x="a"i],.p\:4\@hover:hover{padding:calc(var(--spacing) * 4);}.p\:4\@\>li\:lang\(\"en\"\) > li:lang("en"){padding:calc(var(--spacing) * 4);}.p\:4\@\>li\:lang\(en\,fr\) > li:lang(en,fr){padding:calc(var(--spacing) * 4);}.p\:4\@\>li\[data-x\=\"a\"s\] > li[data-x="a"s]{padding:calc(var(--spacing) * 4);}`,
+  );
+});
+
+describe("view-transition arguments, cue lists and namespace prefixes", () => {
+  // View-transition pseudo-elements take a name or `*` and classes, `::cue()` a list; the engine
+  // writes no `@namespace`, so only `*|` and `|` prefixes match.
+  const matched = ["d:none@::cue(b,i)", "d:none@::view-transition-group(*.card)", "d:none@::view-transition-group-children(.a)", "d:none@::view-transition-new(.a)", "d:none@::view-transition-old(root.a.b)", "d:none@[&[|x]]", "d:none@[*|a&]"];
+  for (const token of matched) assertMatched(token, [token]);
+  for (const token of ["d:none@::view-transition-new(.)", "d:none@::view-transition-new(.default)", "d:none@[svg|a&]", "d:none@[&[ns|x]]"]) assertMatched(token, []);
+  // A comment between the name and class parts adds no token, so the compound stays whole.
+  for (const token of ["p:4@::view-transition-new(*/**/.a)", "p:4@::view-transition-new(.a/**/.b)", "p:4@::view-transition-old(root/**/.a)"]) assertMatched(token, [token]);
+  assertMatched("p:4@::view-transition-new(.a /**/.b)", []);
+  // Targets take the same `*|` and `|` prefixes as `@[…]` and `has-[…]`.
+  assertRule("d:none@>*|li", String.raw`.d\:none\@\>\*\|li > *|li{display:none;}`);
+  for (const token of ["d:none@+|*", "d:none@>*|li", "d:none@>|li", "d:none@_*|li", "d:none@group-has-[*|a]", "d:none@peer-has-[>|a]", "d:none@~*|li.a:hover"]) assertMatched(token, [token]);
+  for (const token of ["d:none@>svg|a", "d:none@>*|", "d:none@>||li", "d:none@>*|.a", "d:none@group-has-[svg|a]"]) assertMatched(token, []);
 });

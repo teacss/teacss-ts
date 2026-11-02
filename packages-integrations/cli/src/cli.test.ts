@@ -132,7 +132,7 @@ it("rejects --stdout together with --out-file", () => {
 it("fails the build under --unmatched error with suggestions and without rewriting sources", () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
   dirs.push(dir);
-  const source = '<div class=":css: p:4"></div><span class="text-decoration-line:underline"></span>\n';
+  const source = '<div class=":css: p:4"></div><span class="d:flx"></span>\n';
   writeFileSync(join(dir, "index.html"), source);
 
   const res = spawnSync("node", [bin, "index.html", "--out-file", "tea.css", "--no-preflights", "--rewrite", "--unmatched", "error", "--preset", "standard"], {
@@ -143,8 +143,7 @@ it("fails the build under --unmatched error with suggestions and without rewriti
 
   expect(res.status).toEqual(1);
   expect(res.stderr).toContain("matched no rule");
-  expect(res.stderr).toContain("text-decoration-line:underline");
-  expect(res.stderr).toContain("decoration-line:underline");
+  expect(res.stderr).toContain('"d:flx" (did you mean "d:flex"');
   expect(readFileSync(join(dir, "index.html"), "utf8")).toEqual(source);
   expect(existsSync(join(dir, "tea.css"))).toEqual(false);
 });
@@ -182,7 +181,8 @@ it("stays silent about unmatched tokens by default (diagnostics are opt-in)", ()
 it("warns with suggestions under --unmatched warn", () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
   dirs.push(dir);
-  writeFileSync(join(dir, "index.html"), '<div class="p:4 text-decoration-line:underline"></div>\n');
+  // Inline `style` attributes are scanned too, so a CSS property name a prefix sets is not reported.
+  writeFileSync(join(dir, "index.html"), '<div class="p:4 d:flx" style="width:10px; display:flex"></div>\n');
 
   const res = spawnSync("node", [bin, "index.html", "--stdout", "--no-preflights", "--unmatched", "warn", "--preset", "standard"], {
     cwd: dir,
@@ -191,8 +191,9 @@ it("warns with suggestions under --unmatched warn", () => {
   });
 
   expect(res.status).toEqual(0);
-  expect(res.stderr).toContain("text-decoration-line:underline");
-  expect(res.stderr).toContain("decoration-line:underline");
+  expect(res.stderr).toContain('"d:flx" (did you mean "d:flex"');
+  expect(res.stderr).not.toContain("width:10px");
+  expect(res.stderr).not.toContain("display:flex");
 });
 
 it("scans a scoped fragment @shortcut token and composes its inner condition", () => {

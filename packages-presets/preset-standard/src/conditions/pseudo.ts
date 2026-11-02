@@ -11,10 +11,9 @@
  * ignores `cond.negate`.
  */
 
-import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
+import { type ConditionResolver, isValidNthArgument, isWithinSelectorNestingBudget, type ParsedCondition, type ResolvedCondition } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
 import { decodeConditionBracket } from "./bracket-value";
-import { isValidNthArgument, isWithinSelectorNestingBudget } from "./selector-syntax";
 import { PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "./vocabulary";
 
 export { PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "./vocabulary";

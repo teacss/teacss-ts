@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { createGenerator } from "@teacss/core";
+import { createGenerator, diagnoseUnmatchedToken } from "@teacss/core";
 import { presetStandard } from "../src/index";
 import { themeRegion } from "./theme-css";
 
@@ -210,17 +210,41 @@ describe("unmatched diagnostics against the real vocabulary", () => {
 
   test("suggestions compile with the written importance and conditions", async () => {
     const gen = await createGenerator({ presets: [presetStandard()], unmatched: "warn", warn: false });
-    const result = await gen.generate(["d:flx@hover", "ali:centr!@md", "display:flex", "border-radius:4", "position:absolute"], { preflights: false });
+    // A whole-source scan also reads inline `style` attributes, so a CSS property name a prefix sets stays unreported.
+    const result = await gen.generate(["d:flx@hover", "ali:centr!@md", "overscroll:zzz", "display:flex", "border-radius:4", "position:absolute", "width:10"], { preflights: false });
 
     expect(result.diagnostics.unmatched).toEqual([
       { token: "d:flx@hover", suggestions: ["d:flex@hover", "d:flow@hover"] },
       { token: "ali:centr!@md", suggestions: ["ali:center!@md"] },
-      { token: "display:flex", suggestions: [] },
-      { token: "border-radius:4", suggestions: [] },
-      { token: "position:absolute", suggestions: [] },
+      { token: "overscroll:zzz", suggestions: [] },
     ]);
     for (const { suggestions } of result.diagnostics.unmatched) {
       for (const suggestion of suggestions) expect([...(await gen.generate([suggestion], { preflights: false })).matched]).toEqual([suggestion]);
+    }
+  });
+
+  test("a CSS property name in a class value suggests the prefix that sets it", async () => {
+    const gen = await createGenerator({ presets: [presetStandard()] });
+    const propertyPrefixes = await gen.propertyPrefixes();
+    const cases: [string, string[]][] = [
+      ["display:flex", ["d:flex"]],
+      ["display:block@md", ["d:block@md"]],
+      ["padding:4px", ["p:4px"]],
+      ["border-radius:4", ["rd:4"]],
+      ["position:absolute", ["pos:absolute"]],
+      ["height:10", ["h:10"]],
+      ["width:10", ["w:10"]],
+      ["margin-top:4", ["m-t:4"]],
+      ["padding-left:4", ["p-l:4"]],
+      ["grid-template-rows:3", ["grid-rows:3"]],
+      ["color:red-500", ["text-color:red-500"]],
+    ];
+    for (const [token, suggestions] of cases) {
+      const compiled = new Set<string>();
+      for (const suggestion of diagnoseUnmatchedToken(token, gen.config, { confirmedIntent: true, propertyPrefixes }) ?? []) {
+        if ((await gen.generate([suggestion], { preflights: false })).matched.size) compiled.add(suggestion);
+      }
+      expect([...compiled].slice(0, 3)).toEqual(suggestions);
     }
   });
 });

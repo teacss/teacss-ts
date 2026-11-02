@@ -1,5 +1,7 @@
 import { describe, expect, test } from "bun:test";
+import { createGenerator } from "@teacss/core";
 import { assertRule, testerPromise } from "../../tests/testers";
+import { presetStandard } from "../index";
 
 /**
  * Integration: the `@` condition axis wired into the live generator.
@@ -29,7 +31,33 @@ describe("@ condition axis — live generator integration", () => {
   assertRule("d:block@group-data-[mode=single]", '[data-css-group][data-mode="single"] .d\\:block\\@group-data-\\[mode\\=single\\]{display:block;}');
 
   // Writing-direction condition.
-  assertRule("text-color:red-500@rtl", '[dir="rtl"] .text-color\\:red-500\\@rtl{color:var(--color-red-500);}');
+  assertRule("text-color:red-500@rtl", '.text-color\\:red-500\\@rtl:is([dir="rtl"],[dir="rtl"] *){color:var(--color-red-500);}');
+
+  // Direction guards the styled element, so it holds wherever `dir` sits relative to a
+  // relational context and in either authored order.
+  assertRule(["p:4@group-hover@rtl", "p:4@rtl@group-hover"], '[data-css-group]:hover .p\\:4\\@group-hover\\@rtl:is([dir="rtl"],[dir="rtl"] *),[data-css-group]:hover .p\\:4\\@rtl\\@group-hover:is([dir="rtl"],[dir="rtl"] *){padding:calc(var(--spacing) * 4);}');
+  // Both guards sit on the styled element, so `@rtl@dark` and `@dark@rtl` hold on the same element.
+  assertRule("p:4@rtl@dark", '.p\\:4\\@rtl\\@dark:is([dir="rtl"],[dir="rtl"] *):is(:root:where(html[data-css-appearance="dark"]),:where(html[data-css-appearance="dark"]) *){padding:calc(var(--spacing) * 4);}');
+  assertRule("p:4@dark@rtl", '.p\\:4\\@dark\\@rtl:is(:root:where(html[data-css-appearance="dark"]),:where(html[data-css-appearance="dark"]) *):is([dir="rtl"],[dir="rtl"] *){padding:calc(var(--spacing) * 4);}');
+  assertRule(["p:4@peer-checked@ltr", "p:4@in-focus@rtl@>li"], ':where(:focus) .p\\:4\\@in-focus\\@rtl\\@\\>li:is([dir="rtl"],[dir="rtl"] *) > li,[data-css-peer]:checked ~ .p\\:4\\@peer-checked\\@ltr:is([dir="ltr"],[dir="ltr"] *){padding:calc(var(--spacing) * 4);}');
+
+  // A member with too many pseudo-elements is unmatched while the shortcut's other members apply.
+  test("a shortcut member with two pseudo-elements does not block the others", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard()],
+      shortcuts: [
+        ["a", "p:1 d:none@::before@::after"],
+        ["b", "p:1 tab@::before"],
+        ["tab", "d:none@::after"],
+      ],
+    });
+    for (const candidate of ["a", "b"]) {
+      const { css } = await generator.generate(new Set([candidate]), { minify: true, preflights: false });
+      expect(css).toContain(`.${candidate}{padding:calc(var(--spacing) * 1);}`);
+      expect(css).not.toContain("display:none");
+    }
+    await expect(generator.generate(new Set(["d:none@::before@::after"]), { preflights: false })).rejects.toThrow(/at most one pseudo-element/);
+  });
 
   // Target combinator condition.
   assertRule("text-color:red-500@>li", ".text-color\\:red-500\\@\\>li > li{color:var(--color-red-500);}");

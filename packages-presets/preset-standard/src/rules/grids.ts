@@ -20,11 +20,10 @@ function gridTemplateValue(v: string): string | number | undefined {
 }
 
 function gridLineValue(value: string): string | number | undefined {
-  // CSS <integer>: optional sign then digits only — no exponent spellings.
-  if (/^[+-]?\d+$/.test(value)) {
-    const number = h.number(value);
-    return typeof number === "number" && number !== 0 ? number : undefined;
-  }
+  // CSS <integer>: optional sign then digits only. The digits stay text: a number
+  // past 2^53 loses them, and past 1e21 prints an exponent CSS has no form for.
+  const integer = /^([+-]?)0*(\d+)$/.exec(value);
+  if (integer) return integer[2] === "0" ? undefined : `${integer[1] === "-" ? "-" : ""}${integer[2]}`;
   return h.bracket.cssvar.global.auto(value);
 }
 

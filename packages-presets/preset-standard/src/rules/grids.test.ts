@@ -95,6 +95,9 @@ describe("grid-row (grid-row)", () => {
   assertRule("grid-row-start:inherit", ".grid-row-start\\:inherit{grid-row-start:inherit;}");
   assertRule("grid-row-end:3", ".grid-row-end\\:3{grid-row-end:3;}");
   assertRule("grid-row-end:-1", ".grid-row-end\\:-1{grid-row-end:-1;}");
+  // `<integer>` has no exponent form, so a line past 1e21 keeps its digits.
+  assertRule(["grid-row-start:999999999999999999999", "grid-row-end:-9007199254740993"], ".grid-row-end\\:-9007199254740993{grid-row-end:-9007199254740993;}.grid-row-start\\:999999999999999999999{grid-row-start:999999999999999999999;}");
+  assertRule(["grid-row-start:+007", "grid-row-end:-00", "grid-row-end:-05"], ".grid-row-end\\:-05{grid-row-end:-5;}.grid-row-start\\:\\+007{grid-row-start:7;}");
   assertRule("grid-row-end:0", "");
   assertRule("grid-row-end:1.5", "");
   assertRule("grid-row-end:auto", ".grid-row-end\\:auto{grid-row-end:auto;}");

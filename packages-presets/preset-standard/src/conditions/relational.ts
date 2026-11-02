@@ -7,20 +7,19 @@
  * Pseudo-state names reuse the shared pseudo-class vocabulary.
  */
 
-import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
+import { type ConditionResolver, isValidCssSelector, isWithinSelectorNestingBudget, type ParsedCondition, type ResolvedCondition } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
 import { findFirstTopLevelDelimiter, splitTopLevelCommas } from "@teacss/rule-helpers/css-syntax";
 import { cssContextString, isContextName } from "../context";
 import { resolveAttrSuffix } from "./attribute";
 import { decodeConditionBracket } from "./bracket-value";
 import { PSEUDO_CLASSES } from "./pseudo";
-import { isValidSelector, isWithinSelectorNestingBudget } from "./selector-syntax";
 
 /**
  * Validate a `:has()` body as a relative selector list: each comma-separated
  * item may lead with a combinator, and the rest must be a valid selector
  * without relative combinators or pseudo-elements — the same constraints
- * `isValidSelector` applies to a `:not(…)` body.
+ * `isValidCssSelector` applies to a `:not(…)` body.
  */
 function isValidHasBody(body: string): boolean {
   const items = splitTopLevelCommas(body);
@@ -29,7 +28,7 @@ function isValidHasBody(body: string): boolean {
     items.every((item) => {
       const stripped = item.trimStart();
       const rest = ">+~".includes(stripped[0] ?? "") ? stripped.slice(1) : stripped;
-      return isValidSelector(`:not(${rest})`);
+      return isValidCssSelector(`:not(${rest})`);
     })
   );
 }

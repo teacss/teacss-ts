@@ -1,6 +1,13 @@
 import { defineArrayAppend as appendOwn } from "./array-internal";
 import { consumeBalanced, consumeIdentifier, decodeIdentifier, isValidPseudoClassSequence, skipComments } from "./utils/selector-target";
 
+/** A token's conditions name a pseudo-element chain no selector can end with. */
+export class TooManyPseudoElementsError extends Error {
+  constructor(found: number) {
+    super(`[Teacss] a token may use at most one pseudo-element, found ${found}`);
+  }
+}
+
 const LEGACY_PSEUDO_ELEMENTS = new Set(["before", "after", "first-line", "first-letter"]);
 
 function isLegacyPseudoElement(value: string, index: number): boolean {

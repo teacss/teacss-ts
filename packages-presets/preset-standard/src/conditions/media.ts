@@ -1,8 +1,8 @@
 /**
  * Media-feature and direction conditions for the `@` condition axis.
  *
- * Media features wrap the rule in an at-rule (`parent`); direction is an ancestor
- * attribute selector (`prefix`):
+ * Media features wrap the rule in an at-rule (`parent`); direction is a guard on
+ * the styled element (`combinator`):
  *   dark / light       -> root data-css-appearance selectors [OS preference: @os-dark / @os-light]
  *   motion-reduce      -> @media (prefers-reduced-motion: reduce)
  *   contrast-more      -> @media (prefers-contrast: more)
@@ -10,7 +10,7 @@
  *   portrait           -> @media (orientation: portrait)
  *   print              -> @media print
  *   starting           -> @starting-style
- *   rtl / ltr          -> [dir="rtl"] … / [dir="ltr"] …
+ *   rtl / ltr          -> :is([dir="rtl"],[dir="rtl"] *) / :is([dir="ltr"],[dir="ltr"] *)
  */
 
 import { type ConditionResolver, type ParsedCondition, type ResolvedCondition } from "@teacss/core";
@@ -51,7 +51,7 @@ export function createMediaConditionResolver(options: MediaConditionOptions = {}
     if (feature) return { parent: feature };
 
     const dir = getOwn(DIRECTIONS, value);
-    if (dir) return { prefix: dir };
+    if (dir) return { combinator: dir };
 
     return undefined;
   };
