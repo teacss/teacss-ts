@@ -1450,6 +1450,140 @@ interface ShortcutMergeOrder<Theme extends object> {
   shortcut: string;
 }
 
+interface SheetOrderState<Theme extends object> {
+  authoredOutputOrders: WeakMap<object, AuthoredOutputOrder>;
+  currentSelectors: WeakMap<object, string>;
+  shortcutMergeOrders: WeakMap<object, ShortcutMergeOrder<Theme>>;
+}
+
+function sortSheetUtilities<Theme extends object>(items: readonly StringifiedUtil<Theme>[], { authoredOutputOrders, currentSelectors, shortcutMergeOrders }: SheetOrderState<Theme>): StringifiedUtil<Theme>[] {
+  interface SortRecord {
+    authored: AuthoredOutputOrder | undefined;
+    body: string;
+    currentSelector: string | undefined;
+    item: StringifiedUtil<Theme>;
+    noMerge: boolean;
+    noScope: boolean;
+    ruleIndex: number;
+    selector: string | undefined;
+    shortcut: string | undefined;
+    sort: number;
+  }
+  interface SortBlock {
+    authoredGroup: object | undefined;
+    records: SortRecord[];
+    representative: SortRecord;
+  }
+
+  const compareRecords = (a: SortRecord, b: SortRecord) =>
+    a.ruleIndex - b.ruleIndex ||
+    a.sort - b.sort ||
+    comparePresentCodeUnits(a.currentSelector, b.currentSelector) ||
+    Number(b.noScope) - Number(a.noScope) ||
+    Number(b.noMerge) - Number(a.noMerge) ||
+    comparePresentCodeUnits(a.shortcut, b.shortcut) ||
+    comparePresentCodeUnits(a.selector, b.selector) ||
+    comparePresentCodeUnits(a.body, b.body) ||
+    0;
+  const sameAuthoredPriority = (a: SortRecord, b: SortRecord) => a.ruleIndex === b.ruleIndex && a.sort === b.sort;
+  const blocks: SortBlock[] = [];
+  const authoredBlocks = new Map<object, SortBlock[]>();
+
+  // Flatten shortcut declaration bundles before sorting. Components that stay
+  // adjacent are folded back together below, while any genuinely interleaved
+  // utility naturally keeps the bundle split. This uses the complete ordering
+  // relation (including selector metadata and ties) without an O(n²) barrier scan.
+  const sortableItems = items.flatMap((item) => shortcutMergeOrders.get(item)?.components ?? [item]);
+  for (const item of sortableItems) {
+    const record: SortRecord = {
+      authored: authoredOutputOrders.get(item),
+      body: item[2],
+      currentSelector: currentSelectors.get(item),
+      item,
+      noMerge: !!(item[6] ?? ruleMetaValue(item[4], "noMerge")),
+      noScope: !!ruleMetaValue(item[4], "noScope"),
+      ruleIndex: item[0],
+      selector: item[1],
+      shortcut: shortcutMergeOrders.get(item)?.shortcut,
+      sort: ruleMetaValue(item[4], "sort") || 0,
+    };
+    const group = record.authored?.group;
+    if (!group) {
+      appendOwn(blocks, { authoredGroup: undefined, records: [record], representative: record });
+      continue;
+    }
+
+    const candidates = authoredBlocks.get(group);
+    // Authored order is a tie-breaker, not a replacement for rule/sort
+    // priority. Multi-output rules remain stable within one priority only.
+    const block = candidates?.find((candidate) => sameAuthoredPriority(candidate.records[0], record));
+    if (block) {
+      appendOwn(block.records, record);
+      if (compareRecords(record, block.representative) < 0) block.representative = record;
+    } else {
+      const created = { authoredGroup: group, records: [record], representative: record };
+      appendOwn(blocks, created);
+      if (candidates) appendOwn(candidates, created);
+      else authoredBlocks.set(group, [created]);
+    }
+  }
+
+  for (const block of blocks) {
+    if (block.authoredGroup) block.records.sort((a, b) => a.authored!.index - b.authored!.index || compareRecords(a, b));
+  }
+  blocks.sort((a, b) => {
+    const representative = compareRecords(a.representative, b.representative);
+    if (representative) return representative;
+    const aCanonical = [...a.records].sort(compareRecords);
+    const bCanonical = [...b.records].sort(compareRecords);
+    const length = Math.min(aCanonical.length, bCanonical.length);
+    for (let index = 0; index < length; index++) {
+      const compared = compareRecords(aCanonical[index], bCanonical[index]);
+      if (compared) return compared;
+    }
+    if (aCanonical.length !== bCanonical.length) return aCanonical.length - bCanonical.length;
+    for (let index = 0; index < a.records.length; index++) {
+      const compared = compareRecords(a.records[index], b.records[index]);
+      if (compared) return compared;
+    }
+    return 0;
+  });
+  const sortedItems = blocks.flatMap((block) => block.records.map((record) => record.item));
+
+  const globalPositions = new Map<object, number>();
+  for (let index = 0; index < sortedItems.length; index++) {
+    const item = sortedItems[index];
+    globalPositions.set(item, index);
+  }
+
+  const restorableGroups = new Set<object>();
+  for (const item of sortedItems) {
+    const order = shortcutMergeOrders.get(item);
+    const components = order?.components;
+    if (!order?.flatten || !order.original || !components?.length || restorableGroups.has(order.group)) continue;
+    const firstGlobalPosition = globalPositions.get(components[0]);
+    if (firstGlobalPosition === undefined) continue;
+    // Selector overlap (and shorthand/longhand interaction) is undecidable
+    // here. Re-fold only a strictly contiguous, unchanged component run.
+    if (components.every((component, index) => sortedItems[firstGlobalPosition + index] === component)) restorableGroups.add(order.group);
+  }
+
+  const emittedGroups = new Set<object>();
+  const result: StringifiedUtil<Theme>[] = [];
+  for (const item of sortedItems) {
+    const order = shortcutMergeOrders.get(item);
+    if (!order || !restorableGroups.has(order.group)) {
+      appendOwn(result, item);
+      continue;
+    }
+    if (!emittedGroups.has(order.group)) {
+      emittedGroups.add(order.group);
+      appendOwn(result, order.original!);
+    }
+  }
+  return result;
+}
+
 function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrders, config, currentSelectors, layerSet, matched, minify, parentOrders, preflights, preflightsMap, scope, sheet, shortcutMergeOrders, unmatched }: GenerateResultOptions<Theme, Matched>): GenerateResult<Matched> {
   const nl = minify ? "" : "\n";
   const scopes = scope ? (scope.includes(",") ? splitTopLevelSelectors(scope) : [scope]) : undefined;
@@ -1484,133 +1618,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
     for (const layer of uniq([...orderedLayers, ...(allCssLayers ?? [])])) getLayerAlias(layer);
   }
 
-  const sortUtilities = (items: StringifiedUtil<Theme>[]): StringifiedUtil<Theme>[] => {
-    interface SortRecord {
-      authored: AuthoredOutputOrder | undefined;
-      body: string;
-      currentSelector: string | undefined;
-      item: StringifiedUtil<Theme>;
-      noMerge: boolean;
-      noScope: boolean;
-      ruleIndex: number;
-      selector: string | undefined;
-      shortcut: string | undefined;
-      sort: number;
-    }
-    interface SortBlock {
-      authoredGroup: object | undefined;
-      records: SortRecord[];
-      representative: SortRecord;
-    }
-
-    const compareRecords = (a: SortRecord, b: SortRecord) =>
-      a.ruleIndex - b.ruleIndex ||
-      a.sort - b.sort ||
-      comparePresentCodeUnits(a.currentSelector, b.currentSelector) ||
-      Number(b.noScope) - Number(a.noScope) ||
-      Number(b.noMerge) - Number(a.noMerge) ||
-      comparePresentCodeUnits(a.shortcut, b.shortcut) ||
-      comparePresentCodeUnits(a.selector, b.selector) ||
-      comparePresentCodeUnits(a.body, b.body) ||
-      0;
-    const sameAuthoredPriority = (a: SortRecord, b: SortRecord) => a.ruleIndex === b.ruleIndex && a.sort === b.sort;
-    const blocks: SortBlock[] = [];
-    const authoredBlocks = new Map<object, SortBlock[]>();
-
-    // Flatten shortcut declaration bundles before sorting. Components that stay
-    // adjacent are folded back together below, while any genuinely interleaved
-    // utility naturally keeps the bundle split. This uses the complete ordering
-    // relation (including selector metadata and ties) without an O(n²) barrier scan.
-    const sortableItems = items.flatMap((item) => shortcutMergeOrders.get(item)?.components ?? [item]);
-    for (const item of sortableItems) {
-      const record: SortRecord = {
-        authored: authoredOutputOrders.get(item),
-        body: item[2],
-        currentSelector: currentSelectors.get(item),
-        item,
-        noMerge: !!(item[6] ?? ruleMetaValue(item[4], "noMerge")),
-        noScope: !!ruleMetaValue(item[4], "noScope"),
-        ruleIndex: item[0],
-        selector: item[1],
-        shortcut: shortcutMergeOrders.get(item)?.shortcut,
-        sort: ruleMetaValue(item[4], "sort") || 0,
-      };
-      const group = record.authored?.group;
-      if (!group) {
-        appendOwn(blocks, { authoredGroup: undefined, records: [record], representative: record });
-        continue;
-      }
-
-      const candidates = authoredBlocks.get(group);
-      // Authored order is a tie-breaker, not a replacement for rule/sort
-      // priority. Multi-output rules remain stable within one priority only.
-      const block = candidates?.find((candidate) => sameAuthoredPriority(candidate.records[0], record));
-      if (block) {
-        appendOwn(block.records, record);
-        if (compareRecords(record, block.representative) < 0) block.representative = record;
-      } else {
-        const created = { authoredGroup: group, records: [record], representative: record };
-        appendOwn(blocks, created);
-        if (candidates) appendOwn(candidates, created);
-        else authoredBlocks.set(group, [created]);
-      }
-    }
-
-    for (const block of blocks) {
-      if (block.authoredGroup) block.records.sort((a, b) => a.authored!.index - b.authored!.index || compareRecords(a, b));
-    }
-    blocks.sort((a, b) => {
-      const representative = compareRecords(a.representative, b.representative);
-      if (representative) return representative;
-      const aCanonical = [...a.records].sort(compareRecords);
-      const bCanonical = [...b.records].sort(compareRecords);
-      const length = Math.min(aCanonical.length, bCanonical.length);
-      for (let index = 0; index < length; index++) {
-        const compared = compareRecords(aCanonical[index], bCanonical[index]);
-        if (compared) return compared;
-      }
-      if (aCanonical.length !== bCanonical.length) return aCanonical.length - bCanonical.length;
-      for (let index = 0; index < a.records.length; index++) {
-        const compared = compareRecords(a.records[index], b.records[index]);
-        if (compared) return compared;
-      }
-      return 0;
-    });
-    const sortedItems = blocks.flatMap((block) => block.records.map((record) => record.item));
-
-    const globalPositions = new Map<object, number>();
-    for (let index = 0; index < sortedItems.length; index++) {
-      const item = sortedItems[index];
-      globalPositions.set(item, index);
-    }
-
-    const restorableGroups = new Set<object>();
-    for (const item of sortedItems) {
-      const order = shortcutMergeOrders.get(item);
-      const components = order?.components;
-      if (!order?.flatten || !order.original || !components?.length || restorableGroups.has(order.group)) continue;
-      const firstGlobalPosition = globalPositions.get(components[0]);
-      if (firstGlobalPosition === undefined) continue;
-      // Selector overlap (and shorthand/longhand interaction) is undecidable
-      // here. Re-fold only a strictly contiguous, unchanged component run.
-      if (components.every((component, index) => sortedItems[firstGlobalPosition + index] === component)) restorableGroups.add(order.group);
-    }
-
-    const emittedGroups = new Set<object>();
-    const result: StringifiedUtil<Theme>[] = [];
-    for (const item of sortedItems) {
-      const order = shortcutMergeOrders.get(item);
-      if (!order || !restorableGroups.has(order.group)) {
-        appendOwn(result, item);
-        continue;
-      }
-      if (!emittedGroups.has(order.group)) {
-        emittedGroups.add(order.group);
-        appendOwn(result, order.original!);
-      }
-    }
-    return result;
-  };
+  const sortUtilities = (items: StringifiedUtil<Theme>[]) => sortSheetUtilities(items, { authoredOutputOrders, currentSelectors, shortcutMergeOrders });
 
   const getSheetByLayer = () => {
     if (sheetByLayer) return sheetByLayer;
@@ -2297,6 +2305,15 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
   private getContextConfig(context?: Readonly<RuleContext<Theme>>): ResolvedConfig<Theme> {
     return (context && this._contextConfigs.get(context as RuleContext<Theme>)) || this.config;
+  }
+
+  /**
+   * Utilities of one layer and parent in the order the stylesheet writes them: a
+   * flattened shortcut whose components the sort keeps together stays whole,
+   * otherwise its components take their own places.
+   */
+  sheetOrder(utilities: readonly StringifiedUtil<Theme>[]): StringifiedUtil<Theme>[] {
+    return sortSheetUtilities(utilities, { authoredOutputOrders: this._stringifiedOutputOrders, currentSelectors: this._stringifiedCurrentSelectors, shortcutMergeOrders: this._shortcutMergeOrders });
   }
 
   async parseToken(raw: string, alias?: string): Promise<StringifiedUtil<Theme>[] | undefined | null> {
@@ -3693,7 +3710,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
     const [raw, , parentVariants] = parent;
     const shortcutClass = toEscapedSelector(raw);
-    const shortcutName = `${toEscapedSelector(raw.slice(0, raw.length - parseClassToken(raw).conditions.reduce((length, condition) => length + condition.length + 1, 0)))}\0`;
+    // Under an `@apply` alias the sort key still names the shortcut, so `@apply btn btn--large` orders the members as the classes do.
+    const token = context.rawSelector;
+    const shortcutName = `${toEscapedSelector(token.slice(0, token.length - parseClassToken(token).conditions.reduce((length, condition) => length + condition.length + 1, 0)))}\0`;
     const hasRawOutput = parsed.some(isRawUtil);
     const shortcutOutputGroup = {};
     let shortcutOutputIndex = 0;

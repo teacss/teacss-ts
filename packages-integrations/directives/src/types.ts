@@ -1,4 +1,5 @@
 import type { MagicStringLike, SourceCodeTransformer, StringifiedUtil, TeacssGenerator } from "@teacss/core";
+import type { Enclosing } from "./apply";
 
 export interface TransformerDirectivesOptions {
   enforce?: SourceCodeTransformer["enforce"];
@@ -20,17 +21,32 @@ export interface TransformerDirectivesOptions {
   applyVariable?: false | string | string[];
 }
 
+/**
+ * Where a block stands, which decides where an applied utility's other rules go:
+ * after the rule at the top level; directly in a CSS `@scope` likewise, a
+ * selector being relative to the scoping root unless it names `&` or `:scope`;
+ * in a style rule, top-level-only at-rules such as `@property` are hoisted; a
+ * `@keyframes` block also has no place for a utility with a selector or condition.
+ */
+export type Nesting = "top-level" | "scope" | "style-rule" | "keyframes";
+
 export interface TransformerDirectivesContext {
   code: MagicStringLike;
-  /** The stylesheet as css-tree reads it, offset for offset with `code.original`. */
+  /** The stylesheet as the directives read it, offset for offset with `code.original`. */
   source: string;
   generator: TeacssGenerator;
   options: TransformerDirectivesOptions;
   applyVariable: string[];
-  offset?: number;
   filename?: string;
+  /** Sass, Less or Stylus source written with braces. */
+  preprocessor: boolean;
   /** Applied payloads owned by this stylesheet, keyed by source offset. */
-  applyUtilities?: Map<number, StringifiedUtil[]>;
-  /** At-rules an `@apply` inside a style rule writes, keyed by source offset, for the stylesheet's top level. */
-  hoisted?: Map<number, string[]>;
+  applyUtilities: Map<number, StringifiedUtil[]>;
+  /** At-rules an `@apply` inside a style rule writes, each once, for the end of the stylesheet. */
+  hoisted: string[];
+  nesting: Nesting;
+  /** The style rule whose standalone CSS an `@apply` in a nested at-rule or rule follows, with the at-rules between them. */
+  enclosing?: Enclosing;
+  /** Inside a descriptor block, which rejects `var()`. */
+  literalColors: boolean;
 }
