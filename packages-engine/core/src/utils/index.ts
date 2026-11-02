@@ -11,6 +11,6 @@ export * from "./object";
 export { isValidCssSelector, isValidNthArgument, isWithinSelectorNestingBudget } from "./selector-syntax";
 export { isValidTargetSelector } from "./selector-target";
 export * from "./source";
-export { diagnoseUnmatchedToken, isTokenShaped, type PropertyPrefixes, tokenConditionBase } from "./unmatched-diagnostics";
+export { diagnoseUnmatchedToken, isTokenShaped, tokenConditionBase } from "./unmatched-diagnostics";
 export * from "./variant-group";
 export * from "./warn";

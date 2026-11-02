@@ -2161,14 +2161,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   /**
-   * The prefixes that set a CSS property written under its own name, for
-   * `diagnoseUnmatchedToken` on tokens read from class values. A prefix whose
-   * `inherit` value compiles to one declaration sets that declaration's property.
+   * The prefixes that set a CSS property written under its own name. A prefix
+   * whose `inherit` value compiles to one declaration sets that declaration's property.
    */
-  propertyPrefixes(): Promise<PropertyPrefixes> {
-    return this.collectPropertyPrefixes(this.config, (token) => this.parseToken(token));
-  }
-
   private async collectPropertyPrefixes(config: ResolvedConfig<Theme>, compile: (token: string) => Promise<StringifiedUtil<Theme>[] | undefined | null>): Promise<PropertyPrefixes> {
     // Keyed on the static rule map, as the suggestion index it extends is.
     const cached = this._propertyPrefixes.get(config.rulesStaticMap);
@@ -2638,15 +2633,21 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     if (isStale()) return retry();
     let diagnosed: UnmatchedTokenDiagnostic[] = [];
     let publishWarnings: (() => void) | undefined;
+    // These tokens are the diagnostics' own guesses: a rule that throws on one rejects no input.
+    const probeToken = (token: string) =>
+      this.parseTokenForGeneration(token, checkInput).catch((error: unknown) => {
+        if (isStaleAfterError()) throw error;
+        return undefined;
+      });
     const resolveUnmatched = async () => {
       const resolved: UnmatchedTokenDiagnostic[] = [];
-      const propertyPrefixes = await this.collectPropertyPrefixes(config, (token) => this.parseTokenForGeneration(token, checkInput));
+      const propertyPrefixes = await this.collectPropertyPrefixes(config, probeToken);
       for (const token of unmatchedTokens) {
         const ranked = rankUnmatchedSuggestions(token, config, { propertyPrefixes });
         if (ranked === undefined) continue;
         const suggestions: string[] = [];
         for (const suggestion of ranked) {
-          const payload = await this.parseTokenForGeneration(suggestion, checkInput);
+          const payload = await probeToken(suggestion);
           if (payload == null || (payload.length === 0 && this._emptyStaticPayloads.has(payload))) continue;
           appendOwn(suggestions, suggestion);
           if (suggestions.length === MAX_SUGGESTIONS) break;

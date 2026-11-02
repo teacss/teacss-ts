@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { createGenerator, diagnoseUnmatchedToken } from "@teacss/core";
+import { createGenerator } from "@teacss/core";
 import { presetStandard } from "../src/index";
 import { themeRegion } from "./theme-css";
 
@@ -220,31 +220,6 @@ describe("unmatched diagnostics against the real vocabulary", () => {
     ]);
     for (const { suggestions } of result.diagnostics.unmatched) {
       for (const suggestion of suggestions) expect([...(await gen.generate([suggestion], { preflights: false })).matched]).toEqual([suggestion]);
-    }
-  });
-
-  test("a CSS property name in a class value suggests the prefix that sets it", async () => {
-    const gen = await createGenerator({ presets: [presetStandard()] });
-    const propertyPrefixes = await gen.propertyPrefixes();
-    const cases: [string, string[]][] = [
-      ["display:flex", ["d:flex"]],
-      ["display:block@md", ["d:block@md"]],
-      ["padding:4px", ["p:4px"]],
-      ["border-radius:4", ["rd:4"]],
-      ["position:absolute", ["pos:absolute"]],
-      ["height:10", ["h:10"]],
-      ["width:10", ["w:10"]],
-      ["margin-top:4", ["m-t:4"]],
-      ["padding-left:4", ["p-l:4"]],
-      ["grid-template-rows:3", ["grid-rows:3"]],
-      ["color:red-500", ["text-color:red-500"]],
-    ];
-    for (const [token, suggestions] of cases) {
-      const compiled = new Set<string>();
-      for (const suggestion of diagnoseUnmatchedToken(token, gen.config, { confirmedIntent: true, propertyPrefixes }) ?? []) {
-        if ((await gen.generate([suggestion], { preflights: false })).matched.size) compiled.add(suggestion);
-      }
-      expect([...compiled].slice(0, 3)).toEqual(suggestions);
     }
   });
 });
