@@ -1,5 +1,5 @@
 import { expect, it, setDefaultTimeout, spyOn } from "bun:test";
-import { existsSync, promises as fs, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, promises as fs, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { consola } from "consola";

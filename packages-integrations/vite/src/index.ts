@@ -44,6 +44,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       name: "teacss",
       enforce: "pre",
       config: hook(0, "config"),
+      configEnvironment: hook(0, "configEnvironment"),
       configResolved: hook(0, "configResolved"),
       buildStart: hook(0, "buildStart"),
       buildEnd: hook(0, "buildEnd"),
