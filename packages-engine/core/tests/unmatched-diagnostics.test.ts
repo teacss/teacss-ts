@@ -420,3 +420,55 @@ describe("generate() group parity", () => {
     expect([...result.matched].sort()).toEqual(["h:0", "overflow:hidden"]);
   });
 });
+
+describe("a rule that throws while diagnostics probe it", () => {
+  const boom = (bad: string): [RegExp, (match: string[]) => Record<string, string>] => [
+    /^boom:(.+)$/,
+    ([, value]) => {
+      if (value === bad) throw new Error("boom");
+      return { color: value };
+    },
+  ];
+  const rules = (bad: string) => [boom(bad), ["p:4", { padding: "1rem" }] as [string, Record<string, string>]];
+
+  it("skips the prefix it would have named a property for", async () => {
+    const generator = await createGenerator({ rules: rules("inherit"), unmatched: "warn", warn: false });
+    const result = await generator.generate(["p:4", "nopeee:zzz"], { preflights: false });
+    expect(result.css).toContain("padding:1rem");
+    expect(result.diagnostics.unmatched).toEqual([]);
+  });
+
+  it("drops the suggestion it would have compiled", async () => {
+    const throwing: [RegExp, (match: string[]) => Record<string, string>] = [
+      /^boomer:(.+)$/,
+      () => {
+        throw new Error("boom");
+      },
+    ];
+    const generator = await createGenerator({ rules: [throwing, ["p:4", { padding: "1rem" }]], unmatched: "warn", warn: false });
+    const result = await generator.generate(["p:4", "boomerr:zzz"], { preflights: false });
+    expect(result.css).toContain("padding:1rem");
+    expect(result.diagnostics.unmatched).toEqual([{ token: "boomerr:zzz", suggestions: [] }]);
+  });
+
+  it("still rejects for a token the input asked for", async () => {
+    const generator = await createGenerator({ rules: rules("inherit"), unmatched: "warn", warn: false });
+    await expect(generator.generate(["boom:inherit"], { preflights: false })).rejects.toThrow("boom");
+  });
+
+  it("still rejects when the input stopped being current during the probe", async () => {
+    let current = true;
+    const stale: [RegExp, (match: string[]) => Record<string, string>] = [
+      /^stale:(.+)$/,
+      ([, value]) => {
+        if (value === "inherit") {
+          current = false;
+          throw new Error("boom");
+        }
+        return { color: value };
+      },
+    ];
+    const generator = await createGenerator({ rules: [stale], unmatched: "warn", warn: false });
+    await expect(generator.generate(["nopeee:zzz"], { preflights: false, isInputCurrent: () => current })).rejects.toThrow("no longer current");
+  });
+});

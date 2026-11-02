@@ -1,6 +1,6 @@
 import { expect, it } from "bun:test";
 import type { StaticRule } from "../types";
-import { diagnoseUnmatchedToken } from "./unmatched-diagnostics";
+import { createPropertyPrefixes, diagnoseUnmatchedToken, suggestedPrefixes } from "./unmatched-diagnostics";
 
 const config: Parameters<typeof diagnoseUnmatchedToken>[1] = {
   rulesStaticMap: {
@@ -18,6 +18,48 @@ it("uses a relaxed prefix gate only when tooling confirms TeaCSS intent", () => 
 it("keeps the written importance and conditions and offers only suggestions that compile", () => {
   expect(diagnoseUnmatchedToken("juc:centr!@md", config)).toEqual(["juc:center!@md"]);
   expect(diagnoseUnmatchedToken("juc:centr!@md", config, { compiles: (suggestion) => suggestion !== "juc:center!@md" })).toEqual([]);
+});
+
+it("suggests the prefix for a CSS property name in a class value and stays quiet elsewhere", () => {
+  const source: Parameters<typeof diagnoseUnmatchedToken>[1] = {
+    rulesStaticMap: {
+      "d:block": ["d:block", [["display", "block"]]],
+      "d:flex": ["d:flex", [["display", "flex"]]],
+      "d:inline-flex": ["d:inline-flex", [["display", "inline-flex"]]],
+      "footnote-display:block": ["footnote-display:block", [["footnote-display", "block"]]],
+      "p:1": ["p:1", [["padding", "1"]]],
+      "w:1": ["w:1", [["width", "1"]]],
+      "line-padding:1": ["line-padding:1", [["line-padding", "1"]]],
+    },
+    rulesDynamic: [],
+  };
+  const propertyPrefixes = createPropertyPrefixes(
+    [
+      ["display", "d"],
+      ["padding", "p"],
+      ["width", "w"],
+      ["line-padding", "line-padding"],
+      ["d", "w"],
+    ],
+    source,
+  );
+  expect([...propertyPrefixes.keys()]).toEqual(["display", "padding", "width"]);
+
+  const classes = { confirmedIntent: true, propertyPrefixes };
+  expect(diagnoseUnmatchedToken("display:block", source, classes)).toEqual(["d:block"]);
+  expect(diagnoseUnmatchedToken("padding:4px@md", source, classes)).toEqual(["p:4px@md"]);
+  expect(diagnoseUnmatchedToken("display:flx", source, { ...classes, compiles: (token) => token !== "d:flx" })).toEqual(["d:flex"]);
+  expect(diagnoseUnmatchedToken("display:block", source, { ...classes, compiles: () => false })).toEqual([]);
+  expect(diagnoseUnmatchedToken("width:10", source, classes)).toEqual(["w:10", "w:1"]);
+  for (const token of ["display:block", "width:10", "padding:4px@md"]) expect(diagnoseUnmatchedToken(token, source, { propertyPrefixes })).toEqual(undefined);
+});
+
+it("reads a dynamic rule's prefix spelled as a list of names", () => {
+  const source: Parameters<typeof diagnoseUnmatchedToken>[1] = {
+    rulesStaticMap: {},
+    rulesDynamic: [[/^(?:(min|max)-)?([wh]):(.+)$/], [/^grid-(column|row)-span:(.+)$/], [/^\$([\w-]+):(.+)$/], [/^letter-spacing-[1-3]:(.+)$/]],
+  };
+  expect(suggestedPrefixes(source).sort()).toEqual(["grid-column-span", "grid-row-span", "h", "letter-spacing-1", "letter-spacing-2", "letter-spacing-3", "max-h", "max-w", "min-h", "min-w", "w"]);
 });
 
 it("does not suggest static entries whose rule is absent", () => {

@@ -1,5 +1,6 @@
 import { existsSync, promises as fs, watch as watchFileSystem } from "node:fs";
 import process from "node:process";
+import { ROLE_DIRECTIVES, scanTopLevelAtRules } from "@teacss/config";
 import { createSourceDeclarationCheck, planSourceWatches, probeSourceDeclarations, SourceWatchRegistry, scanSourceFiles, sourceDeclarationMemberPaths, sourceDeclarationStateOf, sourceDeclarationWatchTargets } from "@teacss/config/internal/source-scan";
 import type { ResolvedConfig, UserConfig } from "@teacss/core";
 import { hash, toArray } from "@teacss/core";
@@ -14,7 +15,7 @@ import { debugDetailsTable } from "./debug";
 import { PrettyError, reportError } from "./errors";
 import { canRewriteFileEntry, createFileEntryCacheState, invalidateFileEntry, markFileEntryRewritten, type PreparedFileEntry, prepareFileEntries, releaseRemovedFileEntries } from "./file-entry-cache";
 import type { CliOptions, CliWatchSession, FileEntryItem, ResolvedCliOptions } from "./types";
-import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputFile, isWatchPathRelevant, planWatchRootReconciliation, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, waitForWatcherReady } from "./watcher";
+import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputAncestor, isOutputFile, isWatchPathRelevant, outputTempPath, planWatchRootReconciliation, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, waitForWatcherReady } from "./watcher";
 
 export type { CliOptions, CliWatchSession } from "./types";
 
@@ -28,9 +29,9 @@ async function readFilesInOrder(files: readonly string[], consume: (file: string
     for (let index = 0; index < results.length; index++) {
       const result = results[index]!;
       if (result.status === "rejected") {
-        // Tolerate a file deleted between globbing and reading.
-        if ((result.reason as NodeJS.ErrnoException | undefined)?.code === "ENOENT") continue;
-        throw result.reason;
+        // A file deleted between globbing and reading is simply gone.
+        if ((result.reason as NodeJS.ErrnoException | undefined)?.code !== "ENOENT") consola.warn(`Could not read ${batch[index]}; it was not scanned.`);
+        continue;
       }
       consume(batch[index]!, result.value);
     }
@@ -139,6 +140,101 @@ function isMultiOutputPath(file: string): boolean {
   return match !== null && hash(`${match[1]}.css`) === match[2];
 }
 
+const OUTPUT_DIRECTIVES = new Set<string>(["teacss", "import", "presets", "source", "shortcut", "safelist", "custom", ...ROLE_DIRECTIVES]);
+
+const carriesDirectives = (css: string) => scanTopLevelAtRules(css).some((rule) => OUTPUT_DIRECTIVES.has(rule.name));
+
+const OUTPUT_SEAL = /\n\/\* teacss-cli output ([\da-z]{6}) \*\/\n$/;
+
+/**
+ * Merged CSS sources can carry a directive into the output, where it looks authored. Such an
+ * output ends with a hash of what precedes it, so the next build can tell the file is still what
+ * a build wrote: the name and content of an output cannot, and `Source:` headers are not always
+ * written. It stands last because `@charset` and `@import` must lead. An output with no directive
+ * needs no seal and keeps its bytes.
+ */
+function sealOutput(css: string) {
+  return carriesDirectives(css) ? `${css}\n/* teacss-cli output ${hash(css)} */\n` : css;
+}
+
+function isSealedOutput(css: string) {
+  const seal = OUTPUT_SEAL.exec(css);
+  return seal !== null && hash(css.slice(0, seal.index)) === seal[1];
+}
+
+/** A file with a directive is authored, unless a build sealed it and nobody has edited it since. */
+async function declaresDirectives(file: string) {
+  try {
+    const css = await fs.readFile(file, "utf8");
+    return carriesDirectives(css) && !isSealedOutput(css);
+  } catch {
+    return true;
+  }
+}
+
+/** The output's real path while it resolves; a link is written through, not replaced. */
+async function outputPath(file: string) {
+  return await fs.realpath(file).catch(() => file);
+}
+
+/** What `file` reaches, comparable across links in the path or the working directory. */
+async function realPath(file: string) {
+  return normalize(await outputPath(file));
+}
+
+/** The first of `files` that reaches `target`. */
+async function findReaching(files: readonly string[], target: string) {
+  for (const file of files) {
+    if ((await realPath(file)) === target) return file;
+  }
+}
+
+/**
+ * Refuse an output that would destroy an authored file: anything the project is configured from,
+ * a matched source that is not CSS, or matched CSS with an unsealed directive. Other matched CSS
+ * may be the output of the last build, which is left out of the scan and replaced.
+ */
+async function assertOutputReplaceable(options: ResolvedCliOptions, outFile: string, matched: ReadonlyMap<string, string>) {
+  const out = await realPath(resolve(options.cwd, outFile));
+  const refuse = (file: string, reason: string) => new PrettyError(`--out-file cannot be ${file}, ${reason}`);
+  const declarations = sourceDeclarationMemberPaths(declarationSnapshots.get(options.ctx)).map(normalize);
+  const manifest = resolve(options.cwd, "package.json");
+  const configured = [...options.ctx.getConfigFileList(), ...(existsSync(manifest) ? [manifest] : [])].map(normalize);
+  const config = await findReaching(configured, out);
+  if (config && !(await findReaching(declarations, out))) throw refuse(config, "which configures the project");
+  const source = [...matched].find(([, real]) => real === out)?.[0] ?? (await findReaching(declarations, out));
+  if (!source) return;
+  if (!source.toLowerCase().endsWith(".css")) throw refuse(source, "a source file that is not CSS");
+  if (await declaresDirectives(source)) throw refuse(source, "which declares TeaCSS directives");
+}
+
+/**
+ * Replace a regular output by renaming a sibling over it, so a reader never sees it partly
+ * written. An output with the same content keeps its file, so watchers and dev servers see no
+ * change. A directory that refuses the rename, a bind mount or a file held open is written in place.
+ */
+async function writeOutput(file: string, css: string) {
+  const target = await outputPath(file);
+  const existing = await fs.stat(target).catch(() => undefined);
+  if (existing && !existing.isFile()) return fs.writeFile(target, css, "utf-8");
+  if (existing) {
+    // A rename needs only the directory writable; a file the user cannot write stays.
+    await (await fs.open(target, "r+")).close();
+    if ((await fs.readFile(target, "utf8")) === css) return;
+  }
+  const temp = outputTempPath(target);
+  try {
+    await fs.writeFile(temp, css, "utf-8");
+    if (existing) await fs.chmod(temp, existing.mode);
+    await fs.rename(temp, target);
+  } catch (error) {
+    await fs.rm(temp, { force: true }).catch(() => undefined);
+    const { code } = error as NodeJS.ErrnoException;
+    if (process.platform !== "win32" && code !== "EACCES" && code !== "EPERM" && code !== "EBUSY" && code !== "EXDEV") throw error;
+    await fs.writeFile(target, css, "utf-8");
+  }
+}
+
 async function parseEntries(options: ResolvedCliOptions, cache: Map<string, FileEntryItem[]>) {
   const newCache = new Map<string, FileEntryItem[]>();
   const reusableEntries = new Map<string, FileEntryItem[]>();
@@ -161,10 +257,15 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
     const files = await scanSourceFiles(entry.patterns, { cwd: options.cwd, expandDirectories: false, onUnreadableDirectory: (directory) => unreadable.add(directory) });
     for (const directory of [...unreadable].sort()) consola.warn(`Could not list ${directory}; its files were not scanned.`);
     const singleKey = outFile.replace(/(\.css)?$/, "-merged.css");
-    const resolvedOutFile = resolve(options.cwd, outFile);
-    const resolvedSingleFile = resolve(options.cwd, singleKey);
+    const realFiles = new Map(await Promise.all(files.map(async (file) => [file, await realPath(file)] as const)));
+    if (!options.stdout) {
+      await assertOutputReplaceable(options, outFile, realFiles);
+      if (entry.splitCss === "single") await assertOutputReplaceable(options, singleKey, realFiles);
+    }
+    const realOutFile = await realPath(resolve(options.cwd, outFile));
+    const realSingleFile = await realPath(resolve(options.cwd, singleKey));
     const isMultiOutput = entry.splitCss === "multi" ? isMultiOutputPath : () => false;
-    const sourceFiles = files.filter((file) => file !== resolvedOutFile && file !== resolvedSingleFile && !isMultiOutput(file));
+    const sourceFiles = files.filter((file) => realFiles.get(file) !== realOutFile && realFiles.get(file) !== realSingleFile && !isMultiOutput(file));
     const cssFiles = sourceFiles.filter((file) => file.endsWith(".css"));
     const otherFiles = sourceFiles.filter((file) => !file.endsWith(".css"));
 
@@ -318,6 +419,8 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       (type, file) => {
         if (disposed) return;
         if (!isWatchPathRelevant(resolve(options.cwd, file), watchTargets)) return;
+        // Creating the output's directories must not start another build.
+        if (canHandleEvents && isOutputAncestor(options.cwd, fileCache.keys(), file)) return;
         queueWatchEvent(type, file);
       },
       [...watchedRoots],
@@ -579,7 +682,7 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
   const outFileResolved = resolve(options.cwd, outFile);
   const dir = dirname(outFileResolved);
   if (!existsSync(dir)) await fs.mkdir(dir, { recursive: true });
-  await fs.writeFile(outFileResolved, await writeBundledAssets(finalCss, outFileResolved), "utf-8");
+  await writeOutput(outFileResolved, sealOutput(await writeBundledAssets(finalCss, outFileResolved)));
 
   if (!options.watch) {
     const duration = (performance.now() - start).toFixed(2);

@@ -4,7 +4,32 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // Prefer a patched version inside the parents' semver ranges; allow only advisories that have none.
-export const EXACT_AUDIT_ALLOWANCES = [];
+export const EXACT_AUDIT_ALLOWANCES = [
+  {
+    // Fixed only in 14.0.2; the Storybook docgen plugin requires ^13. It runs in Storybook dev only and passes no AbortSignal.
+    advisoryId: "GHSA-3g3m-2fjr-6pw4",
+    packageName: "glob",
+    pathsByVersion: {
+      "13.0.6": ["glob@13.0.6 > @joshwooding/vite-plugin-react-docgen-typescript@0.7.0 > @storybook/react-vite@10.6.2 > dev @teacss/workspace"],
+    },
+  },
+  {
+    // Fixed only in 11.0.1; nx pins 10.2.5 exactly and the other parents require ^3 and ^10. Dev tooling reads only this repository's own patterns.
+    advisoryId: "GHSA-g3hv-75wg-m249",
+    packageName: "minimatch",
+    pathsByVersion: {
+      "3.1.5": ["minimatch@3.1.5 > glob@7.2.3 > @devjskit/rimraf@1.0.0 > dev @teacss/workspace"],
+      "10.2.5": [
+        "minimatch@10.2.5 > @nx/devkit@23.2.1 > @nx/js@23.2.1 > dev @teacss/workspace",
+        "minimatch@10.2.5 > @nx/devkit@23.2.1 > @nx/workspace@23.2.1 > @nx/js@23.2.1 > dev @teacss/workspace",
+        "minimatch@10.2.5 > nx@23.2.1 > @nx/workspace@23.2.1 > *deduped",
+        "minimatch@10.2.5 > nx@23.2.1 > dev @teacss/workspace",
+        "minimatch@10.2.5 > nx@23.2.1 > peer @nx/devkit@23.2.1 > *deduped",
+      ],
+      "10.2.6": ["minimatch@10.2.6 > glob@13.0.6 > @joshwooding/vite-plugin-react-docgen-typescript@0.7.0 > @storybook/react-vite@10.6.2 > dev @teacss/workspace"],
+    },
+  },
+];
 
 function dependencyLabel(line, markerIndex) {
   return line

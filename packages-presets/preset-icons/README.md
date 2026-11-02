@@ -27,7 +27,10 @@ camelCase form. Arbitrary re-hyphenation emits no CSS. Missing icons do not fall
 back to a shorter collection name.
 
 `mode: "auto"` uses masks for `currentColor` icons and background images for
-multicolor icons. Override one icon with `?mask`, `?bg`, or `?auto`.
+multicolor icons. Override one icon with `?mask`, `?bg`, or `?auto`. Masks set
+`forced-color-adjust: preserve-parent-color`, so in forced-colors mode a glyph
+that inherits its color takes the parent's forced text color. Iconify `hFlip`,
+`vFlip` and `rotate` apply from icons, aliases and the collection.
 
 ```css
 .logo {

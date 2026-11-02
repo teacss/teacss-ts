@@ -1,6 +1,7 @@
 import { version } from "../package.json";
 import { ownArrayValues } from "./array-internal";
 import { addBoundedSetValue, BoundedMap, BoundedSet, MAX_RUNTIME_CACHE_ENTRIES, setBoundedMapValue } from "./bounded-cache";
+import { TooManyPseudoElementsError } from "./condition-pseudo-elements";
 import { isConditionVariantHandler, mergeConditionVariantHandlers, registerVariantContextConfig } from "./condition-variant-metadata";
 import { resolveConfig } from "./config";
 import { validateResolvedConfig } from "./config-validation";
@@ -53,9 +54,11 @@ import type {
   VariantMatchedResult,
 } from "./types";
 import { BetterMap, CountableSet, clone, e, entriesToCss, expandVariantGroup, isCountableSet, isRawUtil, isStaticRule, isString, noop, normalizeCSSEntries, normalizeCSSValues, notNull, toArray, uniq, VirtualKey, warnOnce } from "./utils";
+import { splitTopLevelDelimiter } from "./utils/css-syntax";
 import { createNanoEvents } from "./utils/events";
+import { hasFragileSelector } from "./utils/selector-fragility";
 import { decodeIdentifier } from "./utils/selector-target";
-import { isTokenShaped, MAX_SUGGESTIONS, rankUnmatchedSuggestions } from "./utils/unmatched-diagnostics";
+import { createPropertyPrefixes, isTokenShaped, MAX_SUGGESTIONS, type PropertyPrefixes, rankUnmatchedSuggestions, suggestedPrefixes } from "./utils/unmatched-diagnostics";
 
 export const symbols: ControlSymbols = Object.freeze({
   shortcutsNoMerge: Symbol.for("@teacss/core/shortcut-no-merge") as unknown as ControlSymbols["shortcutsNoMerge"],
@@ -544,157 +547,6 @@ function expandInputGroups<T extends Set<string> | CountableSet<string>>(tokens:
     }
   }
   return tokens;
-}
-
-// A selector list is discarded in full when any selector fails to parse, and
-// browsers reject other vendors' pseudos — merging a vendor-prefixed selector
-// with a plain one silently drops the plain rule. Such selectors never merge.
-// Scan escapes, strings, and comments as whole tokens. Only the first two
-// decoded characters after a real colon matter: a hyphen and an ASCII letter.
-// Comments may precede the identifier, but cannot join its characters.
-function hasFragileVendorPseudo(selector: string): boolean {
-  let state = 0; // 1: colon, 2: leading hyphen
-  for (const [token, hex] of selector.matchAll(/\\(?:([\da-f]{1,6})(?:\r\n|[ \t\n\r\f])?|.)|(["'])(?:\\.|(?!\2)[^\\])*\2|\/\*.*?(?:\*\/|$)|[^:\\/"'-]+|./gis)) {
-    if (token.startsWith("/*") && state !== 2) continue;
-    const code = hex ? Number.parseInt(hex, 16) : token.charCodeAt(token[0] === "\\" ? 1 : 0);
-    if (state === 2 && (code | 32) >= 97 && (code | 32) <= 122) return true;
-    state = token === ":" ? 1 : state === 1 && code === 45 ? 2 : 0;
-  }
-  return false;
-}
-
-// Pseudo-classes every evergreen browser has parsed for years (Baseline widely
-// available, or older), and the pseudo-elements admitted by the same rule. A
-// merged list drops whole when a browser does not know one name, so a selector
-// naming anything else keeps a rule of its own.
-const PORTABLE_PSEUDO_CLASSES = new Set([
-  "active",
-  "after",
-  "any-link",
-  "autofill",
-  "before",
-  "checked",
-  "default",
-  "defined",
-  "dir",
-  "disabled",
-  "empty",
-  "enabled",
-  "first-child",
-  "first-letter",
-  "first-line",
-  "first-of-type",
-  "focus",
-  "focus-visible",
-  "focus-within",
-  "has",
-  "host",
-  "hover",
-  "in-range",
-  "indeterminate",
-  "invalid",
-  "is",
-  "lang",
-  "last-child",
-  "last-of-type",
-  "link",
-  "modal",
-  "not",
-  "nth-child",
-  "nth-last-child",
-  "nth-last-of-type",
-  "nth-of-type",
-  "only-child",
-  "only-of-type",
-  "optional",
-  "out-of-range",
-  "placeholder-shown",
-  "read-only",
-  "read-write",
-  "required",
-  "root",
-  "scope",
-  "target",
-  "user-invalid",
-  "user-valid",
-  "valid",
-  "visited",
-  "where",
-]);
-const PORTABLE_PSEUDO_ELEMENTS = new Set(["after", "backdrop", "before", "file-selector-button", "first-letter", "first-line", "marker", "part", "placeholder", "selection", "slotted"]);
-
-// The character of the escape at `start` and the index after it, consuming the
-// one whitespace that ends a hex escape; undefined for a trailing backslash.
-function readSelectorEscape(selector: string, start: number): [string, number] | undefined {
-  const hex = /^[\da-f]{1,6}/i.exec(selector.slice(start + 1, start + 7))?.[0];
-  if (!hex) {
-    const code = selector.codePointAt(start + 1);
-    if (code === undefined) return;
-    const character = String.fromCodePoint(code);
-    return [character, start + 1 + character.length];
-  }
-  let end = start + 1 + hex.length;
-  if (selector.startsWith("\r\n", end)) end += 2;
-  else if (/^[ \t\n\r\f]/.test(selector.slice(end, end + 1))) end += 1;
-  const code = Number.parseInt(hex, 16);
-  return [code <= 0x10ffff && (code < 0xd800 || code > 0xdfff) ? String.fromCodePoint(code) : "�", end];
-}
-
-function skipSelectorComments(selector: string, index: number): number {
-  while (selector.startsWith("/*", index)) {
-    const end = selector.indexOf("*/", index + 2);
-    index = end < 0 ? selector.length : end + 2;
-  }
-  return index;
-}
-
-// Reads escapes, strings and comments as `hasFragileVendorPseudo` does.
-function hasUnportablePseudo(selector: string): boolean {
-  const quoted = /(["'])(?:\\[\s\S]|(?!\1)[^\\])*\1/y;
-  let index = 0;
-  while (index < selector.length) {
-    const character = selector[index];
-    if (character === "\\") {
-      const escape = readSelectorEscape(selector, index);
-      if (!escape) return false;
-      index = escape[1];
-    } else if (character === '"' || character === "'") {
-      quoted.lastIndex = index;
-      index = quoted.test(selector) ? quoted.lastIndex : index + 1;
-    } else if (selector.startsWith("/*", index)) {
-      index = skipSelectorComments(selector, index);
-    } else if (character === ":") {
-      index = skipSelectorComments(selector, index + 1);
-      const element = selector[index] === ":";
-      if (element) index = skipSelectorComments(selector, index + 1);
-      let name = "";
-      while (index < selector.length) {
-        const unit = selector[index];
-        if (unit === "\\") {
-          const escape = readSelectorEscape(selector, index);
-          if (!escape) break;
-          name += escape[0].toLowerCase();
-          index = escape[1];
-        } else if (/^[\w-]$/.test(unit)) {
-          name += unit.toLowerCase();
-          index++;
-        } else if (unit.charCodeAt(0) >= 0x80) {
-          name += unit;
-          index++;
-        } else {
-          break;
-        }
-      }
-      if (name && !(element ? PORTABLE_PSEUDO_ELEMENTS : PORTABLE_PSEUDO_CLASSES).has(name)) return true;
-    } else {
-      index++;
-    }
-  }
-  return false;
-}
-
-function hasFragilePseudo(selector: string): boolean {
-  return selector.includes(":") && (hasFragileVendorPseudo(selector) || hasUnportablePseudo(selector));
 }
 
 function mergeIdenticalRuleBodies(ascendingRules: PreparedRule[]): void {
@@ -1450,6 +1302,140 @@ interface ShortcutMergeOrder<Theme extends object> {
   shortcut: string;
 }
 
+interface SheetOrderState<Theme extends object> {
+  authoredOutputOrders: WeakMap<object, AuthoredOutputOrder>;
+  currentSelectors: WeakMap<object, string>;
+  shortcutMergeOrders: WeakMap<object, ShortcutMergeOrder<Theme>>;
+}
+
+function sortSheetUtilities<Theme extends object>(items: readonly StringifiedUtil<Theme>[], { authoredOutputOrders, currentSelectors, shortcutMergeOrders }: SheetOrderState<Theme>): StringifiedUtil<Theme>[] {
+  interface SortRecord {
+    authored: AuthoredOutputOrder | undefined;
+    body: string;
+    currentSelector: string | undefined;
+    item: StringifiedUtil<Theme>;
+    noMerge: boolean;
+    noScope: boolean;
+    ruleIndex: number;
+    selector: string | undefined;
+    shortcut: string | undefined;
+    sort: number;
+  }
+  interface SortBlock {
+    authoredGroup: object | undefined;
+    records: SortRecord[];
+    representative: SortRecord;
+  }
+
+  const compareRecords = (a: SortRecord, b: SortRecord) =>
+    a.ruleIndex - b.ruleIndex ||
+    a.sort - b.sort ||
+    comparePresentCodeUnits(a.currentSelector, b.currentSelector) ||
+    Number(b.noScope) - Number(a.noScope) ||
+    Number(b.noMerge) - Number(a.noMerge) ||
+    comparePresentCodeUnits(a.shortcut, b.shortcut) ||
+    comparePresentCodeUnits(a.selector, b.selector) ||
+    comparePresentCodeUnits(a.body, b.body) ||
+    0;
+  const sameAuthoredPriority = (a: SortRecord, b: SortRecord) => a.ruleIndex === b.ruleIndex && a.sort === b.sort;
+  const blocks: SortBlock[] = [];
+  const authoredBlocks = new Map<object, SortBlock[]>();
+
+  // Flatten shortcut declaration bundles before sorting. Components that stay
+  // adjacent are folded back together below, while any genuinely interleaved
+  // utility naturally keeps the bundle split. This uses the complete ordering
+  // relation (including selector metadata and ties) without an O(n²) barrier scan.
+  const sortableItems = items.flatMap((item) => shortcutMergeOrders.get(item)?.components ?? [item]);
+  for (const item of sortableItems) {
+    const record: SortRecord = {
+      authored: authoredOutputOrders.get(item),
+      body: item[2],
+      currentSelector: currentSelectors.get(item),
+      item,
+      noMerge: !!(item[6] ?? ruleMetaValue(item[4], "noMerge")),
+      noScope: !!ruleMetaValue(item[4], "noScope"),
+      ruleIndex: item[0],
+      selector: item[1],
+      shortcut: shortcutMergeOrders.get(item)?.shortcut,
+      sort: ruleMetaValue(item[4], "sort") || 0,
+    };
+    const group = record.authored?.group;
+    if (!group) {
+      appendOwn(blocks, { authoredGroup: undefined, records: [record], representative: record });
+      continue;
+    }
+
+    const candidates = authoredBlocks.get(group);
+    // Authored order is a tie-breaker, not a replacement for rule/sort
+    // priority. Multi-output rules remain stable within one priority only.
+    const block = candidates?.find((candidate) => sameAuthoredPriority(candidate.records[0], record));
+    if (block) {
+      appendOwn(block.records, record);
+      if (compareRecords(record, block.representative) < 0) block.representative = record;
+    } else {
+      const created = { authoredGroup: group, records: [record], representative: record };
+      appendOwn(blocks, created);
+      if (candidates) appendOwn(candidates, created);
+      else authoredBlocks.set(group, [created]);
+    }
+  }
+
+  for (const block of blocks) {
+    if (block.authoredGroup) block.records.sort((a, b) => a.authored!.index - b.authored!.index || compareRecords(a, b));
+  }
+  blocks.sort((a, b) => {
+    const representative = compareRecords(a.representative, b.representative);
+    if (representative) return representative;
+    const aCanonical = [...a.records].sort(compareRecords);
+    const bCanonical = [...b.records].sort(compareRecords);
+    const length = Math.min(aCanonical.length, bCanonical.length);
+    for (let index = 0; index < length; index++) {
+      const compared = compareRecords(aCanonical[index], bCanonical[index]);
+      if (compared) return compared;
+    }
+    if (aCanonical.length !== bCanonical.length) return aCanonical.length - bCanonical.length;
+    for (let index = 0; index < a.records.length; index++) {
+      const compared = compareRecords(a.records[index], b.records[index]);
+      if (compared) return compared;
+    }
+    return 0;
+  });
+  const sortedItems = blocks.flatMap((block) => block.records.map((record) => record.item));
+
+  const globalPositions = new Map<object, number>();
+  for (let index = 0; index < sortedItems.length; index++) {
+    const item = sortedItems[index];
+    globalPositions.set(item, index);
+  }
+
+  const restorableGroups = new Set<object>();
+  for (const item of sortedItems) {
+    const order = shortcutMergeOrders.get(item);
+    const components = order?.components;
+    if (!order?.flatten || !order.original || !components?.length || restorableGroups.has(order.group)) continue;
+    const firstGlobalPosition = globalPositions.get(components[0]);
+    if (firstGlobalPosition === undefined) continue;
+    // Selector overlap (and shorthand/longhand interaction) is undecidable
+    // here. Re-fold only a strictly contiguous, unchanged component run.
+    if (components.every((component, index) => sortedItems[firstGlobalPosition + index] === component)) restorableGroups.add(order.group);
+  }
+
+  const emittedGroups = new Set<object>();
+  const result: StringifiedUtil<Theme>[] = [];
+  for (const item of sortedItems) {
+    const order = shortcutMergeOrders.get(item);
+    if (!order || !restorableGroups.has(order.group)) {
+      appendOwn(result, item);
+      continue;
+    }
+    if (!emittedGroups.has(order.group)) {
+      emittedGroups.add(order.group);
+      appendOwn(result, order.original!);
+    }
+  }
+  return result;
+}
+
 function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrders, config, currentSelectors, layerSet, matched, minify, parentOrders, preflights, preflightsMap, scope, sheet, shortcutMergeOrders, unmatched }: GenerateResultOptions<Theme, Matched>): GenerateResult<Matched> {
   const nl = minify ? "" : "\n";
   const scopes = scope ? (scope.includes(",") ? splitTopLevelSelectors(scope) : [scope]) : undefined;
@@ -1484,133 +1470,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
     for (const layer of uniq([...orderedLayers, ...(allCssLayers ?? [])])) getLayerAlias(layer);
   }
 
-  const sortUtilities = (items: StringifiedUtil<Theme>[]): StringifiedUtil<Theme>[] => {
-    interface SortRecord {
-      authored: AuthoredOutputOrder | undefined;
-      body: string;
-      currentSelector: string | undefined;
-      item: StringifiedUtil<Theme>;
-      noMerge: boolean;
-      noScope: boolean;
-      ruleIndex: number;
-      selector: string | undefined;
-      shortcut: string | undefined;
-      sort: number;
-    }
-    interface SortBlock {
-      authoredGroup: object | undefined;
-      records: SortRecord[];
-      representative: SortRecord;
-    }
-
-    const compareRecords = (a: SortRecord, b: SortRecord) =>
-      a.ruleIndex - b.ruleIndex ||
-      a.sort - b.sort ||
-      comparePresentCodeUnits(a.currentSelector, b.currentSelector) ||
-      Number(b.noScope) - Number(a.noScope) ||
-      Number(b.noMerge) - Number(a.noMerge) ||
-      comparePresentCodeUnits(a.shortcut, b.shortcut) ||
-      comparePresentCodeUnits(a.selector, b.selector) ||
-      comparePresentCodeUnits(a.body, b.body) ||
-      0;
-    const sameAuthoredPriority = (a: SortRecord, b: SortRecord) => a.ruleIndex === b.ruleIndex && a.sort === b.sort;
-    const blocks: SortBlock[] = [];
-    const authoredBlocks = new Map<object, SortBlock[]>();
-
-    // Flatten shortcut declaration bundles before sorting. Components that stay
-    // adjacent are folded back together below, while any genuinely interleaved
-    // utility naturally keeps the bundle split. This uses the complete ordering
-    // relation (including selector metadata and ties) without an O(n²) barrier scan.
-    const sortableItems = items.flatMap((item) => shortcutMergeOrders.get(item)?.components ?? [item]);
-    for (const item of sortableItems) {
-      const record: SortRecord = {
-        authored: authoredOutputOrders.get(item),
-        body: item[2],
-        currentSelector: currentSelectors.get(item),
-        item,
-        noMerge: !!(item[6] ?? ruleMetaValue(item[4], "noMerge")),
-        noScope: !!ruleMetaValue(item[4], "noScope"),
-        ruleIndex: item[0],
-        selector: item[1],
-        shortcut: shortcutMergeOrders.get(item)?.shortcut,
-        sort: ruleMetaValue(item[4], "sort") || 0,
-      };
-      const group = record.authored?.group;
-      if (!group) {
-        appendOwn(blocks, { authoredGroup: undefined, records: [record], representative: record });
-        continue;
-      }
-
-      const candidates = authoredBlocks.get(group);
-      // Authored order is a tie-breaker, not a replacement for rule/sort
-      // priority. Multi-output rules remain stable within one priority only.
-      const block = candidates?.find((candidate) => sameAuthoredPriority(candidate.records[0], record));
-      if (block) {
-        appendOwn(block.records, record);
-        if (compareRecords(record, block.representative) < 0) block.representative = record;
-      } else {
-        const created = { authoredGroup: group, records: [record], representative: record };
-        appendOwn(blocks, created);
-        if (candidates) appendOwn(candidates, created);
-        else authoredBlocks.set(group, [created]);
-      }
-    }
-
-    for (const block of blocks) {
-      if (block.authoredGroup) block.records.sort((a, b) => a.authored!.index - b.authored!.index || compareRecords(a, b));
-    }
-    blocks.sort((a, b) => {
-      const representative = compareRecords(a.representative, b.representative);
-      if (representative) return representative;
-      const aCanonical = [...a.records].sort(compareRecords);
-      const bCanonical = [...b.records].sort(compareRecords);
-      const length = Math.min(aCanonical.length, bCanonical.length);
-      for (let index = 0; index < length; index++) {
-        const compared = compareRecords(aCanonical[index], bCanonical[index]);
-        if (compared) return compared;
-      }
-      if (aCanonical.length !== bCanonical.length) return aCanonical.length - bCanonical.length;
-      for (let index = 0; index < a.records.length; index++) {
-        const compared = compareRecords(a.records[index], b.records[index]);
-        if (compared) return compared;
-      }
-      return 0;
-    });
-    const sortedItems = blocks.flatMap((block) => block.records.map((record) => record.item));
-
-    const globalPositions = new Map<object, number>();
-    for (let index = 0; index < sortedItems.length; index++) {
-      const item = sortedItems[index];
-      globalPositions.set(item, index);
-    }
-
-    const restorableGroups = new Set<object>();
-    for (const item of sortedItems) {
-      const order = shortcutMergeOrders.get(item);
-      const components = order?.components;
-      if (!order?.flatten || !order.original || !components?.length || restorableGroups.has(order.group)) continue;
-      const firstGlobalPosition = globalPositions.get(components[0]);
-      if (firstGlobalPosition === undefined) continue;
-      // Selector overlap (and shorthand/longhand interaction) is undecidable
-      // here. Re-fold only a strictly contiguous, unchanged component run.
-      if (components.every((component, index) => sortedItems[firstGlobalPosition + index] === component)) restorableGroups.add(order.group);
-    }
-
-    const emittedGroups = new Set<object>();
-    const result: StringifiedUtil<Theme>[] = [];
-    for (const item of sortedItems) {
-      const order = shortcutMergeOrders.get(item);
-      if (!order || !restorableGroups.has(order.group)) {
-        appendOwn(result, item);
-        continue;
-      }
-      if (!emittedGroups.has(order.group)) {
-        emittedGroups.add(order.group);
-        appendOwn(result, order.original!);
-      }
-    }
-    return result;
-  };
+  const sortUtilities = (items: StringifiedUtil<Theme>[]) => sortSheetUtilities(items, { authoredOutputOrders, currentSelectors, shortcutMergeOrders });
 
   const getSheetByLayer = () => {
     if (sheetByLayer) return sheetByLayer;
@@ -1656,7 +1516,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
           const effectiveScope = selector?.startsWith("@") || ruleMetaValue(meta, "noScope") ? undefined : scopes;
           const scopedSelector = selector ? applyScope(selector, effectiveScope) : selector;
           const selectorSortPair: [string, number][] = scopedSelector == null ? [] : [[scopedSelector, ruleMetaValue(meta, "sort") ?? 0]];
-          appendOwn(sorted, [selectorSortPair, body, !!(variantNoMerge ?? ruleMetaValue(meta, "noMerge")) || (scopedSelector != null && hasFragilePseudo(scopedSelector))]);
+          appendOwn(sorted, [selectorSortPair, body, !!(variantNoMerge ?? ruleMetaValue(meta, "noMerge")) || (scopedSelector != null && hasFragileSelector(scopedSelector))]);
         }
         if (!sorted.length) return undefined;
         if (mergeSelectors) mergeIdenticalRuleBodies(sorted);
@@ -1785,6 +1645,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   private _matchedStaticContexts = new WeakSet<RuleContext<Theme>>();
   /** Tagged empty cache payloads retain match evidence without retaining contexts or raw token keys. */
   private _emptyStaticPayloads = new WeakSet<StringifiedUtil<Theme>[]>();
+  private _propertyPrefixes = new WeakMap<object, PropertyPrefixes>();
   private _configVersion = 0;
   private _collectionGeneration = 0;
   private _preparedConfigs = new WeakSet<PreparedGeneratorConfig<Theme>>();
@@ -2299,6 +2160,36 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     return (context && this._contextConfigs.get(context as RuleContext<Theme>)) || this.config;
   }
 
+  /**
+   * The prefixes that set a CSS property written under its own name. A prefix
+   * whose `inherit` value compiles to one declaration sets that declaration's property.
+   */
+  private async collectPropertyPrefixes(config: ResolvedConfig<Theme>, compile: (token: string) => Promise<StringifiedUtil<Theme>[] | undefined | null>): Promise<PropertyPrefixes> {
+    // Keyed on the static rule map, as the suggestion index it extends is.
+    const cached = this._propertyPrefixes.get(config.rulesStaticMap);
+    if (cached) return cached;
+    const pairs: [property: string, prefix: string][] = [];
+    for (const prefix of suggestedPrefixes(config)) {
+      const payload = await compile(`${prefix}:inherit`);
+      if (payload?.length !== 1) continue;
+      const body = payload[0][2];
+      const declarations = splitTopLevelDelimiter(body, ";").filter(Boolean);
+      if (declarations.length === 1) appendOwn(pairs, [declarations[0].slice(0, declarations[0].indexOf(":")), prefix]);
+    }
+    const prefixes = createPropertyPrefixes(pairs, config);
+    this._propertyPrefixes.set(config.rulesStaticMap, prefixes);
+    return prefixes;
+  }
+
+  /**
+   * Utilities of one layer and parent in the order the stylesheet writes them: a
+   * flattened shortcut whose components the sort keeps together stays whole,
+   * otherwise its components take their own places.
+   */
+  sheetOrder(utilities: readonly StringifiedUtil<Theme>[]): StringifiedUtil<Theme>[] {
+    return sortSheetUtilities(utilities, { authoredOutputOrders: this._stringifiedOutputOrders, currentSelectors: this._stringifiedCurrentSelectors, shortcutMergeOrders: this._shortcutMergeOrders });
+  }
+
   async parseToken(raw: string, alias?: string): Promise<StringifiedUtil<Theme>[] | undefined | null> {
     const generationCall = this._startingGenerationParse > 0;
     const result = await this.parseTokenInternal(raw, alias, generationCall, this._startingInputCheck);
@@ -2742,14 +2633,21 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     if (isStale()) return retry();
     let diagnosed: UnmatchedTokenDiagnostic[] = [];
     let publishWarnings: (() => void) | undefined;
+    // These tokens are the diagnostics' own guesses: a rule that throws on one rejects no input.
+    const probeToken = (token: string) =>
+      this.parseTokenForGeneration(token, checkInput).catch((error: unknown) => {
+        if (isStaleAfterError()) throw error;
+        return undefined;
+      });
     const resolveUnmatched = async () => {
       const resolved: UnmatchedTokenDiagnostic[] = [];
+      const propertyPrefixes = await this.collectPropertyPrefixes(config, probeToken);
       for (const token of unmatchedTokens) {
-        const ranked = rankUnmatchedSuggestions(token, config);
+        const ranked = rankUnmatchedSuggestions(token, config, { propertyPrefixes });
         if (ranked === undefined) continue;
         const suggestions: string[] = [];
         for (const suggestion of ranked) {
-          const payload = await this.parseTokenForGeneration(suggestion, checkInput);
+          const payload = await probeToken(suggestion);
           if (payload == null || (payload.length === 0 && this._emptyStaticPayloads.has(payload))) continue;
           appendOwn(suggestions, suggestion);
           if (suggestions.length === MAX_SUGGESTIONS) break;
@@ -2853,6 +2751,16 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     if (this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
     if (this.config !== config || this._runtimeRevision !== runtimeRevision) return this.matchVariantsCurrent(raw, current);
     return result;
+  }
+
+  /** A member with too many pseudo-elements is unmatched, so the shortcut's other members still apply. */
+  private async matchShortcutMemberVariants(raw: string, config: ResolvedConfig<Theme>): Promise<readonly VariantMatchedResult<Theme>[]> {
+    try {
+      return await this.matchVariantsForConfig(raw, undefined, config);
+    } catch (error) {
+      if (error instanceof TooManyPseudoElementsError) return [];
+      throw error;
+    }
   }
 
   private async matchVariantsForConfig(raw: string, current: string | undefined, config: ResolvedConfig<Theme>): Promise<readonly VariantMatchedResult<Theme>[]> {
@@ -3226,7 +3134,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     // A wrapper distinguishes throwing undefined from successful parsing.
     let failure: [error: unknown] | undefined;
     try {
-      const variantResults = isString(input) ? await this.matchVariantsForConfig(input, undefined, config) : [input];
+      const variantResults = isString(input) ? await (internal ? this.matchShortcutMemberVariants(input, config) : this.matchVariantsForConfig(input, undefined, config)) : [input];
       // Common case is a single variant result — skip the Promise.all/flat alloc.
       parsed = variantResults.length === 1 ? await parse(variantResults[0]) : (await Promise.all(variantResults.map(parse))).flat().filter(notNull);
     } catch (error) {
@@ -3553,7 +3461,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     }
 
     if (!result && isString(input)) {
-      const matched = await this.matchVariantsForConfig(input, undefined, config);
+      const matched = await this.matchShortcutMemberVariants(input, config);
       for (const match of matched) {
         const [raw, inputWithoutVariant, handles] = match;
         if (raw !== inputWithoutVariant) {
@@ -3693,7 +3601,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
     const [raw, , parentVariants] = parent;
     const shortcutClass = toEscapedSelector(raw);
-    const shortcutName = `${toEscapedSelector(raw.slice(0, raw.length - parseClassToken(raw).conditions.reduce((length, condition) => length + condition.length + 1, 0)))}\0`;
+    // Under an `@apply` alias the sort key still names the shortcut, so `@apply btn btn--large` orders the members as the classes do.
+    const token = context.rawSelector;
+    const shortcutName = `${toEscapedSelector(token.slice(0, token.length - parseClassToken(token).conditions.reduce((length, condition) => length + condition.length + 1, 0)))}\0`;
     const hasRawOutput = parsed.some(isRawUtil);
     const shortcutOutputGroup = {};
     let shortcutOutputIndex = 0;

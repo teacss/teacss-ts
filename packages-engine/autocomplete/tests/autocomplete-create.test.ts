@@ -64,6 +64,37 @@ test("preserves complete language suffixes while completing declarations and fil
   expect(result?.resolveReplacement("p:4@lang-zh-CN")).toEqual({ start, end: start + "p:@lang-zh-CN".length, replacement: "p:4@lang-zh-CN" });
 });
 
+test("completes the text before the cursor and keeps what follows its segment", async () => {
+  const generator = await createGenerator({
+    rules: [
+      ["p:4", { padding: "1rem" }],
+      ["p:8", { padding: "2rem" }],
+    ],
+    variants: [
+      (matcher) => {
+        for (const condition of ["@hover", "@md", "!"]) if (matcher.endsWith(condition)) return { matcher: matcher.slice(0, -condition.length) };
+      },
+    ],
+  });
+  const autocomplete = createAutocomplete(generator);
+
+  async function accept(content: string, marker: string) {
+    const cursor = content.indexOf(marker) + marker.length;
+    const result = await autocomplete.suggestInFile(content, cursor);
+    return result?.suggestions.map(([, label]) => {
+      const { start, end, replacement } = result.resolveReplacement(label);
+      return content.slice(0, start) + replacement + content.slice(end);
+    });
+  }
+
+  expect(await accept('<p class="p:4@hover">', "p:")).toEqual(['<p class="p:4@hover">', '<p class="p:8@hover">']);
+  expect(await accept('<p class="p:4!">', "p:")).toEqual(['<p class="p:4!">', '<p class="p:8!">']);
+  expect(await accept('<p class="{p:4;p:}@md">', ";p:")).toEqual(['<p class="{p:4;p:4}@md">', '<p class="{p:4;p:8}@md">']);
+  expect(await accept(".a { @apply m:2 p:; }", " p:")).toEqual([".a { @apply m:2 p:4; }", ".a { @apply m:2 p:8; }"]);
+  expect(await accept('<p className={cn("m:2", ok && `x p:`)}>', "x p:")).toEqual(['<p className={cn("m:2", ok && `x p:4`)}>', '<p className={cn("m:2", ok && `x p:8`)}>']);
+  expect(await accept('<p class="p:4@hover@md">', "@hover")).toEqual(['<p class="p:4@hover@md">']);
+});
+
 test("locates processed utilities with regular-expression metacharacters literally", async () => {
   const autocomplete = createAutocomplete(
     await createGenerator({

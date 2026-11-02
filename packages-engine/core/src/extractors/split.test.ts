@@ -456,6 +456,15 @@ describe("extractorSplit", () => {
     expect(invalidMdx.includes("d:flex")).toEqual(false);
   });
 
+  it("reads a block holding a regular expression in a script module, not a Svelte block", () => {
+    for (const id of ["a.js", "a.mjs", "a.cjs"]) {
+      const inFunction = extractorSplit.extract!({ code: 'function f(s){ if (s) {/a}/.test(s); return <i className="{p:3}@md"/>; }', id } as never) as string[];
+      const inObject = extractorSplit.extract!({ code: 'const o = {/x}/g.source}; const el = <p className="{p:1}@md"/>', id } as never) as string[];
+      expect(inFunction.includes("p:3@md")).toEqual(true);
+      expect(inObject.includes("p:1@md")).toEqual(true);
+    }
+  });
+
   it("uses file-aware JSX policies without treating mixed documents as JSX-only", () => {
     const typescript = extractorSplit.extract!({ code: 'const x=<T>value; const classes="{stack-row}@hover"; // </T>\nconst y=1;', id: "x.ts" } as never) as string[];
     const tsx = extractorSplit.extract!({ code: 'const view=<X>"hello {stack-row}@hover</X>; const later="";', id: "x.tsx" } as never) as string[];

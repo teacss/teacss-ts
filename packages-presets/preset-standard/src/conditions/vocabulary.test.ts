@@ -8,7 +8,7 @@ describe("condition vocabulary", () => {
     expect(DEFAULT_BREAKPOINTS.md).toEqual("1024px");
     expect(DEFAULT_CONTAINERS.sm).toEqual("24rem");
     expect(ROOT_CONDITION_AXES).toEqual({ dark: "appearance", light: "appearance", "surface-hairline": "surface", "surface-layered": "surface" });
-    expect(DIRECTIONS.rtl).toEqual('[dir="rtl"] ');
+    expect(DIRECTIONS.rtl).toEqual(':is([dir="rtl"],[dir="rtl"] *)');
     expect(MEDIA_FEATURES["forced-colors"]).toEqual("@media (forced-colors: active)");
     expect(PSEUDO_CLASSES.hover).toEqual(":hover");
     expect(PSEUDO_FUNCTIONS.nth).toEqual(":nth-child");

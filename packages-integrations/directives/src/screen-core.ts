@@ -13,7 +13,7 @@ function breakpointWidth(size: unknown): ComparableWidth | undefined {
 
 /** Resolve an `@screen` value to the media-query condition shared by CSS adapters. */
 export function resolveScreenQuery(rawBreakpoint: string, theme: object): string | undefined {
-  let breakpointName = rawBreakpoint.trim();
+  let breakpointName = rawBreakpoint.replace(/\/\*[\s\S]*?\*\//g, "").trim();
   if (!breakpointName) return;
 
   let prefix = "";

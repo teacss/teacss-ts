@@ -77,14 +77,61 @@ interface SuggestionIndex {
   internalPrefixes: Set<string>;
 }
 
-/** Literal `^prefix:` extraction, mirroring the autocomplete-facing shape of dynamic rules. */
-function literalRulePrefix(matcher: RegExp): string | undefined {
-  if (intrinsicRegExpFlags(matcher)) return;
+/** More spellings than this reads as a pattern, not a list of names. */
+const MAX_RULE_PREFIXES = 256;
+
+/** Each spelling of a regex sequence up to a `:`, `|` or `)` at `start`, and the index after it. */
+function expandPrefixSequence(source: string, start: number): { end: number; spellings: string[] } | undefined {
+  let spellings = [""];
+  let index = start;
+  while (index < source.length && source[index] !== ":" && source[index] !== "|" && source[index] !== ")") {
+    let options: string[];
+    if (/[A-Za-z0-9_-]/.test(source[index])) {
+      options = [source[index]];
+      index++;
+    } else if (source[index] === "[") {
+      const close = source.indexOf("]", index);
+      const body = close === -1 ? "" : source.slice(index + 1, close);
+      if (!/^(?:[A-Za-z0-9](?:-[A-Za-z0-9])?)+$/.test(body)) return;
+      options = [];
+      for (const [, from, to = from] of body.matchAll(/(.)(?:-(.))?/g)) {
+        for (let code = from.charCodeAt(0); code <= to.charCodeAt(0); code++) appendOwn(options, String.fromCharCode(code));
+      }
+      index = close + 1;
+    } else if (source[index] === "(") {
+      index += source.startsWith("(?:", index) ? 3 : 1;
+      if (source[index] === "?") return;
+      options = [];
+      for (;;) {
+        const alternative = expandPrefixSequence(source, index);
+        if (!alternative) return;
+        for (const spelling of alternative.spellings) appendOwn(options, spelling);
+        index = alternative.end;
+        if (source[index] !== "|") break;
+        index++;
+      }
+      if (source[index] !== ")") return;
+      index++;
+    } else {
+      return;
+    }
+    if (source[index] === "?") {
+      appendOwn(options, "");
+      index++;
+    }
+    if (spellings.length * options.length > MAX_RULE_PREFIXES) return;
+    spellings = spellings.flatMap((spelling) => options.map((option) => spelling + option));
+  }
+  return { end: index, spellings };
+}
+
+/** The `prefix:` spellings of a dynamic rule, literal (`^w:`) or a list of names (`^(?:(min|max)-)?([wh]):`). */
+function literalRulePrefixes(matcher: RegExp): string[] {
+  if (intrinsicRegExpFlags(matcher)) return [];
   const source = intrinsicRegExpSource(matcher);
-  if (!source.startsWith("^")) return;
-  let end = 1;
-  while (end < source.length && /[A-Za-z0-9_-]/.test(source[end])) end++;
-  return source[end] === ":" && end > 1 ? source.slice(1, end) : undefined;
+  if (!source.startsWith("^")) return [];
+  const expanded = expandPrefixSequence(source, 1);
+  return expanded && source[expanded.end] === ":" ? expanded.spellings.filter(Boolean) : [];
 }
 
 /** Mirror rule matching without consulting shared prototype metadata. */
@@ -150,19 +197,45 @@ export function suggestionIndexFor(config: SuggestionSource): SuggestionIndex {
     values.add(key.slice(separator + 1));
   }
   for (const rule of ownArrayValues(config.rulesDynamic)) {
-    const prefix = literalRulePrefix(rule[0]);
-    if (prefix == null) continue;
-    for (const configuredPrefix of configuredRulePrefixes(rule)) {
-      // Diagnostic tokens split at their first colon, including one supplied by metadata.
-      const qualified = (configuredPrefix + prefix).split(":", 1)[0];
-      if (ruleMetadataValue(rule, "internal")) internalPrefixes.add(qualified);
-      else if (!prefixValues.has(qualified)) dynamicPrefixes.add(qualified);
+    for (const prefix of literalRulePrefixes(rule[0])) {
+      for (const configuredPrefix of configuredRulePrefixes(rule)) {
+        // Diagnostic tokens split at their first colon, including one supplied by metadata.
+        const qualified = (configuredPrefix + prefix).split(":", 1)[0];
+        if (ruleMetadataValue(rule, "internal")) internalPrefixes.add(qualified);
+        else if (!prefixValues.has(qualified)) dynamicPrefixes.add(qualified);
+      }
     }
   }
 
   const index: SuggestionIndex = { prefixValues, dynamicPrefixes, internalPrefixes };
   suggestionIndexes.set(rulesStaticMap, index);
   return index;
+}
+
+/** The prefixes a suggestion may name. */
+export function suggestedPrefixes(config: SuggestionSource): string[] {
+  const { prefixValues, dynamicPrefixes } = suggestionIndexFor(config);
+  return [...prefixValues.keys(), ...dynamicPrefixes];
+}
+
+/** CSS property → the prefixes that set it (`display` → `d`). */
+export type PropertyPrefixes = ReadonlyMap<string, ReadonlySet<string>>;
+
+/**
+ * Group `[property, prefix]` pairs: `prefix` sets the CSS `property`. A property
+ * that is itself a known prefix is left out, since a token written with it is
+ * not unmatched for its name.
+ */
+export function createPropertyPrefixes(pairs: Iterable<readonly [property: string, prefix: string]>, config: SuggestionSource): PropertyPrefixes {
+  const { prefixValues, dynamicPrefixes, internalPrefixes } = suggestionIndexFor(config);
+  const result = new Map<string, Set<string>>();
+  for (const [property, prefix] of pairs) {
+    if (property === prefix || prefixValues.has(property) || dynamicPrefixes.has(property) || internalPrefixes.has(property)) continue;
+    const prefixes = result.get(property);
+    if (prefixes) prefixes.add(prefix);
+    else result.set(property, new Set([prefix]));
+  }
+  return result;
 }
 
 /** Bounded Levenshtein distance; returns Infinity beyond `limit`. */
@@ -239,8 +312,13 @@ function nearMissScore(written: string, candidate: string, gate: NearMissGate): 
  * Returns `undefined` for candidates the vocabulary cannot say anything useful
  * about — extracted source text is full of `word:word` shapes, and silence
  * beats noise when no known or near-known prefix is involved.
+ *
+ * A token written with a CSS property name a prefix sets (`width:10`, which
+ * `w:10` writes) suggests that prefix when the caller confirms it read a class
+ * value. Otherwise it stays unreported: a whole-source scan also reads inline
+ * `style` attributes (`style="width:10px"`).
  */
-export function rankUnmatchedSuggestions(token: string, config: SuggestionSource, options: { confirmedIntent?: boolean } = {}): string[] | undefined {
+export function rankUnmatchedSuggestions(token: string, config: SuggestionSource, options: { confirmedIntent?: boolean; propertyPrefixes?: PropertyPrefixes } = {}): string[] | undefined {
   const { body: base } = parseClassToken(token);
   const suffix = token.slice(base.length);
   const separator = base.indexOf(":");
@@ -252,13 +330,24 @@ export function rankUnmatchedSuggestions(token: string, config: SuggestionSource
   const ranked: { suggestion: string; score: number }[] = [];
   const knownPrefix = prefixValues.has(prefix) || dynamicPrefixes.has(prefix) || internalPrefixes.has(prefix) || matchesAnyDynamicRule(base, config.rulesDynamic);
 
-  if (knownPrefix) {
-    // Known prefix, unmatched value: suggest the nearest known values.
-    for (const known of prefixValues.get(prefix) ?? []) {
+  const appendNearValues = (candidate: string) => {
+    for (const known of prefixValues.get(candidate) ?? []) {
       if (known === value) continue;
       const score = nearMissScore(value, known, KNOWN_PREFIX_VALUE_GATE);
-      if (score !== undefined) appendOwn(ranked, { suggestion: `${prefix}:${known}`, score });
+      if (score !== undefined) appendOwn(ranked, { suggestion: `${candidate}:${known}`, score });
     }
+  };
+
+  const aliases = options.propertyPrefixes?.get(prefix);
+  if (aliases) {
+    if (!options.confirmedIntent) return undefined;
+    for (const alias of aliases) {
+      appendOwn(ranked, { suggestion: `${alias}:${value}`, score: 0 });
+      if (!prefixValues.get(alias)?.has(value)) appendNearValues(alias);
+    }
+  } else if (knownPrefix) {
+    // Known prefix, unmatched value: suggest the nearest known values.
+    appendNearValues(prefix);
   } else {
     if (!options.confirmedIntent && prefix.length < MIN_UNKNOWN_PREFIX_LENGTH) return undefined;
     // Unknown prefix: suggest near-miss prefixes, preferring ones that carry
@@ -290,7 +379,7 @@ export function rankUnmatchedSuggestions(token: string, config: SuggestionSource
  * that `compiles` accepts. A known or near-known prefix is reported even when
  * none of its suggestions compiles.
  */
-export function diagnoseUnmatchedToken(token: string, config: SuggestionSource, options: { compiles?: (suggestion: string) => boolean; confirmedIntent?: boolean } = {}): string[] | undefined {
+export function diagnoseUnmatchedToken(token: string, config: SuggestionSource, options: { compiles?: (suggestion: string) => boolean; confirmedIntent?: boolean; propertyPrefixes?: PropertyPrefixes } = {}): string[] | undefined {
   const compiles = options.compiles;
   return rankUnmatchedSuggestions(token, config, options)
     ?.filter((suggestion) => !compiles || compiles(suggestion))

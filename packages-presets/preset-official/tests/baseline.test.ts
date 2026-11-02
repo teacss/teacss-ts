@@ -186,6 +186,33 @@ const changed = new Set<string>([
   "table-scroll",
   "tab-list",
   "mockup-code-body",
+  // teacss-rs #652, #663: one stacking scale across content parts, pinned table
+  // cells, sticky footers, the dock and overlays; collapse motion keeps a child's
+  // ring; logical sheet sides follow the writing mode.
+  "tooltip-content",
+  "table--pin-cols",
+  "avatar",
+  "join",
+  "collapse-motion",
+  "sheet-motion",
+  "sheet--block-start",
+  "sheet--inline-end",
+  "sheet--block-end",
+  "sheet--inline-start",
+  // teacss-rs #673, #682: scrollers pad both axes without negative margins.
+  "carousel",
+  "carousel--vertical",
+  // teacss-rs #690: the card clips without becoming a scroll container.
+  "card",
+  // teacss-rs #699, #700, #702: icon slots also take Icons glyphs.
+  "control-icon",
+  "alert",
+  "alert-title",
+  "badge",
+  "dock-item",
+  "kbd",
+  "list-media--icon",
+  "menu-indicator",
 ]);
 const added: string[] = [
   // v08 §2.1

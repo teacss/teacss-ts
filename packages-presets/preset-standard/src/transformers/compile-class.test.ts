@@ -432,6 +432,44 @@ describe("transformerCompileClass — markup attribute bodies", () => {
       expect(shortcuts.find((s) => s[0] === name)?.[1]).toBe("p:4 m:2");
     }
   });
+
+  it("keeps a Svelte word glued to an interpolation whole", async () => {
+    for (const [body, kept] of [
+      ["d:flex btn-{size} p:4", "btn-{size}"],
+      ["d:flex {size}-lg p:4", "{size}-lg"],
+      ["d:flex p:{n} m:1", "p:{n}"],
+      ["d:flex text-color:{tone}-500 m:1", "text-color:{tone}-500"],
+      ["d:flex btn-{a ? 'x y' : 'z'}-lg m:1", "btn-{a ? 'x y' : 'z'}-lg"],
+      ["d:flex hover:(bg-color:{tone} p:2) m:1", "hover:(bg-color:{tone} p:2)"],
+      ["\n  d:flex\n  btn-{size}\n  m:1\n", "btn-{size}"],
+    ]) {
+      const { out } = await run(`<div class=":css: ${body}"></div>`, undefined, { generator: await makeGen(), tokens: new Set(), id: "/p/a.svelte" });
+      expect(out).toBe(`<div class="${compiledName(out)} ${kept}"></div>`);
+    }
+  });
+
+  it("keeps the words after an unclosed bracket static in Svelte", async () => {
+    for (const [body, kept, compiled] of [
+      ["p:4 [x {a} m:1 d:flex", "{a}", "p:4 [x m:1 d:flex"],
+      ["p:4 a(b {x} m:1", "{x}", "p:4 a(b m:1"],
+      ["p:4 ( [x] btn-{size} m:1", "btn-{size}", "p:4 ( [x] m:1"],
+    ]) {
+      const generator = await makeGen();
+      const { out, shortcuts } = await run(`<div class=":css: ${body}"></div>`, undefined, { generator, tokens: new Set(), id: "/p/a.svelte" });
+      const reference = await run(`<div class=":css: ${compiled}"></div>`, undefined, { generator: await makeGen(), tokens: new Set(), id: "/p/a.svelte" });
+      expect(out).toBe(reference.out.replace('">', ` ${kept}">`));
+      expect(shortcuts).toEqual(reference.shortcuts);
+    }
+  });
+
+  it("reads past comments, regular expressions and division in a Svelte interpolation", async () => {
+    for (const kept of ["{/* } */ a}", "{a // }\n}", "{/}/.test(x) ? 'a' : 'b'}", "{x ? /[/}]/ : y}", "{a / b} {(c) / 2}", "{a++ / 2}", "{b-- / 3}", `{\`$\{'}'}\`}`, `{\`$\{'\`'}\`}`, "{() => { return /}/.test(x); }}"]) {
+      const { out, shortcuts } = await run(`<div class=":css: p:4 ${kept} m:1"></div>`, undefined, { generator: await makeGen(), tokens: new Set(), id: "/p/a.svelte" });
+      const name = compiledName(out)!;
+      expect(out).toBe(`<div class="${name} ${kept}"></div>`);
+      expect(shortcuts.find((s) => s[0] === name)?.[1]).toBe("p:4 m:1");
+    }
+  });
 });
 
 describe("transformerCompileClass — host string semantics", () => {

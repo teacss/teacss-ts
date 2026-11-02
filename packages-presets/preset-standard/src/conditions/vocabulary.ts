@@ -60,10 +60,10 @@ export const MEDIA_FEATURES: Record<string, string> = {
   noscript: "@media (scripting: none)",
 };
 
-/** Direction conditions → ancestor `[dir=…]` prefix. */
+/** Direction conditions → a guard on the styled element, so `dir` may sit on it or on any ancestor, including a relational context. */
 export const DIRECTIONS: Record<string, string> = {
-  rtl: '[dir="rtl"] ',
-  ltr: '[dir="ltr"] ',
+  rtl: ':is([dir="rtl"],[dir="rtl"] *)',
+  ltr: ':is([dir="ltr"],[dir="ltr"] *)',
 };
 
 /** Named pseudo-classes → their CSS selector suffix. */

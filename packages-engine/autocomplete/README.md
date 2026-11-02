@@ -15,8 +15,10 @@ await autocomplete.suggest("bg-color:r");
 await autocomplete.suggestInFile(code, offset);
 ```
 
-File-aware suggestions support quoted class attributes and valid unquoted HTML
-values such as `class=p:4`.
+File-aware suggestions support quoted class attributes, valid unquoted HTML
+values such as `class=p:4`, strings inside a class attribute's `{…}` expression,
+and every operand of `@apply` and `--at-apply:`. They complete the text before
+the cursor, and each one replaces the whole class or variant-group member.
 
 Results are bounded to 1,000 suggestions and 600,000 characters. Candidate
 scanning, template concurrency, and caching also have independent limits.

@@ -1,4 +1,5 @@
 export * from "./condition";
+export { isPseudoElementChain } from "./condition-pseudo-elements";
 export * from "./condition-variant";
 export * from "./config";
 export * from "./constants";

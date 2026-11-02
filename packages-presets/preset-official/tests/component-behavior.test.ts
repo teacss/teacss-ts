@@ -158,7 +158,7 @@ describe("component selector behavior", () => {
   it("pins only a table's own sections and row headers", async () => {
     expect(await declarations("table--pin-rows", "top")).toEqual([":where(.table--pin-rows)>thead{top:0}"]);
     expect(await declarations("table--pin-rows", "bottom")).toEqual([":where(.table--pin-rows)>tfoot{bottom:0}"]);
-    expect(await declarations("table--pin-cols", "z-index")).toEqual([":where(.table--pin-cols)>tbody>tr>th{z-index:1}", ":where(.table--pin-cols)>:is(thead,tfoot)>tr>:first-child{z-index:2}"]);
+    expect(await declarations("table--pin-cols", "z-index")).toEqual([":where(.table--pin-cols)>:is(thead,tfoot)>tr>:first-child,:where(.table--pin-cols)>tbody>tr>th{z-index:3}"]);
     expect(await declarations("table-row", "border-block-end-width")).toEqual([":where(.table-row)>:is(th,td){border-block-end-width:1px}"]);
   });
 
@@ -254,26 +254,6 @@ describe("component selector behavior", () => {
     expect(await declarations("article", "text-decoration-line")).toEqual([`:where(.article a)${exclusion}{text-decoration-line:underline}`]);
   });
 
-  it("reverses inline-end sheet entry and exit in RTL without displacing the open sheet", async () => {
-    expect(await declarations("sheet--inline-end", "--T-translate-x")).toEqual([
-      ".sheet--inline-end{--T-translate-x:calc(var(--spacing) * 1)}",
-      ".sheet--inline-end:where(:dir(rtl)){--T-translate-x:calc(var(--spacing) * -1)}",
-      ".sheet--inline-end[open]{--T-translate-x:calc(var(--spacing) * 0)}",
-      "@starting-style .sheet--inline-end[open]{--T-translate-x:calc(var(--spacing) * 1)}",
-      "@starting-style .sheet--inline-end:where(:dir(rtl))[open]{--T-translate-x:calc(var(--spacing) * -1)}",
-    ]);
-  });
-
-  it("reverses inline-start sheet entry and exit in RTL without displacing the open sheet", async () => {
-    expect(await declarations("sheet--inline-start", "--T-translate-x")).toEqual([
-      ".sheet--inline-start{--T-translate-x:calc(var(--spacing) * -1)}",
-      ".sheet--inline-start:where(:dir(rtl)){--T-translate-x:calc(var(--spacing) * 1)}",
-      ".sheet--inline-start[open]{--T-translate-x:calc(var(--spacing) * 0)}",
-      "@starting-style .sheet--inline-start[open]{--T-translate-x:calc(var(--spacing) * -1)}",
-      "@starting-style .sheet--inline-start:where(:dir(rtl))[open]{--T-translate-x:calc(var(--spacing) * 1)}",
-    ]);
-  });
-
   it("matches the indicator's own direction with a zero-specificity base", async () => {
     expect(await declarations("indicator-item", "--T-translate-x")).toEqual([":where(.indicator-item){--T-translate-x:50%}", ":where(.indicator-item:dir(rtl)){--T-translate-x:-50%}"]);
   });
@@ -296,9 +276,45 @@ describe("component selector behavior", () => {
   });
 
   it("paints the sticky modal footer over body layers and the fixed dock at the fab layer", async () => {
-    expect(await declarations("modal-footer", "z-index")).toEqual([".modal-footer{z-index:2}"]);
+    expect(await declarations("modal-footer", "z-index")).toEqual([".modal-footer{z-index:4}"]);
     expect(await declarations("dock", "z-index")).toEqual([".dock{z-index:40}"]);
     expect(await declarations("fab", "z-index")).toEqual([".fab{z-index:40}"]);
+  });
+
+  it("paints a tooltip above the dock and a focused joined control above a hovered one", async () => {
+    expect(await declarations("tooltip-content", "z-index")).toEqual([".tooltip-content{z-index:50}"]);
+    expect(await declarations("join", "z-index")).toEqual([".join>*:hover{z-index:1}", ".join>*:focus-within{z-index:2}"]);
+    expect(await declarations("join-separator", "z-index")).toEqual([".join-separator{z-index:2}"]);
+  });
+
+  it("keeps an avatar's image layer inside the avatar", async () => {
+    expect(await declarations("avatar", "isolation")).toEqual([".avatar{isolation:isolate}"]);
+  });
+
+  it("pads scrollers on both axes for an edge item's ring without negative margins", async () => {
+    for (const name of ["carousel", "tab-list"]) {
+      expect(await declarations(name, "padding")).toEqual([`.${name}{padding:calc(var(--spacing)*1)}`]);
+      expect(await declarations(name, "scroll-padding")).toEqual([`.${name}{scroll-padding:calc(var(--spacing)*1)}`]);
+    }
+    for (const property of ["margin", "margin-top", "margin-bottom"]) expect(await declarations("carousel", property)).toEqual([]);
+    for (const property of ["padding-left", "padding-right", "margin-left", "margin-right"]) expect(await declarations("carousel--vertical", property)).toEqual([]);
+  });
+
+  it("clips a card without making it a scroll container or shrinking its content height", async () => {
+    expect(await declarations("card", "overflow")).toEqual([".card{overflow:clip}"]);
+    expect(await declarations("card", "min-block-size")).toEqual([]);
+  });
+
+  it("sizes, insets and enters logical sheet sides along the text flow only", async () => {
+    const physical = ["width", "height", "max-width", "max-height", "top", "right", "bottom", "left", "translate", "--T-translate-x", "--T-translate-y", "margin-top", "margin-bottom", "margin-left", "margin-right"];
+    for (const side of ["block-start", "block-end", "inline-start", "inline-end"]) {
+      for (const property of physical) expect(await declarations(`sheet--${side}`, property)).toEqual([]);
+    }
+    expect(await declarations("sheet--inline-end", "inline-size")).toEqual([".sheet--inline-end{inline-size:min(24rem,90vi)}"]);
+    expect(await declarations("sheet--inline-end", "block-size")).toEqual([".sheet--inline-end{block-size:100dvb}"]);
+    expect(await declarations("sheet--block-start", "max-block-size")).toEqual([".sheet--block-start{max-block-size:85dvb}"]);
+    expect(await declarations("sheet--inline-start", "margin-inline-start")).toEqual([".sheet--inline-start{margin-inline-start:calc(var(--spacing)*-1)}", ".sheet--inline-start[open]{margin-inline-start:0}", "@starting-style .sheet--inline-start[open]{margin-inline-start:calc(var(--spacing)*-1)}"]);
+    expect(await declarations("sheet-motion", "transition")).toContain(".sheet-motion{transition:opacity 150ms ease-out,translate 150ms ease-out,margin 150ms ease-out,display 150ms allow-discrete,overlay 150ms allow-discrete}");
   });
 
   it("keeps a focused item's ring inside scrolling and collapsing panels", async () => {
@@ -307,6 +323,9 @@ describe("component selector behavior", () => {
     expect(await declarations("collapse-content", "overflow-clip-margin")).toEqual([".collapse-content{overflow-clip-margin:4px}"]);
     expect((await declarations("collapse", "overflow")).filter((entry) => !entry.startsWith("@"))).toEqual([".collapse::details-content{overflow:clip}"]);
     expect(await declarations("collapse", "overflow-clip-margin")).toEqual([".collapse::details-content{overflow-clip-margin:4px}"]);
+    const motion = "details.collapse-motion::details-content";
+    expect((await declarations("collapse-motion", "overflow")).at(0)).toEndWith(`${motion}{overflow:clip}`);
+    expect((await declarations("collapse-motion", "overflow-clip-margin")).at(0)).toEndWith(`${motion}{overflow-clip-margin:4px}`);
   });
 
   it("gives the color input a system border in forced colors", async () => {

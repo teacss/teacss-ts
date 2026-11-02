@@ -280,7 +280,14 @@ export async function checkGeist(page, fixture, result, check) {
         const nodes = [...document.querySelectorAll('[id^="sheet-"]')];
         const readSheet = (node) => {
           const s = getComputedStyle(node);
-          return { id: node.id, corners: [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomLeftRadius, s.borderBottomRightRadius], translate: s.translate, opacity: s.opacity, duration: s.transitionDuration };
+          return {
+            id: node.id,
+            corners: [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomLeftRadius, s.borderBottomRightRadius],
+            translate: s.translate,
+            margins: { "block-start": s.marginBlockStart, "block-end": s.marginBlockEnd, "inline-start": s.marginInlineStart, "inline-end": s.marginInlineEnd },
+            opacity: s.opacity,
+            duration: s.transitionDuration,
+          };
         };
         for (const node of nodes) {
           node.dir = direction;
@@ -292,15 +299,17 @@ export async function checkGeist(page, fixture, result, check) {
         await Promise.all(nodes.flatMap((node) => node.getAnimations().map((animation) => animation.finished)));
         return { closed, open: nodes.map(readSheet) };
       }, direction);
-      const offsets = { "block-start": "0px -4px", "block-end": "0px 4px", "inline-start": direction === "rtl" ? "4px" : "-4px", "inline-end": direction === "rtl" ? "-4px" : "4px", top: "0px -4px", bottom: "0px 4px", left: "-4px", right: "4px" };
+      const offsets = { top: "0px -4px", bottom: "0px 4px", left: "-4px", right: "4px" };
+      const side = (sheet) => sheet.id.slice(6);
+      const logical = (sheet) => side(sheet) in sheet.margins;
       for (const sheet of [...sheets.closed, ...sheets.open])
         check(
           `${direction} ${sheet.id} viewport corners are square`,
           sheet.corners.every((radius) => radius === "0px"),
           sheet,
         );
-      for (const sheet of sheets.closed) check(`${direction} ${sheet.id} exits by 4px with opacity`, sheet.translate === offsets[sheet.id.slice(6)] && sheet.opacity === "0", sheet);
-      for (const sheet of sheets.open) check(`${direction} ${sheet.id} opens in place in 150ms`, sheet.translate === "0px" && sheet.opacity === "1" && sheet.duration.split(", ").every((value) => value === "0.15s"), sheet);
+      for (const sheet of sheets.closed) check(`${direction} ${sheet.id} exits by 4px with opacity`, (logical(sheet) ? sheet.margins[side(sheet)] === "-4px" : sheet.translate === offsets[side(sheet)]) && sheet.opacity === "0", sheet);
+      for (const sheet of sheets.open) check(`${direction} ${sheet.id} opens in place in 150ms`, (logical(sheet) ? sheet.margins[side(sheet)] === "0px" : sheet.translate === "0px") && sheet.opacity === "1" && sheet.duration.split(", ").every((value) => value === "0.15s"), sheet);
     }
     check("dock action has a control radius", (await read("dock-control")).radius === "4px");
     const crossfade = await read("crossfade");

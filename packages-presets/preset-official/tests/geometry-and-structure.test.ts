@@ -70,12 +70,9 @@ describe("physical sheet edges", () => {
   ] as const;
 
   for (const [edge, logical] of pairs) {
-    test(`${edge} matches ${logical} in LTR horizontal text without mirroring`, () => {
-      const expected = body(logical)
-        .filter((token) => !token.includes(":dir(rtl)"))
-        .map(toPhysical)
-        .sort();
-      expect([...body(edge)].sort()).toEqual(expected);
+    test(`${edge} takes the placement of ${logical} in LTR horizontal text without mirroring`, () => {
+      const placement = (name: string) => body(name).filter((token) => /^(i|border|p|rd)[-:]/u.test(token));
+      expect(placement(edge).sort()).toEqual(placement(logical).map(toPhysical).sort());
       expect(body(edge).some((token) => token.includes("dir(rtl)"))).toBe(false);
     });
   }
@@ -105,17 +102,36 @@ describe("teacss-rs #638 surfaces and layering", () => {
     expect(declaration(reduced, "background-color")).toEndWith("!important");
   });
 
-  test("pinned table rows paint above the layered components a cell can hold", () => {
-    const zIndexes = (name: string, scope = "") =>
-      body(name)
-        .filter((token) => token.startsWith("z-index:") && token.includes(scope))
-        .map((token) => Number(token.slice("z-index:".length).split("@")[0]));
-    const pinned = zIndexes("table--pin-rows");
-    expect(pinned).toHaveLength(2);
-    for (const [name, scope] of [["avatar"], ["avatar-image"], ["indicator-item"], ["step-marker"], ["floating-label"], ["filter"], ["join"], ["table--pin-cols", "tbody"]] as const) {
-      const layers = zIndexes(name, scope);
+  const zIndexes = (name: string) =>
+    body(name)
+      .filter((token) => token.startsWith("z-index:"))
+      .map((token) => Number(token.slice("z-index:".length).split("@")[0]));
+  const inFlowParts = ["avatar", "avatar-image", "indicator-item", "step-marker", "floating-label", "filter", "join", "join-separator", "dropzone-input", "mockup-phone-camera"];
+
+  test("pinned table cells paint above the layered components a cell can hold", () => {
+    const columns = zIndexes("table--pin-cols");
+    const rows = zIndexes("table--pin-rows");
+    expect([columns.length, rows.length]).toEqual([2, 2]);
+    for (const name of inFlowParts) {
+      const layers = zIndexes(name);
       expect({ name, layers: layers.length > 0 }).toEqual({ name, layers: true });
-      for (const layer of layers) expect({ name, layer, below: pinned.every((pin) => pin > layer) }).toEqual({ name, layer, below: true });
+      for (const layer of layers) expect({ name, layer, below: columns.every((pin) => pin > layer) }).toEqual({ name, layer, below: true });
+    }
+    for (const column of columns) expect(rows.every((row) => row > column)).toBe(true);
+  });
+
+  test("sticky and fixed bars paint above in-flow layers and below overlays", () => {
+    const inFlow = Math.max(...[...inFlowParts, "table--pin-rows", "table--pin-cols"].flatMap((name) => zIndexes(name)));
+    const footer = zIndexes("modal-footer");
+    expect(footer).toHaveLength(1);
+    expect(footer[0]).toBeGreaterThanOrEqual(inFlow);
+    const dock = zIndexes("dock");
+    expect(dock).toEqual(zIndexes("fab"));
+    expect(dock[0]).toBeGreaterThan(inFlow);
+    for (const overlay of ["dropdown-content", "toast", "tooltip-content"]) {
+      const layers = zIndexes(overlay);
+      expect({ overlay, layers: layers.length > 0 }).toEqual({ overlay, layers: true });
+      for (const layer of layers) expect({ overlay, layer, above: layer > (dock[0] ?? 0) }).toEqual({ overlay, layer, above: true });
     }
   });
 });

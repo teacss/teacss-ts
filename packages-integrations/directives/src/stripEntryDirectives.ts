@@ -12,17 +12,21 @@ const ENTRY_STATEMENT_DIRECTIVES = new Set(["presets", "source", "shortcut", "sa
  * A file carrying a bare top-level `@teacss` statement is the entry itself:
  * its directives feed config parsing and the splice step owns their removal,
  * so it is left untouched. `css` is `code.original` as the stylesheet reads
- * it, offset for offset, with line comments blanked.
+ * it, offset for offset, with line comments blanked. Returns where each removed
+ * rule starts.
  */
-export function stripStrayEntryDirectives(code: MagicStringLike, css: string): void {
-  if (!css.includes("@")) return;
+export function stripStrayEntryDirectives(code: MagicStringLike, css: string): ReadonlySet<number> {
+  const removed = new Set<number>();
+  if (!css.includes("@")) return removed;
   const rules = scanTopLevelAtRules(css);
-  if (rules.some((rule) => rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block")) return;
+  if (rules.some((rule) => rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block")) return removed;
   for (const rule of rules) {
     if (ENTRY_STATEMENT_DIRECTIVES.has(rule.name) ? rule.terminator === ";" : rule.name === "custom" && (rule.terminator === "block" || rule.terminator === ";")) {
       code.remove(rule.start, rule.end);
+      removed.add(rule.start);
     }
   }
+  return removed;
 }
 
 /** Whether the stylesheet contains any stray entry directive worth a strip pass. */

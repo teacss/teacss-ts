@@ -12,7 +12,7 @@ export interface ResolveEntryResult {
   unknown: string[];
   /** Whether the entry has a `@teacss;` placeholder. */
   hasTeacss: boolean;
-  /** Absolute config dependencies: followed imports, sourced CSS, package preset entries, and local preset modules. */
+  /** Absolute config dependencies: followed and missing imports, sourced CSS, package preset entries, and local preset modules. */
   sources: string[];
 }
 
@@ -70,6 +70,7 @@ function scanSourceDirectives(snapshot: SourceDeclarationSnapshot): SourceDirect
  */
 async function resolveEntry(entryCss: string, base: string, entryFile: string | undefined, /** @internal Unsaved CSS text keyed by absolute filename; never committed or written. */ sourceOverrides: ReadonlyMap<string, string> | undefined, evidence: { attempt?: SourceDeclarationAttempt }): Promise<ResolveEntryResult> {
   const imports = expandEntryImports(entryCss, base, entryFile, sourceOverrides);
+  const importSources = [...imports.files, ...imports.missing];
   const entry = parseEntry(imports.css);
   let aliasIndex = 0;
   for (const block of entry.custom) if (block.alias) block.alias = imports.aliases[aliasIndex++];
@@ -87,7 +88,7 @@ async function resolveEntry(entryCss: string, base: string, entryFile: string | 
   });
   const [resolvedPresets, sourceScan] = await Promise.all([entry.presets.length ? resolvePresetGraph(entry.presets, base) : { presets: [], sources: [] }, sourceScanTask]).catch(async (error) => {
     await sourceScanTask.catch(() => undefined);
-    addPresetSourcesToError(error, imports.files);
+    addPresetSourcesToError(error, importSources);
     throw error;
   });
   const presets = resolvedPresets.presets;
@@ -118,7 +119,7 @@ async function resolveEntry(entryCss: string, base: string, entryFile: string | 
       if (entry.rolePalettes || aliases.length) candidatePreset.configResolved?.(config);
     },
   }).catch((error) => {
-    addPresetSourcesToError(error, [...imports.files, ...sourceScan.files, ...resolvedPresets.sources]);
+    addPresetSourcesToError(error, [...importSources, ...sourceScan.files, ...resolvedPresets.sources]);
     throw error;
   });
 
@@ -150,7 +151,7 @@ async function resolveEntry(entryCss: string, base: string, entryFile: string | 
       // The insertion point belongs to the entry file itself — a stray bare
       // `@teacss` inside an imported file must not flip it.
       hasTeacss: imports.files.length === 0 ? entry.hasTeacss : parseEntry(entryCss).hasTeacss,
-      sources: [...imports.files, ...sourceScan.files, ...resolvedPresets.sources],
+      sources: [...importSources, ...sourceScan.files, ...resolvedPresets.sources],
     },
     sourceScan.snapshot,
   );

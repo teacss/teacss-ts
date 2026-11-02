@@ -4,6 +4,11 @@ import { createConditionVariant } from "../condition-variant";
 import { createGenerator } from "../generator";
 import { isValidTargetSelector } from "./selector-target";
 
+it("accepts the namespace prefixes that need no @namespace", () => {
+  for (const valid of ["*|li", "|li", "*|*", "|*", "*|li.x>|a"]) expect(isValidTargetSelector(valid)).toEqual(true);
+  for (const invalid of ["svg|a", "*|", "|", "||li", "*||li", "*|.x"]) expect(isValidTargetSelector(invalid)).toEqual(false);
+});
+
 it("rejects empty attribute selectors including CSS whitespace and comments", () => {
   expect(isValidTargetSelector("[]")).toEqual(false);
   expect(isValidTargetSelector("li[]")).toEqual(false);

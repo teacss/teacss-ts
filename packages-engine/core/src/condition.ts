@@ -20,9 +20,10 @@
  */
 
 import { defineArrayAppend as appendOwn, ownArrayValues } from "./array-internal";
-import { countTopLevelPseudoElements, findTopLevelPseudoElement, hasNamedTopLevelPseudoElements, hasPseudoClassTail, isSupportedTopLevelPseudoElementChain } from "./condition-pseudo-elements";
+import { countTopLevelPseudoElements, findTopLevelPseudoElement, hasNamedTopLevelPseudoElements, hasPseudoClassTail, isSupportedTopLevelPseudoElementChain, TooManyPseudoElementsError } from "./condition-pseudo-elements";
 import { extensionValue } from "./extension-internal";
 import { toArray } from "./utils/basic";
+import { isValidCssSelector } from "./utils/selector-syntax";
 import { consumeSelectorEscape, consumeSelectorString, isValidTargetSelector, skipComments } from "./utils/selector-target";
 
 /** How an `@cond` segment is classified by its first character (after a NOT `!`). */
@@ -171,9 +172,12 @@ function isInvalidStructuralCondition(cond: ParsedCondition): boolean {
   if (cond.kind === "self") {
     const pseudoElementStart = findTopLevelPseudoElement(value);
     if (cond.negate && pseudoElementStart !== -1) return true;
-    return !isValidTargetSelector(pseudoElementStart === -1 ? value : value.slice(0, pseudoElementStart));
+    if (!isValidTargetSelector(pseudoElementStart === -1 ? value : value.slice(0, pseudoElementStart))) return true;
   }
-  return false;
+  // The arbitrary `@[…]` check: an attribute or pseudo-class argument the browser
+  // rejects drops every selector merged into the same rule.
+  const combinator = cond.kind === "target" ? (getCombinator(cond.value) ?? "") : "";
+  return !isValidCssSelector(`&${combinator}${value}`);
 }
 
 /** Resolve the purely-structural kinds that core owns (self, pseudo-element, target). */
@@ -249,7 +253,7 @@ function validatePseudoElementContribution(condition: ResolvedCondition): Resolv
   const pseudoElement = condition.pseudoElement;
   if (!pseudoElement) return condition;
   const pseudoElements = countTopLevelPseudoElements(pseudoElement);
-  if (pseudoElements > 1 && !isSupportedTopLevelPseudoElementChain(pseudoElement)) throw new Error(`[Teacss] a token may use at most one pseudo-element, found ${pseudoElements}`);
+  if (pseudoElements > 1 && !isSupportedTopLevelPseudoElementChain(pseudoElement)) throw new TooManyPseudoElementsError(pseudoElements);
   return condition;
 }
 
@@ -283,7 +287,7 @@ export function resolveConditions(conditions: ParsedCondition[], resolvers: Cond
     if (cond.kind === "self" || cond.kind === "pseudo-element" || cond.kind === "target") {
       const value = cond.kind === "target" ? cond.value.slice(1) : cond.value;
       const pseudoElements = countTopLevelPseudoElements(value);
-      if (pseudoElements > 1 && !isSupportedTopLevelPseudoElementChain(value)) throw new Error(`[Teacss] a token may use at most one pseudo-element, found ${pseudoElements}`);
+      if (pseudoElements > 1 && !isSupportedTopLevelPseudoElementChain(value)) throw new TooManyPseudoElementsError(pseudoElements);
     }
     let result = resolveStructural(cond);
     if (!result) {
@@ -302,7 +306,7 @@ export function resolveConditions(conditions: ParsedCondition[], resolvers: Cond
 
   const pseudoElement = resolved.map((condition) => condition.pseudoElement ?? "").join("");
   const pseudoElements = countTopLevelPseudoElements(pseudoElement);
-  if (pseudoElements > 1 && !isSupportedTopLevelPseudoElementChain(pseudoElement)) throw new Error(`[Teacss] a token may use at most one pseudo-element, found ${pseudoElements}`);
+  if (pseudoElements > 1 && !isSupportedTopLevelPseudoElementChain(pseudoElement)) throw new TooManyPseudoElementsError(pseudoElements);
 
   return { resolved, unresolved };
 }

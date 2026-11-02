@@ -1,4 +1,4 @@
-import { afterEach, expect, it, spyOn } from "bun:test";
+import { afterEach, describe, expect, it, spyOn } from "bun:test";
 import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -79,10 +79,51 @@ it("passes only the user's visitor to the final minify, whose input is already g
   const visitor = { Declaration: { opacity: () => undefined } };
   const transform = spyOn(lightningcss, "transform");
   try {
-    await vite.build({ root, configFile: false, logLevel: "silent", css: { transformer: "lightningcss", lightningcss: { visitor } }, build: { minify: false }, plugins: pluginTeacss(join(root, "index.css")) });
+    await vite.build({ root, configFile: false, logLevel: "silent", css: { transformer: "lightningcss", lightningcss: { visitor } }, build: { cssMinify: "lightningcss", minify: false }, plugins: pluginTeacss(join(root, "index.css")) });
     const minify = transform.mock.calls.find(([options]) => options.minify && options.code.toString().includes("p\\:4"));
     expect(minify?.[0].visitor).toBe(visitor);
   } finally {
     transform.mockRestore();
   }
+});
+
+it("keeps the generated stylesheet when esbuild minifies, which drops legal comments", async () => {
+  const root = fixture('@presets "standard"; @teacss;');
+  await vite.build({ root, configFile: false, logLevel: "silent", build: { cssMinify: "esbuild" }, plugins: pluginTeacss(join(root, "index.css")) });
+  const assets = join(root, "dist/assets");
+  const css = readFileSync(join(assets, readdirSync(assets).find((file) => file.endsWith(".css"))!), "utf8");
+  expect(css).toContain(".p\\:4{");
+  expect(css).not.toContain("@teacss-placeholder");
+});
+
+describe("build.cssMinify set by the plugin", () => {
+  const resolved = (config: vite.InlineConfig = {}, plugins: vite.PluginOption[] = []) => vite.resolveConfig({ configFile: false, logLevel: "silent", ...config, plugins: [pluginTeacss(), ...plugins] }, "build");
+
+  it("leaves CSS unminified with build.minify: false", async () => {
+    expect((await resolved({ build: { minify: false } })).build.cssMinify).toBe(false);
+    expect((await resolved()).build.cssMinify).toBe("lightningcss");
+  });
+
+  it("keeps each environment's own choice", async () => {
+    const config = await resolved({ environments: { client: { build: { minify: false } }, edge: { consumer: "server" }, explicit: { build: { minify: false, cssMinify: "esbuild" } } } });
+    expect(config.environments.client?.build.cssMinify).toBe(false);
+    expect(config.environments.edge?.build.cssMinify).toBe("lightningcss");
+    expect(config.environments.explicit?.build.cssMinify).toBe("esbuild");
+    const topLevelOff = await resolved({ build: { minify: false }, environments: { client: { build: { minify: true } } } });
+    expect(topLevelOff.environments.client?.build.cssMinify).toBe("lightningcss");
+  });
+
+  it("lets a later plugin's build.cssMinify win", async () => {
+    for (const patch of [{ build: { cssMinify: false } }, { environments: { client: { build: { cssMinify: false } } } }]) {
+      const config = await resolved({}, [{ name: "later", config: () => patch }]);
+      expect(config.environments.client?.build.cssMinify).toBe(false);
+    }
+  });
+
+  it("finalizes the generated stylesheet with the building environment's choice", async () => {
+    const root = fixture('@presets "standard"; @teacss;');
+    await vite.build({ root, configFile: false, logLevel: "silent", environments: { client: { build: { minify: false } } }, plugins: pluginTeacss(join(root, "index.css")) });
+    const css = readdirSync(join(root, "dist/assets")).find((file) => file.endsWith(".css"));
+    expect(readFileSync(join(root, "dist/assets", css!), "utf8")).toContain("padding: calc(var(--spacing) * 4)");
+  });
 });

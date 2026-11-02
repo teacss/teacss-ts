@@ -172,3 +172,65 @@ it("cartesian", () => {
   // single
   expect(cartesian([a])).toEqual([["a"], ["b"], ["c"]]);
 });
+
+describe("searchUsageBoundary class positions", () => {
+  function boundary(content: string, marker: string) {
+    const start = content.indexOf(marker);
+    expect(start).toBeGreaterThanOrEqual(0);
+    return searchUsageBoundary(content, start + marker.length, false)?.content;
+  }
+
+  it("completes every @apply and --at-apply operand", () => {
+    expect(boundary(".a { @apply p:4 m:2 }", "m:")).toEqual("m:2");
+    expect(boundary(".a { @apply p:4 bg-color:pri; }", "bg-color:pri")).toEqual("bg-color:pri");
+    expect(boundary(".a {\n  @apply\n  p:4 m:2 }", "p:")).toEqual("p:4");
+    expect(boundary(".a { @apply {p:4;m:2}@md bg-[a;b] d:flex }", "d:")).toEqual("d:flex");
+    expect(boundary(".a { @apply {p:4;m:2}@md }", ";m")).toEqual("m:2");
+    expect(boundary(".a { --at-apply: p:4 m:2; }", "m:")).toEqual("m:2");
+    expect(boundary(".a { @apply 'p:4 bg-co'; }", "bg-co")).toEqual("bg-co");
+    expect(boundary('.a {\n  @apply "p:4\n    m:";\n}', "m:")).toEqual("m:");
+    expect(boundary("<style>.a { @apply p:4 m:</style>", "m:")).toEqual("m:");
+  });
+
+  it("stops at what ends the @apply statement", () => {
+    expect(boundary(".a { @apply p:4; color: red }", "red")).toEqual(undefined);
+    expect(boundary(".a { @apply p:4 } .b m:2", "m:")).toEqual(undefined);
+    expect(boundary("<style>.a { @apply p:4</style><div m:2", "m:")).toEqual(undefined);
+    expect(boundary(".a { --at-applyx: p:4 m:2; }", "m:")).toEqual(undefined);
+    expect(boundary("x@apply p:4", "p:")).toEqual(undefined);
+  });
+
+  it("ignores @apply in comments and strings", () => {
+    expect(boundary("/* @apply */\n.a { color: red; b }", "; b")).toEqual(undefined);
+    expect(boundary('.a { content: "@apply"; b }', "; b")).toEqual(undefined);
+    expect(boundary(".a { content: 'p:4 m:'; }", "m:")).toEqual(undefined);
+  });
+
+  it("completes strings inside a class expression", () => {
+    expect(boundary('<div className={a > b ? "p:4" : ""}>', "p:")).toEqual("p:4");
+    expect(boundary('<div className={cn("m:2", "x p:4")}>', "p:")).toEqual("p:4");
+    expect(boundary("<div className={cn('m:2', ok && 'p:4')}>", "p:")).toEqual("p:4");
+    expect(boundary('<div className={a => a === "x" ? "p:4" : ""}>', "p:")).toEqual("p:4");
+    expect(boundary(`<div className={\`m:2 \${ok ? "p:4" : ""}\`}>`, "p:")).toEqual("p:4");
+    expect(boundary(`<div className={\`m:2 \${ok ? 'x' : ''} p:4\`}>`, "p:")).toEqual("p:4");
+    expect(boundary('<a class:list={["m:2", { "p:4": ok }]}>', "p:")).toEqual("p:4");
+  });
+
+  it("leaves code and other attributes alone", () => {
+    expect(boundary("<div className={cn(m:2, p:4)}>", "p:")).toEqual(undefined);
+    expect(boundary('<div className={cn("m:2", ok)}>', "ok")).toEqual(undefined);
+    expect(boundary('<div className={"m:2"} title="p:4">', "p:")).toEqual(undefined);
+    expect(boundary('<div onClick={() => go("p:4")}>', "p:")).toEqual(undefined);
+    expect(boundary('<Card {...props} id="p:4">', "p:")).toEqual(undefined);
+  });
+
+  it("reads the class or group member under the cursor as the scanner splits it", () => {
+    expect(boundary('<p class="p:@hover">', "p:")).toEqual("p:@hover");
+    expect(boundary('<p class="p:4@>li">', "p:")).toEqual("p:4@>li");
+    expect(boundary('<p class="p:[a;b] m:">', "p:[a")).toEqual("p:[a;b]");
+    expect(boundary('<p class="{p:4;m:}@md">', ";m:")).toEqual("m:");
+    expect(boundary('<p class="{p:4;m:}@md">', "{p")).toEqual("p:4");
+    expect(boundary('<p class="{p:[{a}];m:2}@md">', "{p")).toEqual("p:[{a}]");
+    expect(boundary('<p class="{p:4;m:}@md">', "}@m")).toEqual("@md");
+  });
+});

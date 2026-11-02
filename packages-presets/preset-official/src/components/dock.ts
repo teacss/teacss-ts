@@ -1,4 +1,4 @@
-import { nativeControlDisabled } from "../commons/control";
+import { iconGlyph, iconGlyphSize, nativeControlDisabled, svgOrIconGlyph } from "../commons/control";
 import type { CustomShortcut } from "../types";
 
 export const dockShortcuts: CustomShortcut[] = [
@@ -25,7 +25,8 @@ export const dockShortcuts: CustomShortcut[] = [
       "text-indent:initial",
       "w:5@[:where(&)>svg]",
       "h:5@[:where(&)>svg]",
-      "flex-shrink:0@[:where(&)>svg]",
+      `${iconGlyphSize(5)}@[:where(&)>${iconGlyph}]`,
+      `flex-shrink:0@[:where(&)>${svgOrIconGlyph}]`,
     ],
   ],
   ["dock-item--current", ["font-weight:5x"]],

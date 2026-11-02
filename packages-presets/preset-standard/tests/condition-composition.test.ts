@@ -118,11 +118,11 @@ describe("attribute conditions", () => {
 });
 
 describe("writing-direction conditions", () => {
-  test('@rtl -> [dir="rtl"] ancestor', () => {
-    expect(build("x@rtl", ".x").selector).toBe('[dir="rtl"] .x');
+  test('@rtl -> [dir="rtl"] guard on the styled element', () => {
+    expect(build("x@rtl", ".x").selector).toBe('.x:is([dir="rtl"],[dir="rtl"] *)');
   });
-  test('@ltr -> [dir="ltr"] ancestor', () => {
-    expect(build("x@ltr", ".x").selector).toBe('[dir="ltr"] .x');
+  test('@ltr -> [dir="ltr"] guard on the styled element', () => {
+    expect(build("x@ltr", ".x").selector).toBe('.x:is([dir="ltr"],[dir="ltr"] *)');
   });
 });
 

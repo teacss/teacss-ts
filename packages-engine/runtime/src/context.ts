@@ -4,7 +4,7 @@ import type { LoadConfigResult } from "@teacss/config";
 import { getConfigSourcesFromError } from "@teacss/config";
 import { copySourceDeclarations, createAcceptedConfigLoader, type SourceDeclarationSnapshot, sourceDeclarationStateOf, sourceDeclarationsOf, stageSourceDeclarations } from "@teacss/config/internal/source-scan";
 import type { PreparedGeneratorConfig, SourceCodeTransformer, TeacssGenerator, TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacss/core";
-import { BetterMap, CSS_PLACEHOLDER, createGenerator, escapeRegExp, IGNORE_COMMENT, INCLUDE_COMMENT, toArray } from "@teacss/core";
+import { BetterMap, CSS_PLACEHOLDER, createGenerator, IGNORE_COMMENT, INCLUDE_COMMENT, toArray } from "@teacss/core";
 import { createFilter } from "unplugin-utils";
 import { usesDefaultExtractor } from "./default-extractor";
 import { defaultPipelineExclude, defaultPipelineInclude } from "./defaults";
@@ -198,6 +198,12 @@ function sameRuntimeModuleSnapshot(current: RuntimeModuleSnapshot[], expected: R
     return latest != null && latest.code === module.code && latest.content === module.content && latest.source === module.source && latest.version === module.version;
   });
 }
+
+const VIRTUAL_MODULE_REGEXES = {
+  prefix: "__tea",
+  RESOLVED_ID_WITH_QUERY_RE: /^[^?#]*[/\\]__tea(_[^/\\?#]*?)?\.css(\?.*)?$/s,
+  RESOLVED_ID_RE: /^[^?#]*[/\\]__tea(?:_([^/\\?#]*?))?\.css$/,
+};
 
 export function createContext<Config extends UserConfig<any> = UserConfig<any>>(configOrPath?: Config | string, defaults: UserConfigDefaults = {}, resolveConfigResult: (config: LoadConfigResult<Config>) => void = () => {}): TeacssPluginContext<Config> {
   let context: TeacssPluginContext<Config>;
@@ -775,26 +781,8 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     return drainTaskQueue(tasks, "Failed to settle runtime tasks");
   }
 
-  /**
-   * Get regexes to match virtual module ids
-   */
-  const vmpCache = new Map<string, { prefix: string; RESOLVED_ID_WITH_QUERY_RE: RegExp; RESOLVED_ID_RE: RegExp }>();
-  async function getVMPRegexes(): Promise<{ prefix: string; RESOLVED_ID_WITH_QUERY_RE: RegExp; RESOLVED_ID_RE: RegExp }> {
-    const config = await getConfig();
-    const prefix = config.virtualModulePrefix || "__tea";
-
-    if (vmpCache.has(prefix)) return vmpCache.get(prefix)!;
-
-    const escapedPrefix = escapeRegExp(prefix);
-    const RESOLVED_ID_WITH_QUERY_RE = new RegExp(`^[^?#]*[/\\\\]${escapedPrefix}(_[^/\\\\?#]*?)?\\.css(\\?.*)?$`, "s");
-    const RESOLVED_ID_RE = new RegExp(`^[^?#]*[/\\\\]${escapedPrefix}(?:_([^/\\\\?#]*?))?\\.css$`);
-    const regexes = {
-      prefix,
-      RESOLVED_ID_WITH_QUERY_RE,
-      RESOLVED_ID_RE,
-    };
-    vmpCache.set(prefix, regexes);
-    return regexes;
+  async function getVMPRegexes() {
+    return VIRTUAL_MODULE_REGEXES;
   }
 
   context = {

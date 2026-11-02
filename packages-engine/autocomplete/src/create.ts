@@ -1,5 +1,5 @@
 import type { AutoCompleteExtractorResult, AutoCompleteFunction, AutoCompleteTemplate, SuggestResult, TeacssGenerator } from "@teacss/core";
-import { toArray, uniq } from "@teacss/core";
+import { parseClassToken, toArray, uniq } from "@teacss/core";
 import { byLengthAsc, byStartAsc, Fzf } from "fzf";
 import { LRUCache } from "lru-cache";
 import type { AutocompleteParseError } from "./parse";
@@ -48,6 +48,23 @@ interface PrefixCandidateCollector {
 interface CandidateWork {
   attempts: number;
   characters: number;
+}
+
+/**
+ * What to complete for a cursor `at` characters into `token`, and the text every
+ * candidate is followed by. In the body, the text before the cursor plus the `!`
+ * and conditions, which `suggest` puts back (`p:|4@hover` completes `p:@hover`);
+ * in a condition, the text before the cursor, followed by the later conditions.
+ */
+function completionInput(token: string, at: number) {
+  const { body, conditions, important } = parseClassToken(token);
+  let segmentEnd = body.length + (important ? 1 : 0);
+  if (at <= segmentEnd) return { input: token.slice(0, at) + token.slice(Math.max(at, body.length)), rest: "" };
+  for (const condition of conditions) {
+    segmentEnd += 1 + condition.length;
+    if (at <= segmentEnd) break;
+  }
+  return { input: token.slice(0, at), rest: token.slice(segmentEnd) };
 }
 
 function createFunctionTemplateLimiter(): FunctionTemplateLimiter {
@@ -477,10 +494,11 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
       requestConfig.presets.some((i) => i.name === "@teacss/preset-attributify"),
     );
     if (!regular) return;
-    const suggestions = await suggest(regular.content, isInsideAttrValue);
+    const { input, rest } = completionInput(regular.content, cursor - regular.start);
+    const suggestions = await suggest(input, isInsideAttrValue);
     if (isStaleRequest(requestConfig, requestEpoch)) return suggestInFile(content, cursor);
     return {
-      suggestions: suggestions.map((v) => [v, v] as [string, string]),
+      suggestions: suggestions.map((v) => [v + rest, v + rest] as [string, string]),
       resolveReplacement: (suggestion) => ({
         start: regular.start,
         end: regular.end,

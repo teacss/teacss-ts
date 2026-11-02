@@ -46,5 +46,5 @@ it("generates the same Unicode part from quoted and unquoted HTML as explicit to
   expect(quoted.css).toEqual(explicit.css);
   expect([...unquoted.matched]).toEqual([token]);
   expect(unquoted.css).toEqual(explicit.css);
-  await expect(generator.generate('<div class="probe:test@::part(tab) ::before"></div>', { minify: true, preflights: false })).rejects.toThrow(/at most one pseudo-element/);
+  expect([...(await generator.generate('<div class="probe:test@::part(tab) ::before"></div>', { minify: true, preflights: false })).matched]).toEqual([]);
 });

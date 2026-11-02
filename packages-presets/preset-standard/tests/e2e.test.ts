@@ -210,14 +210,13 @@ describe("unmatched diagnostics against the real vocabulary", () => {
 
   test("suggestions compile with the written importance and conditions", async () => {
     const gen = await createGenerator({ presets: [presetStandard()], unmatched: "warn", warn: false });
-    const result = await gen.generate(["d:flx@hover", "ali:centr!@md", "display:flex", "border-radius:4", "position:absolute"], { preflights: false });
+    // A whole-source scan also reads inline `style` attributes, so a CSS property name a prefix sets stays unreported.
+    const result = await gen.generate(["d:flx@hover", "ali:centr!@md", "overscroll:zzz", "display:flex", "border-radius:4", "position:absolute", "width:10"], { preflights: false });
 
     expect(result.diagnostics.unmatched).toEqual([
       { token: "d:flx@hover", suggestions: ["d:flex@hover", "d:flow@hover"] },
       { token: "ali:centr!@md", suggestions: ["ali:center!@md"] },
-      { token: "display:flex", suggestions: [] },
-      { token: "border-radius:4", suggestions: [] },
-      { token: "position:absolute", suggestions: [] },
+      { token: "overscroll:zzz", suggestions: [] },
     ]);
     for (const { suggestions } of result.diagnostics.unmatched) {
       for (const suggestion of suggestions) expect([...(await gen.generate([suggestion], { preflights: false })).matched]).toEqual([suggestion]);

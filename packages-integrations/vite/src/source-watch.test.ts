@@ -293,3 +293,40 @@ it("reloads a Standard-only declaration file", async () => {
     rmSync(local, { recursive: true, force: true });
   }
 }, 65000);
+
+const WIDTH_PRESET = 'export default { name: "fixture", rules: [[/^w:(\\d+)$/, ([, width]) => ({ width: width + "px" })]] };';
+
+it.each([
+  ["inside the root", "./later/deep/theme.css", "proj/later/deep/theme.css"],
+  ["outside the root", "../shared/theme.css", "shared/theme.css"],
+  ["in a directory outside the root that does not exist yet", "../later/deep/theme.css", "later/deep/theme.css"],
+])(
+  "reloads when a missing @import %s appears",
+  async (_place, specifier, written) => {
+    const workspace = realpathSync(mkdtempSync(join(tmpdir(), "teacss-vite-missing-import-")));
+    const root = join(workspace, "proj");
+    mkdirSync(root);
+    mkdirSync(join(workspace, "shared"));
+    writeFileSync(join(root, "preset.mjs"), WIDTH_PRESET);
+    writeFileSync(join(root, "index.css"), `@presets "./preset.mjs"; @import "${specifier}"; @teacss;`);
+    writeFileSync(join(root, "main.js"), 'import "virtual:teacss.css";');
+    const server = await createServer({ root, configFile: false, logLevel: "silent", plugins: pluginTeacss(), server: { middlewareMode: true }, optimizeDeps: { noDiscovery: true } });
+    try {
+      await server.transformRequest("/main.js");
+      const css = async () => (await server.transformRequest("/__tea.css"))?.code ?? "";
+      expect(await css()).not.toContain("19px");
+      await Bun.sleep(100);
+      const file = join(workspace, written);
+      mkdirSync(join(file, ".."), { recursive: true });
+      for (let attempt = 0; attempt < 50 && !(await css()).includes("19px"); attempt++) {
+        writeFileSync(file, `@safelist "w:19"; /* ${attempt} */`);
+        await Bun.sleep(100);
+      }
+      expect(await css()).toContain("19px");
+    } finally {
+      await server.close();
+      rmSync(workspace, { recursive: true, force: true });
+    }
+  },
+  15000,
+);

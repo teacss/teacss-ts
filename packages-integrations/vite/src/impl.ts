@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, posix, resolve } from "node:path";
 import process from "node:process";
@@ -23,6 +23,12 @@ const ENTRY_IDS = new Set(["virtual:teacss.css", "teacss.css"]);
 
 /** A build-time marker the finalized generated CSS replaces in `generateBundle`. */
 const BUILD_PLACEHOLDER = `/*! ${CSS_PLACEHOLDER} */`;
+
+/**
+ * The marker for a build whose `cssMinify` is esbuild: Vite minifies with `legalComments: "none"`,
+ * which drops the comment, while an unknown at-rule passes esbuild untouched.
+ */
+const MINIFIED_PLACEHOLDER = `${CSS_PLACEHOLDER};`;
 
 /** Collapse the initial module crawl and bursty source transforms into one CSS update. */
 const ENTRY_INVALIDATION_DEBOUNCE_MS = 20;
@@ -205,6 +211,8 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
     engineConfig = Object.keys(engineOnlyConfig).length ? engineOnlyConfig : undefined;
   }
 
+  // When `config` sets `build.cssMinify`: the environments whose own `build.cssMinify` the user set.
+  let userCssMinify: Set<string> | undefined;
   let declarationState: ReturnType<typeof sourceDeclarationStateOf>;
   const ctx = createContext<TeacssVitePluginConfig>(
     engineConfig as any,
@@ -270,8 +278,12 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
 
   function addConfigWatchFiles(add: (file: string) => void) {
     const sourced = new Set(sourceDeclarationMemberPaths(declarationState).map(normalizePath));
-    for (const file of configSources) if (!sourced.has(file)) add(file);
+    const files = [...configSources].filter((file) => !sourced.has(file));
+    for (const file of files) add(file);
     if (watchTrigger) add(watchTrigger);
+    // Vite's own addWatchFile skips a file that does not exist yet, such as a missing `@import`.
+    const missing = files.filter((file) => !existsSync(file));
+    if (missing.length) server?.watcher?.add(missing);
   }
   const latestTransforms = new Map<string, object>();
   const moduleSources = new Map<string, string>();
@@ -370,22 +382,23 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
     }
   }
 
-  async function finalizeBuildCss() {
+  async function finalizeBuildCss(environmentCssMinify: ResolvedConfig["build"]["cssMinify"] | undefined) {
     const css = await generate();
     const config = resolvedViteConfig;
     if (!config || !("environments" in config)) return css;
+    const cssMinify = environmentCssMinify ?? config.build.cssMinify;
 
     const filename = resolve(config.root, resolvedEntry.slice(1));
     const lightningcss = config.css.transformer === "lightningcss";
     const prepared = lightningcss ? prepareEasingStylesheet(css) : css;
     // With lightningcss doing both steps, Vite's preprocessing only inlines @import; the minify pass
     // below applies the same options plus targets, so a stylesheet without @import skips it.
-    if (lightningcss && config.build.cssMinify === "lightningcss" && !/@import/i.test(prepared)) return minifyWithLightningcss(prepared, filename, config);
-    const preprocessConfig = lightningcss && config.build.cssMinify ? { ...config, build: { ...config.build, cssMinify: false } } : config;
+    if (lightningcss && cssMinify === "lightningcss" && !/@import/i.test(prepared)) return minifyWithLightningcss(prepared, filename, config);
+    const preprocessConfig = { ...config, build: { ...config.build, cssMinify: lightningcss ? false : cssMinify } };
     const output = (await preprocessCSS(prepared, filename, preprocessConfig)).code;
-    if (!config.build.cssMinify) return output;
+    if (!cssMinify) return output;
 
-    if (config.build.cssMinify === "esbuild") {
+    if (cssMinify === "esbuild") {
       const esbuild = config.esbuild || {};
       const base = {
         charset: esbuild.charset,
@@ -654,16 +667,28 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
     // without `url()` or `@import`, so the generated sheet is not reparsed on
     // every save. An explicit `lightningcss` option applies to dev as well.
     config(userConfig, env) {
+      userCssMinify = undefined;
       if (lightningcss === false) return;
       const options = typeof lightningcss === "object" ? lightningcss : undefined;
       const patch: ViteUserConfig = {};
       if (userConfig.css?.transformer === undefined && (env.command === "build" || lightningcss !== undefined)) {
         patch.css = { transformer: "lightningcss", ...(options ? { lightningcss: options } : {}) };
       }
-      if (userConfig.build?.cssMinify === undefined) {
-        patch.build = { cssMinify: "lightningcss" };
-      }
+      if (userConfig.build?.cssMinify !== undefined) return patch;
+      userCssMinify = new Set(Object.entries(userConfig.environments ?? {}).flatMap(([name, options]) => (options.build?.cssMinify === undefined ? [] : [name])));
+      // With `build.minify: false` Vite resolves an unset `cssMinify` to off; keep it that way.
+      if (userConfig.build?.minify !== false) patch.build = { cssMinify: "lightningcss" };
       return patch;
+    },
+
+    // An environment's options carry the top-level `build` after every plugin's `config` hook, the
+    // `cssMinify` set above included, so a later plugin's choice is kept and an environment's own
+    // `build.minify: false` turns ours back off.
+    configEnvironment(name, environment) {
+      if (!userCssMinify || userCssMinify.has(name)) return null;
+      const { cssMinify, minify } = environment.build ?? {};
+      if (cssMinify === undefined) return minify === false ? null : { build: { cssMinify: "lightningcss" } };
+      return cssMinify === "lightningcss" && minify === false ? { build: { cssMinify: false } } : null;
     },
 
     async configResolved(config) {
@@ -713,7 +738,7 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
       // Finish after every module has been scanned and before output hashing.
       // In cached Rolldown watch builds, async renderStart work can overlap
       // augmentChunkHash and therefore cannot safely publish this digest.
-      finalizedBuildCss = await finalizeBuildCss();
+      finalizedBuildCss = await finalizeBuildCss(this.environment?.config?.build?.cssMinify);
       const references = buildFontReferences.get(this.environment ?? ctx) ?? new Map<string, string>();
       buildFontReferences.set(this.environment ?? ctx, references);
       // Frameworks such as Astro inventory assets before late CSS finalization.
@@ -787,7 +812,7 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
       // `generateBundle` rewrites once every module has been scanned.
       if (isDev) return await generateDevCss();
       buildEntryLoaded = true;
-      return BUILD_PLACEHOLDER;
+      return (this.environment?.config?.build?.cssMinify ?? resolvedViteConfig?.build?.cssMinify) === "esbuild" ? MINIFIED_PLACEHOLDER : BUILD_PLACEHOLDER;
     },
 
     async transform(code, id) {
@@ -839,12 +864,13 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
       for (const [bundleName, file] of Object.entries(bundle)) {
         if (file.type !== "asset" || !file.fileName.endsWith(".css")) continue;
         const source = typeof file.source === "string" ? file.source : new TextDecoder().decode(file.source);
-        if (!source.includes(BUILD_PLACEHOLDER) && !source.includes(";teacss=v1-")) continue;
-        if (source.includes(BUILD_PLACEHOLDER)) css ??= finalizedBuildCss ?? (await finalizeBuildCss());
+        const hasPlaceholder = source.includes(CSS_PLACEHOLDER);
+        if (!hasPlaceholder && !source.includes(";teacss=v1-")) continue;
+        if (hasPlaceholder) css ??= finalizedBuildCss ?? (await finalizeBuildCss(this.environment?.config?.build?.cssMinify));
         const fontFiles = new Set<string>();
         const renderFonts = async (cssFileName: string) =>
           (
-            await rewriteBundledAssets(source.replaceAll(BUILD_PLACEHOLDER, css ?? ""), (asset) => {
+            await rewriteBundledAssets(source.replaceAll(BUILD_PLACEHOLDER, css ?? "").replaceAll(MINIFIED_PLACEHOLDER, css ?? ""), (asset) => {
               let reference = fontReferences.get(asset.digest);
               if (!reference) {
                 reference = this.emitFile({ type: "asset", name: bundledAssetName(asset), source: asset.bytes });

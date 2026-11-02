@@ -17,6 +17,7 @@ export {
 } from "./colors";
 export { cssLengthPercentageUnitRESource, cssLengthUnitRESource, cssLengthUnits, cssNamedColors, globalKeywords } from "./constants";
 export { type CSSCustomPropertyName, type DefinePropertyOptions, defineProperty } from "./css-custom-property";
+export { findCssFunctionStart } from "./css-function";
 export { consumeCssEscape, consumeCssIdentifier, consumeCssName, decodeCssIdentifier, isCssIdentifier, isCssNameCharacter, isCssNameStartCharacter, isCssWhitespace } from "./css-identifier";
 export { angleRE, bracketTypeRe, lengthRE, numberRE, numberWithUnitRE, percentRE, unitOnlyMap, unitOnlyRE } from "./css-value-patterns";
 export { hasIconFn, hasThemeFn, transformThemeFn, transformThemeString } from "./directive-functions";
