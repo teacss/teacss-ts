@@ -29,7 +29,15 @@ describe("@ condition axis — live generator integration", () => {
   assertRule("d:block@group-data-[mode=single]", '[data-css-group][data-mode="single"] .d\\:block\\@group-data-\\[mode\\=single\\]{display:block;}');
 
   // Writing-direction condition.
-  assertRule("text-color:red-500@rtl", '[dir="rtl"] .text-color\\:red-500\\@rtl{color:var(--color-red-500);}');
+  assertRule("text-color:red-500@rtl", '.text-color\\:red-500\\@rtl:is([dir="rtl"],[dir="rtl"] *){color:var(--color-red-500);}');
+
+  // Direction guards the styled element, so it holds wherever `dir` sits relative to a
+  // relational context and in either authored order.
+  assertRule(["p:4@group-hover@rtl", "p:4@rtl@group-hover"], '[data-css-group]:hover .p\\:4\\@group-hover\\@rtl:is([dir="rtl"],[dir="rtl"] *),[data-css-group]:hover .p\\:4\\@rtl\\@group-hover:is([dir="rtl"],[dir="rtl"] *){padding:calc(var(--spacing) * 4);}');
+  // Both guards sit on the styled element, so `@rtl@dark` and `@dark@rtl` hold on the same element.
+  assertRule("p:4@rtl@dark", '.p\\:4\\@rtl\\@dark:is([dir="rtl"],[dir="rtl"] *):is(:root:where(html[data-css-appearance="dark"]),:where(html[data-css-appearance="dark"]) *){padding:calc(var(--spacing) * 4);}');
+  assertRule("p:4@dark@rtl", '.p\\:4\\@dark\\@rtl:is(:root:where(html[data-css-appearance="dark"]),:where(html[data-css-appearance="dark"]) *):is([dir="rtl"],[dir="rtl"] *){padding:calc(var(--spacing) * 4);}');
+  assertRule(["p:4@peer-checked@ltr", "p:4@in-focus@rtl@>li"], ':where(:focus) .p\\:4\\@in-focus\\@rtl\\@\\>li:is([dir="rtl"],[dir="rtl"] *) > li,[data-css-peer]:checked ~ .p\\:4\\@peer-checked\\@ltr:is([dir="ltr"],[dir="ltr"] *){padding:calc(var(--spacing) * 4);}');
 
   // Target combinator condition.
   assertRule("text-color:red-500@>li", ".text-color\\:red-500\\@\\>li > li{color:var(--color-red-500);}");
