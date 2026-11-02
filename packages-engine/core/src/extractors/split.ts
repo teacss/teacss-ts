@@ -54,6 +54,7 @@ function sourceJsxPolicy(id: string | undefined): SourceJsxPolicy {
   if (/\.(?:[cm]?ts)$/i.test(path)) return "none";
   if (/\.tsx$/i.test(path)) return "tsx";
   if (/\.(?:jsx|mdx)$/i.test(path)) return "raw";
+  if (/\.(?:[cm]?js|[cm]jsx)$/i.test(path)) return "script";
   return "auto";
 }
 

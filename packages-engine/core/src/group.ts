@@ -1197,13 +1197,18 @@ const htmlVoidElements = new Set(["area", "base", "br", "col", "embed", "hr", "i
  * An HTML void element never has a closing tag, so in markup hosts its `>` closes it. Only the
  * lowercase name counts: `<Link>` or `<Input>` is a component with children.
  */
+/** JSX is told apart from comparisons by reading the code, not by the file extension. */
+function infersJsx(jsxPolicy: SourceJsxPolicy): boolean {
+  return jsxPolicy === "auto" || jsxPolicy === "script";
+}
+
 function isHtmlVoidTag(jsxPolicy: SourceJsxPolicy, name: string): boolean {
-  return jsxPolicy === "auto" && htmlVoidElements.has(name);
+  return infersJsx(jsxPolicy) && htmlVoidElements.has(name);
 }
 
 /** In markup hosts a `<script>` body is script code up to its `</script>`, never markup text. */
 function isHtmlScriptTag(jsxPolicy: SourceJsxPolicy, name: string): boolean {
-  return jsxPolicy === "auto" && name === "script";
+  return infersJsx(jsxPolicy) && name === "script";
 }
 
 /**
@@ -1531,7 +1536,8 @@ function tsxGenericArrowTypeEnd(code: string, start: number, cachedTypeEnds: Map
   return code[parameterOpen] === "(" ? typeEnd : -1;
 }
 
-export type SourceJsxPolicy = "auto" | "none" | "raw" | "tsx";
+/** `script` is `auto` in a JavaScript module, where `{/a}/` is a block holding a regular expression and never a Svelte closing block tag. */
+export type SourceJsxPolicy = "auto" | "none" | "raw" | "script" | "tsx";
 
 function indexMatchedJsxOpenings(code: string, typeArgumentEnds: Map<number, number>, jsxPolicy: Exclude<SourceJsxPolicy, "none">): ReadonlySet<number> {
   const matched = new Set<number>();
@@ -1565,7 +1571,7 @@ function indexMatchedJsxOpenings(code: string, typeArgumentEnds: Map<number, num
     }
 
     if (frame.kind === "element") {
-      if (jsxPolicy === "auto" && (char === "'" || char === '"' || char === "`")) {
+      if (infersJsx(jsxPolicy) && (char === "'" || char === '"' || char === "`")) {
         if (index >= frame.failedQuoteUntil[char]) {
           const literalEnd = indexedQuotedLiteralEnd(code, index, char);
           if (literalEnd !== -1) {
@@ -1575,7 +1581,7 @@ function indexMatchedJsxOpenings(code: string, typeArgumentEnds: Map<number, num
           frame.failedQuoteUntil[char] = code.length;
         }
       }
-      if (jsxPolicy === "auto" && char === "/" && next === "*" && index >= frame.failedBlockCommentUntil) {
+      if (infersJsx(jsxPolicy) && char === "/" && next === "*" && index >= frame.failedBlockCommentUntil) {
         const commentEnd = code.indexOf("*/", index + 2);
         if (commentEnd !== -1) {
           index = commentEnd + 2;
@@ -2074,7 +2080,7 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
         continue;
       }
       if (ch === "{") {
-        const group = jsxPolicy === "auto" ? expandUnambiguousJsxTextGroup(code, i) : undefined;
+        const group = infersJsx(jsxPolicy) ? expandUnambiguousJsxTextGroup(code, i) : undefined;
         if (group) {
           out += code.slice(copiedUntil, i);
           copiedUntil = group.end;
@@ -2084,7 +2090,7 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
           i = group.end;
           continue;
         }
-        const nested = jsxPolicy === "auto" ? nestedJsxTextGroupOpening(code, i) : undefined;
+        const nested = infersJsx(jsxPolicy) ? nestedJsxTextGroupOpening(code, i) : undefined;
         if (nested !== undefined) {
           if (nesting) nesting.seen = true;
           i = nested;
