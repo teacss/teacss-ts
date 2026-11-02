@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { consola } from "consola";
 import { build } from "./index";
 import type { ResolvedCliOptions } from "./types";
-import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputFile, isWatchPathRelevant, planWatchRootReconciliation, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, resolveWatchPatterns } from "./watcher";
+import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputAncestor, isOutputFile, isWatchPathRelevant, outputTempPath, planWatchRootReconciliation, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, resolveWatchPatterns } from "./watcher";
 
 // Bounds a hang, not a latency target: these tests wait on native filesystem
 // watch events, which the 12-way parallel suite delays well past the ~6s this
@@ -157,6 +157,11 @@ it("recognizes relative output keys from absolute watcher event paths", () => {
   expect(isOutputFile("/repo", ["tea.css", "/repo/generated/docs.css"], "/repo/tea.css")).toEqual(true);
   expect(isOutputFile("/repo", ["tea.css", "/repo/generated/docs.css"], "/repo/generated/docs.css")).toEqual(true);
   expect(isOutputFile("/repo", ["tea.css", "/repo/generated/docs.css"], "/repo/src/app.css")).toEqual(false);
+  expect(isOutputFile("/repo", ["tea.css"], outputTempPath("/repo/tea.css"))).toEqual(true);
+  expect(isOutputAncestor("/repo", ["dist/deep/tea.css"], "/repo/dist")).toEqual(true);
+  expect(isOutputAncestor("/repo", ["dist/deep/tea.css"], "/repo/dist/deep")).toEqual(true);
+  expect(isOutputAncestor("/repo", ["dist/deep/tea.css"], "/repo/dist/deep/tea.css")).toEqual(false);
+  expect(isOutputAncestor("/repo", ["dist/deep/tea.css"], "/repo/di")).toEqual(false);
 });
 
 it("serializes a trailing build behind the current build", async () => {
@@ -431,8 +436,9 @@ it("retransforms the latest source in watch mode using native file events", asyn
 
 it("keeps compiled-class ownership after a rewrite watcher event", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-rewrite-"));
+  const outputRoot = mkdtempSync(join(tmpdir(), "teacss-cli-watch-rewrite-out-"));
   const source = join(root, "index.html");
-  const output = join(root, "tea.css");
+  const output = join(outputRoot, "tea.css");
   writeFileSync(source, '<div class=":css-card: d:flex"></div>\n');
 
   try {
@@ -445,13 +451,40 @@ it("keeps compiled-class ownership after a rewrite watcher event", async () => {
 
       expect(readFileSync(output, "utf8").includes("display:flex")).toEqual(true);
 
-      // Let the self-write follow-up build settle so the next mtime change is
-      // attributable to the rescan triggered by the addDir event.
+      // Let the self-write follow-up build settle, then stale the output: an
+      // unchanged one is left alone, so only the addDir rescan can restore it.
       await Bun.sleep(150);
-      const rebuildBaseline = statSync(output).mtimeMs;
+      writeFileSync(output, "stale");
       watcher.emit("all", "addDir", root);
-      await waitFor(() => statSync(output).mtimeMs > rebuildBaseline, "the output to be rebuilt");
+      await waitFor(() => readFileSync(output, "utf8") !== "stale", "the output to be rebuilt");
       expect(readFileSync(output, "utf8").includes("display:flex")).toEqual(true);
+    } finally {
+      await watcher.close();
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+    rmSync(outputRoot, { recursive: true, force: true });
+  }
+});
+
+it("ignores events on the output's own directories after startup", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-out-dir-"));
+  const output = join(root, "dist", "deep", "tea.css");
+  writeFileSync(join(root, "index.html"), '<div class="p:4"></div>\n');
+
+  try {
+    await build({ cwd: root, patterns: ["**/*.html"], outFile: output, watch: true, preset: "standard", preflights: false });
+    const watcher = await getWatcher();
+    try {
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("padding:"), "the first write");
+      await Bun.sleep(300);
+      writeFileSync(output, "stale");
+      watcher.emit("all", "addDir", join(root, "dist"));
+      watcher.emit("all", "unlinkDir", join(root, "dist", "deep"));
+      await Bun.sleep(300);
+      expect(readFileSync(output, "utf8")).toEqual("stale");
+      writeFileSync(join(root, "index.html"), '<div class="m:2"></div>\n');
+      await waitFor(() => readFileSync(output, "utf8").includes("margin:"), "a source edit to rebuild");
     } finally {
       await watcher.close();
     }

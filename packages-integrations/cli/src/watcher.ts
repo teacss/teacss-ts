@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import process from "node:process";
 import { entryDiscoveryFiles } from "@teacss/config";
 import type { FSWatcher } from "chokidar";
-import { dirname, normalize, resolve } from "pathe";
+import { basename, dirname, join, normalize, resolve } from "pathe";
 import { debounce } from "perfect-debounce";
 import { isDynamicPattern } from "tinyglobby";
 import type { ResolvedCliOptions } from "./types";
@@ -120,10 +120,24 @@ export function resolveConfigWatchFiles(cwd: string, configPath: string | undefi
   return Array.from(new Set([...sources, ...entryDiscoveryFiles.map((file) => resolve(target, file))]));
 }
 
+/** The sibling an output is written to before it is renamed over the output. */
+export function outputTempPath(file: string) {
+  return join(dirname(file), `.${basename(file)}.${process.pid}.tmp`);
+}
+
 export function isOutputFile(cwd: string, outputFiles: Iterable<string>, file: string) {
   const absoluteFile = resolve(cwd, file);
   for (const outputFile of outputFiles) {
-    if (resolve(cwd, outputFile) === absoluteFile) return true;
+    const output = resolve(cwd, outputFile);
+    if (output === absoluteFile || outputTempPath(output) === absoluteFile) return true;
+  }
+  return false;
+}
+
+export function isOutputAncestor(cwd: string, outputFiles: Iterable<string>, file: string) {
+  const prefix = `${resolve(cwd, file)}/`;
+  for (const outputFile of outputFiles) {
+    if (resolve(cwd, outputFile).startsWith(prefix)) return true;
   }
   return false;
 }
