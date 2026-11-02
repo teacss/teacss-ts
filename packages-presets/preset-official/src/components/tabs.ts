@@ -3,7 +3,7 @@ import type { CustomShortcut } from "../types";
 
 export const tabsShortcuts: CustomShortcut[] = [
   ["tab-group", ["d:grid", "grid-columns:[minmax(0,1fr)]", "min-inline-size:0", "gap:2"]],
-  ["tab-list", ["stack-row-inline", "max-w:100%", "w:fit", "juc:start", "gap:0.5", "rd:3x", "p:0.5", "overflow-x:auto", "scrollbar-width:thin", "flex-wrap:wrap@print", "overflow:visible@print"]],
+  ["tab-list", ["stack-row-inline", "max-w:100%", "w:fit", "juc:start", "gap:0.5", "rd:3x", "p:1", "scroll-p:1", "overflow-x:auto", "scrollbar-width:thin", "flex-wrap:wrap@print", "overflow:visible@print"]],
   ["tab-list--vertical", ["flex-direction:column@[.tab-list&]", "ali:stretch@[.tab-list&]", "overflow-x:visible@[.tab-list&]"]],
   [
     "tab",

@@ -1,3 +1,4 @@
+import { iconGlyph, iconGlyphSize, svgOrIconGlyph } from "../commons/control";
 import type { CustomShortcut } from "../types";
 
 export const badgeShortcuts: CustomShortcut[] = [
@@ -19,10 +20,12 @@ export const badgeShortcuts: CustomShortcut[] = [
       "white-space:nowrap",
       "w:3.5@[:where(&)_svg]",
       "h:3.5@[:where(&)_svg]",
-      "flex-shrink:0@[:where(&)_svg]",
-      "pointer-events:none@[:where(&)_svg]",
+      `${iconGlyphSize(3.5)}@[:where(&)_${iconGlyph}]`,
+      `flex-shrink:0@[:where(&)_${svgOrIconGlyph}]`,
+      `pointer-events:none@[:where(&)_${svgOrIconGlyph}]`,
       "w:3@[:where(&)_svg]@sm",
       "h:3@[:where(&)_svg]@sm",
+      `${iconGlyphSize(3)}@[:where(&)_${iconGlyph}]@sm`,
     ],
   ],
   [

@@ -45,15 +45,27 @@ test("sheet safe-area opt-in respects physical device edges without redefining p
 
 test("sheet entry and exit use the same 150ms discrete overlay transition", async () => {
   const { css } = await generator.generate("sheet-motion", { preflights: false });
-  expect(css).toContain("opacity 150ms ease-out,translate 150ms ease-out,display 150ms allow-discrete,overlay 150ms allow-discrete");
+  expect(css).toContain("opacity 150ms ease-out,translate 150ms ease-out,margin 150ms ease-out,display 150ms allow-discrete,overlay 150ms allow-discrete");
   expect(css).not.toContain("transition-duration:200ms");
 });
 
+for (const [side, margin] of [
+  ["block-start", "margin-block-start"],
+  ["block-end", "margin-block-end"],
+  ["inline-start", "margin-inline-start"],
+  ["inline-end", "margin-inline-end"],
+] as const) {
+  test(`sheet--${side} enters by its outer margin, which follows the writing mode`, async () => {
+    const name = `sheet--${side}`;
+    const { css } = await generator.generate(name, { preflights: false });
+    expect(css.split(`.${name}{`)[1]?.split("}")[0]).toContain(`${margin}:calc(var(--spacing) * -1);`);
+    expect(css).toContain(`.${name}[open]{${margin}:0;`);
+    expect(css.split("@starting-style")[1]).toContain(`.${name}[open]{${margin}:calc(var(--spacing) * -1);`);
+    expect(css).not.toContain("--T-translate-");
+  });
+}
+
 for (const [side, axis, amount] of [
-  ["block-start", "y", -1],
-  ["block-end", "y", 1],
-  ["inline-start", "x", -1],
-  ["inline-end", "x", 1],
   ["top", "y", -1],
   ["bottom", "y", 1],
   ["left", "x", -1],
