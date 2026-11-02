@@ -34,3 +34,11 @@ describe("scanTopLevelAtRules", () => {
     expect(rules[2]!.terminator).toBe(";");
   });
 });
+
+test("reads an unquoted url() as one token", () => {
+  for (const css of [`.a{background:url(/img/*.png)}\n@shortcut x "p:4";`, `.a{background:url(a{.png)}\n@shortcut x "p:4";`, `.a{background:url('a.png')}\n@shortcut x "p:4";`]) {
+    expect(scanTopLevelAtRules(css).map((rule) => rule.name)).toEqual(["shortcut"]);
+  }
+  expect(scanTopLevelAtRules(`@media (min-width:1px){.a{background:url(/*})}}\n@shortcut x "p:4";`).map((rule) => rule.name)).toEqual(["media", "shortcut"]);
+  expect(scanTopLevelAtRules(`.url(/*);\n@shortcut x "p:4"; */`)).toEqual([]);
+});
