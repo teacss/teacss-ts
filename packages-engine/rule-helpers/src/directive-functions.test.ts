@@ -156,4 +156,10 @@ describe("transformThemeFn", () => {
     expect(transformThemeFn(code, theme)).toEqual(code);
     expect(transformThemeFn(repeatedCalls, theme)).toEqual(repeatedCalls);
   }, 250);
+
+  it("bounds fallback nesting with an error instead of a stack overflow", () => {
+    const nested = (depth: number) => `${"theme('x', ".repeat(depth)}red${")".repeat(depth)}`;
+    expect(transformThemeFn(nested(512), theme)).toEqual("red");
+    expect(() => transformThemeFn(nested(20_000), theme)).toThrow("theme() fallbacks nest too deeply");
+  });
 });

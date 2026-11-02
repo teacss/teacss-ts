@@ -65,7 +65,14 @@ function roleReference(value: string, step: string): { palette: string; fallback
  * source. `literalColors` keeps theme colors literal where `var()` is rejected,
  * such as `@property` descriptors.
  */
-export async function resolveCssFunction(generator: TeacssGenerator, node: FunctionNode, readSourceRange: ReadSourceRange, throwOnMissing = true, literalColors = false): Promise<string | undefined> {
+export function resolveCssFunction(generator: TeacssGenerator, node: FunctionNode, readSourceRange: ReadSourceRange, throwOnMissing = true, literalColors = false): Promise<string | undefined> {
+  return resolveCssFunctionAt(generator, node, readSourceRange, throwOnMissing, literalColors, 0);
+}
+
+/** Each fallback level is several stack frames, so its depth is bounded like CSS block nesting. */
+const maxFallbackNesting = 512;
+
+async function resolveCssFunctionAt(generator: TeacssGenerator, node: FunctionNode, readSourceRange: ReadSourceRange, throwOnMissing: boolean, literalColors: boolean, depth: number): Promise<string | undefined> {
   switch (node.name) {
     case "theme": {
       if (!node.children.size) throw new Error("theme() expect exact one argument");
@@ -81,7 +88,7 @@ export async function resolveCssFunction(generator: TeacssGenerator, node: Funct
       let value = transformThemeString(node.children.first.value, generator.config.theme, !defaultValueLoc && throwOnMissing, literalColors ? themeColorLiteral(generator) : themeColorVariable(generator));
       if (value === undefined && defaultValueLoc) {
         const fallback = readSourceRange(defaultValueLoc[0], defaultValueLoc[1]);
-        value = await resolveNestedCssFunctions(generator, fallback, throwOnMissing, literalColors);
+        value = await resolveNestedCssFunctions(generator, fallback, throwOnMissing, literalColors, depth + 1);
       }
       return value;
     }
@@ -100,8 +107,9 @@ export async function resolveCssFunction(generator: TeacssGenerator, node: Funct
   }
 }
 
-async function resolveNestedCssFunctions(generator: TeacssGenerator, value: string, throwOnMissing: boolean, literalColors: boolean) {
+async function resolveNestedCssFunctions(generator: TeacssGenerator, value: string, throwOnMissing: boolean, literalColors: boolean, depth: number) {
   if (!hasThemeFn(value) && !hasIconFn(value)) return value;
+  if (depth > maxFallbackNesting) throw new Error("theme() fallbacks nest too deeply");
 
   const replacements: Array<{ end: number; start: number; value: string }> = [];
   const tasks: Promise<void>[] = [];
@@ -114,7 +122,7 @@ async function resolveNestedCssFunctions(generator: TeacssGenerator, value: stri
   walk(ast, function (node) {
     if (node.type !== "Function" || (node.name !== "theme" && node.name !== "icon") || !node.loc) return;
     tasks.push(
-      resolveCssFunction(generator, node, (start, end) => value.slice(start, end), throwOnMissing, literalColors).then((replacement) => {
+      resolveCssFunctionAt(generator, node, (start, end) => value.slice(start, end), throwOnMissing, literalColors, depth).then((replacement) => {
         if (replacement === undefined) return;
         replacements.push({ start: node.loc!.start.offset, end: node.loc!.end.offset, value: replacement });
       }),

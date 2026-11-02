@@ -63,3 +63,24 @@ it("keeps the conditions of a nested group in markup text", () => {
   expect(conditionTokens("<p>\n  {p:4;{d:grid}@md}@hover\n</p>", "a.vue")).toEqual(["p:4@hover", "d:grid@md@hover"]);
   expect(expand("<p>{{ user.name }} {{a ? b : c}}</p>")).toBe("<p>{{ user.name }} {{a ? b : c}}</p>");
 });
+
+it("does not read a Svelte closing block as a regular expression", () => {
+  for (const markup of ["{#if a}<b>x</b>{/if} ", "{#each xs as x}<b>{x}</b>{/each} ", "{a}<b>x</b>{b} ", "{#if a}<b>x</b>{:else}<b>z</b>{/if} ", "<div>{#if a}<b>x</b>{/if} ", "{#if a}{/if} "]) {
+    for (const id of ["a.svelte", "a.html", "a.vue", "a.astro", "a.md"]) {
+      expect(
+        conditionTokens(`${markup}${GROUP}`, id).filter((token) => token.includes("@md")),
+        `${markup} in ${id}`,
+      ).toEqual(["m:2@md", "p:1@md"]);
+    }
+  }
+  expect(conditionTokens('const r = {/a}/.test(x)}; const c = "{p:4}@md";', "a.js")).toEqual(["p:4@md"]);
+});
+
+it("searches for the end of unclosed script openings once", () => {
+  const code = `${"<script>".repeat(96_000)}<div class="{p:4}@md"></div>`;
+  const startedAt = performance.now();
+  const tokens = conditionTokens(code, "a.html");
+
+  expect(tokens.at(-1)).toBe("p:4@md");
+  expect(performance.now() - startedAt < 1_000).toEqual(true);
+});

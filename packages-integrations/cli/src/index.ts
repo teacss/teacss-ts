@@ -157,7 +157,9 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
 
   for (const entry of options.entries) {
     const { outFile, rewrite } = entry;
-    const files = await scanSourceFiles(entry.patterns, { cwd: options.cwd, expandDirectories: false });
+    const unreadable = new Set<string>();
+    const files = await scanSourceFiles(entry.patterns, { cwd: options.cwd, expandDirectories: false, onUnreadableDirectory: (directory) => unreadable.add(directory) });
+    for (const directory of [...unreadable].sort()) consola.warn(`Could not list ${directory}; its files were not scanned.`);
     const singleKey = outFile.replace(/(\.css)?$/, "-merged.css");
     const resolvedOutFile = resolve(options.cwd, outFile);
     const resolvedSingleFile = resolve(options.cwd, singleKey);
