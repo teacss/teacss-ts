@@ -1,27 +1,183 @@
 export function searchUsageBoundary(line: string, index: number, attributify = true) {
-  let start = index;
-  let end = index;
-
-  const regex = /[^\s>"'`;]/;
-  while (start && regex.test(line.charAt(start - 1))) --start;
-  while (end < line.length && regex.test(line.charAt(end))) ++end;
-
-  if (attributify) return { content: line.slice(start, end), start, end };
-
-  const assignment = searchAttrAssignment(line, index);
-  const attributeKey = assignment?.key.toLowerCase();
-  if (assignment && (attributeKey?.endsWith("class") || attributeKey?.endsWith("classname"))) {
-    start = Math.max(start, assignment.valueStart);
+  if (attributify) {
+    let start = index;
+    let end = index;
+    const regex = /[^\s>"'`;]/;
+    while (start && regex.test(line.charAt(start - 1))) --start;
+    while (end < line.length && regex.test(line.charAt(end))) ++end;
     return { content: line.slice(start, end), start, end };
   }
 
-  const codeBeforeToken = line.slice(0, start).trimEnd();
-  if (/(?:^|[\s;{])@apply$/.test(codeBeforeToken)) return { content: line.slice(start, end), start, end };
+  const assignment = searchAttrAssignment(line, index);
+  const classValue = assignment && isClassKey(assignment.key) ? assignment : undefined;
+  const region = classValue?.valueStart ?? searchApplyOperands(line, index);
+  if (region === undefined) return;
+  const token = searchToken(line, region, index, classValue?.delimiter ?? "apply");
+  const { start, end } = searchGroupMember(line, token.start, token.end, index);
+  return { content: line.slice(start, end), start, end };
+}
+
+function isClassKey(key: string) {
+  const lower = key.toLowerCase();
+  return lower.endsWith("class") || lower.endsWith("classname") || lower === "class:list";
+}
+
+/** What ends the text a class is typed in, besides the scanner's split characters. */
+type ValueDelimiter = '"' | "'" | "`" | "bare" | "apply";
+
+function isValueEnd(text: string, index: number, delimiter: ValueDelimiter) {
+  if (delimiter === "bare") return /[\s>]/.test(text.charAt(index));
+  if (delimiter === "apply") return text.startsWith("</", index);
+  return text.charAt(index) === delimiter || (delimiter === "`" && text.startsWith("${", index));
+}
+
+/**
+ * The class token around `cursor`, split as the scanner splits class tokens: at
+ * whitespace, quotes and `;`, except inside brackets, where only whitespace
+ * outside a quote splits.
+ */
+function searchToken(text: string, region: number, cursor: number, delimiter: ValueDelimiter) {
+  let start = region;
+  const closers: string[] = [];
+  let quote: string | undefined;
+  for (let index = region; index < text.length; index++) {
+    const character = text.charAt(index);
+    let splits = isValueEnd(text, index, delimiter) || /[\n\r\p{Zl}\p{Zp}]/u.test(character);
+    if (!splits) {
+      if (quote) {
+        if (character === quote) quote = undefined;
+      } else {
+        if (character === "[") closers.push("]");
+        else if (character === "(") closers.push(")");
+        else if (character === closers.at(-1)) closers.pop();
+        else if (closers.length && /["'`]/.test(character)) quote = character;
+        splits = /\s/.test(character) || (!closers.length && /["'`;]/.test(character));
+      }
+    }
+    if (splits) {
+      if (index >= cursor) return { start, end: index };
+      start = index + 1;
+      closers.length = 0;
+      quote = undefined;
+    }
+  }
+  return { start, end: text.length };
+}
+
+/** Narrows a token to the variant-group member around `cursor`, so a replacement keeps the group. */
+function searchGroupMember(text: string, tokenStart: number, tokenEnd: number, cursor: number) {
+  let start = tokenStart;
+  let end = tokenEnd;
+  const closers: string[] = [];
+  for (let index = tokenStart; index < tokenEnd; index++) {
+    const character = text.charAt(index);
+    if (character === "[") closers.push("]");
+    else if (character === "(") closers.push(")");
+    else if (character === closers.at(-1)) closers.pop();
+    else if (!closers.length && (character === "{" || character === "}")) {
+      if (index >= cursor) {
+        end = index;
+        break;
+      }
+      start = index + 1;
+    }
+  }
+  return { start, end };
+}
+
+function applyValueStart(css: string, index: number) {
+  if (css.startsWith("@apply", index)) {
+    const value = index + "@apply".length;
+    return /\s/.test(css.charAt(value)) ? value : undefined;
+  }
+  if (!css.startsWith("--at-apply", index)) return;
+  let colon = index + "--at-apply".length;
+  while (/\s/.test(css.charAt(colon))) colon++;
+  return css.charAt(colon) === ":" ? colon + 1 : undefined;
+}
+
+function skipCssString(css: string, open: number) {
+  const quote = css.charAt(open);
+  let index = open + 1;
+  while (index < css.length) {
+    const character = css.charAt(index);
+    if (character === "\\") index += 2;
+    else if (character === "\n") return index;
+    else if (character === quote) return index + 1;
+    else index++;
+  }
+  return index;
+}
+
+/**
+ * Where the operands of the `@apply` or `--at-apply:` statement around `cursor`
+ * start: one outside comments and strings, beginning a line, statement or block,
+ * that no `;`, block-closing `}` or `</` outside a variant group or brackets ends
+ * before the cursor. Without a file id, this cannot tell CSS from prose.
+ */
+function searchApplyOperands(text: string, cursor: number) {
+  const css = text.slice(0, cursor);
+  const startsStatement = (at: number) => at === 0 || /[\s;{}]/.test(css.charAt(at - 1));
+  let operands: number | undefined;
+  let groups = 0;
+  const closers: string[] = [];
+  let index = 0;
+  while (index < css.length) {
+    const character = css.charAt(index);
+    if (operands !== undefined && closers.length) {
+      if (character === "[") closers.push("]");
+      else if (character === "(") closers.push(")");
+      else if (character === closers.at(-1)) closers.pop();
+      index++;
+      continue;
+    }
+    if (css.startsWith("/*", index)) {
+      const close = css.indexOf("*/", index + 2);
+      if (close < 0) return;
+      index = close + 2;
+      continue;
+    }
+    if (css.startsWith("//", index) && startsStatement(index)) {
+      const lineEnd = css.indexOf("\n", index);
+      if (lineEnd < 0) return;
+      index = lineEnd + 1;
+      continue;
+    }
+    if (character === '"' || character === "'") {
+      index = skipCssString(css, index);
+      continue;
+    }
+    if ((character === "@" || character === "-") && startsStatement(index)) {
+      const value = applyValueStart(css, index);
+      if (value !== undefined) {
+        operands = value;
+        groups = 0;
+        index = value;
+        continue;
+      }
+    }
+    if (operands !== undefined) {
+      if (character === "[") closers.push("]");
+      else if (character === "(") closers.push(")");
+      else if (character === "{") groups++;
+      else if (css.startsWith("</", index)) operands = undefined;
+      else if (character === "}" || character === ";") {
+        if (!groups) operands = undefined;
+        else if (character === "}") groups--;
+      }
+    }
+    index++;
+  }
+  return operands;
 }
 
 export interface AttrAssignment {
   key: string;
   valueStart: number;
+}
+
+interface AttrValue extends AttrAssignment {
+  delimiter: ValueDelimiter;
 }
 
 interface TagStart {
@@ -115,7 +271,55 @@ function findTagStart(text: string): TagStart | undefined {
   return latest;
 }
 
-function searchAttrAssignment(content: string, cursor: number): AttrAssignment | undefined {
+interface ExpressionScan {
+  /** Where the expression's closing `}` is. */
+  closedAt?: number;
+  /** Where the string or template text the text ends inside starts. */
+  stringStart?: number;
+  quote?: '"' | "'" | "`";
+}
+
+/** Reads a `{…}` expression whose body starts at `start`; deliberately not a full JS lexer. */
+function scanExpression(text: string, start: number): ExpressionScan {
+  const braceFrame = -1;
+  // Each frame is a brace, or template text with where that text last started.
+  const frames: number[] = [braceFrame];
+  let quote: '"' | "'" | undefined;
+  let quoteStart = 0;
+  let index = start;
+  while (index < text.length) {
+    const character = text.charAt(index);
+    const frame = frames[frames.length - 1];
+    if (quote) {
+      if (character === "\\") index++;
+      else if (character === quote || character === "\n") quote = undefined;
+    } else if (frame !== braceFrame) {
+      if (character === "\\") index++;
+      else if (character === "`") frames.pop();
+      else if (text.startsWith("${", index)) {
+        frames.push(braceFrame);
+        index++;
+      }
+    } else if (character === '"' || character === "'") {
+      quote = character;
+      quoteStart = index + 1;
+    } else if (character === "`") {
+      frames.push(index + 1);
+    } else if (character === "{") {
+      frames.push(braceFrame);
+    } else if (character === "}") {
+      frames.pop();
+      if (!frames.length) return { closedAt: index };
+      if (frames[frames.length - 1] !== braceFrame) frames[frames.length - 1] = index + 1;
+    }
+    index++;
+  }
+  if (quote) return { quote, stringStart: quoteStart };
+  const frame = frames[frames.length - 1];
+  return frame === braceFrame ? {} : { quote: "`", stringStart: frame };
+}
+
+function searchAttrAssignment(content: string, cursor: number): AttrValue | undefined {
   const text = content.substring(0, cursor);
   const tag = findTagStart(text);
   if (!tag) return;
@@ -153,6 +357,14 @@ function searchAttrAssignment(content: string, cursor: number): AttrAssignment |
       continue;
     }
 
+    if (character === "{" && (currentStart < 0 || tagText.charAt(index - 1) === "=")) {
+      const { closedAt } = scanExpression(tagText, index + 1);
+      if (closedAt === undefined) break;
+      if (currentStart < 0) currentStart = index;
+      index = closedAt;
+      continue;
+    }
+
     if (character === "=") {
       const candidateStart = currentStart >= 0 ? currentStart : previousStart;
       const candidateEnd = currentStart >= 0 ? index : previousEnd;
@@ -171,13 +383,20 @@ function searchAttrAssignment(content: string, cursor: number): AttrAssignment |
   let valueStart = bestEquals + 1;
   while (/\s/.test(tagText.charAt(valueStart))) valueStart++;
   const valueQuote = tagText.charAt(valueStart);
+  let delimiter: ValueDelimiter = "bare";
   if (valueQuote === '"' || valueQuote === "'") {
+    delimiter = valueQuote;
     valueStart++;
     for (let index = valueStart; index < tagText.length; index++) {
       const character = tagText.charAt(index);
       if (character === "\\") index++;
       else if (character === valueQuote) return;
     }
+  } else if (valueQuote === "{") {
+    const { quote, stringStart } = scanExpression(tagText, valueStart + 1);
+    if (!quote || stringStart === undefined) return;
+    delimiter = quote;
+    valueStart = stringStart;
   } else if (/[\s>]/.test(tagText.slice(valueStart))) {
     return;
   }
@@ -185,6 +404,7 @@ function searchAttrAssignment(content: string, cursor: number): AttrAssignment |
   return {
     key: tagText.slice(bestStart, bestEnd),
     valueStart: tagOffset + valueStart,
+    delimiter,
   };
 }
 
@@ -193,8 +413,9 @@ export function searchAttrKey(content: string, cursor: number) {
 }
 
 /** Attribute key and value start at an active editor position. */
-export function searchAttrContext(content: string, cursor: number) {
-  return searchAttrAssignment(content, cursor);
+export function searchAttrContext(content: string, cursor: number): AttrAssignment | undefined {
+  const assignment = searchAttrAssignment(content, cursor);
+  return assignment && { key: assignment.key, valueStart: assignment.valueStart };
 }
 
 export function cartesian<T>(arr: T[][]): T[][] {
