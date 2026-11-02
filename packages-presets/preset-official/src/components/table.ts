@@ -1,7 +1,7 @@
 import type { CustomShortcut } from "../types";
 
 export const tableShortcuts: CustomShortcut[] = [
-  ["table-scroll", ["scroll-x", "w:100%"]],
+  ["table-scroll", ["scroll-x", "w:100%", "overflow:visible@print"]],
   [
     "table",
     [

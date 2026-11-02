@@ -23,6 +23,7 @@ export const colorInputShortcuts: CustomShortcut[] = [
       "p:0@[&::-webkit-color-swatch-wrapper]",
       "rd:2x@[&::-webkit-color-swatch]",
       "rd:2x@[&::-moz-color-swatch]",
+      "border-color:[ButtonBorder]@forced-colors",
     ],
   ],
 ];

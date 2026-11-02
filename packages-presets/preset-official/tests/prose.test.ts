@@ -26,10 +26,16 @@ it("covers semantic article descendants at zero specificity", async () => {
   expect(css.includes(`:where(.article pre)${exclusion}{margin-block:1.5em;padding-block:1em;padding-inline:1em;overflow-x:auto;font-size:0.875em;line-height:1.6;}`)).toEqual(true);
   expect(css.includes(`:where(.article figure)${exclusion}{margin-block:1.5em;margin-inline:0;}`)).toEqual(true);
   expect(css.includes(`:where(.article figcaption)${exclusion}{margin-block-start:0.5em;font-size:0.875em;line-height:1.5;}`)).toEqual(true);
-  expect(css.includes(`:where(.article :is(img, video))${exclusion}{max-inline-size:100%;block-size:auto;}`)).toEqual(true);
   expect(css.includes(`:where(.article table)${exclusion}{margin-block:1.5em;border-collapse:collapse;line-height:1.5;}`)).toEqual(true);
   expect(css.includes(`:where(.article caption)${exclusion}{margin-block-end:0.5em;font-size:0.875em;line-height:1.5;text-align:start;}`)).toEqual(true);
   expect(css.includes(`:where(.article th)${exclusion}{font-weight:700;}`)).toEqual(true);
+});
+
+// An iframe has no natural ratio, so it keeps its height.
+it("fits embedded media to the measure", async () => {
+  const { css } = await generate("article");
+  expect(css.includes(`:where(.article :is(img, video, svg, canvas))${exclusion}{max-inline-size:100%;block-size:auto;}`)).toEqual(true);
+  expect(css.includes(`:where(.article iframe)${exclusion}{max-inline-size:100%;}`)).toEqual(true);
 });
 
 it("preserves the root type and reading measure using logical axes", async () => {

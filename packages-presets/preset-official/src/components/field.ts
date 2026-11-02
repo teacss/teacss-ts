@@ -1,8 +1,11 @@
-import { controlInline } from "../commons/control";
+import { controlBlock, controlInline } from "../commons/control";
 import type { CustomShortcut } from "../types";
 
 // An affix cancels the shell's inline padding, so it follows the control density.
 const affixInset = "var(--teacss-official-control-p-inline,calc(var(--spacing)*3))";
+// An affix spans the shell's block padding; a button in it spans the affix, so
+// the shell's padding does not add to the button's minimum height.
+const affixBlock = "var(--teacss-official-control-p-block,calc(var(--spacing)*1))";
 
 const invalid = ":is(:user-invalid,[aria-invalid]:not([aria-invalid=false]))";
 const fieldSource = ":not(.field,.field-group)";
@@ -81,6 +84,8 @@ export const fieldShortcuts: CustomShortcut[] = [
       "white-space:nowrap",
       "als:stretch",
       controlInline("p-x", 3),
+      controlBlock("p-block", 1),
+      `m-block:[calc(${affixBlock}*-1)]`,
       "font-size:inherit",
       "line-height:inherit",
       `m-s:[calc(${affixInset}*-1)]@[&:first-child]`,
@@ -89,6 +94,8 @@ export const fieldShortcuts: CustomShortcut[] = [
       `m-s:[${affixInset}]@[&:last-child]`,
       `m-e:[calc(${affixInset}*-1)]@[&:last-child]`,
       "border-s-width:1@[&:last-child]",
+      "min-block-size:0@[&_>_.btn]",
+      `m-block:[calc(${affixBlock}*-1)]@[&_>_.btn]`,
     ],
   ],
   [

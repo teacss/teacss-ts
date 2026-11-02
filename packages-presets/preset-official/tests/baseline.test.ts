@@ -178,6 +178,14 @@ const changed = new Set<string>([
   "modal-footer",
   "table--pin-rows",
   "step-group",
+  // teacss-rs #649: the fixed dock sits at the fab layer, the color input keeps a
+  // forced-colors border, and scrolling regions print their whole content.
+  "dock",
+  "color-input",
+  "frame-side",
+  "table-scroll",
+  "tab-list",
+  "mockup-code-body",
 ]);
 const added: string[] = [
   // v08 §2.1

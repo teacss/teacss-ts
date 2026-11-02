@@ -135,10 +135,17 @@ const articleStyles: readonly ArticleStyle[] = [
   },
   {
     order: 45,
-    target: ":is(img, video)",
+    target: ":is(img, video, svg, canvas)",
     declarations: {
       "max-inline-size": "100%",
       "block-size": "auto",
+    },
+  },
+  {
+    order: 46,
+    target: "iframe",
+    declarations: {
+      "max-inline-size": "100%",
     },
   },
   {

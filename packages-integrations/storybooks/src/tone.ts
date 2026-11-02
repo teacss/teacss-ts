@@ -14,7 +14,7 @@ export const tone = {
   /** The outline pairing: a bordered control that keeps default text. */
   outline: "border-color:neutral-900 text-color:neutral-950",
   /** The filled pairing. `border-color:transparent` keeps the box the same size as its outline sibling. */
-  solid: "bg-color:primary-800 text-color:primary-000 border-color:transparent",
+  solid: "bg-color:primary-900 text-color:neutral-100 border-color:transparent",
   /** A raised surface: card, list, table, navbar. */
   card: "border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950",
   /** A form control's box, including placeholders on itself or direct shell fields. */
