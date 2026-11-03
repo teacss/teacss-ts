@@ -411,7 +411,7 @@ function compareSourcePaths(a: string, b: string) {
 }
 
 async function parseEntries(options: ResolvedCliOptions, cache: Map<string, FileEntryItem[]>, sealed: Set<string>) {
-  sealed.clear();
+  const newSealed = new Set<string>();
   const newCache = new Map<string, FileEntryItem[]>();
   const reusableEntries = new Map<string, FileEntryItem[]>();
   const previousIds = new Set<string>();
@@ -461,7 +461,7 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
     await readFilesInOrder(otherFiles, (file, code) => addToCache(file, code, outFile));
     const authoredCss: [file: string, code: string][] = [];
     await readFilesInOrder(cssFiles, (file, code) => {
-      if (isSealedOutput(code)) sealed.add(file);
+      if (isSealedOutput(code)) newSealed.add(file);
       else authoredCss.push([file, code]);
     });
     const authoredCount = otherFiles.length + authoredCss.length;
@@ -495,6 +495,8 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
   for (const [key, value] of newCache) {
     cache.set(key, value);
   }
+  sealed.clear();
+  for (const file of newSealed) sealed.add(file);
 }
 
 export function build(options: CliOptions & { watch: true }): Promise<CliWatchSession>;
@@ -547,10 +549,15 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
     if (disposed) return;
     const currentBuild = (async () => {
       if (rescanBeforeBuild) {
-        // Clear the flag only after the rescan succeeds — a throw here is only
-        // logged, and nothing else re-arms the flag for the next build.
-        await parseEntries(options, fileCache, sealedOutputs);
+        // An event during the rescan may have read nothing the rescan sees, so it asks for another. A throw here
+        // is only logged, and nothing else re-arms the flag for the next build.
         rescanBeforeBuild = false;
+        try {
+          await parseEntries(options, fileCache, sealedOutputs);
+        } catch (error) {
+          rescanBeforeBuild = true;
+          throw error;
+        }
       }
       if (disposed) return;
       return generate(options);
