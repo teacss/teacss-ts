@@ -2,6 +2,7 @@ import { expect, it } from "bun:test";
 import { createGenerator, type Preset } from "@teacss/core";
 import { presetOfficial } from "@teacss/preset-official";
 import { presetStandard, type Theme } from "@teacss/preset-standard";
+import less from "less";
 import MagicString from "magic-string";
 import { transformDirectives } from "./transform";
 
@@ -247,5 +248,16 @@ it("orders shortcut members as the classes do", async () => {
     const classes = fontWeights(sheet, [`.${base}`, `.${modifier}`]);
     expect(classes.length).toBeGreaterThan(1);
     expect(fontWeights(code.toString(), [".x"]).at(-1)).toBe(classes.at(-1)!);
+  }
+});
+
+it("keeps a Less variable named like an entry directive", async () => {
+  const css = '@primary: #00f;\n@warning : #f00;\n@success: #0f0;\n@neutral: #111;\n@source: 1px;\n@custom: 2px;\n@safelist: 3px;\n.a { color: @primary; border-color: @warning; background: @success; outline-color: @neutral; margin: @source; padding: @custom; top: @safelist; }\n@shortcut x "p:4";\n';
+  for (const id of ["a.less", "App.vue?vue&type=style&index=0&lang.less"]) {
+    const output = await transform(id, css);
+    expect(output).not.toContain("@shortcut");
+    const rendered = await less.render(output);
+    expect(rendered.css).toContain("color: #00f;");
+    expect(rendered.css).toContain("top: 3px;");
   }
 });
