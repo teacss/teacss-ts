@@ -60,3 +60,10 @@ test("entry overrides built-in palette values without registering custom candida
   expect(css).toContain("--color-surface:var(--color-primary-200)");
   await expect(resolveEntryConfig(entry.replace("--color-red-900: #123456;", "--color-red-900: var(--color-surface);"), import.meta.dir)).rejects.toThrow("references role variable");
 });
+
+test("theme() in a @custom value is rejected, as nothing resolves it there", async () => {
+  const css = `@custom { --spacing-x: theme('spacing.4'); --spacing-y: "theme('a')"; --spacing-z: mytheme(1) /* theme('b') */; }`;
+  const diagnostics = diagnoseEntry(css);
+  expect(diagnostics.map(({ start, end, message }) => [css.slice(start, end), message])).toEqual([["--spacing-x: theme('spacing.4')", "@custom: theme() cannot be resolved in a @custom value; write the value itself"]]);
+  await expect(resolveEntryConfig(`${css}\n@teacss;`, import.meta.dir)).rejects.toThrow("theme() cannot be resolved");
+});

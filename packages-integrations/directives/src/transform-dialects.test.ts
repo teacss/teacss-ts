@@ -251,6 +251,34 @@ it("orders shortcut members as the classes do", async () => {
   }
 });
 
+expectOutputs("theme() resolves in at-rule preludes and preprocessor values", [
+  ["a.css", "@media (min-width: theme('breakpoint.md')) { .a { color: red } }", "@media (min-width: 1024px) { .a { color: red } }"],
+  ["a.css", "@container (width > theme('breakpoint.md')) { .a { color: red } }", "@container (width > 1024px) { .a { color: red } }"],
+  ["a.css", "@supports (color: theme('colors.blue.500')) { .a { color: red } }", "@supports (color: oklch(86.4% 0.069 243.182)) { .a { color: red } }"],
+  ["a.css", ".a::before { @media (min-width: theme('breakpoint.md')) { @apply p:4@hover; } }", `.a::before { @media (min-width: 1024px) {  } }@media (min-width: 1024px){.a:hover::before{${P}}}`],
+  ["a.less", "@x: theme('breakpoint.md');\n.a { @y: theme('breakpoint.md'); }", "@x: 1024px;\n.a { @y: 1024px; }"],
+  ["a.scss", "@include m(theme('breakpoint.md'));\n@function f() { @return theme('breakpoint.md'); }", "@include m(1024px);\n@function f() { @return 1024px; }"],
+]);
+
+expectOutputs("a preprocessor's own theme name is left alone", [
+  ["a.scss", "@function theme($key) { @return map-get($theme, $key); }", "@function theme($key) { @return map-get($theme, $key); }"],
+  ["a.scss", "@mixin theme($mode) { color: red; }\n.a { @include theme('dark'); }", "@mixin theme($mode) { color: red; }\n.a { @include theme('dark'); }"],
+  ["a.scss", "@if theme($key) { .a { color: red } }", "@if theme($key) { .a { color: red } }"],
+  ["a.less", ".theme('dark');\n.theme(@a) { color: red }", ".theme('dark');\n.theme(@a) { color: red }"],
+]);
+
+it("rejects theme() where it stays unsupported", async () => {
+  for (const [id, css] of [
+    ["a.css", "@layer theme('breakpoint.md') { .a { color: red } }"],
+    ["a.css", ".a:nth-child(theme('breakpoint.md')) { color: red }"],
+    ["a.scss", "@if theme('breakpoint.md') == 1 { .a { color: red } }"],
+    ["a.less", ".a { .m(theme('breakpoint.md')); }"],
+    ["a.styl", ".a\n  width theme('breakpoint.md')\n"],
+  ] as const) {
+    await expect(transform(id, css)).rejects.toThrow(`theme() cannot be resolved in`);
+  }
+});
+
 it("keeps a Less variable named like an entry directive", async () => {
   const css = '@primary: #00f;\n@warning : #f00;\n@success: #0f0;\n@neutral: #111;\n@source: 1px;\n@custom: 2px;\n@safelist: 3px;\n.a { color: @primary; border-color: @warning; background: @success; outline-color: @neutral; margin: @source; padding: @custom; top: @safelist; }\n@shortcut x "p:4";\n';
   for (const id of ["a.less", "App.vue?vue&type=style&index=0&lang.less"]) {

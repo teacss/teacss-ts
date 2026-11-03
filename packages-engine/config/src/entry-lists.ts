@@ -1,9 +1,12 @@
 import { customAliasSyntax } from "./customAlias";
-import { scanTopLevelAtRules } from "./scanCustom";
+import { scanCustomBlocks, scanTopLevelAtRules } from "./scanCustom";
 
 export const ROLE_DIRECTIVES = ["primary", "neutral", "success", "warning", "failure", "general"] as const;
 export type ColorRole = (typeof ROLE_DIRECTIVES)[number] | "focused";
 export type RolePalettes = Partial<Record<ColorRole, readonly string[]>>;
+
+const THEME_CALL_RE = /(?<![\w-])theme\(/;
+const STRING_OR_COMMENT_RE = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\*[\s\S]*?\*\//g;
 
 export interface EntryDiagnostic {
   file?: string;
@@ -60,6 +63,11 @@ export function diagnoseEntry(css: string): EntryDiagnostic[] {
       }
     }
     if (message) diagnostics.push({ start: rule.start, end: rule.end, message: `@${rule.name}: ${message}` });
+  }
+  for (const { declarations } of scanCustomBlocks(css)) {
+    for (const { start, valueEnd, value } of declarations) {
+      if (THEME_CALL_RE.test(value.replace(STRING_OR_COMMENT_RE, ""))) diagnostics.push({ start, end: valueEnd, message: "@custom: theme() cannot be resolved in a @custom value; write the value itself" });
+    }
   }
   return diagnostics;
 }
