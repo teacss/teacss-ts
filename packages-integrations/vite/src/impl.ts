@@ -76,9 +76,20 @@ function replaceManifestReference(source: string, previousFileName: string, next
   return changed ? JSON.stringify(manifest, undefined, 2) : source;
 }
 
-function replaceHtmlReference(source: string, htmlFileName: string, base: string, previousFileName: string, nextFileName: string): string {
-  const linksAsset = (href: string) => (base === "./" || base === "" ? posix.join(posix.dirname(htmlFileName), href) === previousFileName : href === `${base}${previousFileName}`);
-  return source.replace(/(<link\b[^>]*?\shref=)(["'])(.*?)\2/gi, (link, prefix: string, quote: string, href: string) => (linksAsset(href) ? `${prefix}${quote}${replaceAssetPath(href, previousFileName, nextFileName)}${quote}` : link));
+/** The URL Vite's HTML plugin links an emitted asset by, built the way its unexported `toOutputFilePathInHtml` builds it. */
+function htmlAssetUrl(config: ResolvedConfig, htmlFileName: string, fileName: string): string {
+  const { base, build, experimental } = config;
+  const rendered = experimental.renderBuiltUrl?.(fileName, { hostId: htmlFileName, hostType: "html", ssr: !!build.ssr, type: "asset" });
+  if (typeof rendered === "string" && rendered) return rendered;
+  const relativeBase = base === "./" || base === "";
+  if (((typeof rendered === "object" ? rendered.relative : undefined) ?? relativeBase) && !build.ssr) {
+    return `${relativeBase ? posix.join(posix.relative(htmlFileName, "").slice(0, -2), "./") : base}${fileName}`;
+  }
+  return `${decodeURI(base)}${fileName}`;
+}
+
+function replaceHtmlReference(source: string, previousUrl: string, nextUrl: string): string {
+  return source.replace(/(<link\b[^>]*?\shref=)(["'])(.*?)\2/gi, (link, prefix: string, quote: string, href: string) => (href === previousUrl ? `${prefix}${quote}${nextUrl}${quote}` : link));
 }
 
 function findArrayEnd(source: string, start: number): number {
@@ -962,7 +973,7 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
               output.source = replaceManifestReference(output.source, file.fileName, nextFileName);
             } else if (output.fileName.endsWith(".html")) {
               // Vite writes HTML before it emits the `build.cssCodeSplit: false` stylesheet.
-              output.source = replaceHtmlReference(output.source, output.fileName, resolvedViteConfig.base, file.fileName, nextFileName);
+              output.source = replaceHtmlReference(output.source, htmlAssetUrl(resolvedViteConfig, output.fileName, file.fileName), htmlAssetUrl(resolvedViteConfig, output.fileName, nextFileName));
             }
           }
         }
