@@ -668,6 +668,28 @@ test("caps aggregate prefix suggestions across parsed templates", async () => {
   expect((await autocomplete.suggest("x-")).length).toEqual(1_000);
 });
 
+test("completes a theme template in full beside many templates the query cannot match", async () => {
+  const steps = Object.fromEntries(Array.from({ length: 20 }, (_, index) => [`${index * 50}`, `#${index}`]));
+  const colors = Object.fromEntries(Array.from({ length: 30 }, (_, index) => [`hue${index}`, steps]));
+  const unrelated = Array.from({ length: 2_000 }, (_, index) => `other-${index}:(a|b)`);
+  const generator = await createGenerator({ theme: { colors }, autocomplete: { templates: [...unrelated, "fill-color:$colors(|)"] } });
+  const autocomplete = createAutocomplete(generator as TeacssGenerator);
+
+  const suggestions = await autocomplete.suggest("fill-c");
+  expect(suggestions).toHaveLength(600);
+  expect(suggestions.slice(0, 2)).toEqual(["fill-color:hue0-0", "fill-color:hue0-50"]);
+  expect(suggestions.at(-1)).toEqual("fill-color:hue29-950");
+});
+
+test("finishes a template that outgrows its share with the prefix work other templates left", async () => {
+  const keys = Array.from({ length: 2_000 }, (_, index) => `k${String(1_999 - index).padStart(4, "0")}`);
+  const small = Array.from({ length: 299 }, (_, index) => `xb-${index}:(a|b)`);
+  const generator = await createGenerator({ theme: { big: Object.fromEntries(keys.map((key) => [key, key])) }, autocomplete: { templates: ["xa-$big", ...small] } });
+  const autocomplete = createAutocomplete(generator as TeacssGenerator);
+
+  expect(await autocomplete.suggest("x")).toEqual(Array.from({ length: 1_000 }, (_, index) => `xa-k${String(index).padStart(4, "0")}`));
+});
+
 test("caps and deduplicates prefix suggestions across variant branches", async () => {
   const rules = Array.from({ length: 1_000 }, (_, index): Rule => [`p:${index}`, { padding: `${index}px` }]);
   const autocomplete = createAutocomplete(
