@@ -198,6 +198,10 @@ export async function getWatcher(options?: ResolvedCliOptions, onEvent?: (type: 
     ignored,
   });
   if (onEvent) newWatcher.on("all", onEvent);
+  // Chokidar waits for a removed file to return only while it tracks a single directory.
+  newWatcher.on("unlink", (path) => {
+    if ([...(currentTargets?.() ?? targets)].includes(normalize(path))) newWatcher.add(path);
+  });
   watcherReady.set(
     newWatcher,
     new Promise<void>((resolveReady, rejectReady) => {
