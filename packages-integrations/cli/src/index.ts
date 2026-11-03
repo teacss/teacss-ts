@@ -16,7 +16,7 @@ import { debugDetailsTable } from "./debug";
 import { PrettyError, reportError } from "./errors";
 import { canRewriteFileEntry, createFileEntryCacheState, invalidateFileEntry, markFileEntryRewritten, type PreparedFileEntry, prepareFileEntries, releaseRemovedFileEntries } from "./file-entry-cache";
 import type { CliOptions, CliWatchSession, FileEntryItem, ResolvedCliOptions } from "./types";
-import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputAncestor, isOutputFile, isWatchPathRelevant, outputTempPath, planWatchRootReconciliation, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, resolveWatchTargets, waitForWatcherReady } from "./watcher";
+import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isIgnoredDirectory, isOutputAncestor, isOutputFile, isWatchPathRelevant, outputTempPath, planWatchRootReconciliation, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, resolveWatchTargets, waitForWatcherReady } from "./watcher";
 
 export type { CliOptions, CliWatchSession } from "./types";
 
@@ -375,7 +375,7 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
   for (const entry of options.entries) {
     const { outFile, rewrite } = entry;
     const unreadable = new Set<string>();
-    const files = await scanSourceFiles(expandDirectoryPatterns(entry.patterns, options.cwd), { cwd: options.cwd, expandDirectories: false, onUnreadableDirectory: (directory) => unreadable.add(directory) });
+    const files = await scanSourceFiles(expandDirectoryPatterns(entry.patterns, options.cwd), { cwd: options.cwd, expandDirectories: false, onUnreadableDirectory: (directory) => unreadable.add(directory), skipBelowBase: isIgnoredDirectory });
     for (const directory of [...unreadable].sort()) consola.warn(`Could not list ${directory}; its files were not scanned.`);
     const singleKey = outFile.replace(/(\.css)?$/, "-merged.css");
     const realFiles = new Map(await Promise.all(files.map(async (file) => [file, await realPath(file)] as const)));

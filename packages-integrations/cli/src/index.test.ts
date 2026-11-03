@@ -2,7 +2,7 @@ import { expect, it, spyOn } from "bun:test";
 import * as nativeFs from "node:fs";
 import { chmodSync, existsSync, promises as fs, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { consola } from "consola";
 import { captureLogs } from "../../../scripts/test-logs";
 import { build } from "./index";
@@ -330,6 +330,33 @@ it("scans a pattern that names a directory as the files below it and leaves gene
   } finally {
     readSource.mockRestore();
     reportWarning.mockRestore();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("walks no node_modules or .git below a pattern's base, scans a path a pattern names, and lets each pattern keep its meaning", async () => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-skipped-")));
+  const pages = ["src/a.html", "src/node_modules/dep/a.html", "node_modules/pkg/a.html", "node_modules/pkg/sub/a.html", "node_modules/pkg/node_modules/dep/a.html", "node_modules/other/a.html", ".git/a.html"];
+  writeFileSync(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [[/^w:(\\d+)$/, ([, width]) => ({ width: width + "px" })]] };');
+  writeFileSync(join(root, "index.css"), '@presets "./preset.mjs"; @teacss;');
+  pages.forEach((page, index) => {
+    mkdirSync(dirname(join(root, page)), { recursive: true });
+    writeFileSync(join(root, page), `<div class="w:${index + 1}"></div>\n`);
+  });
+  const scanned = async (...patterns: string[]) => {
+    await build({ cwd: root, patterns, outFile: "out/tea.css", preflights: false });
+    const css = readFileSync(join(root, "out/tea.css"), "utf8");
+    return pages.filter((_, index) => css.includes(`width:${index + 1}px`));
+  };
+  try {
+    expect(await scanned("**/*.html")).toEqual(["src/a.html"]);
+    expect(await scanned(".")).toEqual(["src/a.html"]);
+    expect(await scanned("node_modules/pkg/*.html")).toEqual(["node_modules/pkg/a.html"]);
+    expect(await scanned("node_modules/pkg")).toEqual(["node_modules/pkg/a.html", "node_modules/pkg/sub/a.html"]);
+    expect(await scanned(".git/*.html")).toEqual([".git/a.html"]);
+    expect(await scanned("**/*.html", "node_modules/pkg/*.html")).toEqual(["src/a.html", "node_modules/pkg/a.html"]);
+    expect(await scanned("**/*.html", "node_modules/other/a.html")).toEqual(["src/a.html", "node_modules/other/a.html"]);
+  } finally {
     rmSync(root, { recursive: true, force: true });
   }
 });

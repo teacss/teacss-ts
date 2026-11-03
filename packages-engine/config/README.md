@@ -59,10 +59,14 @@ Lower-level APIs:
 | `scanCustomBlocks` / `diagnoseCustom` | Parses and diagnoses `@custom` blocks.                       |
 
 The internal `@teacss/config/internal/source-scan` export provides
-`scanSourceFiles(patterns, { cwd, ignore, expandDirectories })` for TeaCSS
-integrations. It returns unique absolute lexical filenames through one tinyglobby
-traversal. The filesystem adapter avoids listing ordinary ancestors when bounded
-metadata queries establish one directory's native spelling. It compares native
+`scanSourceFiles(patterns, { cwd, ignore, expandDirectories, skipBelowBase })` for
+TeaCSS integrations. It returns unique absolute lexical filenames through one
+tinyglobby traversal. `skipBelowBase` names the entries no traversal lists or
+enters below a pattern's base, while the base's own path is still walked; a
+pattern whose base lies below another's through such a name gets a traversal of
+its own, so each pattern matches only what its own traversal reaches. The
+filesystem adapter avoids listing ordinary ancestors when bounded metadata
+queries establish one directory's native spelling. It compares native
 canonical results for the original and alternate ASCII case. Uncertain identity,
 metadata errors, symlinks, exact file leaves and multiple planned siblings require
 a cached, one-level parent-name query. These queries retain native names and

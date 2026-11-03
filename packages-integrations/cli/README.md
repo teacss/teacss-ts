@@ -14,6 +14,10 @@ Use the equivalent local-binary command for pnpm, Yarn, or Bun. Run
 names; `@presets "standard,icons,official"` needs `@teacss/preset-standard`,
 `@teacss/preset-icons` and `@teacss/preset-official`.
 
+A pattern's wildcards, and a pattern that names a directory, never walk into
+`node_modules` or `.git`. To scan files there, name the path, such as
+`"node_modules/pkg/*.html"`.
+
 Without a CSS entry, the standalone command needs only this package:
 
 ```sh
