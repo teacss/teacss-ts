@@ -5,6 +5,7 @@ export const ROLE_DIRECTIVES = ["primary", "neutral", "success", "warning", "fai
 export type ColorRole = (typeof ROLE_DIRECTIVES)[number] | "focused";
 export type RolePalettes = Partial<Record<ColorRole, readonly string[]>>;
 
+const STATEMENT_DIRECTIVES = new Set(["source", "shortcut", "safelist", "import"]);
 const THEME_CALL_RE = /(?<![\w-])theme\(/;
 /** @internal */
 export const STRING_OR_COMMENT_RE = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\*[\s\S]*?\*\//g;
@@ -63,6 +64,7 @@ export function diagnoseEntry(css: string): EntryDiagnostic[] {
         }
       }
     }
+    else if (STATEMENT_DIRECTIVES.has(rule.name.toLowerCase()) && !rule.depth && rule.terminator === "eof") message = "expected a statement ending with a semicolon";
     if (message) diagnostics.push({ start: rule.start, end: rule.end, message: `@${rule.name}: ${message}` });
   }
   for (const { declarations } of scanCustomBlocks(css)) {
