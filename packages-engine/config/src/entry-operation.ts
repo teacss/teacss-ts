@@ -1,9 +1,10 @@
 import { expandClassGroups, mergeDeep, type Preset, resolveConfig, splitClassTokens, type UserConfig } from "@teacss/core";
+import { consola } from "consola";
 import { expandEntryImports } from "./expandEntryImports";
 import { type EntryShortcut, parseEntry } from "./parseEntry";
 import { resolveCustomTheme } from "./resolveCustomTheme";
 import { addPresetSourcesToError, resolvePresetGraph } from "./resolvePresets";
-import { attachSourceDeclarations, observeSourceDeclarations, type SourceDeclarationAttempt, type SourceDeclarationSnapshot, sourceDeclarationIntent } from "./source-scan";
+import { attachSourceDeclarations, directorySources, observeSourceDeclarations, type SourceDeclarationAttempt, type SourceDeclarationSnapshot, sourceDeclarationIntent } from "./source-scan";
 
 export interface ResolveEntryResult {
   /** UserConfig assembled from the entry — feed straight to `createGenerator`. */
@@ -122,6 +123,10 @@ async function resolveEntry(entryCss: string, base: string, entryFile: string | 
     addPresetSourcesToError(error, [...importSources, ...sourceScan.files, ...resolvedPresets.sources]);
     throw error;
   });
+
+  for (const { pattern, directory } of directorySources(intent.patterns, base)) {
+    consola.warn(`[@teacss/config] @source "${pattern}" is a directory (${directory}) and matches no files. Use @source "${pattern.replace(/\/+$/, "")}/**"; to scan it.`);
+  }
 
   const filesystem = [...entry.sources.filter((s) => !s.exclude).map((s) => s.glob), ...entry.sources.filter((s) => s.exclude).map((s) => `!${s.glob}`)];
 

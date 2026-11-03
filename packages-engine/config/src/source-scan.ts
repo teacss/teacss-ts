@@ -210,6 +210,18 @@ export function sourceWatchTargets(patterns: readonly string[], base: string, ex
   });
 }
 
+export function directorySources(patterns: readonly string[], base: string): { pattern: string; directory: string }[] {
+  return patterns.flatMap((pattern) => {
+    const directory = sourcePrefix(pattern, base, false)?.literal;
+    if (!directory) return [];
+    try {
+      return statSync(directory).isDirectory() ? [{ pattern, directory }] : [];
+    } catch {
+      return [];
+    }
+  });
+}
+
 export interface SourceWatchPlanning {
   readonly plans: readonly SourceWatchPlan[];
   readonly permissionErrors: readonly unknown[];
