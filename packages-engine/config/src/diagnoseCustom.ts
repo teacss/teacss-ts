@@ -1,5 +1,5 @@
 import { COLOR_STEPS } from "./color-steps";
-import { buildNamespaces, classifyCustomVar } from "./customToTheme";
+import { buildNamespaces, classifyCustomVar, isColorScale } from "./customToTheme";
 import { parseCustomPrelude } from "./parseEntry";
 import { scanCustomBlocks } from "./scanCustom";
 
@@ -9,7 +9,7 @@ export interface CustomDiagnostic {
   /** Offset range of the property name (or the at-rule header) in the source (for mapping to an editor range). */
   start: number;
   end: number;
-  reason: "unknown-prefix" | "illegal-color-step" | "removed-theme";
+  reason: "unknown-prefix" | "illegal-color-step" | "mode-non-color" | "removed-theme";
   message: string;
 }
 
@@ -21,6 +21,8 @@ function messageFor(property: string, reason: CustomDiagnostic["reason"]): strin
       return `@custom var "${property}" matches no theme namespace — ignored (not registered and not emitted); define application variables in native CSS.`;
     case "illegal-color-step":
       return `@custom var "${property}" has an illegal color step — palette steps are ${PALETTE_STEPS}.`;
+    case "mode-non-color":
+      return `@custom var "${property}" is ignored in a mode block (not registered and not emitted); mode blocks change colors only.`;
     case "removed-theme":
       return `@custom ${property}: named themes were removed; use global / mode values and data-css-<role> palette selectors.`;
   }
@@ -42,9 +44,8 @@ export function diagnoseCustom(css: string, themeKeys: string[]): CustomDiagnost
     for (const decl of block.declarations) {
       const { property, start, end } = decl;
       const c = classifyCustomVar(property.slice(2), namespaces);
-      if (!c.ok) {
-        out.push({ property, start, end, reason: c.reason, message: messageFor(property, c.reason) });
-      }
+      const reason = !c.ok ? c.reason : prelude.kind === "mode" && !isColorScale(c) ? "mode-non-color" : undefined;
+      if (reason) out.push({ property, start, end, reason, message: messageFor(property, reason) });
     }
   }
 

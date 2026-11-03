@@ -90,6 +90,14 @@ describe("diagnoseCustom — retired themes", () => {
     expect(diagnoseCustom("@custom theme-dark { --color-brand-500: red; }", KEYS)).toEqual([]);
   });
 
+  test("a non-color scale in a mode block → diagnostic at the property range", () => {
+    const css = `@custom dark { --color-brand-500: #000; --spacing-x: 8.25px; } @custom { --spacing-x: 4px; }`;
+    const out = diagnoseCustom(css, KEYS);
+    expect(out.map(({ property, reason }) => [property, reason])).toEqual([["--spacing-x", "mode-non-color"]]);
+    expect(css.slice(out[0].start, out[0].end)).toBe("--spacing-x");
+    expect(out[0].message).toContain("colors only");
+  });
+
   test("a name with an underscore, a non-ASCII or an invalid character is classified, not dropped", () => {
     const css = `@custom { --foo_bar: 1; --spacing_x: 2; --spacing-a.b: 3; --: 4; --radius-大: 5px; --spacing-x /* c */: 6px; }`;
     expect(diagnoseCustom(css, KEYS).map(({ property, reason }) => [property, reason])).toEqual([
