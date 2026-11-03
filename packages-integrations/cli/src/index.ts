@@ -647,11 +647,14 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
 
       const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((file) => file.id));
       const nextWatchFiles = resolveWatchFiles(options, sourceFiles, hostConfigSources(nextConfigSources));
+      const previouslyNamed = new Set(namedPaths);
       namedPaths = resolveWatchTargets(nextWatchFiles);
       const nextRoots = new Set(resolveExistingWatchRoots(namedPaths));
       const reconciliation = planWatchRootReconciliation(watchedRoots, nextRoots);
       watchedRoots = new Set(reconciliation.watched);
-      if (reconciliation.added.length) watcher.add(reconciliation.added);
+      // The watcher looks at a directory it ignored again only when its parent's entries change, so a path named below one is added itself.
+      const added = [...new Set([...reconciliation.added, ...namedPaths.filter((path) => !previouslyNamed.has(path))])];
+      if (added.length) watcher.add(added);
       if (disposed) return;
       watchTargets = new Set(nextWatchFiles.map(normalize));
       if (reconciliation.removed.length) await watcher.unwatch(reconciliation.removed);

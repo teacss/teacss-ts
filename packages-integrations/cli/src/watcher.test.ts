@@ -459,6 +459,34 @@ it("watches a node_modules file an entry starts importing while running", async 
   }
 });
 
+for (const exists of [true, false]) {
+  it(`rebuilds when ${exists ? "a file" : "a missing file"} the entry starts importing changes, in a directory the watcher left unread`, async () => {
+    const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-new-name-")));
+    const output = join(root, "dist", "tea.css");
+    const entry = join(root, "src", "index.css");
+    const theme = join(root, "styles", "theme.css");
+    for (const directory of ["src", "styles", "dist"]) mkdirSync(join(root, directory));
+    writeFileSync(join(root, "package.json"), "{}\n");
+    writeFileSync(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [[/^w:(\\d+)$/, ([, width]) => ({ width: width + "px" })]] };');
+    writeFileSync(entry, '@presets "../preset.mjs"; @teacss;');
+    writeFileSync(join(root, "src", "index.html"), '<div class="w:4"></div>\n');
+    if (exists) writeFileSync(theme, '@safelist "w:7";\n');
+
+    try {
+      const session = await build({ cwd: root, patterns: ["src/*.html"], outFile: "dist/tea.css", watch: true, preflights: false });
+      try {
+        await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("4px"), "the first write");
+        await writeUntilObserved(entry, '@presets "../preset.mjs"; @import "../styles/theme.css"; @safelist "w:5"; @teacss;', () => readFileSync(output, "utf8").includes("5px"), "the new import to reload the entry");
+        await writeUntilObserved(theme, '@safelist "w:19";\n', () => readFileSync(output, "utf8").includes("19px"), "the imported file to rebuild the output");
+      } finally {
+        await session.dispose();
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+}
+
 it("treats the font directory beside an output as output", () => {
   expect(isOutputFile("/repo", ["src/tea.css"], "/repo/src/teacss-fonts")).toEqual(true);
   expect(isOutputFile("/repo", ["src/tea.css"], "/repo/src/teacss-fonts/teacss-abc.woff2")).toEqual(true);
