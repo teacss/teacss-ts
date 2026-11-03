@@ -1,9 +1,9 @@
 import { type CSSValueInput, parseClassToken, type Rule, type RuleContext } from "@teacss/core";
-import { defineProperty, h, notLastChildSelector } from "@teacss/rule-helpers";
+import { defineProperty, h } from "@teacss/rule-helpers";
 import { splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { isNonnegativeLengthValue } from "@teacss/rule-helpers/value-resolvers";
 import * as constants from "../constants";
-import { applyColor } from "../helpers";
+import { applyColor, notLastChildVariant } from "../helpers";
 import type { Theme } from "../types";
 
 type DivideAxis = "x" | "y" | "inline" | "block";
@@ -51,7 +51,7 @@ function divideSlot(ctx: RuleContext<Theme>, declaration: Record<string, string 
       // A shortcut's outer conditions are attached after its leaves are parsed.
       // Apply the child selector after those conditions too, so they still
       // target the container and stay inside the zero-specificity wrapper.
-      [ctx.symbols.variants]: (handlers) => [...handlers, { selector: notLastChildSelector, order: 1 }],
+      [ctx.symbols.variants]: (handlers) => [...handlers, notLastChildVariant],
       [ctx.symbols.sort]: conditions,
       ...declaration,
     },

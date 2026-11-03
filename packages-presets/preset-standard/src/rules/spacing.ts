@@ -1,8 +1,8 @@
 import { type CSSValueInput, parseClassToken, type Rule, type RuleContext } from "@teacss/core";
-import { defineProperty, getOwn, h, notLastChildSelector } from "@teacss/rule-helpers";
+import { defineProperty, getOwn, h } from "@teacss/rule-helpers";
 import { cssLengthPercentageRe, cssNumberRe, inferNumericFunction, isNonnegativeCssLengthPercentageValue, normalizedCssIdentifier, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { resolveNumber } from "@teacss/rule-helpers/value-resolvers";
-import { directionMap, directionMaximumComponents, directionSort, insetEdgeMap, resolveSpacingValue, resolveStandardThemeVariable } from "../helpers";
+import { directionMap, directionMaximumComponents, directionSort, insetEdgeMap, notLastChildVariant, resolveSpacingValue, resolveStandardThemeVariable } from "../helpers";
 import { standardThemeVariableName } from "../helpers/theme";
 import type { Theme } from "../types";
 
@@ -30,7 +30,7 @@ function spaceDeclaration(ctx: RuleContext<Theme>, declaration: Record<string, s
   return {
     // Expand owned children after shortcut outer conditions, keeping conditions
     // on the container and inside :where(). Order them after their defaults.
-    [ctx.symbols.variants]: (handlers) => [...handlers, { selector: notLastChildSelector, order: 1 }],
+    [ctx.symbols.variants]: (handlers) => [...handlers, notLastChildVariant],
     [ctx.symbols.sort]: conditions,
     ...declaration,
   };
