@@ -256,27 +256,44 @@ async function writeOutput(file: string, css: string) {
 
 const CSS_COMMENT = String.raw`/\*[\s\S]*?(?:\*/|$)`;
 const CSS_ESCAPE = String.raw`\\[\s\S]`;
-const CSS_STRING_WITH_URL_LEAD = String.raw`(?<lead>@import\s*|(?<![\w-])url\(\s*)?(?<quote>["'])(?<quoted>(?:\\[\s\S]|(?!\k<quote>)[^\\\n])*)\k<quote>`;
+const CSS_STRING_WITH_URL_LEAD = String.raw`(?<lead>@import(?:\s|/\*[\s\S]*?\*/)*|(?<![\w-])(?<urlOpen>url\()\s*)?(?<quote>["'])(?<quoted>(?:\\[\s\S]|(?!\k<quote>)[^\\\n])*)\k<quote>`;
 const CSS_UNQUOTED_URL = String.raw`(?<![\w-])(?<urlLead>url\(\s*)(?<unquoted>(?:\\[\s\S]|[^\s"'()\\])+)(?=\s*\))`;
-const CSS_URL_RE = new RegExp([CSS_COMMENT, CSS_ESCAPE, CSS_STRING_WITH_URL_LEAD, CSS_UNQUOTED_URL].join("|"), "gi");
+const CSS_FUNCTION_OPEN = String.raw`(?<open>(?<name>(?<![\w-])[\w-]+)?\()`;
+const CSS_FUNCTION_CLOSE = String.raw`(?<close>\))`;
+const CSS_URL_RE = new RegExp([CSS_COMMENT, CSS_ESCAPE, CSS_STRING_WITH_URL_LEAD, CSS_UNQUOTED_URL, CSS_FUNCTION_OPEN, CSS_FUNCTION_CLOSE].join("|"), "gi");
 
-const ANCHORED_URL_RE = /^(?:[a-z][\w+.-]*:|[#/?\\])/i;
+const ANCHORED_URL_RE = /^(?:[a-z][\w+.-]*:|[#/\\])/i;
+const IMAGE_SET_FUNCTIONS = new Set(["image-set", "-webkit-image-set"]);
 
 const encodeUrlPath = (path: string) => path.replace(/[\t\n\f\r "#%'()?\\]/g, (char) => `%${char.charCodeAt(0).toString(16).padStart(2, "0").toUpperCase()}`);
+const dotRelative = (path: string) => (path.startsWith(".") ? path : `./${path}`);
 
-function rebaseCssUrls(css: string, fromDir: string, toDir: string) {
-  if (fromDir === toDir) return css;
-  const prefix = encodeUrlPath(relative(toDir, fromDir));
+function rebaseCssUrls(css: string, file: string, toDir: string) {
+  const prefix = encodeUrlPath(relative(toDir, dirname(file)));
+  const source = encodeUrlPath(relative(toDir, file));
   const rebase = (url: string) => {
-    if (!url || ANCHORED_URL_RE.test(url)) return url;
+    // A query-only URL resolves to the stylesheet itself.
+    if (url.startsWith("?")) return `${dotRelative(source)}${url}`;
+    if (!url || !prefix || ANCHORED_URL_RE.test(url)) return url;
     const pathEnd = url.search(/[#?]|$/);
-    const path = posix.join(prefix, url.slice(0, pathEnd));
-    return `${path.startsWith(".") ? "" : "./"}${path}${url.slice(pathEnd)}`;
+    return `${dotRelative(posix.join(prefix, url.slice(0, pathEnd)))}${url.slice(pathEnd)}`;
   };
+  const functions: (string | undefined)[] = [];
   return css.replace(CSS_URL_RE, (...match) => {
-    const { lead, quote, quoted, urlLead, unquoted }: Partial<Record<string, string>> = match.at(-1);
-    if (unquoted !== undefined) return `${urlLead}${rebase(unquoted)}`;
-    return lead === undefined || quoted === undefined ? match[0] : `${lead}${quote}${rebase(quoted)}${quote}`;
+    const { lead, urlOpen, quote, quoted, urlLead, unquoted, open, name, close }: Partial<Record<string, string>> = match.at(-1);
+    if (unquoted !== undefined) {
+      functions.push("url");
+      return `${urlLead}${rebase(unquoted)}`;
+    }
+    if (quoted !== undefined) {
+      if (urlOpen !== undefined) functions.push("url");
+      // A bare string directly inside `image-set()` is a URL.
+      if (lead === undefined && !IMAGE_SET_FUNCTIONS.has(functions.at(-1) ?? "")) return match[0];
+      return `${lead ?? ""}${quote}${rebase(quoted)}${quote}`;
+    }
+    if (open !== undefined) functions.push(name?.toLowerCase());
+    else if (close !== undefined) functions.pop();
+    return match[0];
   });
 }
 
@@ -762,7 +779,7 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
     const prepared = preparedFiles.get(file)!;
     const { input } = prepared;
     if (input && file.id.endsWith(".css")) {
-      cssSources.push({ id: file.id, css: options.stdout ? input : rebaseCssUrls(input, dirname(file.id), dirname(outFileResolved)) });
+      cssSources.push({ id: file.id, css: options.stdout ? input : rebaseCssUrls(input, file.id, dirname(outFileResolved)) });
     } else {
       prepared.tokens.forEach((token) => tokens.add(token));
     }

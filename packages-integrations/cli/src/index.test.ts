@@ -384,6 +384,31 @@ it("rebases the relative URLs of a merged CSS source onto the output's directory
   }
 });
 
+it("rebases bare image-set() URLs, an @import URL after a comment, and a query-only URL onto its source file", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-rebase-sets-"));
+  mkdirSync(join(root, "src/sub"), { recursive: true });
+  const css = (rebased: (url: string) => string, self: string) =>
+    [
+      `@import /* theme */ "${rebased("x.css")}";`,
+      `.a { background-image: image-set("${rebased("a.png")}" 1x, url(${rebased("b.png")}) 2x, '${rebased("c.avif")}' type("image/avif")); }`,
+      `.b { background-image: -webkit-image-set("${rebased("d.png")}" 1x); mask: url(#m); content: "e.png"; }`,
+      `.c { background: url(${self}?v=1), url('${self}?v=2#top'); }`,
+    ].join("\n");
+  writeFileSync(
+    join(root, "src/sub/z.css"),
+    css((url) => url, ""),
+  );
+  const options = { cwd: root, patterns: ["src/**/*.css"], preset: "standard" as const, preflights: false };
+  try {
+    await build({ ...options, outFile: "out/tea.css" });
+    expect(readFileSync(join(root, "out/tea.css"), "utf8")).toStartWith(`${css((url) => `../src/sub/${url}`, "../src/sub/z.css")}\n`);
+    await build({ ...options, outFile: "src/sub/tea.css" });
+    expect(readFileSync(join(root, "src/sub/tea.css"), "utf8")).toStartWith(`${css((url) => url, "./z.css")}\n`);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("escapes the directory names a rebased URL gains", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-rebase-escape-"));
   mkdirSync(join(root, "src/my dir#1 (old)"), { recursive: true });
