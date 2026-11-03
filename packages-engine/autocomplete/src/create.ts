@@ -5,7 +5,7 @@ import type { FuzzyRanking } from "./fuzzy";
 import { createFuzzyRanking, finishFuzzyRanking, rankFuzzyExpansions, rankFuzzySuggestion } from "./fuzzy";
 import type { AutocompleteParseError } from "./parse";
 import { getTemplateExpansionChoices, parseAutocomplete, suggestAutocompleteStrictPrefix } from "./parse";
-import type { AutocompleteOptions, ParsedAutocompleteTemplate, TeacssAutocomplete } from "./types";
+import type { AutocompleteOptions, AutocompleteTemplateStatic, ParsedAutocompleteTemplate, TeacssAutocomplete } from "./types";
 import { searchAttrKey, searchUsageBoundary } from "./utils";
 
 const maxSuggestions = 1_000;
@@ -690,6 +690,14 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
         }
         nextTemplateCache.set(template, parsed);
       }
+    }
+
+    for (const template of nextConfig.autocomplete.templates || []) {
+      if (typeof template !== "string" || nextErrorCache.has(template)) continue;
+      const parts = nextTemplateCache.get(template)?.parts;
+      if (!parts?.every((part): part is AutocompleteTemplateStatic => part.type === "static")) continue;
+      nextTemplateCache.delete(template);
+      nextStaticUtils.push(parts.map((part) => part.value).join(""));
     }
 
     if (nextErrorCache.size && throwErrors) {
