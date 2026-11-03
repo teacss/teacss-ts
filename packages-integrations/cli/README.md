@@ -18,6 +18,13 @@ A pattern's wildcards, and a pattern that names a directory, never walk into
 `node_modules` or `.git`. To scan files there, name the path, such as
 `"node_modules/pkg/*.html"`.
 
+Matched CSS files are merged into the output. The current output, the `-o`
+path or `tea.css` with `--stdout`, is never read back. An output whose merged
+CSS carries a TeaCSS directive ends with a `/* teacss-cli output <hash> */`
+seal, and every run skips a matched file whose seal is intact. An output without
+directives has no seal, so an old one at any other matched path is read as a
+source. Write outputs outside the patterns, or delete old ones.
+
 Without a CSS entry, the standalone command needs only this package:
 
 ```sh

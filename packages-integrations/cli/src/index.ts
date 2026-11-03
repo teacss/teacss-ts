@@ -2,7 +2,7 @@ import { existsSync, promises as fs, statSync, watch as watchFileSystem } from "
 import { posix } from "node:path";
 import process from "node:process";
 import { ROLE_DIRECTIVES, scanTopLevelAtRules } from "@teacss/config";
-import { createSourceDeclarationCheck, directorySources, planSourceWatches, probeSourceDeclarations, SourceWatchRegistry, scanSourceFiles, sourceDeclarationMemberPaths, sourceDeclarationStateOf, sourceDeclarationWatchTargets } from "@teacss/config/internal/source-scan";
+import { createSourceDeclarationCheck, expandDirectorySources, planSourceWatches, probeSourceDeclarations, SourceWatchRegistry, scanSourceFiles, sourceDeclarationMemberPaths, sourceDeclarationStateOf, sourceDeclarationWatchTargets } from "@teacss/config/internal/source-scan";
 import type { ResolvedConfig, UserConfig } from "@teacss/core";
 import { hash, toArray } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
@@ -26,9 +26,10 @@ import {
   isScannedPath,
   isWatchPathRelevant,
   outputTempPath,
-  planWatchRootReconciliation,
+  planWatchPaths,
   resolveConfigWatchFiles,
   resolveExistingWatchRoots,
+  resolveRemovedPathWatch,
   resolveWatchFiles,
   resolveWatchPatterns,
   resolveWatchTargets,
@@ -40,10 +41,15 @@ export type { CliOptions, CliWatchSession } from "./types";
 const FILE_READ_BATCH_SIZE = 32;
 const declarationSnapshots = new WeakMap<object, ReturnType<typeof sourceDeclarationStateOf>>();
 const loadedConfigSourceStates = new WeakMap<object, Map<string, string>>();
+const configLoadStarts = new WeakMap<object, number>();
 
-function configSourceState(file: string) {
+function configSourceState(file: string, loadStartedAt = Number.POSITIVE_INFINITY) {
   try {
     const stats = statSync(file);
+    // A file written in a later millisecond than the load began may hold an edit the load did not read. One dated
+    // past now was not written during the load.
+    const written = Math.floor(stats.mtimeMs);
+    if (written > loadStartedAt && written <= Date.now()) return "written while loading";
     return `${stats.mtimeMs}:${stats.ctimeMs}:${stats.size}:${stats.ino}`;
   } catch (error) {
     return (error as NodeJS.ErrnoException).code ?? String(error);
@@ -118,14 +124,17 @@ async function resolveOptions(options: CliOptions, userConfig: ResolvedConfig, c
 
 export async function initializeConfig(options: CliOptions) {
   const { cwd = process.cwd(), config: configPath, preset } = options;
+  // Creating the context starts the first load.
+  const loadStartedAt = Date.now();
   // Always register the directives transformer so `@apply` (+ `@screen`/`theme()`/
   // `icon()`) is inlined in `.css` — not only the no-config fallback path.
   // Diagnostics are opt-in: `--unmatched warn|error` flows into the context
   // defaults (an explicit config-file `unmatched` still wins).
   const ctx = createContext<UserConfig>(configPath, { transformers: [transformerDirectives()], ...(options.unmatched !== undefined ? { unmatched: options.unmatched } : {}) }, (result) => {
     declarationSnapshots.set(ctx, sourceDeclarationStateOf(result));
-    loadedConfigSourceStates.set(ctx, new Map(resolveConfigWatchFiles(cwd, configPath, result.sources).map((file) => [file, configSourceState(file)])));
+    loadedConfigSourceStates.set(ctx, new Map(resolveConfigWatchFiles(cwd, configPath, result.sources).map((file) => [file, configSourceState(file, configLoadStarts.get(ctx))])));
   });
+  configLoadStarts.set(ctx, loadStartedAt);
   await ctx.updateRoot(cwd);
   await applyStandalonePreset(ctx, preset);
 
@@ -388,11 +397,6 @@ function hoistLeadingRules(sources: readonly string[]) {
   return { prelude, bodies };
 }
 
-function expandDirectoryPatterns(patterns: readonly string[], cwd: string) {
-  const directories = new Set(directorySources(patterns, cwd).map(({ pattern }) => pattern));
-  return patterns.map((pattern) => (directories.has(pattern) ? `${pattern.replace(/\/+$/, "")}/**` : pattern));
-}
-
 /** A directory's files before its subdirectories', then by name: the walk's order without its native sibling order or varying subtree order. */
 function compareSourcePaths(a: string, b: string) {
   const left = normalize(a).split("/");
@@ -406,7 +410,8 @@ function compareSourcePaths(a: string, b: string) {
   return left.length - right.length;
 }
 
-async function parseEntries(options: ResolvedCliOptions, cache: Map<string, FileEntryItem[]>) {
+async function parseEntries(options: ResolvedCliOptions, cache: Map<string, FileEntryItem[]>, sealed: Set<string>) {
+  const newSealed = new Set<string>();
   const newCache = new Map<string, FileEntryItem[]>();
   const reusableEntries = new Map<string, FileEntryItem[]>();
   const previousIds = new Set<string>();
@@ -425,7 +430,7 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
   for (const entry of options.entries) {
     const { outFile, rewrite } = entry;
     const unreadable = new Set<string>();
-    const files = (await scanSourceFiles(expandDirectoryPatterns(entry.patterns, options.cwd), { cwd: options.cwd, expandDirectories: false, onUnreadableDirectory: (directory) => unreadable.add(directory), skipBelowBase: isIgnoredDirectory })).sort(compareSourcePaths);
+    const files = (await scanSourceFiles(expandDirectorySources(entry.patterns, options.cwd), { cwd: options.cwd, expandDirectories: false, onUnreadableDirectory: (directory) => unreadable.add(directory), skipBelowBase: isIgnoredDirectory })).sort(compareSourcePaths);
     for (const directory of [...unreadable].sort()) consola.warn(`Could not list ${directory}; its files were not scanned.`);
     const singleKey = outFile.replace(/(\.css)?$/, "-merged.css");
     const realFiles = new Map(await Promise.all(files.map(async (file) => [file, await realPath(file)] as const)));
@@ -456,7 +461,8 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
     await readFilesInOrder(otherFiles, (file, code) => addToCache(file, code, outFile));
     const authoredCss: [file: string, code: string][] = [];
     await readFilesInOrder(cssFiles, (file, code) => {
-      if (!isSealedOutput(code)) authoredCss.push([file, code]);
+      if (isSealedOutput(code)) newSealed.add(file);
+      else authoredCss.push([file, code]);
     });
     const authoredCount = otherFiles.length + authoredCss.length;
     for (const [file, code] of authoredCss) {
@@ -489,6 +495,8 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
   for (const [key, value] of newCache) {
     cache.set(key, value);
   }
+  sealed.clear();
+  for (const file of newSealed) sealed.add(file);
 }
 
 export function build(options: CliOptions & { watch: true }): Promise<CliWatchSession>;
@@ -505,6 +513,7 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
    * value: array of source files with their code
    */
   const fileCache = new Map<string, FileEntryItem[]>();
+  const sealedOutputs = new Set<string>();
   const fileEntryCacheState = createFileEntryCacheState();
   /** Multi-mode outputs this watch run wrote; a run never removes a file it did not write. */
   const writtenMultiOutputs = new Set<string>();
@@ -521,7 +530,7 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
   if (options.watch) logger.start(`TeaCSS in watch mode...`);
   else logger.start(`TeaCSS for production...`);
 
-  await parseEntries(options, fileCache);
+  await parseEntries(options, fileCache, sealedOutputs);
 
   if (fileCache.size === 0) {
     logger.warn("No files matched the provided patterns.");
@@ -540,10 +549,15 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
     if (disposed) return;
     const currentBuild = (async () => {
       if (rescanBeforeBuild) {
-        // Clear the flag only after the rescan succeeds — a throw here is only
-        // logged, and nothing else re-arms the flag for the next build.
-        await parseEntries(options, fileCache);
+        // An event during the rescan may have read nothing the rescan sees, so it asks for another. A throw here
+        // is only logged, and nothing else re-arms the flag for the next build.
         rescanBeforeBuild = false;
+        try {
+          await parseEntries(options, fileCache, sealedOutputs);
+        } catch (error) {
+          rescanBeforeBuild = true;
+          throw error;
+        }
       }
       if (disposed) return;
       return generate(options);
@@ -609,12 +623,14 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
     const watchedFiles = resolveWatchFiles(options, sourceFiles, hostConfigSources(Array.from(configSources)));
     let watchTargets = new Set(watchedFiles.map(normalize));
     let namedPaths = resolveWatchTargets(watchedFiles);
-    let watchedRoots = new Set(resolveExistingWatchRoots(namedPaths));
+    let givenPaths = [...new Set([...resolveExistingWatchRoots(namedPaths), ...namedPaths])];
+    let releasedPaths: string[] = [];
     const watcher = await getWatcher(
       options,
       (type, file) => {
         if (disposed) return;
         if (!isWatchPathRelevant(resolve(options.cwd, file), watchTargets)) return;
+        if (type === "unlink" || type === "unlinkDir") watchForReturn(resolve(options.cwd, file));
         // Creating the output's directories must not start another build.
         if (canHandleEvents && isOutputAncestor(options.cwd, fileCache.keys(), file)) return;
         // The watcher reports a directory it stops ignoring as added when its parent is reread. Outside every
@@ -680,6 +696,14 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       reportError,
     );
 
+    function watchForReturn(path: string) {
+      const ancestor = resolveRemovedPathWatch(path, namedPaths, givenPaths);
+      if (!ancestor) return;
+      givenPaths = [...givenPaths, ancestor];
+      releasedPaths = releasedPaths.filter((released) => released !== ancestor);
+      watcher.add(ancestor);
+    }
+
     async function reconcileWatchFiles() {
       if (disposed) return;
       reconcileDeclarationWatchers();
@@ -689,17 +713,14 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
 
       const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((file) => file.id));
       const nextWatchFiles = resolveWatchFiles(options, sourceFiles, hostConfigSources(nextConfigSources));
-      const previouslyNamed = new Set(namedPaths);
       namedPaths = resolveWatchTargets(nextWatchFiles);
-      const nextRoots = new Set(resolveExistingWatchRoots(namedPaths));
-      const reconciliation = planWatchRootReconciliation(watchedRoots, nextRoots);
-      watchedRoots = new Set(reconciliation.watched);
-      // The watcher looks at a directory it ignored again only when its parent's entries change, so a path named below one is added itself.
-      const added = [...new Set([...reconciliation.added, ...namedPaths.filter((path) => !previouslyNamed.has(path))])];
-      if (added.length) watcher.add(added);
+      const plan = planWatchPaths(givenPaths, releasedPaths, namedPaths, resolveExistingWatchRoots(namedPaths));
+      givenPaths = plan.given;
+      releasedPaths = plan.released;
+      if (plan.add.length) watcher.add(plan.add);
       if (disposed) return;
       watchTargets = new Set(nextWatchFiles.map(normalize));
-      if (reconciliation.removed.length) await watcher.unwatch(reconciliation.removed);
+      if (plan.unwatch.length) await watcher.unwatch(plan.unwatch);
     }
 
     async function handleConfigSourceEvent(type: string, file: string) {
@@ -709,11 +730,12 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       }
       let operationError: { cause: unknown } | undefined;
       try {
+        configLoadStarts.set(ctx, Date.now());
         await ctx.reloadConfig();
         if (_options.preset) await applyStandalonePreset(ctx, _options.preset);
         const newOptions = await resolveOptions(_options, ctx.generator.config, ctx);
         Object.assign(options, newOptions);
-        await parseEntries(options, fileCache);
+        await parseEntries(options, fileCache, sealedOutputs);
       } catch (error) {
         operationError = { cause: error };
       }
@@ -746,6 +768,9 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
         const content = await fs.readFile(absolutePath, "utf8");
 
         const changedEntries = Array.from(fileCache.values()).flatMap((files) => files.filter((fileEntry) => fileEntry.id === absolutePath));
+        // A scan leaves a sealed output out, so a CSS source an edit seals or unseals changes the source set.
+        const wasSealed = sealedOutputs.has(absolutePath);
+        if ((wasSealed || changedEntries.length) && absolutePath.endsWith(".css") && isSealedOutput(content) !== wasSealed) rescanBeforeBuild = true;
         const isSelfWrite = changedEntries.some((fileEntry) => fileEntry.rewrittenCode === content || fileEntry.pendingRewrittenCode === content);
         if (!isSelfWrite) {
           for (const fileEntry of changedEntries) {
@@ -772,7 +797,7 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
         if (options.entries.some((entry) => entry.splitCss === "multi")) rescanBeforeBuild = true;
       } else if (type === "add") {
         logger.log(`${green(type)} ${dim(file)}`);
-        await parseEntries(options, fileCache);
+        await parseEntries(options, fileCache, sealedOutputs);
       }
     }
 

@@ -122,18 +122,36 @@ export function isScannedPath(path: string, patternRoots: Iterable<string>) {
   return [...patternRoots].some((root) => watchRootCovers(normalize(root), file));
 }
 
-export function planWatchRootReconciliation(currentRoots: Iterable<string>, nextRoots: Iterable<string>) {
-  const current = [...currentRoots];
-  const next = [...nextRoots];
-  const retained = current.filter((root) => next.some((target) => watchPathContains(root, target) || watchPathContains(target, root)));
-  const added = next.filter((root) => !retained.some((existing) => watchRootCovers(existing, root)));
-  const coverage = [...retained, ...added];
-  const removed = current.filter((root) => !retained.includes(root) && !coverage.some((ancestor) => watchPathContains(ancestor, root)));
+/**
+ * Chokidar ignores an unwatched path, and an unwatched directory's whole tree, until that exact path is added
+ * again, so a path in `released` is added back once a target reaches it.
+ */
+export function planWatchPaths(given: Iterable<string>, released: Iterable<string>, targets: readonly string[], roots: readonly string[]) {
+  const reached = (path: string) => !isWatchPathIgnored(path, targets);
+  const current = [...given];
+  const kept = current.filter(reached);
+  const unwatch = current.filter((path) => !reached(path));
+  const restored = [...released].filter(reached);
+  // The watcher looks at a directory it ignored again only when its parent's entries change, so a path named below one is added itself.
+  const add = [...new Set([...restored, ...roots.filter((root) => !kept.some((path) => watchRootCovers(path, root))), ...targets.filter((target) => !kept.includes(target))])];
   return {
-    added,
-    removed,
-    watched: [...current.filter((root) => !removed.includes(root)), ...added],
+    add,
+    unwatch,
+    given: [...kept, ...add],
+    released: [...new Set([...released, ...unwatch])].filter((path) => !restored.includes(path)),
   };
+}
+
+/**
+ * Chokidar waits for a removed path to return only while it tracks a single directory, and then looks for it in
+ * the parent even when the parent is gone too. The nearest existing ancestor, watched whole, sees it return; the
+ * targets' ignore rule keeps out everything off the way to a target.
+ */
+export function resolveRemovedPathWatch(removed: string, targets: readonly string[], given: readonly string[]) {
+  const path = normalize(removed);
+  if (!targets.some((target) => watchPathContains(path, target))) return;
+  const [ancestor] = resolveExistingWatchRoots([path]);
+  if (ancestor && !given.some((held) => held !== path && watchRootCovers(held, ancestor))) return ancestor;
 }
 
 export function resolveConfigWatchFiles(cwd: string, configPath: string | undefined, activeSources: string[]) {
