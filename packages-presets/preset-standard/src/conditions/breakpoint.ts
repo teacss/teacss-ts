@@ -50,10 +50,11 @@ export const breakpointConditionResolver: ConditionResolver = (cond: ParsedCondi
   // max-<name>
   if (value.startsWith("max-")) {
     const bp = getOwn(breakpoints, value.slice(4));
-    return bp && isCssLengthValue(bp.trim()) ? { parent: mediaMax(bp) } : undefined;
+    return typeof bp === "string" && isCssLengthValue(bp.trim()) ? { parent: mediaMax(bp) } : undefined;
   }
 
   // bare <name> = min-width (viewport)
+  // A theme written in JavaScript can give a number; teacss-rs skips any value that is no string.
   const bp = getOwn(breakpoints, value);
-  return bp && isCssLengthValue(bp.trim()) ? { parent: mediaMin(bp) } : undefined;
+  return typeof bp === "string" && isCssLengthValue(bp.trim()) ? { parent: mediaMin(bp) } : undefined;
 };
