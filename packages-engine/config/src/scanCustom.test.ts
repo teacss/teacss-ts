@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { diagnoseEntry } from "./entry-lists";
-import { scanQuotedDirectives, scanTopLevelAtRules } from "./scanCustom";
+import { cssDialectOf, scanQuotedDirectives, scanTopLevelAtRules } from "./scanCustom";
 
 describe("scanQuotedDirectives", () => {
   test("reads exact top-level quoted statements and preserves escapes", () => {
@@ -33,6 +33,29 @@ describe("scanTopLevelAtRules", () => {
     expect(names('@presets "standard"; /* note */ @teacss;')).toEqual(["presets", "teacss"]);
     expect(names('\uFEFF@presets "standard";\n@teacss;')).toEqual(["presets", "teacss"]);
     expect(names(".a { @apply p:4 }\n@teacss;", true)).toEqual(["apply", "teacss"]);
+  });
+
+  test("a // line where a statement starts is a comment in every dialect", () => {
+    const names = (css: string) => scanTopLevelAtRules(css).map((rule) => rule.name);
+    expect(names('// TeaCSS entry\n@presets "standard";\n// buttons\n@shortcut btn "p:4";\n@teacss;')).toEqual(["presets", "shortcut", "teacss"]);
+    expect(names(":root{--sep://;}\n@teacss;")).toEqual(["teacss"]);
+  });
+
+  test("Sass, Less and Stylus // comments hide their text", () => {
+    const names = (css: string) => scanTopLevelAtRules(css, false, "braced").map((rule) => rule.name);
+    expect(names(".a, // don't\n.b { color: red }\n@teacss;")).toEqual(["teacss"]);
+    expect(names('@include x; // @source "./nope";\n@teacss;')).toEqual(["include", "teacss"]);
+    expect(names(".a { background: url(//cdn.test/a.png); }\n@teacss;")).toEqual(["teacss"]);
+  });
+
+  test("indented Sass and Stylus also start a statement at a line break", () => {
+    const css = '$gap = 4px\n@source "./src";\n.a\n  color red';
+    expect(scanTopLevelAtRules(css, false, "indented").map((rule) => rule.name)).toEqual(["source"]);
+    expect(scanTopLevelAtRules(css, false, "braced").map((rule) => rule.name)).toEqual([]);
+  });
+
+  test("a file name or a lang query names the dialect", () => {
+    expect(["a.css", "a.scss", "a.less", "a.sass", "a.styl", "a.stylus", "App.vue?vue&type=style&index=0&lang.scss", "App.vue?vue&type=style&index=0&lang.styl", undefined].map(cssDialectOf)).toEqual(["css", "braced", "braced", "indented", "indented", "indented", "braced", "indented", "css"]);
   });
 
   test("an at-rule whose prelude starts with a colon is a Less variable, not a directive", () => {

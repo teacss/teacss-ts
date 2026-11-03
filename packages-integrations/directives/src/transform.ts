@@ -1,3 +1,4 @@
+import { cssDialectOf } from "@teacss/config";
 import type { MagicStringLike, StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { toArray } from "@teacss/core";
 import { hasIconFn, hasThemeFn, transformThemeString } from "@teacss/rule-helpers";
@@ -115,7 +116,7 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
 
   // Entry directives strayed into a non-entry stylesheet (an @import'ed
   // shortcut/safelist file) are config input, not CSS — drop them from the output.
-  const stripped = hasStrayEntryDirectives(source) ? stripStrayEntryDirectives(code, source) : new Set<number>();
+  const stripped = hasStrayEntryDirectives(source) ? stripStrayEntryDirectives(code, source, cssDialectOf(filename)) : new Set<number>();
 
   if (!hasApply && !hasFn && !hasScreen) return;
   if (preprocessor === "sass") throw new Error(`TeaCSS directives need braces; indented Sass is not supported, write it as SCSS${filename ? ` in ${filename}` : ""}`);

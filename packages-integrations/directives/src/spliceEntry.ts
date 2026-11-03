@@ -1,4 +1,4 @@
-import { ROLE_DIRECTIVES, scanTopLevelAtRules } from "@teacss/config";
+import { type CssDialect, ROLE_DIRECTIVES, scanTopLevelAtRules } from "@teacss/config";
 import { opensUrl, stringEnd, urlEnd } from "./css-items";
 
 const COMMENT_RE = /\/\*[\s\S]*?\*\//g;
@@ -45,14 +45,14 @@ interface Edit {
  * Pure, css-tree-free: exact top-level at-rule ranges are scanned structurally
  * and spliced out of the original.
  */
-export function spliceEntry(entryCss: string, layers: string): string {
+export function spliceEntry(entryCss: string, layers: string, dialect: CssDialect = "css"): string {
   const charsets: string[] = [];
   const imports: string[] = [];
   const edits: Edit[] = [];
   let leading = true;
   let cursor = 0;
 
-  for (const rule of scanTopLevelAtRules(entryCss)) {
+  for (const rule of scanTopLevelAtRules(entryCss, false, dialect)) {
     leading &&= !entryCss.slice(cursor, rule.start).replace(COMMENT_RE, "").trim();
     cursor = rule.end;
     const name = rule.name.toLowerCase();

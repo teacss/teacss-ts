@@ -298,6 +298,8 @@ it("rejects icon() in a plain CSS selector, as it does theme()", async () => {
   }
 });
 
+expectOutputs("a stray directive after a Stylus line without a semicolon is still stripped", [["a.styl", 'brand = #f00\n@shortcut btn "p:4";\n.a\n  color brand', "brand = #f00\n\n.a\n  color brand"]]);
+
 expectOutputs("a Sass callee after a comment stays the callee", [
   ["a.scss", "@mixin theme($k) { width: 1px; }\n.a { @include /* c */ theme('breakpoint.md'); }", "@mixin theme($k) { width: 1px; }\n.a { @include /* c */ theme('breakpoint.md'); }"],
   ["a.scss", "@mixin theme($k) { width: 1px; }\n.a { @include /* a */ /* b */\n  theme('breakpoint.md'); }", "@mixin theme($k) { width: 1px; }\n.a { @include /* a */ /* b */\n  theme('breakpoint.md'); }"],

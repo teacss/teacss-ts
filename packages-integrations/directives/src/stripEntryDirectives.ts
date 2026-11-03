@@ -1,4 +1,4 @@
-import { ROLE_DIRECTIVES, scanTopLevelAtRules } from "@teacss/config";
+import { type CssDialect, ROLE_DIRECTIVES, scanTopLevelAtRules } from "@teacss/config";
 import type { MagicStringLike } from "@teacss/core";
 
 const ENTRY_STATEMENT_DIRECTIVES = new Set(["presets", "source", "shortcut", "safelist", ...ROLE_DIRECTIVES]);
@@ -15,10 +15,10 @@ const ENTRY_STATEMENT_DIRECTIVES = new Set(["presets", "source", "shortcut", "sa
  * it, offset for offset, with line comments blanked. Returns where each removed
  * rule starts.
  */
-export function stripStrayEntryDirectives(code: MagicStringLike, css: string): ReadonlySet<number> {
+export function stripStrayEntryDirectives(code: MagicStringLike, css: string, dialect: CssDialect = "css"): ReadonlySet<number> {
   const removed = new Set<number>();
   if (!css.includes("@")) return removed;
-  const rules = scanTopLevelAtRules(css);
+  const rules = scanTopLevelAtRules(css, false, dialect);
   if (rules.some((rule) => rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block")) return removed;
   for (const rule of rules) {
     if (ENTRY_STATEMENT_DIRECTIVES.has(rule.name) ? rule.terminator === ";" : rule.name === "custom" && (rule.terminator === "block" || rule.terminator === ";")) {

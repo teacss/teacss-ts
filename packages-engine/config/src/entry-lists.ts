@@ -1,5 +1,5 @@
 import { customAliasSyntax } from "./customAlias";
-import { scanCustomBlocks, scanTopLevelAtRules } from "./scanCustom";
+import { blankLineComments, type CssDialect, cssDialectOf, scanCustomBlocks, scanTopLevelAtRules } from "./scanCustom";
 
 export const ROLE_DIRECTIVES = ["primary", "neutral", "success", "warning", "failure", "general"] as const;
 export type ColorRole = (typeof ROLE_DIRECTIVES)[number] | "focused";
@@ -43,9 +43,10 @@ export function parseEntryList(prelude: string): string[] {
 }
 
 /** Recoverable diagnostics for editors; build callers reject these before loading. */
-export function diagnoseEntry(css: string): EntryDiagnostic[] {
+export function diagnoseEntry(source: string, dialect: CssDialect = "css"): EntryDiagnostic[] {
+  const css = dialect === "css" ? source : blankLineComments(source);
   const diagnostics: EntryDiagnostic[] = [];
-  for (const rule of scanTopLevelAtRules(css, true)) {
+  for (const rule of scanTopLevelAtRules(css, true, dialect)) {
     let message: string | undefined;
     const role = (ROLE_DIRECTIVES as readonly string[]).includes(rule.name);
     if (rule.name === "preset") message = '@preset was removed; use @presets "standard,icons,official";';
@@ -75,6 +76,6 @@ export function diagnoseEntry(css: string): EntryDiagnostic[] {
 }
 
 export function assertEntryDirectives(css: string, file?: string): void {
-  const diagnostics = diagnoseEntry(css);
+  const diagnostics = diagnoseEntry(css, cssDialectOf(file));
   if (diagnostics.length) throw new EntryConfigError(diagnostics.map((item) => ({ ...item, file })));
 }

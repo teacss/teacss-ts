@@ -199,6 +199,16 @@ describe("resolveEntryConfig", () => {
     }
   });
 
+  test("a Sass entry's // comments and a Stylus entry's line breaks keep its directives", async () => {
+    const scss = await resolveEntryConfig('// presets\n@presets "@teacss/preset-standard";\n// shortcuts\n@shortcut btn "p:4";\n@teacss;', here, join(here, "entry.scss"));
+    expect(scss.config.presets?.length).toBe(1);
+    expect(scss.config.shortcuts).toEqual({ btn: "p:4" });
+    expect(scss.hasTeacss).toBe(true);
+    const styl = await resolveEntryConfig('$gap = 4px\n@presets "@teacss/preset-standard";\nbrand = #f00\n@shortcut btn "p:4";\n@teacss;', here, join(here, "entry.styl"));
+    expect(styl.config.presets?.length).toBe(1);
+    expect(styl.config.shortcuts).toEqual({ btn: "p:4" });
+  });
+
   test("an @source naming a directory scans every file under it, as teacss-rs does", async () => {
     const directory = mkdtempSync(join(tmpdir(), "teacss-source-directory-"));
     const warn = spyOn(consola, "warn").mockImplementation(ignoreLog);

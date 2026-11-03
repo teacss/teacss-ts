@@ -30,6 +30,11 @@ describe("spliceEntry", () => {
     }
   });
 
+  test("finds @teacss past a preprocessor's // comments and line breaks", () => {
+    expect(spliceEntry(`// Global styles\n@teacss;\n.a { color: red; }\n`, `LAYERS`, "braced")).toBe(`// Global styles\nLAYERS\n.a { color: red; }\n`);
+    expect(spliceEntry(`$gap = 4px\n@teacss;\n`, `LAYERS`, "indented")).toBe(`$gap = 4px\nLAYERS\n`);
+  });
+
   test("@safelist is stripped from the final stylesheet", () => {
     const out = spliceEntry(`@safelist "bg-color:red-500 {p:4;m:2}@hover";\n@teacss;`, `LAYERS`);
     expect(out).not.toContain("@safelist");

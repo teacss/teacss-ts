@@ -1,6 +1,6 @@
 import { aliasDeclarations, type EntryColorAlias, parseCustomAlias } from "./customAlias";
 import { type ColorRole, parseEntryList, ROLE_DIRECTIVES, type RolePalettes } from "./entry-lists";
-import { scanCustomBlocks, scanTopLevelAtRules, skipUnquotedUrl } from "./scanCustom";
+import { blankLineComments, type CssDialect, scanCustomBlocks, scanTopLevelAtRules, skipUnquotedUrl } from "./scanCustom";
 
 export interface EntrySource {
   /** The glob pattern (with any leading `!` stripped). */
@@ -100,8 +100,9 @@ function quotedPrelude(prelude: string): string | undefined {
  * are ignored. Resolving the returned data (loading presets, scanning sources,
  * registering `@custom`) lives in the config/integration layer.
  */
-export function parseEntry(css: string, /** @internal Original source identity for diagnostics. */ file?: string): EntryConfig {
-  const topLevelAtRules = scanTopLevelAtRules(css);
+export function parseEntry(source: string, /** @internal Original source identity for diagnostics. */ file?: string, dialect: CssDialect = "css"): EntryConfig {
+  const css = dialect === "css" ? source : blankLineComments(source);
+  const topLevelAtRules = scanTopLevelAtRules(css, false, dialect);
   const presets: string[] = [];
   const rolePalettes: RolePalettes = {};
   const sources: EntrySource[] = [];

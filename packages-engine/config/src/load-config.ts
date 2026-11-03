@@ -6,7 +6,7 @@ import { mergeContentOptions } from "@teacss/core";
 import { consola } from "consola";
 import { resolveEntryWithEvidence } from "./entry-operation";
 import { addPresetSourcesToError } from "./resolvePresets";
-import { scanTopLevelAtRules } from "./scanCustom";
+import { cssDialectOf, scanTopLevelAtRules } from "./scanCustom";
 import type { SourceDeclarationAttempt } from "./source-scan";
 import { copySourceDeclarations } from "./source-scan";
 
@@ -46,7 +46,7 @@ function hasTeacssDirective(file: string): boolean {
   try {
     const css = fs.readFileSync(file, "utf8");
     if (!css.includes("@teacss")) return false;
-    return scanTopLevelAtRules(css).some((rule) => rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block");
+    return scanTopLevelAtRules(css, false, cssDialectOf(file)).some((rule) => rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block");
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
     throw error;

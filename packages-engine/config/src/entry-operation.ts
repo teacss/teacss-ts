@@ -3,6 +3,7 @@ import { expandEntryImports } from "./expandEntryImports";
 import { type EntryShortcut, parseEntry } from "./parseEntry";
 import { resolveCustomTheme } from "./resolveCustomTheme";
 import { addPresetSourcesToError, resolvePresetGraph } from "./resolvePresets";
+import { cssDialectOf } from "./scanCustom";
 import { attachSourceDeclarations, observeSourceDeclarations, type SourceDeclarationAttempt, type SourceDeclarationSnapshot, sourceDeclarationIntent } from "./source-scan";
 
 export interface ResolveEntryResult {
@@ -71,7 +72,8 @@ function scanSourceDirectives(snapshot: SourceDeclarationSnapshot): SourceDirect
 async function resolveEntry(entryCss: string, base: string, entryFile: string | undefined, /** @internal Unsaved CSS text keyed by absolute filename; never committed or written. */ sourceOverrides: ReadonlyMap<string, string> | undefined, evidence: { attempt?: SourceDeclarationAttempt }): Promise<ResolveEntryResult> {
   const imports = expandEntryImports(entryCss, base, entryFile, sourceOverrides);
   const importSources = [...imports.files, ...imports.missing];
-  const entry = parseEntry(imports.css);
+  const dialect = cssDialectOf(entryFile);
+  const entry = parseEntry(imports.css, undefined, dialect);
   let aliasIndex = 0;
   for (const block of entry.custom) if (block.alias) block.alias = imports.aliases[aliasIndex++];
 
@@ -150,7 +152,7 @@ async function resolveEntry(entryCss: string, base: string, entryFile: string | 
       unknown,
       // The insertion point belongs to the entry file itself — a stray bare
       // `@teacss` inside an imported file must not flip it.
-      hasTeacss: imports.files.length === 0 ? entry.hasTeacss : parseEntry(entryCss).hasTeacss,
+      hasTeacss: imports.files.length === 0 ? entry.hasTeacss : parseEntry(entryCss, undefined, dialect).hasTeacss,
       sources: [...importSources, ...sourceScan.files, ...resolvedPresets.sources],
     },
     sourceScan.snapshot,

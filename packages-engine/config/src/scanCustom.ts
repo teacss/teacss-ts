@@ -110,6 +110,45 @@ export function hasTopLevelDirective(css: string, directive: string): boolean {
   return scanTopLevelAtRules(css).some((rule) => rule.name === expectedName);
 }
 
+/**
+ * How a stylesheet separates statements. CSS has `;`, `{` and `}`; Sass, Less
+ * and Stylus also have `//` comments, and indented Sass and Stylus also end a
+ * statement at a line break.
+ */
+export type CssDialect = "css" | "braced" | "indented";
+
+/** The dialect a file is written in, by its extension or a `lang.<extension>` query. */
+export function cssDialectOf(file: string | undefined): CssDialect {
+  const extension = file?.split("?").flatMap((part) => /\.(scss|less|sass|styl|stylus)$/i.exec(part)?.[1]?.toLowerCase() ?? [])[0];
+  if (!extension) return "css";
+  return extension === "scss" || extension === "less" ? "braced" : "indented";
+}
+
+function lineEnd(css: string, start: number): number {
+  let i = start;
+  while (i < css.length && css[i] !== "\n" && css[i] !== "\r" && css[i] !== "\f") i++;
+  return i;
+}
+
+/** @internal `css` with each `//` comment outside strings, block comments and `url()` blanked, offset for offset. */
+export function blankLineComments(css: string): string {
+  let blanked = "";
+  let last = 0;
+  for (let i = 0; i < css.length; i++) {
+    if (css[i] === "/" && css[i + 1] === "*") i = skipComment(css, i, css.length) - 1;
+    else if (css[i] === '"' || css[i] === "'") i = skipString(css, i, css.length) - 1;
+    else if (css[i] === "\\") i++;
+    else if (skipUnquotedUrl(css, i) > i) i = skipUnquotedUrl(css, i) - 1;
+    else if (css[i] === "/" && css[i + 1] === "/") {
+      const end = lineEnd(css, i);
+      blanked += css.slice(last, i) + " ".repeat(end - i);
+      last = end;
+      i = end - 1;
+    }
+  }
+  return last ? blanked + css.slice(last) : css;
+}
+
 /** Past the whitespace and comments at `start`. */
 function skipSpaceAndComments(css: string, start: number): number {
   let i = start;
@@ -147,10 +186,13 @@ function findClosingBrace(css: string, open: number): number {
 /**
  * Scan complete top-level at-rules without matching text in comments, strings, or nested CSS. As in
  * teacss-rs, an at sign opens an at-rule only where a statement starts: at the start of the text or
- * after `{`, `}` or `;`, past whitespace and comments. A value's `@var`, an interpolated `@{var}` and
- * a selector's `.a@b` open none, and an at-rule whose prelude starts with `:` is a Less variable.
+ * after `{`, `}` or `;`, past whitespace and comments, and in an indented `dialect` also after a line
+ * break. A value's `@var`, an interpolated `@{var}` and a selector's `.a@b` open none, and an at-rule
+ * whose prelude starts with `:` is a Less variable. A preprocessor `dialect` skips its `//` comments;
+ * CSS has none, but a `//` line where a statement starts is read as one there too.
  */
-export function scanTopLevelAtRules(css: string, includeNested = false): ScannedTopLevelAtRule[] {
+export function scanTopLevelAtRules(source: string, includeNested = false, dialect: CssDialect = "css"): ScannedTopLevelAtRule[] {
+  const css = dialect === "css" ? source : blankLineComments(source);
   const rules: ScannedTopLevelAtRule[] = [];
   let depth = 0;
   let statementStart = true;
@@ -160,7 +202,15 @@ export function scanTopLevelAtRules(css: string, includeNested = false): Scanned
       i = skipComment(css, i, css.length) - 1;
       continue;
     }
+    if (dialect === "indented" && (css[i] === "\n" || css[i] === "\r" || css[i] === "\f")) {
+      statementStart = true;
+      continue;
+    }
     if (CSS_SPACE_RE.test(css[i]!)) continue;
+    if (statementStart && css[i] === "/" && css[i + 1] === "/") {
+      i = lineEnd(css, i) - 1;
+      continue;
+    }
     const startsStatement = statementStart;
     statementStart = false;
     if (css[i] === '"' || css[i] === "'") {

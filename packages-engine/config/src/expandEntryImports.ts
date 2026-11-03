@@ -3,7 +3,7 @@ import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { type EntryColorAlias, parseCustomAlias } from "./customAlias";
 import { assertEntryDirectives, parseEntryList, STRING_OR_COMMENT_RE } from "./entry-lists";
 import { addPresetSourcesToError } from "./resolvePresets";
-import { scanTopLevelAtRules } from "./scanCustom";
+import { blankLineComments, type CssDialect, cssDialectOf, scanTopLevelAtRules } from "./scanCustom";
 
 export interface ExpandedEntryImports {
   /** Entry text with followed `@import` statements replaced by their file contents. */
@@ -91,10 +91,10 @@ function applyEdits(css: string, edits: Edit[]): string {
  * into a file resolved from `parentDir`. Named presets, package specifiers,
  * and absolute paths pass through untouched.
  */
-function rebaseDirectivePaths(css: string, childDir: string, parentDir: string): string {
+function rebaseDirectivePaths(css: string, childDir: string, parentDir: string, dialect: CssDialect): string {
   if (childDir === parentDir) return css;
   const edits: Edit[] = [];
-  for (const rule of scanTopLevelAtRules(css)) {
+  for (const rule of scanTopLevelAtRules(css, false, dialect)) {
     if (rule.terminator !== ";" || (rule.name !== "presets" && rule.name !== "source")) continue;
     const quote = rule.prelude[0];
     if ((quote !== '"' && quote !== "'") || rule.prelude[rule.prelude.length - 1] !== quote) continue;
@@ -122,11 +122,14 @@ function rebaseDirectivePaths(css: string, childDir: string, parentDir: string):
   return applyEdits(css, edits);
 }
 
-function expand(css: string, base: string, visited: Set<string>, files: string[], missing: string[], aliases: EntryColorAlias[], depth: number, sourceOverrides?: ReadonlyMap<string, string>, sourceFile?: string): string {
+function expand(source: string, base: string, visited: Set<string>, files: string[], missing: string[], aliases: EntryColorAlias[], depth: number, sourceOverrides?: ReadonlyMap<string, string>, sourceFile?: string): string {
+  // A preprocessor file's `//` comments are blanked before its text joins the entry's.
+  const dialect = cssDialectOf(sourceFile);
+  const css = dialect === "css" ? source : blankLineComments(source);
   assertEntryDirectives(css, sourceFile);
   if (depth > IMPORT_DEPTH_LIMIT) {
     // Text at the import limit still reaches parseEntry; retain its alias origins.
-    for (const rule of scanTopLevelAtRules(css)) {
+    for (const rule of scanTopLevelAtRules(css, false, dialect)) {
       if (rule.name !== "custom" || rule.terminator !== ";") continue;
       const alias = parseCustomAlias(css, rule, sourceFile);
       if (alias) aliases.push(alias);
@@ -134,7 +137,7 @@ function expand(css: string, base: string, visited: Set<string>, files: string[]
     return css;
   }
   const edits: Edit[] = [];
-  for (const rule of scanTopLevelAtRules(css)) {
+  for (const rule of scanTopLevelAtRules(css, false, dialect)) {
     if (rule.name === "custom" && rule.terminator === ";") {
       const alias = parseCustomAlias(css, rule, sourceFile);
       if (alias) aliases.push(alias);
@@ -161,9 +164,9 @@ function expand(css: string, base: string, visited: Set<string>, files: string[]
     files.push(file);
     const childDir = dirname(file);
     let childCss = expand(sourceOverrides?.get(file) ?? fs.readFileSync(file, "utf8"), childDir, visited, files, missing, aliases, depth + 1, sourceOverrides, file);
-    childCss = rebaseDirectivePaths(childCss, childDir, base);
+    childCss = rebaseDirectivePaths(childCss, childDir, base, cssDialectOf(file));
     // End of file closes the child's last at-rule; the parent's text after it must not extend it.
-    const unterminated = scanTopLevelAtRules(childCss).at(-1)?.terminator === "eof";
+    const unterminated = scanTopLevelAtRules(childCss, false, cssDialectOf(file)).at(-1)?.terminator === "eof";
     edits.push({ start: rule.start, end: rule.end, replacement: unterminated ? `${childCss};` : childCss });
   }
   return applyEdits(css, edits);
