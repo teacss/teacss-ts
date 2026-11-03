@@ -25,7 +25,7 @@ describe("spliceEntry", () => {
     expect(spliceEntry(`@teacss;\n@import url(https://x.test/a.css)`, `LAYERS`)).toBe(`@import url(https://x.test/a.css);\nLAYERS\n`);
     expect(spliceEntry(`.a{}\n@teacss;\n@import "x.css" layer(b)  \n`, `LAYERS`)).toBe(`@import "x.css" layer(b);\n.a{}\nLAYERS\n`);
     expect(spliceEntry(`@teacss;\n@import "x.css" /* it's */`, `LAYERS`)).toBe(`@import "x.css" /* it's */;\nLAYERS\n`);
-    for (const open of [`@import "x.css`, `@import url(x.css`, `@import "x.css" layer(b`, `@import "x.css" /* note`]) {
+    for (const open of [`@import "x.css`, `@import url(x.css`, `@import "x.css" layer(b`, `@import "x.css" /* note`, `@import "x.css" \\`]) {
       expect(spliceEntry(`@teacss;\n${open}`, `LAYERS`)).toBe(`LAYERS\n${open}`);
     }
   });

@@ -8,8 +8,11 @@ function closesAll(text: string): boolean {
   let depth = 0;
   for (let index = 0; index < text.length; index++) {
     const character = text[index];
-    if (character === "\\") index++;
-    else if (text.startsWith("/*", index)) {
+    if (character === "\\") {
+      // An escape the text ends on would escape the `;` it gains.
+      if (index === text.length - 1) return false;
+      index++;
+    } else if (text.startsWith("/*", index)) {
       const close = text.indexOf("*/", index + 2);
       if (close < 0) return false;
       index = close + 1;
@@ -62,7 +65,7 @@ export function spliceEntry(entryCss: string, layers: string, dialect: CssDialec
     } else if ((name === "import" || (name === "layer" && leading)) && rule.terminator === ";") {
       imports.push(entryCss.slice(rule.start, rule.end));
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
-    } else if (name === "import" && rule.terminator === "eof" && closesAll(entryCss.slice(rule.start, rule.end))) {
+    } else if (name === "import" && rule.terminator === "eof" && closesAll(entryCss.slice(rule.start, rule.end).trimEnd())) {
       imports.push(`${entryCss.slice(rule.start, rule.end).trimEnd()};`);
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
     } else if (((ROLE_DIRECTIVES as readonly string[]).includes(rule.name) || rule.name === "presets" || rule.name === "source" || rule.name === "shortcut" || rule.name === "safelist") && rule.terminator === ";") {
