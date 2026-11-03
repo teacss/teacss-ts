@@ -77,6 +77,10 @@ function cleanPrelude(css: string, start: number, end: number): string {
       const stringEnd = skipString(css, i, end);
       out += css.slice(i, stringEnd);
       i = stringEnd - 1;
+    } else if (skipUnquotedUrl(css, i) > i) {
+      const urlEnd = Math.min(skipUnquotedUrl(css, i), end);
+      out += css.slice(i, urlEnd);
+      i = urlEnd - 1;
     } else {
       out += css[i];
     }

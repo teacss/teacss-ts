@@ -93,6 +93,15 @@ describe("resolveEntryConfig — @import following", () => {
     expect(sources).toEqual([join(dir, "missing.css")]);
   });
 
+  test("follows an unquoted url() whose path holds a comment opener", async () => {
+    const dir = fixtureDir("teacss-import-url-comment-");
+    mkdirSync(join(dir, "a"));
+    writeFileSync(join(dir, "a", "*b.css"), '@shortcut via-star "p:1";\n');
+    const { config, sources } = await resolveEntryConfig("@import url(./a/*b.css);\n@teacss;", dir);
+    expect(config.shortcuts).toEqual({ "via-star": "p:1" });
+    expect(sources).toEqual([join(dir, "a", "*b.css")]);
+  });
+
   test("follows the url() form", async () => {
     const dir = fixtureDir("teacss-import-url-");
     writeFileSync(join(dir, "a.css"), '@shortcut via-url "p:1";\n');
