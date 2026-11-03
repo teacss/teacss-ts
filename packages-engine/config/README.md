@@ -20,8 +20,10 @@ specifiers are also supported.
 
 `@source` globs match files. A path that names a directory, such as `"./src"`,
 matches every file under it, as `"./src/**"` does. As in teacss-rs, the scan
-never walks into `node_modules`, `.git` or any entry whose name starts with `.`
-below the entry's directory, even when a glob spells the name.
+never walks into `.git` or any other entry whose name starts with `.` below the
+entry's directory, even when a glob spells the name. It walks a `node_modules`
+the glob's path spells, such as `"./node_modules/pkg/dist/**"`, but no other
+`node_modules`, including any below the spelled one.
 
 ```ts
 import { createRecoveryConfigLoader } from "@teacss/config";

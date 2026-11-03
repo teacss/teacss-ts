@@ -106,12 +106,14 @@ export function sourceDeclarationSnapshot(base: string, patterns: readonly strin
   return { ...sourceDeclarationIntent(base, patterns, inlined, ignore), status: "read", members, routes, signature: JSON.stringify([base, patterns, ignore, inlined, "read", members, routes]) };
 }
 
+/** A walk never enters these below an `@source` base, as teacss-rs walks it. */
 const isSkippedName = (name: string) => name === "node_modules" || name.startsWith(".");
 
+/** An `@source` whose base spells one of these reaches nothing; a `node_modules` it spells is walked. */
 const skippedBelow = (base: string, target: string) =>
   relative(base, target)
     .split(sep)
-    .some((name) => name !== ".." && isSkippedName(name));
+    .some((name) => name !== ".." && name.startsWith("."));
 
 function walkedSources(patterns: readonly string[], base: string): string[] {
   return patterns.filter((pattern) => {

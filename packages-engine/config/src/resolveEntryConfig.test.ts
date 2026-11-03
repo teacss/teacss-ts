@@ -247,7 +247,7 @@ describe("resolveEntryConfig", () => {
     }
   });
 
-  test("an @source skips node_modules, .git and dot entries below its base even when it spells them, as teacss-rs does", async () => {
+  test("an @source walks a node_modules it spells but none below its base, and never .git or a dot entry, as teacss-rs does", async () => {
     const directory = mkdtempSync(join(tmpdir(), "teacss-source-skipped-"));
     const base = join(directory, "project");
     const declare = (file: string, name: string) => {
@@ -257,6 +257,7 @@ describe("resolveEntryConfig", () => {
     try {
       declare("project/src/card.css", "card");
       declare("project/node_modules/pkg/a.css", "pkg");
+      declare("project/node_modules/pkg/node_modules/inner/a.css", "inner");
       declare("project/src/node_modules/dep/a.css", "dep");
       declare("project/.git/a.css", "git");
       declare("project/.hidden/a.css", "hidden");
@@ -270,9 +271,10 @@ describe("resolveEntryConfig", () => {
         ["./", { card: "p:4" }],
         ["../shared/**/*.css", { chip: "p:4" }],
         ["./src/**/.*.css", undefined],
-        ["./node_modules/pkg/*.css", undefined],
-        ["./node_modules", undefined],
-        ["./src/node_modules/dep/a.css", undefined],
+        ["./node_modules/pkg/*.css", { pkg: "p:4" }],
+        ["./node_modules/pkg/**/*.css", { pkg: "p:4" }],
+        ["./node_modules", { pkg: "p:4" }],
+        ["./src/node_modules/dep/a.css", { dep: "p:4" }],
         ["./.git/*.css", undefined],
         ["./.hidden", undefined],
         ["./src/.dot.css", undefined],
@@ -281,6 +283,8 @@ describe("resolveEntryConfig", () => {
         const { config } = await resolveEntryConfig(`@source "${pattern}";\n@teacss;`, base);
         expect({ pattern, shortcuts: config.shortcuts }).toEqual({ pattern, shortcuts });
       }
+      const { config } = await resolveEntryConfig(`@source "./**/*.css";\n@source "./node_modules/pkg/**/*.css";\n@teacss;`, base);
+      expect(config.shortcuts).toEqual({ card: "p:4", pkg: "p:4" });
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }
