@@ -119,6 +119,15 @@ describe("autocomplete-parse", () => {
     ).toEqual(7);
   });
 
+  it("spends no scans on children a partial theme root cannot add", () => {
+    const children = Object.fromEntries(Array.from({ length: 50 }, (_, index) => [`s${index}`, index]));
+    const parsed = parseAutocomplete("x-$values", { values: { alpha: children, beta: children, gamma: children } });
+    const result = suggestAutocompleteStrictPrefix(parsed, "x-", { maxAttempts: 100, maxCandidateLength: 100, maxCandidates: 100, maxCharacters: 1_000, maxScans: 6 });
+
+    expect(result.suggestions).toEqual(["x-alpha", "x-beta", "x-gamma"]);
+    expect(result.truncated).toEqual(false);
+  });
+
   it("keeps empty and shorter group branches at dynamic boundaries", () => {
     const emptyBranch = parseAutocomplete("(|-x|x)(-4|4)");
     const emptySymbolBranch = parseAutocomplete("(|a|ab|b)(|-x|x|b)");
