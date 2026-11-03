@@ -88,17 +88,28 @@ function maskedCall(value: string, start: number, open: number): string | undefi
  * Every `theme()` and `icon()` call of a value, with locations from `offset`.
  * The calls are found in the text and only they are parsed: the value around
  * them may be nothing the value grammar reads, such as a `{…}` custom property,
- * an unquoted `url()` or a stray `)`.
+ * an unquoted `url()` or a stray `)`. `accept` leaves out a call by its text and
+ * the character before it.
  */
-export function findFunctionNodes(value: string, offset = 0): FunctionNode[] {
+export function findFunctionNodes(value: string, offset = 0, accept: (call: string, previous: string | undefined) => boolean = () => true): FunctionNode[] {
   const nodes: FunctionNode[] = [];
   for (let from = 0; ; ) {
     const [start, name] = (["theme", "icon"] as const).map((name) => [findCssFunctionStart(value, name, from), name] as const).reduce((first, next) => (first[0] === -1 || (next[0] !== -1 && next[0] < first[0]) ? next : first));
     if (start === -1) return nodes;
     const call = maskedCall(value, start, start + name.length);
     if (call === undefined) return nodes;
-    nodes.push((parse(call, { context: "value", positions: true, offset: offset + start }) as Value).children.first as FunctionNode);
+    if (accept(call, value[start - 1])) nodes.push((parse(call, { context: "value", positions: true, offset: offset + start }) as Value).children.first as FunctionNode);
     from = start + call.length;
+  }
+}
+
+/** Whether the value grammar reads a call `findFunctionNodes` would parse; a preprocessor's arguments may be nothing it reads. */
+export function isReadableCall(call: string): boolean {
+  try {
+    parse(call, { context: "value" });
+    return true;
+  } catch {
+    return false;
   }
 }
 

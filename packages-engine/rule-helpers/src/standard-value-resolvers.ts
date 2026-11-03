@@ -1,4 +1,4 @@
-import { escapeSelector } from "@teacss/core";
+import { escapeSelector, parseClassToken } from "@teacss/core";
 import { decodeArbitraryValue, hasSafeDeclarationStructure } from "./arbitrary-value";
 import { globalKeywords } from "./constants";
 import { isCompleteCssFunction } from "./css-function";
@@ -227,6 +227,9 @@ export function cssvar(str: string): string | undefined {
     // structural guard as a bracket value: no unbalanced `(`/`)`/`{`/`}`, no
     // top-level `;`, no comment delimiter.
     if (fallback != null && !hasSafeDeclarationStructure(fallback)) return;
+    // A depth-0 `@` starts the condition axis. Only an unresolved condition reaches
+    // here, and it must leave the token unmatched rather than join the fallback.
+    if (fallback != null && parseClassToken(fallback).conditions.length) return;
     defaultValue = fallback;
     break;
   }

@@ -1,11 +1,11 @@
 import { expect, it, setDefaultTimeout, spyOn } from "bun:test";
 import { existsSync, promises as fs, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, relative, sep } from "node:path";
 import { consola } from "consola";
 import { build } from "./index";
 import type { ResolvedCliOptions } from "./types";
-import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputAncestor, isOutputFile, isWatchPathRelevant, outputTempPath, planWatchRootReconciliation, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, resolveWatchPatterns } from "./watcher";
+import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputAncestor, isOutputFile, isWatchPathIgnored, isWatchPathRelevant, outputTempPath, planWatchRootReconciliation, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, resolveWatchPatterns, waitForWatcherReady } from "./watcher";
 
 // Bounds a hang, not a latency target: these tests wait on native filesystem
 // watch events, which the 12-way parallel suite delays well past the ~6s this
@@ -276,6 +276,110 @@ const removeUntilObserved = (path: string, contents: string, check: () => boolea
     check,
     message,
   );
+
+it("ignores .git and node_modules below the project, wherever the project lives", async () => {
+  const workspace = mkdtempSync(join(tmpdir(), "teacss-cli-watch-ignored-"));
+  const root = join(workspace, "node_modules", "project");
+  for (const directory of [".git", "node_modules/dep", "src/.gitlab"]) mkdirSync(join(root, directory), { recursive: true });
+  const seen: string[] = [];
+  const watcher = await getWatcher({ cwd: root, entries: [] } as unknown as ResolvedCliOptions, (_type, file) => void seen.push(relative(root, file)), [root]);
+
+  try {
+    await waitForWatcherReady(watcher);
+    writeFileSync(join(root, ".git", "HEAD"), "ref\n");
+    writeFileSync(join(root, "node_modules", "dep", "index.js"), "1\n");
+    await writeUntilObserved(join(root, "src", ".gitlab", "ci.html"), `${Date.now()}\n`, () => seen.includes(join("src", ".gitlab", "ci.html")), "the tracked file to be reported");
+    expect(seen.filter((file) => file.split(sep).some((segment) => segment === ".git" || segment === "node_modules"))).toEqual([]);
+  } finally {
+    await watcher.close();
+    rmSync(workspace, { recursive: true, force: true });
+  }
+});
+
+it("reads .git and node_modules from the nearest watch root that names the path", () => {
+  const roots = ["/repo", "/repo/node_modules/pkg"];
+  expect(["/repo/src/a.html", "/repo/node_modules/pkg", "/repo/node_modules/pkg/a.html", "/elsewhere/node_modules/a.html"].filter((path) => isWatchPathIgnored(path, roots))).toEqual([]);
+  expect(["/repo/.git/HEAD", "/repo/node_modules/other/a.html", "/repo/node_modules/pkg/node_modules/dep/a.html", "/repo/node_modules/pkg/.git/HEAD"].filter((path) => !isWatchPathIgnored(path, roots))).toEqual([]);
+});
+
+it("keeps a named root that a broader root would only reach through node_modules", () => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-roots-")));
+  const named = join(root, "node_modules", "pkg");
+  mkdirSync(join(named, "dist"), { recursive: true });
+  try {
+    expect(resolveExistingWatchRoots([root, named, join(named, "dist"), join(root, "src", "missing.css")])).toEqual([root, named]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+  expect(planWatchRootReconciliation(["/repo"], ["/repo", "/repo/node_modules/pkg", "/repo/src"]).added).toEqual(["/repo/node_modules/pkg"]);
+});
+
+for (const [title, entry, patterns, file] of [
+  ["a pattern", '@presets "./preset.mjs"; @teacss;', ["src/*.html", "node_modules/pkg/*.html"], "a.html"],
+  ["an @source", '@presets "./preset.mjs"; @source "./node_modules/pkg/*.css"; @teacss;', ["src/*.html"], "theme.css"],
+  ["an @import", '@presets "./preset.mjs"; @import "./node_modules/pkg/theme.css"; @teacss;', ["src/*.html"], "theme.css"],
+] as const) {
+  it(`rebuilds when a file ${title} names under node_modules changes`, async () => {
+    const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-named-")));
+    const output = join(root, "tea.css");
+    const named = join(root, "node_modules", "pkg", file);
+    const write = (width: number) => writeFileSync(named, file === "a.html" ? `<div class="w:${width}"></div>\n` : `@safelist "w:${width}";\n`);
+    mkdirSync(join(root, "src"));
+    mkdirSync(join(root, "node_modules", "pkg"), { recursive: true });
+    writeFileSync(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [[/^w:(\\d+)$/, ([, width]) => ({ width: width + "px" })]] };');
+    writeFileSync(join(root, "index.css"), entry);
+    writeFileSync(join(root, "src", "index.html"), '<div class="w:4"></div>\n');
+    write(5);
+
+    try {
+      const session = await build({ cwd: root, patterns: [...patterns], outFile: output, watch: true, preflights: false });
+      try {
+        await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("5px"), "the first write");
+        await applyUntilObserved(
+          () => write(19),
+          () => readFileSync(output, "utf8").includes("19px"),
+          "the named file to rebuild the output",
+        );
+      } finally {
+        await session.dispose();
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+}
+
+it("watches a node_modules file an entry starts importing while running", async () => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-late-import-")));
+  const output = join(root, "tea.css");
+  const imported = join(root, "node_modules", "pkg", "theme.css");
+  mkdirSync(join(root, "node_modules", "pkg"), { recursive: true });
+  writeFileSync(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [[/^w:(\\d+)$/, ([, width]) => ({ width: width + "px" })]] };');
+  writeFileSync(join(root, "index.css"), '@presets "./preset.mjs"; @teacss;');
+  writeFileSync(join(root, "index.html"), '<div class="w:4"></div>\n');
+  writeFileSync(imported, '@safelist "w:5";\n');
+
+  try {
+    const session = await build({ cwd: root, patterns: ["*.html"], outFile: output, watch: true, preflights: false });
+    try {
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("4px"), "the first write");
+      writeFileSync(join(root, "index.css"), '@presets "./preset.mjs"; @import "./node_modules/pkg/theme.css"; @teacss;');
+      await waitFor(() => readFileSync(output, "utf8").includes("5px"), "the new import to rebuild the output");
+      await writeUntilObserved(imported, '@safelist "w:19";\n', () => readFileSync(output, "utf8").includes("19px"), "the imported file to rebuild the output");
+    } finally {
+      await session.dispose();
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("treats the font directory beside an output as output", () => {
+  expect(isOutputFile("/repo", ["src/tea.css"], "/repo/src/teacss-fonts")).toEqual(true);
+  expect(isOutputFile("/repo", ["src/tea.css"], "/repo/src/teacss-fonts/teacss-abc.woff2")).toEqual(true);
+  expect(isOutputFile("/repo", ["src/tea.css"], "/repo/src/teacss-fonts-notes.html")).toEqual(false);
+  expect(isOutputFile("/repo", ["src/tea.css"], "/repo/teacss-fonts/teacss-abc.woff2")).toEqual(false);
+});
 
 it("returns independently disposable watch sessions", async () => {
   const firstRoot = mkdtempSync(join(tmpdir(), "teacss-cli-watch-session-first-"));

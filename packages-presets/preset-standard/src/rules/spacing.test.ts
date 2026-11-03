@@ -349,6 +349,9 @@ describe("space rules", () => {
   // suffix landed on the child (`:where(…>:not(:last-child)):hover`), a rule
   // only a hovered non-last child could match.
   assertRule("space-x:2@hover", ":where(.space-x\\:2\\@hover:hover>:not(:last-child)){--T-space-x-reverse:0;margin-left: calc(calc(var(--spacing) * 2) * var(--T-space-x-reverse));margin-right: calc(calc(var(--spacing) * 2) * calc(1 - var(--T-space-x-reverse)));}");
+  assertRule("space-x:2@group-hover", ":where([data-css-group]:hover .space-x\\:2\\@group-hover>:not(:last-child)){--T-space-x-reverse:0;margin-left: calc(calc(var(--spacing) * 2) * var(--T-space-x-reverse));margin-right: calc(calc(var(--spacing) * 2) * calc(1 - var(--T-space-x-reverse)));}");
+  assertRule("space-x:2@peer-checked", ":where([data-css-peer]:checked ~ .space-x\\:2\\@peer-checked>:not(:last-child)){--T-space-x-reverse:0;margin-left: calc(calc(var(--spacing) * 2) * var(--T-space-x-reverse));margin-right: calc(calc(var(--spacing) * 2) * calc(1 - var(--T-space-x-reverse)));}");
+  assertRule("space-x:2@in-focus", ":where(:where(:focus) .space-x\\:2\\@in-focus>:not(:last-child)){--T-space-x-reverse:0;margin-left: calc(calc(var(--spacing) * 2) * var(--T-space-x-reverse));margin-right: calc(calc(var(--spacing) * 2) * calc(1 - var(--T-space-x-reverse)));}");
   // A pseudo-element condition styles the children's pseudo-element, after the wrapper.
   assertRule("space-inline:4@::before", ":where(.space-inline\\:4\\@\\:\\:before>:not(:last-child))::before{--T-space-inline-reverse:0;margin-inline-start: calc(calc(var(--spacing) * 4) * var(--T-space-inline-reverse));margin-inline-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--T-space-inline-reverse)));}");
   assertRule(

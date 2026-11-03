@@ -1,6 +1,6 @@
 import { aliasDeclarations, type EntryColorAlias, parseCustomAlias } from "./customAlias";
 import { type ColorRole, parseEntryList, ROLE_DIRECTIVES, type RolePalettes } from "./entry-lists";
-import { scanCustomBlocks, scanTopLevelAtRules } from "./scanCustom";
+import { scanCustomBlocks, scanTopLevelAtRules, skipUnquotedUrl } from "./scanCustom";
 
 export interface EntrySource {
   /** The glob pattern (with any leading `!` stripped). */
@@ -56,7 +56,7 @@ export interface EntryConfig {
   hasTeacss: boolean;
 }
 
-/** Replace `/* … *\/` comments with a space, but never inside a string. */
+/** Replace `/* … *\/` comments with a space, but never inside a string or an unquoted `url()`. */
 function stripComments(css: string): string {
   let chunks: string[] | undefined;
   let chunkStart = 0;
@@ -68,6 +68,10 @@ function stripComments(css: string): string {
       else if (c === quote) quote = null;
     } else if (c === '"' || c === "'") {
       quote = c;
+    } else if (c === "\\") {
+      i++;
+    } else if (skipUnquotedUrl(css, i) > i) {
+      i = skipUnquotedUrl(css, i) - 1;
     } else if (c === "/" && css[i + 1] === "*") {
       const end = css.indexOf("*/", i + 2);
       const commentEnd = end < 0 ? css.length : end + 2;

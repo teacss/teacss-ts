@@ -1,7 +1,7 @@
 import * as fs from "node:fs";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { type EntryColorAlias, parseCustomAlias } from "./customAlias";
-import { assertEntryDirectives, parseEntryList } from "./entry-lists";
+import { assertEntryDirectives, parseEntryList, STRING_OR_COMMENT_RE } from "./entry-lists";
 import { addPresetSourcesToError } from "./resolvePresets";
 import { scanTopLevelAtRules } from "./scanCustom";
 
@@ -115,8 +115,9 @@ function rebaseDirectivePaths(css: string, childDir: string, parentDir: string):
     const rebased = rebaseRelative(reference, childDir, parentDir, rule.name === "source");
     if (rebased === reference) continue;
     const statement = css.slice(rule.start, rule.end);
-    const replacement = statement.replace(rule.prelude, `${quote}${exclude ? "!" : ""}${rebased}${quote}`);
-    edits.push({ start: rule.start, end: rule.end, replacement });
+    const string = [...statement.matchAll(STRING_OR_COMMENT_RE)].find((match) => !match[0].startsWith("/*"))!;
+    const start = rule.start + string.index;
+    edits.push({ start, end: start + string[0].length, replacement: `${quote}${exclude ? "!" : ""}${rebased}${quote}` });
   }
   return applyEdits(css, edits);
 }
@@ -138,7 +139,7 @@ function expand(css: string, base: string, visited: Set<string>, files: string[]
       const alias = parseCustomAlias(css, rule, sourceFile);
       if (alias) aliases.push(alias);
     }
-    if (rule.name !== "import" || rule.terminator !== ";") continue;
+    if (rule.name.toLowerCase() !== "import" || rule.terminator !== ";") continue;
     const path = importPreludePath(rule.prelude);
     if (path === undefined || !isFollowablePath(path)) continue;
     const file = resolve(base, path);
@@ -161,7 +162,9 @@ function expand(css: string, base: string, visited: Set<string>, files: string[]
     const childDir = dirname(file);
     let childCss = expand(sourceOverrides?.get(file) ?? fs.readFileSync(file, "utf8"), childDir, visited, files, missing, aliases, depth + 1, sourceOverrides, file);
     childCss = rebaseDirectivePaths(childCss, childDir, base);
-    edits.push({ start: rule.start, end: rule.end, replacement: childCss });
+    // End of file closes the child's last at-rule; the parent's text after it must not extend it.
+    const unterminated = scanTopLevelAtRules(childCss).at(-1)?.terminator === "eof";
+    edits.push({ start: rule.start, end: rule.end, replacement: unterminated ? `${childCss};` : childCss });
   }
   return applyEdits(css, edits);
 }

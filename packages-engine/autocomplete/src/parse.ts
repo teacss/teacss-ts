@@ -810,11 +810,14 @@ function collectSingleThemeCandidates(choices: readonly SingleThemeRootChoice[],
     collectSingleThemeRootCandidate(raw, rawRelation, choice.hasLeaf, hasChildren, base, staticSuffix, suppressPartialRoots);
     collectSingleThemeRootCandidate(normalized, normalizedRelation, choice.hasLeaf, hasChildren, base, staticSuffix, suppressPartialRoots);
     if (raw.blocked) return;
-    child ??= nextThemeCandidate(cursor, work);
+    const addsRawChildren = rawRelation === "reached" || (suppressPartialRoots && rawRelation === "partial");
+    const addsNormalizedChildren = normalizedRelation === "reached" || (suppressPartialRoots && normalizedRelation === "partial");
+    // A partial root stands for its children, so walking them only spends the template's scans.
+    child = addsRawChildren || addsNormalizedChildren ? (child ?? nextThemeCandidate(cursor, work)) : undefined;
 
     while (child) {
-      if (rawRelation === "reached" || (suppressPartialRoots && rawRelation === "partial")) addPrefixModeCandidate(raw, child.candidate, child.rawMatch);
-      if (normalizedRelation === "reached" || (suppressPartialRoots && normalizedRelation === "partial")) addPrefixModeCandidate(normalized, child.candidate, child.normalizedMatch);
+      if (addsRawChildren) addPrefixModeCandidate(raw, child.candidate, child.rawMatch);
+      if (addsNormalizedChildren) addPrefixModeCandidate(normalized, child.candidate, child.normalizedMatch);
       if (raw.blocked) return;
       child = nextThemeCandidate(cursor, work);
     }

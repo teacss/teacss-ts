@@ -16,10 +16,20 @@ import "virtual:teacss.css";
 ```
 
 ```css
+/* src/index.css */
 @presets "standard";
-@source "./src/**/*.{ts,tsx}";
 @teacss;
 ```
+
+The plugin looks for the CSS entry under the Vite root, in this order: the
+`package.json` `teacss.entry` path, `index.css`, then `src/index.css`. The last
+two count only when they contain a top-level `@teacss;`. With no entry and no
+presets in the plugin options, it warns and the stylesheet is empty.
+
+Utilities come from the modules Vite loads, filtered by the default pipeline.
+`.tsx`, `.jsx`, `.html`, `.vue`, `.svelte`, `.astro` and `.md` modules are
+scanned. A plain `.ts` or `.js` module is scanned only when it contains
+`// @teacss-include`. `@source` does not change this.
 
 The plugin scans Vite modules, transforms TeaCSS directives, provides stylesheet
 HMR, and emits final CSS assets. Production waits for transformed modules,

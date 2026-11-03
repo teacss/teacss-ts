@@ -31,11 +31,11 @@ export interface ScannedTopLevelAtRule {
   /** Full at-rule offsets in the original source (`end` is exclusive). */
   start: number;
   end: number;
-  terminator: ";" | "block" | "eof";
+  /** `}` is the block's closing brace, left outside the rule. */
+  terminator: ";" | "block" | "eof" | "}";
 }
 
 const CUSTOM = "@custom";
-const NAME_CHAR_RE = /[A-Za-z0-9-]/;
 const AT_RULE_NAME_CHAR_RE = /[\w-]/;
 const URL_NAME_BEFORE_RE = /[\w.#-]/;
 const CSS_SPACE_RE = /\s/;
@@ -54,8 +54,8 @@ function skipString(css: string, start: number, end: number): number {
   return end;
 }
 
-/** Past the `)` of an unquoted `url(` at `start`; `start` when none starts there or it never closes. */
-function skipUnquotedUrl(css: string, start: number): number {
+/** @internal Past the `)` of an unquoted `url(` at `start`; `start` when none starts there or it never closes. */
+export function skipUnquotedUrl(css: string, start: number): number {
   if (css.slice(start, start + 4).toLowerCase() !== "url(" || URL_NAME_BEFORE_RE.test(css[start - 1] ?? "")) return start;
   let i = start + 4;
   while (CSS_SPACE_RE.test(css[i] ?? "")) i++;
@@ -192,6 +192,11 @@ export function scanTopLevelAtRules(css: string, includeNested = false): Scanned
         i = j;
         found = true;
         break;
+      } else if (closers.length === 0 && char === "}") {
+        rules.push({ name, prelude: cleanPrelude(css, nameEnd, j), start, end: j, terminator: "}", ...(includeNested ? { depth } : {}) });
+        i = j - 1;
+        found = true;
+        break;
       } else if (closers.length === 0 && char === "{") {
         const close = findClosingBrace(css, j);
         if (close >= 0 || includeNested) {
@@ -219,6 +224,8 @@ function findValueEnd(css: string, start: number, end: number): number {
     const char = css[i];
     if (char === "/" && css[i + 1] === "*") i = skipComment(css, i, end) - 1;
     else if (char === '"' || char === "'") i = skipString(css, i, end) - 1;
+    else if (char === "\\") i++;
+    else if (skipUnquotedUrl(css, i) > i) i = skipUnquotedUrl(css, i) - 1;
     else if (char === "(") closers.push(")");
     else if (char === "[") closers.push("]");
     else if (char === "{") closers.push("}");
@@ -245,11 +252,7 @@ function scanDeclarations(css: string, start: number, end: number): ScannedCusto
     }
 
     let propertyEnd = i + 2;
-    while (propertyEnd < end && NAME_CHAR_RE.test(css[propertyEnd])) propertyEnd++;
-    if (propertyEnd === i + 2) {
-      i = valueEnd + 1;
-      continue;
-    }
+    while (propertyEnd < end && css[propertyEnd] !== ":" && !CSS_SPACE_RE.test(css[propertyEnd]) && !css.startsWith("/*", propertyEnd)) propertyEnd++;
 
     let colon = propertyEnd;
     while (colon < end) {

@@ -21,8 +21,13 @@ import type { TeacssVitePluginAPI, TeacssVitePluginConfig } from "./types";
 /** The ids users may import to inject the generated stylesheet. */
 const ENTRY_IDS = new Set(["virtual:teacss.css", "teacss.css"]);
 
-/** A build-time marker the finalized generated CSS replaces in `generateBundle`. */
-const BUILD_PLACEHOLDER = `/*! ${CSS_PLACEHOLDER} */`;
+/**
+ * A build-time marker the finalized generated CSS replaces in `generateBundle`. A rule, because
+ * lightningcss keeps a legal comment only at the top of a stylesheet and warns about an unknown
+ * at-rule, and another stylesheet can precede this one in the chunk's CSS.
+ */
+const BUILD_PLACEHOLDER = `#${CSS_PLACEHOLDER.slice(1)}{--${CSS_PLACEHOLDER.slice(1)}:0}`;
+const BUILD_PLACEHOLDER_RE = new RegExp(`#${CSS_PLACEHOLDER.slice(1)}\\s*\\{\\s*--${CSS_PLACEHOLDER.slice(1)}:\\s*0;?\\s*\\}`, "g");
 
 /**
  * The marker for a build whose `cssMinify` is esbuild: Vite minifies with `legalComments: "none"`,
@@ -69,6 +74,11 @@ function replaceManifestReference(source: string, previousFileName: string, next
 
   visit(manifest);
   return changed ? JSON.stringify(manifest, undefined, 2) : source;
+}
+
+function replaceHtmlReference(source: string, htmlFileName: string, base: string, previousFileName: string, nextFileName: string): string {
+  const linksAsset = (href: string) => (base === "./" || base === "" ? posix.join(posix.dirname(htmlFileName), href) === previousFileName : href === `${base}${previousFileName}`);
+  return source.replace(/(<link\b[^>]*?\shref=)(["'])(.*?)\2/gi, (link, prefix: string, quote: string, href: string) => (linksAsset(href) ? `${prefix}${quote}${replaceAssetPath(href, previousFileName, nextFileName)}${quote}` : link));
 }
 
 function findArrayEnd(source: string, start: number): number {
@@ -704,6 +714,9 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
       isDev = config.command === "serve";
       await ctx.updateRoot(config.root);
       recordConfigSources(config.root);
+      if (!ctx.getConfigFileList().length && !ctx.generator.config.presets.length && !ctx.generator.config.rulesSize) {
+        config.logger.warn(`[teacss] No CSS entry was found in ${config.root} and no presets are configured, so the generated stylesheet is empty. Add index.css or src/index.css with @presets and @teacss, or point "teacss.entry" in package.json at your entry.`);
+      }
       await resolveEntryId();
       ensureInvalidationBinding();
     },
@@ -864,23 +877,26 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
       for (const [bundleName, file] of Object.entries(bundle)) {
         if (file.type !== "asset" || !file.fileName.endsWith(".css")) continue;
         const source = typeof file.source === "string" ? file.source : new TextDecoder().decode(file.source);
-        const hasPlaceholder = source.includes(CSS_PLACEHOLDER);
+        const hasPlaceholder = source.includes(CSS_PLACEHOLDER.slice(1));
         if (!hasPlaceholder && !source.includes(";teacss=v1-")) continue;
         if (hasPlaceholder) css ??= finalizedBuildCss ?? (await finalizeBuildCss(this.environment?.config?.build?.cssMinify));
         const fontFiles = new Set<string>();
         const renderFonts = async (cssFileName: string) =>
           (
-            await rewriteBundledAssets(source.replaceAll(BUILD_PLACEHOLDER, css ?? "").replaceAll(MINIFIED_PLACEHOLDER, css ?? ""), (asset) => {
-              let reference = fontReferences.get(asset.digest);
-              if (!reference) {
-                reference = this.emitFile({ type: "asset", name: bundledAssetName(asset), source: asset.bytes });
-                fontReferences.set(asset.digest, reference);
-              }
-              const fileName = this.getFileName(reference);
-              fontFiles.add(fileName);
-              const base = resolvedViteConfig?.base ?? "/";
-              return base === "./" || base === "" ? `./${posix.relative(posix.dirname(cssFileName), fileName)}` : `${base}${fileName}`;
-            })
+            await rewriteBundledAssets(
+              source.replace(BUILD_PLACEHOLDER_RE, () => css ?? "").replaceAll(MINIFIED_PLACEHOLDER, () => css ?? ""),
+              (asset) => {
+                let reference = fontReferences.get(asset.digest);
+                if (!reference) {
+                  reference = this.emitFile({ type: "asset", name: bundledAssetName(asset), source: asset.bytes });
+                  fontReferences.set(asset.digest, reference);
+                }
+                const fileName = this.getFileName(reference);
+                fontFiles.add(fileName);
+                const base = resolvedViteConfig?.base ?? "/";
+                return base === "./" || base === "" ? `./${posix.relative(posix.dirname(cssFileName), fileName)}` : `${base}${fileName}`;
+              },
+            )
           ).toString();
         let finalSource = await renderFonts(file.fileName);
 
@@ -944,6 +960,9 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
           } else if (output !== file && typeof output.source === "string") {
             if (manifestFileNames.has(output.fileName)) {
               output.source = replaceManifestReference(output.source, file.fileName, nextFileName);
+            } else if (output.fileName.endsWith(".html")) {
+              // Vite writes HTML before it emits the `build.cssCodeSplit: false` stylesheet.
+              output.source = replaceHtmlReference(output.source, output.fileName, resolvedViteConfig.base, file.fileName, nextFileName);
             }
           }
         }

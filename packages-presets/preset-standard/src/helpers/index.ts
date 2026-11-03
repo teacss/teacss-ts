@@ -17,5 +17,6 @@ export {
   radiusConflictKeys,
   radiusCornersForConflict,
 } from "./mappings";
+export { notLastChildVariant } from "./not-last-child";
 export { resolveStandardThemeVariable } from "./theme";
 export { resolveTimingFunction } from "./timing";

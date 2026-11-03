@@ -1,5 +1,7 @@
 import { ROLE_DIRECTIVES, scanTopLevelAtRules } from "@teacss/config";
 
+const COMMENT_RE = /\/\*[\s\S]*?\*\//g;
+
 interface Edit {
   start: number;
   end: number;
@@ -11,7 +13,7 @@ interface Edit {
  *
  * - `@teacss;` → replaced by `layers`
  * - `@presets` / `@source` / `@shortcut` / `@safelist` / `@custom {}` → stripped (consumed)
- * - native `@charset` / `@import` → hoisted in CSS-required order
+ * - native `@charset` / `@import`, and the `@layer` statements leading the file → hoisted in CSS-required order
  * - everything else (plain rules, comments, `@media`, …) → kept in place
  *
  * Pure, css-tree-free: exact top-level at-rule ranges are scanned structurally
@@ -21,12 +23,16 @@ export function spliceEntry(entryCss: string, layers: string): string {
   const charsets: string[] = [];
   const imports: string[] = [];
   const edits: Edit[] = [];
+  let leading = true;
+  let cursor = 0;
 
   for (const rule of scanTopLevelAtRules(entryCss)) {
+    leading &&= !entryCss.slice(cursor, rule.start).replace(COMMENT_RE, "").trim();
+    cursor = rule.end;
     if (rule.name === "charset" && rule.terminator === ";") {
       charsets.push(entryCss.slice(rule.start, rule.end));
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
-    } else if (rule.name === "import" && rule.terminator === ";") {
+    } else if ((rule.name === "import" || (rule.name === "layer" && leading)) && rule.terminator === ";") {
       imports.push(entryCss.slice(rule.start, rule.end));
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
     } else if (((ROLE_DIRECTIVES as readonly string[]).includes(rule.name) || rule.name === "presets" || rule.name === "source" || rule.name === "shortcut" || rule.name === "safelist") && rule.terminator === ";") {
@@ -35,13 +41,16 @@ export function spliceEntry(entryCss: string, layers: string): string {
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
     } else if (rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block") {
       edits.push({ start: rule.start, end: rule.end, replacement: layers });
+      leading = false;
+    } else {
+      leading = false;
     }
   }
 
   edits.sort((a, b) => a.start - b.start);
 
   let body = "";
-  let cursor = 0;
+  cursor = 0;
   for (const edit of edits) {
     body += entryCss.slice(cursor, edit.start) + edit.replacement;
     cursor = edit.end;

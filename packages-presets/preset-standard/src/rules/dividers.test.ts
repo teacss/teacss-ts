@@ -19,6 +19,9 @@ describe("dividers", () => {
   assertRule("divide-y-width:2", `:where(.divide-y-width\\:2>:not(:last-child)){--T-divide-y-width:2px;${DIVIDE_Y}}`);
   // The subject carries the condition; the children carry the border.
   assertRule("divide-y-width:2@hover", `:where(.divide-y-width\\:2\\@hover:hover>:not(:last-child)){--T-divide-y-width:2px;${DIVIDE_Y}}`);
+  assertRule("divide-y-width:2@group-hover", `:where([data-css-group]:hover .divide-y-width\\:2\\@group-hover>:not(:last-child)){--T-divide-y-width:2px;${DIVIDE_Y}}`);
+  assertRule("divide-y-width:2@peer-checked", `:where([data-css-peer]:checked ~ .divide-y-width\\:2\\@peer-checked>:not(:last-child)){--T-divide-y-width:2px;${DIVIDE_Y}}`);
+  assertRule("divide-y-width:2@in-focus", `:where(:where(:focus) .divide-y-width\\:2\\@in-focus>:not(:last-child)){--T-divide-y-width:2px;${DIVIDE_Y}}`);
   assertRule("divide-x-width:-2", "");
   assertRule("divide-x-width:2rpx", "");
   assertRule("divide-x-width:[-2px]", `:where(.divide-x-width\\:\\[-2px\\]>:not(:last-child)){--T-divide-x-width:-2px;${DIVIDE_X}}`);

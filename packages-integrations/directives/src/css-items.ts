@@ -7,12 +7,13 @@ export type CssItem = { readonly start: number; readonly end: number } & (
   | { readonly kind: "at-rule"; readonly name: string; readonly prelude: Span; readonly block?: Span }
   | { readonly kind: "declaration"; readonly name: string; readonly value: Span }
   | { readonly kind: "rule"; readonly prelude: Span; readonly block: Span }
-  /** A preprocessor call with `{…}` arguments, such as Less `each(@list, { … });`. */
+  /** A preprocessor statement that is neither, such as `.m();` or Less `each(@list, { … });`, with its `{…}` arguments. */
   | { readonly kind: "call"; readonly rulesets: readonly Span[] }
 );
 export type RuleItem = Extract<CssItem, { kind: "rule" }>;
 export type AtRuleItem = Extract<CssItem, { kind: "at-rule" }>;
 export type DeclarationItem = Extract<CssItem, { kind: "declaration" }>;
+export type CallItem = Extract<CssItem, { kind: "call" }>;
 
 type HeaderEnd = { readonly type: "block" | "semicolon" | "end"; readonly at: number };
 
@@ -225,10 +226,10 @@ function atRuleNameEnd(text: string, start: number, limit: number): number {
 
 /**
  * The statements of a stylesheet or block, without descending into blocks.
- * With `preprocessor` set, `#{…}` and `@{…}` are balanced text and a call with
- * `{…}` arguments is an item. Text that is neither a rule, an at-rule nor a
- * declaration, such as a mixin call `.m();`, yields no item and is left as
- * written; a block left open ends with the text.
+ * With `preprocessor` set, `#{…}` and `@{…}` are balanced text and a statement
+ * that is neither a rule, an at-rule nor a declaration, such as a mixin call
+ * `.m();`, is a call; without it such text yields no item and is left as
+ * written. A block left open ends with the text.
  */
 export function parseItems(text: string, start: number, limit: number, preprocessor: boolean): CssItem[] {
   const items: CssItem[] = [];
@@ -269,10 +270,7 @@ export function parseItems(text: string, start: number, limit: number, preproces
     } else {
       const declaration = parseDeclaration(text, itemStart, delimiter, preprocessor);
       if (declaration) items.push({ kind: "declaration", start: itemStart, end, ...declaration });
-      else if (preprocessor) {
-        const rulesets = detachedRulesets(text, itemStart, delimiter);
-        if (rulesets.length) items.push({ kind: "call", start: itemStart, end, rulesets });
-      }
+      else if (preprocessor) items.push({ kind: "call", start: itemStart, end, rulesets: detachedRulesets(text, itemStart, delimiter) });
     }
   }
   return items;

@@ -2753,16 +2753,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     return result;
   }
 
-  /** A member with too many pseudo-elements is unmatched, so the shortcut's other members still apply. */
-  private async matchShortcutMemberVariants(raw: string, config: ResolvedConfig<Theme>): Promise<readonly VariantMatchedResult<Theme>[]> {
-    try {
-      return await this.matchVariantsForConfig(raw, undefined, config);
-    } catch (error) {
-      if (error instanceof TooManyPseudoElementsError) return [];
-      throw error;
-    }
-  }
-
+  /** A token with too many pseudo-elements is unmatched, so the other tokens and shortcut members still apply. */
   private async matchVariantsForConfig(raw: string, current: string | undefined, config: ResolvedConfig<Theme>): Promise<readonly VariantMatchedResult<Theme>[]> {
     const context: VariantContext<Theme> = {
       rawSelector: raw,
@@ -2830,7 +2821,12 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       return [result];
     };
 
-    return await match([raw, current || raw, [], new Set<Variant<Theme>>()]);
+    try {
+      return await match([raw, current || raw, [], new Set<Variant<Theme>>()]);
+    } catch (error) {
+      if (error instanceof TooManyPseudoElementsError) return [];
+      throw error;
+    }
   }
 
   private applyVariants(parsed: ParsedUtil, variantHandlers = parsed[4], raw = parsed[1], selector = toEscapedSelector(raw), context?: Readonly<RuleContext<Theme>>): UtilObject[] {
@@ -2992,6 +2988,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const parse = async (matched: VariantMatchedResult<Theme>): Promise<(ParsedUtil | RawUtil)[] | undefined> => {
       const [raw, processed, variantHandlers] = matched;
       if (!originalDeclaration || parseClassToken((ownedPrefix ?? "") + processed).keyword) return;
+      // Too many pseudo-elements with the shortcut's conditions drops the member before any rule runs, so it leaves no raw output.
+      if (internal && !mergeShortcutVariantHandlers(variantHandlers, context.variantHandlers)) return [];
       if (config.details) context.rules = context.rules ?? [];
 
       // Avoid context pollution in loop with await
@@ -3134,7 +3132,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     // A wrapper distinguishes throwing undefined from successful parsing.
     let failure: [error: unknown] | undefined;
     try {
-      const variantResults = isString(input) ? await (internal ? this.matchShortcutMemberVariants(input, config) : this.matchVariantsForConfig(input, undefined, config)) : [input];
+      const variantResults = isString(input) ? await this.matchVariantsForConfig(input, undefined, config) : [input];
       // Common case is a single variant result — skip the Promise.all/flat alloc.
       parsed = variantResults.length === 1 ? await parse(variantResults[0]) : (await Promise.all(variantResults.map(parse))).flat().filter(notNull);
     } catch (error) {
@@ -3461,7 +3459,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     }
 
     if (!result && isString(input)) {
-      const matched = await this.matchShortcutMemberVariants(input, config);
+      const matched = await this.matchVariantsForConfig(input, undefined, config);
       for (const match of matched) {
         const [raw, inputWithoutVariant, handles] = match;
         if (raw !== inputWithoutVariant) {

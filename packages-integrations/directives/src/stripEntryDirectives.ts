@@ -21,6 +21,8 @@ export function stripStrayEntryDirectives(code: MagicStringLike, css: string): R
   const rules = scanTopLevelAtRules(css);
   if (rules.some((rule) => rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block")) return removed;
   for (const rule of rules) {
+    // `@primary: #00f;` is a Less variable; no entry directive's prelude opens with a colon.
+    if (rule.prelude.startsWith(":")) continue;
     if (ENTRY_STATEMENT_DIRECTIVES.has(rule.name) ? rule.terminator === ";" : rule.name === "custom" && (rule.terminator === "block" || rule.terminator === ";")) {
       code.remove(rule.start, rule.end);
       removed.add(rule.start);

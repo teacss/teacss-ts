@@ -58,37 +58,37 @@ describe("customToTheme — modes", () => {
 
   test("prototype-shaped mode and color names remain own theme keys", () => {
     const colorStepDescriptor = Object.getOwnPropertyDescriptor(Object.prototype, "500");
-    const spacingDescriptor = Object.getOwnPropertyDescriptor(Object.prototype, "spacing");
+    const semanticDescriptor = Object.getOwnPropertyDescriptor(Object.prototype, "semanticColors");
     let theme: Record<string, any>;
     let pollutedColorStep = false;
-    let pollutedSpacing = false;
+    let pollutedSemantic = false;
 
     try {
       delete (Object.prototype as any)["500"];
-      delete (Object.prototype as any).spacing;
+      delete (Object.prototype as any).semanticColors;
       theme = customToTheme(
         [
           { mode: undefined, declarations: [{ property: "--color-__proto__-500", value: "#123456" }] },
-          { mode: "__proto__", declarations: [{ property: "--spacing", value: "1rem" }] },
+          { mode: "__proto__", declarations: [{ property: "--color-surface", value: "#111" }] },
         ],
         KEYS,
       ).theme;
       pollutedColorStep = Object.hasOwn(Object.prototype, "500");
-      pollutedSpacing = Object.hasOwn(Object.prototype, "spacing");
+      pollutedSemantic = Object.hasOwn(Object.prototype, "semanticColors");
     } finally {
       if (colorStepDescriptor) Object.defineProperty(Object.prototype, "500", colorStepDescriptor);
       else delete (Object.prototype as any)["500"];
-      if (spacingDescriptor) Object.defineProperty(Object.prototype, "spacing", spacingDescriptor);
-      else delete (Object.prototype as any).spacing;
+      if (semanticDescriptor) Object.defineProperty(Object.prototype, "semanticColors", semanticDescriptor);
+      else delete (Object.prototype as any).semanticColors;
     }
 
     expect(pollutedColorStep).toEqual(false);
-    expect(pollutedSpacing).toEqual(false);
+    expect(pollutedSemantic).toEqual(false);
     expect(Object.hasOwn(theme!, "colors")).toEqual(true);
     expect(Object.hasOwn(theme!.colors, "__proto__")).toEqual(true);
     expect(Reflect.get(theme!.colors, "__proto__")).toEqual({ "500": "#123456" });
     expect(Object.hasOwn(theme!.modes, "__proto__")).toEqual(true);
-    expect(Reflect.get(theme!.modes, "__proto__")).toEqual({ spacing: { DEFAULT: "1rem" } });
+    expect(Reflect.get(theme!.modes, "__proto__")).toEqual({ semanticColors: { surface: "#111" } });
   });
 });
 
@@ -137,5 +137,23 @@ describe("customToTheme — unknown / illegal (decision 11)", () => {
     );
     expect(theme).toEqual({ colors: { brand: { "500": "#0f766e" } } });
     expect(unknown).toEqual(["--nope-1"]);
+  });
+
+  test("a mode block changes colors only: other scales are reported and generate nothing", () => {
+    const { theme, unknown } = customToTheme(
+      [
+        {
+          mode: "dark",
+          declarations: [
+            { property: "--spacing-x", value: "8.25px" },
+            { property: "--color-brand-500", value: "#000" },
+            { property: "--color-background", value: "#111" },
+          ],
+        },
+      ],
+      KEYS,
+    );
+    expect(theme).toEqual({ modes: { dark: { colors: { brand: { "500": "#000" } }, semanticColors: { background: "#111" } } } });
+    expect(unknown).toEqual(["--spacing-x"]);
   });
 });
