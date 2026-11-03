@@ -466,6 +466,69 @@ it("watches a node_modules file an entry starts importing while running", async 
   }
 });
 
+it("stops watching a node_modules file the entry stops importing, and watches it again when the import returns", async () => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-dropped-import-")));
+  const output = join(root, "tea.css");
+  const entry = join(root, "index.css");
+  const imported = join(root, "node_modules", "pkg", "theme.css");
+  mkdirSync(dirname(imported), { recursive: true });
+  writeFileSync(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [[/^w:(\\d+)$/, ([, width]) => ({ width: width + "px" })]] };');
+  writeFileSync(entry, '@presets "./preset.mjs"; @import "./node_modules/pkg/theme.css"; @teacss;');
+  writeFileSync(join(root, "index.html"), '<div class="w:4"></div>\n');
+  writeFileSync(imported, '@safelist "w:5";\n');
+
+  try {
+    const session = await build({ cwd: root, patterns: ["*.html"], outFile: output, watch: true, preflights: false });
+    const watcher = await getWatcher();
+    const removed: string[] = [];
+    const unwatch = watcher.unwatch.bind(watcher);
+    const unwatchSpy = spyOn(watcher, "unwatch").mockImplementation((paths) => {
+      removed.push(...(Array.isArray(paths) ? paths : [paths]));
+      return unwatch(paths);
+    });
+    try {
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("5px"), "the first write");
+      await writeUntilObserved(entry, '@presets "./preset.mjs"; @safelist "w:6"; @teacss;', () => readFileSync(output, "utf8").includes("6px"), "the dropped import to reload the entry");
+      expect(removed).toContain(imported);
+      await writeUntilObserved(entry, '@presets "./preset.mjs"; @import "./node_modules/pkg/theme.css"; @safelist "w:8"; @teacss;', () => readFileSync(output, "utf8").includes("8px"), "the returned import to reload the entry");
+      await writeUntilObserved(imported, '@safelist "w:19";\n', () => readFileSync(output, "utf8").includes("19px"), "the imported file to rebuild the output");
+    } finally {
+      unwatchSpy.mockRestore();
+      await session.dispose();
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("watches a file the entry imports from a directory an earlier import stopped naming", async () => {
+  const workspace = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-released-directory-")));
+  const root = join(workspace, "proj");
+  const output = join(root, "tea.css");
+  const entry = join(root, "index.css");
+  const theme = join(workspace, "shared", "theme.css");
+  mkdirSync(root);
+  mkdirSync(dirname(theme));
+  writeFileSync(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [[/^w:(\\d+)$/, ([, width]) => ({ width: width + "px" })]] };');
+  writeFileSync(entry, '@presets "./preset.mjs"; @import "../shared/missing.css"; @teacss;');
+  writeFileSync(join(root, "index.html"), '<div class="w:4"></div>\n');
+
+  try {
+    const session = await build({ cwd: root, patterns: ["*.html"], outFile: output, watch: true, preflights: false });
+    try {
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("4px"), "the first write");
+      await writeUntilObserved(entry, '@presets "./preset.mjs"; @safelist "w:6"; @teacss;', () => readFileSync(output, "utf8").includes("6px"), "the dropped import to reload the entry");
+      writeFileSync(theme, '@safelist "w:7";\n');
+      await writeUntilObserved(entry, '@presets "./preset.mjs"; @import "../shared/theme.css"; @teacss;', () => readFileSync(output, "utf8").includes("7px"), "the new import to reload the entry");
+      await writeUntilObserved(theme, '@safelist "w:19";\n', () => readFileSync(output, "utf8").includes("19px"), "the imported file to rebuild the output");
+    } finally {
+      await session.dispose();
+    }
+  } finally {
+    rmSync(workspace, { recursive: true, force: true });
+  }
+});
+
 for (const exists of [true, false]) {
   it(`rebuilds when ${exists ? "a file" : "a missing file"} the entry starts importing changes, in a directory the watcher left unread`, async () => {
     const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-new-name-")));
