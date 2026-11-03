@@ -266,6 +266,14 @@ function rejectThemeCalls(walk: Walk, span: Span) {
   if (themeCalls(walk, span).length) throw new Error(`[@teacss] theme() cannot be resolved in "${walk.source.slice(...span).trim()}"; use it in a declaration value, an at-rule condition or a preprocessor value${walk.filename ? ` in ${walk.filename}` : ""}`);
 }
 
+/** `icon()` is a `url()`, which no at-rule prelude reads; in a preprocessor file a function of its own may share the name. */
+function rejectIconCalls({ source, hasFn, filename }: Walk, [start, end]: Span) {
+  const text = source.slice(start, end);
+  if (!hasFn || !hasIconFn(text)) return;
+  const calls = findFunctionNodes(text, start, (call, previous) => previous !== "." && previous !== "#" && /^icon\(\s*["']/.test(call));
+  if (calls.length) throw new Error(`[@teacss] icon() cannot be resolved in "${text.trim()}"; use it in a declaration value${filename ? ` in ${filename}` : ""}`);
+}
+
 /** What the span reads once its `theme()` calls are resolved. */
 async function resolveThemeCalls(walk: Walk, span: Span, property: string | undefined, literalColors: boolean): Promise<string> {
   let resolved = walk.source.slice(...span);
@@ -288,6 +296,7 @@ async function walkPrelude(walk: Walk, item: AtRuleItem): Promise<string> {
   const [start, end] = item.prelude;
   const callee = /^(?:include|mixin|function)$/.test(item.name) ? (/^[\w.-]+/.exec(walk.source.slice(start, end))?.[0].length ?? 0) : 0;
   const condition = /^(?:media|supports|container)$/i.test(item.name);
+  if (!walk.preprocessor) rejectIconCalls(walk, [start + callee, end]);
   if (!condition && !walk.preprocessor) {
     rejectThemeCalls(walk, [start + callee, end]);
     return walk.source.slice(start, end);

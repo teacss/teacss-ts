@@ -286,6 +286,22 @@ it("rejects theme() where it stays unsupported", async () => {
   }
 });
 
+it("rejects icon() in a plain CSS at-rule prelude", async () => {
+  for (const css of ["@layer icon('lucide-house') { .a { color: red } }", "@media (x: icon('lucide-house')) { .a { color: red } }", '@supports (background: icon("lucide-house")) { .a { color: red } }', "@import 'a.css' supports(background: icon('lucide-house'));"]) {
+    await expect(transform("a.css", css)).rejects.toThrow("icon() cannot be resolved in");
+  }
+});
+
+expectOutputs("an at-rule prelude's icon() is left alone where it is no TeaCSS call", [
+  ["a.scss", "@if icon('dark') == 1 { .a { color: red } }", "@if icon('dark') == 1 { .a { color: red } }"],
+  ["a.scss", "@media (x: icon('dark')) { .a { color: red } }", "@media (x: icon('dark')) { .a { color: red } }"],
+  ["a.scss", "@mixin icon($name) { color: red; }\n.a { @include icon('dark'); }", "@mixin icon($name) { color: red; }\n.a { @include icon('dark'); }"],
+  ["a.less", "@media (x: icon('dark')) { .a { color: red } }", "@media (x: icon('dark')) { .a { color: red } }"],
+  ["a.styl", "@media (x: icon('dark')) { .a { color: red } }", "@media (x: icon('dark')) { .a { color: red } }"],
+  ["a.css", "@import \"icon('dark').css\"; .a { color: red }", "@import \"icon('dark').css\"; .a { color: red }"],
+  ["a.css", "@media (x: my-icon('dark')) { .a { color: red } }", "@media (x: my-icon('dark')) { .a { color: red } }"],
+]);
+
 const unresolved = [
   "@if theme('dark') == 1 { .a { color: red } }",
   "@each $k in theme('dark'), theme('light') { .a { color: red } }",
