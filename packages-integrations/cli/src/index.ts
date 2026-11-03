@@ -817,14 +817,14 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
     minify: options.minify,
   });
 
-  const { prelude, bodies } = hoistLeadingRules(cssSources.map(({ css }) => css));
+  // A byte order mark anywhere but the start of a stylesheet is part of the next token.
+  const bom = cssSources[0]?.css.startsWith("\uFEFF") ? "\uFEFF" : "";
+  const { prelude, bodies } = hoistLeadingRules(cssSources.map(({ css }) => css.replace(/^\uFEFF/, "")));
   const css = bodies.map((body, index) => (annotateCssSources ? `/* Source: ${relative(options.cwd, cssSources[index]!.id)} */\n${body}`.trim() : body));
   if (result.css) css.push(result.css);
   const matchedLen = result.matched.size;
 
-  const merged = css.join("\n");
-  const bom = merged.startsWith("\uFEFF") ? "\uFEFF" : "";
-  const finalCss = bom + [...prelude, merged.slice(bom.length)].join("\n");
+  const finalCss = bom + [...prelude, css.join("\n")].join("\n");
 
   if (options.stdout) {
     process.stdout.write(finalCss);
