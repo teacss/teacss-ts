@@ -44,13 +44,14 @@ function closedString(css: string, start: number): { close: number; lineBreaks: 
  * `css` with each line break inside a closed string read as a space, so a
  * quoted `@apply` list may span lines, and, for Sass, Less and Stylus, each
  * `//` comment outside strings, block comments, an unquoted `url(//cdn…)` and a
- * custom property's value blanked; Sass maps and argument lists may hold one. A string still open at
+ * custom property's value blanked; Sass maps and argument lists may hold one.
+ * `keepsValue` names the custom properties whose value holds no comment. A string still open at
  * the end keeps its line breaks, so it ends at the line as CSS reads it instead
  * of taking in the rest of the file. The length is kept, so offsets still
  * address `css`. Also returns the deepest block nesting, and whether an unquoted
  * `url(` runs to the end of the text.
  */
-function parseSource(css: string, dialect: CssDialect): { source: string; blockDepth: number; unclosedUrl: boolean } {
+function parseSource(css: string, dialect: CssDialect, keepsValue: (property: string) => boolean): { source: string; blockDepth: number; unclosedUrl: boolean } {
   const lineComments = dialect !== "css";
   let output = "";
   let copied = 0;
@@ -74,7 +75,7 @@ function parseSource(css: string, dialect: CssDialect): { source: string; blockD
       index = end - 1;
       continue;
     }
-    if (lineComments && declarationStart && customPropertyValueEnd(css, index, dialect) > index) {
+    if (lineComments && declarationStart && customPropertyValueEnd(css, index, dialect) > index && keepsValue(/^--[\w-]*/.exec(css.slice(index, index + 256))![0])) {
       index = customPropertyValueEnd(css, index, dialect) - 1;
       declarationStart = false;
       continue;
@@ -120,8 +121,10 @@ function hasIndentedDirective(source: string, start: number, end: number, direct
 
 export async function transformDirectives(code: MagicStringLike, generator: TeacssGenerator, options: TransformerDirectivesOptions, filename?: string) {
   const preprocessor = preprocessorExtension(filename);
-  const { source, blockDepth, unclosedUrl } = parseSource(code.original, cssDialectOf(filename));
   const applyVariable = toArray((options.applyVariable ?? ["--at-apply"]) || []);
+  // Less reads // in a custom property's value as a comment, and an apply variable's value is a list TeaCSS reads.
+  const keepsValue = (property: string) => preprocessor !== "less" && !applyVariable.includes(property);
+  const { source, blockDepth, unclosedUrl } = parseSource(code.original, cssDialectOf(filename), keepsValue);
   const hasApply = source.includes("@apply") || applyVariable.some((variable) => source.includes(variable));
   const hasScreen = source.includes("@screen");
   const hasFn = hasThemeFn(source) || hasIconFn(source);

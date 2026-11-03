@@ -302,9 +302,15 @@ it("rejects icon() in a plain CSS selector, as it does theme()", async () => {
 
 expectOutputs("a custom property's // text is no comment, and a // comment ends at any line break", [
   ["a.scss", ":root { --cdn: //cdn.example.com/x; }\n.a { @apply p:4; }", `:root { --cdn: //cdn.example.com/x; }\n.a { ${P} }`],
-  ["a.less", ".a { --x: //y; @apply p:4; }", `.a { --x: //y; ${P} }`],
+  ["a.scss", ".a { --x: //y; @apply p:4; }", `.a { --x: //y; ${P} }`],
   ["a.scss", "// note\r.a { @apply p:4; }", `// note\r.a { ${P} }`],
   ["a.scss", "// note\f.a { @apply p:4; }", `// note\f.a { ${P} }`],
+]);
+
+expectOutputs("an apply variable's quoted list may span lines and take a // comment in Sass and Less", [
+  ["a.scss", '.a {\n  --at-apply: "p:4\n    m:2";\n}\n', `.a {\n  ${P}${M}\n}\n`],
+  ["a.less", '.a {\n  --at-apply: "p:4\n    m:2";\n}\n', `.a {\n  ${P}${M}\n}\n`],
+  ["a.scss", ".a {\n  --at-apply: p:4 m:2 // spacing\n}\n", `.a {\n  ${P}${M}}\n`],
 ]);
 
 expectOutputs("a selector or argument that holds --name: is no custom property, so a // comment after it stays a comment", [
