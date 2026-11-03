@@ -76,6 +76,11 @@ function replaceManifestReference(source: string, previousFileName: string, next
   return changed ? JSON.stringify(manifest, undefined, 2) : source;
 }
 
+function replaceHtmlReference(source: string, htmlFileName: string, base: string, previousFileName: string, nextFileName: string): string {
+  const linksAsset = (href: string) => (base === "./" || base === "" ? posix.join(posix.dirname(htmlFileName), href) === previousFileName : href === `${base}${previousFileName}`);
+  return source.replace(/(<link\b[^>]*?\shref=)(["'])(.*?)\2/gi, (link, prefix: string, quote: string, href: string) => (linksAsset(href) ? `${prefix}${quote}${replaceAssetPath(href, previousFileName, nextFileName)}${quote}` : link));
+}
+
 function findArrayEnd(source: string, start: number): number {
   let depth = 0;
   let quote = "";
@@ -949,6 +954,9 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
           } else if (output !== file && typeof output.source === "string") {
             if (manifestFileNames.has(output.fileName)) {
               output.source = replaceManifestReference(output.source, file.fileName, nextFileName);
+            } else if (output.fileName.endsWith(".html")) {
+              // Vite writes HTML before it emits the `build.cssCodeSplit: false` stylesheet.
+              output.source = replaceHtmlReference(output.source, output.fileName, resolvedViteConfig.base, file.fileName, nextFileName);
             }
           }
         }

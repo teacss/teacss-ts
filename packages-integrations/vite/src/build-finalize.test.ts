@@ -108,6 +108,17 @@ it("keeps the generated stylesheet when esbuild minifies, which drops legal comm
   expect(css).not.toContain("teacss-placeholder");
 });
 
+it.each(["/", "/product/", "./"])("links the CSS file a build without CSS code splitting emitted with base %p", async (base) => {
+  const root = fixture('@presets "standard"; @teacss;', { "pages/about.html": '<script type="module" src="/main.js"></script>' });
+  const input = [join(root, "index.html"), join(root, "pages/about.html")];
+  await vite.build({ root, base, configFile: false, logLevel: "silent", build: { cssCodeSplit: false, minify: false, rollupOptions: { input } }, plugins: pluginTeacss(join(root, "index.css")) });
+  const emitted = readdirSync(join(root, "dist/assets")).filter((file) => file.endsWith(".css"));
+  expect(emitted).toHaveLength(1);
+  for (const page of ["index.html", "pages/about.html"]) {
+    expect(readFileSync(join(root, "dist", page), "utf8").match(/<link rel="stylesheet"[^>]*href="[^"]*\/assets\/([^"]+)"/)?.[1]).toBe(emitted[0]);
+  }
+});
+
 describe("build.cssMinify set by the plugin", () => {
   const resolved = (config: vite.InlineConfig = {}, plugins: vite.PluginOption[] = []) => vite.resolveConfig({ configFile: false, logLevel: "silent", ...config, plugins: [pluginTeacss(), ...plugins] }, "build");
 
