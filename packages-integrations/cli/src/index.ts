@@ -133,11 +133,16 @@ const multiOutputRE = /^(.*)-([\da-z]{6})\.css$/;
  * file in the source tree, re-emitted on every later build.
  *
  * The name carries its own proof: the suffix is a hash of the origin path, so
- * recompute it rather than asking whether the origin is still there.
+ * recompute it rather than asking whether the origin is still there. The path is
+ * relative to `cwd`, so the proof survives a moved project or another CI checkout.
  */
-function isMultiOutputPath(file: string): boolean {
+function multiOutputSuffix(cwd: string, file: string) {
+  return hash(relative(cwd, file));
+}
+
+function isMultiOutputPath(cwd: string, file: string): boolean {
   const match = multiOutputRE.exec(file);
-  return match !== null && hash(`${match[1]}.css`) === match[2];
+  return match !== null && multiOutputSuffix(cwd, `${match[1]}.css`) === match[2];
 }
 
 const OUTPUT_DIRECTIVES = new Set<string>(["teacss", "import", "presets", "source", "shortcut", "safelist", "custom", ...ROLE_DIRECTIVES]);
@@ -264,7 +269,7 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
     }
     const realOutFile = await realPath(resolve(options.cwd, outFile));
     const realSingleFile = await realPath(resolve(options.cwd, singleKey));
-    const isMultiOutput = entry.splitCss === "multi" ? isMultiOutputPath : () => false;
+    const isMultiOutput = (file: string) => entry.splitCss === "multi" && isMultiOutputPath(options.cwd, file);
     const sourceFiles = files.filter((file) => realFiles.get(file) !== realOutFile && realFiles.get(file) !== realSingleFile && !isMultiOutput(file));
     const cssFiles = sourceFiles.filter((file) => file.endsWith(".css"));
     const otherFiles = sourceFiles.filter((file) => !file.endsWith(".css"));
@@ -289,8 +294,7 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
       } else if (entry.splitCss === "single") {
         addToCache(file, code, singleKey);
       } else if (entry.splitCss === "multi") {
-        const fileHash = hash(file);
-        const currentOutFile = file.replace(/(\.css)?$/, `-${fileHash}.css`);
+        const currentOutFile = file.replace(/(\.css)?$/, `-${multiOutputSuffix(options.cwd, file)}.css`);
         addToCache(file, code, sourceFiles.length > 1 ? currentOutFile : outFile);
       }
       // false: discard CSS files

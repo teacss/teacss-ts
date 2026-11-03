@@ -1,6 +1,6 @@
 import { afterEach, expect, it } from "bun:test";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -335,6 +335,25 @@ it("does not rescan a multi-mode output whose source file was deleted", () => {
   for (const file of readdirSync(dir).filter((file) => file.endsWith(".css"))) {
     expect(readFileSync(join(dir, file), "utf8").split("/* Source:").length - 1).toBeLessThan(2);
   }
+});
+
+it("keeps multi-mode output names when the project moves", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-multi-moved-"));
+  dirs.push(dir);
+  const before = join(dir, "before");
+  const after = join(dir, "after");
+  mkdirSync(before);
+  writeFileSync(join(before, "one.css"), ".one { color: red; }\n");
+  writeFileSync(join(before, "two.css"), ".two { color: blue; }\n");
+  const args = [bin, "*.css", "--out-file", "bundle.css", "--split-css", "multi", "--preset", "standard", "--no-preflights"];
+
+  expect(spawnSync("node", args, { cwd: before, encoding: "utf8" }).status).toEqual(0);
+  const outputs = readdirSync(before).sort();
+  renameSync(before, after);
+  expect(spawnSync("node", args, { cwd: after, encoding: "utf8" }).status).toEqual(0);
+
+  expect(outputs).toHaveLength(4);
+  expect(readdirSync(after).sort()).toEqual(outputs);
 });
 
 it("keeps repeated single-mode output byte-stable", () => {
