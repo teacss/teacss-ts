@@ -1,8 +1,9 @@
 import { existsSync } from "node:fs";
 import process from "node:process";
 import { entryDiscoveryFiles } from "@teacss/config";
+import { BUNDLED_ASSET_DIRECTORY } from "@teacss/runtime/internal/bundled-assets";
 import type { FSWatcher } from "chokidar";
-import { basename, dirname, join, normalize, resolve } from "pathe";
+import { basename, dirname, join, normalize, relative, resolve } from "pathe";
 import { debounce } from "perfect-debounce";
 import { isDynamicPattern } from "tinyglobby";
 import type { ResolvedCliOptions } from "./types";
@@ -129,7 +130,7 @@ export function isOutputFile(cwd: string, outputFiles: Iterable<string>, file: s
   const absoluteFile = resolve(cwd, file);
   for (const outputFile of outputFiles) {
     const output = resolve(cwd, outputFile);
-    if (output === absoluteFile || outputTempPath(output) === absoluteFile) return true;
+    if (output === absoluteFile || outputTempPath(output) === absoluteFile || watchPathContains(join(dirname(output), BUNDLED_ASSET_DIRECTORY), absoluteFile)) return true;
   }
   return false;
 }
@@ -153,8 +154,13 @@ export async function getWatcher(options?: ResolvedCliOptions, onEvent?: (type: 
   if (!options) return { close: () => {} } as unknown as FSWatcher;
 
   const { watch } = await import("chokidar");
-  const ignored = ["**/{.git,node_modules}/**"];
-  const patterns = resolveExistingWatchRoots(watchFiles ?? resolveWatchPatterns({ ...options, cwd: options.cwd || process.cwd() }));
+  const cwd = options.cwd || process.cwd();
+  // Chokidar 4 reads a string as a literal path, and a project may itself live under node_modules.
+  const ignored = (path: string) =>
+    relative(cwd, path)
+      .split("/")
+      .some((segment) => segment === ".git" || segment === "node_modules");
+  const patterns = resolveExistingWatchRoots(watchFiles ?? resolveWatchPatterns({ ...options, cwd }));
   // cli may create multiple watchers
   const newWatcher = watch([], {
     ignoreInitial: false,

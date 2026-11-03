@@ -45,6 +45,10 @@ export async function startCli(cwd = process.cwd(), argv = process.argv, options
         throw new PrettyError(`Invalid --unmatched mode "${String(options.unmatched)}". Expected warn, error, or off.`);
       }
 
+      if (options.config !== undefined && typeof options.config !== "string") {
+        throw new PrettyError("--config needs a CSS entry file or project root. Pass one path, e.g. --config src/index.css.");
+      }
+
       if (patterns) options.patterns = patterns;
 
       if (options.check) await checkProject(options);

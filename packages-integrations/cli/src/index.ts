@@ -133,11 +133,16 @@ const multiOutputRE = /^(.*)-([\da-z]{6})\.css$/;
  * file in the source tree, re-emitted on every later build.
  *
  * The name carries its own proof: the suffix is a hash of the origin path, so
- * recompute it rather than asking whether the origin is still there.
+ * recompute it rather than asking whether the origin is still there. The path is
+ * relative to `cwd`, so the proof survives a moved project or another CI checkout.
  */
-function isMultiOutputPath(file: string): boolean {
+function multiOutputSuffix(cwd: string, file: string) {
+  return hash(relative(cwd, file));
+}
+
+function isMultiOutputPath(cwd: string, file: string): boolean {
   const match = multiOutputRE.exec(file);
-  return match !== null && hash(`${match[1]}.css`) === match[2];
+  return match !== null && multiOutputSuffix(cwd, `${match[1]}.css`) === match[2];
 }
 
 const OUTPUT_DIRECTIVES = new Set<string>(["teacss", "import", "presets", "source", "shortcut", "safelist", "custom", ...ROLE_DIRECTIVES]);
@@ -264,7 +269,7 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
     }
     const realOutFile = await realPath(resolve(options.cwd, outFile));
     const realSingleFile = await realPath(resolve(options.cwd, singleKey));
-    const isMultiOutput = entry.splitCss === "multi" ? isMultiOutputPath : () => false;
+    const isMultiOutput = (file: string) => entry.splitCss === "multi" && isMultiOutputPath(options.cwd, file);
     const sourceFiles = files.filter((file) => realFiles.get(file) !== realOutFile && realFiles.get(file) !== realSingleFile && !isMultiOutput(file));
     const cssFiles = sourceFiles.filter((file) => file.endsWith(".css"));
     const otherFiles = sourceFiles.filter((file) => !file.endsWith(".css"));
@@ -289,12 +294,16 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
       } else if (entry.splitCss === "single") {
         addToCache(file, code, singleKey);
       } else if (entry.splitCss === "multi") {
-        const fileHash = hash(file);
-        const currentOutFile = file.replace(/(\.css)?$/, `-${fileHash}.css`);
+        const currentOutFile = file.replace(/(\.css)?$/, `-${multiOutputSuffix(options.cwd, file)}.css`);
         addToCache(file, code, sourceFiles.length > 1 ? currentOutFile : outFile);
       }
       // false: discard CSS files
     });
+
+    // An output whose sources are gone regenerates empty rather than keeping stale CSS.
+    for (const key of [outFile, singleKey]) {
+      if (cache.has(key) && !newCache.has(key)) newCache.set(key, []);
+    }
   }
 
   for (const entries of reusableEntries.values()) {
@@ -326,6 +335,8 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
    */
   const fileCache = new Map<string, FileEntryItem[]>();
   const fileEntryCacheState = createFileEntryCacheState();
+  /** Multi-mode outputs this watch run wrote; a run never removes a file it did not write. */
+  const writtenMultiOutputs = new Set<string>();
   const configResult = await initializeConfig(_options);
   const options = await resolveOptions(_options, configResult.config, configResult.ctx);
   const logger = options.stdout ? createConsola({ stderr: process.stderr, stdout: process.stderr }) : consola;
@@ -383,7 +394,20 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       outputs.flatMap(([, entries]) => entries),
       fileEntryCacheState,
     );
-    return Promise.all(outputs.map(([outFile, entries]) => generateSingle(options, outFile, entries, prepared)));
+    const results = await Promise.all(outputs.map(([outFile, entries]) => generateSingle(options, outFile, entries, prepared)));
+    if (options.watch && !options.stdout) await reconcileMultiOutputs(options);
+    return results;
+  }
+
+  async function reconcileMultiOutputs(options: ResolvedCliOptions) {
+    for (const output of writtenMultiOutputs) {
+      if (fileCache.has(output)) continue;
+      writtenMultiOutputs.delete(output);
+      await fs.rm(resolve(options.cwd, output), { force: true });
+    }
+    for (const output of fileCache.keys()) {
+      if (isMultiOutputPath(options.cwd, resolve(options.cwd, output))) writtenMultiOutputs.add(output);
+    }
   }
 
   async function startWatcher(): Promise<CliWatchSession> {
@@ -558,6 +582,8 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
           }
         }
         await ctx.extract("", absolutePath);
+        // Multi-mode output names depend on which sources remain.
+        if (options.entries.some((entry) => entry.splitCss === "multi")) rescanBeforeBuild = true;
       } else if (type === "add") {
         logger.log(`${green(type)} ${dim(file)}`);
         await parseEntries(options, fileCache);
@@ -575,12 +601,12 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
         if (!disposed) void debouncedBuild();
         return;
       }
+      if (isOutputFile(options.cwd, fileCache.keys(), absolutePath)) return;
       if (type === "addDir" || type === "unlinkDir") {
         rescanBeforeBuild = true;
         void debouncedBuild();
         return;
       }
-      if (isOutputFile(options.cwd, fileCache.keys(), absolutePath)) return;
 
       if (configSources.has(absolutePath)) {
         await handleConfigSourceEvent(type, file);

@@ -76,6 +76,11 @@ function replaceManifestReference(source: string, previousFileName: string, next
   return changed ? JSON.stringify(manifest, undefined, 2) : source;
 }
 
+function replaceHtmlReference(source: string, htmlFileName: string, base: string, previousFileName: string, nextFileName: string): string {
+  const linksAsset = (href: string) => (base === "./" || base === "" ? posix.join(posix.dirname(htmlFileName), href) === previousFileName : href === `${base}${previousFileName}`);
+  return source.replace(/(<link\b[^>]*?\shref=)(["'])(.*?)\2/gi, (link, prefix: string, quote: string, href: string) => (linksAsset(href) ? `${prefix}${quote}${replaceAssetPath(href, previousFileName, nextFileName)}${quote}` : link));
+}
+
 function findArrayEnd(source: string, start: number): number {
   let depth = 0;
   let quote = "";
@@ -709,6 +714,9 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
       isDev = config.command === "serve";
       await ctx.updateRoot(config.root);
       recordConfigSources(config.root);
+      if (!ctx.getConfigFileList().length && !ctx.generator.config.presets.length && !ctx.generator.config.rulesSize) {
+        config.logger.warn(`[teacss] No CSS entry was found in ${config.root} and no presets are configured, so the generated stylesheet is empty. Add index.css or src/index.css with @presets and @teacss, or point "teacss.entry" in package.json at your entry.`);
+      }
       await resolveEntryId();
       ensureInvalidationBinding();
     },
@@ -875,17 +883,20 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
         const fontFiles = new Set<string>();
         const renderFonts = async (cssFileName: string) =>
           (
-            await rewriteBundledAssets(source.replace(BUILD_PLACEHOLDER_RE, () => css ?? "").replaceAll(MINIFIED_PLACEHOLDER, () => css ?? ""), (asset) => {
-              let reference = fontReferences.get(asset.digest);
-              if (!reference) {
-                reference = this.emitFile({ type: "asset", name: bundledAssetName(asset), source: asset.bytes });
-                fontReferences.set(asset.digest, reference);
-              }
-              const fileName = this.getFileName(reference);
-              fontFiles.add(fileName);
-              const base = resolvedViteConfig?.base ?? "/";
-              return base === "./" || base === "" ? `./${posix.relative(posix.dirname(cssFileName), fileName)}` : `${base}${fileName}`;
-            })
+            await rewriteBundledAssets(
+              source.replace(BUILD_PLACEHOLDER_RE, () => css ?? "").replaceAll(MINIFIED_PLACEHOLDER, () => css ?? ""),
+              (asset) => {
+                let reference = fontReferences.get(asset.digest);
+                if (!reference) {
+                  reference = this.emitFile({ type: "asset", name: bundledAssetName(asset), source: asset.bytes });
+                  fontReferences.set(asset.digest, reference);
+                }
+                const fileName = this.getFileName(reference);
+                fontFiles.add(fileName);
+                const base = resolvedViteConfig?.base ?? "/";
+                return base === "./" || base === "" ? `./${posix.relative(posix.dirname(cssFileName), fileName)}` : `${base}${fileName}`;
+              },
+            )
           ).toString();
         let finalSource = await renderFonts(file.fileName);
 
@@ -949,6 +960,9 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
           } else if (output !== file && typeof output.source === "string") {
             if (manifestFileNames.has(output.fileName)) {
               output.source = replaceManifestReference(output.source, file.fileName, nextFileName);
+            } else if (output.fileName.endsWith(".html")) {
+              // Vite writes HTML before it emits the `build.cssCodeSplit: false` stylesheet.
+              output.source = replaceHtmlReference(output.source, output.fileName, resolvedViteConfig.base, file.fileName, nextFileName);
             }
           }
         }

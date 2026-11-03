@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import MagicString from "magic-string";
 
@@ -120,13 +120,21 @@ export function bundledAssetName(asset: BundledAsset): string {
   return `teacss-${asset.digest}.woff2`;
 }
 
+/** Where `writeBundledAssets` puts fonts, beside the output stylesheet. */
+export const BUNDLED_ASSET_DIRECTORY = "teacss-fonts";
+
 export async function writeBundledAssets(css: string, outputFile: string): Promise<string> {
   const output = await rewriteBundledAssets(css, async (asset) => {
     const name = bundledAssetName(asset);
-    const directory = join(dirname(outputFile), "teacss-fonts");
-    await mkdir(directory, { recursive: true });
-    await writeFile(join(directory, name), asset.bytes);
-    return `./teacss-fonts/${name}`;
+    const directory = join(dirname(outputFile), BUNDLED_ASSET_DIRECTORY);
+    const file = join(directory, name);
+    // The name is a content hash, and an unchanged file must not wake a watcher. Size catches an interrupted write.
+    const existing = await stat(file).catch(() => undefined);
+    if (existing?.size !== asset.bytes.length) {
+      await mkdir(directory, { recursive: true });
+      await writeFile(file, asset.bytes);
+    }
+    return `./${BUNDLED_ASSET_DIRECTORY}/${name}`;
   });
   return output.toString();
 }

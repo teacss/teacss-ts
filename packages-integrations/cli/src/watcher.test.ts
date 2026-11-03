@@ -1,11 +1,11 @@
 import { expect, it, setDefaultTimeout, spyOn } from "bun:test";
 import { existsSync, promises as fs, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, relative, sep } from "node:path";
 import { consola } from "consola";
 import { build } from "./index";
 import type { ResolvedCliOptions } from "./types";
-import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputAncestor, isOutputFile, isWatchPathRelevant, outputTempPath, planWatchRootReconciliation, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, resolveWatchPatterns } from "./watcher";
+import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputAncestor, isOutputFile, isWatchPathRelevant, outputTempPath, planWatchRootReconciliation, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, resolveWatchPatterns, waitForWatcherReady } from "./watcher";
 
 // Bounds a hang, not a latency target: these tests wait on native filesystem
 // watch events, which the 12-way parallel suite delays well past the ~6s this
@@ -276,6 +276,32 @@ const removeUntilObserved = (path: string, contents: string, check: () => boolea
     check,
     message,
   );
+
+it("ignores .git and node_modules below the project, wherever the project lives", async () => {
+  const workspace = mkdtempSync(join(tmpdir(), "teacss-cli-watch-ignored-"));
+  const root = join(workspace, "node_modules", "project");
+  for (const directory of [".git", "node_modules/dep", "src/.gitlab"]) mkdirSync(join(root, directory), { recursive: true });
+  const seen: string[] = [];
+  const watcher = await getWatcher({ cwd: root, entries: [] } as unknown as ResolvedCliOptions, (_type, file) => void seen.push(relative(root, file)), [root]);
+
+  try {
+    await waitForWatcherReady(watcher);
+    writeFileSync(join(root, ".git", "HEAD"), "ref\n");
+    writeFileSync(join(root, "node_modules", "dep", "index.js"), "1\n");
+    await writeUntilObserved(join(root, "src", ".gitlab", "ci.html"), `${Date.now()}\n`, () => seen.includes(join("src", ".gitlab", "ci.html")), "the tracked file to be reported");
+    expect(seen.filter((file) => file.split(sep).some((segment) => segment === ".git" || segment === "node_modules"))).toEqual([]);
+  } finally {
+    await watcher.close();
+    rmSync(workspace, { recursive: true, force: true });
+  }
+});
+
+it("treats the font directory beside an output as output", () => {
+  expect(isOutputFile("/repo", ["src/tea.css"], "/repo/src/teacss-fonts")).toEqual(true);
+  expect(isOutputFile("/repo", ["src/tea.css"], "/repo/src/teacss-fonts/teacss-abc.woff2")).toEqual(true);
+  expect(isOutputFile("/repo", ["src/tea.css"], "/repo/src/teacss-fonts-notes.html")).toEqual(false);
+  expect(isOutputFile("/repo", ["src/tea.css"], "/repo/teacss-fonts/teacss-abc.woff2")).toEqual(false);
+});
 
 it("returns independently disposable watch sessions", async () => {
   const firstRoot = mkdtempSync(join(tmpdir(), "teacss-cli-watch-session-first-"));

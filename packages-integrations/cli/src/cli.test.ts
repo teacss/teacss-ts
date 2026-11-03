@@ -1,6 +1,6 @@
 import { afterEach, expect, it } from "bun:test";
-import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { spawn, spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -282,6 +282,18 @@ it("emits preflight variables when the only utility comes from @apply", () => {
   expect(css).not.toContain("@apply");
 });
 
+it("rejects --config without a path", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-bare-config-"));
+  dirs.push(dir);
+  writeFileSync(join(dir, "index.html"), '<div class="p:4"></div>\n');
+
+  const res = spawnSync("node", [bin, "index.html", "-c", "--preset", "standard"], { cwd: dir, encoding: "utf8" });
+
+  expect(res.status).toBe(1);
+  expect(res.stderr).toContain("--config needs a CSS entry file or project root");
+  expect(res.stderr).not.toContain("Reflect.ownKeys");
+});
+
 it("does not rescan its own multi-mode output on a repeated build", () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-cli-multi-"));
   dirs.push(dir);
@@ -323,6 +335,99 @@ it("does not rescan a multi-mode output whose source file was deleted", () => {
   for (const file of readdirSync(dir).filter((file) => file.endsWith(".css"))) {
     expect(readFileSync(join(dir, file), "utf8").split("/* Source:").length - 1).toBeLessThan(2);
   }
+});
+
+// Node, not the in-process watcher: Bun's file watching does not deliver the events of this loop.
+it("settles in watch mode when font output lands in a watched root", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-watch-fonts-"));
+  dirs.push(dir);
+  const fonts = join(dir, "src", "teacss-fonts");
+  mkdirSync(join(dir, "src"));
+  writeFileSync(join(dir, "src", "index.html"), '<p class="font-family:sans">Hello</p>\n');
+  const fontTimes = () => readdirSync(fonts).map((file) => statSync(join(fonts, file)).mtimeMs);
+  const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+  const child = spawn("node", [bin, "src/*.html", "--preset", "standard", "-w", "-o", "src/tea.css"], { cwd: dir, stdio: "ignore" });
+  try {
+    for (let attempt = 0; attempt < 300 && !(existsSync(fonts) && readdirSync(fonts).length > 0); attempt++) await pause(50);
+    expect(fontTimes().length).toBeGreaterThan(0);
+    await pause(1_000);
+    const settled = fontTimes();
+    await pause(1_000);
+    expect(fontTimes()).toEqual(settled);
+  } finally {
+    child.kill();
+  }
+}, 30_000);
+
+async function waitUntil(check: () => boolean, message: string) {
+  for (let attempt = 0; attempt < 400; attempt++) {
+    if (check()) return;
+    await new Promise((done) => setTimeout(done, 50));
+  }
+  throw new Error(`timed out waiting for ${message}`);
+}
+
+it("clears the output in watch mode when a removed directory held the last sources", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-watch-empty-"));
+  dirs.push(dir);
+  const output = join(dir, "tea.css");
+  const read = () => (existsSync(output) ? readFileSync(output, "utf8") : "");
+  mkdirSync(join(dir, "src", "x"), { recursive: true });
+  writeFileSync(join(dir, "src", "x", "index.html"), '<div class="p:4"></div>\n');
+
+  const child = spawn("node", [bin, "src/**/*.html", "--preset", "standard", "--no-preflights", "-w", "-o", "tea.css"], { cwd: dir, stdio: "ignore" });
+  try {
+    await waitUntil(() => read().includes("padding:"), "the first build");
+    rmSync(join(dir, "src", "x"), { recursive: true });
+    await waitUntil(() => !read().includes("padding:"), "the stale utility to go");
+    expect(existsSync(output)).toEqual(true);
+  } finally {
+    child.kill();
+  }
+}, 30_000);
+
+it("removes a multi-mode output this watch run wrote when its source is deleted", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-watch-multi-"));
+  dirs.push(dir);
+  for (const name of ["earlier", "one", "two", "three"]) writeFileSync(join(dir, `${name}.css`), `.${name} { color: red; }\n`);
+  const args = [bin, "*.css", "--split-css", "multi", "--preset", "standard", "--no-preflights", "-o", "bundle.css"];
+  const outputs = (name: string) => readdirSync(dir).filter((file) => new RegExp(`^${name}-[\\da-z]{6}\\.css$`).test(file));
+
+  expect(spawnSync("node", args, { cwd: dir, encoding: "utf8" }).status).toEqual(0);
+  expect(outputs("earlier")).toHaveLength(1);
+  rmSync(join(dir, "earlier.css"));
+
+  const child = spawn("node", [...args, "-w"], { cwd: dir, stdio: "ignore" });
+  try {
+    await new Promise((done) => setTimeout(done, 1_500));
+    rmSync(join(dir, "one.css"));
+    await waitUntil(() => outputs("one").length === 0, "the output of the deleted source to go");
+    expect(outputs("two")).toHaveLength(1);
+    expect(outputs("three")).toHaveLength(1);
+    expect(outputs("earlier")).toHaveLength(1);
+  } finally {
+    child.kill();
+  }
+}, 30_000);
+
+it("keeps multi-mode output names when the project moves", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-multi-moved-"));
+  dirs.push(dir);
+  const before = join(dir, "before");
+  const after = join(dir, "after");
+  mkdirSync(before);
+  writeFileSync(join(before, "one.css"), ".one { color: red; }\n");
+  writeFileSync(join(before, "two.css"), ".two { color: blue; }\n");
+  const args = [bin, "*.css", "--out-file", "bundle.css", "--split-css", "multi", "--preset", "standard", "--no-preflights"];
+
+  expect(spawnSync("node", args, { cwd: before, encoding: "utf8" }).status).toEqual(0);
+  const outputs = readdirSync(before).sort();
+  renameSync(before, after);
+  expect(spawnSync("node", args, { cwd: after, encoding: "utf8" }).status).toEqual(0);
+
+  expect(outputs).toHaveLength(4);
+  expect(readdirSync(after).sort()).toEqual(outputs);
 });
 
 it("keeps repeated single-mode output byte-stable", () => {
