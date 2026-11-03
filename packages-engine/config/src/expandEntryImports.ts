@@ -1,7 +1,7 @@
 import * as fs from "node:fs";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { type EntryColorAlias, parseCustomAlias } from "./customAlias";
-import { assertEntryDirectives, parseEntryList } from "./entry-lists";
+import { assertEntryDirectives, parseEntryList, STRING_OR_COMMENT_RE } from "./entry-lists";
 import { addPresetSourcesToError } from "./resolvePresets";
 import { scanTopLevelAtRules } from "./scanCustom";
 
@@ -115,8 +115,9 @@ function rebaseDirectivePaths(css: string, childDir: string, parentDir: string):
     const rebased = rebaseRelative(reference, childDir, parentDir, rule.name === "source");
     if (rebased === reference) continue;
     const statement = css.slice(rule.start, rule.end);
-    const replacement = statement.replace(rule.prelude, `${quote}${exclude ? "!" : ""}${rebased}${quote}`);
-    edits.push({ start: rule.start, end: rule.end, replacement });
+    const string = [...statement.matchAll(STRING_OR_COMMENT_RE)].find((match) => !match[0].startsWith("/*"))!;
+    const start = rule.start + string.index;
+    edits.push({ start, end: start + string[0].length, replacement: `${quote}${exclude ? "!" : ""}${rebased}${quote}` });
   }
   return applyEdits(css, edits);
 }

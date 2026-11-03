@@ -240,6 +240,14 @@ describe("resolveEntryConfig — unsaved source snapshots", () => {
     expect(config.safelist).toBeUndefined();
   });
 
+  test("rebasing @source rewrites the string itself, literally", async () => {
+    const dir = fixtureDir("teacss-import-rebase-");
+    mkdirSync(join(dir, "a$&b"));
+    writeFileSync(join(dir, "a$&b", "sources.css"), '@source /* "./c/**" */ "./c/**" /* "./c/**" */;\n');
+    const { config } = await resolveEntryConfig(`@import "./a$&b/sources.css";\n@teacss;`, dir);
+    expect(config.content?.filesystem).toEqual(["./a$&b/c/**"]);
+  });
+
   test("an imported file with an unterminated final at-rule leaves the next directive to the parent", async () => {
     const dir = fixtureDir("teacss-import-eof-");
     writeFileSync(join(dir, "layers.css"), ".a { color: red }\n@layer base");

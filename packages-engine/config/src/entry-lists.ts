@@ -6,7 +6,8 @@ export type ColorRole = (typeof ROLE_DIRECTIVES)[number] | "focused";
 export type RolePalettes = Partial<Record<ColorRole, readonly string[]>>;
 
 const THEME_CALL_RE = /(?<![\w-])theme\(/;
-const STRING_OR_COMMENT_RE = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\*[\s\S]*?\*\//g;
+/** @internal */
+export const STRING_OR_COMMENT_RE = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\*[\s\S]*?\*\//g;
 
 export interface EntryDiagnostic {
   file?: string;
