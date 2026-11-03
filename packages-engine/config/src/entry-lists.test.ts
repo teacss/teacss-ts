@@ -62,12 +62,16 @@ test("entry overrides built-in palette values without registering custom candida
 });
 
 test("a final statement without its semicolon is reported like @presets", async () => {
-  for (const css of ['@source "x"', '@shortcut a "p:4"', '@safelist "p:4"', '@import "x.css"', '@teacss;\n@source "x" /* c */']) {
-    const name = /@(?:source|shortcut|safelist|import)/.exec(css)![0];
+  for (const css of ['@source "x"', '@shortcut a "p:4"', '@safelist "p:4"', '@teacss;\n@source "x" /* c */']) {
+    const name = /@(?:source|shortcut|safelist)/.exec(css)![0];
     expect(diagnoseEntry(css).map(({ message }) => message)).toEqual([`${name}: expected a statement ending with a semicolon`]);
   }
   expect(diagnoseEntry('@source "x";\n@import "y.css";\n.a { @source "x" }')).toEqual([]);
   await expect(resolveEntryConfig('@source "x"', import.meta.dir)).rejects.toThrow("ending with a semicolon");
+});
+
+test("a final @import without its semicolon is valid CSS", () => {
+  expect(diagnoseEntry("@import url(https://x.test/a.css)")).toEqual([]);
 });
 
 test("an imported file ending without its semicolon is reported at that file", async () => {

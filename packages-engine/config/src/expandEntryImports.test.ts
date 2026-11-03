@@ -262,4 +262,11 @@ describe("resolveEntryConfig — unsaved source snapshots", () => {
     const { config } = await resolveEntryConfig(`@import "./layers.css";\n@shortcut card "p:4";\n@teacss;`, dir);
     expect(config.shortcuts).toEqual({ card: "p:4" });
   });
+
+  test("an imported file ending in a native @import without a semicolon leaves the parent's @teacss whole", async () => {
+    const dir = fixtureDir("teacss-import-native-eof-");
+    writeFileSync(join(dir, "remote.css"), "@import url(https://x.test/a.css)");
+    const { hasTeacss } = await resolveEntryConfig(`@import "./remote.css";\n@teacss;`, dir);
+    expect(hasTeacss).toBe(true);
+  });
 });
