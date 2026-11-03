@@ -13,6 +13,20 @@ test("a color value offers every palette", async () => {
   expect(palettes.filter((name) => !suggestions.includes(`bg-color:${name}`))).toEqual([]);
 });
 
+test("a color value offers every palette of a theme with six times as many", async () => {
+  const shades = ["000", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
+  const palette = Object.fromEntries(shades.map((shade) => [shade, "oklch(0.5 0.1 200)"]));
+  const colors = Object.fromEntries(Array.from({ length: 200 }, (_, index) => [`synthetic${index}`, palette]));
+  const large = await createGenerator({ presets: [presetStandard()], theme: { colors } });
+  const largeColors = large.config.theme.colors as Record<string, unknown>;
+  const largePalettes = Object.keys(largeColors).filter((name) => Object.hasOwn(largeColors[name] as object, "500"));
+  expect(largePalettes.length).toBe(239);
+  const autocomplete = createAutocomplete(large);
+  const suggestions = await autocomplete.suggest("bg-color:");
+  expect(largePalettes.filter((name) => !suggestions.includes(`bg-color:${name}`))).toEqual([]);
+  expect(await autocomplete.suggest("bg-color:synthetic199-")).toEqual(shades.map((shade) => `bg-color:synthetic199-${shade}`));
+});
+
 test("enumeration reaches every palette", async () => {
   const enumerated = await createAutocomplete(generator).enumerate();
   expect(palettes.filter((name) => !enumerated.has(`bg-color:${name}`))).toEqual([]);

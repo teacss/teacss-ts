@@ -29,7 +29,7 @@ function mediaMax(value: string): string {
 }
 
 /** Named breakpoints come from the resolved `theme.breakpoint`, else the shipped default. */
-const breakpointsOf = (ctx?: ConditionResolveContext): BreakpointMap => getOwn(ctx?.theme as Record<string, BreakpointMap> | undefined, "breakpoint") ?? DEFAULT_BREAKPOINTS;
+export const breakpointsOf = (theme?: object): BreakpointMap => getOwn(theme as Record<string, BreakpointMap> | undefined, "breakpoint") ?? DEFAULT_BREAKPOINTS;
 
 export const breakpointConditionResolver: ConditionResolver = (cond: ParsedCondition, ctx: ConditionResolveContext): ResolvedCondition | undefined => {
   if (cond.kind !== "named") return undefined;
@@ -45,7 +45,7 @@ export const breakpointConditionResolver: ConditionResolver = (cond: ParsedCondi
     return width != null && isCssLengthValue(width.trim()) ? { parent: kind === "min" ? mediaMin(width) : mediaMax(width) } : undefined;
   }
 
-  const breakpoints = breakpointsOf(ctx);
+  const breakpoints = breakpointsOf(ctx?.theme);
 
   // max-<name>
   if (value.startsWith("max-")) {
