@@ -90,6 +90,15 @@ function parseSource(css: string, lineComments: boolean): { source: string; bloc
   return { source: copied ? output + css.slice(copied) : css, blockDepth, unclosedUrl };
 }
 
+/** Whether a directive opens a line inside a statement, which only indentation can have put under its head. */
+function hasIndentedDirective(source: string, start: number, end: number, directives: readonly string[]): boolean {
+  return parseItems(source, start, end, true).some((item) => {
+    const block = item.kind === "rule" || item.kind === "at-rule" ? item.block : undefined;
+    const continuation = source.slice(item.start, block?.[0] ?? item.end).split("\n").slice(1);
+    return continuation.some((line) => directives.some((directive) => line.trimStart().startsWith(directive))) || (block !== undefined && hasIndentedDirective(source, block[0], block[1], directives));
+  });
+}
+
 export async function transformDirectives(code: MagicStringLike, generator: TeacssGenerator, options: TransformerDirectivesOptions, filename?: string) {
   const preprocessor = preprocessorExtension(filename);
   const { source, blockDepth, unclosedUrl } = parseSource(code.original, preprocessor !== undefined);
@@ -106,6 +115,7 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
   if (preprocessor === "sass") throw new Error(`TeaCSS directives need braces; indented Sass is not supported, write it as SCSS${filename ? ` in ${filename}` : ""}`);
   if (blockDepth > MAX_CSS_NESTING) throw new Error(`[@teacss] CSS blocks nest deeper than ${MAX_CSS_NESTING} levels${filename ? ` in ${filename}` : ""}`);
   if (unclosedUrl) throw new Error(`[@teacss] url() is not closed${filename ? ` in ${filename}` : ""}`);
+  if ((preprocessor === "styl" || preprocessor === "stylus") && hasIndentedDirective(source, 0, source.length, ["@apply", "@screen", ...applyVariable])) throw new Error(`TeaCSS directives need braces; indented Stylus is not supported, write it with braces${filename ? ` in ${filename}` : ""}`);
 
   const applyUtilities = new Map<number, StringifiedUtil[]>();
   const hoisted: string[] = [];
