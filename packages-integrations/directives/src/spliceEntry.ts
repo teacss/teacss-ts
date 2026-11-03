@@ -1,6 +1,31 @@
 import { ROLE_DIRECTIVES, scanTopLevelAtRules } from "@teacss/config";
+import { opensUrl, stringEnd, urlEnd } from "./css-items";
 
 const COMMENT_RE = /\/\*[\s\S]*?\*\//g;
+
+/** Whether the at-rule `text` closes every comment, string, `url()` and parenthesis it opens, so a `;` can end it. */
+function closesAll(text: string): boolean {
+  let depth = 0;
+  for (let index = 0; index < text.length; index++) {
+    const character = text[index];
+    if (character === "\\") index++;
+    else if (text.startsWith("/*", index)) {
+      const close = text.indexOf("*/", index + 2);
+      if (close < 0) return false;
+      index = close + 1;
+    } else if (character === '"' || character === "'") {
+      const end = stringEnd(text, index, text.length);
+      if (end - 1 === index || text[end - 1] !== character) return false;
+      index = end - 1;
+    } else if (opensUrl(text, index)) {
+      const end = urlEnd(text, index, text.length, false);
+      if (end < 0) return false;
+      index = end - 1;
+    } else if (character === "(") depth++;
+    else if (character === ")" && --depth < 0) return false;
+  }
+  return depth === 0;
+}
 
 interface Edit {
   start: number;
@@ -13,7 +38,8 @@ interface Edit {
  *
  * - `@teacss;` → replaced by `layers`
  * - `@presets` / `@source` / `@shortcut` / `@safelist` / `@custom {}` → stripped (consumed)
- * - native `@charset` / `@import`, and the `@layer` statements leading the file → hoisted in CSS-required order
+ * - native `@charset` / `@import`, and the `@layer` statements leading the file → hoisted in CSS-required order;
+ *   a final `@import` without its `;` gains one
  * - everything else (plain rules, comments, `@media`, …) → kept in place
  *
  * Pure, css-tree-free: exact top-level at-rule ranges are scanned structurally
@@ -35,6 +61,9 @@ export function spliceEntry(entryCss: string, layers: string): string {
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
     } else if ((name === "import" || (name === "layer" && leading)) && rule.terminator === ";") {
       imports.push(entryCss.slice(rule.start, rule.end));
+      edits.push({ start: rule.start, end: rule.end, replacement: "" });
+    } else if (name === "import" && rule.terminator === "eof" && closesAll(entryCss.slice(rule.start, rule.end))) {
+      imports.push(`${entryCss.slice(rule.start, rule.end).trimEnd()};`);
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
     } else if (((ROLE_DIRECTIVES as readonly string[]).includes(rule.name) || rule.name === "presets" || rule.name === "source" || rule.name === "shortcut" || rule.name === "safelist") && rule.terminator === ";") {
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
