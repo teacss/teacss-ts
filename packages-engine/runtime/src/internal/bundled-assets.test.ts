@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import * as cssTree from "css-tree";
 import { parse, walk } from "css-tree";
-import { collectBundledAssets, rewriteBundledAssets, writeBundledAssets } from "./bundled-assets";
+import { collectBundledAssets, isBundledAssetFile, rewriteBundledAssets, writeBundledAssets } from "./bundled-assets";
 
 const bytes = Buffer.from("wOF2test font fixture");
 const digest = createHash("sha256").update(bytes).digest("hex");
@@ -36,6 +36,20 @@ test("keeps a written font untouched and replaces a truncated one", async () => 
     writeFileSync(font, bytes.subarray(0, 4));
     await writeBundledAssets(`a{src:url('${url}')}`, join(dir, "tea.css"));
     expect(readFileSync(font)).toEqual(bytes);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("recognizes the font files it writes and nothing that only resembles them", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-bundled-assets-"));
+  try {
+    const css = await writeBundledAssets(`a{src:url('${url}')}`, join(dir, "tea.css"));
+    const written = join(dir, /url\("\.\/(.+)"\)/.exec(css)![1]);
+    expect(readFileSync(written)).toEqual(bytes);
+    expect(isBundledAssetFile(written)).toBe(true);
+    const name = `teacss-${digest}.woff2`;
+    expect([join(dir, name), join(dir, "teacss-fonts-old", name), join(dir, "teacss-fonts", `${name}.tmp`), join(dir, "teacss-fonts", `teacss-${digest.slice(1)}.woff2`)].filter(isBundledAssetFile)).toEqual([]);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
