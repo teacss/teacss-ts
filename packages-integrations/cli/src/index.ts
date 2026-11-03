@@ -393,6 +393,19 @@ function expandDirectoryPatterns(patterns: readonly string[], cwd: string) {
   return patterns.map((pattern) => (directories.has(pattern) ? `${pattern.replace(/\/+$/, "")}/**` : pattern));
 }
 
+/** A directory's files before its subdirectories', then by name: the walk's order without its native sibling order or varying subtree order. */
+function compareSourcePaths(a: string, b: string) {
+  const left = normalize(a).split("/");
+  const right = normalize(b).split("/");
+  for (let index = 0; index < Math.min(left.length, right.length); index++) {
+    if (left[index] === right[index]) continue;
+    const leftIsFile = index === left.length - 1;
+    if (leftIsFile !== (index === right.length - 1)) return leftIsFile ? -1 : 1;
+    return left[index]! < right[index]! ? -1 : 1;
+  }
+  return left.length - right.length;
+}
+
 async function parseEntries(options: ResolvedCliOptions, cache: Map<string, FileEntryItem[]>) {
   const newCache = new Map<string, FileEntryItem[]>();
   const reusableEntries = new Map<string, FileEntryItem[]>();
@@ -412,7 +425,7 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
   for (const entry of options.entries) {
     const { outFile, rewrite } = entry;
     const unreadable = new Set<string>();
-    const files = await scanSourceFiles(expandDirectoryPatterns(entry.patterns, options.cwd), { cwd: options.cwd, expandDirectories: false, onUnreadableDirectory: (directory) => unreadable.add(directory), skipBelowBase: isIgnoredDirectory });
+    const files = (await scanSourceFiles(expandDirectoryPatterns(entry.patterns, options.cwd), { cwd: options.cwd, expandDirectories: false, onUnreadableDirectory: (directory) => unreadable.add(directory), skipBelowBase: isIgnoredDirectory })).sort(compareSourcePaths);
     for (const directory of [...unreadable].sort()) consola.warn(`Could not list ${directory}; its files were not scanned.`);
     const singleKey = outFile.replace(/(\.css)?$/, "-merged.css");
     const realFiles = new Map(await Promise.all(files.map(async (file) => [file, await realPath(file)] as const)));
