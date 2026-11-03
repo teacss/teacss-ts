@@ -280,6 +280,62 @@ function rebaseCssUrls(css: string, fromDir: string, toDir: string) {
   });
 }
 
+const CSS_COMMENT_RE = new RegExp(CSS_COMMENT, "g");
+const LINE_END_RE = /[ \t]*\r?\n/y;
+
+interface LeadingRule {
+  start: number;
+  end: number;
+  text: string;
+  kind: "charset" | "layer" | "import";
+}
+
+/** The rules of one merged CSS source that must lead a stylesheet, found as `spliceEntry` finds them in an entry. */
+function leadingRules(css: string) {
+  const rules: LeadingRule[] = [];
+  let leading = true;
+  let cursor = 0;
+  for (const rule of scanTopLevelAtRules(css)) {
+    leading &&= !css.slice(cursor, rule.start).replace(CSS_COMMENT_RE, "").trim();
+    cursor = rule.end;
+    const name = rule.name.toLowerCase();
+    const text = css.slice(rule.start, rule.end);
+    const ended = `${text.trimEnd()};`;
+    if (name === "charset" && rule.terminator === ";") rules.push({ start: rule.start, end: rule.end, text, kind: "charset" });
+    else if (name === "import" && rule.terminator === ";") rules.push({ start: rule.start, end: rule.end, text, kind: "import" });
+    else if (name === "import" && rule.terminator === "eof" && scanTopLevelAtRules(ended)[0]?.terminator === ";") rules.push({ start: rule.start, end: rule.end, text: ended, kind: "import" });
+    else if (name === "layer" && leading && rule.terminator === ";") rules.push({ start: rule.start, end: rule.end, text, kind: "layer" });
+    else leading = false;
+  }
+  return rules;
+}
+
+/**
+ * A browser ignores an `@import` after any other rule, so merged sources lead the output with their `@import`
+ * rules in source order, after the first `@charset`. The `@layer` statements leading each source up to the last
+ * one with an import go with them, so the layers they declare keep their order.
+ */
+function hoistLeadingRules(sources: readonly string[]) {
+  const scanned = sources.map((css) => ({ css, rules: leadingRules(css) }));
+  const lastImport = scanned.map(({ rules }) => rules.some((rule) => rule.kind === "import")).lastIndexOf(true);
+  const charset = scanned.flatMap(({ rules }) => rules).find((rule) => rule.kind === "charset");
+  const prelude = charset ? [charset.text] : [];
+  const bodies: string[] = [];
+  scanned.forEach(({ css, rules }, index) => {
+    let body = "";
+    let cursor = 0;
+    for (const rule of rules) {
+      if (rule.kind === "layer" && index > lastImport) continue;
+      if (rule.kind !== "charset") prelude.push(rule.text);
+      body += css.slice(cursor, rule.start);
+      LINE_END_RE.lastIndex = rule.end;
+      cursor = LINE_END_RE.test(css) ? LINE_END_RE.lastIndex : rule.end;
+    }
+    bodies.push(body + css.slice(cursor));
+  });
+  return { prelude, bodies };
+}
+
 function expandDirectoryPatterns(patterns: readonly string[], cwd: string) {
   const directories = new Set(directorySources(patterns, cwd).map(({ pattern }) => pattern));
   return patterns.map((pattern) => (directories.has(pattern) ? `${pattern.replace(/\/+$/, "")}/**` : pattern));
@@ -698,7 +754,7 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
   const { ctx } = options;
   const tokens = new Set<string>();
   const rewriter = [];
-  const css = [];
+  const cssSources: { id: string; css: string }[] = [];
   const annotateCssSources = !process.env.CI && process.env.NODE_ENV !== "test" && !options.minify;
   const outFileResolved = resolve(options.cwd, outFile);
 
@@ -706,8 +762,7 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
     const prepared = preparedFiles.get(file)!;
     const { input } = prepared;
     if (input && file.id.endsWith(".css")) {
-      const sourceCss = options.stdout ? input : rebaseCssUrls(input, dirname(file.id), dirname(outFileResolved));
-      css.push(annotateCssSources ? `/* Source: ${relative(options.cwd, file.id)} */\n${sourceCss}`.trim() : sourceCss);
+      cssSources.push({ id: file.id, css: options.stdout ? input : rebaseCssUrls(input, dirname(file.id), dirname(outFileResolved)) });
     } else {
       prepared.tokens.forEach((token) => tokens.add(token));
     }
@@ -747,10 +802,14 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
     minify: options.minify,
   });
 
+  const { prelude, bodies } = hoistLeadingRules(cssSources.map(({ css }) => css));
+  const css = bodies.map((body, index) => (annotateCssSources ? `/* Source: ${relative(options.cwd, cssSources[index]!.id)} */\n${body}`.trim() : body));
   if (result.css) css.push(result.css);
   const matchedLen = result.matched.size;
 
-  const finalCss = css.join("\n");
+  const merged = css.join("\n");
+  const bom = merged.startsWith("\uFEFF") ? "\uFEFF" : "";
+  const finalCss = bom + [...prelude, merged.slice(bom.length)].join("\n");
 
   if (options.stdout) {
     process.stdout.write(finalCss);

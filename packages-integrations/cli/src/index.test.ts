@@ -374,10 +374,10 @@ it("rebases the relative URLs of a merged CSS source onto the output's directory
   try {
     await build({ ...options, outFile: "out/tea.css" });
     expect(readFileSync(join(root, "out/tea.css"), "utf8")).toStartWith(`${rebased}\n`);
+    await build({ ...options, stdout: true });
+    expect(write.mock.calls.map(([chunk]) => String(chunk)).join("")).toEqual(source);
     await build({ ...options, outFile: "src/sub/tea.css" });
     expect(readFileSync(join(root, "src/sub/tea.css"), "utf8")).toStartWith(`${source}\n`);
-    await build({ ...options, stdout: true });
-    expect(write.mock.calls.map(([chunk]) => String(chunk)).join("")).toStartWith(`${source}\n`);
   } finally {
     write.mockRestore();
     rmSync(root, { recursive: true, force: true });
@@ -391,6 +391,33 @@ it("escapes the directory names a rebased URL gains", async () => {
   try {
     await build({ cwd: root, patterns: ["src/**/*.css"], outFile: "tea.css", preset: "standard", preflights: false });
     expect(readFileSync(join(root, "tea.css"), "utf8")).toEqual(".a { background: url(./src/my%20dir%231%20%28old%29/i.png), url('./src/j.png'); }");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("leads a merged output with its sources' @import rules, after one @charset and the @layer statements ordering them", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-hoist-"));
+  mkdirSync(join(root, "sub/deeper"), { recursive: true });
+  writeFileSync(join(root, "a.css"), '@charset "UTF-8";\n@layer reset, base;\n.a{color:red}\n');
+  writeFileSync(join(root, "sub/b.css"), '.b{color:blue}\n@import "./x.css" layer(base);\n@IMPORT url(y.css) print');
+  writeFileSync(join(root, "sub/deeper/c.css"), '@layer late;\n@charset "ascii";\n.c{color:green}\n');
+  try {
+    await build({ cwd: root, patterns: ["**/*.css"], outFile: "out/tea.css", preset: "standard", preflights: false });
+    expect(readFileSync(join(root, "out/tea.css"), "utf8")).toStartWith(['@charset "UTF-8";', "@layer reset, base;", '@import "../sub/x.css" layer(base);', "@IMPORT url(../sub/y.css) print;", ".a{color:red}\n", ".b{color:blue}\n", "@layer late;\n.c{color:green}\n"].join("\n"));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("keeps a byte order mark leading a merged output and an unfinished final @import where it stands", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-hoist-bom-"));
+  mkdirSync(join(root, "sub"));
+  writeFileSync(join(root, "a.css"), '\uFEFF.a{color:red}\n@import "x.css";\n');
+  writeFileSync(join(root, "sub/b.css"), '.b{color:blue}\n@import "y.css');
+  try {
+    await build({ cwd: root, patterns: ["**/*.css"], outFile: "tea.css", preset: "standard", preflights: false });
+    expect(readFileSync(join(root, "tea.css"), "utf8")).toStartWith('\uFEFF@import "x.css";\n.a{color:red}\n\n.b{color:blue}\n@import "y.css');
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
