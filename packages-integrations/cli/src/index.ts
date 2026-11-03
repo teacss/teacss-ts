@@ -408,6 +408,7 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
 
     await readFilesInOrder(otherFiles, (file, code) => addToCache(file, code, outFile));
     await readFilesInOrder(cssFiles, (file, code) => {
+      if (isSealedOutput(code)) return;
       if (entry.splitCss === true) {
         addToCache(file, code, outFile);
       } else if (entry.splitCss === "single") {

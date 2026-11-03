@@ -361,6 +361,29 @@ it("walks no node_modules or .git below a pattern's base, scans a path a pattern
   }
 });
 
+it("never reads an output a build sealed back as a source, with --stdout or another --out-file", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-sealed-"));
+  const source = '@import url("https://x.test/y.css");\n.a{color:red}\n';
+  mkdirSync(join(root, "src"));
+  writeFileSync(join(root, "src/a.css"), source);
+  const options = { cwd: root, patterns: ["src/**/*.css"], preset: "standard" as const, preflights: false };
+  try {
+    await build({ ...options, outFile: "src/out.css" });
+    expect(readFileSync(join(root, "src/out.css"), "utf8")).toStartWith(`${source}\n/* teacss-cli output `);
+    const write = spyOn(process.stdout, "write").mockImplementation(() => true);
+    try {
+      await build({ ...options, stdout: true });
+      expect(write.mock.calls.map(([chunk]) => String(chunk)).join("")).toEqual(source);
+    } finally {
+      write.mockRestore();
+    }
+    await build({ ...options, outFile: "other.css" });
+    expect(readFileSync(join(root, "other.css"), "utf8")).toStartWith(`${source}\n/* teacss-cli output `);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("refuses an output carrying a directive once it is edited by hand", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-edited-"));
   const output = join(root, "src/tea.css");
