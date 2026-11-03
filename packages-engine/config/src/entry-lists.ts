@@ -63,8 +63,7 @@ export function diagnoseEntry(css: string): EntryDiagnostic[] {
           message = (error as Error).message;
         }
       }
-    }
-    else if (STATEMENT_DIRECTIVES.has(rule.name.toLowerCase()) && !rule.depth && rule.terminator === "eof") message = "expected a statement ending with a semicolon";
+    } else if (STATEMENT_DIRECTIVES.has(rule.name.toLowerCase()) && !rule.depth && rule.terminator === "eof") message = "expected a statement ending with a semicolon";
     if (message) diagnostics.push({ start: rule.start, end: rule.end, message: `@${rule.name}: ${message}` });
   }
   for (const { declarations } of scanCustomBlocks(css)) {

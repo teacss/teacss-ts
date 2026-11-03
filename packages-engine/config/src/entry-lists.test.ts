@@ -72,7 +72,7 @@ test("a final statement without its semicolon is reported like @presets", async 
 
 test("an imported file ending without its semicolon is reported at that file", async () => {
   const overrides = new Map([[`${import.meta.dir}/virtual.css`, '@shortcut a "p:4"']]);
-  await expect(resolveEntryConfig('@import "./virtual.css";\n@shortcut b "m:2";\n@teacss;', import.meta.dir, undefined, overrides)).rejects.toThrow('@shortcut: expected a statement ending with a semicolon');
+  await expect(resolveEntryConfig('@import "./virtual.css";\n@shortcut b "m:2";\n@teacss;', import.meta.dir, undefined, overrides)).rejects.toThrow("@shortcut: expected a statement ending with a semicolon");
 });
 
 test("theme() in a @custom value is rejected, as nothing resolves it there", async () => {

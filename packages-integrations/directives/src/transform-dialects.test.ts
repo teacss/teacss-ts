@@ -2,7 +2,6 @@ import { expect, it } from "bun:test";
 import { createGenerator, type Preset } from "@teacss/core";
 import { presetOfficial } from "@teacss/preset-official";
 import { presetStandard, type Theme } from "@teacss/preset-standard";
-import less from "less";
 import MagicString from "magic-string";
 import { transformDirectives } from "./transform";
 
@@ -309,7 +308,8 @@ it("keeps a Less variable named like an entry directive", async () => {
   for (const id of ["a.less", "App.vue?vue&type=style&index=0&lang.less"]) {
     const output = await transform(id, css);
     expect(output).not.toContain("@shortcut");
-    const rendered = await less.render(output);
+    const { default: less } = await import("less" as string);
+    const rendered: { css: string } = await less.render(output);
     expect(rendered.css).toContain("color: #00f;");
     expect(rendered.css).toContain("top: 3px;");
   }

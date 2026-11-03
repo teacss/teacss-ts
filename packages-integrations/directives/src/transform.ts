@@ -94,7 +94,10 @@ function parseSource(css: string, lineComments: boolean): { source: string; bloc
 function hasIndentedDirective(source: string, start: number, end: number, directives: readonly string[]): boolean {
   return parseItems(source, start, end, true).some((item) => {
     const block = item.kind === "rule" || item.kind === "at-rule" ? item.block : undefined;
-    const continuation = source.slice(item.start, block?.[0] ?? item.end).split("\n").slice(1);
+    const continuation = source
+      .slice(item.start, block?.[0] ?? item.end)
+      .split("\n")
+      .slice(1);
     return continuation.some((line) => directives.some((directive) => line.trimStart().startsWith(directive))) || (block !== undefined && hasIndentedDirective(source, block[0], block[1], directives));
   });
 }
