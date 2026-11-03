@@ -76,9 +76,40 @@ function replaceManifestReference(source: string, previousFileName: string, next
   return changed ? JSON.stringify(manifest, undefined, 2) : source;
 }
 
-function replaceHtmlReference(source: string, htmlFileName: string, base: string, previousFileName: string, nextFileName: string): string {
-  const linksAsset = (href: string) => (base === "./" || base === "" ? posix.join(posix.dirname(htmlFileName), href) === previousFileName : href === `${base}${previousFileName}`);
-  return source.replace(/(<link\b[^>]*?\shref=)(["'])(.*?)\2/gi, (link, prefix: string, quote: string, href: string) => (linksAsset(href) ? `${prefix}${quote}${replaceAssetPath(href, previousFileName, nextFileName)}${quote}` : link));
+/** The URL Vite's HTML plugin links an emitted asset by, built the way its unexported `toOutputFilePathInHtml` builds it. */
+function htmlAssetUrl(config: ResolvedConfig, htmlFileName: string, fileName: string): string {
+  const { base, build, experimental } = config;
+  const rendered = experimental.renderBuiltUrl?.(fileName, { hostId: htmlFileName, hostType: "html", ssr: !!build.ssr, type: "asset" });
+  if (typeof rendered === "string" && rendered) return rendered;
+  const relativeBase = base === "./" || base === "";
+  if (((typeof rendered === "object" ? rendered.relative : undefined) ?? relativeBase) && !build.ssr) {
+    return `${relativeBase ? posix.join(posix.relative(htmlFileName, "").slice(0, -2), "./") : base}${fileName}`;
+  }
+  return `${decodeURI(base)}${fileName}`;
+}
+
+function encodeURIPath(url: string): string {
+  if (url.startsWith("data:")) return url;
+  const path = url.replace(/[?#].*$/, "");
+  return `${encodeURI(path)}${url.slice(path.length)}`;
+}
+
+/** The URL Vite's CSS plugin writes for an emitted asset, built the way its unexported `toOutputFilePathInCss` builds it. */
+function cssAssetUrl(config: ResolvedConfig, cssAssetName: string, cssFileName: string, fileName: string): string {
+  const { base, build, experimental } = config;
+  const rendered = experimental.renderBuiltUrl?.(fileName, { hostId: cssAssetName, hostType: "css", ssr: !!build.ssr, type: "asset" });
+  if (typeof rendered === "object" && rendered.runtime) throw new Error(`{ runtime: "${rendered.runtime}" } is not supported for assets in css files: ${fileName}`);
+  if (typeof rendered === "string" && rendered) return encodeURIPath(rendered);
+  const relativeBase = base === "./" || base === "";
+  if (((typeof rendered === "object" ? rendered.relative : undefined) ?? relativeBase) && !build.ssr) {
+    const relativePath = posix.relative(posix.dirname(cssFileName), fileName);
+    return encodeURIPath(relativePath[0] === "." ? relativePath : `./${relativePath}`);
+  }
+  return encodeURIPath(`${decodeURI(base)}${fileName}`);
+}
+
+function replaceHtmlReference(source: string, previousUrl: string, nextUrl: string): string {
+  return source.replace(/(<link\b[^>]*?\shref=)(["'])(.*?)\2/gi, (link, prefix: string, quote: string, href: string) => (href === previousUrl ? `${prefix}${quote}${nextUrl}${quote}` : link));
 }
 
 function findArrayEnd(source: string, start: number): number {
@@ -881,6 +912,7 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
         if (!hasPlaceholder && !source.includes(";teacss=v1-")) continue;
         if (hasPlaceholder) css ??= finalizedBuildCss ?? (await finalizeBuildCss(this.environment?.config?.build?.cssMinify));
         const fontFiles = new Set<string>();
+        const cssAssetName = file.name || basename(file.fileName);
         const renderFonts = async (cssFileName: string) =>
           (
             await rewriteBundledAssets(
@@ -893,8 +925,7 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
                 }
                 const fileName = this.getFileName(reference);
                 fontFiles.add(fileName);
-                const base = resolvedViteConfig?.base ?? "/";
-                return base === "./" || base === "" ? `./${posix.relative(posix.dirname(cssFileName), fileName)}` : `${base}${fileName}`;
+                return this.environment ? cssAssetUrl(this.environment.config, cssAssetName, cssFileName, fileName) : `/${fileName}`;
               },
             )
           ).toString();
@@ -931,7 +962,7 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
           this.getFileName(
             this.emitFile({
               type: "asset",
-              name: file.name || basename(file.fileName),
+              name: cssAssetName,
               ...(file.originalFileName ? { originalFileName: file.originalFileName } : {}),
               source,
             }),
@@ -946,9 +977,11 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
           nextFileName = emitCss(finalSource);
           if ((await renderFonts(nextFileName)) !== finalSource) throw new Error("TeaCSS CSS output naming changes its font-relative directory after URL resolution");
         }
+        // In a builder, `resolvedViteConfig` is whichever environment resolved last; this output is this environment's.
+        const environmentConfig = this.environment?.config ?? resolvedViteConfig;
         const manifestFileNames = new Set<string>();
-        const manifest = resolvedViteConfig.build.manifest;
-        const ssrManifest = resolvedViteConfig.build.ssrManifest;
+        const manifest = environmentConfig.build.manifest;
+        const ssrManifest = environmentConfig.build.ssrManifest;
         if (manifest) manifestFileNames.add(typeof manifest === "string" ? manifest : ".vite/manifest.json");
         if (ssrManifest) manifestFileNames.add(typeof ssrManifest === "string" ? ssrManifest : ".vite/ssr-manifest.json");
         for (const output of Object.values(bundle)) {
@@ -962,7 +995,7 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
               output.source = replaceManifestReference(output.source, file.fileName, nextFileName);
             } else if (output.fileName.endsWith(".html")) {
               // Vite writes HTML before it emits the `build.cssCodeSplit: false` stylesheet.
-              output.source = replaceHtmlReference(output.source, output.fileName, resolvedViteConfig.base, file.fileName, nextFileName);
+              output.source = replaceHtmlReference(output.source, htmlAssetUrl(environmentConfig, output.fileName, file.fileName), htmlAssetUrl(environmentConfig, output.fileName, nextFileName));
             }
           }
         }

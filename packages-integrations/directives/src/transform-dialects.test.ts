@@ -255,6 +255,8 @@ expectOutputs("theme() resolves in at-rule preludes and preprocessor values", [
   ["a.css", "@media (min-width: theme('breakpoint.md')) { .a { color: red } }", "@media (min-width: 1024px) { .a { color: red } }"],
   ["a.css", "@container (width > theme('breakpoint.md')) { .a { color: red } }", "@container (width > 1024px) { .a { color: red } }"],
   ["a.css", "@supports (color: theme('colors.blue.500')) { .a { color: red } }", "@supports (color: oklch(86.4% 0.069 243.182)) { .a { color: red } }"],
+  ["a.css", "@custom-media --md (min-width: theme('breakpoint.md'));", "@custom-media --md (min-width: 1024px);"],
+  ["a.css", "@import url(\"x.css\") (min-width: theme('breakpoint.md'));\n.a { color: red }", '@import url("x.css") (min-width: 1024px);\n.a { color: red }'],
   ["a.css", ".a::before { @media (min-width: theme('breakpoint.md')) { @apply p:4@hover; } }", `.a::before { @media (min-width: 1024px) {  } }@media (min-width: 1024px){.a:hover::before{${P}}}`],
   ["a.less", "@x: theme('breakpoint.md');\n.a { @y: theme('breakpoint.md'); }", "@x: 1024px;\n.a { @y: 1024px; }"],
   ["a.scss", "@include m(theme('breakpoint.md'));\n@function f() { @return theme('breakpoint.md'); }", "@include m(1024px);\n@function f() { @return 1024px; }"],
@@ -285,6 +287,66 @@ it("rejects theme() where it stays unsupported", async () => {
     await expect(transform(id, css)).rejects.toThrow(`theme() cannot be resolved in`);
   }
 });
+
+it("rejects icon() in a plain CSS at-rule prelude", async () => {
+  for (const css of ["@layer icon('lucide-house') { .a { color: red } }", "@media (x: icon('lucide-house')) { .a { color: red } }", '@supports (background: icon("lucide-house")) { .a { color: red } }', "@import 'a.css' supports(background: icon('lucide-house'));"]) {
+    await expect(transform("a.css", css)).rejects.toThrow("icon() cannot be resolved in");
+  }
+});
+
+it("rejects icon() in a plain CSS selector, as it does theme()", async () => {
+  for (const css of [".a:is(icon('lucide-house')) { color: red }", '.a[x="y"]:nth-child(icon("lucide-house")) { color: red }']) {
+    await expect(transform("a.css", css)).rejects.toThrow("icon() cannot be resolved in");
+  }
+});
+
+expectOutputs("a custom property's // text is no comment, and a // comment ends at any line break", [
+  ["a.scss", ":root { --cdn: //cdn.example.com/x; }\n.a { @apply p:4; }", `:root { --cdn: //cdn.example.com/x; }\n.a { ${P} }`],
+  ["a.scss", ".a { --x: //y; @apply p:4; }", `.a { --x: //y; ${P} }`],
+  ["a.scss", "// note\r.a { @apply p:4; }", `// note\r.a { ${P} }`],
+  ["a.scss", "// note\f.a { @apply p:4; }", `// note\f.a { ${P} }`],
+]);
+
+expectOutputs("an apply variable's quoted list may span lines and take a // comment in Sass and Less", [
+  ["a.scss", '.a {\n  --at-apply: "p:4\n    m:2";\n}\n', `.a {\n  ${P}${M}\n}\n`],
+  ["a.less", '.a {\n  --at-apply: "p:4\n    m:2";\n}\n', `.a {\n  ${P}${M}\n}\n`],
+  ["a.scss", ".a {\n  --at-apply: p:4 m:2 // spacing\n}\n", `.a {\n  ${P}${M}}\n`],
+]);
+
+expectOutputs("a selector or argument that holds --name: is no custom property, so a // comment after it stays a comment", [
+  ["a.scss", ".btn {\n  &--primary:hover {\n    // hover state\n    @apply p:4;\n  }\n}\n", `.btn {\n  &--primary:hover {\n    // hover state\n    ${P}\n  }\n}\n`],
+  ["a.less", ".btn {\n  &--primary:hover { color: red; } // don't touch\n  @apply p:4;\n}\n", `.btn {\n  &--primary:hover { color: red; } // don't touch\n  ${P}\n}\n`],
+  ["a.scss", "@container style(--x: y) { // note\n  .a { @apply p:4; }\n}", `@container style(--x: y) { // note\n  .a { ${P} }\n}`],
+  ["a.scss", ".btn {\n  $b: &;\n  #{$b}--primary:hover {\n    // hover state\n    @apply m:2;\n  }\n}\n", `.btn {\n  $b: &;\n  #{$b}--primary:hover {\n    // hover state\n    ${M}\n  }\n}\n`],
+  ["a.less", ".btn {\n  @{b}--primary:hover {\n    // hover state\n    @apply m:2;\n  }\n}\n", `.btn {\n  @{b}--primary:hover {\n    // hover state\n    ${M}\n  }\n}\n`],
+]);
+
+expectOutputs("a stray Stylus directive without a semicolon is stripped up to its line break", [["a.styl", '$gap = 4px\n@source "./src"\n.a\n  color: red;\n.b\n  color blue\n', "$gap = 4px\n\n.a\n  color: red;\n.b\n  color blue\n"]]);
+
+expectOutputs("a stray directive after a Stylus line without a semicolon is still stripped", [["a.styl", 'brand = #f00\n@shortcut btn "p:4";\n.a\n  color brand', "brand = #f00\n\n.a\n  color brand"]]);
+
+expectOutputs("a Sass callee after a comment stays the callee", [
+  ["a.scss", "@mixin theme($k) { width: 1px; }\n.a { @include /* c */ theme('breakpoint.md'); }", "@mixin theme($k) { width: 1px; }\n.a { @include /* c */ theme('breakpoint.md'); }"],
+  ["a.scss", "@mixin theme($k) { width: 1px; }\n.a { @include /* a */ /* b */\n  theme('breakpoint.md'); }", "@mixin theme($k) { width: 1px; }\n.a { @include /* a */ /* b */\n  theme('breakpoint.md'); }"],
+  ["a.scss", "@function /* c */ theme($k) { @return $k; }", "@function /* c */ theme($k) { @return $k; }"],
+]);
+
+expectOutputs("a selector's icon() is left alone where it is no TeaCSS call", [
+  ["a.scss", ".a:is(icon('dark')) { color: red }", ".a:is(icon('dark')) { color: red }"],
+  ["a.less", ".a:is(icon('dark')) { color: red }", ".a:is(icon('dark')) { color: red }"],
+  ["a.css", ".a[data-x=\"icon('dark')\"] { color: red }", ".a[data-x=\"icon('dark')\"] { color: red }"],
+  ["a.css", ".my-icon:is(.b) { color: red }", ".my-icon:is(.b) { color: red }"],
+]);
+
+expectOutputs("an at-rule prelude's icon() is left alone where it is no TeaCSS call", [
+  ["a.scss", "@if icon('dark') == 1 { .a { color: red } }", "@if icon('dark') == 1 { .a { color: red } }"],
+  ["a.scss", "@media (x: icon('dark')) { .a { color: red } }", "@media (x: icon('dark')) { .a { color: red } }"],
+  ["a.scss", "@mixin icon($name) { color: red; }\n.a { @include icon('dark'); }", "@mixin icon($name) { color: red; }\n.a { @include icon('dark'); }"],
+  ["a.less", "@media (x: icon('dark')) { .a { color: red } }", "@media (x: icon('dark')) { .a { color: red } }"],
+  ["a.styl", "@media (x: icon('dark')) { .a { color: red } }", "@media (x: icon('dark')) { .a { color: red } }"],
+  ["a.css", "@import \"icon('dark').css\"; .a { color: red }", "@import \"icon('dark').css\"; .a { color: red }"],
+  ["a.css", "@media (x: my-icon('dark')) { .a { color: red } }", "@media (x: my-icon('dark')) { .a { color: red } }"],
+]);
 
 const unresolved = [
   "@if theme('dark') == 1 { .a { color: red } }",

@@ -1,11 +1,27 @@
 import { expect, it, setDefaultTimeout, spyOn } from "bun:test";
 import { existsSync, promises as fs, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, relative, sep } from "node:path";
+import { dirname, join, relative, sep } from "node:path";
 import { consola } from "consola";
 import { build } from "./index";
 import type { ResolvedCliOptions } from "./types";
-import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputAncestor, isOutputFile, isWatchPathIgnored, isWatchPathRelevant, outputTempPath, planWatchRootReconciliation, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, resolveWatchPatterns, waitForWatcherReady } from "./watcher";
+import {
+  createBuildScheduler,
+  createSerialTaskScheduler,
+  getWatcher,
+  isOutputAncestor,
+  isOutputFile,
+  isWatchPathIgnored,
+  isWatchPathRelevant,
+  outputTempPath,
+  planWatchRootReconciliation,
+  resolveConfigWatchFiles,
+  resolveExistingWatchRoots,
+  resolveWatchFiles,
+  resolveWatchPatterns,
+  resolveWatchTargets,
+  waitForWatcherReady,
+} from "./watcher";
 
 // Bounds a hang, not a latency target: these tests wait on native filesystem
 // watch events, which the 12-way parallel suite delays well past the ~6s this
@@ -264,6 +280,19 @@ async function applyUntilObserved(apply: () => void, check: () => boolean, messa
 
 const writeUntilObserved = (path: string, contents: string, check: () => boolean, message: string) => applyUntilObserved(() => writeFileSync(path, contents), check, message);
 
+// A directory made while the watcher is still starting can be missed, and writing
+// into it again changes nothing its parent sees. Make it again on each retry.
+const createUntilObserved = (directory: string, path: string, contents: string, check: () => boolean, message: string) =>
+  applyUntilObserved(
+    () => {
+      rmSync(directory, { recursive: true, force: true });
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, contents);
+    },
+    check,
+    message,
+  );
+
 // A dropped `unlink` cannot be replayed by deleting again — the file is already
 // gone. Put it back first, so the retry emits the same add-then-remove the
 // watcher missed.
@@ -298,8 +327,15 @@ it("ignores .git and node_modules below the project, wherever the project lives"
 
 it("reads .git and node_modules from the nearest watch root that names the path", () => {
   const roots = ["/repo", "/repo/node_modules/pkg"];
-  expect(["/repo/src/a.html", "/repo/node_modules/pkg", "/repo/node_modules/pkg/a.html", "/elsewhere/node_modules/a.html"].filter((path) => isWatchPathIgnored(path, roots))).toEqual([]);
-  expect(["/repo/.git/HEAD", "/repo/node_modules/other/a.html", "/repo/node_modules/pkg/node_modules/dep/a.html", "/repo/node_modules/pkg/.git/HEAD"].filter((path) => !isWatchPathIgnored(path, roots))).toEqual([]);
+  expect(["/repo/src/a.html", "/repo/node_modules/pkg", "/repo/node_modules/pkg/a.html"].filter((path) => isWatchPathIgnored(path, roots))).toEqual([]);
+  expect(["/repo/.git/HEAD", "/repo/node_modules/other/a.html", "/repo/node_modules/pkg/node_modules/dep/a.html", "/repo/node_modules/pkg/.git/HEAD", "/elsewhere/node_modules/a.html"].filter((path) => !isWatchPathIgnored(path, roots))).toEqual([]);
+});
+
+it("reads the way to a named path and nothing beside it", () => {
+  const targets = resolveWatchTargets(["/repo/src", "/repo/src/a.html", "/repo/node_modules/pkg/theme.css"]);
+  expect(targets).toEqual(["/repo/src", "/repo/node_modules/pkg/theme.css"]);
+  expect(["/repo", "/repo/src/a.html", "/repo/node_modules", "/repo/node_modules/pkg", "/repo/node_modules/pkg/theme.css"].filter((path) => isWatchPathIgnored(path, targets))).toEqual([]);
+  expect(["/repo/tea.css", "/repo/.git/HEAD", "/repo/node_modules/other", "/repo/node_modules/pkg/other.css", "/repo/src/node_modules/dep/a.html"].filter((path) => !isWatchPathIgnored(path, targets))).toEqual([]);
 });
 
 it("keeps a named root that a broader root would only reach through node_modules", () => {
@@ -314,11 +350,61 @@ it("keeps a named root that a broader root would only reach through node_modules
   expect(planWatchRootReconciliation(["/repo"], ["/repo", "/repo/node_modules/pkg", "/repo/src"]).added).toEqual(["/repo/node_modules/pkg"]);
 });
 
-for (const [title, entry, patterns, file] of [
+const namedUnderNodeModules = [
   ["a pattern", '@presets "./preset.mjs"; @teacss;', ["src/*.html", "node_modules/pkg/*.html"], "a.html"],
-  ["an @source", '@presets "./preset.mjs"; @source "./node_modules/pkg/*.css"; @teacss;', ["src/*.html"], "theme.css"],
   ["an @import", '@presets "./preset.mjs"; @import "./node_modules/pkg/theme.css"; @teacss;', ["src/*.html"], "theme.css"],
-] as const) {
+] as const;
+
+for (const [title, entry, patterns, file] of namedUnderNodeModules) {
+  for (const existing of ["no node_modules", "a node_modules without the package"]) {
+    it(`rebuilds when a file ${title} names appears, from ${existing}`, async () => {
+      const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-named-missing-")));
+      const output = join(root, "tea.css");
+      const packageDirectory = join(root, "node_modules", "pkg");
+      mkdirSync(join(root, "src"));
+      if (existing !== "no node_modules") mkdirSync(join(root, "node_modules", "other"), { recursive: true });
+      writeFileSync(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [[/^w:(\\d+)$/, ([, width]) => ({ width: width + "px" })]] };');
+      writeFileSync(join(root, "index.css"), entry);
+      writeFileSync(join(root, "src", "index.html"), '<div class="w:4"></div>\n');
+
+      try {
+        const session = await build({ cwd: root, patterns: [...patterns], outFile: output, watch: true, preflights: false });
+        try {
+          await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("4px"), "the first write");
+          await createUntilObserved(existing === "no node_modules" ? dirname(packageDirectory) : packageDirectory, join(packageDirectory, file), file === "a.html" ? '<div class="w:19"></div>\n' : '@safelist "w:19";\n', () => readFileSync(output, "utf8").includes("19px"), "the new file to rebuild the output");
+        } finally {
+          await session.dispose();
+        }
+      } finally {
+        rmSync(root, { recursive: true, force: true });
+      }
+    });
+  }
+}
+
+it("leaves the packages beside a missing named path ignored", async () => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-named-siblings-")));
+  const named = join(root, "node_modules", "pkg", "theme.css");
+  mkdirSync(join(root, ".git"));
+  mkdirSync(join(root, "node_modules", "other"), { recursive: true });
+  const seen: string[] = [];
+  const watcher = await getWatcher({ cwd: root, entries: [] } as unknown as ResolvedCliOptions, (_type, file) => void seen.push(relative(root, file)), [join(root, "index.css"), named]);
+
+  try {
+    await waitForWatcherReady(watcher);
+    await createUntilObserved(dirname(named), named, "1\n", () => seen.includes(relative(root, named)), "the named file to be reported");
+    const reported = seen.length;
+    writeFileSync(join(root, ".git", "HEAD"), "ref\n");
+    writeFileSync(join(root, "node_modules", "other", "index.js"), "1\n");
+    await writeUntilObserved(named, `${Date.now()}\n`, () => seen.slice(reported).includes(relative(root, named)), "the named file to be reported again");
+    expect(seen.filter((file) => file.includes("other") || file.includes(".git"))).toEqual([]);
+  } finally {
+    await watcher.close();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+for (const [title, entry, patterns, file] of namedUnderNodeModules) {
   it(`rebuilds when a file ${title} names under node_modules changes`, async () => {
     const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-named-")));
     const output = join(root, "tea.css");
@@ -372,6 +458,34 @@ it("watches a node_modules file an entry starts importing while running", async 
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+for (const exists of [true, false]) {
+  it(`rebuilds when ${exists ? "a file" : "a missing file"} the entry starts importing changes, in a directory the watcher left unread`, async () => {
+    const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-new-name-")));
+    const output = join(root, "dist", "tea.css");
+    const entry = join(root, "src", "index.css");
+    const theme = join(root, "styles", "theme.css");
+    for (const directory of ["src", "styles", "dist"]) mkdirSync(join(root, directory));
+    writeFileSync(join(root, "package.json"), "{}\n");
+    writeFileSync(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [[/^w:(\\d+)$/, ([, width]) => ({ width: width + "px" })]] };');
+    writeFileSync(entry, '@presets "../preset.mjs"; @teacss;');
+    writeFileSync(join(root, "src", "index.html"), '<div class="w:4"></div>\n');
+    if (exists) writeFileSync(theme, '@safelist "w:7";\n');
+
+    try {
+      const session = await build({ cwd: root, patterns: ["src/*.html"], outFile: "dist/tea.css", watch: true, preflights: false });
+      try {
+        await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("4px"), "the first write");
+        await writeUntilObserved(entry, '@presets "../preset.mjs"; @import "../styles/theme.css"; @safelist "w:5"; @teacss;', () => readFileSync(output, "utf8").includes("5px"), "the new import to reload the entry");
+        await writeUntilObserved(theme, '@safelist "w:19";\n', () => readFileSync(output, "utf8").includes("19px"), "the imported file to rebuild the output");
+      } finally {
+        await session.dispose();
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+}
 
 it("treats the font directory beside an output as output", () => {
   expect(isOutputFile("/repo", ["src/tea.css"], "/repo/src/teacss-fonts")).toEqual(true);
@@ -583,8 +697,7 @@ it("reloads when a missing @import outside the root appears, in a directory that
     const session = await build({ cwd: root, patterns: ["*.html"], outFile: output, watch: true, preflights: false });
     try {
       await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("4px"), "the first write");
-      mkdirSync(join(workspace, "later", "deep"), { recursive: true });
-      await writeUntilObserved(join(workspace, "later", "deep", "theme.css"), '@safelist "w:19";\n', () => readFileSync(output, "utf8").includes("19px"), "the new import to rebuild the output");
+      await createUntilObserved(join(workspace, "later"), join(workspace, "later", "deep", "theme.css"), '@safelist "w:19";\n', () => readFileSync(output, "utf8").includes("19px"), "the new import to rebuild the output");
     } finally {
       await session.dispose();
     }
@@ -675,6 +788,72 @@ it("reloads a CSS configuration entry after it is deleted and recreated", async 
       await watcher.close();
     }
   } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("warns about the config once at startup and again after an edit", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-config-warning-"));
+  const entry = join(root, "index.css");
+  const output = join(root, "tea.css");
+  const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
+  const reportWarning = spyOn(consola, "warn").mockImplementation(ignoreLog);
+  const reportInfo = spyOn(consola, "info").mockImplementation(ignoreLog);
+  const presetWarnings = () => reportWarning.mock.calls.filter((call) => String(call[0]).includes("declares no @presets")).length;
+  writeFileSync(join(root, "index.html"), '<div class="p:4"></div>\n');
+  writeFileSync(entry, "@teacss;\n");
+
+  try {
+    const session = await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, preflights: false });
+    try {
+      await waitFor(() => existsSync(output), "the first write");
+      expect(presetWarnings()).toEqual(1);
+      expect(reportInfo.mock.calls.filter((call) => String(call[0]).startsWith("Watching for changes in")).length).toEqual(1);
+      await writeUntilObserved(entry, "@teacss;\n/* edited */\n", () => presetWarnings() > 1, "the edited entry to reload and warn again");
+    } finally {
+      await session.dispose();
+    }
+  } finally {
+    reportWarning.mockRestore();
+    reportInfo.mockRestore();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("reloads the config once when an entry edit starts importing an existing file", async () => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-import-once-")));
+  const output = join(root, "dist", "tea.css");
+  const entry = join(root, "src", "index.css");
+  const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
+  const reportInfo = spyOn(consola, "info").mockImplementation(ignoreLog);
+  const reloads = () => reportInfo.mock.calls.filter((call) => String(call[0]).startsWith("Watching for changes in")).length - 1;
+  for (const directory of ["src", "styles", "dist"]) mkdirSync(join(root, directory));
+  writeFileSync(join(root, "package.json"), "{}\n");
+  writeFileSync(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [[/^w:(\\d+)$/, ([, width]) => ({ width: width + "px" })]] };');
+  writeFileSync(entry, '@presets "../preset.mjs"; @teacss;');
+  writeFileSync(join(root, "src", "index.html"), '<div class="w:4"></div>\n');
+  writeFileSync(join(root, "styles", "theme.css"), '@safelist "w:7";\n');
+
+  try {
+    const session = await build({ cwd: root, patterns: ["src/*.html"], outFile: "dist/tea.css", watch: true, preflights: false });
+    try {
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("4px") && reloads() === 0, "the first write");
+      let writes = 0;
+      await applyUntilObserved(
+        () => {
+          writes++;
+          writeFileSync(entry, '@presets "../preset.mjs"; @import "../styles/theme.css"; @teacss;');
+        },
+        () => readFileSync(output, "utf8").includes("7px"),
+        "the new import to reload the entry",
+      );
+      await new Promise((resolve) => setTimeout(resolve, 1_000));
+      expect(reloads()).toBeLessThanOrEqual(writes);
+    } finally {
+      await session.dispose();
+    }
+  } finally {
+    reportInfo.mockRestore();
     rmSync(root, { recursive: true, force: true });
   }
 });

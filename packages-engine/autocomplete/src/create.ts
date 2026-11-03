@@ -1,19 +1,18 @@
 import type { AutoCompleteExtractorResult, AutoCompleteFunction, AutoCompleteTemplate, SuggestResult, TeacssGenerator } from "@teacss/core";
 import { parseClassToken, toArray, uniq } from "@teacss/core";
-import { byLengthAsc, byStartAsc, Fzf } from "fzf";
 import { LRUCache } from "lru-cache";
+import type { FuzzyRanking } from "./fuzzy";
+import { createFuzzyRanking, finishFuzzyRanking, rankFuzzyExpansions, rankFuzzySuggestion } from "./fuzzy";
 import type { AutocompleteParseError } from "./parse";
-import { defaultFuzzyCandidateBudget, getFuzzyCandidates, parseAutocomplete, selectBoundedFuzzyCandidates, shouldUseLinearFuzzyMatch, suggestAutocompletePrefix, suggestAutocompleteStrictPrefix } from "./parse";
+import { getTemplateExpansionChoices, parseAutocomplete, suggestAutocompleteStrictPrefix } from "./parse";
 import type { AutocompleteOptions, ParsedAutocompleteTemplate, TeacssAutocomplete } from "./types";
 import { searchAttrKey, searchUsageBoundary } from "./utils";
 
 const maxSuggestions = 1_000;
-const maxPrefixSuggestions = 750;
 const maxPrefixSuggestionCharacters = 600_000;
 const maxPrefixScannedCharacters = 50_000_000;
 const maxPrefixCandidateLength = 60_000;
 const maxQueryRecoveryAttempts = 300_000;
-const maxQueryRecoveryCharacters = 60_000;
 const maxParsedTemplateProbes = 50_000;
 const maxParsedTemplateDiscoveryScans = 200_000;
 const maxAutocompleteCacheSize = 32_000_000;
@@ -22,13 +21,6 @@ const enumerationConcurrency = 128;
 const functionTemplateConcurrency = 32;
 const functionTemplatePrefixConcurrency = 8;
 const functionTemplateGlobalConcurrency = 128;
-const aggregateFuzzyBudget = {
-  ...defaultFuzzyCandidateBudget,
-  maxAttempts: 15_000,
-  maxCandidates: 15_000,
-  maxCharacters: 600_000,
-  maxScans: 300_000,
-};
 
 interface FunctionTemplateLimiter {
   active: number;
@@ -43,11 +35,6 @@ interface PrefixCandidateCollector {
   maxScannedCharacters: number;
   retained: Set<string>;
   scannedCharacters: number;
-}
-
-interface CandidateWork {
-  attempts: number;
-  characters: number;
 }
 
 /**
@@ -218,19 +205,6 @@ function* interleaveCandidateSources(sources: readonly (readonly string[])[]) {
   }
 }
 
-function* iterateBoundedUniqueCandidates(source: Iterator<string>, seen: Set<string>, work: CandidateWork, maxAttempts: number, maxCharacters: number, maxCandidateLength: number) {
-  while (work.attempts < maxAttempts && work.characters < maxCharacters) {
-    const next = source.next();
-    if (next.done) return;
-    const candidate = next.value;
-    work.attempts++;
-    if (!candidate || seen.has(candidate) || candidate.length > maxCandidateLength || candidate.length > maxCharacters - work.characters) continue;
-    seen.add(candidate);
-    work.characters += candidate.length;
-    yield candidate;
-  }
-}
-
 function getLeadingStatic(parsed: ParsedAutocompleteTemplate) {
   let leading = "";
   for (const part of parsed.parts) {
@@ -241,7 +215,7 @@ function getLeadingStatic(parsed: ParsedAutocompleteTemplate) {
 }
 
 function orderParsedTemplatesForQuery(parsedTemplates: readonly ParsedAutocompleteTemplate[], input: string) {
-  if (!input) return { priorityCount: 0, templates: [...parsedTemplates] };
+  if (!input) return { reachedCount: 0, templates: [...parsedTemplates] };
 
   const normalizedInput = input.replace(/-/g, "");
   const compatible: Array<{ category: number; index: number; parsed: ParsedAutocompleteTemplate; prefixLength: number }> = [];
@@ -262,16 +236,9 @@ function orderParsedTemplatesForQuery(parsedTemplates: readonly ParsedAutocomple
 
   compatible.sort((first, second) => first.category - second.category || second.prefixLength - first.prefixLength || first.index - second.index);
   return {
-    priorityCount: compatible.length,
+    reachedCount: compatible.filter(({ category }) => category < 2).length,
     templates: [...compatible.map(({ parsed }) => parsed), ...remaining],
   };
-}
-
-function sampleSourceRange<T>(values: readonly T[], limit: number) {
-  if (values.length <= limit) return [...values];
-  if (limit <= 0) return [];
-  if (limit === 1) return [values[0]];
-  return Array.from({ length: limit }, (_, index) => values[Math.floor((index * (values.length - 1)) / (limit - 1))]);
 }
 
 async function mapWithConcurrency<Input, Output>(values: readonly Input[], concurrency: number, transform: (value: Input) => Promise<Output>) {
@@ -331,10 +298,7 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
   let resetEpoch = 0;
   let staticUtils: string[] = [];
   let sortedStaticUtils: string[] | undefined;
-  let stableFuzzyIndex: { find: (input: string) => Array<{ item: string }> } | undefined;
-  let stableFuzzyCandidates: string[] = [];
-  let stableFuzzyCharacters = 0;
-  const indexedStaticUtils = new Set<string>();
+  let conditionNames: string[] = [];
   const matchedUtils = new Set<string>();
 
   const templates: (AutoCompleteTemplate | AutoCompleteFunction)[] = [];
@@ -423,6 +387,7 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
       const matchedResult = await settleBeforeRequestChange(generator.matchVariants(_input), requestConfig, requestEpoch);
       if (matchedResult.stale) continue;
 
+      const fuzzyRanking = matchType === "fuzzy" ? createFuzzyRanking(input, maxSuggestions) : undefined;
       const suggested = await settleBeforeRequestChange(
         Promise.all(
           matchedResult.value.map(async ([, processed]) => {
@@ -440,12 +405,12 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
             const variantPrefix = input.slice(0, idx);
             const variantSuffix = input.slice(idx + processed.length);
 
-            const sources =
-              matchType === "fuzzy"
-                ? [suggestSelf(processed, requestConfig, requestEpoch), suggestFromTemplates(processed, requestConfig, requestEpoch), suggestInstanceCache(processed), suggestStatic(processed)]
-                : [suggestSelf(processed, requestConfig, requestEpoch), suggestStatic(processed), suggestInstanceCache(processed), suggestFromTemplates(processed, requestConfig, requestEpoch)];
-            const result = processSuggestions(await Promise.all(sources), variantPrefix, variantSuffix);
-            return result;
+            if (fuzzyRanking) {
+              await rankFuzzySources(fuzzyRanking, processed, variantPrefix, variantSuffix, requestConfig, requestEpoch);
+              return [];
+            }
+            const sources = [suggestSelf(processed, requestConfig, requestEpoch), suggestStatic(processed), suggestInstanceCache(processed), suggestFromTemplates(processed, requestConfig, requestEpoch)];
+            return processSuggestions(await Promise.all(sources), variantPrefix, variantSuffix);
           }),
         ),
         requestConfig,
@@ -453,14 +418,13 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
       );
       if (suggested.stale) continue;
       let result = suggested.value.flat();
+      const variantStripped = matchedResult.value.some(([, processed]) => processed !== _input && _input.includes(processed));
+      const conditions = variantStripped ? [] : suggestConditions(input);
 
-      if (matchType === "fuzzy") {
-        const globalCandidates = selectBoundedFuzzyCandidates(result, input, {
-          maxCandidates: aggregateFuzzyBudget.maxCandidates,
-          maxCharacters: aggregateFuzzyBudget.maxCharacters,
-        });
-        result = searchFuzzyCandidates(globalCandidates, input);
-      } else result = selectPrefixSourceCandidates(result);
+      if (fuzzyRanking) {
+        for (const condition of conditions) rankFuzzySuggestion(fuzzyRanking, condition);
+        result = finishFuzzyRanking(fuzzyRanking, maxPrefixSuggestionCharacters);
+      } else result = selectPrefixSourceCandidates([...result, ...conditions]);
       if (isStaleRequest(requestConfig, requestEpoch)) continue;
       cache.set(input, result);
       return result;
@@ -527,49 +491,64 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
   }
 
   async function suggestStatic(input: string) {
-    if (matchType === "fuzzy") {
-      const stableIndex = getStableFuzzyIndex();
-      const stable = searchFuzzyCandidates(stableFuzzyCandidates, input, stableIndex, stableFuzzyCharacters);
-      const recovered = selectBoundedFuzzyCandidates(unindexedStaticCandidates(), input, {
-        maxAttempts: maxQueryRecoveryAttempts,
-        maxCandidates: maxPrefixSuggestions,
-        maxCharacters: maxQueryRecoveryCharacters,
-      });
-      return selectBoundedFuzzyCandidates([...stable, ...recovered], input, {
-        maxCandidates: maxSuggestions,
-        maxCharacters: aggregateFuzzyBudget.maxCharacters,
-      });
-    }
     sortedStaticUtils ??= [...staticUtils].sort(comparePrefixSuggestions);
     return selectSortedPrefixCandidates(sortedStaticUtils, input);
   }
 
-  async function suggestInstanceCache(input: string) {
-    return selectPrefixSourceCandidates(iterateMatchingCacheKeys());
+  function suggestConditions(input: string) {
+    const { body, conditions } = parseClassToken(input);
+    const partial = conditions.at(-1);
+    if (!body || partial === undefined) return [];
+    const head = input.slice(0, input.length - partial.length);
+    return conditionNames
+      .filter((name) => matchType === "fuzzy" || name.startsWith(partial))
+      .map((name) => head + name)
+      .filter((suggestion) => !generator.isBlocked(suggestion));
+  }
 
-    function* iterateMatchingCacheKeys() {
-      for (const key of matchedUtils) {
-        if (key.startsWith(input)) yield key;
-      }
-      for (const [raw, matched] of generator.cache) {
-        if (!matched) continue;
-        const key = raw.replace(/ -$/, "");
-        if (key.startsWith(input)) yield key;
-      }
+  async function suggestInstanceCache(input: string) {
+    return selectPrefixSourceCandidates(iterateMatchingCacheKeys(input));
+  }
+
+  function* iterateMatchingCacheKeys(input: string) {
+    for (const key of matchedUtils) {
+      if (key.startsWith(input)) yield key;
+    }
+    for (const [raw, matched] of generator.cache) {
+      if (!matched) continue;
+      const key = raw.replace(/ -$/, "");
+      if (key.startsWith(input)) yield key;
     }
   }
 
   async function suggestFromTemplates(input: string, requestConfig: TeacssGenerator["config"], requestEpoch: number) {
     const functionTemplates = templates.filter((template): template is AutoCompleteFunction => typeof template === "function");
-    if (matchType !== "fuzzy") {
-      const parsedSuggestions = suggestParsedTemplateCompletions(input);
-      const functionSuggestions = await suggestFunctionTemplateCompletions(functionTemplates, input, requestConfig, requestEpoch);
-      return [...parsedSuggestions, ...functionSuggestions];
-    }
-
-    const parsedSuggestions = suggestParsedTemplatePrefixes(input);
-    const functionSuggestions = await suggestFuzzyFunctionTemplateCompletions(functionTemplates, input, requestConfig, requestEpoch);
+    const parsedSuggestions = suggestParsedTemplateCompletions(input);
+    const functionSuggestions = await suggestFunctionTemplateCompletions(functionTemplates, input, requestConfig, requestEpoch);
     return [...parsedSuggestions, ...functionSuggestions];
+  }
+
+  async function rankFuzzySources(ranking: FuzzyRanking, input: string, prefix: string, suffix: string, requestConfig: TeacssGenerator["config"], requestEpoch: number) {
+    const accept = (text: string) => {
+      const utility = text.slice(prefix.length, text.length - suffix.length);
+      return !!utility && !utility.endsWith("-") && !generator.isBlocked(utility) && (text === utility || !generator.isBlocked(text));
+    };
+    const rank = (utility: string) => rankFuzzySuggestion(ranking, prefix + utility + suffix, accept);
+
+    for (const utility of await suggestSelf(input, requestConfig, requestEpoch)) rank(utility);
+    const functionTemplates = templates.filter((template): template is AutoCompleteFunction => typeof template === "function");
+    for (let start = 0; start < functionTemplates.length; start += functionTemplateConcurrency) {
+      const batch = await mapWithConcurrency(functionTemplates.slice(start, start + functionTemplateConcurrency), functionTemplateConcurrency, (template) => callFunctionTemplate(template, input, requestConfig, requestEpoch));
+      if (isStaleRequest(requestConfig, requestEpoch)) return;
+      for (const values of batch) if (Array.isArray(values)) for (const utility of values) rank(utility);
+    }
+    for (const utility of staticUtils) rank(utility);
+    for (const utility of iterateMatchingCacheKeys(input)) rank(utility);
+    const themeLeaves = new Map<Record<string, unknown>, string[] | undefined>();
+    for (const parsed of orderParsedTemplatesForQuery([...templateCache.values()], input).templates) {
+      const choices = getTemplateExpansionChoices(parsed.parts, themeLeaves);
+      if (choices) rankFuzzyExpansions(ranking, choices, prefix, suffix, accept);
+    }
   }
 
   async function suggestFunctionTemplateCompletions(functionTemplates: readonly AutoCompleteFunction[], input: string, requestConfig: TeacssGenerator["config"], requestEpoch: number) {
@@ -610,68 +589,6 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
     return finishPrefixCandidates(collector);
   }
 
-  async function suggestFuzzyFunctionTemplateCompletions(functionTemplates: readonly AutoCompleteFunction[], input: string, requestConfig: TeacssGenerator["config"], requestEpoch: number) {
-    if (!functionTemplates.length) return [];
-    let selected: string[] = [];
-    const recoverySeen = new Set<string>();
-    const spareRecoveryWork: CandidateWork = { attempts: 0, characters: 0 };
-
-    for (let start = 0; start < functionTemplates.length; start += functionTemplateConcurrency) {
-      const batch = await mapWithConcurrency(functionTemplates.slice(start, start + functionTemplateConcurrency), functionTemplateConcurrency, (template) => callFunctionTemplate(template, input, requestConfig, requestEpoch));
-      if (isStaleRequest(requestConfig, requestEpoch)) return [];
-      const batchSource = interleaveCandidateSources(batch.filter((values): values is string[] => !!values?.length));
-      const batchAttemptBudget = distributedRangeBudget(maxQueryRecoveryAttempts, start, batch.length, functionTemplates.length);
-      const batchCharacterBudget = distributedRangeBudget(defaultFuzzyCandidateBudget.maxScannedCharacters, start, batch.length, functionTemplates.length);
-      const batchCandidates = selectBoundedFuzzyCandidates(batchSource, input, {
-        maxAttempts: batchAttemptBudget,
-        maxCandidates: maxSuggestions,
-        maxCharacters: aggregateFuzzyBudget.maxCharacters,
-        maxScannedCharacters: batchCharacterBudget,
-      });
-      selected = selectBoundedFuzzyCandidates([...selected, ...batchCandidates], input, {
-        maxAttempts: selected.length + batchCandidates.length,
-        maxCandidates: maxSuggestions,
-        maxCharacters: aggregateFuzzyBudget.maxCharacters,
-      });
-      const recoveryWork: CandidateWork = { attempts: 0, characters: 0 };
-      const recovered = selectBoundedFuzzyCandidates(iterateBoundedUniqueCandidates(batchSource, recoverySeen, recoveryWork, batchAttemptBudget, batchCharacterBudget, defaultFuzzyCandidateBudget.maxCandidateLength), input, {
-        maxAttempts: batchAttemptBudget,
-        maxCandidates: maxPrefixSuggestions,
-        maxCharacters: aggregateFuzzyBudget.maxCharacters,
-        maxScannedCharacters: batchCharacterBudget,
-      });
-      selected = selectBoundedFuzzyCandidates([...selected, ...recovered], input, {
-        maxAttempts: selected.length + recovered.length,
-        maxCandidates: maxSuggestions,
-        maxCharacters: aggregateFuzzyBudget.maxCharacters,
-      });
-      const fairOverflowWork: CandidateWork = { attempts: 0, characters: 0 };
-      const fairOverflowRecovered = selectBoundedFuzzyCandidates(iterateBoundedUniqueCandidates(batchSource, recoverySeen, fairOverflowWork, batchAttemptBudget, batchCharacterBudget, defaultFuzzyCandidateBudget.maxCandidateLength), input, {
-        maxAttempts: batchAttemptBudget,
-        maxCandidates: maxPrefixSuggestions,
-        maxCharacters: aggregateFuzzyBudget.maxCharacters,
-        maxScannedCharacters: batchCharacterBudget,
-      });
-      selected = selectBoundedFuzzyCandidates([...selected, ...fairOverflowRecovered], input, {
-        maxAttempts: selected.length + fairOverflowRecovered.length,
-        maxCandidates: maxSuggestions,
-        maxCharacters: aggregateFuzzyBudget.maxCharacters,
-      });
-      const spareRecovered = selectBoundedFuzzyCandidates(iterateBoundedUniqueCandidates(batchSource, recoverySeen, spareRecoveryWork, maxQueryRecoveryAttempts, defaultFuzzyCandidateBudget.maxScannedCharacters, defaultFuzzyCandidateBudget.maxCandidateLength), input, {
-        maxAttempts: maxQueryRecoveryAttempts - spareRecoveryWork.attempts,
-        maxCandidates: maxPrefixSuggestions,
-        maxCharacters: aggregateFuzzyBudget.maxCharacters,
-        maxScannedCharacters: defaultFuzzyCandidateBudget.maxScannedCharacters - spareRecoveryWork.characters,
-      });
-      selected = selectBoundedFuzzyCandidates([...selected, ...spareRecovered], input, {
-        maxAttempts: selected.length + spareRecovered.length,
-        maxCandidates: maxSuggestions,
-        maxCharacters: aggregateFuzzyBudget.maxCharacters,
-      });
-    }
-    return selected;
-  }
-
   async function callFunctionTemplate(template: AutoCompleteFunction, input: string, requestConfig: TeacssGenerator["config"], requestEpoch: number) {
     const limiter = functionTemplateLimiter;
     await acquireFunctionTemplateSlot(limiter);
@@ -701,67 +618,13 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
     else limiter.active--;
   }
 
-  function searchFuzzyCandidates(candidates: readonly string[], input: string, index?: { find: (input: string) => Array<{ item: string }> }, knownCharacters?: number) {
-    const candidateCharacters = knownCharacters ?? candidates.reduce((total, candidate) => total + candidate.length, 0);
-    if (shouldUseLinearFuzzyMatch(input, candidateCharacters)) {
-      return selectBoundedFuzzyCandidates(candidates, input, {
-        maxCandidates: maxSuggestions,
-        maxCharacters: aggregateFuzzyBudget.maxCharacters,
-      });
-    }
-    const fuzzyIndex =
-      index ??
-      new Fzf(candidates, {
-        fuzzy: "v1",
-        limit: maxSuggestions,
-        tiebreakers: [byStartAsc, byLengthAsc],
-      });
-    return fuzzyIndex.find(input).map((match) => match.item);
-  }
-
-  function getStableFuzzyIndex() {
-    if (stableFuzzyIndex) return stableFuzzyIndex;
-
-    const candidates = new Set<string>();
-    let candidateCharacters = 0;
-    let attempts = 0;
-    const addCandidate = (candidate: string) => {
-      if (!candidate || candidates.has(candidate) || candidate.length > aggregateFuzzyBudget.maxCandidateLength) return false;
-      if (candidates.size === aggregateFuzzyBudget.maxCandidates || candidateCharacters + candidate.length > aggregateFuzzyBudget.maxCharacters) return false;
-      candidates.add(candidate);
-      candidateCharacters += candidate.length;
-      return true;
-    };
-
-    let staticIndex = 0;
-    while (staticIndex < staticUtils.length && attempts < aggregateFuzzyBudget.maxAttempts && candidates.size < aggregateFuzzyBudget.maxCandidates && candidateCharacters < aggregateFuzzyBudget.maxCharacters) {
-      const candidate = staticUtils[staticIndex++];
-      attempts++;
-      if (addCandidate(candidate)) indexedStaticUtils.add(candidate);
-    }
-
-    stableFuzzyCandidates = [...candidates];
-    stableFuzzyCharacters = candidateCharacters;
-    stableFuzzyIndex = new Fzf(stableFuzzyCandidates, {
-      fuzzy: "v1",
-      limit: maxSuggestions,
-      tiebreakers: [byStartAsc, byLengthAsc],
-    });
-    return stableFuzzyIndex;
-  }
-
-  function* unindexedStaticCandidates() {
-    for (const candidate of staticUtils) {
-      if (!indexedStaticUtils.has(candidate)) yield candidate;
-    }
-  }
-
   function suggestParsedTemplateCompletions(input: string) {
     const collector = createPrefixCandidateCollector(maxSuggestions);
     let attempts = 0;
     let characters = 0;
     let scans = 0;
-    const parsedTemplates = orderParsedTemplatesForQuery([...templateCache.values()], input).templates.slice(0, maxParsedTemplateProbes);
+    const { reachedCount, templates } = orderParsedTemplatesForQuery([...templateCache.values()], input);
+    const parsedTemplates = templates.slice(0, maxParsedTemplateProbes);
 
     for (let index = 0; index < parsedTemplates.length; index++) {
       const remainingAttempts = maxQueryRecoveryAttempts - attempts;
@@ -769,7 +632,7 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
       const remainingScans = maxParsedTemplateDiscoveryScans - scans;
       if (remainingCharacters <= 0 || remainingAttempts <= 0 || remainingScans <= 0 || !hasPrefixCandidateBudget(collector)) break;
 
-      const remainingTemplates = parsedTemplates.length - index;
+      const remainingTemplates = (index < reachedCount ? reachedCount : parsedTemplates.length) - index;
       const templateAttempts = Math.max(1, Math.floor(remainingAttempts / remainingTemplates));
       const generated = suggestAutocompleteStrictPrefix(parsedTemplates[index], input, {
         maxAttempts: templateAttempts,
@@ -788,89 +651,20 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
     return finishPrefixCandidates(collector);
   }
 
-  function suggestParsedTemplatePrefixes(input: string) {
-    const suggestions: string[] = [];
-    const seen = new Set<string>();
-    let characters = 0;
-    let attempts = 0;
-    let candidates = 0;
-    let scans = 0;
-    const parsedTemplates = orderParsedTemplatesForQuery([...templateCache.values()], input).templates.slice(0, maxParsedTemplateProbes);
-
-    const addCandidate = (candidate: string) => {
-      if (!candidate || seen.has(candidate) || candidate.length > defaultFuzzyCandidateBudget.maxCandidateLength || candidates >= aggregateFuzzyBudget.maxCandidates || characters + candidate.length > aggregateFuzzyBudget.maxCharacters) return;
-      seen.add(candidate);
-      suggestions.push(candidate);
-      candidates++;
-      characters += candidate.length;
-    };
-
-    let discoveryScans = 0;
-    for (const candidate of selectBoundedFuzzyCandidates(discoverPrefixCandidates(), input, { maxAttempts: maxParsedTemplateProbes, maxCandidates: maxPrefixSuggestions, maxCharacters: aggregateFuzzyBudget.maxCharacters })) addCandidate(candidate);
-
-    const poolTemplateLimit = Math.max(1, Math.floor(Math.min(aggregateFuzzyBudget.maxAttempts, aggregateFuzzyBudget.maxCandidates - candidates) / 2));
-    const poolTemplates = sampleSourceRange(parsedTemplates, poolTemplateLimit);
-    for (let index = 0; index < poolTemplates.length; index++) {
-      const remainingAttempts = aggregateFuzzyBudget.maxAttempts - attempts;
-      const remainingCandidates = aggregateFuzzyBudget.maxCandidates - candidates;
-      const remainingCharacters = aggregateFuzzyBudget.maxCharacters - characters;
-      const remainingScans = aggregateFuzzyBudget.maxScans - scans;
-      if (remainingAttempts <= 0 || remainingCandidates <= 0 || remainingCharacters <= 0 || remainingScans <= 0) break;
-
-      const remainingTemplates = poolTemplates.length - index;
-      const budget = {
-        maxAttempts: Math.max(2, Math.floor(remainingAttempts / remainingTemplates)),
-        maxCandidates: Math.max(2, Math.floor(remainingCandidates / remainingTemplates)),
-        maxCharacters: Math.max(1, Math.floor(remainingCharacters / remainingTemplates)),
-        maxScans: Math.max(1, Math.floor(remainingScans / remainingTemplates)),
-      };
-      let generatedCandidates: string[];
-      if (input.length <= 1) {
-        const generated = suggestAutocompleteStrictPrefix(poolTemplates[index], input, budget);
-        generatedCandidates = generated.suggestions;
-        attempts += generated.attempts;
-        scans += generated.scans;
-      } else {
-        const generated = getFuzzyCandidates(poolTemplates[index].parts, budget, input);
-        generatedCandidates = generated.candidates;
-        attempts += generated.attempts;
-        scans += generated.scans;
-      }
-      for (const candidate of generatedCandidates) addCandidate(candidate);
-    }
-    return selectBoundedFuzzyCandidates(suggestions, input, {
-      maxAttempts: aggregateFuzzyBudget.maxAttempts,
-      maxCandidates: maxPrefixSuggestions,
-      maxCharacters: aggregateFuzzyBudget.maxCharacters,
-    });
-
-    function* discoverPrefixCandidates() {
-      for (let index = 0; index < parsedTemplates.length; index++) {
-        const remainingScans = maxParsedTemplateDiscoveryScans - discoveryScans;
-        if (remainingScans <= 0) return;
-
-        const remainingTemplates = parsedTemplates.length - index;
-        const generated = (input.length <= 1 ? suggestAutocompleteStrictPrefix : suggestAutocompletePrefix)(parsedTemplates[index], input, {
-          maxAttempts: 1,
-          maxCandidates: 1,
-          maxCharacters: defaultFuzzyCandidateBudget.maxCandidateLength,
-          maxScans: Math.max(1, Math.floor(remainingScans / remainingTemplates)),
-        });
-        discoveryScans += generated.scans;
-        yield* generated.suggestions;
-      }
-    }
-  }
-
   function reset() {
     const nextConfig = generator.config;
     const nextStaticUtils = [...Object.keys(nextConfig.rulesStaticMap), ...nextConfig.shortcuts.filter((i) => typeof i[0] === "string").map((i) => i[0] as string)];
     const nextTemplates = [...(nextConfig.autocomplete.templates || []), ...nextConfig.rulesDynamic.flatMap((i) => toArray(i?.[2]?.autocomplete || [])), ...nextConfig.shortcuts.flatMap((i) => toArray(i?.[2]?.autocomplete || [])), ...nextConfig.variants.flatMap((v) => toArray(v.autocomplete || []))];
     const nextTemplateCache = new Map<string, ParsedAutocompleteTemplate>();
     const nextErrorCache = new Map<string, AutocompleteParseError[]>();
+    const nextConditionNames = new Set<string>();
 
     for (const template of nextTemplates) {
       if (typeof template !== "function") {
+        if (template.startsWith("@")) {
+          nextConditionNames.add(template.slice(1));
+          continue;
+        }
         if (nextTemplateCache.has(template) || nextErrorCache.has(template)) {
           continue;
         }
@@ -897,6 +691,7 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
     currentConfig = nextConfig;
     staticUtils = nextStaticUtils;
     sortedStaticUtils = undefined;
+    conditionNames = [...nextConditionNames];
     templates.length = 0;
     templates.push(...nextTemplates);
     templateCache.clear();
@@ -906,10 +701,6 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
     functionTemplateLimiter = createFunctionTemplateLimiter();
     errorCache.clear();
     for (const [template, errors] of nextErrorCache) errorCache.set(template, errors);
-    stableFuzzyIndex = undefined;
-    stableFuzzyCandidates = [];
-    stableFuzzyCharacters = 0;
-    indexedStaticUtils.clear();
     matchedUtils.clear();
   }
 
@@ -952,8 +743,7 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
 
   function processSuggestions(suggestions: (string[] | undefined)[], prefix = "", suffix = "") {
     const filtered = uniq(suggestions.flat()).filter((i): i is string => !!(i && !i.endsWith("-") && !generator.isBlocked(i) && !generator.isBlocked(prefix + i + suffix)));
-    if (matchType !== "fuzzy") filtered.sort(comparePrefixSuggestions);
-    const mapped = filtered.map((i) => prefix + i + suffix);
-    return matchType === "fuzzy" ? mapped : selectPrefixSourceCandidates(mapped);
+    filtered.sort(comparePrefixSuggestions);
+    return selectPrefixSourceCandidates(filtered.map((i) => prefix + i + suffix));
   }
 }

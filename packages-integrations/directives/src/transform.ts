@@ -1,3 +1,4 @@
+import { type CssDialect, cssDialectOf, customPropertyValueEnd, declarationStartsAfter } from "@teacss/config";
 import type { MagicStringLike, StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { toArray } from "@teacss/core";
 import { hasIconFn, hasThemeFn, transformThemeString } from "@teacss/rule-helpers";
@@ -42,32 +43,45 @@ function closedString(css: string, start: number): { close: number; lineBreaks: 
 /**
  * `css` with each line break inside a closed string read as a space, so a
  * quoted `@apply` list may span lines, and, for Sass, Less and Stylus, each
- * `//` comment outside strings, block comments and an unquoted `url(//cdn…)`
- * blanked; Sass maps and argument lists may hold one. A string still open at
+ * `//` comment outside strings, block comments, an unquoted `url(//cdn…)` and a
+ * custom property's value blanked; Sass maps and argument lists may hold one.
+ * `keepsValue` names the custom properties whose value holds no comment. A string still open at
  * the end keeps its line breaks, so it ends at the line as CSS reads it instead
  * of taking in the rest of the file. The length is kept, so offsets still
  * address `css`. Also returns the deepest block nesting, and whether an unquoted
  * `url(` runs to the end of the text.
  */
-function parseSource(css: string, lineComments: boolean): { source: string; blockDepth: number; unclosedUrl: boolean } {
+function parseSource(css: string, dialect: CssDialect, keepsValue: (property: string) => boolean): { source: string; blockDepth: number; unclosedUrl: boolean } {
+  const lineComments = dialect !== "css";
   let output = "";
   let copied = 0;
   let depth = 0;
   let blockDepth = 0;
   let parens = 0;
   let unclosedUrl = false;
+  let declarationStart = true;
   for (let index = 0; index < css.length; index++) {
     const character = css[index];
     if (character === "/" && css[index + 1] === "*") {
       const close = css.indexOf("*/", index + 2);
       index = close === -1 ? css.length : close + 1;
-    } else if (lineComments && character === "/" && css[index + 1] === "/") {
-      const lineEnd = css.indexOf("\n", index);
-      const end = lineEnd === -1 ? css.length : lineEnd;
+      continue;
+    }
+    if (lineComments && character === "/" && css[index + 1] === "/") {
+      let end = index;
+      while (end < css.length && css[end] !== "\n" && css[end] !== "\r" && css[end] !== "\f") end++;
       output += css.slice(copied, index) + " ".repeat(end - index);
       copied = end;
       index = end - 1;
-    } else if (character === "\\") index++;
+      continue;
+    }
+    if (lineComments && declarationStart && customPropertyValueEnd(css, index, dialect) > index && keepsValue(/^--[\w-]*/.exec(css.slice(index, index + 256))![0])) {
+      index = customPropertyValueEnd(css, index, dialect) - 1;
+      declarationStart = false;
+      continue;
+    }
+    declarationStart = declarationStartsAfter(character, declarationStart, dialect);
+    if (character === "\\") index++;
     else if (character === '"' || character === "'") {
       const string = closedString(css, index);
       if (string) {
@@ -107,15 +121,17 @@ function hasIndentedDirective(source: string, start: number, end: number, direct
 
 export async function transformDirectives(code: MagicStringLike, generator: TeacssGenerator, options: TransformerDirectivesOptions, filename?: string) {
   const preprocessor = preprocessorExtension(filename);
-  const { source, blockDepth, unclosedUrl } = parseSource(code.original, preprocessor !== undefined);
   const applyVariable = toArray((options.applyVariable ?? ["--at-apply"]) || []);
+  // An apply variable's value is a list TeaCSS reads, so its comments go.
+  const keepsValue = (property: string) => !applyVariable.includes(property);
+  const { source, blockDepth, unclosedUrl } = parseSource(code.original, cssDialectOf(filename), keepsValue);
   const hasApply = source.includes("@apply") || applyVariable.some((variable) => source.includes(variable));
   const hasScreen = source.includes("@screen");
   const hasFn = hasThemeFn(source) || hasIconFn(source);
 
   // Entry directives strayed into a non-entry stylesheet (an @import'ed
   // shortcut/safelist file) are config input, not CSS — drop them from the output.
-  const stripped = hasStrayEntryDirectives(source) ? stripStrayEntryDirectives(code, source) : new Set<number>();
+  const stripped = hasStrayEntryDirectives(source) ? stripStrayEntryDirectives(code, source, cssDialectOf(filename)) : new Set<number>();
 
   if (!hasApply && !hasFn && !hasScreen) return;
   if (preprocessor === "sass") throw new Error(`TeaCSS directives need braces; indented Sass is not supported, write it as SCSS${filename ? ` in ${filename}` : ""}`);
@@ -266,6 +282,14 @@ function rejectThemeCalls(walk: Walk, span: Span) {
   if (themeCalls(walk, span).length) throw new Error(`[@teacss] theme() cannot be resolved in "${walk.source.slice(...span).trim()}"; use it in a declaration value, an at-rule condition or a preprocessor value${walk.filename ? ` in ${walk.filename}` : ""}`);
 }
 
+/** `icon()` is a `url()`, which no selector or at-rule prelude reads; in a preprocessor file a function of its own may share the name. */
+function rejectIconCalls({ source, hasFn, filename }: Walk, [start, end]: Span) {
+  const text = source.slice(start, end);
+  if (!hasFn || !hasIconFn(text)) return;
+  const calls = findFunctionNodes(text, start, (call, previous) => previous !== "." && previous !== "#" && /^icon\(\s*["']/.test(call));
+  if (calls.length) throw new Error(`[@teacss] icon() cannot be resolved in "${text.trim()}"; use it in a declaration value${filename ? ` in ${filename}` : ""}`);
+}
+
 /** What the span reads once its `theme()` calls are resolved. */
 async function resolveThemeCalls(walk: Walk, span: Span, property: string | undefined, literalColors: boolean): Promise<string> {
   let resolved = walk.source.slice(...span);
@@ -280,14 +304,16 @@ async function resolveThemeCalls(walk: Walk, span: Span, property: string | unde
 async function walkHead(walk: Walk, span: Span): Promise<string> {
   if (walk.preprocessor) return resolveThemeCalls(walk, span, "value", walk.literalColors);
   rejectThemeCalls(walk, span);
+  rejectIconCalls(walk, span);
   return walk.source.slice(...span);
 }
 
 /** What an at-rule prelude reads once its `theme()` calls are resolved; a Sass callee or definition name is no call. */
 async function walkPrelude(walk: Walk, item: AtRuleItem): Promise<string> {
   const [start, end] = item.prelude;
-  const callee = /^(?:include|mixin|function)$/.test(item.name) ? (/^[\w.-]+/.exec(walk.source.slice(start, end))?.[0].length ?? 0) : 0;
-  const condition = /^(?:media|supports|container)$/i.test(item.name);
+  const callee = /^(?:include|mixin|function)$/.test(item.name) ? (/^(?:\s|\/\*[\s\S]*?\*\/)*[\w.-]+/.exec(walk.source.slice(start, end))?.[0].length ?? 0) : 0;
+  const condition = /^(?:media|supports|container|custom-media|import)$/i.test(item.name);
+  if (!walk.preprocessor) rejectIconCalls(walk, [start + callee, end]);
   if (!condition && !walk.preprocessor) {
     rejectThemeCalls(walk, [start + callee, end]);
     return walk.source.slice(start, end);

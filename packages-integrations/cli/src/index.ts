@@ -1,12 +1,13 @@
-import { existsSync, promises as fs, watch as watchFileSystem } from "node:fs";
+import { existsSync, promises as fs, statSync, watch as watchFileSystem } from "node:fs";
+import { posix } from "node:path";
 import process from "node:process";
 import { ROLE_DIRECTIVES, scanTopLevelAtRules } from "@teacss/config";
-import { createSourceDeclarationCheck, planSourceWatches, probeSourceDeclarations, SourceWatchRegistry, scanSourceFiles, sourceDeclarationMemberPaths, sourceDeclarationStateOf, sourceDeclarationWatchTargets } from "@teacss/config/internal/source-scan";
+import { createSourceDeclarationCheck, directorySources, planSourceWatches, probeSourceDeclarations, SourceWatchRegistry, scanSourceFiles, sourceDeclarationMemberPaths, sourceDeclarationStateOf, sourceDeclarationWatchTargets } from "@teacss/config/internal/source-scan";
 import type { ResolvedConfig, UserConfig } from "@teacss/core";
 import { hash, toArray } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
 import { createContext } from "@teacss/runtime";
-import { writeBundledAssets } from "@teacss/runtime/internal/bundled-assets";
+import { isBundledAssetFile, writeBundledAssets } from "@teacss/runtime/internal/bundled-assets";
 import { cyan, dim, green } from "colorette";
 import { consola, createConsola } from "consola";
 import { basename, dirname, normalize, relative, resolve } from "pathe";
@@ -15,12 +16,22 @@ import { debugDetailsTable } from "./debug";
 import { PrettyError, reportError } from "./errors";
 import { canRewriteFileEntry, createFileEntryCacheState, invalidateFileEntry, markFileEntryRewritten, type PreparedFileEntry, prepareFileEntries, releaseRemovedFileEntries } from "./file-entry-cache";
 import type { CliOptions, CliWatchSession, FileEntryItem, ResolvedCliOptions } from "./types";
-import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputAncestor, isOutputFile, isWatchPathRelevant, outputTempPath, planWatchRootReconciliation, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, waitForWatcherReady } from "./watcher";
+import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isIgnoredDirectory, isOutputAncestor, isOutputFile, isWatchPathRelevant, outputTempPath, planWatchRootReconciliation, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, resolveWatchTargets, waitForWatcherReady } from "./watcher";
 
 export type { CliOptions, CliWatchSession } from "./types";
 
 const FILE_READ_BATCH_SIZE = 32;
 const declarationSnapshots = new WeakMap<object, ReturnType<typeof sourceDeclarationStateOf>>();
+const loadedConfigSourceStates = new WeakMap<object, Map<string, string>>();
+
+function configSourceState(file: string) {
+  try {
+    const stats = statSync(file);
+    return `${stats.mtimeMs}:${stats.ctimeMs}:${stats.size}:${stats.ino}`;
+  } catch (error) {
+    return (error as NodeJS.ErrnoException).code ?? String(error);
+  }
+}
 
 async function readFilesInOrder(files: readonly string[], consume: (file: string, code: string) => void) {
   for (let offset = 0; offset < files.length; offset += FILE_READ_BATCH_SIZE) {
@@ -96,6 +107,7 @@ export async function initializeConfig(options: CliOptions) {
   // defaults (an explicit config-file `unmatched` still wins).
   const ctx = createContext<UserConfig>(configPath, { transformers: [transformerDirectives()], ...(options.unmatched !== undefined ? { unmatched: options.unmatched } : {}) }, (result) => {
     declarationSnapshots.set(ctx, sourceDeclarationStateOf(result));
+    loadedConfigSourceStates.set(ctx, new Map(resolveConfigWatchFiles(cwd, configPath, result.sources).map((file) => [file, configSourceState(file)])));
   });
   await ctx.updateRoot(cwd);
   await applyStandalonePreset(ctx, preset);
@@ -240,6 +252,127 @@ async function writeOutput(file: string, css: string) {
   }
 }
 
+const CSS_COMMENT = String.raw`/\*[\s\S]*?(?:\*/|$)`;
+const CSS_ESCAPE = String.raw`\\[\s\S]`;
+const CSS_STRING_WITH_URL_LEAD = String.raw`(?<lead>@import(?:\s|/\*[\s\S]*?\*/)*|(?<![\w-])(?<urlOpen>url\()\s*)?(?<quote>["'])(?<quoted>(?:\\[\s\S]|(?!\k<quote>)[^\\\n])*)\k<quote>`;
+const CSS_UNQUOTED_URL = String.raw`(?<![\w-])(?<urlLead>url\(\s*)(?<unquoted>(?:\\[\s\S]|[^\s"'()\\])+)(?=\s*\))`;
+const CSS_FUNCTION_OPEN = String.raw`(?<open>(?<name>(?<![\w-])[\w-]+)?\()`;
+const CSS_FUNCTION_CLOSE = String.raw`(?<close>\))`;
+const CSS_URL_RE = new RegExp([CSS_COMMENT, CSS_ESCAPE, CSS_STRING_WITH_URL_LEAD, CSS_UNQUOTED_URL, CSS_FUNCTION_OPEN, CSS_FUNCTION_CLOSE].join("|"), "gi");
+
+const ANCHORED_URL_RE = /^(?:[a-z][\w+.-]*:|[#/\\])/i;
+const RELATIVE_URL_RE = /^\.\.?\//;
+const IMAGE_SET_FUNCTIONS = new Set(["image-set", "-webkit-image-set"]);
+
+const encodeUrlPath = (path: string) => path.replace(/[\t\n\f\r "#%'()?\\]/g, (char) => `%${char.charCodeAt(0).toString(16).padStart(2, "0").toUpperCase()}`);
+const dotRelative = (path: string) => (path.startsWith(".") ? path : `./${path}`);
+
+/** The file name a URL path names, with its CSS escapes and percent escapes read. */
+function decodeUrlPath(path: string) {
+  const unescaped = path.replace(/\\(?:([\da-f]{1,6})[ \t\n\f]?|([^\n\r\f]))/gi, (_, hex: string | undefined, char: string | undefined) => (hex ? String.fromCodePoint(Math.min(Number.parseInt(hex, 16), 0x10ffff) || 0xfffd) : char!));
+  try {
+    return decodeURIComponent(unescaped);
+  } catch {
+    return unescaped;
+  }
+}
+
+function rebaseCssUrls(css: string, file: string, toDir: string) {
+  const prefix = encodeUrlPath(relative(toDir, dirname(file)));
+  const source = encodeUrlPath(relative(toDir, file));
+  const isBundlerSpecifier = (path: string) => !RELATIVE_URL_RE.test(path) && !existsSync(resolve(dirname(file), decodeUrlPath(path)));
+  const rebase = (url: string) => {
+    // A query-only URL resolves to the stylesheet itself.
+    if (url.startsWith("?")) return `${dotRelative(source)}${url}`;
+    if (!url || !prefix || ANCHORED_URL_RE.test(url)) return url;
+    const pathEnd = url.search(/[#?]|$/);
+    const path = url.slice(0, pathEnd);
+    if (isBundlerSpecifier(path)) return url;
+    return `${dotRelative(posix.join(prefix, path))}${url.slice(pathEnd)}`;
+  };
+  const functions: (string | undefined)[] = [];
+  return css.replace(CSS_URL_RE, (...match) => {
+    const { lead, urlOpen, quote, quoted, urlLead, unquoted, open, name, close }: Partial<Record<string, string>> = match.at(-1);
+    if (unquoted !== undefined) {
+      functions.push("url");
+      return `${urlLead}${rebase(unquoted)}`;
+    }
+    if (quoted !== undefined) {
+      if (urlOpen !== undefined) functions.push("url");
+      // A bare string directly inside `image-set()` is a URL.
+      if (lead === undefined && !IMAGE_SET_FUNCTIONS.has(functions.at(-1) ?? "")) return match[0];
+      return `${lead ?? ""}${quote}${rebase(quoted)}${quote}`;
+    }
+    if (open !== undefined) functions.push(name?.toLowerCase());
+    else if (close !== undefined) functions.pop();
+    return match[0];
+  });
+}
+
+const CSS_COMMENT_RE = new RegExp(CSS_COMMENT, "g");
+const LINE_END_RE = /[ \t]*\r?\n/y;
+
+interface LeadingRule {
+  start: number;
+  end: number;
+  text: string;
+  kind: "charset" | "layer" | "import";
+}
+
+/** The rules of one merged CSS source that must lead a stylesheet, found as `spliceEntry` finds them in an entry. */
+function leadingRules(css: string) {
+  const rules: LeadingRule[] = [];
+  let leading = true;
+  let cursor = 0;
+  for (const rule of scanTopLevelAtRules(css)) {
+    leading &&= !css.slice(cursor, rule.start).replace(CSS_COMMENT_RE, "").trim();
+    cursor = rule.end;
+    const name = rule.name.toLowerCase();
+    const text = css.slice(rule.start, rule.end);
+    const ended = `${text.trimEnd()};`;
+    if (name === "charset" && rule.terminator === ";") rules.push({ start: rule.start, end: rule.end, text, kind: "charset" });
+    else if (name === "import" && rule.terminator === ";") rules.push({ start: rule.start, end: rule.end, text, kind: "import" });
+    else if (name === "import" && rule.terminator === "eof" && scanTopLevelAtRules(ended)[0]?.terminator === ";") rules.push({ start: rule.start, end: rule.end, text: ended, kind: "import" });
+    else if (name === "layer" && leading && rule.terminator === ";") rules.push({ start: rule.start, end: rule.end, text, kind: "layer" });
+    else leading = false;
+  }
+  return rules;
+}
+
+const UTF8_CHARSET_RE = /^@charset\s*(["'])utf-8\1\s*;$/i;
+
+/**
+ * A browser ignores an `@import` after any other rule, so merged sources lead the output with their `@import`
+ * rules in source order, after the first `@charset` that declares UTF-8, the encoding the output is written in;
+ * every other `@charset` is dropped. The `@layer` statements leading each source up to the last one with an
+ * import go with them, so the layers they declare keep their order.
+ */
+function hoistLeadingRules(sources: readonly string[]) {
+  const scanned = sources.map((css) => ({ css, rules: leadingRules(css) }));
+  const lastImport = scanned.map(({ rules }) => rules.some((rule) => rule.kind === "import")).lastIndexOf(true);
+  const charset = scanned.flatMap(({ rules }) => rules).find((rule) => rule.kind === "charset" && UTF8_CHARSET_RE.test(rule.text));
+  const prelude = charset ? [charset.text] : [];
+  const bodies: string[] = [];
+  scanned.forEach(({ css, rules }, index) => {
+    let body = "";
+    let cursor = 0;
+    for (const rule of rules) {
+      if (rule.kind === "layer" && index > lastImport) continue;
+      if (rule.kind !== "charset") prelude.push(rule.text);
+      body += css.slice(cursor, rule.start);
+      LINE_END_RE.lastIndex = rule.end;
+      cursor = LINE_END_RE.test(css) ? LINE_END_RE.lastIndex : rule.end;
+    }
+    bodies.push(body + css.slice(cursor));
+  });
+  return { prelude, bodies };
+}
+
+function expandDirectoryPatterns(patterns: readonly string[], cwd: string) {
+  const directories = new Set(directorySources(patterns, cwd).map(({ pattern }) => pattern));
+  return patterns.map((pattern) => (directories.has(pattern) ? `${pattern.replace(/\/+$/, "")}/**` : pattern));
+}
+
 async function parseEntries(options: ResolvedCliOptions, cache: Map<string, FileEntryItem[]>) {
   const newCache = new Map<string, FileEntryItem[]>();
   const reusableEntries = new Map<string, FileEntryItem[]>();
@@ -259,7 +392,7 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
   for (const entry of options.entries) {
     const { outFile, rewrite } = entry;
     const unreadable = new Set<string>();
-    const files = await scanSourceFiles(entry.patterns, { cwd: options.cwd, expandDirectories: false, onUnreadableDirectory: (directory) => unreadable.add(directory) });
+    const files = await scanSourceFiles(expandDirectoryPatterns(entry.patterns, options.cwd), { cwd: options.cwd, expandDirectories: false, onUnreadableDirectory: (directory) => unreadable.add(directory), skipBelowBase: isIgnoredDirectory });
     for (const directory of [...unreadable].sort()) consola.warn(`Could not list ${directory}; its files were not scanned.`);
     const singleKey = outFile.replace(/(\.css)?$/, "-merged.css");
     const realFiles = new Map(await Promise.all(files.map(async (file) => [file, await realPath(file)] as const)));
@@ -270,7 +403,7 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
     const realOutFile = await realPath(resolve(options.cwd, outFile));
     const realSingleFile = await realPath(resolve(options.cwd, singleKey));
     const isMultiOutput = (file: string) => entry.splitCss === "multi" && isMultiOutputPath(options.cwd, file);
-    const sourceFiles = files.filter((file) => realFiles.get(file) !== realOutFile && realFiles.get(file) !== realSingleFile && !isMultiOutput(file));
+    const sourceFiles = files.filter((file) => realFiles.get(file) !== realOutFile && realFiles.get(file) !== realSingleFile && !isMultiOutput(file) && !isBundledAssetFile(file));
     const cssFiles = sourceFiles.filter((file) => file.endsWith(".css"));
     const otherFiles = sourceFiles.filter((file) => !file.endsWith(".css"));
 
@@ -288,17 +421,22 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
     };
 
     await readFilesInOrder(otherFiles, (file, code) => addToCache(file, code, outFile));
+    const authoredCss: [file: string, code: string][] = [];
     await readFilesInOrder(cssFiles, (file, code) => {
+      if (!isSealedOutput(code)) authoredCss.push([file, code]);
+    });
+    const authoredCount = otherFiles.length + authoredCss.length;
+    for (const [file, code] of authoredCss) {
       if (entry.splitCss === true) {
         addToCache(file, code, outFile);
       } else if (entry.splitCss === "single") {
         addToCache(file, code, singleKey);
       } else if (entry.splitCss === "multi") {
         const currentOutFile = file.replace(/(\.css)?$/, `-${multiOutputSuffix(options.cwd, file)}.css`);
-        addToCache(file, code, sourceFiles.length > 1 ? currentOutFile : outFile);
+        addToCache(file, code, authoredCount > 1 ? currentOutFile : outFile);
       }
       // false: discard CSS files
-    });
+    }
 
     // An output whose sources are gone regenerates empty rather than keeping stale CSS.
     for (const key of [outFile, singleKey]) {
@@ -437,7 +575,8 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
     };
     const watchedFiles = resolveWatchFiles(options, sourceFiles, hostConfigSources(Array.from(configSources)));
     let watchTargets = new Set(watchedFiles.map(normalize));
-    let watchedRoots = new Set(resolveExistingWatchRoots(watchedFiles));
+    let namedPaths = resolveWatchTargets(watchedFiles);
+    let watchedRoots = new Set(resolveExistingWatchRoots(namedPaths));
     const watcher = await getWatcher(
       options,
       (type, file) => {
@@ -447,8 +586,8 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
         if (canHandleEvents && isOutputAncestor(options.cwd, fileCache.keys(), file)) return;
         queueWatchEvent(type, file);
       },
-      [...watchedRoots],
-      () => watchedRoots,
+      namedPaths,
+      () => namedPaths,
     ).catch((error) => {
       declarationWatchers.retire();
       throw error;
@@ -471,9 +610,11 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
     const latestEvents = new Map<string, string>();
     let needsRescan = false;
     let configEvent: [string, string] | undefined;
+    const loaded = loadedConfigSourceStates.get(ctx);
     for (const [type, file] of startupEvents) {
       const absolutePath = resolve(options.cwd, file);
-      if (configSources.has(absolutePath)) {
+      // The first scan reports every existing config source; only one that changed since loading reloads.
+      if (configSources.has(absolutePath) && configSourceState(absolutePath) !== loaded?.get(absolutePath)) {
         configEvent = [type, file];
       } else if (type === "add" || type === "addDir" || type === "unlinkDir") {
         needsRescan = true;
@@ -490,6 +631,7 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
     }
     queuedEvents.length = 0;
     void scheduleWatchEvent("declarations", options.cwd);
+    reportWatchedPaths();
 
     const integrity = createSourceDeclarationCheck(
       () => declarationSnapshots.get(ctx),
@@ -511,10 +653,14 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
 
       const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((file) => file.id));
       const nextWatchFiles = resolveWatchFiles(options, sourceFiles, hostConfigSources(nextConfigSources));
-      const nextRoots = new Set(resolveExistingWatchRoots(nextWatchFiles));
+      const previouslyNamed = new Set(namedPaths);
+      namedPaths = resolveWatchTargets(nextWatchFiles);
+      const nextRoots = new Set(resolveExistingWatchRoots(namedPaths));
       const reconciliation = planWatchRootReconciliation(watchedRoots, nextRoots);
       watchedRoots = new Set(reconciliation.watched);
-      if (reconciliation.added.length) watcher.add(reconciliation.added);
+      // The watcher looks at a directory it ignored again only when its parent's entries change, so a path named below one is added itself.
+      const added = [...new Set([...reconciliation.added, ...namedPaths.filter((path) => !previouslyNamed.has(path))])];
+      if (added.length) watcher.add(added);
       if (disposed) return;
       watchTargets = new Set(nextWatchFiles.map(normalize));
       if (reconciliation.removed.length) await watcher.unwatch(reconciliation.removed);
@@ -549,10 +695,13 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       }
       if (operationError) throw operationError.cause;
       if (disposed) return;
-      const currentConfigSources = ctx.getConfigFileList().map(normalize);
 
       if (type === "change") logger.info(`${cyan(basename(file))} changed, setting new config`);
-      logger.info(`Watching for changes in ${[...options.entries.flatMap((i) => i.patterns), ...currentConfigSources].map(cyan).join(", ")}`);
+      reportWatchedPaths();
+    }
+
+    function reportWatchedPaths() {
+      logger.info(`Watching for changes in ${[...options.entries.flatMap((i) => i.patterns), ...ctx.getConfigFileList().map(normalize)].map(cyan).join(", ")}`);
     }
 
     async function handleSourceEvent(type: string, file: string, absolutePath: string) {
@@ -610,6 +759,8 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       }
 
       if (configSources.has(absolutePath)) {
+        // A config source reconciling starts watching reports itself as added; the load that named it already read it.
+        if (type === "add" && configSourceState(absolutePath) === loadedConfigSourceStates.get(ctx)?.get(absolutePath)) return;
         await handleConfigSourceEvent(type, file);
       } else {
         await handleSourceEvent(type, file, absolutePath);
@@ -645,14 +796,15 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
   const { ctx } = options;
   const tokens = new Set<string>();
   const rewriter = [];
-  const css = [];
+  const cssSources: { id: string; css: string }[] = [];
   const annotateCssSources = !process.env.CI && process.env.NODE_ENV !== "test" && !options.minify;
+  const outFileResolved = resolve(options.cwd, outFile);
 
   for (const file of files) {
     const prepared = preparedFiles.get(file)!;
     const { input } = prepared;
     if (input && file.id.endsWith(".css")) {
-      css.push(annotateCssSources ? `/* Source: ${relative(options.cwd, file.id)} */\n${input}`.trim() : input);
+      cssSources.push({ id: file.id, css: options.stdout ? input : rebaseCssUrls(input, file.id, dirname(outFileResolved)) });
     } else {
       prepared.tokens.forEach((token) => tokens.add(token));
     }
@@ -692,10 +844,14 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
     minify: options.minify,
   });
 
+  // A byte order mark anywhere but the start of a stylesheet is part of the next token.
+  const bom = cssSources[0]?.css.startsWith("\uFEFF") ? "\uFEFF" : "";
+  const { prelude, bodies } = hoistLeadingRules(cssSources.map(({ css }) => css.replace(/^\uFEFF/, "")));
+  const css = bodies.map((body, index) => (annotateCssSources ? `/* Source: ${relative(options.cwd, cssSources[index]!.id)} */\n${body}`.trim() : body));
   if (result.css) css.push(result.css);
   const matchedLen = result.matched.size;
 
-  const finalCss = css.join("\n");
+  const finalCss = bom + [...prelude, css.join("\n")].join("\n");
 
   if (options.stdout) {
     process.stdout.write(finalCss);
@@ -706,7 +862,6 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
     debugDetailsTable(options, outFile, files);
   }
 
-  const outFileResolved = resolve(options.cwd, outFile);
   const dir = dirname(outFileResolved);
   if (!existsSync(dir)) await fs.mkdir(dir, { recursive: true });
   await writeOutput(outFileResolved, sealOutput(await writeBundledAssets(finalCss, outFileResolved)));

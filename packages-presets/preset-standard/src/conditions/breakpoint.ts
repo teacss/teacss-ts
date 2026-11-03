@@ -29,7 +29,7 @@ function mediaMax(value: string): string {
 }
 
 /** Named breakpoints come from the resolved `theme.breakpoint`, else the shipped default. */
-const breakpointsOf = (ctx?: ConditionResolveContext): BreakpointMap => getOwn(ctx?.theme as Record<string, BreakpointMap> | undefined, "breakpoint") ?? DEFAULT_BREAKPOINTS;
+export const breakpointsOf = (theme?: object): BreakpointMap => getOwn(theme as Record<string, BreakpointMap> | undefined, "breakpoint") ?? DEFAULT_BREAKPOINTS;
 
 export const breakpointConditionResolver: ConditionResolver = (cond: ParsedCondition, ctx: ConditionResolveContext): ResolvedCondition | undefined => {
   if (cond.kind !== "named") return undefined;
@@ -45,15 +45,16 @@ export const breakpointConditionResolver: ConditionResolver = (cond: ParsedCondi
     return width != null && isCssLengthValue(width.trim()) ? { parent: kind === "min" ? mediaMin(width) : mediaMax(width) } : undefined;
   }
 
-  const breakpoints = breakpointsOf(ctx);
+  const breakpoints = breakpointsOf(ctx?.theme);
 
   // max-<name>
   if (value.startsWith("max-")) {
     const bp = getOwn(breakpoints, value.slice(4));
-    return bp && isCssLengthValue(bp.trim()) ? { parent: mediaMax(bp) } : undefined;
+    return typeof bp === "string" && isCssLengthValue(bp.trim()) ? { parent: mediaMax(bp) } : undefined;
   }
 
   // bare <name> = min-width (viewport)
+  // A theme written in JavaScript can give a number; teacss-rs skips any value that is no string.
   const bp = getOwn(breakpoints, value);
-  return bp && isCssLengthValue(bp.trim()) ? { parent: mediaMin(bp) } : undefined;
+  return typeof bp === "string" && isCssLengthValue(bp.trim()) ? { parent: mediaMin(bp) } : undefined;
 };

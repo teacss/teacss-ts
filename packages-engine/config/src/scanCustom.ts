@@ -77,6 +77,10 @@ function cleanPrelude(css: string, start: number, end: number): string {
       const stringEnd = skipString(css, i, end);
       out += css.slice(i, stringEnd);
       i = stringEnd - 1;
+    } else if (skipUnquotedUrl(css, i) > i) {
+      const urlEnd = Math.min(skipUnquotedUrl(css, i), end);
+      out += css.slice(i, urlEnd);
+      i = urlEnd - 1;
     } else {
       out += css[i];
     }
@@ -106,6 +110,114 @@ export function hasTopLevelDirective(css: string, directive: string): boolean {
   return scanTopLevelAtRules(css).some((rule) => rule.name === expectedName);
 }
 
+/**
+ * How a stylesheet separates statements. CSS has `;`, `{` and `}`; Sass, Less
+ * and Stylus also have `//` comments, and indented Sass and Stylus also end a
+ * statement at a line break. Less, unlike Sass, also reads a `//` in a custom
+ * property's value as a comment.
+ */
+export type CssDialect = "css" | "braced" | "less" | "indented";
+
+/** The dialect a file is written in, by its extension or a `lang.<extension>` query. */
+export function cssDialectOf(file: string | undefined): CssDialect {
+  const extension = file?.split("?").flatMap((part) => /\.(scss|less|sass|styl|stylus)$/i.exec(part)?.[1]?.toLowerCase() ?? [])[0];
+  if (!extension) return "css";
+  return extension === "scss" ? "braced" : extension === "less" ? "less" : "indented";
+}
+
+const CUSTOM_PROPERTY_RE = /--[\w-]*\s*:/y;
+
+const isLineBreak = (char: string | undefined) => char === "\n" || char === "\r" || char === "\f";
+
+function lineEnd(css: string, start: number): number {
+  let i = start;
+  while (i < css.length && !isLineBreak(css[i])) i++;
+  return i;
+}
+
+/** Whether the `}` at `close` ends a Sass `#{…}` or Less `@{…}` interpolation, which a name such as `#{$b}--primary` continues. An interpolation holds no `;`. */
+function closesInterpolation(css: string, close: number): boolean {
+  if (css[close] !== "}") return false;
+  let depth = 0;
+  for (let i = close; i >= 0; i--) {
+    if (css[i] === "}") depth++;
+    else if (css[i] === "{" && --depth === 0) return css[i - 1] === "#" || css[i - 1] === "@";
+    else if (css[i] === ";") return false;
+  }
+  return false;
+}
+
+/**
+ * @internal Where the value of the custom property declared at `start` ends: at the `;` or `}` that closes
+ * it, or in an indented dialect at a line break, outside brackets, strings and comments. `start`
+ * when no custom property is declared there, and always in Less. Its value is kept as written, so a `//` there is text.
+ */
+export function customPropertyValueEnd(css: string, start: number, dialect: CssDialect): number {
+  if (dialect === "less" || css[start] !== "-" || css[start + 1] !== "-" || AT_RULE_NAME_CHAR_RE.test(css[start - 1] ?? "") || closesInterpolation(css, start - 1)) return start;
+  CUSTOM_PROPERTY_RE.lastIndex = start;
+  if (!CUSTOM_PROPERTY_RE.test(css)) return start;
+  let depth = 0;
+  for (let i = CUSTOM_PROPERTY_RE.lastIndex; i < css.length; i++) {
+    const char = css[i];
+    if (char === "/" && css[i + 1] === "*") i = skipComment(css, i, css.length) - 1;
+    else if (char === '"' || char === "'") i = skipString(css, i, css.length) - 1;
+    else if (char === "\\") i++;
+    else if (char === "(" || char === "[" || char === "{") depth++;
+    else if ((char === ")" || char === "]" || char === "}") && depth > 0) depth--;
+    else if (depth === 0 && (char === ";" || char === "}" || (dialect === "indented" && isLineBreak(char)))) return i;
+  }
+  return css.length;
+}
+
+/**
+ * @internal Whether a declaration may start after `char` in a forward scan, given whether one could
+ * before it: `{`, `}` and `;` end a statement, and so does a line break in an indented dialect.
+ * Whitespace keeps the state and anything else clears it. Comments are not passed in.
+ */
+export function declarationStartsAfter(char: string, startsBefore: boolean, dialect: CssDialect): boolean {
+  if (char === "{" || char === "}" || char === ";" || (dialect === "indented" && isLineBreak(char))) return true;
+  return startsBefore && CSS_SPACE_RE.test(char);
+}
+
+/**
+ * @internal `css` with each `//` comment blanked, offset for offset. A string, a block comment, a
+ * `url()` and a custom property's value hold none.
+ */
+export function blankLineComments(css: string, dialect: CssDialect = "braced"): string {
+  let blanked = "";
+  let last = 0;
+  let declarationStart = true;
+  for (let i = 0; i < css.length; i++) {
+    if (css[i] === "/" && css[i + 1] === "*") i = skipComment(css, i, css.length) - 1;
+    else if (css[i] === "/" && css[i + 1] === "/") {
+      const end = lineEnd(css, i);
+      blanked += css.slice(last, i) + " ".repeat(end - i);
+      last = end;
+      i = end - 1;
+    } else if (declarationStart && customPropertyValueEnd(css, i, dialect) > i) {
+      i = customPropertyValueEnd(css, i, dialect) - 1;
+      declarationStart = false;
+    } else {
+      declarationStart = declarationStartsAfter(css[i]!, declarationStart, dialect);
+      if (css[i] === '"' || css[i] === "'") i = skipString(css, i, css.length) - 1;
+      else if (css[i] === "\\") i++;
+      else if (skipUnquotedUrl(css, i) > i) i = skipUnquotedUrl(css, i) - 1;
+    }
+  }
+  return last ? blanked + css.slice(last) : css;
+}
+
+/** Past the whitespace and comments at `start`. */
+function skipSpaceAndComments(css: string, start: number): number {
+  let i = start;
+  while (i < css.length) {
+    if (CSS_SPACE_RE.test(css[i]!)) i++;
+    else if (css[i] === "/" && css[i + 1] === "*") i = skipComment(css, i, css.length);
+    else break;
+  }
+  return i;
+}
+
 function findOpeningBrace(css: string, start: number): number {
   for (let i = start; i < css.length; i++) {
     if (css[i] === "/" && css[i + 1] === "*") i = skipComment(css, i, css.length) - 1;
@@ -129,16 +241,36 @@ function findClosingBrace(css: string, open: number): number {
   return -1;
 }
 
-/** Scan complete top-level at-rules without matching text in comments, strings, or nested CSS. */
-export function scanTopLevelAtRules(css: string, includeNested = false): ScannedTopLevelAtRule[] {
+/**
+ * Scan complete top-level at-rules without matching text in comments, strings, or nested CSS. As in
+ * teacss-rs, an at sign opens an at-rule only where a statement starts: at the start of the text or
+ * after `{`, `}` or `;`, past whitespace and comments, and in an indented `dialect` also after a line
+ * break. A value's `@var`, an interpolated `@{var}` and a selector's `.a@b` open none, and an at-rule
+ * whose prelude starts with `:` is a Less variable. A preprocessor `dialect` skips its `//` comments;
+ * CSS has none, but a `//` line where a statement starts is read as one there too.
+ */
+export function scanTopLevelAtRules(source: string, includeNested = false, dialect: CssDialect = "css"): ScannedTopLevelAtRule[] {
+  const css = dialect === "css" ? source : blankLineComments(source, dialect);
   const rules: ScannedTopLevelAtRule[] = [];
   let depth = 0;
+  let statementStart = true;
 
   for (let i = 0; i < css.length; i++) {
     if (css[i] === "/" && css[i + 1] === "*") {
       i = skipComment(css, i, css.length) - 1;
       continue;
     }
+    if (dialect === "indented" && isLineBreak(css[i])) {
+      statementStart = true;
+      continue;
+    }
+    if (CSS_SPACE_RE.test(css[i]!)) continue;
+    if (dialect === "css" && depth === 0 && statementStart && css[i] === "/" && css[i + 1] === "/") {
+      i = lineEnd(css, i) - 1;
+      continue;
+    }
+    const startsStatement = statementStart;
+    statementStart = false;
     if (css[i] === '"' || css[i] === "'") {
       i = skipString(css, i, css.length) - 1;
       continue;
@@ -154,19 +286,24 @@ export function scanTopLevelAtRules(css: string, includeNested = false): Scanned
     }
     if (css[i] === "{") {
       depth++;
+      statementStart = true;
       continue;
     }
     if (css[i] === "}") {
       depth = Math.max(0, depth - 1);
+      statementStart = true;
       continue;
     }
-    if ((!includeNested && depth !== 0) || css[i] !== "@") continue;
+    if (css[i] === ";") {
+      statementStart = true;
+      continue;
+    }
+    if ((!includeNested && depth !== 0) || css[i] !== "@" || !startsStatement) continue;
 
     const start = i;
     let nameEnd = start + 1;
     while (AT_RULE_NAME_CHAR_RE.test(css[nameEnd] ?? "")) nameEnd++;
-    if (nameEnd === start + 1) continue;
-
+    if (nameEnd === start + 1 || css[skipSpaceAndComments(css, nameEnd)] === ":") continue;
     const name = css.slice(start + 1, nameEnd);
     const closers: string[] = [];
     let found = false;
@@ -190,6 +327,13 @@ export function scanTopLevelAtRules(css: string, includeNested = false): Scanned
       } else if (closers.length === 0 && char === ";") {
         rules.push({ name, prelude: cleanPrelude(css, nameEnd, j), start, end: j + 1, terminator: ";", ...(includeNested ? { depth } : {}) });
         i = j;
+        statementStart = true;
+        found = true;
+        break;
+      } else if (closers.length === 0 && dialect === "indented" && isLineBreak(char)) {
+        // An indented dialect ends a statement at its line break; the rule ends before it.
+        rules.push({ name, prelude: cleanPrelude(css, nameEnd, j), start, end: j, terminator: ";", ...(includeNested ? { depth } : {}) });
+        i = j - 1;
         found = true;
         break;
       } else if (closers.length === 0 && char === "}") {
@@ -203,6 +347,7 @@ export function scanTopLevelAtRules(css: string, includeNested = false): Scanned
           rules.push({ name, prelude: cleanPrelude(css, nameEnd, j), start, end: close < 0 ? css.length : close + 1, terminator: "block", ...(includeNested ? { depth } : {}) });
           i = includeNested ? j : close;
           if (includeNested) depth++;
+          statementStart = true;
           found = true;
         }
         break;
@@ -286,9 +431,9 @@ function scanDeclarations(css: string, start: number, end: number): ScannedCusto
 }
 
 /** Scan top-level `@custom` blocks without treating strings, comments, or nested CSS as directives. */
-export function scanCustomBlocks(css: string): ScannedCustomBlock[] {
+export function scanCustomBlocks(css: string, dialect: CssDialect = "css"): ScannedCustomBlock[] {
   const blocks: ScannedCustomBlock[] = [];
-  for (const rule of scanTopLevelAtRules(css)) {
+  for (const rule of scanTopLevelAtRules(css, false, dialect)) {
     if (rule.name !== CUSTOM.slice(1) || rule.terminator !== "block") continue;
 
     const open = findOpeningBrace(css, rule.start + CUSTOM.length);

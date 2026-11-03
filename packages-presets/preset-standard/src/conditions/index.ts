@@ -11,16 +11,19 @@
  */
 
 import type { ConditionResolver } from "@teacss/core";
+import { isCssLengthValue } from "@teacss/rule-helpers/css-value-syntax";
+import type { Theme } from "../types";
 import { arbitraryConditionResolver } from "./arbitrary";
 import { atRuleConditionResolver } from "./at-rule";
 import { attributeConditionResolver } from "./attribute";
-import { breakpointConditionResolver } from "./breakpoint";
+import { breakpointConditionResolver, breakpointsOf } from "./breakpoint";
 import { type ContainerMap, createContainerConditionResolver } from "./container";
 import { languageConditionResolver } from "./language";
 import { createMediaConditionResolver, type MediaConditionOptions } from "./media";
 import { withNot } from "./not";
 import { pseudoConditionResolver } from "./pseudo";
 import { relationalConditionResolver } from "./relational";
+import { DEFAULT_CONTAINERS, DIRECTIONS, MEDIA_FEATURES, PSEUDO_CLASSES, PSEUDO_FUNCTIONS, ROOT_CONDITION_AXES, STATE_ATTRS } from "./vocabulary";
 
 export * from "./arbitrary";
 export * from "./at-rule";
@@ -48,4 +51,33 @@ export interface ConditionResolverOptions extends MediaConditionOptions {
  */
 export function conditionResolvers(options: ConditionResolverOptions = {}): ConditionResolver[] {
   return [pseudoConditionResolver, relationalConditionResolver, attributeConditionResolver, languageConditionResolver, createMediaConditionResolver(options), atRuleConditionResolver, createContainerConditionResolver(options.containers), breakpointConditionResolver, arbitraryConditionResolver].map(withNot);
+}
+
+export function conditionAutocomplete(theme: Theme, options: ConditionResolverOptions = {}): string[] {
+  const sized = (sizes: Readonly<Record<string, unknown>>, prefix: string) => {
+    const names = Object.entries(sizes)
+      .filter(([, size]) => typeof size === "string" && isCssLengthValue(size.trim()))
+      .map(([name]) => name);
+    return [...names.map((name) => `${prefix}${name}`), ...names.map((name) => `${prefix}max-${name}`), `${prefix}min-[`, `${prefix}max-[`];
+  };
+  return [
+    ...Object.keys(PSEUDO_CLASSES),
+    ...Object.keys(STATE_ATTRS),
+    ...Object.keys(PSEUDO_FUNCTIONS).map((name) => `${name}-[`),
+    "group-",
+    "peer-",
+    "in-",
+    "data-",
+    "aria-",
+    "lang-",
+    ...Object.keys(ROOT_CONDITION_AXES),
+    ...Object.keys(MEDIA_FEATURES),
+    ...Object.keys(DIRECTIONS),
+    "media(",
+    "supports(",
+    "container(",
+    ...sized(options.containers ?? DEFAULT_CONTAINERS, "container-"),
+    ...sized(breakpointsOf(theme), ""),
+    "[",
+  ].map((name) => `@${name}`);
 }

@@ -16,6 +16,26 @@ describe("spliceEntry", () => {
     expect(out.match(/LAYERS/g)?.length).toBe(1);
   });
 
+  test("hoists native at-rules in any case", () => {
+    expect(spliceEntry(`.a{}\n@teacss;\n@IMPORT "x.css";\n@Charset "utf-8";`, `LAYERS`)).toBe(`@Charset "utf-8";\n@IMPORT "x.css";\n.a{}\nLAYERS\n\n`);
+    expect(spliceEntry(`@LAYER a, b;\n@teacss;`, `LAYERS`)).toBe(`@LAYER a, b;\n\nLAYERS`);
+  });
+
+  test("hoists a final @import without a semicolon and ends it", () => {
+    expect(spliceEntry(`@teacss;\n@import url(https://x.test/a.css)`, `LAYERS`)).toBe(`@import url(https://x.test/a.css);\nLAYERS\n`);
+    expect(spliceEntry(`.a{}\n@teacss;\n@import "x.css" layer(b)  \n`, `LAYERS`)).toBe(`@import "x.css" layer(b);\n.a{}\nLAYERS\n`);
+    expect(spliceEntry(`@teacss;\n@import "x.css" /* it's */`, `LAYERS`)).toBe(`@import "x.css" /* it's */;\nLAYERS\n`);
+    for (const open of [`@import "x.css`, `@import url(x.css`, `@import "x.css" layer(b`, `@import "x.css" /* note`, `@import "x.css" \\`]) {
+      expect(spliceEntry(`@teacss;\n${open}`, `LAYERS`)).toBe(`LAYERS\n${open}`);
+    }
+  });
+
+  test("finds @teacss past a preprocessor's // comments and line breaks", () => {
+    expect(spliceEntry(`// Global styles\n@teacss;\n.a { color: red; }\n`, `LAYERS`, "braced")).toBe(`// Global styles\nLAYERS\n.a { color: red; }\n`);
+    expect(spliceEntry(`@teacss;\n@import "a.css" // note`, `LAYERS`, "braced")).toBe(`@import "a.css"; // note\nLAYERS\n`);
+    expect(spliceEntry(`$gap = 4px\n@teacss;\n`, `LAYERS`, "indented")).toBe(`$gap = 4px\nLAYERS\n`);
+  });
+
   test("@safelist is stripped from the final stylesheet", () => {
     const out = spliceEntry(`@safelist "bg-color:red-500 {p:4;m:2}@hover";\n@teacss;`, `LAYERS`);
     expect(out).not.toContain("@safelist");

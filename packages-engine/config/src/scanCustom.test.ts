@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { diagnoseEntry } from "./entry-lists";
-import { scanQuotedDirectives, scanTopLevelAtRules } from "./scanCustom";
+import { blankLineComments, cssDialectOf, scanQuotedDirectives, scanTopLevelAtRules } from "./scanCustom";
 
 describe("scanQuotedDirectives", () => {
   test("reads exact top-level quoted statements and preserves escapes", () => {
@@ -24,6 +24,78 @@ describe("scanTopLevelAtRules", () => {
 
     expect(scanTopLevelAtRules(terminated)).toEqual([{ name: "teacss", prelude: "", start: 0, end: terminated.length, terminator: "eof" }]);
     expect(scanTopLevelAtRules(unterminated)).toEqual([{ name: "teacss", prelude: "", start: 0, end: unterminated.length, terminator: "eof" }]);
+  });
+
+  test("an at sign starts an at-rule only where a statement starts, as teacss-rs reads it", () => {
+    const names = (css: string, includeNested = false) => scanTopLevelAtRules(css, includeNested).map((rule) => rule.name);
+    expect(names('@presets "standard";\n@teacss;\n.a { color: @primary; margin: @custom; background: @{image}; }\n.@{name}-x { color: red }', true)).toEqual(["presets", "teacss"]);
+    expect(names(".a@b { color: red }\n.c { @apply p:4; }", true)).toEqual(["apply"]);
+    expect(names('@presets "standard"; /* note */ @teacss;')).toEqual(["presets", "teacss"]);
+    expect(names('\uFEFF@presets "standard";\n@teacss;')).toEqual(["presets", "teacss"]);
+    expect(names(".a { @apply p:4 }\n@teacss;", true)).toEqual(["apply", "teacss"]);
+  });
+
+  test("a // line where a statement starts is a comment in every dialect", () => {
+    const names = (css: string) => scanTopLevelAtRules(css).map((rule) => rule.name);
+    expect(names('// TeaCSS entry\n@presets "standard";\n// buttons\n@shortcut btn "p:4";\n@teacss;')).toEqual(["presets", "shortcut", "teacss"]);
+    expect(names(":root{--sep://;}\n@teacss;")).toEqual(["teacss"]);
+  });
+
+  test("Sass, Less and Stylus // comments hide their text", () => {
+    const names = (css: string) => scanTopLevelAtRules(css, false, "braced").map((rule) => rule.name);
+    expect(names(".a, // don't\n.b { color: red }\n@teacss;")).toEqual(["teacss"]);
+    expect(names('@include x; // @source "./nope";\n@teacss;')).toEqual(["include", "teacss"]);
+    expect(names(".a { background: url(//cdn.test/a.png); }\n@teacss;")).toEqual(["teacss"]);
+  });
+
+  test("indented Sass and Stylus also start a statement at a line break", () => {
+    const css = '$gap = 4px\n@source "./src";\n.a\n  color red';
+    expect(scanTopLevelAtRules(css, false, "indented").map((rule) => rule.name)).toEqual(["source"]);
+    expect(scanTopLevelAtRules(css, false, "braced").map((rule) => rule.name)).toEqual([]);
+  });
+
+  test("an indented directive without a semicolon ends at its line break", () => {
+    const css = '$gap = 4px\n@source "./src"\n.a\n  color: red;\n@shortcut btn (p:4\n  m:2)\n';
+    const rules = scanTopLevelAtRules(css, false, "indented");
+    expect(rules.map(({ name, prelude, terminator }) => [name, prelude, terminator])).toEqual([
+      ["source", '"./src"', ";"],
+      ["shortcut", "btn (p:4\n  m:2)", ";"],
+    ]);
+    expect(css.slice(rules[0]!.start, rules[0]!.end)).toBe('@source "./src"');
+  });
+
+  test("a custom property's value keeps its // text in every dialect", () => {
+    expect(scanTopLevelAtRules(":root { --cdn: //cdn.example.com/x; }\n@teacss;", false, "braced").map((rule) => rule.name)).toEqual(["teacss"]);
+    expect(scanTopLevelAtRules(":root { --x: [a; //b] ; }\n@teacss;").map((rule) => rule.name)).toEqual(["teacss"]);
+    expect(scanTopLevelAtRules(":root {\n  --cdn: //cdn.example.com/x\n}\n@teacss;", false, "indented").map((rule) => rule.name)).toEqual(["teacss"]);
+  });
+
+  test("Less reads a // in a custom property's value as a comment, as lessc does", () => {
+    const css = ':root { --cdn: //cdn; @custom brand "teal";\n}\n@teacss;';
+    expect(scanTopLevelAtRules(blankLineComments(css, "less"), true, "less").map((rule) => rule.name)).toEqual(["teacss"]);
+    expect(scanTopLevelAtRules(blankLineComments(css, "braced"), true, "braced").map((rule) => rule.name)).toEqual(["custom", "teacss"]);
+  });
+
+  test("a selector or argument that holds --name: is no custom property", () => {
+    expect(scanTopLevelAtRules('.btn {\n  &--primary:hover { color: red; } // don\'t touch\n}\n@source "./src";\n@teacss;', false, "braced").map((rule) => rule.name)).toEqual(["source", "teacss"]);
+    expect(scanTopLevelAtRules("$map: (--x: 1); // it's a map\n@teacss;", false, "braced").map((rule) => rule.name)).toEqual(["teacss"]);
+  });
+
+  test("a // comment ends at any line break", () => {
+    for (const lineBreak of ["\n", "\r", "\r\n", "\f"]) {
+      expect(scanTopLevelAtRules(`// note${lineBreak}@teacss;`).map((rule) => rule.name)).toEqual(["teacss"]);
+      expect(scanTopLevelAtRules(`.a, // note${lineBreak}.b {}${lineBreak}@teacss;`, false, "braced").map((rule) => rule.name)).toEqual(["teacss"]);
+    }
+  });
+
+  test("a file name or a lang query names the dialect", () => {
+    expect(["a.css", "a.scss", "a.less", "a.sass", "a.styl", "a.stylus", "App.vue?vue&type=style&index=0&lang.scss", "App.vue?vue&type=style&index=0&lang.styl", undefined].map(cssDialectOf)).toEqual(["css", "braced", "less", "indented", "indented", "indented", "braced", "indented", "css"]);
+  });
+
+  test("an at-rule whose prelude starts with a colon is a Less variable, not a directive", () => {
+    const css = '@presets "standard";\n@primary: #00f;\n@a : @b;\n@detached: { color: red; };\n@teacss;\n.a { color: @primary; }';
+    expect(scanTopLevelAtRules(css, true).map((rule) => rule.name)).toEqual(["presets", "teacss"]);
+    expect(diagnoseEntry(css)).toEqual([]);
   });
 
   test("escaped braces, quotes and at signs are not structure", () => {

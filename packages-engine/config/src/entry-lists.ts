@@ -1,5 +1,5 @@
 import { customAliasSyntax } from "./customAlias";
-import { scanCustomBlocks, scanTopLevelAtRules } from "./scanCustom";
+import { blankLineComments, type CssDialect, cssDialectOf, scanCustomBlocks, scanTopLevelAtRules } from "./scanCustom";
 
 export const ROLE_DIRECTIVES = ["primary", "neutral", "success", "warning", "failure", "general"] as const;
 export type ColorRole = (typeof ROLE_DIRECTIVES)[number] | "focused";
@@ -43,9 +43,10 @@ export function parseEntryList(prelude: string): string[] {
 }
 
 /** Recoverable diagnostics for editors; build callers reject these before loading. */
-export function diagnoseEntry(css: string): EntryDiagnostic[] {
+export function diagnoseEntry(source: string, dialect: CssDialect = "css"): EntryDiagnostic[] {
+  const css = dialect === "css" ? source : blankLineComments(source, dialect);
   const diagnostics: EntryDiagnostic[] = [];
-  for (const rule of scanTopLevelAtRules(css, true)) {
+  for (const rule of scanTopLevelAtRules(css, true, dialect)) {
     let message: string | undefined;
     const role = (ROLE_DIRECTIVES as readonly string[]).includes(rule.name);
     if (rule.name === "preset") message = '@preset was removed; use @presets "standard,icons,official";';
@@ -66,7 +67,7 @@ export function diagnoseEntry(css: string): EntryDiagnostic[] {
     } else if (STATEMENT_DIRECTIVES.has(rule.name.toLowerCase()) && !rule.depth && rule.terminator === "eof") message = "expected a statement ending with a semicolon";
     if (message) diagnostics.push({ start: rule.start, end: rule.end, message: `@${rule.name}: ${message}` });
   }
-  for (const { declarations } of scanCustomBlocks(css)) {
+  for (const { declarations } of scanCustomBlocks(css, dialect)) {
     for (const { start, valueEnd, value } of declarations) {
       if (THEME_CALL_RE.test(value.replace(STRING_OR_COMMENT_RE, ""))) diagnostics.push({ start, end: valueEnd, message: "@custom: theme() cannot be resolved in a @custom value; write the value itself" });
     }
@@ -75,6 +76,6 @@ export function diagnoseEntry(css: string): EntryDiagnostic[] {
 }
 
 export function assertEntryDirectives(css: string, file?: string): void {
-  const diagnostics = diagnoseEntry(css);
+  const diagnostics = diagnoseEntry(css, cssDialectOf(file));
   if (diagnostics.length) throw new EntryConfigError(diagnostics.map((item) => ({ ...item, file })));
 }

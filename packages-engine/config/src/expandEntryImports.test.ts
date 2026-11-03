@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { expandEntryImports } from "./expandEntryImports";
 import { resolveEntryConfig } from "./resolveEntryConfig";
 
 const dirs: string[] = [];
@@ -91,6 +92,15 @@ describe("resolveEntryConfig — @import following", () => {
     expect(config.shortcuts).toEqual(undefined);
     // A followable import that names no file still counts: a watcher reloads when it appears.
     expect(sources).toEqual([join(dir, "missing.css")]);
+  });
+
+  test("follows an unquoted url() whose path holds a comment opener", async () => {
+    const dir = fixtureDir("teacss-import-url-comment-");
+    mkdirSync(join(dir, "a"));
+    writeFileSync(join(dir, "a", "*b.css"), '@shortcut via-star "p:1";\n');
+    const { config, sources } = await resolveEntryConfig("@import url(./a/*b.css);\n@teacss;", dir);
+    expect(config.shortcuts).toEqual({ "via-star": "p:1" });
+    expect(sources).toEqual([join(dir, "a", "*b.css")]);
   });
 
   test("follows the url() form", async () => {
@@ -261,6 +271,23 @@ describe("resolveEntryConfig — unsaved source snapshots", () => {
     writeFileSync(join(dir, "layers.css"), ".a { color: red }\n@layer base");
     const { config } = await resolveEntryConfig(`@import "./layers.css";\n@shortcut card "p:4";\n@teacss;`, dir);
     expect(config.shortcuts).toEqual({ card: "p:4" });
+  });
+
+  test("follows a final local @import without a semicolon, in the entry and in a child", async () => {
+    const dir = fixtureDir("teacss-import-final-");
+    writeFileSync(join(dir, "entry-last.css"), '@shortcut via-entry "p:1";\n');
+    writeFileSync(join(dir, "child.css"), '@import "./child-last.css"');
+    writeFileSync(join(dir, "child-last.css"), '@shortcut via-child "p:2";\n');
+    const { config } = await resolveEntryConfig('@import "./child.css";\n@teacss;\n@import url(./entry-last.css) /* last */\n', dir);
+    expect(config.shortcuts).toEqual({ "via-child": "p:2", "via-entry": "p:1" });
+  });
+
+  test("a final @import that cannot be followed stays as written", () => {
+    const dir = fixtureDir("teacss-import-final-native-");
+    for (const css of ["@teacss;\n@import url(https://x.test/a.css)", '@teacss;\n@import "https://x.test/a.css"', '@teacss;\n@import "./a.css', "@teacss;\n@import url(./a.css"]) {
+      expect(expandEntryImports(css, dir).css).toBe(css);
+    }
+    expect(expandEntryImports('@teacss;\n@import "./later.css"', dir)).toMatchObject({ css: '@teacss;\n@import "./later.css"', missing: [join(dir, "later.css")] });
   });
 
   test("an imported file ending in a native @import without a semicolon leaves the parent's @teacss whole", async () => {

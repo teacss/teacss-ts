@@ -1,10 +1,12 @@
-import { describe, expect, test } from "bun:test";
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { describe, expect, spyOn, test } from "bun:test";
+import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, relative } from "node:path";
+import { dirname, join, relative } from "node:path";
+import { consola } from "consola";
 import { resolveEntryConfig } from "./resolveEntryConfig";
 
 const here = import.meta.dir;
+const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
 
 const ENTRY = `
 @presets "@teacss/preset-standard";
@@ -197,6 +199,171 @@ describe("resolveEntryConfig", () => {
     }
   });
 
+  test("a Sass entry's // comments and a Stylus entry's line breaks keep its directives", async () => {
+    const scss = await resolveEntryConfig('// presets\n@presets "@teacss/preset-standard";\n// shortcuts\n@shortcut btn "p:4";\n@teacss;', here, join(here, "entry.scss"));
+    expect(scss.config.presets?.length).toBe(1);
+    expect(scss.config.shortcuts).toEqual({ btn: "p:4" });
+    expect(scss.hasTeacss).toBe(true);
+    const styl = await resolveEntryConfig('$gap = 4px\n@presets "@teacss/preset-standard";\nbrand = #f00\n@shortcut btn "p:4";\n@teacss;', here, join(here, "entry.styl"));
+    expect(styl.config.presets?.length).toBe(1);
+    expect(styl.config.shortcuts).toEqual({ btn: "p:4" });
+  });
+
+  test("a @custom block in an indented entry is read with the entry's dialect", async () => {
+    const brand = async (css: string) => ((await resolveEntryConfig(css, here, join(here, "index.styl"))).config.theme as any)?.colors?.brand?.["500"];
+    expect(await brand('@presets "standard";\n$gap = 4px\n@custom {\n  --color-brand-500: #0f766e;\n}\n@teacss;\n')).toBe("#0f766e");
+    expect(await brand('@presets "standard"\n@custom {\n  --color-brand-500: #0f766e;\n}\n@teacss\n')).toBe("#0f766e");
+  });
+
+  test("an indented @custom alias without a semicolon registers, inline or imported", async () => {
+    mkdirSync(join(here, ".tmp"), { recursive: true });
+    const directory = mkdtempSync(join(here, ".tmp", "indented-alias-"));
+    try {
+      for (const file of ["index.styl", "index.sass"]) {
+        const { config } = await resolveEntryConfig('@presets "standard"\n@custom brand "teal"\n@teacss\n', directory, join(directory, file));
+        expect((config.theme as any).colors.brand["500"]).toBe("var(--color-teal-500)");
+      }
+      writeFileSync(join(directory, "child.styl"), '@custom brand "teal"\n');
+      await expect(resolveEntryConfig('@presets "standard";\n@import "./child.styl";\n@custom accent "brand";\n@teacss;\n', directory, join(directory, "index.css"))).rejects.toThrow("brand is an alias and cannot be a target");
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("a statement after an import whose last statement has no semicolon is still read", async () => {
+    mkdirSync(join(here, ".tmp"), { recursive: true });
+    const directory = mkdtempSync(join(here, ".tmp", "open-import-"));
+    try {
+      writeFileSync(join(directory, "rules.sass"), ".card\n  color: red\n");
+      writeFileSync(join(directory, "mixed.styl"), '@source "./from-child";\n.card\n  color red\n');
+      writeFileSync(join(directory, "_tokens.scss"), "$gap: 4px\n");
+      const read = (css: string, file: string) => resolveEntryConfig(css, directory, join(directory, file));
+      expect((await read('@presets "standard";\n@import "./rules.sass";\n@source "./after-import";\n@teacss;\n', "index.scss")).config.content?.filesystem).toEqual(["./after-import"]);
+      expect((await read('@presets "standard";\n@import "./rules.sass";\n@shortcut btn "p:4";\n@teacss;\n', "index.css")).config.shortcuts).toEqual({ btn: "p:4" });
+      expect((await read('@presets "standard";\n@import "./mixed.styl";\n@source "./after-import";\n@teacss;\n', "index.css")).config.content?.filesystem).toEqual(["./from-child", "./after-import"]);
+      expect((await read('@presets "standard";\n@import "./_tokens.scss";\n@source "./after-import";\n@teacss;\n', "index.scss")).config.content?.filesystem).toEqual(["./after-import"]);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("an import in another dialect reads as it does on its own", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-mixed-dialect-"));
+    try {
+      writeFileSync(join(directory, "tokens.sass"), '$brand: #123\n@custom brand "teal";\n');
+      const entry = (css: string) => resolveEntryConfig(css, directory, join(directory, "index.scss"));
+      await expect(entry('@import "./tokens.sass";\n@custom accent "nonesuch";\n@teacss;')).rejects.toThrow("nonesuch");
+      const inline = await resolveEntryConfig('$brand: #123;\n@custom brand "teal";\n@teacss;', directory, join(directory, "inline.scss")).catch((error: Error) => error.message);
+      expect(await entry('@import "./tokens.sass";\n@teacss;').catch((error: Error) => error.message)).toBe(inline);
+      writeFileSync(join(directory, "shortcuts.scss"), '@shortcut btn\n  "p:4";\n');
+      const sass = await resolveEntryConfig('$gap: 4px\n@import "./shortcuts.scss"\n@teacss', directory, join(directory, "index.sass"));
+      expect(sass.config.shortcuts).toEqual({ btn: "p:4" });
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("an @source naming a directory scans every file under it, as teacss-rs does", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-source-directory-"));
+    const warn = spyOn(consola, "warn").mockImplementation(ignoreLog);
+    try {
+      mkdirSync(join(directory, "styles", "deep"), { recursive: true });
+      writeFileSync(join(directory, "styles", "card.css"), `@shortcut card "p:4";\n`);
+      writeFileSync(join(directory, "styles", "deep", "chip.css"), `@shortcut chip "m:2";\n`);
+      for (const pattern of ["./styles", "./styles/"]) {
+        const { config } = await resolveEntryConfig(`@source "${pattern}";\n@teacss;`, directory);
+        expect(config.shortcuts).toEqual({ card: "p:4", chip: "m:2" });
+      }
+      const { config } = await resolveEntryConfig(`@source "./styles";\n@source "!./styles/deep";\n@teacss;`, directory);
+      expect(config.shortcuts).toEqual({ card: "p:4" });
+      expect(warn.mock.calls).toEqual([]);
+    } finally {
+      warn.mockRestore();
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("file, glob, missing and looping @source paths neither warn nor throw", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-source-directory-"));
+    const warn = spyOn(consola, "warn").mockImplementation(ignoreLog);
+    try {
+      mkdirSync(join(directory, "styles"));
+      writeFileSync(join(directory, "styles", "card.css"), `@shortcut card "p:4";\n`);
+      writeFileSync(join(directory, "chip.css"), `@shortcut chip "m:2";\n`);
+      symlinkSync("loop", join(directory, "loop"));
+      const { config } = await resolveEntryConfig(`@source "./styles/**";\n@source "./chip.css";\n@source "./missing";\n@source "./loop";\n@teacss;`, directory);
+
+      expect(config.shortcuts).toEqual({ card: "p:4", chip: "m:2" });
+      expect(warn.mock.calls).toEqual([]);
+    } finally {
+      warn.mockRestore();
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("an @source walks a node_modules it spells but none below its base, and never .git or a dot entry, as teacss-rs does", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-source-skipped-"));
+    const base = join(directory, "project");
+    const declare = (file: string, name: string) => {
+      mkdirSync(dirname(join(directory, file)), { recursive: true });
+      writeFileSync(join(directory, file), `@shortcut ${name} "p:4";\n`);
+    };
+    try {
+      declare("project/src/card.css", "card");
+      declare("project/node_modules/pkg/a.css", "pkg");
+      declare("project/node_modules/pkg/node_modules/inner/a.css", "inner");
+      declare("project/src/node_modules/dep/a.css", "dep");
+      declare("project/.git/a.css", "git");
+      declare("project/.hidden/a.css", "hidden");
+      declare("project/src/.dot.css", "dot");
+      declare("shared/chip.css", "chip");
+      declare("shared/node_modules/dep/a.css", "shareddep");
+      declare("shared/.cache/a.css", "sharedcache");
+      for (const [pattern, shortcuts] of [
+        ["./**/*.css", { card: "p:4" }],
+        [".", { card: "p:4" }],
+        ["./", { card: "p:4" }],
+        ["../shared/**/*.css", { chip: "p:4" }],
+        ["./src/**/.*.css", undefined],
+        ["./node_modules/pkg/*.css", { pkg: "p:4" }],
+        ["./node_modules/pkg/**/*.css", { pkg: "p:4" }],
+        ["./node_modules", { pkg: "p:4" }],
+        ["./src/node_modules/dep/a.css", { dep: "p:4" }],
+        ["./.git/*.css", undefined],
+        ["./.hidden", undefined],
+        ["./src/.dot.css", undefined],
+        ["../shared/.cache/*.css", undefined],
+      ] as const) {
+        const { config } = await resolveEntryConfig(`@source "${pattern}";\n@teacss;`, base);
+        expect({ pattern, shortcuts: config.shortcuts }).toEqual({ pattern, shortcuts });
+      }
+      const { config } = await resolveEntryConfig(`@source "./**/*.css";\n@source "./node_modules/pkg/**/*.css";\n@teacss;`, base);
+      expect(config.shortcuts).toEqual({ card: "p:4", pkg: "p:4" });
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test.skipIf(process.getuid?.() === 0)("an @source never lists a directory it skips, while an unreadable one it walks still fails", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-source-skipped-unreadable-"));
+    const skipped = join(directory, "node_modules", "locked");
+    const walked = join(directory, "src", "locked");
+    mkdirSync(skipped, { recursive: true });
+    mkdirSync(walked, { recursive: true });
+    writeFileSync(join(directory, "src", "card.css"), `@shortcut card "p:4";\n`);
+    chmodSync(skipped, 0);
+    try {
+      const { config } = await resolveEntryConfig(`@source "./**/*.css";\n@teacss;`, directory);
+      expect(config.shortcuts).toEqual({ card: "p:4" });
+      chmodSync(walked, 0);
+      await expect(resolveEntryConfig(`@source "./**/*.css";\n@teacss;`, directory)).rejects.toMatchObject({ code: "EACCES" });
+    } finally {
+      chmodSync(skipped, 0o700);
+      chmodSync(walked, 0o700);
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
   test("@source excludes and non-.css matches register no @shortcut or @safelist", async () => {
     const directory = mkdtempSync(join(tmpdir(), "teacss-source-shortcuts-"));
     try {
@@ -228,7 +395,7 @@ describe("resolveEntryConfig", () => {
 
   test("a shortcut declared in an @source-matched file generates like an entry shortcut", async () => {
     const { createGenerator } = await import("@teacss/core");
-    const base = join(here, ".tmp");
+    const base = join(here, "tmp");
     mkdirSync(base, { recursive: true });
     const directory = mkdtempSync(join(base, "teacss-source-shortcuts-"));
     try {
@@ -312,7 +479,8 @@ test("external absolute and imported relative sources retain dependencies, prece
 test("escaped source coordinates retain CSS, source dependencies and safelists", async () => {
   const { createGenerator } = await import("@teacss/core");
   const external = mkdtempSync(join(tmpdir(), "teacss-config-escaped-"));
-  const local = mkdtempSync(join(here, ".source-escaped-"));
+  mkdirSync(join(here, "tmp"), { recursive: true });
+  const local = mkdtempSync(join(here, "tmp", "source-escaped-"));
   try {
     for (const directory of [external, local]) {
       mkdirSync(join(directory, "src", "nested"), { recursive: true });

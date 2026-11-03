@@ -109,7 +109,7 @@ it("keeps the generated stylesheet when esbuild minifies, which drops legal comm
   expect(css).not.toContain("teacss-placeholder");
 });
 
-it.each(["/", "/product/", "./"])("links the CSS file a build without CSS code splitting emitted with base %p", async (base) => {
+it.each(["/", "/product/", "/my%20app/", "./"])("links the CSS file a build without CSS code splitting emitted with base %p", async (base) => {
   const root = fixture('@presets "standard"; @teacss;', { "pages/about.html": '<script type="module" src="/main.js"></script>' });
   const input = [join(root, "index.html"), join(root, "pages/about.html")];
   await vite.build({ root, base, configFile: false, logLevel: "silent", build: { cssCodeSplit: false, minify: false, rollupOptions: { input } }, plugins: pluginTeacss(join(root, "index.css")) });
@@ -118,6 +118,39 @@ it.each(["/", "/product/", "./"])("links the CSS file a build without CSS code s
   for (const page of ["index.html", "pages/about.html"]) {
     expect(readFileSync(join(root, "dist", page), "utf8").match(/<link rel="stylesheet"[^>]*href="[^"]*\/assets\/([^"]+)"/)?.[1]).toBe(emitted[0]);
   }
+});
+
+it.each([
+  ["a URL", "/", (file: string) => `https://cdn.example/${file}?v=1`, (file: string) => `https://cdn.example/assets/${file}?v=1`],
+  ["{ relative: false }", "./", () => ({ relative: false }), (file: string) => `./assets/${file}`],
+] as const)("links the CSS file a build without CSS code splitting emitted when renderBuiltUrl returns %s", async (_, base, renderBuiltUrl, href) => {
+  const root = fixture('@presets "standard"; @teacss;', { "pages/about.html": '<script type="module" src="/main.js"></script>' });
+  const input = [join(root, "index.html"), join(root, "pages/about.html")];
+  await vite.build({ root, base, configFile: false, logLevel: "silent", experimental: { renderBuiltUrl }, build: { cssCodeSplit: false, minify: false, rollupOptions: { input } }, plugins: pluginTeacss(join(root, "index.css")) });
+  const emitted = readdirSync(join(root, "dist/assets")).filter((file) => file.endsWith(".css"));
+  expect(emitted).toHaveLength(1);
+  for (const page of ["index.html", "pages/about.html"]) {
+    expect(readFileSync(join(root, "dist", page), "utf8").match(/<link rel="stylesheet"[^>]*href="([^"]*)"/)?.[1]).toBe(href(emitted[0]));
+  }
+});
+
+it("links the CSS file a builder's client emitted without CSS code splitting, beside an SSR environment", async () => {
+  const root = fixture('@presets "standard"; @teacss;', { "pages/about.html": '<script type="module" src="/main.js"></script>' });
+  const input = [join(root, "index.html"), join(root, "pages/about.html")];
+  const builder = await vite.createBuilder({
+    root,
+    base: "./",
+    configFile: false,
+    logLevel: "silent",
+    plugins: pluginTeacss(join(root, "index.css")),
+    builder: {},
+    environments: { client: { build: { cssCodeSplit: false, minify: false, rollupOptions: { input } } }, ssr: { build: { outDir: "dist-ssr", rollupOptions: { input: join(root, "main.js") } } } },
+  });
+  await builder.build(builder.environments.client!);
+  const emitted = readdirSync(join(root, "dist/assets")).filter((file) => file.endsWith(".css"));
+  expect(emitted).toHaveLength(1);
+  expect(readFileSync(join(root, "dist/index.html"), "utf8").match(/<link rel="stylesheet"[^>]*href="([^"]*)"/)?.[1]).toBe(`./assets/${emitted[0]}`);
+  expect(readFileSync(join(root, "dist/pages/about.html"), "utf8").match(/<link rel="stylesheet"[^>]*href="([^"]*)"/)?.[1]).toBe(`../assets/${emitted[0]}`);
 });
 
 describe("a project with no CSS entry", () => {

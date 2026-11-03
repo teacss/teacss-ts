@@ -106,13 +106,29 @@ export function sourceDeclarationSnapshot(base: string, patterns: readonly strin
   return { ...sourceDeclarationIntent(base, patterns, inlined, ignore), status: "read", members, routes, signature: JSON.stringify([base, patterns, ignore, inlined, "read", members, routes]) };
 }
 
+/** A walk never enters these below an `@source` base, as teacss-rs walks it. */
+const isSkippedName = (name: string) => name === "node_modules" || name.startsWith(".");
+
+/** An `@source` whose base spells one of these reaches nothing; a `node_modules` it spells is walked. */
+const skippedBelow = (base: string, target: string) =>
+  relative(base, target)
+    .split(sep)
+    .some((name) => name !== ".." && name.startsWith("."));
+
+function walkedSources(patterns: readonly string[], base: string): string[] {
+  return patterns.filter((pattern) => {
+    const prefix = sourcePrefix(pattern, base, false);
+    return !prefix || !skippedBelow(base, prefix.literal ?? prefix.root);
+  });
+}
+
 export async function observeSourceDeclarations(intent: SourceDeclarationIntent, overrides?: ReadonlyMap<string, string>): Promise<SourceDeclarationAttempt> {
   const routes: SourceSymlinkRoute[] = [];
   const sortedRoutes = () => routes.sort((a, b) => a.lexical.localeCompare(b.lexical) || a.physical.localeCompare(b.physical) || a.status.localeCompare(b.status));
   let operation: SourceDeclarationFailure["operation"] = "enumerate";
   let path: string | undefined;
   try {
-    const enumeration = await observeSourceFiles(intent.patterns, { cwd: intent.base, ignore: intent.ignore, expandDirectories: false });
+    const enumeration = await observeSourceFiles(expandDirectorySources(walkedSources(intent.patterns, intent.base), intent.base), { cwd: intent.base, ignore: intent.ignore, expandDirectories: false, skipBelowBase: isSkippedName });
     routes.push(...enumeration.routes);
     if (enumeration.status === "failed") throw enumeration.cause;
     const files = enumeration.files.filter((file) => file.endsWith(".css") && !intent.inlined.includes(file)).sort();
@@ -204,9 +220,29 @@ export interface SourceWatchPlan {
 }
 
 export function sourceWatchTargets(patterns: readonly string[], base: string, expandDirectories = false): SourceWatchTarget[] {
-  return patterns.flatMap((pattern) => {
+  const walked = walkedSources(patterns, base);
+  const directories = new Set(directorySources(walked, base).map(({ pattern }) => pattern));
+  return walked.flatMap((pattern) => {
     const prefix = sourcePrefix(pattern, base, expandDirectories);
-    return prefix ? [{ kind: prefix.literal ? "exact" : "tree", path: prefix.literal ?? prefix.root }] : [];
+    return prefix ? [{ kind: prefix.literal && !directories.has(pattern) ? "exact" : "tree", path: prefix.literal ?? prefix.root }] : [];
+  });
+}
+
+/** `patterns` with each path that names an existing directory read as every file under it, as teacss-rs reads it. */
+export function expandDirectorySources(patterns: readonly string[], base: string): string[] {
+  const directories = new Set(directorySources(patterns, base).map(({ pattern }) => pattern));
+  return patterns.map((pattern) => (directories.has(pattern) ? `${pattern.replace(/\/+$/, "")}/**` : pattern));
+}
+
+export function directorySources(patterns: readonly string[], base: string): { pattern: string; directory: string }[] {
+  return patterns.flatMap((pattern) => {
+    const directory = sourcePrefix(pattern, base, false)?.literal;
+    if (!directory) return [];
+    try {
+      return statSync(directory).isDirectory() ? [{ pattern, directory }] : [];
+    } catch {
+      return [];
+    }
   });
 }
 

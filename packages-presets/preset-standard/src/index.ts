@@ -1,5 +1,6 @@
 import type { Preset, ResolvedConfig, UserConfig } from "@teacss/core";
 import { definePreset, PRESET_OPTIONS_KEYS, tagPresetOptions } from "@teacss/core";
+import { conditionAutocomplete } from "./conditions";
 import { validateContextNames } from "./context";
 import { postprocessors } from "./postprocessors";
 import { preflights } from "./preflights";
@@ -10,7 +11,7 @@ import { shorthands } from "./shorthands";
 import { theme } from "./themes";
 import transformerCompileClass from "./transformers/compile-class";
 import type { PresetStandardOptions, Theme } from "./types";
-import { variants } from "./variants";
+import { conditionOptions, variants } from "./variants";
 
 export type { CompileClassOptions } from "./transformers/compile-class";
 export { default as transformerCompileClass } from "./transformers/compile-class";
@@ -88,7 +89,7 @@ export const presetStandard = definePreset<object, PresetStandardOptions>((optio
             if (index >= 0) templates.splice(index, 1);
           }
         }
-        derivedTemplates = sizingThemeAutocomplete(resolved.theme);
+        derivedTemplates = [...sizingThemeAutocomplete(resolved.theme), ...conditionAutocomplete(resolved.theme, conditionOptions(resolvedOptions))];
         templates.push(...derivedTemplates);
         previousTemplates = templates;
       };

@@ -241,3 +241,11 @@ describe("arbitrary selector conditions (@[…])", () => {
     expect(build("x@[::view-transition-old(revert)]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[::view-transition-old(revert)]"]);
   });
 });
+
+describe("a breakpoint the theme gives as no string", () => {
+  test("leaves the condition unmatched, as teacss-rs does, instead of throwing", () => {
+    const theme = { breakpoint: { wide: 768, sm: "40rem" } };
+    for (const token of ["x@wide", "x@max-wide"]) expect(build(token, ".x", theme).unresolved.map((condition) => condition.value)).toEqual([token.slice(2)]);
+    expect(build("x@sm", ".x", theme).unresolved).toEqual([]);
+  });
+});
