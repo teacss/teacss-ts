@@ -90,14 +90,11 @@ function watchPathContains(root: string, target: string) {
   return target.startsWith(prefix);
 }
 
+export const isIgnoredDirectory = (name: string) => name === ".git" || name === "node_modules";
+
 /** Whether a watcher on `root` reaches `path`, which it cannot through `.git` or `node_modules`. */
 function watchRootCovers(root: string, path: string) {
-  return (
-    watchPathContains(root, path) &&
-    !relative(root, path)
-      .split("/")
-      .some((segment) => segment === ".git" || segment === "node_modules")
-  );
+  return watchPathContains(root, path) && !relative(root, path).split("/").some(isIgnoredDirectory);
 }
 
 /**

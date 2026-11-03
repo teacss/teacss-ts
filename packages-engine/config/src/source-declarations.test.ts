@@ -70,6 +70,12 @@ it("watches a directory an @source names as a tree, and a file or missing path e
   ]);
 });
 
+it("watches nothing inside node_modules, .git or a dot entry an @source spells", () => {
+  const root = fixture();
+  for (const directory of ["node_modules/pkg", ".hidden", "src"]) fs.mkdirSync(join(root, directory), { recursive: true });
+  expect(sourceWatchTargets(["./node_modules/pkg/**/*.css", "./node_modules", "./.hidden", "./.git/*.css", "./src/.dot.css", "./src/**/*.css"], root)).toEqual([{ kind: "tree", path: join(root, "src") }]);
+});
+
 it("reads a directory an @source names once it appears", async () => {
   const root = fixture();
   const intent = { base: root, patterns: ["./later"], ignore: [], inlined: [] };

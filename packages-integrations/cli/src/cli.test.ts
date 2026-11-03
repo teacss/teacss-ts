@@ -265,6 +265,22 @@ it("uses a relative source path in generated CSS", () => {
   expect(css).not.toContain(dir);
 });
 
+it("leads merged output with the first source's byte order mark and keeps every other out of it", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-bom-"));
+  dirs.push(dir);
+  writeFileSync(join(dir, "a.css"), "﻿.a{color:red}\n");
+  writeFileSync(join(dir, "b.css"), "﻿.b{color:blue}\n");
+
+  const res = spawnSync("node", [bin, "*.css", "--out-file", "out/tea.css", "--preset", "standard", "--no-preflights"], {
+    cwd: dir,
+    encoding: "utf8",
+    env: { ...process.env, CI: "", NODE_ENV: "production" },
+  });
+
+  expect(res.status).toEqual(0);
+  expect(readFileSync(join(dir, "out/tea.css"), "utf8")).toEqual("﻿/* Source: a.css */\n.a{color:red}\n/* Source: b.css */\n.b{color:blue}");
+});
+
 it("omits source comments from minified CSS", () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
   dirs.push(dir);

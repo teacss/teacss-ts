@@ -17,6 +17,7 @@ export interface SourceScanOptions {
   expandDirectories: boolean;
   /** Called for each directory under a pattern's base that could not be listed; its files are missing from the result. */
   onUnreadableDirectory?: (directory: string) => void;
+  skipBelowBase?: (name: string) => boolean;
 }
 
 type TraversalLink = { lexical: string; physical: string; admitted: Set<string> };
@@ -85,6 +86,41 @@ function recordNativeFailure(observation: NativeSourceScanObservation | undefine
 }
 
 async function runSourceScan(patterns: readonly string[], options: SourceScanOptions, filesystem?: ScanFileSystem, observation?: NativeSourceScanObservation): Promise<string[]> {
+  const files = new Set<string>();
+  for (const walk of sourceWalks(patterns, options)) {
+    for (const file of await walkSources(walk, options, filesystem, observation)) files.add(file);
+  }
+  return [...files];
+}
+
+/**
+ * tinyglobby matches every pattern against every file one walk reaches, so an include whose base
+ * lies below another's through a name `skipBelowBase` accepts walks apart: entering that name for
+ * it would let the other's wildcards match the files around it.
+ */
+function sourceWalks(patterns: readonly string[], options: SourceScanOptions): (readonly string[])[] {
+  const { skipBelowBase } = options;
+  if (!skipBelowBase) return [patterns];
+  const cwd = path.resolve(options.cwd);
+  const includes: { pattern: string; base: string }[] = [];
+  const excludes: string[] = [];
+  for (const pattern of patterns) {
+    const prefix = sourcePrefix(pattern, cwd, options.expandDirectories);
+    if (prefix) includes.push({ pattern, base: prefix.literal ?? prefix.root });
+    else excludes.push(pattern);
+  }
+  const behindSkippedName = (outer: string, inner: string) => inner.startsWith(outer.endsWith(path.sep) ? outer : `${outer}${path.sep}`) && path.relative(outer, inner).split(path.sep).some(skipBelowBase);
+  const walks: string[][] = [];
+  let rest = includes;
+  while (rest.length) {
+    const outermost = rest.filter((inner) => !rest.some((outer) => behindSkippedName(outer.base, inner.base)));
+    walks.push([...outermost.map(({ pattern }) => pattern), ...excludes]);
+    rest = rest.filter((include) => !outermost.includes(include));
+  }
+  return walks;
+}
+
+async function walkSources(patterns: readonly string[], options: SourceScanOptions, filesystem?: ScanFileSystem, observation?: NativeSourceScanObservation): Promise<string[]> {
   const fs = { ...nativeFs, ...filesystem };
   const cwd = path.resolve(options.cwd);
   const roots = new Set<string>();
@@ -214,7 +250,8 @@ async function runSourceScan(patterns: readonly string[], options: SourceScanOpt
       return fs.readdir(directory, readOptions, (error, entries) => {
         recordNativeFailure(observation, error);
         if (error && error.code !== "ENOENT" && error.code !== "ENOTDIR") options.onUnreadableDirectory?.(name);
-        callback(error, entries);
+        const { skipBelowBase } = options;
+        callback(error, entries && skipBelowBase ? entries.filter((entry) => !skipBelowBase(entry.name)) : entries);
       });
     }
     const ancestor = route.getStore()?.ancestor;

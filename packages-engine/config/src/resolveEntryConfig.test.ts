@@ -1,7 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, relative } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { consola } from "consola";
 import { resolveEntryConfig } from "./resolveEntryConfig";
 
@@ -247,6 +247,65 @@ describe("resolveEntryConfig", () => {
     }
   });
 
+  test("an @source skips node_modules, .git and dot entries below its base even when it spells them, as teacss-rs does", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-source-skipped-"));
+    const base = join(directory, "project");
+    const declare = (file: string, name: string) => {
+      mkdirSync(dirname(join(directory, file)), { recursive: true });
+      writeFileSync(join(directory, file), `@shortcut ${name} "p:4";\n`);
+    };
+    try {
+      declare("project/src/card.css", "card");
+      declare("project/node_modules/pkg/a.css", "pkg");
+      declare("project/src/node_modules/dep/a.css", "dep");
+      declare("project/.git/a.css", "git");
+      declare("project/.hidden/a.css", "hidden");
+      declare("project/src/.dot.css", "dot");
+      declare("shared/chip.css", "chip");
+      declare("shared/node_modules/dep/a.css", "shareddep");
+      declare("shared/.cache/a.css", "sharedcache");
+      for (const [pattern, shortcuts] of [
+        ["./**/*.css", { card: "p:4" }],
+        [".", { card: "p:4" }],
+        ["./", { card: "p:4" }],
+        ["../shared/**/*.css", { chip: "p:4" }],
+        ["./src/**/.*.css", undefined],
+        ["./node_modules/pkg/*.css", undefined],
+        ["./node_modules", undefined],
+        ["./src/node_modules/dep/a.css", undefined],
+        ["./.git/*.css", undefined],
+        ["./.hidden", undefined],
+        ["./src/.dot.css", undefined],
+        ["../shared/.cache/*.css", undefined],
+      ] as const) {
+        const { config } = await resolveEntryConfig(`@source "${pattern}";\n@teacss;`, base);
+        expect({ pattern, shortcuts: config.shortcuts }).toEqual({ pattern, shortcuts });
+      }
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test.skipIf(process.getuid?.() === 0)("an @source never lists a directory it skips, while an unreadable one it walks still fails", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-source-skipped-unreadable-"));
+    const skipped = join(directory, "node_modules", "locked");
+    const walked = join(directory, "src", "locked");
+    mkdirSync(skipped, { recursive: true });
+    mkdirSync(walked, { recursive: true });
+    writeFileSync(join(directory, "src", "card.css"), `@shortcut card "p:4";\n`);
+    chmodSync(skipped, 0);
+    try {
+      const { config } = await resolveEntryConfig(`@source "./**/*.css";\n@teacss;`, directory);
+      expect(config.shortcuts).toEqual({ card: "p:4" });
+      chmodSync(walked, 0);
+      await expect(resolveEntryConfig(`@source "./**/*.css";\n@teacss;`, directory)).rejects.toMatchObject({ code: "EACCES" });
+    } finally {
+      chmodSync(skipped, 0o700);
+      chmodSync(walked, 0o700);
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
   test("@source excludes and non-.css matches register no @shortcut or @safelist", async () => {
     const directory = mkdtempSync(join(tmpdir(), "teacss-source-shortcuts-"));
     try {
@@ -278,7 +337,7 @@ describe("resolveEntryConfig", () => {
 
   test("a shortcut declared in an @source-matched file generates like an entry shortcut", async () => {
     const { createGenerator } = await import("@teacss/core");
-    const base = join(here, ".tmp");
+    const base = join(here, "tmp");
     mkdirSync(base, { recursive: true });
     const directory = mkdtempSync(join(base, "teacss-source-shortcuts-"));
     try {
@@ -362,7 +421,8 @@ test("external absolute and imported relative sources retain dependencies, prece
 test("escaped source coordinates retain CSS, source dependencies and safelists", async () => {
   const { createGenerator } = await import("@teacss/core");
   const external = mkdtempSync(join(tmpdir(), "teacss-config-escaped-"));
-  const local = mkdtempSync(join(here, ".source-escaped-"));
+  mkdirSync(join(here, "tmp"), { recursive: true });
+  const local = mkdtempSync(join(here, "tmp", "source-escaped-"));
   try {
     for (const directory of [external, local]) {
       mkdirSync(join(directory, "src", "nested"), { recursive: true });
