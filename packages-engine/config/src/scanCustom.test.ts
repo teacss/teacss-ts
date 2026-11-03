@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { diagnoseEntry } from "./entry-lists";
 import { scanQuotedDirectives, scanTopLevelAtRules } from "./scanCustom";
 
 describe("scanQuotedDirectives", () => {
@@ -41,4 +42,17 @@ test("reads an unquoted url() as one token", () => {
   }
   expect(scanTopLevelAtRules(`@media (min-width:1px){.a{background:url(/*})}}\n@shortcut x "p:4";`).map((rule) => rule.name)).toEqual(["media", "shortcut"]);
   expect(scanTopLevelAtRules(`.url(/*);\n@shortcut x "p:4"; */`)).toEqual([]);
+});
+
+test("a closing brace ends an at-rule with no semicolon", () => {
+  const css = '.a { @apply p:4 }\n.b { color: red }\n@presets "standard";\n@teacss;';
+  expect(diagnoseEntry(css)).toEqual([]);
+  const nested = scanTopLevelAtRules(css, true);
+  expect(nested.map((rule) => [rule.name, rule.depth, rule.terminator])).toEqual([
+    ["apply", 1, "}"],
+    ["presets", 0, ";"],
+    ["teacss", 0, ";"],
+  ]);
+  expect(css.slice(nested[0]!.start, nested[0]!.end)).toBe("@apply p:4 ");
+  expect(scanTopLevelAtRules('@media (a } b);@source "x";').map((rule) => rule.name)).toEqual(["media", "source"]);
 });

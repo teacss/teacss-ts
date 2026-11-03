@@ -249,3 +249,68 @@ it("orders shortcut members as the classes do", async () => {
     expect(fontWeights(code.toString(), [".x"]).at(-1)).toBe(classes.at(-1)!);
   }
 });
+
+expectOutputs("theme() resolves in at-rule preludes and preprocessor values", [
+  ["a.css", "@media (min-width: theme('breakpoint.md')) { .a { color: red } }", "@media (min-width: 1024px) { .a { color: red } }"],
+  ["a.css", "@container (width > theme('breakpoint.md')) { .a { color: red } }", "@container (width > 1024px) { .a { color: red } }"],
+  ["a.css", "@supports (color: theme('colors.blue.500')) { .a { color: red } }", "@supports (color: oklch(86.4% 0.069 243.182)) { .a { color: red } }"],
+  ["a.css", ".a::before { @media (min-width: theme('breakpoint.md')) { @apply p:4@hover; } }", `.a::before { @media (min-width: 1024px) {  } }@media (min-width: 1024px){.a:hover::before{${P}}}`],
+  ["a.less", "@x: theme('breakpoint.md');\n.a { @y: theme('breakpoint.md'); }", "@x: 1024px;\n.a { @y: 1024px; }"],
+  ["a.scss", "@include m(theme('breakpoint.md'));\n@function f() { @return theme('breakpoint.md'); }", "@include m(1024px);\n@function f() { @return 1024px; }"],
+]);
+
+expectOutputs("a preprocessor's own theme name is left alone", [
+  ["a.scss", "@function theme($key) { @return map-get($theme, $key); }", "@function theme($key) { @return map-get($theme, $key); }"],
+  ["a.scss", "@mixin theme($mode) { color: red; }\n.a { @include theme('dark'); }", "@mixin theme($mode) { color: red; }\n.a { @include theme('dark'); }"],
+  ["a.scss", "@if theme($key) { .a { color: red } }", "@if theme($key) { .a { color: red } }"],
+  ["a.less", ".theme('dark');\n.theme(@a) { color: red }", ".theme('dark');\n.theme(@a) { color: red }"],
+]);
+
+it("rejects theme() where it stays unsupported", async () => {
+  for (const [id, css] of [
+    ["a.css", "@layer theme('breakpoint.md') { .a { color: red } }"],
+    ["a.css", ".a:nth-child(theme('breakpoint.md')) { color: red }"],
+    ["a.scss", "@if theme('breakpoint.md') == 1 { .a { color: red } }"],
+    ["a.less", ".a { .m(theme('breakpoint.md')); }"],
+    ["a.styl", ".a\n  width theme('breakpoint.md')\n"],
+  ] as const) {
+    await expect(transform(id, css)).rejects.toThrow(`theme() cannot be resolved in`);
+  }
+});
+
+it("rejects a directive in indented Stylus", async () => {
+  for (const css of [".a\n  @apply p:4\n", ".a\n  --at-apply: p:4\n", ".a\n  @apply flex;\n", ".a {\n  .b\n    @apply p:4\n}\n", "@media (x)\n  .a\n    @apply p:4\n", ".a { color: red }\n.b\n  @apply p:4\n"]) {
+    for (const id of ["a.styl", "App.vue?vue&type=style&lang.stylus"]) await expect(transform(id, css)).rejects.toThrow(`TeaCSS directives need braces; indented Stylus is not supported, write it with braces in ${id}`);
+  }
+});
+
+expectOutputs("Stylus with braces keeps its directives", [
+  ["a.styl", ".a {\n  @apply p:4;\n}\n", `.a {\n  ${P}\n}\n`],
+  ["a.styl", "/* one\n   @apply p:4 */\n.a {\n  .m();\n  @apply p:4;\n}\n", `/* one\n   @apply p:4 */\n.a {\n  .m();\n  ${P}\n}\n`],
+  ["a.styl", ".a\n  color red\n", ".a\n  color red\n"],
+]);
+
+expectOutputs("a directive consumes the space before its semicolon", [
+  ["a.css", ".a { @apply p:4@hover ; }", `.a:hover{${P}}`],
+  ["a.css", ".a { @apply p:4 /* c */ ; }", `.a { ${P} }`],
+  ["a.css", ".a { @apply p:4@hover }", `.a:hover{${P}}`],
+  ["a.css", ".a { @apply m:2 ; color: red; }", `.a { ${M} color: red; }`],
+]);
+
+it("a !important on --at-apply fails as it does on @apply", async () => {
+  await expect(transform("a.css", ".a { @apply p:4 !important; }")).rejects.toThrow("!important");
+  await expect(transform("a.css", ".a { --at-apply: p:4 !important; }")).rejects.toThrow("!important");
+  expect(await transform("a.css", ".a { --at-apply: p:4!@hover; }")).toBe(`.a:hover{${P.replace(";", " !important;")}}`);
+});
+
+it("keeps a Less variable named like an entry directive", async () => {
+  const css = '@primary: #00f;\n@warning : #f00;\n@success: #0f0;\n@neutral: #111;\n@source: 1px;\n@custom: 2px;\n@safelist: 3px;\n.a { color: @primary; border-color: @warning; background: @success; outline-color: @neutral; margin: @source; padding: @custom; top: @safelist; }\n@shortcut x "p:4";\n';
+  for (const id of ["a.less", "App.vue?vue&type=style&index=0&lang.less"]) {
+    const output = await transform(id, css);
+    expect(output).not.toContain("@shortcut");
+    const { default: less } = await import("less" as string);
+    const rendered: { css: string } = await less.render(output);
+    expect(rendered.css).toContain("color: #00f;");
+    expect(rendered.css).toContain("top: 3px;");
+  }
+});

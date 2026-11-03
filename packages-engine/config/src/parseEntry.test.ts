@@ -272,3 +272,14 @@ describe("parseEntry — @safelist", () => {
     expect(parseEntry(`@safelist "p:1" { color: red; }`).safelist).toEqual([]);
   });
 });
+
+test("@custom values read an unquoted url() and an escape as one token", () => {
+  for (const value of ["url(it's.png)", "url(http://x/*.png)", "url(a[b.png)", "a\\;b", 'a\\"b d']) {
+    const { custom } = parseEntry(`@custom { --a-b: ${value}; --spacing-y: 1px; }`);
+    expect(custom[0].declarations).toEqual([
+      { property: "--a-b", value },
+      { property: "--spacing-y", value: "1px" },
+    ]);
+  }
+  expect(parseEntry(`@custom { --a-b: a\\" /* c */ url(/*.png) b; }`).custom[0].declarations[0].value).toBe(`a\\"   url(/*.png) b`);
+});

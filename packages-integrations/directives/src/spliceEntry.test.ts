@@ -114,6 +114,14 @@ LAYERS`);
   });
 });
 
+test("leading @layer statements hoist with imports in source order", () => {
+  expect(spliceEntry(`@layer a, b;\n@import "x.css" layer(b);\n@teacss;`, "G")).toBe(`@layer a, b;\n@import "x.css" layer(b);\n\n\nG`);
+  expect(spliceEntry(`@charset "utf-8";\n/* c */\n@presets "standard";\n@layer a;\n@import "x.css";\n@layer b;\n@import "y.css";\n@teacss;`, "G")).toBe(`@charset "utf-8";\n@layer a;\n@import "x.css";\n@layer b;\n@import "y.css";\n\n/* c */\n\n\n\n\n\nG`);
+  expect(spliceEntry(`.a{color:red}\n@layer a;\n@import "x.css";\n@teacss;`, "G")).toBe(`@import "x.css";\n.a{color:red}\n@layer a;\n\nG`);
+  expect(spliceEntry(`@teacss;\n@layer a;\n@import "x.css";`, "G")).toBe(`@import "x.css";\nG\n@layer a;\n`);
+  expect(spliceEntry(`@layer a { .b{color:red} }\n@layer c;\n@import "x.css";\n@teacss;`, "G")).toBe(`@import "x.css";\n@layer a { .b{color:red} }\n@layer c;\n\nG`);
+});
+
 test("all six role declarations and alias statements are consumed without affecting ordinary CSS", () => {
   const roles = ["primary", "neutral", "success", "warning", "failure", "general"];
   const css = roles.map((role) => `@${role} "red,blue";`).join("") + '@custom focused "primary"; @custom office "indigo";.keep{color:red}@teacss;';

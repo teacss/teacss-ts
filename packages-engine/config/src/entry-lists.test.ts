@@ -60,3 +60,24 @@ test("entry overrides built-in palette values without registering custom candida
   expect(css).toContain("--color-surface:var(--color-primary-200)");
   await expect(resolveEntryConfig(entry.replace("--color-red-900: #123456;", "--color-red-900: var(--color-surface);"), import.meta.dir)).rejects.toThrow("references role variable");
 });
+
+test("a final statement without its semicolon is reported like @presets", async () => {
+  for (const css of ['@source "x"', '@shortcut a "p:4"', '@safelist "p:4"', '@import "x.css"', '@teacss;\n@source "x" /* c */']) {
+    const name = /@(?:source|shortcut|safelist|import)/.exec(css)![0];
+    expect(diagnoseEntry(css).map(({ message }) => message)).toEqual([`${name}: expected a statement ending with a semicolon`]);
+  }
+  expect(diagnoseEntry('@source "x";\n@import "y.css";\n.a { @source "x" }')).toEqual([]);
+  await expect(resolveEntryConfig('@source "x"', import.meta.dir)).rejects.toThrow("ending with a semicolon");
+});
+
+test("an imported file ending without its semicolon is reported at that file", async () => {
+  const overrides = new Map([[`${import.meta.dir}/virtual.css`, '@shortcut a "p:4"']]);
+  await expect(resolveEntryConfig('@import "./virtual.css";\n@shortcut b "m:2";\n@teacss;', import.meta.dir, undefined, overrides)).rejects.toThrow("@shortcut: expected a statement ending with a semicolon");
+});
+
+test("theme() in a @custom value is rejected, as nothing resolves it there", async () => {
+  const css = `@custom { --spacing-x: theme('spacing.4'); --spacing-y: "theme('a')"; --spacing-z: mytheme(1) /* theme('b') */; }`;
+  const diagnostics = diagnoseEntry(css);
+  expect(diagnostics.map(({ start, end, message }) => [css.slice(start, end), message])).toEqual([["--spacing-x: theme('spacing.4')", "@custom: theme() cannot be resolved in a @custom value; write the value itself"]]);
+  await expect(resolveEntryConfig(`${css}\n@teacss;`, import.meta.dir)).rejects.toThrow("theme() cannot be resolved");
+});

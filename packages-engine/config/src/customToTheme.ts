@@ -1,10 +1,11 @@
+import { isCssNameCharacter } from "@teacss/core";
 import { COLOR_STEP_SET } from "./color-steps";
 import type { EntryCustomBlock } from "./parseEntry";
 
 export interface CustomToThemeResult {
   /** Base values and color mode overrides, deep-merged over preset configuration. */
   theme: Record<string, any>;
-  /** Var names whose prefix matched no namespace or used an illegal color step. */
+  /** Var names whose prefix matched no namespace, used an illegal color step, or set a non-color scale in a mode block. */
   unknown: string[];
 }
 
@@ -84,6 +85,7 @@ function recordAt(target: Record<string, any>, key: string): Record<string, any>
  * theme-patch builder and the LSP/build diagnostics so they never drift.
  */
 export function classifyCustomVar(name: string, namespaces: Namespace[]): CustomClassification {
+  if (![...name].every(isCssNameCharacter)) return { ok: false, reason: "unknown-prefix" };
   const matches = namespaces.filter((n) => name === n.prefix || name.startsWith(`${n.prefix}-`));
   const paletteColor = matches.find((n) => n.key === "colors");
   const semanticColor = matches.find((n) => n.semanticColor);
@@ -113,6 +115,11 @@ export function classifyCustomVar(name: string, namespaces: Namespace[]): Custom
   return { ok: true, nsKey: ns.key, twoLevel: false, rest };
 }
 
+/** Mode blocks change colors only: no preset emits another scale from `theme.modes`. */
+export function isColorScale(classification: Extract<CustomClassification, { ok: true }>): boolean {
+  return classification.nsKey === "colors" || classification.nsKey === "semanticColors";
+}
+
 /** Map base and mode custom properties to the corresponding theme namespaces. */
 export function customToTheme(blocks: EntryCustomBlock[], themeKeys: string[]): CustomToThemeResult {
   const namespaces = buildNamespaces(themeKeys);
@@ -135,7 +142,9 @@ export function customToTheme(blocks: EntryCustomBlock[], themeKeys: string[]): 
     const target = block.mode ? recordAt(recordAt(theme, "modes"), block.mode) : theme;
     for (const { property, value } of block.declarations) {
       const c = classify(property);
-      if (c.ok) register(target, c, value);
+      if (!c.ok) continue;
+      if (block.mode && !isColorScale(c)) unknown.push(property);
+      else register(target, c, value);
     }
   }
 
