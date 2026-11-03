@@ -139,7 +139,7 @@ function expand(css: string, base: string, visited: Set<string>, files: string[]
       const alias = parseCustomAlias(css, rule, sourceFile);
       if (alias) aliases.push(alias);
     }
-    if (rule.name.toLowerCase() !== "import" || rule.terminator !== ";") continue;
+    if (rule.name.toLowerCase() !== "import" || (rule.terminator !== ";" && rule.terminator !== "eof")) continue;
     const path = importPreludePath(rule.prelude);
     if (path === undefined || !isFollowablePath(path)) continue;
     const file = resolve(base, path);
