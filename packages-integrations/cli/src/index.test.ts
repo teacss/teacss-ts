@@ -419,7 +419,8 @@ it("rebases the relative URLs of a merged CSS source onto the output's directory
   const source = ['@import "./x.css";', "@import url(x.css) print;", ".a { background: url(./i.png), url(\"../j.png\"), URL( 'k.png?v=1#top' ); }", ...unchanged].join("\n");
   const rebased = ['@import "../src/sub/x.css";', "@import url(../src/sub/x.css) print;", ".a { background: url(../src/sub/i.png), url(\"../src/j.png\"), URL( '../src/sub/k.png?v=1#top' ); }", ...unchanged].join("\n");
   writeFileSync(join(root, "src/sub/z.css"), source);
-  const options = { cwd: root, patterns: ["src/**/*.css"], preset: "standard" as const, preflights: false };
+  for (const file of ["x.css", "k.png"]) writeFileSync(join(root, "src/sub", file), "");
+  const options = { cwd: root, patterns: ["src/sub/z.css"], preset: "standard" as const, preflights: false };
   const write = spyOn(process.stdout, "write").mockImplementation(() => true);
   try {
     await build({ ...options, outFile: "out/tea.css" });
@@ -448,12 +449,30 @@ it("rebases bare image-set() URLs, an @import URL after a comment, and a query-o
     join(root, "src/sub/z.css"),
     css((url) => url, ""),
   );
-  const options = { cwd: root, patterns: ["src/**/*.css"], preset: "standard" as const, preflights: false };
+  for (const file of ["x.css", "a.png", "b.png", "c.avif", "d.png"]) writeFileSync(join(root, "src/sub", file), "");
+  const options = { cwd: root, patterns: ["src/sub/z.css"], preset: "standard" as const, preflights: false };
   try {
     await build({ ...options, outFile: "out/tea.css" });
     expect(readFileSync(join(root, "out/tea.css"), "utf8")).toStartWith(`${css((url) => `../src/sub/${url}`, "../src/sub/z.css")}\n`);
     await build({ ...options, outFile: "src/sub/tea.css" });
     expect(readFileSync(join(root, "src/sub/tea.css"), "utf8")).toStartWith(`${css((url) => url, "./z.css")}\n`);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("leaves a bare specifier or a bundler alias as written, and rebases a bare name only when its file is beside the source", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-rebase-bare-"));
+  mkdirSync(join(root, "src/sub"), { recursive: true });
+  mkdirSync(join(root, "node_modules/fakepkg"), { recursive: true });
+  writeFileSync(join(root, "node_modules/fakepkg/style.css"), ".pkg{color:red}\n");
+  writeFileSync(join(root, "src/sub/img.png"), "");
+  writeFileSync(join(root, "src/sub/my img.png"), "");
+  const kept = ['@import "fakepkg/style.css";', '@import "@fontsource/inter/400.css";', ".a { background: url(@/assets/logo.png), url(~/x.png), url(missing.png); }"];
+  writeFileSync(join(root, "src/sub/z.css"), [...kept, ".b { background: url(img.png), url(my%20img.png), url(./gone.png); }"].join("\n"));
+  try {
+    await build({ cwd: root, patterns: ["src/**/*.css"], outFile: "out/tea.css", preset: "standard", preflights: false });
+    expect(readFileSync(join(root, "out/tea.css"), "utf8")).toStartWith([...kept, ".b { background: url(../src/sub/img.png), url(../src/sub/my%20img.png), url(../src/sub/gone.png); }"].join("\n"));
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -479,7 +498,7 @@ it("leads a merged output with its sources' @import rules, after one @charset an
   writeFileSync(join(root, "sub/deeper/c.css"), '@layer late;\n@charset "ascii";\n.c{color:green}\n');
   try {
     await build({ cwd: root, patterns: ["**/*.css"], outFile: "out/tea.css", preset: "standard", preflights: false });
-    expect(readFileSync(join(root, "out/tea.css"), "utf8")).toStartWith(['@charset "UTF-8";', "@layer reset, base;", '@import "../sub/x.css" layer(base);', "@IMPORT url(../sub/y.css) print;", ".a{color:red}\n", ".b{color:blue}\n", "@layer late;\n.c{color:green}\n"].join("\n"));
+    expect(readFileSync(join(root, "out/tea.css"), "utf8")).toStartWith(['@charset "UTF-8";', "@layer reset, base;", '@import "../sub/x.css" layer(base);', "@IMPORT url(y.css) print;", ".a{color:red}\n", ".b{color:blue}\n", "@layer late;\n.c{color:green}\n"].join("\n"));
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

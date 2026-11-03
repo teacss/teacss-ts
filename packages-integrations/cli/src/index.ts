@@ -261,20 +261,32 @@ const CSS_FUNCTION_CLOSE = String.raw`(?<close>\))`;
 const CSS_URL_RE = new RegExp([CSS_COMMENT, CSS_ESCAPE, CSS_STRING_WITH_URL_LEAD, CSS_UNQUOTED_URL, CSS_FUNCTION_OPEN, CSS_FUNCTION_CLOSE].join("|"), "gi");
 
 const ANCHORED_URL_RE = /^(?:[a-z][\w+.-]*:|[#/\\])/i;
+const RELATIVE_URL_RE = /^\.\.?\//;
 const IMAGE_SET_FUNCTIONS = new Set(["image-set", "-webkit-image-set"]);
 
 const encodeUrlPath = (path: string) => path.replace(/[\t\n\f\r "#%'()?\\]/g, (char) => `%${char.charCodeAt(0).toString(16).padStart(2, "0").toUpperCase()}`);
 const dotRelative = (path: string) => (path.startsWith(".") ? path : `./${path}`);
 
+function decodeUrlPath(path: string) {
+  try {
+    return decodeURIComponent(path);
+  } catch {
+    return path;
+  }
+}
+
 function rebaseCssUrls(css: string, file: string, toDir: string) {
   const prefix = encodeUrlPath(relative(toDir, dirname(file)));
   const source = encodeUrlPath(relative(toDir, file));
+  const isBundlerSpecifier = (path: string) => !RELATIVE_URL_RE.test(path) && !existsSync(resolve(dirname(file), decodeUrlPath(path)));
   const rebase = (url: string) => {
     // A query-only URL resolves to the stylesheet itself.
     if (url.startsWith("?")) return `${dotRelative(source)}${url}`;
     if (!url || !prefix || ANCHORED_URL_RE.test(url)) return url;
     const pathEnd = url.search(/[#?]|$/);
-    return `${dotRelative(posix.join(prefix, url.slice(0, pathEnd)))}${url.slice(pathEnd)}`;
+    const path = url.slice(0, pathEnd);
+    if (isBundlerSpecifier(path)) return url;
+    return `${dotRelative(posix.join(prefix, path))}${url.slice(pathEnd)}`;
   };
   const functions: (string | undefined)[] = [];
   return css.replace(CSS_URL_RE, (...match) => {
