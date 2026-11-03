@@ -19,7 +19,9 @@ Official does not enable Standard. Package and local-file preset
 specifiers are also supported.
 
 `@source` globs match files. A path that names a directory, such as `"./src"`,
-matches every file under it, as `"./src/**"` does.
+matches every file under it, as `"./src/**"` does. As in teacss-rs, the scan
+never walks into `node_modules`, `.git` or any entry whose name starts with `.`
+below the entry's directory, even when a glob spells the name.
 
 ```ts
 import { createRecoveryConfigLoader } from "@teacss/config";

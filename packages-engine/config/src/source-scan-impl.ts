@@ -17,6 +17,7 @@ export interface SourceScanOptions {
   expandDirectories: boolean;
   /** Called for each directory under a pattern's base that could not be listed; its files are missing from the result. */
   onUnreadableDirectory?: (directory: string) => void;
+  skipBelowBase?: (name: string) => boolean;
 }
 
 type TraversalLink = { lexical: string; physical: string; admitted: Set<string> };
@@ -214,7 +215,8 @@ async function runSourceScan(patterns: readonly string[], options: SourceScanOpt
       return fs.readdir(directory, readOptions, (error, entries) => {
         recordNativeFailure(observation, error);
         if (error && error.code !== "ENOENT" && error.code !== "ENOTDIR") options.onUnreadableDirectory?.(name);
-        callback(error, entries);
+        const { skipBelowBase } = options;
+        callback(error, entries && skipBelowBase ? entries.filter((entry) => !skipBelowBase(entry.name)) : entries);
       });
     }
     const ancestor = route.getStore()?.ancestor;

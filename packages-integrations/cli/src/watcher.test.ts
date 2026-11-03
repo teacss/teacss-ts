@@ -352,7 +352,6 @@ it("keeps a named root that a broader root would only reach through node_modules
 
 const namedUnderNodeModules = [
   ["a pattern", '@presets "./preset.mjs"; @teacss;', ["src/*.html", "node_modules/pkg/*.html"], "a.html"],
-  ["an @source", '@presets "./preset.mjs"; @source "./node_modules/pkg/*.css"; @teacss;', ["src/*.html"], "theme.css"],
   ["an @import", '@presets "./preset.mjs"; @import "./node_modules/pkg/theme.css"; @teacss;', ["src/*.html"], "theme.css"],
 ] as const;
 
