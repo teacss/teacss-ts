@@ -704,6 +704,53 @@ it("coalesces initial watcher additions into one source rescan", async () => {
   }
 });
 
+it("stops reading a CSS source once a sealed output overwrites it", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-sealed-over-"));
+  const output = join(root, "tea.css");
+  const overwritten = join(root, "src", "b.css");
+  mkdirSync(join(root, "src"));
+  writeFileSync(join(root, "src", "a.css"), '@import url("https://x.test/y.css");\n.a{color:red}\n');
+  writeFileSync(overwritten, ".b{color:blue}\n");
+
+  try {
+    const session = await build({ cwd: root, patterns: ["src/**/*.css"], outFile: output, watch: true, preset: "standard", preflights: false });
+    try {
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes(".b{"), "the first write");
+      const sealed = readFileSync(output, "utf8");
+      await writeUntilObserved(overwritten, sealed, () => !readFileSync(output, "utf8").includes(".b{"), "the overwritten source to leave the output");
+      expect(readFileSync(output, "utf8").split(".a{").length).toEqual(2);
+    } finally {
+      await session.dispose();
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("reads a sealed output it skipped once an edit breaks the seal", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-sealed-edit-"));
+  const output = join(root, "tea.css");
+  const skipped = join(root, "src", "b.css");
+  const options = { cwd: root, patterns: ["src/**/*.css"], preset: "standard" as const, preflights: false };
+  mkdirSync(join(root, "src"));
+  writeFileSync(join(root, "src", "a.css"), '@import url("https://x.test/y.css");\n.a{color:red}\n');
+  writeFileSync(skipped, "");
+
+  try {
+    await build({ ...options, outFile: "src/b.css" });
+    const session = await build({ ...options, outFile: output, watch: true });
+    try {
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes(".a{"), "the first write");
+      expect(readFileSync(output, "utf8").split(".a{").length).toEqual(2);
+      await writeUntilObserved(skipped, ".c{color:green}\n", () => readFileSync(output, "utf8").includes(".c{"), "the edited file to join the output");
+    } finally {
+      await session.dispose();
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("retransforms the latest source in watch mode using native file events", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-"));
   const source = join(root, "index.html");
