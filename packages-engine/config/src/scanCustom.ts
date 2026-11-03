@@ -113,15 +113,16 @@ export function hasTopLevelDirective(css: string, directive: string): boolean {
 /**
  * How a stylesheet separates statements. CSS has `;`, `{` and `}`; Sass, Less
  * and Stylus also have `//` comments, and indented Sass and Stylus also end a
- * statement at a line break.
+ * statement at a line break. Less, unlike Sass, also reads a `//` in a custom
+ * property's value as a comment.
  */
-export type CssDialect = "css" | "braced" | "indented";
+export type CssDialect = "css" | "braced" | "less" | "indented";
 
 /** The dialect a file is written in, by its extension or a `lang.<extension>` query. */
 export function cssDialectOf(file: string | undefined): CssDialect {
   const extension = file?.split("?").flatMap((part) => /\.(scss|less|sass|styl|stylus)$/i.exec(part)?.[1]?.toLowerCase() ?? [])[0];
   if (!extension) return "css";
-  return extension === "scss" || extension === "less" ? "braced" : "indented";
+  return extension === "scss" ? "braced" : extension === "less" ? "less" : "indented";
 }
 
 const CUSTOM_PROPERTY_RE = /--[\w-]*\s*:/y;
@@ -148,10 +149,10 @@ function closesInterpolation(css: string, close: number): boolean {
 /**
  * @internal Where the value of the custom property declared at `start` ends: at the `;` or `}` that closes
  * it, or in an indented dialect at a line break, outside brackets, strings and comments. `start`
- * when no custom property is declared there. Its value is kept as written, so a `//` there is text.
+ * when no custom property is declared there, and always in Less. Its value is kept as written, so a `//` there is text.
  */
 export function customPropertyValueEnd(css: string, start: number, dialect: CssDialect): number {
-  if (css[start] !== "-" || css[start + 1] !== "-" || AT_RULE_NAME_CHAR_RE.test(css[start - 1] ?? "") || closesInterpolation(css, start - 1)) return start;
+  if (dialect === "less" || css[start] !== "-" || css[start + 1] !== "-" || AT_RULE_NAME_CHAR_RE.test(css[start - 1] ?? "") || closesInterpolation(css, start - 1)) return start;
   CUSTOM_PROPERTY_RE.lastIndex = start;
   if (!CUSTOM_PROPERTY_RE.test(css)) return start;
   let depth = 0;

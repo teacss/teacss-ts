@@ -122,8 +122,8 @@ function hasIndentedDirective(source: string, start: number, end: number, direct
 export async function transformDirectives(code: MagicStringLike, generator: TeacssGenerator, options: TransformerDirectivesOptions, filename?: string) {
   const preprocessor = preprocessorExtension(filename);
   const applyVariable = toArray((options.applyVariable ?? ["--at-apply"]) || []);
-  // Less reads // in a custom property's value as a comment, and an apply variable's value is a list TeaCSS reads.
-  const keepsValue = (property: string) => preprocessor !== "less" && !applyVariable.includes(property);
+  // An apply variable's value is a list TeaCSS reads, so its comments go.
+  const keepsValue = (property: string) => !applyVariable.includes(property);
   const { source, blockDepth, unclosedUrl } = parseSource(code.original, cssDialectOf(filename), keepsValue);
   const hasApply = source.includes("@apply") || applyVariable.some((variable) => source.includes(variable));
   const hasScreen = source.includes("@screen");

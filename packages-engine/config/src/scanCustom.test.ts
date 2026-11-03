@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { diagnoseEntry } from "./entry-lists";
-import { cssDialectOf, scanQuotedDirectives, scanTopLevelAtRules } from "./scanCustom";
+import { blankLineComments, cssDialectOf, scanQuotedDirectives, scanTopLevelAtRules } from "./scanCustom";
 
 describe("scanQuotedDirectives", () => {
   test("reads exact top-level quoted statements and preserves escapes", () => {
@@ -70,6 +70,12 @@ describe("scanTopLevelAtRules", () => {
     expect(scanTopLevelAtRules(":root {\n  --cdn: //cdn.example.com/x\n}\n@teacss;", false, "indented").map((rule) => rule.name)).toEqual(["teacss"]);
   });
 
+  test("Less reads a // in a custom property's value as a comment, as lessc does", () => {
+    const css = ':root { --cdn: //cdn; @custom brand "teal";\n}\n@teacss;';
+    expect(scanTopLevelAtRules(blankLineComments(css, "less"), true, "less").map((rule) => rule.name)).toEqual(["teacss"]);
+    expect(scanTopLevelAtRules(blankLineComments(css, "braced"), true, "braced").map((rule) => rule.name)).toEqual(["custom", "teacss"]);
+  });
+
   test("a selector or argument that holds --name: is no custom property", () => {
     expect(scanTopLevelAtRules('.btn {\n  &--primary:hover { color: red; } // don\'t touch\n}\n@source "./src";\n@teacss;', false, "braced").map((rule) => rule.name)).toEqual(["source", "teacss"]);
     expect(scanTopLevelAtRules("$map: (--x: 1); // it's a map\n@teacss;", false, "braced").map((rule) => rule.name)).toEqual(["teacss"]);
@@ -83,7 +89,7 @@ describe("scanTopLevelAtRules", () => {
   });
 
   test("a file name or a lang query names the dialect", () => {
-    expect(["a.css", "a.scss", "a.less", "a.sass", "a.styl", "a.stylus", "App.vue?vue&type=style&index=0&lang.scss", "App.vue?vue&type=style&index=0&lang.styl", undefined].map(cssDialectOf)).toEqual(["css", "braced", "braced", "indented", "indented", "indented", "braced", "indented", "css"]);
+    expect(["a.css", "a.scss", "a.less", "a.sass", "a.styl", "a.stylus", "App.vue?vue&type=style&index=0&lang.scss", "App.vue?vue&type=style&index=0&lang.styl", undefined].map(cssDialectOf)).toEqual(["css", "braced", "less", "indented", "indented", "indented", "braced", "indented", "css"]);
   });
 
   test("an at-rule whose prelude starts with a colon is a Less variable, not a directive", () => {
