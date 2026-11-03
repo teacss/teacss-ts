@@ -114,6 +114,14 @@ describe("value handlers (individual)", () => {
     expect(v.cssvar("$color-foreground")).toBe("var(--color-foreground)");
   });
 
+  it("cssvar: a fallback keeps `@` only inside a nested region", () => {
+    expect(v.cssvar("$x|2px@hovr")).toBeUndefined();
+    expect(v.cssvar("$x|$y|2px@hovr")).toBeUndefined();
+    expect(v.cssvar("$x|'a@b'")).toBeUndefined();
+    expect(v.cssvar("$x|url(a@2x.png)")).toBe("var(--x, url(a@2x.png))");
+    expect(v.cssvar("$x|[a@b]")).toBe("var(--x, [a@b])");
+  });
+
   it("cssvar: a fallback chain costs no stack", () => {
     expect(v.cssvar("$a|$b|2px")).toBe("var(--a, var(--b, 2px))");
     expect(v.cssvar("$a|$b")).toBe("var(--a, var(--b))");

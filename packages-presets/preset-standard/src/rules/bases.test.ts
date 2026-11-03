@@ -20,6 +20,13 @@ describe("theme variables", () => {
   assertRule("$x:[{a;b}]", ".\\$x\\:\\[\\{a\\;b\\}\\]{--x:{a;b};}");
   assertRule(["$x:f([a;b])"], ".\\$x\\:f\\(\\[a\\;b\\]\\){--x:f([a;b]);}");
   assertRule("$x:[[a;b]]", ".\\$x\\:\\[\\[a\\;b\\]\\]{--x:[a;b];}");
+  assertRule("$x:1@hovr", "");
+  assertRule("w:$x|2px@hovr", "");
+  assertRule("$x:$y|1@hovr", "");
+  assertRule(["$x:'a@b'"], "");
+  assertRule("$x:url(a@2x.png)", ".\\$x\\:url\\(a\\@2x\\.png\\){--x:url(a@2x.png);}");
+  assertRule("w:$x|url(a@2x.png)", ".w\\:\\$x\\|url\\(a\\@2x\\.png\\){width:var(--x, url(a@2x.png));}");
+  assertRule("$x:[a@b]", ".\\$x\\:\\[a\\@b\\]{--x:a@b;}");
   assertMatched("$x:red/* w:4", ["w:4"]);
   assertMatched("$x:[a;b] w:4", ["w:4"]);
   it("rejects complete tokens with unsafe fallback or raw values", async () => {
