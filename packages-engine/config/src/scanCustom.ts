@@ -31,7 +31,8 @@ export interface ScannedTopLevelAtRule {
   /** Full at-rule offsets in the original source (`end` is exclusive). */
   start: number;
   end: number;
-  terminator: ";" | "block" | "eof";
+  /** `}` is the block's closing brace, left outside the rule. */
+  terminator: ";" | "block" | "eof" | "}";
 }
 
 const CUSTOM = "@custom";
@@ -190,6 +191,11 @@ export function scanTopLevelAtRules(css: string, includeNested = false): Scanned
       } else if (closers.length === 0 && char === ";") {
         rules.push({ name, prelude: cleanPrelude(css, nameEnd, j), start, end: j + 1, terminator: ";", ...(includeNested ? { depth } : {}) });
         i = j;
+        found = true;
+        break;
+      } else if (closers.length === 0 && char === "}") {
+        rules.push({ name, prelude: cleanPrelude(css, nameEnd, j), start, end: j, terminator: "}", ...(includeNested ? { depth } : {}) });
+        i = j - 1;
         found = true;
         break;
       } else if (closers.length === 0 && char === "{") {
