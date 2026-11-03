@@ -279,7 +279,7 @@ it("rejects theme() where it stays unsupported", async () => {
 });
 
 it("rejects a directive in indented Stylus", async () => {
-  for (const css of [".a\n  @apply p:4\n", ".a\n  --at-apply: p:4\n", ".a\n  @apply flex;\n", ".a {\n  .b\n    @apply p:4\n}\n", "@media (x)\n  .a\n    @apply p:4\n", ".a { color: red }\n.b\n  @apply p:4\n"]) {
+  for (const css of [".a\n  @apply p:4\n", ".a\n  --at-apply: p:4\n", ".a\n  @apply flex;\n", ".a {\n  .b\n    @apply p:4\n}\n", "@media (x)\n  .a\n    @apply p:4\n", ".a { color: red }\n.b\n  @apply p:4\n", ".a\n  /* one\n  two */\n  @apply p:4\n"]) {
     for (const id of ["a.styl", "App.vue?vue&type=style&lang.stylus"]) await expect(transform(id, css)).rejects.toThrow(`TeaCSS directives need braces; indented Stylus is not supported, write it with braces in ${id}`);
   }
 });
@@ -288,6 +288,9 @@ expectOutputs("Stylus with braces keeps its directives", [
   ["a.styl", ".a {\n  @apply p:4;\n}\n", `.a {\n  ${P}\n}\n`],
   ["a.styl", "/* one\n   @apply p:4 */\n.a {\n  .m();\n  @apply p:4;\n}\n", `/* one\n   @apply p:4 */\n.a {\n  .m();\n  ${P}\n}\n`],
   ["a.styl", ".a\n  color red\n", ".a\n  color red\n"],
+  ["a.styl", "$x = 1\n/*\n@apply is documented here\n*/\n.a {\n  @apply p:4;\n}", `$x = 1\n/*\n@apply is documented here\n*/\n.a {\n  ${P}\n}`],
+  ["a.styl", "/*\n--at-apply note\n*/", "/*\n--at-apply note\n*/"],
+  ["a.styl", ".b\n  color red\n  --at-apply-x: 1", ".b\n  color red\n  --at-apply-x: 1"],
 ]);
 
 expectOutputs("a directive consumes the space before its semicolon", [
