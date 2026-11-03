@@ -18,6 +18,7 @@ import {
   planWatchPaths,
   resolveConfigWatchFiles,
   resolveExistingWatchRoots,
+  resolveRemovedPathWatch,
   resolveWatchFiles,
   resolveWatchPatterns,
   resolveWatchTargets,
@@ -95,6 +96,24 @@ it("falls back to an existing parent for watch roots that do not exist yet", () 
 
   try {
     expect(resolveExistingWatchRoots([join(root, "src", "components")])).toEqual([root]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("watches the nearest existing ancestor of a removed path on the way to a target", () => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-removed-")));
+  const page = join(root, "src", "index.html");
+  const targets = [page, join(root, "index.css")];
+
+  try {
+    expect(resolveRemovedPathWatch(join(root, "src"), targets, targets)).toEqual(root);
+    expect(resolveRemovedPathWatch(page, targets, [...targets, root])).toEqual(undefined);
+    mkdirSync(join(root, "src"));
+    expect(resolveRemovedPathWatch(page, targets, targets)).toEqual(join(root, "src"));
+    expect(resolveRemovedPathWatch(join(root, "other.css"), targets, targets)).toEqual(undefined);
+    writeFileSync(page, "");
+    expect(resolveRemovedPathWatch(page, targets, targets)).toEqual(page);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

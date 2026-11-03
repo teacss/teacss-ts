@@ -123,7 +123,6 @@ export function isScannedPath(path: string, patternRoots: Iterable<string>) {
 }
 
 /**
- * What to add to and unwatch from a watcher holding `given`, so that it reads what `targets` reach from `roots`.
  * Chokidar ignores an unwatched path, and an unwatched directory's whole tree, until that exact path is added
  * again, so a path in `released` is added back once a target reaches it.
  */
@@ -141,6 +140,18 @@ export function planWatchPaths(given: Iterable<string>, released: Iterable<strin
     given: [...kept, ...add],
     released: [...new Set([...released, ...unwatch])].filter((path) => !restored.includes(path)),
   };
+}
+
+/**
+ * Chokidar waits for a removed path to return only while it tracks a single directory, and then looks for it in
+ * the parent even when the parent is gone too. The nearest existing ancestor, watched whole, sees it return; the
+ * targets' ignore rule keeps out everything off the way to a target.
+ */
+export function resolveRemovedPathWatch(removed: string, targets: readonly string[], given: readonly string[]) {
+  const path = normalize(removed);
+  if (!targets.some((target) => watchPathContains(path, target))) return;
+  const [ancestor] = resolveExistingWatchRoots([path]);
+  if (ancestor && !given.some((held) => held !== path && watchRootCovers(held, ancestor))) return ancestor;
 }
 
 export function resolveConfigWatchFiles(cwd: string, configPath: string | undefined, activeSources: string[]) {
@@ -198,10 +209,6 @@ export async function getWatcher(options?: ResolvedCliOptions, onEvent?: (type: 
     ignored,
   });
   if (onEvent) newWatcher.on("all", onEvent);
-  // Chokidar waits for a removed file to return only while it tracks a single directory.
-  newWatcher.on("unlink", (path) => {
-    if ([...(currentTargets?.() ?? targets)].includes(normalize(path))) newWatcher.add(path);
-  });
   watcherReady.set(
     newWatcher,
     new Promise<void>((resolveReady, rejectReady) => {

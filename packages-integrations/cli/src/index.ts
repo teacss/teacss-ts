@@ -29,6 +29,7 @@ import {
   planWatchPaths,
   resolveConfigWatchFiles,
   resolveExistingWatchRoots,
+  resolveRemovedPathWatch,
   resolveWatchFiles,
   resolveWatchPatterns,
   resolveWatchTargets,
@@ -409,7 +410,6 @@ function compareSourcePaths(a: string, b: string) {
   return left.length - right.length;
 }
 
-/** Fill `cache` with each output's sources, and `sealed` with the sealed outputs the scan left out. */
 async function parseEntries(options: ResolvedCliOptions, cache: Map<string, FileEntryItem[]>, sealed: Set<string>) {
   sealed.clear();
   const newCache = new Map<string, FileEntryItem[]>();
@@ -623,6 +623,7 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       (type, file) => {
         if (disposed) return;
         if (!isWatchPathRelevant(resolve(options.cwd, file), watchTargets)) return;
+        if (type === "unlink" || type === "unlinkDir") watchForReturn(resolve(options.cwd, file));
         // Creating the output's directories must not start another build.
         if (canHandleEvents && isOutputAncestor(options.cwd, fileCache.keys(), file)) return;
         // The watcher reports a directory it stops ignoring as added when its parent is reread. Outside every
@@ -687,6 +688,14 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       },
       reportError,
     );
+
+    function watchForReturn(path: string) {
+      const ancestor = resolveRemovedPathWatch(path, namedPaths, givenPaths);
+      if (!ancestor) return;
+      givenPaths = [...givenPaths, ancestor];
+      releasedPaths = releasedPaths.filter((released) => released !== ancestor);
+      watcher.add(ancestor);
+    }
 
     async function reconcileWatchFiles() {
       if (disposed) return;
