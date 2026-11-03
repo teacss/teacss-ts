@@ -67,7 +67,7 @@ export function diagnoseEntry(source: string, dialect: CssDialect = "css"): Entr
     } else if (STATEMENT_DIRECTIVES.has(rule.name.toLowerCase()) && !rule.depth && rule.terminator === "eof") message = "expected a statement ending with a semicolon";
     if (message) diagnostics.push({ start: rule.start, end: rule.end, message: `@${rule.name}: ${message}` });
   }
-  for (const { declarations } of scanCustomBlocks(css)) {
+  for (const { declarations } of scanCustomBlocks(css, dialect)) {
     for (const { start, valueEnd, value } of declarations) {
       if (THEME_CALL_RE.test(value.replace(STRING_OR_COMMENT_RE, ""))) diagnostics.push({ start, end: valueEnd, message: "@custom: theme() cannot be resolved in a @custom value; write the value itself" });
     }

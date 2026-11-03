@@ -418,9 +418,9 @@ function scanDeclarations(css: string, start: number, end: number): ScannedCusto
 }
 
 /** Scan top-level `@custom` blocks without treating strings, comments, or nested CSS as directives. */
-export function scanCustomBlocks(css: string): ScannedCustomBlock[] {
+export function scanCustomBlocks(css: string, dialect: CssDialect = "css"): ScannedCustomBlock[] {
   const blocks: ScannedCustomBlock[] = [];
-  for (const rule of scanTopLevelAtRules(css)) {
+  for (const rule of scanTopLevelAtRules(css, false, dialect)) {
     if (rule.name !== CUSTOM.slice(1) || rule.terminator !== "block") continue;
 
     const open = findOpeningBrace(css, rule.start + CUSTOM.length);

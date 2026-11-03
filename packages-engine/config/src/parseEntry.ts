@@ -163,7 +163,7 @@ export function parseEntry(source: string, /** @internal Original source identit
   }
 
   customEntries.push(
-    ...scanCustomBlocks(css).flatMap(({ start, mode, declarations }) => {
+    ...scanCustomBlocks(css, dialect).flatMap(({ start, mode, declarations }) => {
       const prelude = parseCustomPrelude(mode);
       if (prelude.kind === "invalid") return [];
       return [

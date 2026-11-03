@@ -209,6 +209,12 @@ describe("resolveEntryConfig", () => {
     expect(styl.config.shortcuts).toEqual({ btn: "p:4" });
   });
 
+  test("a @custom block in an indented entry is read with the entry's dialect", async () => {
+    const brand = async (css: string) => ((await resolveEntryConfig(css, here, join(here, "index.styl"))).config.theme as any)?.colors?.brand?.["500"];
+    expect(await brand('@presets "standard";\n$gap = 4px\n@custom {\n  --color-brand-500: #0f766e;\n}\n@teacss;\n')).toBe("#0f766e");
+    expect(await brand('@presets "standard"\n@custom {\n  --color-brand-500: #0f766e;\n}\n@teacss\n')).toBe("#0f766e");
+  });
+
   test("an import in another dialect reads as it does on its own", async () => {
     const directory = mkdtempSync(join(tmpdir(), "teacss-mixed-dialect-"));
     try {
