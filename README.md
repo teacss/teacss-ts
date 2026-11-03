@@ -26,11 +26,10 @@ Install the Vite integration with the preset packages the CSS entry below names:
 npm install --save-dev vite @teacss/vite-ts @teacss/preset-standard @teacss/preset-icons @teacss/preset-official
 ```
 
-Create a CSS entry:
+Create a CSS entry at `index.css` or `src/index.css`:
 
 ```css
 @presets "standard,icons,official";
-@source "./src/**/*.{js,jsx,ts,tsx,html}";
 @teacss;
 ```
 
