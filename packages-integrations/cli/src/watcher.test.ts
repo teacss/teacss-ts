@@ -15,7 +15,7 @@ import {
   isWatchPathIgnored,
   isWatchPathRelevant,
   outputTempPath,
-  planWatchRootReconciliation,
+  planWatchPaths,
   resolveConfigWatchFiles,
   resolveExistingWatchRoots,
   resolveWatchFiles,
@@ -134,34 +134,43 @@ it("combines resolved watch roots with current source and config sources", () =>
 });
 
 it("retains a broad watcher when narrowing without inheriting Chokidar ignores", () => {
-  expect(planWatchRootReconciliation(["/repo"], ["/repo/index.css"])).toEqual({
-    added: [],
-    removed: [],
-    watched: ["/repo"],
+  expect(planWatchPaths(["/repo"], [], ["/repo/index.css"], ["/repo/index.css"])).toEqual({
+    add: ["/repo/index.css"],
+    unwatch: [],
+    given: ["/repo", "/repo/index.css"],
+    released: [],
   });
   expect(isWatchPathRelevant("/repo/index.css", ["/repo/index.css"])).toEqual(true);
   expect(isWatchPathRelevant("/repo/other.css", ["/repo/index.css"])).toEqual(false);
 });
 
-it("does not poison a retained ancestor when a watched descendant becomes inactive", () => {
-  const broadened = planWatchRootReconciliation(["/repo/a.css"], ["/repo"]);
-  expect(broadened).toEqual({
-    added: ["/repo"],
-    removed: [],
-    watched: ["/repo/a.css", "/repo"],
-  });
+it("releases a path no target reaches, keeps the ancestor that still reaches one, and adds the path back when a target does", () => {
+  const broadened = planWatchPaths(["/repo/a.css"], [], ["/repo"], ["/repo"]);
+  expect(broadened).toEqual({ add: ["/repo"], unwatch: [], given: ["/repo/a.css", "/repo"], released: [] });
 
-  const switched = planWatchRootReconciliation(broadened.watched, ["/repo/b.css"]);
-  expect(switched).toEqual({
-    added: [],
-    removed: [],
-    watched: ["/repo/a.css", "/repo"],
-  });
+  const switched = planWatchPaths(broadened.given, broadened.released, ["/repo/b.css"], ["/repo/b.css"]);
+  expect(switched).toEqual({ add: ["/repo/b.css"], unwatch: ["/repo/a.css"], given: ["/repo", "/repo/b.css"], released: ["/repo/a.css"] });
 
-  expect(planWatchRootReconciliation(switched.watched, ["/repo/a.css"])).toEqual({
-    added: [],
-    removed: [],
-    watched: ["/repo/a.css", "/repo"],
+  expect(planWatchPaths(switched.given, switched.released, ["/repo/a.css"], ["/repo/a.css"])).toEqual({
+    add: ["/repo/a.css"],
+    unwatch: ["/repo/b.css"],
+    given: ["/repo", "/repo/a.css"],
+    released: ["/repo/b.css"],
+  });
+});
+
+it("releases a node_modules path a broader root reaches only through node_modules", () => {
+  expect(planWatchPaths(["/repo", "/repo/node_modules/pkg/theme.css"], [], ["/repo"], ["/repo"]).unwatch).toEqual(["/repo/node_modules/pkg/theme.css"]);
+});
+
+it("adds a released directory back with the path a target names inside it", () => {
+  const released = planWatchPaths(["/proj", "/shared", "/shared/missing.css"], [], ["/proj"], ["/proj"]);
+  expect(released).toEqual({ add: [], unwatch: ["/shared", "/shared/missing.css"], given: ["/proj"], released: ["/shared", "/shared/missing.css"] });
+  expect(planWatchPaths(released.given, released.released, ["/proj", "/shared/theme.css"], ["/proj", "/shared/theme.css"])).toEqual({
+    add: ["/shared", "/shared/theme.css"],
+    unwatch: [],
+    given: ["/proj", "/shared", "/shared/theme.css"],
+    released: ["/shared/missing.css"],
   });
 });
 
@@ -354,7 +363,8 @@ it("keeps a named root that a broader root would only reach through node_modules
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
-  expect(planWatchRootReconciliation(["/repo"], ["/repo", "/repo/node_modules/pkg", "/repo/src"]).added).toEqual(["/repo/node_modules/pkg"]);
+  const targets = resolveWatchTargets(["/repo", "/repo/node_modules/pkg", "/repo/src"]);
+  expect(planWatchPaths(["/repo"], [], targets, targets).add).toEqual(["/repo/node_modules/pkg"]);
 });
 
 const namedUnderNodeModules = [

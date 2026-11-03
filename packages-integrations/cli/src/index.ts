@@ -26,7 +26,7 @@ import {
   isScannedPath,
   isWatchPathRelevant,
   outputTempPath,
-  planWatchRootReconciliation,
+  planWatchPaths,
   resolveConfigWatchFiles,
   resolveExistingWatchRoots,
   resolveWatchFiles,
@@ -604,7 +604,8 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
     const watchedFiles = resolveWatchFiles(options, sourceFiles, hostConfigSources(Array.from(configSources)));
     let watchTargets = new Set(watchedFiles.map(normalize));
     let namedPaths = resolveWatchTargets(watchedFiles);
-    let watchedRoots = new Set(resolveExistingWatchRoots(namedPaths));
+    let givenPaths = [...new Set([...resolveExistingWatchRoots(namedPaths), ...namedPaths])];
+    let releasedPaths: string[] = [];
     const watcher = await getWatcher(
       options,
       (type, file) => {
@@ -684,17 +685,14 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
 
       const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((file) => file.id));
       const nextWatchFiles = resolveWatchFiles(options, sourceFiles, hostConfigSources(nextConfigSources));
-      const previouslyNamed = new Set(namedPaths);
       namedPaths = resolveWatchTargets(nextWatchFiles);
-      const nextRoots = new Set(resolveExistingWatchRoots(namedPaths));
-      const reconciliation = planWatchRootReconciliation(watchedRoots, nextRoots);
-      watchedRoots = new Set(reconciliation.watched);
-      // The watcher looks at a directory it ignored again only when its parent's entries change, so a path named below one is added itself.
-      const added = [...new Set([...reconciliation.added, ...namedPaths.filter((path) => !previouslyNamed.has(path))])];
-      if (added.length) watcher.add(added);
+      const plan = planWatchPaths(givenPaths, releasedPaths, namedPaths, resolveExistingWatchRoots(namedPaths));
+      givenPaths = plan.given;
+      releasedPaths = plan.released;
+      if (plan.add.length) watcher.add(plan.add);
       if (disposed) return;
       watchTargets = new Set(nextWatchFiles.map(normalize));
-      if (reconciliation.removed.length) await watcher.unwatch(reconciliation.removed);
+      if (plan.unwatch.length) await watcher.unwatch(plan.unwatch);
     }
 
     async function handleConfigSourceEvent(type: string, file: string) {
