@@ -56,7 +56,15 @@ describe("@ condition axis — live generator integration", () => {
       expect(css).toContain(`.${candidate}{padding:calc(var(--spacing) * 1);}`);
       expect(css).not.toContain("display:none");
     }
-    await expect(generator.generate(new Set(["d:none@::before@::after"]), { preflights: false })).rejects.toThrow(/at most one pseudo-element/);
+  });
+
+  test("a token with two pseudo-elements is unmatched and leaves the sheet intact", async () => {
+    const generator = await createGenerator({ presets: [presetStandard()] });
+    const { css, matched } = await generator.generate('<div class="p:4@::before@::after m:2">', { minify: true, preflights: false });
+    expect(css).toContain(".m\\:2{margin:calc(var(--spacing) * 2);}");
+    expect(css).not.toContain("padding");
+    expect([...matched]).toEqual(["m:2"]);
+    expect(await generator.matchVariants("p:4@::before@::after")).toEqual([]);
   });
 
   // Target combinator condition.
@@ -126,8 +134,8 @@ describe("@ condition axis — live generator integration", () => {
   assertRule("d:block@data-[x.y=z]", "");
 
   test("arbitrary pseudo-elements participate in the per-token limit", async () => {
-    expect((await testerPromise).generate("d:block@[::before]@::after")).rejects.toThrow(/at most one pseudo-element/);
-    expect((await testerPromise).generate("d:block@::after@[::before]")).rejects.toThrow(/at most one pseudo-element/);
+    expect((await (await testerPromise).generate("d:block@[::before]@::after")).css).toBe("");
+    expect((await (await testerPromise).generate("d:block@::after@[::before]")).css).toBe("");
   });
 
   test("direct structural pseudo-elements retain supported chains", async () => {
