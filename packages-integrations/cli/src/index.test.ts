@@ -506,6 +506,19 @@ it("escapes the directory names a rebased URL gains", async () => {
   }
 });
 
+it("rebases a URL whose hex escape ends in a space or that starts with an escape, and leaves an escaped backslash anchored", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-rebase-hex-"));
+  mkdirSync(join(root, "src/sub"), { recursive: true });
+  for (const file of ["my img.png", "a.png"]) writeFileSync(join(root, "src/sub", file), "");
+  writeFileSync(join(root, "src/sub/z.css"), '.a { background: url(my\\20 img.png), url("\\61.png"), url(\\61 .png), url("\\\\server/x.png"); }');
+  try {
+    await build({ cwd: root, patterns: ["src/**/*.css"], outFile: "out/tea.css", preset: "standard", preflights: false });
+    expect(readFileSync(join(root, "out/tea.css"), "utf8")).toEqual('.a { background: url(../src/sub/my\\20 img.png), url("../src/sub/\\61.png"), url(../src/sub/\\61 .png), url("\\\\server/x.png"); }');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("leads a merged output with its sources' @import rules, after one @charset and the @layer statements ordering them", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-hoist-"));
   mkdirSync(join(root, "sub/deeper"), { recursive: true });
