@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import type { TeacssGenerator } from "@teacss/core";
 import { createFuzzyRanking, scoreFuzzyMatch } from "../src/fuzzy";
 
 // What nucleo-matcher 0.3.1 scores each pair in teacss-rs: Atom::new with smart case and smart normalization.
@@ -21,10 +22,46 @@ const nucleoScores: Array<[needle: string, haystack: string, score: number | und
   ["zz", "bg-color", undefined],
 ];
 
+const nucleoUnicodeScores: Array<[needle: string, haystack: string, score: number | undefined]> = [
+  ["cafe\u0301", "café", 114],
+  ["cafe\u0301", "x:cafe\u0301", undefined],
+  ["ea", "e\u0301a", 56],
+  ["\u0301", "x:e\u0301e\u0301", undefined],
+  ["σ", "λέξις", 16],
+  ["\u03bc", "x:\u00b5blue", 34],
+  ["\uab70", "x:\u13a0\uab70", 16],
+  ["i", "aİ", 16],
+  ["é\u03bc", "x:é\u00b5", 31],
+  ["a", "xⁱ", 16],
+  ["🔬", "x:👩\u200d🔬lab", undefined],
+  ["🇵", "x:🇯🇵flag", undefined],
+  ["❤r", "x:❤\ufe0fred", 56],
+  ["कष", "x:क\u094dषमा", undefined],
+  ["कम", "x:क\u094dषमा", 59],
+  ["ীল", "x:নীল", undefined],
+];
+
 test("scores a fuzzy match as teacss-rs's matcher does", () => {
   for (const [needle, haystack, score] of nucleoScores) {
     expect([needle, haystack, scoreFuzzyMatch(createFuzzyRanking(needle, 1).needle, haystack)]).toEqual([needle, haystack, score]);
   }
+});
+
+test("scores non-ASCII text as teacss-rs's matcher does", () => {
+  for (const [needle, haystack, score] of nucleoUnicodeScores) {
+    expect([needle, haystack, scoreFuzzyMatch(createFuzzyRanking(needle, 1).needle, haystack)]).toEqual([needle, haystack, score]);
+  }
+});
+
+test("keeps a theme expansion that matches only through case folding", async () => {
+  const { createAutocomplete } = await import("@teacss/autocomplete");
+  const { createGenerator } = await import("@teacss/core");
+  const generator = await createGenerator({
+    rules: [[/^x:(.+)$/, ([, color]) => ({ color })]],
+    autocomplete: { templates: ["x:$colors"] },
+    theme: { colors: { "é\u00b5": "#000", ab: "#111" } },
+  });
+  expect(await createAutocomplete(generator as TeacssGenerator, { matchType: "fuzzy" }).suggest("é\u03bc")).toEqual(["x:é\u00b5"]);
 });
 
 test("a function template that offers no array leaves fuzzy matching to the others", async () => {
