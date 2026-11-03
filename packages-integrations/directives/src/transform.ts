@@ -295,7 +295,7 @@ async function walkHead(walk: Walk, span: Span): Promise<string> {
 /** What an at-rule prelude reads once its `theme()` calls are resolved; a Sass callee or definition name is no call. */
 async function walkPrelude(walk: Walk, item: AtRuleItem): Promise<string> {
   const [start, end] = item.prelude;
-  const callee = /^(?:include|mixin|function)$/.test(item.name) ? (/^[\w.-]+/.exec(walk.source.slice(start, end))?.[0].length ?? 0) : 0;
+  const callee = /^(?:include|mixin|function)$/.test(item.name) ? (/^(?:\s|\/\*[\s\S]*?\*\/)*[\w.-]+/.exec(walk.source.slice(start, end))?.[0].length ?? 0) : 0;
   const condition = /^(?:media|supports|container)$/i.test(item.name);
   if (!walk.preprocessor) rejectIconCalls(walk, [start + callee, end]);
   if (!condition && !walk.preprocessor) {

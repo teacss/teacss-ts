@@ -298,6 +298,12 @@ it("rejects icon() in a plain CSS selector, as it does theme()", async () => {
   }
 });
 
+expectOutputs("a Sass callee after a comment stays the callee", [
+  ["a.scss", "@mixin theme($k) { width: 1px; }\n.a { @include /* c */ theme('breakpoint.md'); }", "@mixin theme($k) { width: 1px; }\n.a { @include /* c */ theme('breakpoint.md'); }"],
+  ["a.scss", "@mixin theme($k) { width: 1px; }\n.a { @include /* a */ /* b */\n  theme('breakpoint.md'); }", "@mixin theme($k) { width: 1px; }\n.a { @include /* a */ /* b */\n  theme('breakpoint.md'); }"],
+  ["a.scss", "@function /* c */ theme($k) { @return $k; }", "@function /* c */ theme($k) { @return $k; }"],
+]);
+
 expectOutputs("a selector's icon() is left alone where it is no TeaCSS call", [
   ["a.scss", ".a:is(icon('dark')) { color: red }", ".a:is(icon('dark')) { color: red }"],
   ["a.less", ".a:is(icon('dark')) { color: red }", ".a:is(icon('dark')) { color: red }"],
