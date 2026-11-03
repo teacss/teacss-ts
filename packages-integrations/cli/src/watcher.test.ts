@@ -1,5 +1,5 @@
 import { expect, it, setDefaultTimeout, spyOn } from "bun:test";
-import { existsSync, promises as fs, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, promises as fs, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, sep } from "node:path";
 import { consola } from "consola";
@@ -995,6 +995,33 @@ it("warns about the config once at startup and again after an edit", async () =>
   } finally {
     reportWarning.mockRestore();
     reportInfo.mockRestore();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("loads a config source dated in the future once at startup", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-future-config-"));
+  const entry = join(root, "index.css");
+  const output = join(root, "tea.css");
+  const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
+  const reportWarning = spyOn(consola, "warn").mockImplementation(ignoreLog);
+  const presetWarnings = () => reportWarning.mock.calls.filter((call) => String(call[0]).includes("declares no @presets")).length;
+  writeFileSync(join(root, "index.html"), '<div class="p:4"></div>\n');
+  writeFileSync(entry, "@teacss;\n");
+  const future = new Date(Date.now() + 3_600_000);
+  utimesSync(entry, future, future);
+
+  try {
+    const session = await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, preflights: false });
+    try {
+      await waitFor(() => existsSync(output), "the first write");
+      await new Promise((resolve) => setTimeout(resolve, 1_000));
+      expect(presetWarnings()).toEqual(1);
+    } finally {
+      await session.dispose();
+    }
+  } finally {
+    reportWarning.mockRestore();
     rmSync(root, { recursive: true, force: true });
   }
 });
