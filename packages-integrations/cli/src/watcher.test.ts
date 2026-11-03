@@ -1,7 +1,7 @@
 import { expect, it, setDefaultTimeout, spyOn } from "bun:test";
 import { existsSync, promises as fs, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, relative, sep } from "node:path";
+import { dirname, join, relative, sep } from "node:path";
 import { consola } from "consola";
 import { build } from "./index";
 import type { ResolvedCliOptions } from "./types";
@@ -263,6 +263,19 @@ async function applyUntilObserved(apply: () => void, check: () => boolean, messa
 }
 
 const writeUntilObserved = (path: string, contents: string, check: () => boolean, message: string) => applyUntilObserved(() => writeFileSync(path, contents), check, message);
+
+// A directory made while the watcher is still starting can be missed, and writing
+// into it again changes nothing its parent sees. Make it again on each retry.
+const createUntilObserved = (directory: string, path: string, contents: string, check: () => boolean, message: string) =>
+  applyUntilObserved(
+    () => {
+      rmSync(directory, { recursive: true, force: true });
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, contents);
+    },
+    check,
+    message,
+  );
 
 // A dropped `unlink` cannot be replayed by deleting again — the file is already
 // gone. Put it back first, so the retry emits the same add-then-remove the
@@ -583,8 +596,7 @@ it("reloads when a missing @import outside the root appears, in a directory that
     const session = await build({ cwd: root, patterns: ["*.html"], outFile: output, watch: true, preflights: false });
     try {
       await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("4px"), "the first write");
-      mkdirSync(join(workspace, "later", "deep"), { recursive: true });
-      await writeUntilObserved(join(workspace, "later", "deep", "theme.css"), '@safelist "w:19";\n', () => readFileSync(output, "utf8").includes("19px"), "the new import to rebuild the output");
+      await createUntilObserved(join(workspace, "later"), join(workspace, "later", "deep", "theme.css"), '@safelist "w:19";\n', () => readFileSync(output, "utf8").includes("19px"), "the new import to rebuild the output");
     } finally {
       await session.dispose();
     }
