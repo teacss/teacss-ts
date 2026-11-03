@@ -82,10 +82,12 @@ describe("preset-standard autocomplete", () => {
   });
 
   it("Standard completion contains only explicit declarations", async () => {
+    const autocomplete = await autocompletePromise;
     const tokens = await enumeratedTokensPromise;
     expect(tokens.filter((token) => !token.includes(":"))).toEqual([]);
+    // Enumeration samples short prefixes, whose lists stop at 1,000 suggestions, so ask each utility directly.
     for (const token of ["divide-x-width:1", "divide-y-width:1", "mask-g-conic:on", "mask-g-linear:on", "mask-g-radial:on", "space-inline-reverse:on", "space-block-reverse:on", "space-x-reverse:on", "space-y-reverse:on"]) {
-      expect(tokens).toContain(token);
+      expect(await autocomplete.suggest(`${token.split(":")[0]}:`)).toContain(token);
       expect(standardPresetReadme).toContain(token);
     }
   });
