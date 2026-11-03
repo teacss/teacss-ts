@@ -7,7 +7,7 @@ import type { ResolvedConfig, UserConfig } from "@teacss/core";
 import { hash, toArray } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
 import { createContext } from "@teacss/runtime";
-import { writeBundledAssets } from "@teacss/runtime/internal/bundled-assets";
+import { BUNDLED_ASSET_DIRECTORY, writeBundledAssets } from "@teacss/runtime/internal/bundled-assets";
 import { cyan, dim, green } from "colorette";
 import { consola, createConsola } from "consola";
 import { basename, dirname, normalize, relative, resolve } from "pathe";
@@ -145,6 +145,8 @@ function isMultiOutputPath(cwd: string, file: string): boolean {
   const match = multiOutputRE.exec(file);
   return match !== null && multiOutputSuffix(cwd, `${match[1]}.css`) === match[2];
 }
+
+const bundledFontRE = new RegExp(`/${BUNDLED_ASSET_DIRECTORY}/teacss-[\\da-f]{64}\\.woff2$`);
 
 const OUTPUT_DIRECTIVES = new Set<string>(["teacss", "import", "presets", "source", "shortcut", "safelist", "custom", ...ROLE_DIRECTIVES]);
 
@@ -297,7 +299,7 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
     const realOutFile = await realPath(resolve(options.cwd, outFile));
     const realSingleFile = await realPath(resolve(options.cwd, singleKey));
     const isMultiOutput = (file: string) => entry.splitCss === "multi" && isMultiOutputPath(options.cwd, file);
-    const sourceFiles = files.filter((file) => realFiles.get(file) !== realOutFile && realFiles.get(file) !== realSingleFile && !isMultiOutput(file));
+    const sourceFiles = files.filter((file) => realFiles.get(file) !== realOutFile && realFiles.get(file) !== realSingleFile && !isMultiOutput(file) && !bundledFontRE.test(file));
     const cssFiles = sourceFiles.filter((file) => file.endsWith(".css"));
     const otherFiles = sourceFiles.filter((file) => !file.endsWith(".css"));
 

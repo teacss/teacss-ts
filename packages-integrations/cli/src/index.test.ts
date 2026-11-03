@@ -285,6 +285,23 @@ for (const [label, source, carried] of [
   });
 }
 
+it("leaves the fonts a build wrote out of the next build's sources", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-font-sources-"));
+  mkdirSync(join(root, "src"));
+  writeFileSync(join(root, "src/a.css"), ".a{@apply font-family:sans;}");
+  const options = { cwd: root, patterns: ["src/**/*"], outFile: "src/tea.css", preset: "standard" as const, splitCss: "multi" as const };
+  try {
+    await build(options);
+    expect(readdirSync(join(root, "src")).sort()).toEqual(["a.css", "tea.css", "teacss-fonts"]);
+    const first = readFileSync(join(root, "src/tea.css"), "utf8");
+    await build(options);
+    expect(readdirSync(join(root, "src")).sort()).toEqual(["a.css", "tea.css", "teacss-fonts"]);
+    expect(readFileSync(join(root, "src/tea.css"), "utf8")).toEqual(first);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("refuses an output carrying a directive once it is edited by hand", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-edited-"));
   const output = join(root, "src/tea.css");
