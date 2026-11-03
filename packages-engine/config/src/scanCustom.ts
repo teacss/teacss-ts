@@ -135,13 +135,14 @@ function lineEnd(css: string, start: number): number {
   return i;
 }
 
-/** Whether the `}` at `close` ends a Sass `#{…}` or Less `@{…}` interpolation, which a name such as `#{$b}--primary` continues. */
+/** Whether the `}` at `close` ends a Sass `#{…}` or Less `@{…}` interpolation, which a name such as `#{$b}--primary` continues. An interpolation holds no `;`. */
 function closesInterpolation(css: string, close: number): boolean {
   if (css[close] !== "}") return false;
   let depth = 0;
   for (let i = close; i >= 0; i--) {
     if (css[i] === "}") depth++;
     else if (css[i] === "{" && --depth === 0) return css[i - 1] === "#" || css[i - 1] === "@";
+    else if (css[i] === ";") return false;
   }
   return false;
 }
