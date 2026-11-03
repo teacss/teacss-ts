@@ -272,7 +272,7 @@ async function writeOutput(file: string, css: string) {
 const CSS_COMMENT = String.raw`/\*[\s\S]*?(?:\*/|$)`;
 const CSS_ESCAPE = String.raw`\\[\s\S]`;
 const CSS_STRING_WITH_URL_LEAD = String.raw`(?<lead>@import(?:\s|/\*[\s\S]*?\*/)*|(?<![\w-])(?<urlOpen>url\()\s*)?(?<quote>["'])(?<quoted>(?:\\[\s\S]|(?!\k<quote>)[^\\\n])*)\k<quote>`;
-const CSS_UNQUOTED_URL = String.raw`(?<![\w-])(?<urlLead>url\(\s*)(?<unquoted>(?:\\[\s\S]|[^\s"'()\\])+)(?=\s*\))`;
+const CSS_UNQUOTED_URL = String.raw`(?<![\w-])(?<urlLead>url\(\s*)(?<unquoted>(?:\\[\da-f]{1,6}[ \t\n\f]?|\\[\s\S]|[^\s"'()\\])+)(?=\s*\))`;
 const CSS_FUNCTION_OPEN = String.raw`(?<open>(?<name>(?<![\w-])[\w-]+)?\()`;
 const CSS_FUNCTION_CLOSE = String.raw`(?<close>\))`;
 const CSS_URL_RE = new RegExp([CSS_COMMENT, CSS_ESCAPE, CSS_STRING_WITH_URL_LEAD, CSS_UNQUOTED_URL, CSS_FUNCTION_OPEN, CSS_FUNCTION_CLOSE].join("|"), "gi");
@@ -284,9 +284,11 @@ const IMAGE_SET_FUNCTIONS = new Set(["image-set", "-webkit-image-set"]);
 const encodeUrlPath = (path: string) => path.replace(/[\t\n\f\r "#%'()?\\]/g, (char) => `%${char.charCodeAt(0).toString(16).padStart(2, "0").toUpperCase()}`);
 const dotRelative = (path: string) => (path.startsWith(".") ? path : `./${path}`);
 
+const unescapeCss = (text: string) => text.replace(/\\(?:([\da-f]{1,6})[ \t\n\f]?|([^\n\r\f]))/gi, (_, hex: string | undefined, char: string | undefined) => (hex ? String.fromCodePoint(Math.min(Number.parseInt(hex, 16), 0x10ffff) || 0xfffd) : char!));
+
 /** The file name a URL path names, with its CSS escapes and percent escapes read. */
 function decodeUrlPath(path: string) {
-  const unescaped = path.replace(/\\(?:([\da-f]{1,6})[ \t\n\f]?|([^\n\r\f]))/gi, (_, hex: string | undefined, char: string | undefined) => (hex ? String.fromCodePoint(Math.min(Number.parseInt(hex, 16), 0x10ffff) || 0xfffd) : char!));
+  const unescaped = unescapeCss(path);
   try {
     return decodeURIComponent(unescaped);
   } catch {
@@ -299,9 +301,10 @@ function rebaseCssUrls(css: string, file: string, toDir: string) {
   const source = encodeUrlPath(relative(toDir, file));
   const isBundlerSpecifier = (path: string) => !RELATIVE_URL_RE.test(path) && !existsSync(resolve(dirname(file), decodeUrlPath(path)));
   const rebase = (url: string) => {
+    const value = unescapeCss(url);
     // A query-only URL resolves to the stylesheet itself.
-    if (url.startsWith("?")) return `${dotRelative(source)}${url}`;
-    if (!url || !prefix || ANCHORED_URL_RE.test(url)) return url;
+    if (value.startsWith("?")) return `${dotRelative(source)}${url}`;
+    if (!value || !prefix || ANCHORED_URL_RE.test(value)) return url;
     const pathEnd = url.search(/[#?]|$/);
     const path = url.slice(0, pathEnd);
     if (isBundlerSpecifier(path)) return url;
