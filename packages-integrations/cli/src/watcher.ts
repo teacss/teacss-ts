@@ -176,7 +176,7 @@ export async function getWatcher(options?: ResolvedCliOptions, onEvent?: (type: 
   const cwd = options.cwd || process.cwd();
   const targets = resolveWatchTargets(watchFiles ?? resolveWatchPatterns({ ...options, cwd }));
   const patterns = resolveExistingWatchRoots(targets);
-  // Chokidar 4 reads a string as a literal path, and a project may itself live under node_modules.
+  // Chokidar reads a string as a literal path, and a project may itself live under node_modules.
   const ignored = (path: string) => isWatchPathIgnored(path, currentTargets?.() ?? targets);
   // cli may create multiple watchers
   const newWatcher = watch([], {

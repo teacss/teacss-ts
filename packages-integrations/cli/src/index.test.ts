@@ -384,6 +384,21 @@ it("never reads an output a build sealed back as a source, with --stdout or anot
   }
 });
 
+it("names a multi-mode output by its authored sources, not by a sealed output it skips", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-sealed-multi-"));
+  mkdirSync(join(root, "src"));
+  writeFileSync(join(root, "src/a.css"), '@import url("https://x.test/y.css");\n.a{color:red}\n');
+  const options = { cwd: root, patterns: ["src/**/*.css"], preset: "standard" as const, preflights: false };
+  try {
+    await build({ ...options, outFile: "src/out.css" });
+    await build({ ...options, outFile: "bundle.css", splitCss: "multi" as const });
+    expect(existsSync(join(root, "bundle.css"))).toBe(true);
+    expect(readdirSync(join(root, "src")).sort()).toEqual(["a.css", "out.css"]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("refuses an output carrying a directive once it is edited by hand", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-edited-"));
   const output = join(root, "src/tea.css");

@@ -419,18 +419,22 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
     };
 
     await readFilesInOrder(otherFiles, (file, code) => addToCache(file, code, outFile));
+    const authoredCss: [file: string, code: string][] = [];
     await readFilesInOrder(cssFiles, (file, code) => {
-      if (isSealedOutput(code)) return;
+      if (!isSealedOutput(code)) authoredCss.push([file, code]);
+    });
+    const authoredCount = otherFiles.length + authoredCss.length;
+    for (const [file, code] of authoredCss) {
       if (entry.splitCss === true) {
         addToCache(file, code, outFile);
       } else if (entry.splitCss === "single") {
         addToCache(file, code, singleKey);
       } else if (entry.splitCss === "multi") {
         const currentOutFile = file.replace(/(\.css)?$/, `-${multiOutputSuffix(options.cwd, file)}.css`);
-        addToCache(file, code, sourceFiles.length > 1 ? currentOutFile : outFile);
+        addToCache(file, code, authoredCount > 1 ? currentOutFile : outFile);
       }
       // false: discard CSS files
-    });
+    }
 
     // An output whose sources are gone regenerates empty rather than keeping stale CSS.
     for (const key of [outFile, singleKey]) {
