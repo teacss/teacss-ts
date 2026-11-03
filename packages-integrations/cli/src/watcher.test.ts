@@ -644,6 +644,34 @@ it("keeps watching when a glob initially matches no files", async () => {
   }
 });
 
+it("reloads a config source edited while watch mode loads it", async () => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-load-edit-")));
+  const output = join(root, "tea.css");
+  writeFileSync(
+    join(root, "preset.mjs"),
+    `import { readFileSync, writeFileSync } from "node:fs";
+const entry = new URL("./index.css", import.meta.url);
+const css = readFileSync(entry, "utf8");
+if (!css.includes("w:9")) writeFileSync(entry, css.replace("@teacss;", '@safelist "w:9"; @teacss;'));
+export default { name: "fixture", rules: [[/^w:(\\d+)$/, ([, width]) => ({ width: width + "px" })]] };
+`,
+  );
+  writeFileSync(join(root, "index.css"), '@presets "./preset.mjs"; @teacss;');
+  writeFileSync(join(root, "index.html"), '<div class="w:4"></div>\n');
+
+  try {
+    const session = await build({ cwd: root, patterns: ["*.html"], outFile: output, watch: true, preflights: false });
+    try {
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("4px"), "the first write");
+      await waitFor(() => readFileSync(output, "utf8").includes("9px"), "the edited entry to reload");
+    } finally {
+      await session.dispose();
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("reconciles a source change while watch mode starts", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-startup-"));
   const source = join(root, "index.html");
