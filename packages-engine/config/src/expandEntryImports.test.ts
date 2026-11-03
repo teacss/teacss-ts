@@ -239,4 +239,11 @@ describe("resolveEntryConfig — unsaved source snapshots", () => {
     expect(config.shortcuts).toBeUndefined();
     expect(config.safelist).toBeUndefined();
   });
+
+  test("an imported file with an unterminated final at-rule leaves the next directive to the parent", async () => {
+    const dir = fixtureDir("teacss-import-eof-");
+    writeFileSync(join(dir, "layers.css"), ".a { color: red }\n@layer base");
+    const { config } = await resolveEntryConfig(`@import "./layers.css";\n@shortcut card "p:4";\n@teacss;`, dir);
+    expect(config.shortcuts).toEqual({ card: "p:4" });
+  });
 });

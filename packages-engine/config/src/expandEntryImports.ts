@@ -161,7 +161,9 @@ function expand(css: string, base: string, visited: Set<string>, files: string[]
     const childDir = dirname(file);
     let childCss = expand(sourceOverrides?.get(file) ?? fs.readFileSync(file, "utf8"), childDir, visited, files, missing, aliases, depth + 1, sourceOverrides, file);
     childCss = rebaseDirectivePaths(childCss, childDir, base);
-    edits.push({ start: rule.start, end: rule.end, replacement: childCss });
+    // End of file closes the child's last at-rule; the parent's text after it must not extend it.
+    const unterminated = scanTopLevelAtRules(childCss).at(-1)?.terminator === "eof";
+    edits.push({ start: rule.start, end: rule.end, replacement: unterminated ? `${childCss};` : childCss });
   }
   return applyEdits(css, edits);
 }
