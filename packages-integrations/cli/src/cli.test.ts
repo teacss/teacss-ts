@@ -90,6 +90,30 @@ it("uses an explicitly selected standard preset and keeps --stdout pure", () => 
   expect(res.stdout).not.toContain("TeaCSS for production");
 });
 
+it("warns once on stderr when an @source names a directory and keeps --stdout pure", () => {
+  const base = join(here, ".tmp");
+  mkdirSync(base, { recursive: true });
+  const dir = mkdtempSync(join(base, "teacss-cli-"));
+  dirs.push(dir);
+  mkdirSync(join(dir, "styles"));
+  writeFileSync(join(dir, "styles", "card.css"), '@shortcut card "p:4";\n');
+  writeFileSync(join(dir, "index.css"), '@presets "standard";\n@source "./styles";\n@teacss;\n');
+  writeFileSync(join(dir, "index.html"), '<div class="card m:2"></div>\n');
+
+  const res = spawnSync("node", [bin, "index.html", "--stdout", "--no-preflights"], {
+    cwd: dir,
+    encoding: "utf8",
+    env: { ...process.env, CI: "", NODE_ENV: "production" },
+  });
+
+  expect(res.status).toEqual(0);
+  expect(res.stderr.split('@source "./styles"').length - 1).toEqual(1);
+  expect(res.stderr).toContain('"./styles/**"');
+  expect(res.stdout).toContain("margin");
+  expect(res.stdout).not.toContain("@source");
+  expect(res.stdout).not.toContain(".card");
+});
+
 it("stdout retains valid embedded fonts without writing sidecars", () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-cli-fonts-"));
   dirs.push(dir);

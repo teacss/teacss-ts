@@ -18,6 +18,10 @@ The built-in preset names are `standard`, `official`, and `icons`.
 Official does not enable Standard. Package and local-file preset
 specifiers are also supported.
 
+`@source` globs match files. A path that names a directory, such as `"./src"`,
+matches nothing. `resolveEntryConfig` and `loadConfig` warn about it and suggest
+`"./src/**"`.
+
 ```ts
 import { createRecoveryConfigLoader } from "@teacss/config";
 
