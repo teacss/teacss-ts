@@ -157,23 +157,38 @@ export function customPropertyValueEnd(css: string, start: number, dialect: CssD
 }
 
 /**
+ * @internal Whether a declaration may start after `char` in a forward scan, given whether one could
+ * before it: `{`, `}` and `;` end a statement, and so does a line break in an indented dialect.
+ * Whitespace keeps the state and anything else clears it. Comments are not passed in.
+ */
+export function declarationStartsAfter(char: string, startsBefore: boolean, dialect: CssDialect): boolean {
+  if (char === "{" || char === "}" || char === ";" || (dialect === "indented" && isLineBreak(char))) return true;
+  return startsBefore && CSS_SPACE_RE.test(char);
+}
+
+/**
  * @internal `css` with each `//` comment blanked, offset for offset. A string, a block comment, a
  * `url()` and a custom property's value hold none.
  */
 export function blankLineComments(css: string, dialect: CssDialect = "braced"): string {
   let blanked = "";
   let last = 0;
+  let declarationStart = true;
   for (let i = 0; i < css.length; i++) {
     if (css[i] === "/" && css[i + 1] === "*") i = skipComment(css, i, css.length) - 1;
-    else if (css[i] === '"' || css[i] === "'") i = skipString(css, i, css.length) - 1;
-    else if (css[i] === "\\") i++;
-    else if (skipUnquotedUrl(css, i) > i) i = skipUnquotedUrl(css, i) - 1;
-    else if (customPropertyValueEnd(css, i, dialect) > i) i = customPropertyValueEnd(css, i, dialect) - 1;
     else if (css[i] === "/" && css[i + 1] === "/") {
       const end = lineEnd(css, i);
       blanked += css.slice(last, i) + " ".repeat(end - i);
       last = end;
       i = end - 1;
+    } else if (declarationStart && customPropertyValueEnd(css, i, dialect) > i) {
+      i = customPropertyValueEnd(css, i, dialect) - 1;
+      declarationStart = false;
+    } else {
+      declarationStart = declarationStartsAfter(css[i]!, declarationStart, dialect);
+      if (css[i] === '"' || css[i] === "'") i = skipString(css, i, css.length) - 1;
+      else if (css[i] === "\\") i++;
+      else if (skipUnquotedUrl(css, i) > i) i = skipUnquotedUrl(css, i) - 1;
     }
   }
   return last ? blanked + css.slice(last) : css;

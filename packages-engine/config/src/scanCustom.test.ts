@@ -70,6 +70,11 @@ describe("scanTopLevelAtRules", () => {
     expect(scanTopLevelAtRules(":root {\n  --cdn: //cdn.example.com/x\n}\n@teacss;", false, "indented").map((rule) => rule.name)).toEqual(["teacss"]);
   });
 
+  test("a selector or argument that holds --name: is no custom property", () => {
+    expect(scanTopLevelAtRules('.btn {\n  &--primary:hover { color: red; } // don\'t touch\n}\n@source "./src";\n@teacss;', false, "braced").map((rule) => rule.name)).toEqual(["source", "teacss"]);
+    expect(scanTopLevelAtRules("$map: (--x: 1); // it's a map\n@teacss;", false, "braced").map((rule) => rule.name)).toEqual(["teacss"]);
+  });
+
   test("a // comment ends at any line break", () => {
     for (const lineBreak of ["\n", "\r", "\r\n", "\f"]) {
       expect(scanTopLevelAtRules(`// note${lineBreak}@teacss;`).map((rule) => rule.name)).toEqual(["teacss"]);

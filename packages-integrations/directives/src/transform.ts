@@ -1,4 +1,4 @@
-import { type CssDialect, cssDialectOf, customPropertyValueEnd } from "@teacss/config";
+import { type CssDialect, cssDialectOf, customPropertyValueEnd, declarationStartsAfter } from "@teacss/config";
 import type { MagicStringLike, StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { toArray } from "@teacss/core";
 import { hasIconFn, hasThemeFn, transformThemeString } from "@teacss/rule-helpers";
@@ -58,20 +58,29 @@ function parseSource(css: string, dialect: CssDialect): { source: string; blockD
   let blockDepth = 0;
   let parens = 0;
   let unclosedUrl = false;
+  let declarationStart = true;
   for (let index = 0; index < css.length; index++) {
     const character = css[index];
     if (character === "/" && css[index + 1] === "*") {
       const close = css.indexOf("*/", index + 2);
       index = close === -1 ? css.length : close + 1;
-    } else if (lineComments && customPropertyValueEnd(css, index, dialect) > index) {
-      index = customPropertyValueEnd(css, index, dialect) - 1;
-    } else if (lineComments && character === "/" && css[index + 1] === "/") {
+      continue;
+    }
+    if (lineComments && character === "/" && css[index + 1] === "/") {
       let end = index;
       while (end < css.length && css[end] !== "\n" && css[end] !== "\r" && css[end] !== "\f") end++;
       output += css.slice(copied, index) + " ".repeat(end - index);
       copied = end;
       index = end - 1;
-    } else if (character === "\\") index++;
+      continue;
+    }
+    if (lineComments && declarationStart && customPropertyValueEnd(css, index, dialect) > index) {
+      index = customPropertyValueEnd(css, index, dialect) - 1;
+      declarationStart = false;
+      continue;
+    }
+    declarationStart = declarationStartsAfter(character, declarationStart, dialect);
+    if (character === "\\") index++;
     else if (character === '"' || character === "'") {
       const string = closedString(css, index);
       if (string) {

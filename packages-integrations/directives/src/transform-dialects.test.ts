@@ -307,6 +307,12 @@ expectOutputs("a custom property's // text is no comment, and a // comment ends 
   ["a.scss", "// note\f.a { @apply p:4; }", `// note\f.a { ${P} }`],
 ]);
 
+expectOutputs("a selector or argument that holds --name: is no custom property, so a // comment after it stays a comment", [
+  ["a.scss", ".btn {\n  &--primary:hover {\n    // hover state\n    @apply p:4;\n  }\n}\n", `.btn {\n  &--primary:hover {\n    // hover state\n    ${P}\n  }\n}\n`],
+  ["a.less", ".btn {\n  &--primary:hover { color: red; } // don't touch\n  @apply p:4;\n}\n", `.btn {\n  &--primary:hover { color: red; } // don't touch\n  ${P}\n}\n`],
+  ["a.scss", "@container style(--x: y) { // note\n  .a { @apply p:4; }\n}", `@container style(--x: y) { // note\n  .a { ${P} }\n}`],
+]);
+
 expectOutputs("a stray Stylus directive without a semicolon is stripped up to its line break", [["a.styl", '$gap = 4px\n@source "./src"\n.a\n  color: red;\n.b\n  color blue\n', "$gap = 4px\n\n.a\n  color: red;\n.b\n  color blue\n"]]);
 
 expectOutputs("a stray directive after a Stylus line without a semicolon is still stripped", [["a.styl", 'brand = #f00\n@shortcut btn "p:4";\n.a\n  color brand', "brand = #f00\n\n.a\n  color brand"]]);
