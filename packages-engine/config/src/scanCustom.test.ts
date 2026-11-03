@@ -26,6 +26,21 @@ describe("scanTopLevelAtRules", () => {
     expect(scanTopLevelAtRules(unterminated)).toEqual([{ name: "teacss", prelude: "", start: 0, end: unterminated.length, terminator: "eof" }]);
   });
 
+  test("an at sign starts an at-rule only where a statement starts, as teacss-rs reads it", () => {
+    const names = (css: string, includeNested = false) => scanTopLevelAtRules(css, includeNested).map((rule) => rule.name);
+    expect(names('@presets "standard";\n@teacss;\n.a { color: @primary; margin: @custom; background: @{image}; }\n.@{name}-x { color: red }', true)).toEqual(["presets", "teacss"]);
+    expect(names(".a@b { color: red }\n.c { @apply p:4; }", true)).toEqual(["apply"]);
+    expect(names('@presets "standard"; /* note */ @teacss;')).toEqual(["presets", "teacss"]);
+    expect(names('\uFEFF@presets "standard";\n@teacss;')).toEqual(["presets", "teacss"]);
+    expect(names(".a { @apply p:4 }\n@teacss;", true)).toEqual(["apply", "teacss"]);
+  });
+
+  test("an at-rule whose prelude starts with a colon is a Less variable, not a directive", () => {
+    const css = '@presets "standard";\n@primary: #00f;\n@a : @b;\n@detached: { color: red; };\n@teacss;\n.a { color: @primary; }';
+    expect(scanTopLevelAtRules(css, true).map((rule) => rule.name)).toEqual(["presets", "teacss"]);
+    expect(diagnoseEntry(css)).toEqual([]);
+  });
+
   test("escaped braces, quotes and at signs are not structure", () => {
     const css = '.x\\{ { color: red }\n.y\\\' { color: red }\n.p\\@md { color: red }\n@source "./a";\n@media (a\\)) { .z\\} {} }\n@teacss;';
     const rules = scanTopLevelAtRules(css);

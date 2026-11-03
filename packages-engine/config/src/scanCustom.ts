@@ -110,6 +110,17 @@ export function hasTopLevelDirective(css: string, directive: string): boolean {
   return scanTopLevelAtRules(css).some((rule) => rule.name === expectedName);
 }
 
+/** Past the whitespace and comments at `start`. */
+function skipSpaceAndComments(css: string, start: number): number {
+  let i = start;
+  while (i < css.length) {
+    if (CSS_SPACE_RE.test(css[i]!)) i++;
+    else if (css[i] === "/" && css[i + 1] === "*") i = skipComment(css, i, css.length);
+    else break;
+  }
+  return i;
+}
+
 function findOpeningBrace(css: string, start: number): number {
   for (let i = start; i < css.length; i++) {
     if (css[i] === "/" && css[i + 1] === "*") i = skipComment(css, i, css.length) - 1;
@@ -133,16 +144,25 @@ function findClosingBrace(css: string, open: number): number {
   return -1;
 }
 
-/** Scan complete top-level at-rules without matching text in comments, strings, or nested CSS. */
+/**
+ * Scan complete top-level at-rules without matching text in comments, strings, or nested CSS. As in
+ * teacss-rs, an at sign opens an at-rule only where a statement starts: at the start of the text or
+ * after `{`, `}` or `;`, past whitespace and comments. A value's `@var`, an interpolated `@{var}` and
+ * a selector's `.a@b` open none, and an at-rule whose prelude starts with `:` is a Less variable.
+ */
 export function scanTopLevelAtRules(css: string, includeNested = false): ScannedTopLevelAtRule[] {
   const rules: ScannedTopLevelAtRule[] = [];
   let depth = 0;
+  let statementStart = true;
 
   for (let i = 0; i < css.length; i++) {
     if (css[i] === "/" && css[i + 1] === "*") {
       i = skipComment(css, i, css.length) - 1;
       continue;
     }
+    if (CSS_SPACE_RE.test(css[i]!)) continue;
+    const startsStatement = statementStart;
+    statementStart = false;
     if (css[i] === '"' || css[i] === "'") {
       i = skipString(css, i, css.length) - 1;
       continue;
@@ -158,19 +178,24 @@ export function scanTopLevelAtRules(css: string, includeNested = false): Scanned
     }
     if (css[i] === "{") {
       depth++;
+      statementStart = true;
       continue;
     }
     if (css[i] === "}") {
       depth = Math.max(0, depth - 1);
+      statementStart = true;
       continue;
     }
-    if ((!includeNested && depth !== 0) || css[i] !== "@") continue;
+    if (css[i] === ";") {
+      statementStart = true;
+      continue;
+    }
+    if ((!includeNested && depth !== 0) || css[i] !== "@" || !startsStatement) continue;
 
     const start = i;
     let nameEnd = start + 1;
     while (AT_RULE_NAME_CHAR_RE.test(css[nameEnd] ?? "")) nameEnd++;
-    if (nameEnd === start + 1) continue;
-
+    if (nameEnd === start + 1 || css[skipSpaceAndComments(css, nameEnd)] === ":") continue;
     const name = css.slice(start + 1, nameEnd);
     const closers: string[] = [];
     let found = false;
@@ -194,6 +219,7 @@ export function scanTopLevelAtRules(css: string, includeNested = false): Scanned
       } else if (closers.length === 0 && char === ";") {
         rules.push({ name, prelude: cleanPrelude(css, nameEnd, j), start, end: j + 1, terminator: ";", ...(includeNested ? { depth } : {}) });
         i = j;
+        statementStart = true;
         found = true;
         break;
       } else if (closers.length === 0 && char === "}") {
@@ -207,6 +233,7 @@ export function scanTopLevelAtRules(css: string, includeNested = false): Scanned
           rules.push({ name, prelude: cleanPrelude(css, nameEnd, j), start, end: close < 0 ? css.length : close + 1, terminator: "block", ...(includeNested ? { depth } : {}) });
           i = includeNested ? j : close;
           if (includeNested) depth++;
+          statementStart = true;
           found = true;
         }
         break;
