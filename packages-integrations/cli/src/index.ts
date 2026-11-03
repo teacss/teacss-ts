@@ -2,7 +2,7 @@ import { existsSync, promises as fs, statSync, watch as watchFileSystem } from "
 import { posix } from "node:path";
 import process from "node:process";
 import { ROLE_DIRECTIVES, scanTopLevelAtRules } from "@teacss/config";
-import { createSourceDeclarationCheck, planSourceWatches, probeSourceDeclarations, SourceWatchRegistry, scanSourceFiles, sourceDeclarationMemberPaths, sourceDeclarationStateOf, sourceDeclarationWatchTargets } from "@teacss/config/internal/source-scan";
+import { createSourceDeclarationCheck, directorySources, planSourceWatches, probeSourceDeclarations, SourceWatchRegistry, scanSourceFiles, sourceDeclarationMemberPaths, sourceDeclarationStateOf, sourceDeclarationWatchTargets } from "@teacss/config/internal/source-scan";
 import type { ResolvedConfig, UserConfig } from "@teacss/core";
 import { hash, toArray } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
@@ -280,6 +280,11 @@ function rebaseCssUrls(css: string, fromDir: string, toDir: string) {
   });
 }
 
+function expandDirectoryPatterns(patterns: readonly string[], cwd: string) {
+  const directories = new Set(directorySources(patterns, cwd).map(({ pattern }) => pattern));
+  return patterns.map((pattern) => (directories.has(pattern) ? `${pattern.replace(/\/+$/, "")}/**` : pattern));
+}
+
 async function parseEntries(options: ResolvedCliOptions, cache: Map<string, FileEntryItem[]>) {
   const newCache = new Map<string, FileEntryItem[]>();
   const reusableEntries = new Map<string, FileEntryItem[]>();
@@ -299,7 +304,7 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
   for (const entry of options.entries) {
     const { outFile, rewrite } = entry;
     const unreadable = new Set<string>();
-    const files = await scanSourceFiles(entry.patterns, { cwd: options.cwd, expandDirectories: false, onUnreadableDirectory: (directory) => unreadable.add(directory) });
+    const files = await scanSourceFiles(expandDirectoryPatterns(entry.patterns, options.cwd), { cwd: options.cwd, expandDirectories: false, onUnreadableDirectory: (directory) => unreadable.add(directory) });
     for (const directory of [...unreadable].sort()) consola.warn(`Could not list ${directory}; its files were not scanned.`);
     const singleKey = outFile.replace(/(\.css)?$/, "-merged.css");
     const realFiles = new Map(await Promise.all(files.map(async (file) => [file, await realPath(file)] as const)));

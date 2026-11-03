@@ -302,6 +302,38 @@ it("leaves the fonts a build wrote out of the next build's sources", async () =>
   }
 });
 
+it("scans a pattern that names a directory as the files below it and leaves generated files out", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-directory-pattern-"));
+  mkdirSync(join(root, "styles/deep"), { recursive: true });
+  writeFileSync(join(root, "styles/a.html"), '<div class="p:4"></div>\n');
+  writeFileSync(join(root, "styles/deep/b.html"), '<div class="m:2"></div>\n');
+  writeFileSync(join(root, "app.html"), '<div class="font-family:sans"></div>\n');
+  const options = { cwd: root, patterns: ["styles", "app.html", "missing"], outFile: "styles/tea.css", preset: "standard" as const };
+  const readFile = fs.readFile.bind(fs);
+  const reads: string[] = [];
+  const readSource = spyOn(fs, "readFile").mockImplementation((async (...arguments_: Parameters<typeof fs.readFile>) => {
+    reads.push(String(arguments_[0]));
+    return readFile(...arguments_);
+  }) as typeof fs.readFile);
+  const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
+  const reportWarning = spyOn(consola, "warn").mockImplementation(ignoreLog);
+  try {
+    await build(options);
+    const first = readFileSync(join(root, "styles/tea.css"), "utf8");
+    expect(first).toContain(".p\\:4{padding:");
+    expect(first).toContain(".m\\:2{margin:");
+    await build(options);
+    expect(readFileSync(join(root, "styles/tea.css"), "utf8")).toEqual(first);
+    expect(readdirSync(join(root, "styles")).sort()).toEqual(["a.html", "deep", "tea.css", "teacss-fonts"]);
+    expect(reads.filter((file) => file.includes("teacss-fonts"))).toEqual([]);
+    expect(reportWarning.mock.calls).toEqual([]);
+  } finally {
+    readSource.mockRestore();
+    reportWarning.mockRestore();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("refuses an output carrying a directive once it is edited by hand", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-edited-"));
   const output = join(root, "src/tea.css");
