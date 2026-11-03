@@ -858,6 +858,58 @@ it("reloads the config once when an entry edit starts importing an existing file
   }
 });
 
+it("builds once per edit after an output in the root makes the watcher reread it", async () => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-root-reread-")));
+  const output = join(root, "tea.css");
+  const entry = join(root, "src", "index.css");
+  const page = join(root, "src", "index.html");
+  const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
+  const reportInfo = spyOn(consola, "info").mockImplementation(ignoreLog);
+  const reportLog = spyOn(consola, "log").mockImplementation(ignoreLog);
+  const builds = () => reportLog.mock.calls.filter((call) => String(call[0]).includes("File Generation Details")).length;
+  for (const directory of ["src", "styles"]) mkdirSync(join(root, directory));
+  writeFileSync(join(root, "package.json"), "{}\n");
+  writeFileSync(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [[/^w:(\\d+)$/, ([, width]) => ({ width: width + "px" })]] };');
+  writeFileSync(entry, '@presets "../preset.mjs"; @teacss;');
+  writeFileSync(page, '<div class="w:4"></div>\n');
+  writeFileSync(join(root, "styles", "theme.css"), '@safelist "w:7";\n');
+
+  try {
+    const session = await build({ cwd: root, patterns: ["src/*.html"], outFile: "tea.css", watch: true, preflights: false, debug: true });
+    try {
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("4px"), "the first write");
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      const before = builds();
+      let writes = 0;
+      await applyUntilObserved(
+        () => {
+          writes++;
+          writeFileSync(entry, '@presets "../preset.mjs"; @import "../styles/theme.css"; @teacss;');
+        },
+        () => readFileSync(output, "utf8").includes("7px"),
+        "the new import to reload the entry",
+      );
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      await applyUntilObserved(
+        () => {
+          writes++;
+          writeFileSync(page, '<div class="w:9"></div>\n');
+        },
+        () => readFileSync(output, "utf8").includes("9px"),
+        "the page edit to rebuild the output",
+      );
+      await new Promise((resolve) => setTimeout(resolve, 1_000));
+      expect(builds() - before).toBeLessThanOrEqual(writes);
+    } finally {
+      await session.dispose();
+    }
+  } finally {
+    reportInfo.mockRestore();
+    reportLog.mockRestore();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("stops watching config dependencies removed from a reloaded graph", async () => {
   const base = join(import.meta.dir, ".tmp");
   mkdirSync(base, { recursive: true });
