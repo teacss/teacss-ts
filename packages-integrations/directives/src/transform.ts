@@ -297,7 +297,7 @@ async function walkHead(walk: Walk, span: Span): Promise<string> {
 async function walkPrelude(walk: Walk, item: AtRuleItem): Promise<string> {
   const [start, end] = item.prelude;
   const callee = /^(?:include|mixin|function)$/.test(item.name) ? (/^(?:\s|\/\*[\s\S]*?\*\/)*[\w.-]+/.exec(walk.source.slice(start, end))?.[0].length ?? 0) : 0;
-  const condition = /^(?:media|supports|container)$/i.test(item.name);
+  const condition = /^(?:media|supports|container|custom-media|import)$/i.test(item.name);
   if (!walk.preprocessor) rejectIconCalls(walk, [start + callee, end]);
   if (!condition && !walk.preprocessor) {
     rejectThemeCalls(walk, [start + callee, end]);

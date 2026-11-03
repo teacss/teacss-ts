@@ -255,6 +255,8 @@ expectOutputs("theme() resolves in at-rule preludes and preprocessor values", [
   ["a.css", "@media (min-width: theme('breakpoint.md')) { .a { color: red } }", "@media (min-width: 1024px) { .a { color: red } }"],
   ["a.css", "@container (width > theme('breakpoint.md')) { .a { color: red } }", "@container (width > 1024px) { .a { color: red } }"],
   ["a.css", "@supports (color: theme('colors.blue.500')) { .a { color: red } }", "@supports (color: oklch(86.4% 0.069 243.182)) { .a { color: red } }"],
+  ["a.css", "@custom-media --md (min-width: theme('breakpoint.md'));", "@custom-media --md (min-width: 1024px);"],
+  ["a.css", "@import url(\"x.css\") (min-width: theme('breakpoint.md'));\n.a { color: red }", '@import url("x.css") (min-width: 1024px);\n.a { color: red }'],
   ["a.css", ".a::before { @media (min-width: theme('breakpoint.md')) { @apply p:4@hover; } }", `.a::before { @media (min-width: 1024px) {  } }@media (min-width: 1024px){.a:hover::before{${P}}}`],
   ["a.less", "@x: theme('breakpoint.md');\n.a { @y: theme('breakpoint.md'); }", "@x: 1024px;\n.a { @y: 1024px; }"],
   ["a.scss", "@include m(theme('breakpoint.md'));\n@function f() { @return theme('breakpoint.md'); }", "@include m(1024px);\n@function f() { @return 1024px; }"],
