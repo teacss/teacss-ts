@@ -95,6 +95,23 @@ it("keeps CSS sources in scan order when reads overlap", async () => {
   }
 });
 
+it("merges CSS sources with parent files first, then by name, whatever order the walk finds them in", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-merge-order-"));
+  const files = ["z.css", "reset.css", "b/2.css", "b/sub/0.css", "b/1.css", "a/1.css", "a/0.css"];
+  for (const directory of ["a", "b/sub"]) mkdirSync(join(root, directory), { recursive: true });
+  for (const file of files) writeFileSync(join(root, file), `.f${files.indexOf(file)} { color: red; }\n`);
+  const order = (css: string) => [...css.matchAll(/\.f(\d)/g)].map(([, index]) => files[Number(index)]);
+
+  try {
+    for (let run = 0; run < 5; run++) {
+      await build({ cwd: root, patterns: ["b/**/*.css", "*.css", "a"], outFile: "tea.css", preset: "standard", preflights: false });
+      expect(order(readFileSync(join(root, "tea.css"), "utf8"))).toEqual(["reset.css", "z.css", "a/0.css", "a/1.css", "b/1.css", "b/2.css", "b/sub/0.css"]);
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("tolerates a source file deleted between globbing and reading", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-read-enoent-"));
   const first = join(root, "first.html");
