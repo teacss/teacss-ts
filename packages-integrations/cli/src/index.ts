@@ -45,8 +45,10 @@ const configLoadStarts = new WeakMap<object, number>();
 function configSourceState(file: string, loadStartedAt = Number.POSITIVE_INFINITY) {
   try {
     const stats = statSync(file);
-    // A file written in a later millisecond than the load began may hold an edit the load did not read.
-    if (Math.floor(stats.mtimeMs) > loadStartedAt) return "written while loading";
+    // A file written in a later millisecond than the load began may hold an edit the load did not read. One dated
+    // past now was not written during the load.
+    const written = Math.floor(stats.mtimeMs);
+    if (written > loadStartedAt && written <= Date.now()) return "written while loading";
     return `${stats.mtimeMs}:${stats.ctimeMs}:${stats.size}:${stats.ino}`;
   } catch (error) {
     return (error as NodeJS.ErrnoException).code ?? String(error);
