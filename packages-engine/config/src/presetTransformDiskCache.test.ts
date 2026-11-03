@@ -359,7 +359,8 @@ describe("preset transform disk cache", () => {
 
   // Single-session convergence of a partial active set over a full
   // same-fingerprint history is covered by the shared-session test below;
-  // full-set convergence by the protected-capacity test after it.
+  // full-set convergence by the protected-capacity test after it. Its 352
+  // filesystem writes can exceed 5s alongside example builds.
   test("shares active-slot protection between cache instances in one resolution session", () => {
     const { root } = prepareCacheRoot("teacss-disk-shared-session-");
     const firstEntry = join(root, "first-preset.mjs");
@@ -394,7 +395,7 @@ describe("preset transform disk cache", () => {
     } finally {
       rmSync(root, { force: true, recursive: true });
     }
-  });
+  }, 15_000);
 
   // This 512-write filesystem stress case can exceed 5s alongside example builds.
   test("skips writes beyond one protected full-table batch instead of evicting it", () => {
