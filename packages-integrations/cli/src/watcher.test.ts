@@ -363,8 +363,7 @@ it("watches a node_modules file an entry starts importing while running", async 
     const session = await build({ cwd: root, patterns: ["*.html"], outFile: output, watch: true, preflights: false });
     try {
       await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("4px"), "the first write");
-      writeFileSync(join(root, "index.css"), '@presets "./preset.mjs"; @import "./node_modules/pkg/theme.css"; @teacss;');
-      await waitFor(() => readFileSync(output, "utf8").includes("5px"), "the new import to rebuild the output");
+      await writeUntilObserved(join(root, "index.css"), '@presets "./preset.mjs"; @import "./node_modules/pkg/theme.css"; @teacss;', () => readFileSync(output, "utf8").includes("5px"), "the new import to rebuild the output");
       await writeUntilObserved(imported, '@safelist "w:19";\n', () => readFileSync(output, "utf8").includes("19px"), "the imported file to rebuild the output");
     } finally {
       await session.dispose();
@@ -585,12 +584,7 @@ it("reloads when a missing @import outside the root appears, in a directory that
     try {
       await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("4px"), "the first write");
       mkdirSync(join(workspace, "later", "deep"), { recursive: true });
-      // A file written just as the watcher enters a new directory can go unreported; save it again.
-      for (let attempt = 0; attempt < 50 && !readFileSync(output, "utf8").includes("19px"); attempt++) {
-        writeFileSync(join(workspace, "later", "deep", "theme.css"), `@safelist "w:19"; /* ${attempt} */\n`);
-        await Bun.sleep(200);
-      }
-      expect(readFileSync(output, "utf8")).toContain("19px");
+      await writeUntilObserved(join(workspace, "later", "deep", "theme.css"), '@safelist "w:19";\n', () => readFileSync(output, "utf8").includes("19px"), "the new import to rebuild the output");
     } finally {
       await session.dispose();
     }
