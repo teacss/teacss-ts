@@ -116,6 +116,12 @@ export function isWatchPathRelevant(file: string, targets: Iterable<string>) {
   return false;
 }
 
+/** Whether a pattern's scan reaches `path`, so a directory added or removed there can change the sources. */
+export function isScannedPath(path: string, patternRoots: Iterable<string>) {
+  const file = normalize(path);
+  return [...patternRoots].some((root) => watchRootCovers(normalize(root), file));
+}
+
 export function planWatchRootReconciliation(currentRoots: Iterable<string>, nextRoots: Iterable<string>) {
   const current = [...currentRoots];
   const next = [...nextRoots];

@@ -95,6 +95,23 @@ it("keeps CSS sources in scan order when reads overlap", async () => {
   }
 });
 
+it("merges CSS sources with parent files first, then by name, whatever order the walk finds them in", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-merge-order-"));
+  const files = ["z.css", "reset.css", "b/2.css", "b/sub/0.css", "b/1.css", "a/1.css", "a/0.css"];
+  for (const directory of ["a", "b/sub"]) mkdirSync(join(root, directory), { recursive: true });
+  for (const file of files) writeFileSync(join(root, file), `.f${files.indexOf(file)} { color: red; }\n`);
+  const order = (css: string) => [...css.matchAll(/\.f(\d)/g)].map(([, index]) => files[Number(index)]);
+
+  try {
+    for (let run = 0; run < 5; run++) {
+      await build({ cwd: root, patterns: ["b/**/*.css", "*.css", "a"], outFile: "tea.css", preset: "standard", preflights: false });
+      expect(order(readFileSync(join(root, "tea.css"), "utf8"))).toEqual(["reset.css", "z.css", "a/0.css", "a/1.css", "b/1.css", "b/2.css", "b/sub/0.css"]);
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("tolerates a source file deleted between globbing and reading", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-read-enoent-"));
   const first = join(root, "first.html");
@@ -501,6 +518,19 @@ it("escapes the directory names a rebased URL gains", async () => {
   try {
     await build({ cwd: root, patterns: ["src/**/*.css"], outFile: "tea.css", preset: "standard", preflights: false });
     expect(readFileSync(join(root, "tea.css"), "utf8")).toEqual(".a { background: url(./src/my%20dir%231%20%28old%29/i.png), url('./src/j.png'); }");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("rebases a URL whose hex escape ends in a space or that starts with an escape, and leaves an escaped backslash anchored", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-rebase-hex-"));
+  mkdirSync(join(root, "src/sub"), { recursive: true });
+  for (const file of ["my img.png", "a.png"]) writeFileSync(join(root, "src/sub", file), "");
+  writeFileSync(join(root, "src/sub/z.css"), '.a { background: url(my\\20 img.png), url("\\61.png"), url(\\61 .png), url("\\\\server/x.png"); }');
+  try {
+    await build({ cwd: root, patterns: ["src/**/*.css"], outFile: "out/tea.css", preset: "standard", preflights: false });
+    expect(readFileSync(join(root, "out/tea.css"), "utf8")).toEqual('.a { background: url(../src/sub/my\\20 img.png), url("../src/sub/\\61.png"), url(../src/sub/\\61 .png), url("\\\\server/x.png"); }');
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

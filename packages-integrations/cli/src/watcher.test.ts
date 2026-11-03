@@ -11,6 +11,7 @@ import {
   getWatcher,
   isOutputAncestor,
   isOutputFile,
+  isScannedPath,
   isWatchPathIgnored,
   isWatchPathRelevant,
   outputTempPath,
@@ -338,6 +339,12 @@ it("reads the way to a named path and nothing beside it", () => {
   expect(["/repo/tea.css", "/repo/.git/HEAD", "/repo/node_modules/other", "/repo/node_modules/pkg/other.css", "/repo/src/node_modules/dep/a.html"].filter((path) => !isWatchPathIgnored(path, targets))).toEqual([]);
 });
 
+it("rescans only for a directory a pattern reaches", () => {
+  const roots = ["/repo/src", "/repo/node_modules/pkg"];
+  expect(["/repo/src", "/repo/src/new", "/repo/node_modules/pkg", "/repo/node_modules/pkg/dist"].filter((path) => !isScannedPath(path, roots))).toEqual([]);
+  expect(["/repo", "/repo/styles", "/repo/srcx", "/repo/node_modules", "/repo/src/node_modules/dep", "/repo/src/.git"].filter((path) => isScannedPath(path, roots))).toEqual([]);
+});
+
 it("keeps a named root that a broader root would only reach through node_modules", () => {
   const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-roots-")));
   const named = join(root, "node_modules", "pkg");
@@ -659,7 +666,7 @@ it("keeps compiled-class ownership after a rewrite watcher event", async () => {
   writeFileSync(source, '<div class=":css-card: d:flex"></div>\n');
 
   try {
-    await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, rewrite: true, preset: "standard", preflights: false });
+    await build({ cwd: root, patterns: ["*.html"], outFile: output, watch: true, rewrite: true, preset: "standard", preflights: false });
     const watcher = await getWatcher();
     try {
       await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("display:flex") && readFileSync(source, "utf8").includes("css-card"), "the output to contain css-card");
@@ -854,6 +861,58 @@ it("reloads the config once when an entry edit starts importing an existing file
     }
   } finally {
     reportInfo.mockRestore();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("builds once per edit after an output in the root makes the watcher reread it", async () => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-root-reread-")));
+  const output = join(root, "tea.css");
+  const entry = join(root, "src", "index.css");
+  const page = join(root, "src", "index.html");
+  const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
+  const reportInfo = spyOn(consola, "info").mockImplementation(ignoreLog);
+  const reportLog = spyOn(consola, "log").mockImplementation(ignoreLog);
+  const builds = () => reportLog.mock.calls.filter((call) => String(call[0]).includes("File Generation Details")).length;
+  for (const directory of ["src", "styles"]) mkdirSync(join(root, directory));
+  writeFileSync(join(root, "package.json"), "{}\n");
+  writeFileSync(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [[/^w:(\\d+)$/, ([, width]) => ({ width: width + "px" })]] };');
+  writeFileSync(entry, '@presets "../preset.mjs"; @teacss;');
+  writeFileSync(page, '<div class="w:4"></div>\n');
+  writeFileSync(join(root, "styles", "theme.css"), '@safelist "w:7";\n');
+
+  try {
+    const session = await build({ cwd: root, patterns: ["src/*.html"], outFile: "tea.css", watch: true, preflights: false, debug: true });
+    try {
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("4px"), "the first write");
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      const before = builds();
+      let writes = 0;
+      await applyUntilObserved(
+        () => {
+          writes++;
+          writeFileSync(entry, '@presets "../preset.mjs"; @import "../styles/theme.css"; @teacss;');
+        },
+        () => readFileSync(output, "utf8").includes("7px"),
+        "the new import to reload the entry",
+      );
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      await applyUntilObserved(
+        () => {
+          writes++;
+          writeFileSync(page, '<div class="w:9"></div>\n');
+        },
+        () => readFileSync(output, "utf8").includes("9px"),
+        "the page edit to rebuild the output",
+      );
+      await new Promise((resolve) => setTimeout(resolve, 1_000));
+      expect(builds() - before).toBeLessThanOrEqual(writes);
+    } finally {
+      await session.dispose();
+    }
+  } finally {
+    reportInfo.mockRestore();
+    reportLog.mockRestore();
     rmSync(root, { recursive: true, force: true });
   }
 });

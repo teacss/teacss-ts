@@ -87,6 +87,24 @@ it("still lets Vite inline an @import that reaches the generated stylesheet", as
   expect(css).not.toContain("@import");
 });
 
+it("preprocesses a Sass file the generated stylesheet imports, with Vite's preprocessor workers on", async () => {
+  const root = fixture("@teacss;", { "extra.scss": "$color: blue;\n.extra { color: $color; }\n" });
+  await vite.build({
+    root,
+    configFile: false,
+    logLevel: "silent",
+    css: { transformer: "lightningcss", preprocessorMaxWorkers: true },
+    build: { cssMinify: "lightningcss", minify: false },
+    plugins: pluginTeacss({ presets: [], preflights: [{ getCSS: () => '@import "./extra.scss";' }] }),
+  });
+  const assets = join(root, "dist/assets");
+  const css = readdirSync(assets)
+    .filter((file) => file.endsWith(".css"))
+    .map((file) => readFileSync(join(assets, file), "utf8"))
+    .join("");
+  expect(css).toContain(".extra{color:#00f}");
+});
+
 it("passes only the user's visitor to the final minify, whose input is already guarded", async () => {
   const root = fixture('@presets "standard"; @source "./main.js"; @teacss;');
   const visitor = { Declaration: { opacity: () => undefined } };
