@@ -448,6 +448,7 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
         queueWatchEvent(type, file);
       },
       [...watchedRoots],
+      () => watchedRoots,
     ).catch((error) => {
       declarationWatchers.retire();
       throw error;
@@ -512,10 +513,10 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       const nextWatchFiles = resolveWatchFiles(options, sourceFiles, hostConfigSources(nextConfigSources));
       const nextRoots = new Set(resolveExistingWatchRoots(nextWatchFiles));
       const reconciliation = planWatchRootReconciliation(watchedRoots, nextRoots);
+      watchedRoots = new Set(reconciliation.watched);
       if (reconciliation.added.length) watcher.add(reconciliation.added);
       if (disposed) return;
       watchTargets = new Set(nextWatchFiles.map(normalize));
-      watchedRoots = new Set(reconciliation.watched);
       if (reconciliation.removed.length) await watcher.unwatch(reconciliation.removed);
     }
 

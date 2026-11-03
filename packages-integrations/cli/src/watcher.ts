@@ -72,20 +72,30 @@ export function resolveExistingWatchRoots(roots: string[]) {
     existing.add(watched);
   }
   const candidates = [...existing].sort((a, b) => a.length - b.length);
-  return candidates.filter((candidate, index) => {
-    for (let parentIndex = 0; parentIndex < index; parentIndex++) {
-      const parent = candidates[parentIndex]!;
-      const prefix = parent.endsWith("/") ? parent : `${parent}/`;
-      if (candidate.startsWith(prefix)) return false;
-    }
-    return true;
-  });
+  return candidates.filter((candidate, index) => !candidates.slice(0, index).some((parent) => watchRootCovers(parent, candidate)));
 }
 
 function watchPathContains(root: string, target: string) {
   if (root === target) return true;
   const prefix = root.endsWith("/") ? root : `${root}/`;
   return target.startsWith(prefix);
+}
+
+/** Whether a watcher on `root` reaches `path`, which it cannot through `.git` or `node_modules`. */
+function watchRootCovers(root: string, path: string) {
+  return (
+    watchPathContains(root, path) &&
+    !relative(root, path)
+      .split("/")
+      .some((segment) => segment === ".git" || segment === "node_modules")
+  );
+}
+
+/** A path named as a root of its own is watched even below `node_modules`, which a broader root leaves out. */
+export function isWatchPathIgnored(path: string, roots: Iterable<string>) {
+  const file = normalize(path);
+  const holding = [...roots].map(normalize).filter((root) => watchPathContains(root, file));
+  return holding.length > 0 && !holding.some((root) => watchRootCovers(root, file));
 }
 
 export function isWatchPathRelevant(file: string, targets: Iterable<string>) {
@@ -101,7 +111,7 @@ export function planWatchRootReconciliation(currentRoots: Iterable<string>, next
   const current = [...currentRoots];
   const next = [...nextRoots];
   const retained = current.filter((root) => next.some((target) => watchPathContains(root, target) || watchPathContains(target, root)));
-  const added = next.filter((root) => !retained.some((existing) => watchPathContains(existing, root)));
+  const added = next.filter((root) => !retained.some((existing) => watchRootCovers(existing, root)));
   const coverage = [...retained, ...added];
   const removed = current.filter((root) => !retained.includes(root) && !coverage.some((ancestor) => watchPathContains(ancestor, root)));
   return {
@@ -147,7 +157,7 @@ export function waitForWatcherReady(target: FSWatcher) {
   return watcherReady.get(target) ?? Promise.resolve();
 }
 
-export async function getWatcher(options?: ResolvedCliOptions, onEvent?: (type: string, file: string) => void, watchFiles?: string[]) {
+export async function getWatcher(options?: ResolvedCliOptions, onEvent?: (type: string, file: string) => void, watchFiles?: string[], currentRoots?: () => Iterable<string>) {
   // test case entry without options
   if (watcher && !options) return watcher;
 
@@ -155,12 +165,9 @@ export async function getWatcher(options?: ResolvedCliOptions, onEvent?: (type: 
 
   const { watch } = await import("chokidar");
   const cwd = options.cwd || process.cwd();
-  // Chokidar 4 reads a string as a literal path, and a project may itself live under node_modules.
-  const ignored = (path: string) =>
-    relative(cwd, path)
-      .split("/")
-      .some((segment) => segment === ".git" || segment === "node_modules");
   const patterns = resolveExistingWatchRoots(watchFiles ?? resolveWatchPatterns({ ...options, cwd }));
+  // Chokidar 4 reads a string as a literal path, and a project may itself live under node_modules.
+  const ignored = (path: string) => isWatchPathIgnored(path, currentRoots?.() ?? patterns);
   // cli may create multiple watchers
   const newWatcher = watch([], {
     ignoreInitial: false,
