@@ -54,6 +54,29 @@ describe("scanTopLevelAtRules", () => {
     expect(scanTopLevelAtRules(css, false, "braced").map((rule) => rule.name)).toEqual([]);
   });
 
+  test("an indented directive without a semicolon ends at its line break", () => {
+    const css = '$gap = 4px\n@source "./src"\n.a\n  color: red;\n@shortcut btn (p:4\n  m:2)\n';
+    const rules = scanTopLevelAtRules(css, false, "indented");
+    expect(rules.map(({ name, prelude, terminator }) => [name, prelude, terminator])).toEqual([
+      ["source", '"./src"', ";"],
+      ["shortcut", "btn (p:4\n  m:2)", ";"],
+    ]);
+    expect(css.slice(rules[0]!.start, rules[0]!.end)).toBe('@source "./src"');
+  });
+
+  test("a custom property's value keeps its // text in every dialect", () => {
+    expect(scanTopLevelAtRules(":root { --cdn: //cdn.example.com/x; }\n@teacss;", false, "braced").map((rule) => rule.name)).toEqual(["teacss"]);
+    expect(scanTopLevelAtRules(":root { --x: [a; //b] ; }\n@teacss;").map((rule) => rule.name)).toEqual(["teacss"]);
+    expect(scanTopLevelAtRules(":root {\n  --cdn: //cdn.example.com/x\n}\n@teacss;", false, "indented").map((rule) => rule.name)).toEqual(["teacss"]);
+  });
+
+  test("a // comment ends at any line break", () => {
+    for (const lineBreak of ["\n", "\r", "\r\n", "\f"]) {
+      expect(scanTopLevelAtRules(`// note${lineBreak}@teacss;`).map((rule) => rule.name)).toEqual(["teacss"]);
+      expect(scanTopLevelAtRules(`.a, // note${lineBreak}.b {}${lineBreak}@teacss;`, false, "braced").map((rule) => rule.name)).toEqual(["teacss"]);
+    }
+  });
+
   test("a file name or a lang query names the dialect", () => {
     expect(["a.css", "a.scss", "a.less", "a.sass", "a.styl", "a.stylus", "App.vue?vue&type=style&index=0&lang.scss", "App.vue?vue&type=style&index=0&lang.styl", undefined].map(cssDialectOf)).toEqual(["css", "braced", "braced", "indented", "indented", "indented", "braced", "indented", "css"]);
   });

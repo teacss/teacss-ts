@@ -124,14 +124,43 @@ export function cssDialectOf(file: string | undefined): CssDialect {
   return extension === "scss" || extension === "less" ? "braced" : "indented";
 }
 
+const CUSTOM_PROPERTY_RE = /--[\w-]*\s*:/y;
+
+const isLineBreak = (char: string | undefined) => char === "\n" || char === "\r" || char === "\f";
+
 function lineEnd(css: string, start: number): number {
   let i = start;
-  while (i < css.length && css[i] !== "\n" && css[i] !== "\r" && css[i] !== "\f") i++;
+  while (i < css.length && !isLineBreak(css[i])) i++;
   return i;
 }
 
-/** @internal `css` with each `//` comment outside strings, block comments and `url()` blanked, offset for offset. */
-export function blankLineComments(css: string): string {
+/**
+ * Where the value of the custom property declared at `start` ends: at the `;` or `}` that closes
+ * it, or in an indented dialect at a line break, outside brackets, strings and comments. `start`
+ * when no custom property is declared there. Its value is kept as written, so a `//` there is text.
+ */
+function customPropertyValueEnd(css: string, start: number, dialect: CssDialect): number {
+  if (css[start] !== "-" || css[start + 1] !== "-" || AT_RULE_NAME_CHAR_RE.test(css[start - 1] ?? "")) return start;
+  CUSTOM_PROPERTY_RE.lastIndex = start;
+  if (!CUSTOM_PROPERTY_RE.test(css)) return start;
+  let depth = 0;
+  for (let i = CUSTOM_PROPERTY_RE.lastIndex; i < css.length; i++) {
+    const char = css[i];
+    if (char === "/" && css[i + 1] === "*") i = skipComment(css, i, css.length) - 1;
+    else if (char === '"' || char === "'") i = skipString(css, i, css.length) - 1;
+    else if (char === "\\") i++;
+    else if (char === "(" || char === "[" || char === "{") depth++;
+    else if ((char === ")" || char === "]" || char === "}") && depth > 0) depth--;
+    else if (depth === 0 && (char === ";" || char === "}" || (dialect === "indented" && isLineBreak(char)))) return i;
+  }
+  return css.length;
+}
+
+/**
+ * @internal `css` with each `//` comment blanked, offset for offset. A string, a block comment, a
+ * `url()` and a custom property's value hold none.
+ */
+export function blankLineComments(css: string, dialect: CssDialect = "braced"): string {
   let blanked = "";
   let last = 0;
   for (let i = 0; i < css.length; i++) {
@@ -139,6 +168,7 @@ export function blankLineComments(css: string): string {
     else if (css[i] === '"' || css[i] === "'") i = skipString(css, i, css.length) - 1;
     else if (css[i] === "\\") i++;
     else if (skipUnquotedUrl(css, i) > i) i = skipUnquotedUrl(css, i) - 1;
+    else if (customPropertyValueEnd(css, i, dialect) > i) i = customPropertyValueEnd(css, i, dialect) - 1;
     else if (css[i] === "/" && css[i + 1] === "/") {
       const end = lineEnd(css, i);
       blanked += css.slice(last, i) + " ".repeat(end - i);
@@ -192,7 +222,7 @@ function findClosingBrace(css: string, open: number): number {
  * CSS has none, but a `//` line where a statement starts is read as one there too.
  */
 export function scanTopLevelAtRules(source: string, includeNested = false, dialect: CssDialect = "css"): ScannedTopLevelAtRule[] {
-  const css = dialect === "css" ? source : blankLineComments(source);
+  const css = dialect === "css" ? source : blankLineComments(source, dialect);
   const rules: ScannedTopLevelAtRule[] = [];
   let depth = 0;
   let statementStart = true;
@@ -202,12 +232,12 @@ export function scanTopLevelAtRules(source: string, includeNested = false, diale
       i = skipComment(css, i, css.length) - 1;
       continue;
     }
-    if (dialect === "indented" && (css[i] === "\n" || css[i] === "\r" || css[i] === "\f")) {
+    if (dialect === "indented" && isLineBreak(css[i])) {
       statementStart = true;
       continue;
     }
     if (CSS_SPACE_RE.test(css[i]!)) continue;
-    if (statementStart && css[i] === "/" && css[i + 1] === "/") {
+    if (dialect === "css" && depth === 0 && statementStart && css[i] === "/" && css[i + 1] === "/") {
       i = lineEnd(css, i) - 1;
       continue;
     }
@@ -270,6 +300,12 @@ export function scanTopLevelAtRules(source: string, includeNested = false, diale
         rules.push({ name, prelude: cleanPrelude(css, nameEnd, j), start, end: j + 1, terminator: ";", ...(includeNested ? { depth } : {}) });
         i = j;
         statementStart = true;
+        found = true;
+        break;
+      } else if (closers.length === 0 && dialect === "indented" && isLineBreak(char)) {
+        // An indented dialect ends a statement at its line break; the rule ends before it.
+        rules.push({ name, prelude: cleanPrelude(css, nameEnd, j), start, end: j, terminator: ";", ...(includeNested ? { depth } : {}) });
+        i = j - 1;
         found = true;
         break;
       } else if (closers.length === 0 && char === "}") {

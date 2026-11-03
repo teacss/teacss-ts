@@ -86,6 +86,25 @@ function applyEdits(css: string, edits: Edit[]): string {
 }
 
 /**
+ * `css`, written in `from`, as a reader in `to` finds the same top-level statements in it. An
+ * indented file's statements that a line break ends gain the `;` a braced reader needs, and a braced
+ * file's line breaks inside a statement become spaces an indented reader does not end it at.
+ */
+function readableAs(css: string, from: CssDialect, to: CssDialect): string {
+  if ((from === "indented") === (to === "indented")) return css;
+  const edits: Edit[] = [];
+  for (const rule of scanTopLevelAtRules(css, false, from)) {
+    if (from === "indented") {
+      edits.push({ start: rule.start, end: rule.start, replacement: ";" });
+      if (rule.terminator === ";" && css[rule.end - 1] !== ";") edits.push({ start: rule.end, end: rule.end, replacement: ";" });
+    } else {
+      edits.push({ start: rule.start, end: rule.end, replacement: css.slice(rule.start, rule.end).replace(/[\n\r\f]/g, " ") });
+    }
+  }
+  return applyEdits(css, edits);
+}
+
+/**
  * Rewrite path-bearing directive preludes (`@presets "./…"`, `@source "./…"`)
  * declared in `childDir` so they keep their meaning once the text is spliced
  * into a file resolved from `parentDir`. Named presets, package specifiers,
@@ -125,7 +144,7 @@ function rebaseDirectivePaths(css: string, childDir: string, parentDir: string, 
 function expand(source: string, base: string, visited: Set<string>, files: string[], missing: string[], aliases: EntryColorAlias[], depth: number, sourceOverrides?: ReadonlyMap<string, string>, sourceFile?: string): string {
   // A preprocessor file's `//` comments are blanked before its text joins the entry's.
   const dialect = cssDialectOf(sourceFile);
-  const css = dialect === "css" ? source : blankLineComments(source);
+  const css = dialect === "css" ? source : blankLineComments(source, dialect);
   assertEntryDirectives(css, sourceFile);
   if (depth > IMPORT_DEPTH_LIMIT) {
     // Text at the import limit still reaches parseEntry; retain its alias origins.
@@ -164,9 +183,10 @@ function expand(source: string, base: string, visited: Set<string>, files: strin
     files.push(file);
     const childDir = dirname(file);
     let childCss = expand(sourceOverrides?.get(file) ?? fs.readFileSync(file, "utf8"), childDir, visited, files, missing, aliases, depth + 1, sourceOverrides, file);
-    childCss = rebaseDirectivePaths(childCss, childDir, base, cssDialectOf(file));
+    const childDialect = cssDialectOf(file);
+    childCss = readableAs(rebaseDirectivePaths(childCss, childDir, base, childDialect), childDialect, dialect);
     // End of file closes the child's last at-rule; the parent's text after it must not extend it.
-    const unterminated = scanTopLevelAtRules(childCss, false, cssDialectOf(file)).at(-1)?.terminator === "eof";
+    const unterminated = scanTopLevelAtRules(childCss, false, dialect).at(-1)?.terminator === "eof";
     edits.push({ start: rule.start, end: rule.end, replacement: unterminated ? `${childCss};` : childCss });
   }
   return applyEdits(css, edits);

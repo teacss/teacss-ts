@@ -101,7 +101,7 @@ function quotedPrelude(prelude: string): string | undefined {
  * registering `@custom`) lives in the config/integration layer.
  */
 export function parseEntry(source: string, /** @internal Original source identity for diagnostics. */ file?: string, dialect: CssDialect = "css"): EntryConfig {
-  const css = dialect === "css" ? source : blankLineComments(source);
+  const css = dialect === "css" ? source : blankLineComments(source, dialect);
   const topLevelAtRules = scanTopLevelAtRules(css, false, dialect);
   const presets: string[] = [];
   const rolePalettes: RolePalettes = {};

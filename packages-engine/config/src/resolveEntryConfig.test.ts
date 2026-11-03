@@ -209,6 +209,22 @@ describe("resolveEntryConfig", () => {
     expect(styl.config.shortcuts).toEqual({ btn: "p:4" });
   });
 
+  test("an import in another dialect reads as it does on its own", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-mixed-dialect-"));
+    try {
+      writeFileSync(join(directory, "tokens.sass"), '$brand: #123\n@custom brand "teal";\n');
+      const entry = (css: string) => resolveEntryConfig(css, directory, join(directory, "index.scss"));
+      await expect(entry('@import "./tokens.sass";\n@custom accent "nonesuch";\n@teacss;')).rejects.toThrow("nonesuch");
+      const inline = await resolveEntryConfig('$brand: #123;\n@custom brand "teal";\n@teacss;', directory, join(directory, "inline.scss")).catch((error: Error) => error.message);
+      expect(await entry('@import "./tokens.sass";\n@teacss;').catch((error: Error) => error.message)).toBe(inline);
+      writeFileSync(join(directory, "shortcuts.scss"), '@shortcut btn\n  "p:4";\n');
+      const sass = await resolveEntryConfig('$gap: 4px\n@import "./shortcuts.scss"\n@teacss', directory, join(directory, "index.sass"));
+      expect(sass.config.shortcuts).toEqual({ btn: "p:4" });
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
   test("an @source naming a directory scans every file under it, as teacss-rs does", async () => {
     const directory = mkdtempSync(join(tmpdir(), "teacss-source-directory-"));
     const warn = spyOn(consola, "warn").mockImplementation(ignoreLog);

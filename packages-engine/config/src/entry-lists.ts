@@ -44,7 +44,7 @@ export function parseEntryList(prelude: string): string[] {
 
 /** Recoverable diagnostics for editors; build callers reject these before loading. */
 export function diagnoseEntry(source: string, dialect: CssDialect = "css"): EntryDiagnostic[] {
-  const css = dialect === "css" ? source : blankLineComments(source);
+  const css = dialect === "css" ? source : blankLineComments(source, dialect);
   const diagnostics: EntryDiagnostic[] = [];
   for (const rule of scanTopLevelAtRules(css, true, dialect)) {
     let message: string | undefined;
