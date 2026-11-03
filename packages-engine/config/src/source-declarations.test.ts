@@ -58,6 +58,29 @@ it("does not certify a declaration removed between enumeration and reading", asy
   }
 });
 
+it("watches a directory an @source names as a tree, and a file or missing path exactly", () => {
+  const root = fixture();
+  fs.mkdirSync(join(root, "styles"));
+  fs.writeFileSync(join(root, "a.css"), "");
+  expect(sourceWatchTargets(["./styles", "./styles/", "./a.css", "./missing"], root)).toEqual([
+    { kind: "tree", path: join(root, "styles") },
+    { kind: "tree", path: join(root, "styles") },
+    { kind: "exact", path: join(root, "a.css") },
+    { kind: "exact", path: join(root, "missing") },
+  ]);
+});
+
+it("reads a directory an @source names once it appears", async () => {
+  const root = fixture();
+  const intent = { base: root, patterns: ["./later"], ignore: [], inlined: [] };
+  const before = await observeSourceDeclarations(intent);
+  expect(before.status === "read" && before.members).toEqual([]);
+  fs.mkdirSync(join(root, "later", "deep"), { recursive: true });
+  fs.writeFileSync(join(root, "later", "deep", "card.css"), '@shortcut card "p:4";\n');
+  const after = await observeSourceDeclarations(intent);
+  expect(after.status === "read" && after.members.map((member) => member.path)).toEqual([join(root, "later", "deep", "card.css")]);
+});
+
 it("plans only shallow next-child sentinels for a missing source tree", () => {
   const root = fixture();
   const missing = join(root, "missing", "nested");

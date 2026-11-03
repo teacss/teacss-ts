@@ -19,8 +19,7 @@ Official does not enable Standard. Package and local-file preset
 specifiers are also supported.
 
 `@source` globs match files. A path that names a directory, such as `"./src"`,
-matches nothing. `resolveEntryConfig` and `loadConfig` warn about it and suggest
-`"./src/**"`.
+matches every file under it, as `"./src/**"` does.
 
 ```ts
 import { createRecoveryConfigLoader } from "@teacss/config";

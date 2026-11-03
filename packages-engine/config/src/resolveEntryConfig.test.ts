@@ -199,24 +199,20 @@ describe("resolveEntryConfig", () => {
     }
   });
 
-  test("an @source naming a directory scans nothing and warns with the glob that scans it", async () => {
+  test("an @source naming a directory scans every file under it, as teacss-rs does", async () => {
     const directory = mkdtempSync(join(tmpdir(), "teacss-source-directory-"));
     const warn = spyOn(consola, "warn").mockImplementation(ignoreLog);
     try {
-      mkdirSync(join(directory, "styles"));
+      mkdirSync(join(directory, "styles", "deep"), { recursive: true });
       writeFileSync(join(directory, "styles", "card.css"), `@shortcut card "p:4";\n`);
+      writeFileSync(join(directory, "styles", "deep", "chip.css"), `@shortcut chip "m:2";\n`);
       for (const pattern of ["./styles", "./styles/"]) {
-        warn.mockClear();
-        const { config, sources } = await resolveEntryConfig(`@source "${pattern}";\n@teacss;`, directory);
-
-        expect(config.shortcuts).toBeUndefined();
-        expect(sources).toEqual([]);
-        expect(warn.mock.calls.length).toBe(1);
-        const message = String(warn.mock.calls[0]?.[0]);
-        expect(message).toContain(`@source "${pattern}"`);
-        expect(message).toContain(join(directory, "styles"));
-        expect(message).toContain(`"./styles/**"`);
+        const { config } = await resolveEntryConfig(`@source "${pattern}";\n@teacss;`, directory);
+        expect(config.shortcuts).toEqual({ card: "p:4", chip: "m:2" });
       }
+      const { config } = await resolveEntryConfig(`@source "./styles";\n@source "!./styles/deep";\n@teacss;`, directory);
+      expect(config.shortcuts).toEqual({ card: "p:4" });
+      expect(warn.mock.calls).toEqual([]);
     } finally {
       warn.mockRestore();
       rmSync(directory, { recursive: true, force: true });

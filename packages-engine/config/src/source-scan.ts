@@ -112,7 +112,7 @@ export async function observeSourceDeclarations(intent: SourceDeclarationIntent,
   let operation: SourceDeclarationFailure["operation"] = "enumerate";
   let path: string | undefined;
   try {
-    const enumeration = await observeSourceFiles(intent.patterns, { cwd: intent.base, ignore: intent.ignore, expandDirectories: false });
+    const enumeration = await observeSourceFiles(expandDirectorySources(intent.patterns, intent.base), { cwd: intent.base, ignore: intent.ignore, expandDirectories: false });
     routes.push(...enumeration.routes);
     if (enumeration.status === "failed") throw enumeration.cause;
     const files = enumeration.files.filter((file) => file.endsWith(".css") && !intent.inlined.includes(file)).sort();
@@ -204,10 +204,17 @@ export interface SourceWatchPlan {
 }
 
 export function sourceWatchTargets(patterns: readonly string[], base: string, expandDirectories = false): SourceWatchTarget[] {
+  const directories = new Set(directorySources(patterns, base).map(({ pattern }) => pattern));
   return patterns.flatMap((pattern) => {
     const prefix = sourcePrefix(pattern, base, expandDirectories);
-    return prefix ? [{ kind: prefix.literal ? "exact" : "tree", path: prefix.literal ?? prefix.root }] : [];
+    return prefix ? [{ kind: prefix.literal && !directories.has(pattern) ? "exact" : "tree", path: prefix.literal ?? prefix.root }] : [];
   });
+}
+
+/** `patterns` with each path that names an existing directory read as every file under it, as teacss-rs reads it. */
+export function expandDirectorySources(patterns: readonly string[], base: string): string[] {
+  const directories = new Set(directorySources(patterns, base).map(({ pattern }) => pattern));
+  return patterns.map((pattern) => (directories.has(pattern) ? `${pattern.replace(/\/+$/, "")}/**` : pattern));
 }
 
 export function directorySources(patterns: readonly string[], base: string): { pattern: string; directory: string }[] {

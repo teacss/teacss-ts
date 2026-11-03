@@ -90,7 +90,7 @@ it("uses an explicitly selected standard preset and keeps --stdout pure", () => 
   expect(res.stdout).not.toContain("TeaCSS for production");
 });
 
-it("warns once on stderr when an @source names a directory and keeps --stdout pure", () => {
+it("reads the declarations of every file under a directory an @source names", () => {
   const base = join(here, ".tmp");
   mkdirSync(base, { recursive: true });
   const dir = mkdtempSync(join(base, "teacss-cli-"));
@@ -107,11 +107,10 @@ it("warns once on stderr when an @source names a directory and keeps --stdout pu
   });
 
   expect(res.status).toEqual(0);
-  expect(res.stderr.split('@source "./styles"').length - 1).toEqual(1);
-  expect(res.stderr).toContain('"./styles/**"');
+  expect(res.stderr).not.toContain("@source");
   expect(res.stdout).toContain("margin");
+  expect(res.stdout).toContain(".card");
   expect(res.stdout).not.toContain("@source");
-  expect(res.stdout).not.toContain(".card");
 });
 
 it("stdout retains valid embedded fonts without writing sidecars", () => {
