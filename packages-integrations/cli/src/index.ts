@@ -1,4 +1,4 @@
-import { existsSync, promises as fs, watch as watchFileSystem } from "node:fs";
+import { existsSync, promises as fs, statSync, watch as watchFileSystem } from "node:fs";
 import { posix } from "node:path";
 import process from "node:process";
 import { ROLE_DIRECTIVES, scanTopLevelAtRules } from "@teacss/config";
@@ -22,6 +22,16 @@ export type { CliOptions, CliWatchSession } from "./types";
 
 const FILE_READ_BATCH_SIZE = 32;
 const declarationSnapshots = new WeakMap<object, ReturnType<typeof sourceDeclarationStateOf>>();
+const loadedConfigSourceStates = new WeakMap<object, Map<string, string>>();
+
+function configSourceState(file: string) {
+  try {
+    const stats = statSync(file);
+    return `${stats.mtimeMs}:${stats.ctimeMs}:${stats.size}:${stats.ino}`;
+  } catch (error) {
+    return (error as NodeJS.ErrnoException).code ?? String(error);
+  }
+}
 
 async function readFilesInOrder(files: readonly string[], consume: (file: string, code: string) => void) {
   for (let offset = 0; offset < files.length; offset += FILE_READ_BATCH_SIZE) {
@@ -97,6 +107,7 @@ export async function initializeConfig(options: CliOptions) {
   // defaults (an explicit config-file `unmatched` still wins).
   const ctx = createContext<UserConfig>(configPath, { transformers: [transformerDirectives()], ...(options.unmatched !== undefined ? { unmatched: options.unmatched } : {}) }, (result) => {
     declarationSnapshots.set(ctx, sourceDeclarationStateOf(result));
+    loadedConfigSourceStates.set(ctx, new Map(resolveConfigWatchFiles(cwd, configPath, result.sources).map((file) => [file, configSourceState(file)])));
   });
   await ctx.updateRoot(cwd);
   await applyStandalonePreset(ctx, preset);
@@ -501,9 +512,11 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
     const latestEvents = new Map<string, string>();
     let needsRescan = false;
     let configEvent: [string, string] | undefined;
+    const loaded = loadedConfigSourceStates.get(ctx);
     for (const [type, file] of startupEvents) {
       const absolutePath = resolve(options.cwd, file);
-      if (configSources.has(absolutePath)) {
+      // The first scan reports every existing config source; only one that changed since loading reloads.
+      if (configSources.has(absolutePath) && configSourceState(absolutePath) !== loaded?.get(absolutePath)) {
         configEvent = [type, file];
       } else if (type === "add" || type === "addDir" || type === "unlinkDir") {
         needsRescan = true;
@@ -520,6 +533,7 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
     }
     queuedEvents.length = 0;
     void scheduleWatchEvent("declarations", options.cwd);
+    reportWatchedPaths();
 
     const integrity = createSourceDeclarationCheck(
       () => declarationSnapshots.get(ctx),
@@ -580,10 +594,13 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       }
       if (operationError) throw operationError.cause;
       if (disposed) return;
-      const currentConfigSources = ctx.getConfigFileList().map(normalize);
 
       if (type === "change") logger.info(`${cyan(basename(file))} changed, setting new config`);
-      logger.info(`Watching for changes in ${[...options.entries.flatMap((i) => i.patterns), ...currentConfigSources].map(cyan).join(", ")}`);
+      reportWatchedPaths();
+    }
+
+    function reportWatchedPaths() {
+      logger.info(`Watching for changes in ${[...options.entries.flatMap((i) => i.patterns), ...ctx.getConfigFileList().map(normalize)].map(cyan).join(", ")}`);
     }
 
     async function handleSourceEvent(type: string, file: string, absolutePath: string) {

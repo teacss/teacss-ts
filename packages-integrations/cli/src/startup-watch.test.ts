@@ -70,6 +70,60 @@ it("replays declaration changes made while the host watcher is still loading", a
   }
 });
 
+// The entry in place when the config loads; a higher-priority `index.css` replaces or overrides it.
+const startupEntries = [
+  ["edited", "index.css", '@presets "./preset.mjs"; @safelist "w:4"; @teacss;'],
+  ["created", "src/index.css", '@presets "../preset.mjs"; @safelist "w:4"; @teacss;'],
+] as const;
+
+for (const [change, initialEntry, initialCss] of startupEntries) {
+  it(`reloads a CSS entry ${change} while the host watcher is still loading`, async () => {
+    const root = mkdtempSync(join(tmpdir(), "teacss-cli-startup-entry-"));
+    const output = join(root, "tea.css");
+    mkdirSync(join(root, "src"));
+    writeFileSync(join(root, "page.html"), "<div></div>");
+    writeFileSync(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [[/^w:(\\d+)$/, ([, width]) => ({ width: width + "px" })]] };');
+    writeFileSync(join(root, initialEntry), initialCss);
+    let entered!: () => void;
+    let release!: () => void;
+    const started = new Promise<void>((done) => {
+      entered = done;
+    });
+    const paused = new Promise<void>((done) => {
+      release = done;
+    });
+    const getWatcher = host.getWatcher;
+    const held = spyOn(host, "getWatcher").mockImplementation(async (...args) => {
+      if (args[0]?.cwd === root) {
+        entered();
+        await paused;
+      }
+      return getWatcher(...args);
+    });
+    const pending = build({ cwd: root, patterns: ["page.html"], outFile: output, preflights: false, watch: true });
+    try {
+      await started;
+      writeFileSync(join(root, "index.css"), '@presets "./preset.mjs"; @safelist "w:19"; @teacss;');
+      release();
+      await pending;
+      // macOS can also replay that write as a live change; closing the watcher leaves only the startup scan to report it.
+      await (await host.getWatcher()).close();
+      for (let poll = 0; poll < 100; poll++) {
+        try {
+          if (readFileSync(output, "utf8").includes("19px")) break;
+        } catch {}
+        await Bun.sleep(20);
+      }
+      expect(readFileSync(output, "utf8")).toContain("19px");
+    } finally {
+      release();
+      held.mockRestore();
+      await (await pending).dispose();
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+}
+
 it("retries an unchanged declaration after watch reconciliation failed", async () => {
   const logs = captureLogs();
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-reconcile-"));

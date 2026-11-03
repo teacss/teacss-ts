@@ -765,6 +765,34 @@ it("reloads a CSS configuration entry after it is deleted and recreated", async 
   }
 });
 
+it("warns about the config once at startup and again after an edit", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-config-warning-"));
+  const entry = join(root, "index.css");
+  const output = join(root, "tea.css");
+  const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
+  const reportWarning = spyOn(consola, "warn").mockImplementation(ignoreLog);
+  const reportInfo = spyOn(consola, "info").mockImplementation(ignoreLog);
+  const presetWarnings = () => reportWarning.mock.calls.filter((call) => String(call[0]).includes("declares no @presets")).length;
+  writeFileSync(join(root, "index.html"), '<div class="p:4"></div>\n');
+  writeFileSync(entry, "@teacss;\n");
+
+  try {
+    const session = await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, preflights: false });
+    try {
+      await waitFor(() => existsSync(output), "the first write");
+      expect(presetWarnings()).toEqual(1);
+      expect(reportInfo.mock.calls.filter((call) => String(call[0]).startsWith("Watching for changes in")).length).toEqual(1);
+      await writeUntilObserved(entry, "@teacss;\n/* edited */\n", () => presetWarnings() > 1, "the edited entry to reload and warn again");
+    } finally {
+      await session.dispose();
+    }
+  } finally {
+    reportWarning.mockRestore();
+    reportInfo.mockRestore();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("stops watching config dependencies removed from a reloaded graph", async () => {
   const base = join(import.meta.dir, ".tmp");
   mkdirSync(base, { recursive: true });
