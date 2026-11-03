@@ -215,6 +215,21 @@ describe("resolveEntryConfig", () => {
     expect(await brand('@presets "standard"\n@custom {\n  --color-brand-500: #0f766e;\n}\n@teacss\n')).toBe("#0f766e");
   });
 
+  test("an indented @custom alias without a semicolon registers, inline or imported", async () => {
+    mkdirSync(join(here, ".tmp"), { recursive: true });
+    const directory = mkdtempSync(join(here, ".tmp", "indented-alias-"));
+    try {
+      for (const file of ["index.styl", "index.sass"]) {
+        const { config } = await resolveEntryConfig('@presets "standard"\n@custom brand "teal"\n@teacss\n', directory, join(directory, file));
+        expect((config.theme as any).colors.brand["500"]).toBe("var(--color-teal-500)");
+      }
+      writeFileSync(join(directory, "child.styl"), '@custom brand "teal"\n');
+      await expect(resolveEntryConfig('@presets "standard";\n@import "./child.styl";\n@custom accent "brand";\n@teacss;\n', directory, join(directory, "index.css"))).rejects.toThrow("brand is an alias and cannot be a target");
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
   test("an import in another dialect reads as it does on its own", async () => {
     const directory = mkdtempSync(join(tmpdir(), "teacss-mixed-dialect-"));
     try {

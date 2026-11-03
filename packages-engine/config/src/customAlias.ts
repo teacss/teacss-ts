@@ -24,12 +24,12 @@ export function customAliasSyntax(rule: ScannedTopLevelAtRule): string | undefin
   if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(match[3])) return "target must be one lowercase kebab-case palette name, without a list";
 }
 
-/** Recover original offsets even when comments occur between header tokens. */
+/** Recover original offsets even when comments occur between header tokens. An indented statement ends at its line break, without `;`. */
 export function parseCustomAlias(css: string, rule: ScannedTopLevelAtRule, file?: string): EntryColorAlias | undefined {
   if (customAliasSyntax(rule)) return;
   const header = css.slice(rule.start, rule.end);
   const masked = header.replace(/(["'])(?:\\.|(?!\1)[\s\S])*?\1|\/\*[\s\S]*?\*\//g, (text) => (text.startsWith("/*") ? text.replace(/[^\r\n]/g, " ") : text));
-  const match = /^@custom\s+(\S+)\s+(["'])([^"']*)\2\s*;$/.exec(masked);
+  const match = /^@custom\s+(\S+)\s+(["'])([^"']*)\2\s*;?$/.exec(masked);
   if (!match) return;
   const nameStart = rule.start + masked.indexOf(match[1], "@custom".length);
   const familyStart = rule.start + masked.indexOf(match[2], nameStart - rule.start + match[1].length) + 1;
