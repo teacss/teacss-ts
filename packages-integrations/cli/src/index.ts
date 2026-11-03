@@ -16,7 +16,24 @@ import { debugDetailsTable } from "./debug";
 import { PrettyError, reportError } from "./errors";
 import { canRewriteFileEntry, createFileEntryCacheState, invalidateFileEntry, markFileEntryRewritten, type PreparedFileEntry, prepareFileEntries, releaseRemovedFileEntries } from "./file-entry-cache";
 import type { CliOptions, CliWatchSession, FileEntryItem, ResolvedCliOptions } from "./types";
-import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isIgnoredDirectory, isOutputAncestor, isOutputFile, isWatchPathRelevant, outputTempPath, planWatchRootReconciliation, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, resolveWatchTargets, waitForWatcherReady } from "./watcher";
+import {
+  createBuildScheduler,
+  createSerialTaskScheduler,
+  getWatcher,
+  isIgnoredDirectory,
+  isOutputAncestor,
+  isOutputFile,
+  isScannedPath,
+  isWatchPathRelevant,
+  outputTempPath,
+  planWatchRootReconciliation,
+  resolveConfigWatchFiles,
+  resolveExistingWatchRoots,
+  resolveWatchFiles,
+  resolveWatchPatterns,
+  resolveWatchTargets,
+  waitForWatcherReady,
+} from "./watcher";
 
 export type { CliOptions, CliWatchSession } from "./types";
 
@@ -584,6 +601,9 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
         if (!isWatchPathRelevant(resolve(options.cwd, file), watchTargets)) return;
         // Creating the output's directories must not start another build.
         if (canHandleEvents && isOutputAncestor(options.cwd, fileCache.keys(), file)) return;
+        // The watcher reports a directory it stops ignoring as added when its parent is reread. Outside every
+        // pattern a rescan finds nothing, and a named file there reports its own event.
+        if (canHandleEvents && (type === "addDir" || type === "unlinkDir") && !isScannedPath(resolve(options.cwd, file), resolveWatchPatterns(options))) return;
         queueWatchEvent(type, file);
       },
       namedPaths,

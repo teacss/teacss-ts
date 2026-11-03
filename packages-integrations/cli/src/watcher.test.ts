@@ -11,6 +11,7 @@ import {
   getWatcher,
   isOutputAncestor,
   isOutputFile,
+  isScannedPath,
   isWatchPathIgnored,
   isWatchPathRelevant,
   outputTempPath,
@@ -338,6 +339,12 @@ it("reads the way to a named path and nothing beside it", () => {
   expect(["/repo/tea.css", "/repo/.git/HEAD", "/repo/node_modules/other", "/repo/node_modules/pkg/other.css", "/repo/src/node_modules/dep/a.html"].filter((path) => !isWatchPathIgnored(path, targets))).toEqual([]);
 });
 
+it("rescans only for a directory a pattern reaches", () => {
+  const roots = ["/repo/src", "/repo/node_modules/pkg"];
+  expect(["/repo/src", "/repo/src/new", "/repo/node_modules/pkg", "/repo/node_modules/pkg/dist"].filter((path) => !isScannedPath(path, roots))).toEqual([]);
+  expect(["/repo", "/repo/styles", "/repo/srcx", "/repo/node_modules", "/repo/src/node_modules/dep", "/repo/src/.git"].filter((path) => isScannedPath(path, roots))).toEqual([]);
+});
+
 it("keeps a named root that a broader root would only reach through node_modules", () => {
   const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-roots-")));
   const named = join(root, "node_modules", "pkg");
@@ -659,7 +666,7 @@ it("keeps compiled-class ownership after a rewrite watcher event", async () => {
   writeFileSync(source, '<div class=":css-card: d:flex"></div>\n');
 
   try {
-    await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, rewrite: true, preset: "standard", preflights: false });
+    await build({ cwd: root, patterns: ["*.html"], outFile: output, watch: true, rewrite: true, preset: "standard", preflights: false });
     const watcher = await getWatcher();
     try {
       await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("display:flex") && readFileSync(source, "utf8").includes("css-card"), "the output to contain css-card");
