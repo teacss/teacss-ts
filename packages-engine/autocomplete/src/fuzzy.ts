@@ -1,4 +1,26 @@
-import { normalizeFuzzyText } from "./parse";
+import {
+  foldCase,
+  graphemeCategory,
+  graphemeControl,
+  graphemeCR,
+  graphemeExtend,
+  graphemeExtendedPictographic,
+  graphemeInCBConsonant,
+  graphemeL,
+  graphemeLF,
+  graphemeLV,
+  graphemeLVT,
+  graphemePrepend,
+  graphemeRegionalIndicator,
+  graphemeSpacingMark,
+  graphemeT,
+  graphemeV,
+  graphemeZWJ,
+  isIncbExtend,
+  isIncbLinker,
+  isUpperCase,
+  normalizeCharacter,
+} from "./fuzzy-unicode.generated";
 
 // The scoring of nucleo-matcher 0.3.1 in its default configuration, which teacss-rs ranks fuzzy
 // suggestions with.
@@ -46,6 +68,10 @@ export interface FuzzyRanking {
 }
 
 let haystackCharacters = new Int32Array(256);
+// What nucleo's prefilter, exact and greedy matches compare: unlike scoring, they fold the case of
+// every character.
+let prefilterCharacters = haystackCharacters;
+let unicodePrefilterCharacters = new Int32Array(256);
 let haystackClasses = new Uint8Array(256);
 let haystackLength = 0;
 let bonuses = new Uint8Array(256);
@@ -132,9 +158,9 @@ export function scoreFuzzyMatch(needle: FuzzyNeedle, haystack: string) {
   const needleLength = needle.characters.length;
   if (needleLength > haystackLength) return;
   if (!needleLength) return 0;
+  if (ascii && !needle.ascii) return;
   if (needleLength === haystackLength) return scoreExactMatch(needle, 0, haystackLength);
   if (ascii) {
-    if (!needle.ascii) return;
     if (needleLength === 1) return scoreAsciiCharacter(needle.characters[0]);
     const start = findCharacter(needle.characters[0], 0, haystackLength - needleLength + 1);
     if (start < 0) return;
@@ -158,14 +184,22 @@ export function scoreFuzzyMatch(needle: FuzzyNeedle, haystack: string) {
 }
 
 function createFuzzyNeedle(input: string): FuzzyNeedle {
-  const characters = Array.from(input, (character) => character.codePointAt(0)!);
-  if (characters.every((character) => character <= 127)) return { ascii: true, characters, ignoreCase: !/[A-Z]/.test(input), normalize: true };
+  if (isAscii(input)) return { ascii: true, characters: Array.from(input, (character) => character.charCodeAt(0)), ignoreCase: !/[A-Z]/.test(input), normalize: true };
+  const graphemes = new Int32Array(input.length);
+  const characters = Array.from(graphemes.subarray(0, loadGraphemeStarts(input, graphemes)));
   return {
     ascii: false,
     characters,
     ignoreCase: characters.every((character) => !isUpperCase(character)),
     normalize: characters.every((character) => normalizeCharacter(character) === character),
   };
+}
+
+function isAscii(text: string) {
+  for (let index = 0; index < text.length; index++) {
+    if (text.charCodeAt(index) > 127) return false;
+  }
+  return true;
 }
 
 function compareRankedSuggestions(firstScore: number, firstText: string, secondScore: number, secondText: string) {
@@ -208,19 +242,22 @@ function advanceSubsequence(needle: FuzzyNeedle, matched: number, value: string)
     if (code > 127) {
       code = value.codePointAt(index)!;
       if (code > 0xffff) index++;
-      code = foldUnicodeCharacter(needle, code, unicodeCharacterClass(String.fromCodePoint(code)));
-    } else if (needle.ignoreCase && code >= 65 && code <= 90) code += 32;
+      if (mayMatch(needle, code, characters[matched])) matched++;
+      continue;
+    }
+    if (needle.ignoreCase && code >= 65 && code <= 90) code += 32;
     if (code === characters[matched]) matched++;
   }
   return matched;
 }
 
+function mayMatch(needle: FuzzyNeedle, code: number, needleCharacter: number) {
+  return prefilterFold(needle, code) === needleCharacter || scoreFold(needle, code, unicodeCharacterClass(code)) === needleCharacter;
+}
+
 function loadHaystack(needle: FuzzyNeedle, haystack: string) {
-  if (haystack.length > haystackCharacters.length) {
-    const size = Math.max(haystack.length, haystackCharacters.length * 2);
-    haystackCharacters = new Int32Array(size);
-    haystackClasses = new Uint8Array(size);
-  }
+  if (haystack.length > haystackCharacters.length) growHaystack(haystack.length);
+  prefilterCharacters = haystackCharacters;
   for (let index = 0; index < haystack.length; index++) {
     let code = haystack.charCodeAt(index);
     if (code > 127) return loadUnicodeHaystack(needle, haystack);
@@ -233,23 +270,57 @@ function loadHaystack(needle: FuzzyNeedle, haystack: string) {
   return true;
 }
 
+function growHaystack(size: number) {
+  const capacity = Math.max(size, haystackCharacters.length * 2);
+  haystackCharacters = new Int32Array(capacity);
+  haystackClasses = new Uint8Array(capacity);
+}
+
+// nucleo matches the first code point of each grapheme, and a text whose graphemes all start with
+// an ASCII character as its UTF-8 bytes.
 function loadUnicodeHaystack(needle: FuzzyNeedle, haystack: string) {
-  let length = 0;
-  for (const character of haystack) {
-    const code = character.codePointAt(0)!;
-    const characterClass = code > 127 ? unicodeCharacterClass(character) : asciiCharacterClass(code);
-    if (code > 127) haystackCharacters[length] = foldUnicodeCharacter(needle, code, characterClass);
-    else haystackCharacters[length] = needle.ignoreCase && characterClass === upperClass ? code + 32 : code;
-    haystackClasses[length] = characterClass;
-    length++;
+  const length = loadGraphemeStarts(haystack, haystackCharacters);
+  let ascii = true;
+  for (let index = 0; index < length && ascii; index++) ascii = haystackCharacters[index] <= 127;
+  if (ascii) return loadUtf8Haystack(needle, haystack);
+  if (length > unicodePrefilterCharacters.length) unicodePrefilterCharacters = new Int32Array(Math.max(length, unicodePrefilterCharacters.length * 2));
+  prefilterCharacters = unicodePrefilterCharacters;
+  for (let index = 0; index < length; index++) {
+    const code = haystackCharacters[index];
+    const characterClass = code > 127 ? unicodeCharacterClass(code) : asciiCharacterClass(code);
+    haystackCharacters[index] = scoreFold(needle, code, characterClass);
+    prefilterCharacters[index] = prefilterFold(needle, code);
+    haystackClasses[index] = characterClass;
   }
   haystackLength = length;
   return false;
 }
 
-function foldUnicodeCharacter(needle: FuzzyNeedle, code: number, characterClass: number) {
+const utf8 = new TextEncoder();
+
+function loadUtf8Haystack(needle: FuzzyNeedle, haystack: string) {
+  const bytes = utf8.encode(haystack);
+  if (bytes.length > haystackCharacters.length) growHaystack(bytes.length);
+  prefilterCharacters = haystackCharacters;
+  for (let index = 0; index < bytes.length; index++) {
+    const characterClass = asciiCharacterClass(bytes[index]);
+    haystackCharacters[index] = needle.ignoreCase && characterClass === upperClass ? bytes[index] + 32 : bytes[index];
+    haystackClasses[index] = characterClass;
+  }
+  haystackLength = bytes.length;
+  return true;
+}
+
+function scoreFold(needle: FuzzyNeedle, code: number, characterClass: number) {
+  if (code <= 127) return needle.ignoreCase && characterClass === upperClass ? code + 32 : code;
+  if (needle.normalize) return needle.ignoreCase ? foldCase(normalizeCharacter(code)) : normalizeCharacter(code);
+  return needle.ignoreCase && characterClass === upperClass ? foldCase(code) : code;
+}
+
+function prefilterFold(needle: FuzzyNeedle, code: number) {
+  if (code <= 127) return needle.ignoreCase && code >= 65 && code <= 90 ? code + 32 : code;
   const normalized = needle.normalize ? normalizeCharacter(code) : code;
-  return needle.ignoreCase && (needle.normalize || characterClass === upperClass) ? lowerCaseCharacter(normalized) : normalized;
+  return needle.ignoreCase ? foldCase(normalized) : normalized;
 }
 
 function asciiCharacterClass(code: number) {
@@ -261,59 +332,76 @@ function asciiCharacterClass(code: number) {
   return nonWordClass;
 }
 
-// Each lookup below depends on the code point alone, and a theme repeats a few code points across
-// thousands of expansions, so each result is kept.
 const unicodeClasses = new Map<number, number>();
-const normalizedCharacters = new Map<number, number>();
-const lowerCaseCharacters = new Map<number, number>();
 
-function unicodeCharacterClass(character: string) {
-  const code = character.codePointAt(0)!;
+function unicodeCharacterClass(code: number) {
   let characterClass = unicodeClasses.get(code);
-  if (characterClass === undefined) unicodeClasses.set(code, (characterClass = classifyUnicodeCharacter(character)));
+  if (characterClass === undefined) unicodeClasses.set(code, (characterClass = classifyUnicodeCharacter(code)));
   return characterClass;
 }
 
-function classifyUnicodeCharacter(character: string) {
+// nucleo's char_class_non_ascii: Rust's char properties, except that a character is upper case
+// when it has a simple case folding.
+function classifyUnicodeCharacter(code: number) {
+  const character = String.fromCodePoint(code);
   if (/\p{Lowercase}/u.test(character)) return lowerClass;
-  if (isUpperCase(character.codePointAt(0)!)) return upperClass;
+  if (isUpperCase(code)) return upperClass;
   if (/\p{N}/u.test(character)) return numberClass;
   if (/\p{Alphabetic}/u.test(character)) return letterClass;
   if (/\p{White_Space}/u.test(character)) return whitespaceClass;
   return nonWordClass;
 }
 
-function isUpperCase(code: number) {
-  const character = String.fromCodePoint(code);
-  return character.toLowerCase() !== character;
-}
-
-function normalizeCharacter(code: number) {
-  let normalized = normalizedCharacters.get(code);
-  if (normalized === undefined) normalizedCharacters.set(code, (normalized = normalizeFuzzyText(String.fromCodePoint(code), true).codePointAt(0) ?? code));
-  return normalized;
-}
-
-function lowerCaseCharacter(code: number) {
-  let lower = lowerCaseCharacters.get(code);
-  if (lower === undefined) {
-    const character = String.fromCodePoint(code);
-    const lowered = character.toLowerCase();
-    lowerCaseCharacters.set(code, (lower = lowered.length === character.length ? lowered.codePointAt(0)! : code));
+function loadGraphemeStarts(text: string, into: Int32Array) {
+  let length = 0;
+  let previous = -1;
+  let regionalIndicators = 0;
+  let consonant = false;
+  let linked = false;
+  let pictographic = false;
+  let pictographicJoiner = false;
+  for (let index = 0; index < text.length; index++) {
+    const code = text.codePointAt(index)!;
+    if (code > 0xffff) index++;
+    const category = graphemeCategory(code);
+    if (previous < 0 || graphemeBoundary(previous, category, regionalIndicators, consonant && linked, pictographicJoiner)) into[length++] = code;
+    regionalIndicators = category === graphemeRegionalIndicator ? regionalIndicators + 1 : 0;
+    if (isIncbLinker(code)) linked = true;
+    else if (!isIncbExtend(code)) {
+      consonant = category === graphemeInCBConsonant;
+      linked = false;
+    }
+    pictographicJoiner = category === graphemeZWJ && pictographic;
+    pictographic = category === graphemeExtendedPictographic || (category === graphemeExtend && pictographic);
+    previous = category;
   }
-  return lower;
+  return length;
+}
+
+function graphemeBoundary(before: number, after: number, regionalIndicators: number, afterLinkedConsonant: boolean, afterPictographicJoiner: boolean) {
+  if (before === graphemeCR && after === graphemeLF) return false;
+  if (before === graphemeControl || before === graphemeCR || before === graphemeLF) return true;
+  if (after === graphemeControl || after === graphemeCR || after === graphemeLF) return true;
+  if (before === graphemeL && (after === graphemeL || after === graphemeV || after === graphemeLV || after === graphemeLVT)) return false;
+  if ((before === graphemeLV || before === graphemeV) && (after === graphemeV || after === graphemeT)) return false;
+  if ((before === graphemeLVT || before === graphemeT) && after === graphemeT) return false;
+  if (after === graphemeExtend || after === graphemeZWJ || after === graphemeSpacingMark || before === graphemePrepend) return false;
+  if (after === graphemeInCBConsonant) return !afterLinkedConsonant;
+  if (before === graphemeZWJ && after === graphemeExtendedPictographic) return !afterPictographicJoiner;
+  if (before === graphemeRegionalIndicator && after === graphemeRegionalIndicator) return regionalIndicators % 2 === 0;
+  return true;
 }
 
 function findCharacter(code: number, from: number, to: number) {
   for (let index = from; index < to; index++) {
-    if (haystackCharacters[index] === code) return index;
+    if (prefilterCharacters[index] === code) return index;
   }
   return -1;
 }
 
 function findLastCharacter(code: number, from: number) {
   for (let index = haystackLength - 1; index >= from; index--) {
-    if (haystackCharacters[index] === code) return index;
+    if (prefilterCharacters[index] === code) return index;
   }
   return -1;
 }
@@ -336,7 +424,7 @@ function previousClassAt(index: number) {
 
 function scoreExactMatch(needle: FuzzyNeedle, start: number, end: number) {
   for (let index = start; index < end; index++) {
-    if (haystackCharacters[index] !== needle.characters[index - start]) return;
+    if (prefilterCharacters[index] !== needle.characters[index - start]) return;
   }
   return calculateScore(needle, start, end);
 }
@@ -404,7 +492,7 @@ function scoreGreedyMatch(needle: FuzzyNeedle, start: number, greedyEnd: number,
     let needleIndex = 1;
     end = -1;
     for (let index = greedyEnd; index < haystackLength; index++) {
-      if (haystackCharacters[index] !== characters[needleIndex]) continue;
+      if (prefilterCharacters[index] !== characters[needleIndex]) continue;
       if (needleIndex === characters.length - 1) {
         end = index + 1;
         break;
@@ -416,7 +504,7 @@ function scoreGreedyMatch(needle: FuzzyNeedle, start: number, greedyEnd: number,
   let first = start;
   let needleIndex = characters.length - 1;
   for (let index = end - 1; index >= start; index--) {
-    if (haystackCharacters[index] !== characters[needleIndex]) continue;
+    if (prefilterCharacters[index] !== characters[needleIndex]) continue;
     if (!needleIndex) {
       first = index;
       break;
