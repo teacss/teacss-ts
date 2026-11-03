@@ -278,7 +278,7 @@ async function parseApply(ctx: TransformerDirectivesContext, target: ApplyTarget
     parsed.flatMap(([, utilities]) => utilities ?? []),
   );
 
-  const consumedRange: Span = [child.start, directiveEnd + (source[directiveEnd] === ";" ? 1 : 0)];
+  const consumedRange: Span = [child.start, source[child.end - 1] === ";" ? child.end : directiveEnd];
 
   // Nothing resolved (and not throwing) — strip the directive so raw `@apply`
   // never ships to the browser.
