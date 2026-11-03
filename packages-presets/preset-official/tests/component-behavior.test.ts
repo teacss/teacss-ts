@@ -218,6 +218,14 @@ describe("component selector behavior", () => {
     expect((await declarations("radio", "height")).filter((entry) => entry.includes("::before"))).toEqual([".radio::before{height:calc(100% - var(--spacing)*2)}", "@media (min-width:768px) .radio::before{height:calc(100% - var(--spacing)*1.75)}"]);
   });
 
+  it("drops a member's @property with the member when the shortcut's condition overflows it", async () => {
+    const generator = await generatorPromise;
+    expect((await generator.generate(new Set(["badge--link"]), { preflights: false })).getLayer("properties")).toContain("@property --T-translate-x");
+    const overflowed = await generator.generate(new Set(["badge--link@::before"]), { preflights: false });
+    expect(overflowed.getLayer("properties")).toBe("");
+    expect(overflowed.css).toContain("::before{min-height:calc(var(--spacing) * 6);position:relative;}");
+  });
+
   it("resolves directional decorations from the subject rather than a dir ancestor", async () => {
     expect((await declarations("select", "background-position")).some((entry) => entry.startsWith(".select:where(:dir(rtl)){"))).toEqual(true);
     expect((await declarations("badge--link", "--T-translate-x")).some((entry) => entry.startsWith(".badge--link:where(:dir(rtl))::before{"))).toEqual(true);

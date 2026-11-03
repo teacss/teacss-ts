@@ -2988,6 +2988,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const parse = async (matched: VariantMatchedResult<Theme>): Promise<(ParsedUtil | RawUtil)[] | undefined> => {
       const [raw, processed, variantHandlers] = matched;
       if (!originalDeclaration || parseClassToken((ownedPrefix ?? "") + processed).keyword) return;
+      // Too many pseudo-elements with the shortcut's conditions drops the member before any rule runs, so it leaves no raw output.
+      if (internal && !mergeShortcutVariantHandlers(variantHandlers, context.variantHandlers)) return [];
       if (config.details) context.rules = context.rules ?? [];
 
       // Avoid context pollution in loop with await
