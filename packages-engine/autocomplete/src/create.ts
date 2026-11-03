@@ -540,7 +540,7 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
     for (let start = 0; start < functionTemplates.length; start += functionTemplateConcurrency) {
       const batch = await mapWithConcurrency(functionTemplates.slice(start, start + functionTemplateConcurrency), functionTemplateConcurrency, (template) => callFunctionTemplate(template, input, requestConfig, requestEpoch));
       if (isStaleRequest(requestConfig, requestEpoch)) return;
-      for (const values of batch) for (const utility of values ?? []) rank(utility);
+      for (const values of batch) if (Array.isArray(values)) for (const utility of values) rank(utility);
     }
     for (const utility of staticUtils) rank(utility);
     for (const utility of iterateMatchingCacheKeys(input)) rank(utility);

@@ -83,7 +83,16 @@ export function rankFuzzySuggestion(ranking: FuzzyRanking, text: string, accept?
 export function rankFuzzyExpansions(ranking: FuzzyRanking, choices: readonly (readonly string[])[], prefix: string, suffix: string, accept: (text: string) => boolean) {
   const { needle } = ranking;
   const needleLength = needle.characters.length;
-  const suffixMatched = Array.from({ length: needleLength + 1 }, (_, matched) => advanceSubsequence(needle, matched, suffix));
+  // The fewest needle characters an expansion must match for the suffix to complete the rest; a
+  // suffix completes from every larger count too, so a binary search finds it.
+  let low = 0;
+  let high = needleLength;
+  while (low < high) {
+    const middle = (low + high) >> 1;
+    if (advanceSubsequence(needle, middle, suffix) === needleLength) high = middle;
+    else low = middle + 1;
+  }
+  const suffixCompletes = low;
   const indices = choices.map(() => 0);
   const matched = [advanceSubsequence(needle, 0, prefix)];
   const lengths = [prefix.length];
@@ -95,7 +104,7 @@ export function rankFuzzyExpansions(ranking: FuzzyRanking, choices: readonly (re
       matched[part + 1] = advanceSubsequence(needle, matched[part], value);
       lengths[part + 1] = lengths[part] + value.length;
     }
-    if (suffixMatched[matched[choices.length]] === needleLength && couldOutrank(ranking, lengths[choices.length] + suffix.length)) {
+    if (matched[choices.length] >= suffixCompletes && couldOutrank(ranking, lengths[choices.length] + suffix.length)) {
       let text = prefix;
       for (let part = 0; part < choices.length; part++) text += choices[part][indices[part]];
       rankFuzzySuggestion(ranking, text + suffix, accept);
@@ -252,7 +261,20 @@ function asciiCharacterClass(code: number) {
   return nonWordClass;
 }
 
+// Each lookup below depends on the code point alone, and a theme repeats a few code points across
+// thousands of expansions, so each result is kept.
+const unicodeClasses = new Map<number, number>();
+const normalizedCharacters = new Map<number, number>();
+const lowerCaseCharacters = new Map<number, number>();
+
 function unicodeCharacterClass(character: string) {
+  const code = character.codePointAt(0)!;
+  let characterClass = unicodeClasses.get(code);
+  if (characterClass === undefined) unicodeClasses.set(code, (characterClass = classifyUnicodeCharacter(character)));
+  return characterClass;
+}
+
+function classifyUnicodeCharacter(character: string) {
   if (/\p{Lowercase}/u.test(character)) return lowerClass;
   if (isUpperCase(character.codePointAt(0)!)) return upperClass;
   if (/\p{N}/u.test(character)) return numberClass;
@@ -267,13 +289,19 @@ function isUpperCase(code: number) {
 }
 
 function normalizeCharacter(code: number) {
-  return normalizeFuzzyText(String.fromCodePoint(code), true).codePointAt(0) ?? code;
+  let normalized = normalizedCharacters.get(code);
+  if (normalized === undefined) normalizedCharacters.set(code, (normalized = normalizeFuzzyText(String.fromCodePoint(code), true).codePointAt(0) ?? code));
+  return normalized;
 }
 
 function lowerCaseCharacter(code: number) {
-  const character = String.fromCodePoint(code);
-  const lower = character.toLowerCase();
-  return lower.length === character.length ? lower.codePointAt(0)! : code;
+  let lower = lowerCaseCharacters.get(code);
+  if (lower === undefined) {
+    const character = String.fromCodePoint(code);
+    const lowered = character.toLowerCase();
+    lowerCaseCharacters.set(code, (lower = lowered.length === character.length ? lowered.codePointAt(0)! : code));
+  }
+  return lower;
 }
 
 function findCharacter(code: number, from: number, to: number) {

@@ -26,3 +26,18 @@ test("scores a fuzzy match as teacss-rs's matcher does", () => {
     expect([needle, haystack, scoreFuzzyMatch(createFuzzyRanking(needle, 1).needle, haystack)]).toEqual([needle, haystack, score]);
   }
 });
+
+test("a function template that offers no array leaves fuzzy matching to the others", async () => {
+  const { createAutocomplete } = await import("@teacss/autocomplete");
+  const { createGenerator } = await import("@teacss/core");
+  const offers = (input: string) => (input.startsWith("x") ? ["x-1", "x-2"] : (false as unknown as string[]));
+  const generator = await createGenerator({
+    rules: [
+      [/^x-(\d)$/, ([, n]) => ({ width: `${n}px` })],
+      ["y:1", { height: "1px" }],
+    ],
+    autocomplete: { templates: [offers] },
+  });
+  const autocomplete = createAutocomplete(generator, { matchType: "fuzzy" });
+  expect(await autocomplete.suggest("y")).toEqual(["y:1"]);
+});
