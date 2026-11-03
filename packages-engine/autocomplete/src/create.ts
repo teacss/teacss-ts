@@ -241,7 +241,7 @@ function getLeadingStatic(parsed: ParsedAutocompleteTemplate) {
 }
 
 function orderParsedTemplatesForQuery(parsedTemplates: readonly ParsedAutocompleteTemplate[], input: string) {
-  if (!input) return { priorityCount: 0, templates: [...parsedTemplates] };
+  if (!input) return { reachedCount: 0, templates: [...parsedTemplates] };
 
   const normalizedInput = input.replace(/-/g, "");
   const compatible: Array<{ category: number; index: number; parsed: ParsedAutocompleteTemplate; prefixLength: number }> = [];
@@ -262,7 +262,7 @@ function orderParsedTemplatesForQuery(parsedTemplates: readonly ParsedAutocomple
 
   compatible.sort((first, second) => first.category - second.category || second.prefixLength - first.prefixLength || first.index - second.index);
   return {
-    priorityCount: compatible.length,
+    reachedCount: compatible.filter(({ category }) => category < 2).length,
     templates: [...compatible.map(({ parsed }) => parsed), ...remaining],
   };
 }
@@ -775,7 +775,8 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
     let attempts = 0;
     let characters = 0;
     let scans = 0;
-    const parsedTemplates = orderParsedTemplatesForQuery([...templateCache.values()], input).templates.slice(0, maxParsedTemplateProbes);
+    const { reachedCount, templates } = orderParsedTemplatesForQuery([...templateCache.values()], input);
+    const parsedTemplates = templates.slice(0, maxParsedTemplateProbes);
 
     for (let index = 0; index < parsedTemplates.length; index++) {
       const remainingAttempts = maxQueryRecoveryAttempts - attempts;
@@ -783,7 +784,7 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
       const remainingScans = maxParsedTemplateDiscoveryScans - scans;
       if (remainingCharacters <= 0 || remainingAttempts <= 0 || remainingScans <= 0 || !hasPrefixCandidateBudget(collector)) break;
 
-      const remainingTemplates = parsedTemplates.length - index;
+      const remainingTemplates = (index < reachedCount ? reachedCount : parsedTemplates.length) - index;
       const templateAttempts = Math.max(1, Math.floor(remainingAttempts / remainingTemplates));
       const generated = suggestAutocompleteStrictPrefix(parsedTemplates[index], input, {
         maxAttempts: templateAttempts,
