@@ -462,6 +462,23 @@ it("leads a merged output with its sources' @import rules, after one @charset an
   }
 });
 
+it("leads a merged output with a @charset only when it declares UTF-8, and drops every other", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-charset-"));
+  mkdirSync(join(root, "sub/deeper"), { recursive: true });
+  writeFileSync(join(root, "a.css"), ".a{color:red}\n");
+  writeFileSync(join(root, "sub/b.css"), '@charset "iso-8859-1";\n.b{color:blue}\n');
+  const options = { cwd: root, patterns: ["**/*.css"], outFile: "out/tea.css", preset: "standard" as const, preflights: false };
+  try {
+    await build(options);
+    expect(readFileSync(join(root, "out/tea.css"), "utf8")).toEqual(".a{color:red}\n\n.b{color:blue}\n");
+    writeFileSync(join(root, "sub/deeper/c.css"), '@charset "utf-8";\n.c{color:green}\n');
+    await build(options);
+    expect(readFileSync(join(root, "out/tea.css"), "utf8")).toEqual('@charset "utf-8";\n.a{color:red}\n\n.b{color:blue}\n\n.c{color:green}\n');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("keeps a byte order mark leading a merged output and an unfinished final @import where it stands", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-hoist-bom-"));
   mkdirSync(join(root, "sub"));

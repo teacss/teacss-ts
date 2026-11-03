@@ -325,15 +325,18 @@ function leadingRules(css: string) {
   return rules;
 }
 
+const UTF8_CHARSET_RE = /^@charset\s*(["'])utf-8\1\s*;$/i;
+
 /**
  * A browser ignores an `@import` after any other rule, so merged sources lead the output with their `@import`
- * rules in source order, after the first `@charset`. The `@layer` statements leading each source up to the last
- * one with an import go with them, so the layers they declare keep their order.
+ * rules in source order, after the first `@charset` that declares UTF-8, the encoding the output is written in;
+ * every other `@charset` is dropped. The `@layer` statements leading each source up to the last one with an
+ * import go with them, so the layers they declare keep their order.
  */
 function hoistLeadingRules(sources: readonly string[]) {
   const scanned = sources.map((css) => ({ css, rules: leadingRules(css) }));
   const lastImport = scanned.map(({ rules }) => rules.some((rule) => rule.kind === "import")).lastIndexOf(true);
-  const charset = scanned.flatMap(({ rules }) => rules).find((rule) => rule.kind === "charset");
+  const charset = scanned.flatMap(({ rules }) => rules).find((rule) => rule.kind === "charset" && UTF8_CHARSET_RE.test(rule.text));
   const prelude = charset ? [charset.text] : [];
   const bodies: string[] = [];
   scanned.forEach(({ css, rules }, index) => {
