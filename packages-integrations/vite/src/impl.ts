@@ -714,6 +714,9 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
       isDev = config.command === "serve";
       await ctx.updateRoot(config.root);
       recordConfigSources(config.root);
+      if (!ctx.getConfigFileList().length && !ctx.generator.config.presets.length && !ctx.generator.config.rulesSize) {
+        config.logger.warn(`[teacss] No CSS entry was found in ${config.root} and no presets are configured, so the generated stylesheet is empty. Add index.css or src/index.css with @presets and @teacss, or point "teacss.entry" in package.json at your entry.`);
+      }
       await resolveEntryId();
       ensureInvalidationBinding();
     },

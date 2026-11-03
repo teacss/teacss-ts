@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, spyOn } from "bun:test";
 import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import * as lightningcss from "lightningcss";
 import * as vite from "vite";
@@ -117,6 +118,35 @@ it.each(["/", "/product/", "./"])("links the CSS file a build without CSS code s
   for (const page of ["index.html", "pages/about.html"]) {
     expect(readFileSync(join(root, "dist", page), "utf8").match(/<link rel="stylesheet"[^>]*href="[^"]*\/assets\/([^"]+)"/)?.[1]).toBe(emitted[0]);
   }
+});
+
+describe("a project with no CSS entry", () => {
+  async function warnings(root: string, config?: Parameters<typeof pluginTeacss>[0]) {
+    const logger = vite.createLogger("silent");
+    const warned: string[] = [];
+    logger.warn = (message) => void warned.push(message);
+    await vite.resolveConfig({ root, configFile: false, customLogger: logger, plugins: [pluginTeacss(config)] }, "build");
+    return warned.filter((message) => message.includes("[teacss]"));
+  }
+
+  it("warns and names where discovery looks", async () => {
+    const root = mkdtempSync(join(tmpdir(), "teacss-vite-no-entry-"));
+    roots.push(root);
+    const [warning, ...others] = await warnings(root);
+    expect(others).toEqual([]);
+    expect(warning).toContain("index.css");
+    expect(warning).toContain("src/index.css");
+    expect(warning).toContain("teacss.entry");
+  });
+
+  it("stays quiet when a CSS entry or inline presets configure the project", async () => {
+    const root = fixture('@presets "standard"; @teacss;');
+    expect(await warnings(root)).toEqual([]);
+    const empty = mkdtempSync(join(tmpdir(), "teacss-vite-no-entry-"));
+    roots.push(empty);
+    expect(await warnings(empty, { presets: [{ name: "inline" }] })).toEqual([]);
+    expect(await warnings(empty, { rules: [["test:brand", { color: "red" }]] })).toEqual([]);
+  });
 });
 
 describe("build.cssMinify set by the plugin", () => {
