@@ -883,17 +883,20 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
         const fontFiles = new Set<string>();
         const renderFonts = async (cssFileName: string) =>
           (
-            await rewriteBundledAssets(source.replace(BUILD_PLACEHOLDER_RE, () => css ?? "").replaceAll(MINIFIED_PLACEHOLDER, () => css ?? ""), (asset) => {
-              let reference = fontReferences.get(asset.digest);
-              if (!reference) {
-                reference = this.emitFile({ type: "asset", name: bundledAssetName(asset), source: asset.bytes });
-                fontReferences.set(asset.digest, reference);
-              }
-              const fileName = this.getFileName(reference);
-              fontFiles.add(fileName);
-              const base = resolvedViteConfig?.base ?? "/";
-              return base === "./" || base === "" ? `./${posix.relative(posix.dirname(cssFileName), fileName)}` : `${base}${fileName}`;
-            })
+            await rewriteBundledAssets(
+              source.replace(BUILD_PLACEHOLDER_RE, () => css ?? "").replaceAll(MINIFIED_PLACEHOLDER, () => css ?? ""),
+              (asset) => {
+                let reference = fontReferences.get(asset.digest);
+                if (!reference) {
+                  reference = this.emitFile({ type: "asset", name: bundledAssetName(asset), source: asset.bytes });
+                  fontReferences.set(asset.digest, reference);
+                }
+                const fileName = this.getFileName(reference);
+                fontFiles.add(fileName);
+                const base = resolvedViteConfig?.base ?? "/";
+                return base === "./" || base === "" ? `./${posix.relative(posix.dirname(cssFileName), fileName)}` : `${base}${fileName}`;
+              },
+            )
           ).toString();
         let finalSource = await renderFonts(file.fileName);
 
