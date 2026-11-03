@@ -123,6 +123,13 @@ export function bundledAssetName(asset: BundledAsset): string {
 /** Where `writeBundledAssets` puts fonts, beside the output stylesheet. */
 export const BUNDLED_ASSET_DIRECTORY = "teacss-fonts";
 
+const BUNDLED_ASSET_FILE_RE = new RegExp(`[/\\\\]${BUNDLED_ASSET_DIRECTORY}[/\\\\]teacss-[a-f0-9]{64}\\.woff2$`);
+
+/** Whether `file` is a font `writeBundledAssets` wrote: a `bundledAssetName` inside `BUNDLED_ASSET_DIRECTORY`. */
+export function isBundledAssetFile(file: string): boolean {
+  return BUNDLED_ASSET_FILE_RE.test(file);
+}
+
 export async function writeBundledAssets(css: string, outputFile: string): Promise<string> {
   const output = await rewriteBundledAssets(css, async (asset) => {
     const name = bundledAssetName(asset);

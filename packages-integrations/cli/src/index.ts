@@ -1,13 +1,13 @@
-import { existsSync, promises as fs, watch as watchFileSystem } from "node:fs";
+import { existsSync, promises as fs, statSync, watch as watchFileSystem } from "node:fs";
 import { posix } from "node:path";
 import process from "node:process";
 import { ROLE_DIRECTIVES, scanTopLevelAtRules } from "@teacss/config";
-import { createSourceDeclarationCheck, planSourceWatches, probeSourceDeclarations, SourceWatchRegistry, scanSourceFiles, sourceDeclarationMemberPaths, sourceDeclarationStateOf, sourceDeclarationWatchTargets } from "@teacss/config/internal/source-scan";
+import { createSourceDeclarationCheck, directorySources, planSourceWatches, probeSourceDeclarations, SourceWatchRegistry, scanSourceFiles, sourceDeclarationMemberPaths, sourceDeclarationStateOf, sourceDeclarationWatchTargets } from "@teacss/config/internal/source-scan";
 import type { ResolvedConfig, UserConfig } from "@teacss/core";
 import { hash, toArray } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
 import { createContext } from "@teacss/runtime";
-import { BUNDLED_ASSET_DIRECTORY, writeBundledAssets } from "@teacss/runtime/internal/bundled-assets";
+import { isBundledAssetFile, writeBundledAssets } from "@teacss/runtime/internal/bundled-assets";
 import { cyan, dim, green } from "colorette";
 import { consola, createConsola } from "consola";
 import { basename, dirname, normalize, relative, resolve } from "pathe";
@@ -22,6 +22,16 @@ export type { CliOptions, CliWatchSession } from "./types";
 
 const FILE_READ_BATCH_SIZE = 32;
 const declarationSnapshots = new WeakMap<object, ReturnType<typeof sourceDeclarationStateOf>>();
+const loadedConfigSourceStates = new WeakMap<object, Map<string, string>>();
+
+function configSourceState(file: string) {
+  try {
+    const stats = statSync(file);
+    return `${stats.mtimeMs}:${stats.ctimeMs}:${stats.size}:${stats.ino}`;
+  } catch (error) {
+    return (error as NodeJS.ErrnoException).code ?? String(error);
+  }
+}
 
 async function readFilesInOrder(files: readonly string[], consume: (file: string, code: string) => void) {
   for (let offset = 0; offset < files.length; offset += FILE_READ_BATCH_SIZE) {
@@ -97,6 +107,7 @@ export async function initializeConfig(options: CliOptions) {
   // defaults (an explicit config-file `unmatched` still wins).
   const ctx = createContext<UserConfig>(configPath, { transformers: [transformerDirectives()], ...(options.unmatched !== undefined ? { unmatched: options.unmatched } : {}) }, (result) => {
     declarationSnapshots.set(ctx, sourceDeclarationStateOf(result));
+    loadedConfigSourceStates.set(ctx, new Map(resolveConfigWatchFiles(cwd, configPath, result.sources).map((file) => [file, configSourceState(file)])));
   });
   await ctx.updateRoot(cwd);
   await applyStandalonePreset(ctx, preset);
@@ -145,8 +156,6 @@ function isMultiOutputPath(cwd: string, file: string): boolean {
   const match = multiOutputRE.exec(file);
   return match !== null && multiOutputSuffix(cwd, `${match[1]}.css`) === match[2];
 }
-
-const bundledFontRE = new RegExp(`/${BUNDLED_ASSET_DIRECTORY}/teacss-[\\da-f]{64}\\.woff2$`);
 
 const OUTPUT_DIRECTIVES = new Set<string>(["teacss", "import", "presets", "source", "shortcut", "safelist", "custom", ...ROLE_DIRECTIVES]);
 
@@ -245,28 +254,106 @@ async function writeOutput(file: string, css: string) {
 
 const CSS_COMMENT = String.raw`/\*[\s\S]*?(?:\*/|$)`;
 const CSS_ESCAPE = String.raw`\\[\s\S]`;
-const CSS_STRING_WITH_URL_LEAD = String.raw`(?<lead>@import\s*|(?<![\w-])url\(\s*)?(?<quote>["'])(?<quoted>(?:\\[\s\S]|(?!\k<quote>)[^\\\n])*)\k<quote>`;
+const CSS_STRING_WITH_URL_LEAD = String.raw`(?<lead>@import(?:\s|/\*[\s\S]*?\*/)*|(?<![\w-])(?<urlOpen>url\()\s*)?(?<quote>["'])(?<quoted>(?:\\[\s\S]|(?!\k<quote>)[^\\\n])*)\k<quote>`;
 const CSS_UNQUOTED_URL = String.raw`(?<![\w-])(?<urlLead>url\(\s*)(?<unquoted>(?:\\[\s\S]|[^\s"'()\\])+)(?=\s*\))`;
-const CSS_URL_RE = new RegExp([CSS_COMMENT, CSS_ESCAPE, CSS_STRING_WITH_URL_LEAD, CSS_UNQUOTED_URL].join("|"), "gi");
+const CSS_FUNCTION_OPEN = String.raw`(?<open>(?<name>(?<![\w-])[\w-]+)?\()`;
+const CSS_FUNCTION_CLOSE = String.raw`(?<close>\))`;
+const CSS_URL_RE = new RegExp([CSS_COMMENT, CSS_ESCAPE, CSS_STRING_WITH_URL_LEAD, CSS_UNQUOTED_URL, CSS_FUNCTION_OPEN, CSS_FUNCTION_CLOSE].join("|"), "gi");
 
-const ANCHORED_URL_RE = /^(?:[a-z][\w+.-]*:|[#/?\\])/i;
+const ANCHORED_URL_RE = /^(?:[a-z][\w+.-]*:|[#/\\])/i;
+const IMAGE_SET_FUNCTIONS = new Set(["image-set", "-webkit-image-set"]);
 
 const encodeUrlPath = (path: string) => path.replace(/[\t\n\f\r "#%'()?\\]/g, (char) => `%${char.charCodeAt(0).toString(16).padStart(2, "0").toUpperCase()}`);
+const dotRelative = (path: string) => (path.startsWith(".") ? path : `./${path}`);
 
-function rebaseCssUrls(css: string, fromDir: string, toDir: string) {
-  if (fromDir === toDir) return css;
-  const prefix = encodeUrlPath(relative(toDir, fromDir));
+function rebaseCssUrls(css: string, file: string, toDir: string) {
+  const prefix = encodeUrlPath(relative(toDir, dirname(file)));
+  const source = encodeUrlPath(relative(toDir, file));
   const rebase = (url: string) => {
-    if (!url || ANCHORED_URL_RE.test(url)) return url;
+    // A query-only URL resolves to the stylesheet itself.
+    if (url.startsWith("?")) return `${dotRelative(source)}${url}`;
+    if (!url || !prefix || ANCHORED_URL_RE.test(url)) return url;
     const pathEnd = url.search(/[#?]|$/);
-    const path = posix.join(prefix, url.slice(0, pathEnd));
-    return `${path.startsWith(".") ? "" : "./"}${path}${url.slice(pathEnd)}`;
+    return `${dotRelative(posix.join(prefix, url.slice(0, pathEnd)))}${url.slice(pathEnd)}`;
   };
+  const functions: (string | undefined)[] = [];
   return css.replace(CSS_URL_RE, (...match) => {
-    const { lead, quote, quoted, urlLead, unquoted }: Partial<Record<string, string>> = match.at(-1);
-    if (unquoted !== undefined) return `${urlLead}${rebase(unquoted)}`;
-    return lead === undefined || quoted === undefined ? match[0] : `${lead}${quote}${rebase(quoted)}${quote}`;
+    const { lead, urlOpen, quote, quoted, urlLead, unquoted, open, name, close }: Partial<Record<string, string>> = match.at(-1);
+    if (unquoted !== undefined) {
+      functions.push("url");
+      return `${urlLead}${rebase(unquoted)}`;
+    }
+    if (quoted !== undefined) {
+      if (urlOpen !== undefined) functions.push("url");
+      // A bare string directly inside `image-set()` is a URL.
+      if (lead === undefined && !IMAGE_SET_FUNCTIONS.has(functions.at(-1) ?? "")) return match[0];
+      return `${lead ?? ""}${quote}${rebase(quoted)}${quote}`;
+    }
+    if (open !== undefined) functions.push(name?.toLowerCase());
+    else if (close !== undefined) functions.pop();
+    return match[0];
   });
+}
+
+const CSS_COMMENT_RE = new RegExp(CSS_COMMENT, "g");
+const LINE_END_RE = /[ \t]*\r?\n/y;
+
+interface LeadingRule {
+  start: number;
+  end: number;
+  text: string;
+  kind: "charset" | "layer" | "import";
+}
+
+/** The rules of one merged CSS source that must lead a stylesheet, found as `spliceEntry` finds them in an entry. */
+function leadingRules(css: string) {
+  const rules: LeadingRule[] = [];
+  let leading = true;
+  let cursor = 0;
+  for (const rule of scanTopLevelAtRules(css)) {
+    leading &&= !css.slice(cursor, rule.start).replace(CSS_COMMENT_RE, "").trim();
+    cursor = rule.end;
+    const name = rule.name.toLowerCase();
+    const text = css.slice(rule.start, rule.end);
+    const ended = `${text.trimEnd()};`;
+    if (name === "charset" && rule.terminator === ";") rules.push({ start: rule.start, end: rule.end, text, kind: "charset" });
+    else if (name === "import" && rule.terminator === ";") rules.push({ start: rule.start, end: rule.end, text, kind: "import" });
+    else if (name === "import" && rule.terminator === "eof" && scanTopLevelAtRules(ended)[0]?.terminator === ";") rules.push({ start: rule.start, end: rule.end, text: ended, kind: "import" });
+    else if (name === "layer" && leading && rule.terminator === ";") rules.push({ start: rule.start, end: rule.end, text, kind: "layer" });
+    else leading = false;
+  }
+  return rules;
+}
+
+/**
+ * A browser ignores an `@import` after any other rule, so merged sources lead the output with their `@import`
+ * rules in source order, after the first `@charset`. The `@layer` statements leading each source up to the last
+ * one with an import go with them, so the layers they declare keep their order.
+ */
+function hoistLeadingRules(sources: readonly string[]) {
+  const scanned = sources.map((css) => ({ css, rules: leadingRules(css) }));
+  const lastImport = scanned.map(({ rules }) => rules.some((rule) => rule.kind === "import")).lastIndexOf(true);
+  const charset = scanned.flatMap(({ rules }) => rules).find((rule) => rule.kind === "charset");
+  const prelude = charset ? [charset.text] : [];
+  const bodies: string[] = [];
+  scanned.forEach(({ css, rules }, index) => {
+    let body = "";
+    let cursor = 0;
+    for (const rule of rules) {
+      if (rule.kind === "layer" && index > lastImport) continue;
+      if (rule.kind !== "charset") prelude.push(rule.text);
+      body += css.slice(cursor, rule.start);
+      LINE_END_RE.lastIndex = rule.end;
+      cursor = LINE_END_RE.test(css) ? LINE_END_RE.lastIndex : rule.end;
+    }
+    bodies.push(body + css.slice(cursor));
+  });
+  return { prelude, bodies };
+}
+
+function expandDirectoryPatterns(patterns: readonly string[], cwd: string) {
+  const directories = new Set(directorySources(patterns, cwd).map(({ pattern }) => pattern));
+  return patterns.map((pattern) => (directories.has(pattern) ? `${pattern.replace(/\/+$/, "")}/**` : pattern));
 }
 
 async function parseEntries(options: ResolvedCliOptions, cache: Map<string, FileEntryItem[]>) {
@@ -288,7 +375,7 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
   for (const entry of options.entries) {
     const { outFile, rewrite } = entry;
     const unreadable = new Set<string>();
-    const files = await scanSourceFiles(entry.patterns, { cwd: options.cwd, expandDirectories: false, onUnreadableDirectory: (directory) => unreadable.add(directory) });
+    const files = await scanSourceFiles(expandDirectoryPatterns(entry.patterns, options.cwd), { cwd: options.cwd, expandDirectories: false, onUnreadableDirectory: (directory) => unreadable.add(directory) });
     for (const directory of [...unreadable].sort()) consola.warn(`Could not list ${directory}; its files were not scanned.`);
     const singleKey = outFile.replace(/(\.css)?$/, "-merged.css");
     const realFiles = new Map(await Promise.all(files.map(async (file) => [file, await realPath(file)] as const)));
@@ -299,7 +386,7 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
     const realOutFile = await realPath(resolve(options.cwd, outFile));
     const realSingleFile = await realPath(resolve(options.cwd, singleKey));
     const isMultiOutput = (file: string) => entry.splitCss === "multi" && isMultiOutputPath(options.cwd, file);
-    const sourceFiles = files.filter((file) => realFiles.get(file) !== realOutFile && realFiles.get(file) !== realSingleFile && !isMultiOutput(file) && !bundledFontRE.test(file));
+    const sourceFiles = files.filter((file) => realFiles.get(file) !== realOutFile && realFiles.get(file) !== realSingleFile && !isMultiOutput(file) && !isBundledAssetFile(file));
     const cssFiles = sourceFiles.filter((file) => file.endsWith(".css"));
     const otherFiles = sourceFiles.filter((file) => !file.endsWith(".css"));
 
@@ -501,9 +588,11 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
     const latestEvents = new Map<string, string>();
     let needsRescan = false;
     let configEvent: [string, string] | undefined;
+    const loaded = loadedConfigSourceStates.get(ctx);
     for (const [type, file] of startupEvents) {
       const absolutePath = resolve(options.cwd, file);
-      if (configSources.has(absolutePath)) {
+      // The first scan reports every existing config source; only one that changed since loading reloads.
+      if (configSources.has(absolutePath) && configSourceState(absolutePath) !== loaded?.get(absolutePath)) {
         configEvent = [type, file];
       } else if (type === "add" || type === "addDir" || type === "unlinkDir") {
         needsRescan = true;
@@ -520,6 +609,7 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
     }
     queuedEvents.length = 0;
     void scheduleWatchEvent("declarations", options.cwd);
+    reportWatchedPaths();
 
     const integrity = createSourceDeclarationCheck(
       () => declarationSnapshots.get(ctx),
@@ -580,10 +670,13 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       }
       if (operationError) throw operationError.cause;
       if (disposed) return;
-      const currentConfigSources = ctx.getConfigFileList().map(normalize);
 
       if (type === "change") logger.info(`${cyan(basename(file))} changed, setting new config`);
-      logger.info(`Watching for changes in ${[...options.entries.flatMap((i) => i.patterns), ...currentConfigSources].map(cyan).join(", ")}`);
+      reportWatchedPaths();
+    }
+
+    function reportWatchedPaths() {
+      logger.info(`Watching for changes in ${[...options.entries.flatMap((i) => i.patterns), ...ctx.getConfigFileList().map(normalize)].map(cyan).join(", ")}`);
     }
 
     async function handleSourceEvent(type: string, file: string, absolutePath: string) {
@@ -676,7 +769,7 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
   const { ctx } = options;
   const tokens = new Set<string>();
   const rewriter = [];
-  const css = [];
+  const cssSources: { id: string; css: string }[] = [];
   const annotateCssSources = !process.env.CI && process.env.NODE_ENV !== "test" && !options.minify;
   const outFileResolved = resolve(options.cwd, outFile);
 
@@ -684,8 +777,7 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
     const prepared = preparedFiles.get(file)!;
     const { input } = prepared;
     if (input && file.id.endsWith(".css")) {
-      const sourceCss = options.stdout ? input : rebaseCssUrls(input, dirname(file.id), dirname(outFileResolved));
-      css.push(annotateCssSources ? `/* Source: ${relative(options.cwd, file.id)} */\n${sourceCss}`.trim() : sourceCss);
+      cssSources.push({ id: file.id, css: options.stdout ? input : rebaseCssUrls(input, file.id, dirname(outFileResolved)) });
     } else {
       prepared.tokens.forEach((token) => tokens.add(token));
     }
@@ -725,10 +817,14 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
     minify: options.minify,
   });
 
+  const { prelude, bodies } = hoistLeadingRules(cssSources.map(({ css }) => css));
+  const css = bodies.map((body, index) => (annotateCssSources ? `/* Source: ${relative(options.cwd, cssSources[index]!.id)} */\n${body}`.trim() : body));
   if (result.css) css.push(result.css);
   const matchedLen = result.matched.size;
 
-  const finalCss = css.join("\n");
+  const merged = css.join("\n");
+  const bom = merged.startsWith("\uFEFF") ? "\uFEFF" : "";
+  const finalCss = bom + [...prelude, merged.slice(bom.length)].join("\n");
 
   if (options.stdout) {
     process.stdout.write(finalCss);

@@ -302,6 +302,38 @@ it("leaves the fonts a build wrote out of the next build's sources", async () =>
   }
 });
 
+it("scans a pattern that names a directory as the files below it and leaves generated files out", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-directory-pattern-"));
+  mkdirSync(join(root, "styles/deep"), { recursive: true });
+  writeFileSync(join(root, "styles/a.html"), '<div class="p:4"></div>\n');
+  writeFileSync(join(root, "styles/deep/b.html"), '<div class="m:2"></div>\n');
+  writeFileSync(join(root, "app.html"), '<div class="font-family:sans"></div>\n');
+  const options = { cwd: root, patterns: ["styles", "app.html", "missing"], outFile: "styles/tea.css", preset: "standard" as const };
+  const readFile = fs.readFile.bind(fs);
+  const reads: string[] = [];
+  const readSource = spyOn(fs, "readFile").mockImplementation((async (...arguments_: Parameters<typeof fs.readFile>) => {
+    reads.push(String(arguments_[0]));
+    return readFile(...arguments_);
+  }) as typeof fs.readFile);
+  const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
+  const reportWarning = spyOn(consola, "warn").mockImplementation(ignoreLog);
+  try {
+    await build(options);
+    const first = readFileSync(join(root, "styles/tea.css"), "utf8");
+    expect(first).toContain(".p\\:4{padding:");
+    expect(first).toContain(".m\\:2{margin:");
+    await build(options);
+    expect(readFileSync(join(root, "styles/tea.css"), "utf8")).toEqual(first);
+    expect(readdirSync(join(root, "styles")).sort()).toEqual(["a.html", "deep", "tea.css", "teacss-fonts"]);
+    expect(reads.filter((file) => file.includes("teacss-fonts"))).toEqual([]);
+    expect(reportWarning.mock.calls).toEqual([]);
+  } finally {
+    readSource.mockRestore();
+    reportWarning.mockRestore();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("refuses an output carrying a directive once it is edited by hand", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-edited-"));
   const output = join(root, "src/tea.css");
@@ -342,12 +374,37 @@ it("rebases the relative URLs of a merged CSS source onto the output's directory
   try {
     await build({ ...options, outFile: "out/tea.css" });
     expect(readFileSync(join(root, "out/tea.css"), "utf8")).toStartWith(`${rebased}\n`);
+    await build({ ...options, stdout: true });
+    expect(write.mock.calls.map(([chunk]) => String(chunk)).join("")).toEqual(source);
     await build({ ...options, outFile: "src/sub/tea.css" });
     expect(readFileSync(join(root, "src/sub/tea.css"), "utf8")).toStartWith(`${source}\n`);
-    await build({ ...options, stdout: true });
-    expect(write.mock.calls.map(([chunk]) => String(chunk)).join("")).toStartWith(`${source}\n`);
   } finally {
     write.mockRestore();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("rebases bare image-set() URLs, an @import URL after a comment, and a query-only URL onto its source file", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-rebase-sets-"));
+  mkdirSync(join(root, "src/sub"), { recursive: true });
+  const css = (rebased: (url: string) => string, self: string) =>
+    [
+      `@import /* theme */ "${rebased("x.css")}";`,
+      `.a { background-image: image-set("${rebased("a.png")}" 1x, url(${rebased("b.png")}) 2x, '${rebased("c.avif")}' type("image/avif")); }`,
+      `.b { background-image: -webkit-image-set("${rebased("d.png")}" 1x); mask: url(#m); content: "e.png"; }`,
+      `.c { background: url(${self}?v=1), url('${self}?v=2#top'); }`,
+    ].join("\n");
+  writeFileSync(
+    join(root, "src/sub/z.css"),
+    css((url) => url, ""),
+  );
+  const options = { cwd: root, patterns: ["src/**/*.css"], preset: "standard" as const, preflights: false };
+  try {
+    await build({ ...options, outFile: "out/tea.css" });
+    expect(readFileSync(join(root, "out/tea.css"), "utf8")).toStartWith(`${css((url) => `../src/sub/${url}`, "../src/sub/z.css")}\n`);
+    await build({ ...options, outFile: "src/sub/tea.css" });
+    expect(readFileSync(join(root, "src/sub/tea.css"), "utf8")).toStartWith(`${css((url) => url, "./z.css")}\n`);
+  } finally {
     rmSync(root, { recursive: true, force: true });
   }
 });
@@ -359,6 +416,33 @@ it("escapes the directory names a rebased URL gains", async () => {
   try {
     await build({ cwd: root, patterns: ["src/**/*.css"], outFile: "tea.css", preset: "standard", preflights: false });
     expect(readFileSync(join(root, "tea.css"), "utf8")).toEqual(".a { background: url(./src/my%20dir%231%20%28old%29/i.png), url('./src/j.png'); }");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("leads a merged output with its sources' @import rules, after one @charset and the @layer statements ordering them", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-hoist-"));
+  mkdirSync(join(root, "sub/deeper"), { recursive: true });
+  writeFileSync(join(root, "a.css"), '@charset "UTF-8";\n@layer reset, base;\n.a{color:red}\n');
+  writeFileSync(join(root, "sub/b.css"), '.b{color:blue}\n@import "./x.css" layer(base);\n@IMPORT url(y.css) print');
+  writeFileSync(join(root, "sub/deeper/c.css"), '@layer late;\n@charset "ascii";\n.c{color:green}\n');
+  try {
+    await build({ cwd: root, patterns: ["**/*.css"], outFile: "out/tea.css", preset: "standard", preflights: false });
+    expect(readFileSync(join(root, "out/tea.css"), "utf8")).toStartWith(['@charset "UTF-8";', "@layer reset, base;", '@import "../sub/x.css" layer(base);', "@IMPORT url(../sub/y.css) print;", ".a{color:red}\n", ".b{color:blue}\n", "@layer late;\n.c{color:green}\n"].join("\n"));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("keeps a byte order mark leading a merged output and an unfinished final @import where it stands", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-hoist-bom-"));
+  mkdirSync(join(root, "sub"));
+  writeFileSync(join(root, "a.css"), '\uFEFF.a{color:red}\n@import "x.css";\n');
+  writeFileSync(join(root, "sub/b.css"), '.b{color:blue}\n@import "y.css');
+  try {
+    await build({ cwd: root, patterns: ["**/*.css"], outFile: "tea.css", preset: "standard", preflights: false });
+    expect(readFileSync(join(root, "tea.css"), "utf8")).toStartWith('\uFEFF@import "x.css";\n.a{color:red}\n\n.b{color:blue}\n@import "y.css');
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
