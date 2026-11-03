@@ -1,10 +1,12 @@
-import { describe, expect, test } from "bun:test";
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { describe, expect, spyOn, test } from "bun:test";
+import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
+import { consola } from "consola";
 import { resolveEntryConfig } from "./resolveEntryConfig";
 
 const here = import.meta.dir;
+const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
 
 const ENTRY = `
 @presets "@teacss/preset-standard";
@@ -193,6 +195,48 @@ describe("resolveEntryConfig", () => {
       await expect(resolveEntryConfig(`@source "./blocked.css";\n@teacss;`, directory)).rejects.toThrow();
     } finally {
       chmodSync(source, 0o600);
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("an @source naming a directory scans nothing and warns with the glob that scans it", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-source-directory-"));
+    const warn = spyOn(consola, "warn").mockImplementation(ignoreLog);
+    try {
+      mkdirSync(join(directory, "styles"));
+      writeFileSync(join(directory, "styles", "card.css"), `@shortcut card "p:4";\n`);
+      for (const pattern of ["./styles", "./styles/"]) {
+        warn.mockClear();
+        const { config, sources } = await resolveEntryConfig(`@source "${pattern}";\n@teacss;`, directory);
+
+        expect(config.shortcuts).toBeUndefined();
+        expect(sources).toEqual([]);
+        expect(warn.mock.calls.length).toBe(1);
+        const message = String(warn.mock.calls[0]?.[0]);
+        expect(message).toContain(`@source "${pattern}"`);
+        expect(message).toContain(join(directory, "styles"));
+        expect(message).toContain(`"./styles/**"`);
+      }
+    } finally {
+      warn.mockRestore();
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("file, glob, missing and looping @source paths neither warn nor throw", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-source-directory-"));
+    const warn = spyOn(consola, "warn").mockImplementation(ignoreLog);
+    try {
+      mkdirSync(join(directory, "styles"));
+      writeFileSync(join(directory, "styles", "card.css"), `@shortcut card "p:4";\n`);
+      writeFileSync(join(directory, "chip.css"), `@shortcut chip "m:2";\n`);
+      symlinkSync("loop", join(directory, "loop"));
+      const { config } = await resolveEntryConfig(`@source "./styles/**";\n@source "./chip.css";\n@source "./missing";\n@source "./loop";\n@teacss;`, directory);
+
+      expect(config.shortcuts).toEqual({ card: "p:4", chip: "m:2" });
+      expect(warn.mock.calls).toEqual([]);
+    } finally {
+      warn.mockRestore();
       rmSync(directory, { recursive: true, force: true });
     }
   });
