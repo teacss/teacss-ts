@@ -88,6 +88,26 @@ function htmlAssetUrl(config: ResolvedConfig, htmlFileName: string, fileName: st
   return `${decodeURI(base)}${fileName}`;
 }
 
+function encodeURIPath(url: string): string {
+  if (url.startsWith("data:")) return url;
+  const path = url.replace(/[?#].*$/, "");
+  return `${encodeURI(path)}${url.slice(path.length)}`;
+}
+
+/** The URL Vite's CSS plugin writes for an emitted asset, built the way its unexported `toOutputFilePathInCss` builds it. */
+function cssAssetUrl(config: ResolvedConfig, cssAssetName: string, cssFileName: string, fileName: string): string {
+  const { base, build, experimental } = config;
+  const rendered = experimental.renderBuiltUrl?.(fileName, { hostId: cssAssetName, hostType: "css", ssr: !!build.ssr, type: "asset" });
+  if (typeof rendered === "object" && rendered.runtime) throw new Error(`{ runtime: "${rendered.runtime}" } is not supported for assets in css files: ${fileName}`);
+  if (typeof rendered === "string" && rendered) return encodeURIPath(rendered);
+  const relativeBase = base === "./" || base === "";
+  if (((typeof rendered === "object" ? rendered.relative : undefined) ?? relativeBase) && !build.ssr) {
+    const relativePath = posix.relative(posix.dirname(cssFileName), fileName);
+    return encodeURIPath(relativePath[0] === "." ? relativePath : `./${relativePath}`);
+  }
+  return encodeURIPath(`${decodeURI(base)}${fileName}`);
+}
+
 function replaceHtmlReference(source: string, previousUrl: string, nextUrl: string): string {
   return source.replace(/(<link\b[^>]*?\shref=)(["'])(.*?)\2/gi, (link, prefix: string, quote: string, href: string) => (href === previousUrl ? `${prefix}${quote}${nextUrl}${quote}` : link));
 }
@@ -892,6 +912,7 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
         if (!hasPlaceholder && !source.includes(";teacss=v1-")) continue;
         if (hasPlaceholder) css ??= finalizedBuildCss ?? (await finalizeBuildCss(this.environment?.config?.build?.cssMinify));
         const fontFiles = new Set<string>();
+        const cssAssetName = file.name || basename(file.fileName);
         const renderFonts = async (cssFileName: string) =>
           (
             await rewriteBundledAssets(
@@ -904,8 +925,7 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
                 }
                 const fileName = this.getFileName(reference);
                 fontFiles.add(fileName);
-                const base = resolvedViteConfig?.base ?? "/";
-                return base === "./" || base === "" ? `./${posix.relative(posix.dirname(cssFileName), fileName)}` : `${base}${fileName}`;
+                return this.environment ? cssAssetUrl(this.environment.config, cssAssetName, cssFileName, fileName) : `/${fileName}`;
               },
             )
           ).toString();
@@ -942,7 +962,7 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
           this.getFileName(
             this.emitFile({
               type: "asset",
-              name: file.name || basename(file.fileName),
+              name: cssAssetName,
               ...(file.originalFileName ? { originalFileName: file.originalFileName } : {}),
               source,
             }),

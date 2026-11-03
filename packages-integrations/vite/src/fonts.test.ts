@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
-import { build, createServer } from "vite";
+import { build, createServer, type InlineConfig } from "vite";
 import { getResetCSS } from "../../../packages-presets/preset-standard/src/preflights/reset";
 import { pluginTeacss } from "./index";
 
@@ -37,6 +37,47 @@ for (const base of ["/product/", "./"])
       await rm(root, { recursive: true, force: true });
     }
   });
+
+async function buildWithImage(config: InlineConfig) {
+  await mkdir(join(import.meta.dir, ".tmp"), { recursive: true });
+  const root = await mkdtemp(join(import.meta.dir, ".tmp/image-fonts-"));
+  try {
+    await writeFile(join(root, "index.html"), '<script type="module" src="/main.js"></script>');
+    await writeFile(join(root, "main.js"), 'import "virtual:teacss.css";\nimport "./style.css";');
+    await writeFile(join(root, "style.css"), ".hero { background: url(./image.png); }");
+    await writeFile(join(root, "image.png"), "image");
+    const result = await build({ ...config, root, configFile: false, logLevel: "silent", plugins: pluginTeacss({ presets: [presetStandard()], content: { filesystem: [] } }), build: { ...config.build, write: false, assetsInlineLimit: 0 } });
+    if (Array.isArray(result) || !("output" in result)) throw new Error("Expected a single Vite output");
+    const css = result.output.find((item) => item.type === "asset" && item.fileName.endsWith(".css"));
+    const fileNames = result.output.map((item) => item.fileName);
+    return { css: css && "source" in css ? String(css.source) : "", image: fileNames.find((file) => file.endsWith(".png")) ?? "", fonts: fileNames.filter((file) => file.endsWith(".woff2")) };
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}
+
+const cdn = (file: string, host: { hostId: string; hostType: string; ssr: boolean; type: string }) => `https://cdn.example/${host.hostType}/${host.hostId}/${host.type}/${host.ssr}/${file}`;
+
+test.each([
+  ["a URL", { base: "/" }, cdn],
+  ["a URL in an SSR build", { base: "/", build: { ssr: "main.js", ssrEmitAssets: true } }, cdn],
+  ["a URL that needs encoding", { base: "/" }, (file: string) => `https://cdn.example/my assets/${file}`],
+  ["{ relative: true }", { base: "/" }, () => ({ relative: true })],
+  ["{ relative: true } in an SSR build", { base: "/", build: { ssr: "main.js", ssrEmitAssets: true } }, () => ({ relative: true })],
+  ["{ relative: false }", { base: "./" }, () => ({ relative: false })],
+  ["undefined", { base: "/sub/" }, () => undefined],
+] as const)("Vite links fonts in built CSS as it links the stylesheet's image when renderBuiltUrl returns %s", async (_, config, renderBuiltUrl) => {
+  const { css, image, fonts } = await buildWithImage({ ...config, experimental: { renderBuiltUrl } });
+  const imageUrl = css.match(/url\(\s*["']?([^"')\s]*image-[^"')\s]*)/)?.[1] ?? "";
+  const fontUrls = new Set(Array.from(css.matchAll(/url\("([^"]+\.woff2)"\)/g), (match) => match[1]));
+  expect(fonts).toHaveLength(4);
+  expect([...fontUrls].sort()).toEqual(fonts.map((font) => imageUrl.replace(basename(image), basename(font))).sort());
+});
+
+test("Vite rejects a renderBuiltUrl runtime for a font in built CSS, as it does for any asset CSS references", async () => {
+  const renderBuiltUrl = (file: string) => (file.endsWith(".woff2") ? { runtime: "fontUrl()" } : undefined);
+  await expect(buildWithImage({ experimental: { renderBuiltUrl } })).rejects.toThrow(/\{ runtime: "fontUrl\(\)" \} is not supported for assets in css files: assets\/teacss-[a-f0-9]{64}-/);
+});
 
 test("Vite dev serves digest-addressed font URLs under the configured base", async () => {
   const server = await createServer({ configFile: false, base: "/product/", logLevel: "silent", plugins: pluginTeacss({ presets: [presetStandard()], content: { filesystem: [] } }), server: { port: 0 } });
