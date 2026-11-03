@@ -38,6 +38,21 @@ test("offers nothing when a variant consumed the whole token", async () => {
   expect(await autocomplete.suggest("p:")).toEqual(["p:4", "p:8"]);
 });
 
+test("completes a condition no variant resolves from the @ templates", async () => {
+  const generator = await createGenerator({
+    rules: [["p:4", { padding: "1rem" }]],
+    variants: [(matcher) => (matcher.endsWith("@hover") ? { matcher: matcher.slice(0, -"@hover".length) } : undefined)],
+    autocomplete: { templates: ["@hover", "@hover-hover", "@group-"] },
+  });
+  const autocomplete = createAutocomplete(generator);
+
+  expect(await autocomplete.suggest("p:4@ho")).toEqual(["p:4@hover", "p:4@hover-hover"]);
+  expect(await autocomplete.suggest("p:4@")).toEqual(["p:4@group-", "p:4@hover", "p:4@hover-hover"]);
+  expect(await autocomplete.suggest("p:4@hover")).toEqual(["p:4@hover"]);
+  expect(await autocomplete.suggest("@ho")).toEqual([]);
+  expect(await autocomplete.suggest("ho")).toEqual([]);
+});
+
 test("preserves complete language suffixes while completing declarations and file replacements", async () => {
   const generator = await createGenerator({
     rules: [

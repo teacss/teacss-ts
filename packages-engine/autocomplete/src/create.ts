@@ -331,6 +331,7 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
   let resetEpoch = 0;
   let staticUtils: string[] = [];
   let sortedStaticUtils: string[] | undefined;
+  let conditionNames: string[] = [];
   let stableFuzzyIndex: { find: (input: string) => Array<{ item: string }> } | undefined;
   let stableFuzzyCandidates: string[] = [];
   let stableFuzzyCharacters = 0;
@@ -453,6 +454,8 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
       );
       if (suggested.stale) continue;
       let result = suggested.value.flat();
+      const variantStripped = matchedResult.value.some(([, processed]) => processed !== _input && _input.includes(processed));
+      if (!variantStripped) result.push(...suggestConditions(input));
 
       if (matchType === "fuzzy") {
         const globalCandidates = selectBoundedFuzzyCandidates(result, input, {
@@ -542,6 +545,17 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
     }
     sortedStaticUtils ??= [...staticUtils].sort(comparePrefixSuggestions);
     return selectSortedPrefixCandidates(sortedStaticUtils, input);
+  }
+
+  function suggestConditions(input: string) {
+    const { body, conditions } = parseClassToken(input);
+    const partial = input.endsWith("@") ? "" : conditions.at(-1);
+    if (!body || partial === undefined) return [];
+    const head = input.slice(0, input.length - partial.length);
+    return conditionNames
+      .filter((name) => matchType === "fuzzy" || name.startsWith(partial))
+      .map((name) => head + name)
+      .filter((suggestion) => !generator.isBlocked(suggestion));
   }
 
   async function suggestInstanceCache(input: string) {
@@ -868,9 +882,14 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
     const nextTemplates = [...(nextConfig.autocomplete.templates || []), ...nextConfig.rulesDynamic.flatMap((i) => toArray(i?.[2]?.autocomplete || [])), ...nextConfig.shortcuts.flatMap((i) => toArray(i?.[2]?.autocomplete || [])), ...nextConfig.variants.flatMap((v) => toArray(v.autocomplete || []))];
     const nextTemplateCache = new Map<string, ParsedAutocompleteTemplate>();
     const nextErrorCache = new Map<string, AutocompleteParseError[]>();
+    const nextConditionNames = new Set<string>();
 
     for (const template of nextTemplates) {
       if (typeof template !== "function") {
+        if (template.startsWith("@")) {
+          nextConditionNames.add(template.slice(1));
+          continue;
+        }
         if (nextTemplateCache.has(template) || nextErrorCache.has(template)) {
           continue;
         }
@@ -897,6 +916,7 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
     currentConfig = nextConfig;
     staticUtils = nextStaticUtils;
     sortedStaticUtils = undefined;
+    conditionNames = [...nextConditionNames];
     templates.length = 0;
     templates.push(...nextTemplates);
     templateCache.clear();
