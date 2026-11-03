@@ -298,6 +298,12 @@ expectOutputs("a directive consumes the space before its semicolon", [
   ["a.css", ".a { @apply m:2 ; color: red; }", `.a { ${M} color: red; }`],
 ]);
 
+it("a !important on --at-apply fails as it does on @apply", async () => {
+  await expect(transform("a.css", ".a { @apply p:4 !important; }")).rejects.toThrow("!important");
+  await expect(transform("a.css", ".a { --at-apply: p:4 !important; }")).rejects.toThrow("!important");
+  expect(await transform("a.css", ".a { --at-apply: p:4!@hover; }")).toBe(`.a:hover{${P.replace(";", " !important;")}}`);
+});
+
 it("keeps a Less variable named like an entry directive", async () => {
   const css = '@primary: #00f;\n@warning : #f00;\n@success: #0f0;\n@neutral: #111;\n@source: 1px;\n@custom: 2px;\n@safelist: 3px;\n.a { color: @primary; border-color: @warning; background: @success; outline-color: @neutral; margin: @source; padding: @custom; top: @safelist; }\n@shortcut x "p:4";\n';
   for (const id of ["a.less", "App.vue?vue&type=style&index=0&lang.less"]) {
