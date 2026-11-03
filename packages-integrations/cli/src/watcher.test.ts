@@ -672,6 +672,30 @@ export default { name: "fixture", rules: [[/^w:(\\d+)$/, ([, width]) => ({ width
   }
 });
 
+it("rebuilds from a named source deleted and created again beside other named directories", async () => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-recreated-")));
+  const output = join(root, "tea.css");
+  const entry = join(root, "index.css");
+  const page = join(root, "src", "index.html");
+  mkdirSync(dirname(page));
+  writeFileSync(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [[/^w:(\\d+)$/, ([, width]) => ({ width: width + "px" })]] };');
+  writeFileSync(entry, '@presets "./preset.mjs"; @teacss;');
+  writeFileSync(page, '<div class="w:4"></div>\n');
+
+  try {
+    const session = await build({ cwd: root, config: entry, patterns: ["src/index.html"], outFile: output, watch: true, preflights: false });
+    try {
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("4px"), "the first write");
+      await removeUntilObserved(page, '<div class="w:4"></div>\n', () => !readFileSync(output, "utf8").includes("4px"), "the deleted source to leave the output");
+      await writeUntilObserved(page, '<div class="w:19"></div>\n', () => readFileSync(output, "utf8").includes("19px"), "the created source to rebuild the output");
+    } finally {
+      await session.dispose();
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("reconciles a source change while watch mode starts", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-startup-"));
   const source = join(root, "index.html");
