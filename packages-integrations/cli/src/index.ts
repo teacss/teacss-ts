@@ -401,7 +401,9 @@ function compareSourcePaths(a: string, b: string) {
   return left.length - right.length;
 }
 
-async function parseEntries(options: ResolvedCliOptions, cache: Map<string, FileEntryItem[]>) {
+/** Fill `cache` with each output's sources, and `sealed` with the sealed outputs the scan left out. */
+async function parseEntries(options: ResolvedCliOptions, cache: Map<string, FileEntryItem[]>, sealed: Set<string>) {
+  sealed.clear();
   const newCache = new Map<string, FileEntryItem[]>();
   const reusableEntries = new Map<string, FileEntryItem[]>();
   const previousIds = new Set<string>();
@@ -451,7 +453,8 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
     await readFilesInOrder(otherFiles, (file, code) => addToCache(file, code, outFile));
     const authoredCss: [file: string, code: string][] = [];
     await readFilesInOrder(cssFiles, (file, code) => {
-      if (!isSealedOutput(code)) authoredCss.push([file, code]);
+      if (isSealedOutput(code)) sealed.add(file);
+      else authoredCss.push([file, code]);
     });
     const authoredCount = otherFiles.length + authoredCss.length;
     for (const [file, code] of authoredCss) {
@@ -500,6 +503,7 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
    * value: array of source files with their code
    */
   const fileCache = new Map<string, FileEntryItem[]>();
+  const sealedOutputs = new Set<string>();
   const fileEntryCacheState = createFileEntryCacheState();
   /** Multi-mode outputs this watch run wrote; a run never removes a file it did not write. */
   const writtenMultiOutputs = new Set<string>();
@@ -516,7 +520,7 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
   if (options.watch) logger.start(`TeaCSS in watch mode...`);
   else logger.start(`TeaCSS for production...`);
 
-  await parseEntries(options, fileCache);
+  await parseEntries(options, fileCache, sealedOutputs);
 
   if (fileCache.size === 0) {
     logger.warn("No files matched the provided patterns.");
@@ -537,7 +541,7 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       if (rescanBeforeBuild) {
         // Clear the flag only after the rescan succeeds — a throw here is only
         // logged, and nothing else re-arms the flag for the next build.
-        await parseEntries(options, fileCache);
+        await parseEntries(options, fileCache, sealedOutputs);
         rescanBeforeBuild = false;
       }
       if (disposed) return;
@@ -706,7 +710,7 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
         if (_options.preset) await applyStandalonePreset(ctx, _options.preset);
         const newOptions = await resolveOptions(_options, ctx.generator.config, ctx);
         Object.assign(options, newOptions);
-        await parseEntries(options, fileCache);
+        await parseEntries(options, fileCache, sealedOutputs);
       } catch (error) {
         operationError = { cause: error };
       }
@@ -739,6 +743,9 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
         const content = await fs.readFile(absolutePath, "utf8");
 
         const changedEntries = Array.from(fileCache.values()).flatMap((files) => files.filter((fileEntry) => fileEntry.id === absolutePath));
+        // A scan leaves a sealed output out, so a CSS source an edit seals or unseals changes the source set.
+        const wasSealed = sealedOutputs.has(absolutePath);
+        if ((wasSealed || changedEntries.length) && absolutePath.endsWith(".css") && isSealedOutput(content) !== wasSealed) rescanBeforeBuild = true;
         const isSelfWrite = changedEntries.some((fileEntry) => fileEntry.rewrittenCode === content || fileEntry.pendingRewrittenCode === content);
         if (!isSelfWrite) {
           for (const fileEntry of changedEntries) {
@@ -765,7 +772,7 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
         if (options.entries.some((entry) => entry.splitCss === "multi")) rescanBeforeBuild = true;
       } else if (type === "add") {
         logger.log(`${green(type)} ${dim(file)}`);
-        await parseEntries(options, fileCache);
+        await parseEntries(options, fileCache, sealedOutputs);
       }
     }
 
