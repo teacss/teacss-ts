@@ -240,6 +240,14 @@ describe("resolveEntryConfig — unsaved source snapshots", () => {
     expect(config.safelist).toBeUndefined();
   });
 
+  test("follows an uppercase @IMPORT", async () => {
+    const dir = fixtureDir("teacss-import-case-");
+    writeFileSync(join(dir, "shortcuts.css"), '@shortcut card "p:4";\n');
+    const { config, sources } = await resolveEntryConfig(`@IMPORT "./shortcuts.css";\n@teacss;`, dir);
+    expect(config.shortcuts).toEqual({ card: "p:4" });
+    expect(sources).toEqual([join(dir, "shortcuts.css")]);
+  });
+
   test("rebasing @source rewrites the string itself, literally", async () => {
     const dir = fixtureDir("teacss-import-rebase-");
     mkdirSync(join(dir, "a$&b"));
