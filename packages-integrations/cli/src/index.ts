@@ -15,7 +15,7 @@ import { debugDetailsTable } from "./debug";
 import { PrettyError, reportError } from "./errors";
 import { canRewriteFileEntry, createFileEntryCacheState, invalidateFileEntry, markFileEntryRewritten, type PreparedFileEntry, prepareFileEntries, releaseRemovedFileEntries } from "./file-entry-cache";
 import type { CliOptions, CliWatchSession, FileEntryItem, ResolvedCliOptions } from "./types";
-import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputAncestor, isOutputFile, isWatchPathRelevant, outputTempPath, planWatchRootReconciliation, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, waitForWatcherReady } from "./watcher";
+import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputAncestor, isOutputFile, isWatchPathRelevant, outputTempPath, planWatchRootReconciliation, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, resolveWatchTargets, waitForWatcherReady } from "./watcher";
 
 export type { CliOptions, CliWatchSession } from "./types";
 
@@ -437,7 +437,8 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
     };
     const watchedFiles = resolveWatchFiles(options, sourceFiles, hostConfigSources(Array.from(configSources)));
     let watchTargets = new Set(watchedFiles.map(normalize));
-    let watchedRoots = new Set(resolveExistingWatchRoots(watchedFiles));
+    let namedPaths = resolveWatchTargets(watchedFiles);
+    let watchedRoots = new Set(resolveExistingWatchRoots(namedPaths));
     const watcher = await getWatcher(
       options,
       (type, file) => {
@@ -447,8 +448,8 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
         if (canHandleEvents && isOutputAncestor(options.cwd, fileCache.keys(), file)) return;
         queueWatchEvent(type, file);
       },
-      [...watchedRoots],
-      () => watchedRoots,
+      namedPaths,
+      () => namedPaths,
     ).catch((error) => {
       declarationWatchers.retire();
       throw error;
@@ -511,7 +512,8 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
 
       const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((file) => file.id));
       const nextWatchFiles = resolveWatchFiles(options, sourceFiles, hostConfigSources(nextConfigSources));
-      const nextRoots = new Set(resolveExistingWatchRoots(nextWatchFiles));
+      namedPaths = resolveWatchTargets(nextWatchFiles);
+      const nextRoots = new Set(resolveExistingWatchRoots(namedPaths));
       const reconciliation = planWatchRootReconciliation(watchedRoots, nextRoots);
       watchedRoots = new Set(reconciliation.watched);
       if (reconciliation.added.length) watcher.add(reconciliation.added);

@@ -60,6 +60,16 @@ export function resolveWatchFiles(options: Pick<ResolvedCliOptions, "cwd" | "ent
   return files;
 }
 
+function collapseWatchRoots(paths: Iterable<string>) {
+  const candidates = [...new Set(paths)].sort((a, b) => a.length - b.length);
+  return candidates.filter((candidate, index) => !candidates.slice(0, index).some((parent) => watchRootCovers(parent, candidate)));
+}
+
+/** The paths a build names, existing or not, which decide what a watcher on their ancestors may read. */
+export function resolveWatchTargets(files: string[]) {
+  return collapseWatchRoots(files.map(normalize));
+}
+
 export function resolveExistingWatchRoots(roots: string[]) {
   const existing = new Set<string>();
   for (const root of roots) {
@@ -71,8 +81,7 @@ export function resolveExistingWatchRoots(roots: string[]) {
     }
     existing.add(watched);
   }
-  const candidates = [...existing].sort((a, b) => a.length - b.length);
-  return candidates.filter((candidate, index) => !candidates.slice(0, index).some((parent) => watchRootCovers(parent, candidate)));
+  return collapseWatchRoots(existing);
 }
 
 function watchPathContains(root: string, target: string) {
@@ -91,11 +100,14 @@ function watchRootCovers(root: string, path: string) {
   );
 }
 
-/** A path named as a root of its own is watched even below `node_modules`, which a broader root leaves out. */
-export function isWatchPathIgnored(path: string, roots: Iterable<string>) {
+/**
+ * A watcher reads what a target covers and the directories on the way to one, so
+ * a named path below `node_modules` is seen even before it exists. A root held
+ * only as the nearest existing ancestor of a missing path covers nothing itself.
+ */
+export function isWatchPathIgnored(path: string, targets: Iterable<string>) {
   const file = normalize(path);
-  const holding = [...roots].map(normalize).filter((root) => watchPathContains(root, file));
-  return holding.length > 0 && !holding.some((root) => watchRootCovers(root, file));
+  return ![...targets].some((target) => watchPathContains(file, target) || watchRootCovers(target, file));
 }
 
 export function isWatchPathRelevant(file: string, targets: Iterable<string>) {
@@ -157,7 +169,7 @@ export function waitForWatcherReady(target: FSWatcher) {
   return watcherReady.get(target) ?? Promise.resolve();
 }
 
-export async function getWatcher(options?: ResolvedCliOptions, onEvent?: (type: string, file: string) => void, watchFiles?: string[], currentRoots?: () => Iterable<string>) {
+export async function getWatcher(options?: ResolvedCliOptions, onEvent?: (type: string, file: string) => void, watchFiles?: string[], currentTargets?: () => Iterable<string>) {
   // test case entry without options
   if (watcher && !options) return watcher;
 
@@ -165,9 +177,10 @@ export async function getWatcher(options?: ResolvedCliOptions, onEvent?: (type: 
 
   const { watch } = await import("chokidar");
   const cwd = options.cwd || process.cwd();
-  const patterns = resolveExistingWatchRoots(watchFiles ?? resolveWatchPatterns({ ...options, cwd }));
+  const targets = resolveWatchTargets(watchFiles ?? resolveWatchPatterns({ ...options, cwd }));
+  const patterns = resolveExistingWatchRoots(targets);
   // Chokidar 4 reads a string as a literal path, and a project may itself live under node_modules.
-  const ignored = (path: string) => isWatchPathIgnored(path, currentRoots?.() ?? patterns);
+  const ignored = (path: string) => isWatchPathIgnored(path, currentTargets?.() ?? targets);
   // cli may create multiple watchers
   const newWatcher = watch([], {
     ignoreInitial: false,
