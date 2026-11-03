@@ -282,6 +282,18 @@ it("emits preflight variables when the only utility comes from @apply", () => {
   expect(css).not.toContain("@apply");
 });
 
+it("rejects --config without a path", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-bare-config-"));
+  dirs.push(dir);
+  writeFileSync(join(dir, "index.html"), '<div class="p:4"></div>\n');
+
+  const res = spawnSync("node", [bin, "index.html", "-c", "--preset", "standard"], { cwd: dir, encoding: "utf8" });
+
+  expect(res.status).toBe(1);
+  expect(res.stderr).toContain("--config needs a CSS entry file or project root");
+  expect(res.stderr).not.toContain("Reflect.ownKeys");
+});
+
 it("does not rescan its own multi-mode output on a repeated build", () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-cli-multi-"));
   dirs.push(dir);
