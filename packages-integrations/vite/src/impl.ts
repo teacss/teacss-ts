@@ -977,9 +977,11 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
           nextFileName = emitCss(finalSource);
           if ((await renderFonts(nextFileName)) !== finalSource) throw new Error("TeaCSS CSS output naming changes its font-relative directory after URL resolution");
         }
+        // In a builder, `resolvedViteConfig` is whichever environment resolved last; this output is this environment's.
+        const environmentConfig = this.environment?.config ?? resolvedViteConfig;
         const manifestFileNames = new Set<string>();
-        const manifest = resolvedViteConfig.build.manifest;
-        const ssrManifest = resolvedViteConfig.build.ssrManifest;
+        const manifest = environmentConfig.build.manifest;
+        const ssrManifest = environmentConfig.build.ssrManifest;
         if (manifest) manifestFileNames.add(typeof manifest === "string" ? manifest : ".vite/manifest.json");
         if (ssrManifest) manifestFileNames.add(typeof ssrManifest === "string" ? ssrManifest : ".vite/ssr-manifest.json");
         for (const output of Object.values(bundle)) {
@@ -993,7 +995,7 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
               output.source = replaceManifestReference(output.source, file.fileName, nextFileName);
             } else if (output.fileName.endsWith(".html")) {
               // Vite writes HTML before it emits the `build.cssCodeSplit: false` stylesheet.
-              output.source = replaceHtmlReference(output.source, htmlAssetUrl(resolvedViteConfig, output.fileName, file.fileName), htmlAssetUrl(resolvedViteConfig, output.fileName, nextFileName));
+              output.source = replaceHtmlReference(output.source, htmlAssetUrl(environmentConfig, output.fileName, file.fileName), htmlAssetUrl(environmentConfig, output.fileName, nextFileName));
             }
           }
         }
