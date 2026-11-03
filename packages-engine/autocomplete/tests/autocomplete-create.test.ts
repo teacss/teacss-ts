@@ -699,6 +699,15 @@ test("expands a template whose digit-free completions rank before a full list of
   expect(suggestions.slice(0, 3)).toEqual(["xb-p", "xb-q", "xa-0"]);
 });
 
+test("matches a literal completion template by its written prefix, as a static utility", async () => {
+  const generator = await createGenerator({ autocomplete: { templates: ["inline-size:1c", "inline-size:(0|1)"] } });
+  const autocomplete = createAutocomplete(generator);
+
+  expect(await autocomplete.suggest("i-")).toEqual(["inline-size:0", "inline-size:1"]);
+  expect(await autocomplete.suggest("inline-size:1")).toEqual(["inline-size:1", "inline-size:1c"]);
+  expect(await createAutocomplete(generator, { matchType: "fuzzy" }).suggest("isz1c")).toContain("inline-size:1c");
+});
+
 test("caps and deduplicates prefix suggestions across variant branches", async () => {
   const rules = Array.from({ length: 1_000 }, (_, index): Rule => [`p:${index}`, { padding: `${index}px` }]);
   const autocomplete = createAutocomplete(
