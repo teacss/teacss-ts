@@ -41,7 +41,7 @@ async function buildCss(root: string, cssMinify: "lightningcss" | false) {
 // One-pass output of this fixture. The former two passes (preprocessCSS, then minify) produced the same
 // stylesheet plus one more repeated `-webkit-text-decoration:inherit;`: lightningcss adds that prefix again
 // on every pass over the reset's `:where(a)` rule.
-const ONE_PASS_SHA256 = "6929766d1c491b0ce40ab4cc44d1f4b2ae9dfdd1d42a232399c7c5cc2205e07a";
+const ONE_PASS_SHA256 = "21dfabcda39f04c40bf2b215aad6a65aa17ae4ffce8c783833b6c1bb90a9168a";
 
 it("minifies the generated stylesheet in one lightningcss pass without Vite preprocessing", async () => {
   const root = fixture('@presets "standard"; @source "./main.js"; @media (min-width: 1px) { .keep { color: red; } } @teacss;');
@@ -53,6 +53,18 @@ it("minifies the generated stylesheet in one lightningcss pass without Vite prep
   } finally {
     preprocess.mockRestore();
   }
+});
+
+it.each(["lightningcss", false] as const)("keeps generated utilities behind stylesheets that load first with cssMinify %p", async (cssMinify) => {
+  const root = fixture('@presets "standard"; @teacss;', {
+    "main.js": 'import "./before.css";\nimport "virtual:teacss.css";\n// @teacss-include\ndocument.body.className = "p:4";',
+    "before.css": ".before { color: red; }",
+  });
+  const css = await buildCss(root, cssMinify);
+  expect(css).toContain(".before");
+  expect(css).toContain("p\\:4");
+  expect(css).not.toContain("teacss-placeholder");
+  expect(css.indexOf(".before")).toBeLessThan(css.indexOf("p\\:4"));
 });
 
 it("still lets Vite inline an @import that reaches the generated stylesheet", async () => {
@@ -93,7 +105,7 @@ it("keeps the generated stylesheet when esbuild minifies, which drops legal comm
   const assets = join(root, "dist/assets");
   const css = readFileSync(join(assets, readdirSync(assets).find((file) => file.endsWith(".css"))!), "utf8");
   expect(css).toContain(".p\\:4{");
-  expect(css).not.toContain("@teacss-placeholder");
+  expect(css).not.toContain("teacss-placeholder");
 });
 
 describe("build.cssMinify set by the plugin", () => {

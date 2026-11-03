@@ -21,8 +21,13 @@ import type { TeacssVitePluginAPI, TeacssVitePluginConfig } from "./types";
 /** The ids users may import to inject the generated stylesheet. */
 const ENTRY_IDS = new Set(["virtual:teacss.css", "teacss.css"]);
 
-/** A build-time marker the finalized generated CSS replaces in `generateBundle`. */
-const BUILD_PLACEHOLDER = `/*! ${CSS_PLACEHOLDER} */`;
+/**
+ * A build-time marker the finalized generated CSS replaces in `generateBundle`. A rule, because
+ * lightningcss keeps a legal comment only at the top of a stylesheet and warns about an unknown
+ * at-rule, and another stylesheet can precede this one in the chunk's CSS.
+ */
+const BUILD_PLACEHOLDER = `#${CSS_PLACEHOLDER.slice(1)}{--${CSS_PLACEHOLDER.slice(1)}:0}`;
+const BUILD_PLACEHOLDER_RE = new RegExp(`#${CSS_PLACEHOLDER.slice(1)}\\s*\\{\\s*--${CSS_PLACEHOLDER.slice(1)}:\\s*0;?\\s*\\}`, "g");
 
 /**
  * The marker for a build whose `cssMinify` is esbuild: Vite minifies with `legalComments: "none"`,
@@ -864,13 +869,13 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
       for (const [bundleName, file] of Object.entries(bundle)) {
         if (file.type !== "asset" || !file.fileName.endsWith(".css")) continue;
         const source = typeof file.source === "string" ? file.source : new TextDecoder().decode(file.source);
-        const hasPlaceholder = source.includes(CSS_PLACEHOLDER);
+        const hasPlaceholder = source.includes(CSS_PLACEHOLDER.slice(1));
         if (!hasPlaceholder && !source.includes(";teacss=v1-")) continue;
         if (hasPlaceholder) css ??= finalizedBuildCss ?? (await finalizeBuildCss(this.environment?.config?.build?.cssMinify));
         const fontFiles = new Set<string>();
         const renderFonts = async (cssFileName: string) =>
           (
-            await rewriteBundledAssets(source.replaceAll(BUILD_PLACEHOLDER, css ?? "").replaceAll(MINIFIED_PLACEHOLDER, css ?? ""), (asset) => {
+            await rewriteBundledAssets(source.replace(BUILD_PLACEHOLDER_RE, () => css ?? "").replaceAll(MINIFIED_PLACEHOLDER, () => css ?? ""), (asset) => {
               let reference = fontReferences.get(asset.digest);
               if (!reference) {
                 reference = this.emitFile({ type: "asset", name: bundledAssetName(asset), source: asset.bytes });
