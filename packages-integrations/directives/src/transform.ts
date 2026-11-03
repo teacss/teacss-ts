@@ -1,4 +1,4 @@
-import { cssDialectOf } from "@teacss/config";
+import { type CssDialect, cssDialectOf, customPropertyValueEnd } from "@teacss/config";
 import type { MagicStringLike, StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { toArray } from "@teacss/core";
 import { hasIconFn, hasThemeFn, transformThemeString } from "@teacss/rule-helpers";
@@ -43,14 +43,15 @@ function closedString(css: string, start: number): { close: number; lineBreaks: 
 /**
  * `css` with each line break inside a closed string read as a space, so a
  * quoted `@apply` list may span lines, and, for Sass, Less and Stylus, each
- * `//` comment outside strings, block comments and an unquoted `url(//cdn…)`
- * blanked; Sass maps and argument lists may hold one. A string still open at
+ * `//` comment outside strings, block comments, an unquoted `url(//cdn…)` and a
+ * custom property's value blanked; Sass maps and argument lists may hold one. A string still open at
  * the end keeps its line breaks, so it ends at the line as CSS reads it instead
  * of taking in the rest of the file. The length is kept, so offsets still
  * address `css`. Also returns the deepest block nesting, and whether an unquoted
  * `url(` runs to the end of the text.
  */
-function parseSource(css: string, lineComments: boolean): { source: string; blockDepth: number; unclosedUrl: boolean } {
+function parseSource(css: string, dialect: CssDialect): { source: string; blockDepth: number; unclosedUrl: boolean } {
+  const lineComments = dialect !== "css";
   let output = "";
   let copied = 0;
   let depth = 0;
@@ -62,9 +63,11 @@ function parseSource(css: string, lineComments: boolean): { source: string; bloc
     if (character === "/" && css[index + 1] === "*") {
       const close = css.indexOf("*/", index + 2);
       index = close === -1 ? css.length : close + 1;
+    } else if (lineComments && customPropertyValueEnd(css, index, dialect) > index) {
+      index = customPropertyValueEnd(css, index, dialect) - 1;
     } else if (lineComments && character === "/" && css[index + 1] === "/") {
-      const lineEnd = css.indexOf("\n", index);
-      const end = lineEnd === -1 ? css.length : lineEnd;
+      let end = index;
+      while (end < css.length && css[end] !== "\n" && css[end] !== "\r" && css[end] !== "\f") end++;
       output += css.slice(copied, index) + " ".repeat(end - index);
       copied = end;
       index = end - 1;
@@ -108,7 +111,7 @@ function hasIndentedDirective(source: string, start: number, end: number, direct
 
 export async function transformDirectives(code: MagicStringLike, generator: TeacssGenerator, options: TransformerDirectivesOptions, filename?: string) {
   const preprocessor = preprocessorExtension(filename);
-  const { source, blockDepth, unclosedUrl } = parseSource(code.original, preprocessor !== undefined);
+  const { source, blockDepth, unclosedUrl } = parseSource(code.original, cssDialectOf(filename));
   const applyVariable = toArray((options.applyVariable ?? ["--at-apply"]) || []);
   const hasApply = source.includes("@apply") || applyVariable.some((variable) => source.includes(variable));
   const hasScreen = source.includes("@screen");

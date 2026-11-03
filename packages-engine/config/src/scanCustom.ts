@@ -135,11 +135,11 @@ function lineEnd(css: string, start: number): number {
 }
 
 /**
- * Where the value of the custom property declared at `start` ends: at the `;` or `}` that closes
+ * @internal Where the value of the custom property declared at `start` ends: at the `;` or `}` that closes
  * it, or in an indented dialect at a line break, outside brackets, strings and comments. `start`
  * when no custom property is declared there. Its value is kept as written, so a `//` there is text.
  */
-function customPropertyValueEnd(css: string, start: number, dialect: CssDialect): number {
+export function customPropertyValueEnd(css: string, start: number, dialect: CssDialect): number {
   if (css[start] !== "-" || css[start + 1] !== "-" || AT_RULE_NAME_CHAR_RE.test(css[start - 1] ?? "")) return start;
   CUSTOM_PROPERTY_RE.lastIndex = start;
   if (!CUSTOM_PROPERTY_RE.test(css)) return start;

@@ -300,6 +300,13 @@ it("rejects icon() in a plain CSS selector, as it does theme()", async () => {
   }
 });
 
+expectOutputs("a custom property's // text is no comment, and a // comment ends at any line break", [
+  ["a.scss", ":root { --cdn: //cdn.example.com/x; }\n.a { @apply p:4; }", `:root { --cdn: //cdn.example.com/x; }\n.a { ${P} }`],
+  ["a.less", ".a { --x: //y; @apply p:4; }", `.a { --x: //y; ${P} }`],
+  ["a.scss", "// note\r.a { @apply p:4; }", `// note\r.a { ${P} }`],
+  ["a.scss", "// note\f.a { @apply p:4; }", `// note\f.a { ${P} }`],
+]);
+
 expectOutputs("a stray Stylus directive without a semicolon is stripped up to its line break", [["a.styl", '$gap = 4px\n@source "./src"\n.a\n  color: red;\n.b\n  color blue\n', "$gap = 4px\n\n.a\n  color: red;\n.b\n  color blue\n"]]);
 
 expectOutputs("a stray directive after a Stylus line without a semicolon is still stripped", [["a.styl", 'brand = #f00\n@shortcut btn "p:4";\n.a\n  color brand', "brand = #f00\n\n.a\n  color brand"]]);
