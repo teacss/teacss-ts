@@ -134,13 +134,24 @@ function lineEnd(css: string, start: number): number {
   return i;
 }
 
+/** Whether the `}` at `close` ends a Sass `#{…}` or Less `@{…}` interpolation, which a name such as `#{$b}--primary` continues. */
+function closesInterpolation(css: string, close: number): boolean {
+  if (css[close] !== "}") return false;
+  let depth = 0;
+  for (let i = close; i >= 0; i--) {
+    if (css[i] === "}") depth++;
+    else if (css[i] === "{" && --depth === 0) return css[i - 1] === "#" || css[i - 1] === "@";
+  }
+  return false;
+}
+
 /**
  * @internal Where the value of the custom property declared at `start` ends: at the `;` or `}` that closes
  * it, or in an indented dialect at a line break, outside brackets, strings and comments. `start`
  * when no custom property is declared there. Its value is kept as written, so a `//` there is text.
  */
 export function customPropertyValueEnd(css: string, start: number, dialect: CssDialect): number {
-  if (css[start] !== "-" || css[start + 1] !== "-" || AT_RULE_NAME_CHAR_RE.test(css[start - 1] ?? "")) return start;
+  if (css[start] !== "-" || css[start + 1] !== "-" || AT_RULE_NAME_CHAR_RE.test(css[start - 1] ?? "") || closesInterpolation(css, start - 1)) return start;
   CUSTOM_PROPERTY_RE.lastIndex = start;
   if (!CUSTOM_PROPERTY_RE.test(css)) return start;
   let depth = 0;
