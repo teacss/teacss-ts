@@ -3,6 +3,7 @@ import { createGenerator, type Preset } from "@teacss/core";
 import { presetOfficial } from "@teacss/preset-official";
 import { presetStandard, type Theme } from "@teacss/preset-standard";
 import MagicString from "magic-string";
+import * as sass from "sass";
 import { transformDirectives } from "./transform";
 
 const P = "padding:calc(var(--spacing) * 4);";
@@ -257,6 +258,16 @@ expectOutputs("theme() resolves in at-rule preludes and preprocessor values", [
   ["a.css", ".a::before { @media (min-width: theme('breakpoint.md')) { @apply p:4@hover; } }", `.a::before { @media (min-width: 1024px) {  } }@media (min-width: 1024px){.a:hover::before{${P}}}`],
   ["a.less", "@x: theme('breakpoint.md');\n.a { @y: theme('breakpoint.md'); }", "@x: 1024px;\n.a { @y: 1024px; }"],
   ["a.scss", "@include m(theme('breakpoint.md'));\n@function f() { @return theme('breakpoint.md'); }", "@include m(1024px);\n@function f() { @return 1024px; }"],
+  ["a.scss", "@media (min-width: theme('breakpoint.md')) { .a { color: red } }", "@media (min-width: 1024px) { .a { color: red } }"],
+  ["a.scss", "@if theme('breakpoint.md') == 1 { .a { color: red } }", "@if 1024px == 1 { .a { color: red } }"],
+  ["a.scss", "@each $w in theme('breakpoint.md') { .a { color: red } }", "@each $w in 1024px { .a { color: red } }"],
+  ["a.scss", ".a-#{theme('breakpoint.md')} { color: red }", ".a-#{1024px} { color: red }"],
+  ["a.scss", ".a-#{theme('breakpoint.md')} { @apply p:4@hover; }", `.a-#{1024px}:hover{${P}}`],
+  ["a.scss", "@mixin m($k: theme('colors.brand')) { color: $k; }", "@mixin m($k: #abcdef) { color: $k; }"],
+  ["a.scss", "@include m(theme('colors.brand', #{$x}));", "@include m(theme('colors.brand', #{$x}));"],
+  ["a.less", ".m(@c: theme('colors.brand')) {}", ".m(@c: #abcdef) {}"],
+  ["a.less", ".a { .m(theme('breakpoint.md')); }", ".a { .m(1024px); }"],
+  ["a.styl", ".a\n  width theme('breakpoint.md')\n", ".a\n  width 1024px\n"],
 ]);
 
 expectOutputs("a preprocessor's own theme name is left alone", [
@@ -270,12 +281,50 @@ it("rejects theme() where it stays unsupported", async () => {
   for (const [id, css] of [
     ["a.css", "@layer theme('breakpoint.md') { .a { color: red } }"],
     ["a.css", ".a:nth-child(theme('breakpoint.md')) { color: red }"],
-    ["a.scss", "@if theme('breakpoint.md') == 1 { .a { color: red } }"],
-    ["a.less", ".a { .m(theme('breakpoint.md')); }"],
-    ["a.styl", ".a\n  width theme('breakpoint.md')\n"],
   ] as const) {
     await expect(transform(id, css)).rejects.toThrow(`theme() cannot be resolved in`);
   }
+});
+
+const unresolved = [
+  "@if theme('dark') == 1 { .a { color: red } }",
+  "@each $k in theme('dark'), theme('light') { .a { color: red } }",
+  ".x-#{theme('dark')} { color: red }",
+  "@include box(theme('light'));",
+  "@function f() { @return theme('light'); }",
+  "@media (min-width: theme('nope.x')) { .a { color: red } }",
+  "@if theme('colors.' + $k) { .a { color: red } }",
+  ".a-#{theme('colors.' + $k)} { color: red }",
+  "@include box(theme('colors.' + $k));",
+  "@mixin m($k: theme('dark', $x)) { color: $k; }",
+];
+
+it("leaves a preprocessor's own theme() as written where its key is no theme key", async () => {
+  for (const css of unresolved) expect([css, await transform("a.scss", css)]).toEqual([css, css]);
+  for (const css of [".m(@c: theme('dark')) {}", "@c: theme('dark');", ".a { .m(theme('dark')); }", ".a { .m(theme('colors.' + @k)); }"]) expect([css, await transform("a.less", css)]).toEqual([css, css]);
+  for (const id of ["a.styl", "App.vue?vue&type=style&lang.stylus"]) expect(await transform(id, ".a\n  width theme('dark')\n")).toEqual(".a\n  width theme('dark')\n");
+  await expect(transform("a.scss", ".a { color: theme('dark'); }")).rejects.toThrow('theme("dark") was not found');
+  await expect(transform("a.css", "@media (min-width: theme('dark')) { .a { color: red } }")).rejects.toThrow('theme("dark") was not found');
+});
+
+it("hands Sass its own theme() through the transform", async () => {
+  const header = "@use 'sass:map';\n$t: (dark: 1, light: 2);\n@function theme($k) { @return map.get($t, $k); }\n@mixin box($v) { z-index: $v; }\n";
+  const rows = [
+    [`@if theme('dark') == 1 { .if { color: red } }`, ".if"],
+    [`@each $k in theme('dark'), theme('light') { .each-#{$k} { color: red } }`, ".each-2"],
+    [`.x-#{theme('dark')} { color: red }`, ".x-1"],
+    [`.inc { @include box(theme('light')); }`, "z-index: 2"],
+    [`@function f() { @return theme('light'); }\n.ret { z-index: f(); }`, "z-index: 2"],
+    [`@mixin m($k: theme('colors.brand')) { color: $k; }\n.def { @include m; }`, "#abcdef"],
+  ] as const;
+  for (const [css, expected] of rows) expect(sass.compileString(await transform("a.scss", header + css)).css).toContain(expected);
+});
+
+it("hands Less its own theme() through the transform", async () => {
+  const { default: less } = await import("less" as string);
+  const render = async (css: string): Promise<string> => (await less.render(await transform("a.less", css))).css;
+  expect(await render(".m(@c: theme('colors.brand')) { color: @c; }\n.a { .m(); }")).toContain("#abcdef");
+  expect(await render("@c: theme('dark');\n.a { color: @c; }")).toContain("theme('dark')");
 });
 
 it("rejects a directive in indented Stylus", async () => {

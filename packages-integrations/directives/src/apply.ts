@@ -11,6 +11,8 @@ export type ApplyTarget =
   | {
       readonly kind: "rule";
       readonly rule: RuleItem;
+      /** The rule's prelude once its `theme()` calls are resolved. */
+      readonly selector: string;
       /** Set when the rule's `&` takes a pseudo-element: its standalone CSS follows that rule. */
       readonly enclosing?: Enclosing;
     }
@@ -162,9 +164,9 @@ function targetBlock(target: ApplyTarget): Span {
   return target.kind === "rule" ? target.rule.block : target.block;
 }
 
-function standaloneHosts(source: string, target: ApplyTarget): [moved: number | undefined, selector: string][] {
+function standaloneHosts(target: ApplyTarget): [moved: number | undefined, selector: string][] {
   if (target.enclosing) return target.enclosing.standaloneHosts();
-  return [[undefined, target.kind === "rule" ? source.slice(...target.rule.prelude) : target.host]];
+  return [[undefined, target.kind === "rule" ? target.selector : target.host]];
 }
 
 export function applyNoHostError(body: string, filename?: string): Error {
@@ -296,7 +298,7 @@ async function parseApply(ctx: TransformerDirectivesContext, target: ApplyTarget
       if (nesting === "top-level" || nesting === "scope") standalone.push({ css: utility.body });
       else hoist(hoisted, utility.body);
     } else if (utility.kind === "standalone") {
-      hosts ??= standaloneHosts(source, target).map(([moved, prelude]) => [moved, parseApplyHost(prelude)]);
+      hosts ??= standaloneHosts(target).map(([moved, prelude]) => [moved, parseApplyHost(prelude)]);
       // An at-rule utility (`@property --x`), not a rule wrapped in a nested `@media`.
       const atRule = utility.selector?.startsWith("@") ?? false;
       for (const [moved, host] of hosts) {

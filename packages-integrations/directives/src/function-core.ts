@@ -103,6 +103,16 @@ export function findFunctionNodes(value: string, offset = 0, accept: (call: stri
   }
 }
 
+/** Whether the value grammar reads a call `findFunctionNodes` would parse; a preprocessor's arguments may be nothing it reads. */
+export function isReadableCall(call: string): boolean {
+  try {
+    parse(call, { context: "value" });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Resolve a TeaCSS declaration-value function without mutating an adapter's
  * source. `literalColors` keeps theme colors literal where `var()` is rejected,

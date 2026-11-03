@@ -1,12 +1,12 @@
 import type { MagicStringLike, StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { toArray } from "@teacss/core";
-import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
+import { hasIconFn, hasThemeFn, transformThemeString } from "@teacss/rule-helpers";
 import type { FunctionNode } from "css-tree";
 import { type ApplyTarget, applyNoHostError, Enclosing, handleApply, placeStandalone } from "./apply";
 import { hasPseudoElement } from "./apply-core";
 import { generateApplyPreflights } from "./apply-preflights";
 import { type AtRuleItem, type CallItem, type CssItem, type DeclarationItem, opensUrl, parseItems, type RuleItem, type Span, stringEnd, urlEnd } from "./css-items";
-import { findFunctionNodes } from "./function-core";
+import { findFunctionNodes, isReadableCall } from "./function-core";
 import { handleFunction } from "./functions";
 import { handleScreen } from "./screen";
 import { resolveScreenQuery } from "./screen-core";
@@ -171,7 +171,7 @@ async function walkItems(walk: Walk, items: readonly CssItem[], host: string | u
 }
 
 async function walkCall(walk: Walk, { start, end, rulesets }: CallItem) {
-  rejectThemeCalls(walk, [start, rulesets[0]?.[0] ?? end]);
+  await walkHead(walk, [start, rulesets[0]?.[0] ?? end]);
   for (const ruleset of rulesets) await walkIncludedBody(walk, ruleset);
 }
 
@@ -246,36 +246,53 @@ function conditionHead({ generator }: Walk, name: string, text: string): string 
   return /^(?:media|supports|container|layer|starting-style)$/i.test(name) ? `@${name} ${text}` : undefined;
 }
 
+/** A call with a literal key the theme holds: in a preprocessor file a `theme` function of its own may take any other. */
+function isThemeKeyCall({ generator }: Walk, call: string): boolean {
+  const literal = /^theme\(\s*(?:"([^"]*)"|'([^']*)')\s*[,)]/.exec(call);
+  return literal !== null && transformThemeString(literal[1] ?? literal[2]!, generator.config.theme, false) !== undefined && isReadableCall(call);
+}
+
 /**
- * Each `theme('…')` of the span, which is no declaration value. A Less mixin
- * `.theme('…')` and a preprocessor's own `theme($key)` are not one.
+ * Each `theme()` of the span that is TeaCSS's, which is no declaration value. A
+ * Less mixin `.theme('…')` is not one.
  */
-function themeCalls({ source, hasFn }: Walk, [start, end]: Span): FunctionNode[] {
+function themeCalls(walk: Walk, [start, end]: Span): FunctionNode[] {
+  const { source, hasFn, preprocessor } = walk;
   if (!hasFn || !hasThemeFn(source.slice(start, end))) return [];
-  return findFunctionNodes(source.slice(start, end), start, (call, previous) => /^theme\(\s*["']/.test(call) && previous !== "." && previous !== "#");
+  return findFunctionNodes(source.slice(start, end), start, (call, previous) => previous !== "." && previous !== "#" && (preprocessor ? isThemeKeyCall(walk, call) : /^theme\(\s*["']/.test(call)));
 }
 
 function rejectThemeCalls(walk: Walk, span: Span) {
   if (themeCalls(walk, span).length) throw new Error(`[@teacss] theme() cannot be resolved in "${walk.source.slice(...span).trim()}"; use it in a declaration value, an at-rule condition or a preprocessor value${walk.filename ? ` in ${walk.filename}` : ""}`);
 }
 
+/** What the span reads once its `theme()` calls are resolved. */
+async function resolveThemeCalls(walk: Walk, span: Span, property: string | undefined, literalColors: boolean): Promise<string> {
+  let resolved = walk.source.slice(...span);
+  for (const node of themeCalls(walk, span).reverse()) {
+    const replacement = await handleFunction(walk, node, property, literalColors);
+    if (replacement !== undefined) resolved = `${resolved.slice(0, node.loc!.start.offset - span[0])}${replacement}${resolved.slice(node.loc!.end.offset - span[0])}`;
+  }
+  return resolved;
+}
+
+/** What a selector or a Less or Stylus call reads, whose `theme()` calls only a preprocessor can take. */
+async function walkHead(walk: Walk, span: Span): Promise<string> {
+  if (walk.preprocessor) return resolveThemeCalls(walk, span, "value", walk.literalColors);
+  rejectThemeCalls(walk, span);
+  return walk.source.slice(...span);
+}
+
 /** What an at-rule prelude reads once its `theme()` calls are resolved; a Sass callee or definition name is no call. */
 async function walkPrelude(walk: Walk, item: AtRuleItem): Promise<string> {
   const [start, end] = item.prelude;
-  const text = walk.source.slice(start, end);
-  const callee = /^(?:include|mixin|function)$/.test(item.name) ? (/^[\w.-]+/.exec(text)?.[0].length ?? 0) : 0;
+  const callee = /^(?:include|mixin|function)$/.test(item.name) ? (/^[\w.-]+/.exec(walk.source.slice(start, end))?.[0].length ?? 0) : 0;
   const condition = /^(?:media|supports|container)$/i.test(item.name);
-  const value = walk.preprocessor && (/^(?:include|return)$/.test(item.name) || text.startsWith(":"));
-  if (!condition && !value) {
+  if (!condition && !walk.preprocessor) {
     rejectThemeCalls(walk, [start + callee, end]);
-    return text;
+    return walk.source.slice(start, end);
   }
-  let resolved = text;
-  for (const node of themeCalls(walk, [start + callee, end]).reverse()) {
-    const replacement = await handleFunction(walk, node, condition ? undefined : item.name, condition || walk.literalColors);
-    if (replacement !== undefined) resolved = `${resolved.slice(0, node.loc!.start.offset - start)}${replacement}${resolved.slice(node.loc!.end.offset - start)}`;
-  }
-  return resolved;
+  return walk.source.slice(start, start + callee) + (await resolveThemeCalls(walk, [start + callee, end], condition ? undefined : item.name, condition || walk.literalColors));
 }
 
 /** Declarations directly in `@scope` apply to its scoping root (CSS Cascade 6 §2.5). */
@@ -303,10 +320,9 @@ async function walkBlock(walk: Walk, block: Span, host: string | undefined) {
 }
 
 async function walkRule(walk: Walk, item: RuleItem) {
-  rejectThemeCalls(walk, item.prelude);
-  const prelude = walk.source.slice(...item.prelude);
+  const prelude = await walkHead(walk, item.prelude);
   if (walk.preprocessor && isLessMixinOrGuard(prelude)) return walkIncludedBody(walk, item.block);
-  if (walk.hasApply && containsApplySyntax(walk, [item.start, item.end])) return walkApplyBlock(walk, { kind: "rule", rule: item, enclosing: walk.enclosing?.nested(prelude, walk.preprocessor) });
+  if (walk.hasApply && containsApplySyntax(walk, [item.start, item.end])) return walkApplyBlock(walk, { kind: "rule", rule: item, selector: prelude, enclosing: walk.enclosing?.nested(prelude, walk.preprocessor) });
   await within(walk, { nesting: insideRule(walk.nesting), enclosing: walk.enclosing }, () => walkItems(walk, parseItems(walk.source, item.block[0], item.block[1], walk.preprocessor), "&"));
 }
 
@@ -315,10 +331,9 @@ async function walkRule(walk: Walk, item: RuleItem) {
  * goes when `&` there takes a pseudo-element: after the rule whose selector ends
  * with it.
  */
-function blockEnclosing({ source, nesting }: Walk, target: ApplyTarget): Enclosing | undefined {
+function blockEnclosing({ nesting }: Walk, target: ApplyTarget): Enclosing | undefined {
   if (target.enclosing || target.kind !== "rule") return target.enclosing;
-  const prelude = source.slice(...target.rule.prelude);
-  return hasPseudoElement(prelude) ? Enclosing.root(prelude, target.rule.end, nesting) : undefined;
+  return hasPseudoElement(target.selector) ? Enclosing.root(target.selector, target.rule.end, nesting) : undefined;
 }
 
 async function walkApplyBlock(walk: Walk, target: ApplyTarget) {
