@@ -32,6 +32,7 @@ describe("spliceEntry", () => {
 
   test("finds @teacss past a preprocessor's // comments and line breaks", () => {
     expect(spliceEntry(`// Global styles\n@teacss;\n.a { color: red; }\n`, `LAYERS`, "braced")).toBe(`// Global styles\nLAYERS\n.a { color: red; }\n`);
+    expect(spliceEntry(`@teacss;\n@import "a.css" // note`, `LAYERS`, "braced")).toBe(`@import "a.css"; // note\nLAYERS\n`);
     expect(spliceEntry(`$gap = 4px\n@teacss;\n`, `LAYERS`, "indented")).toBe(`$gap = 4px\nLAYERS\n`);
   });
 

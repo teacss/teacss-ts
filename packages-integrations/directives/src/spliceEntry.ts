@@ -1,4 +1,4 @@
-import { type CssDialect, ROLE_DIRECTIVES, scanTopLevelAtRules } from "@teacss/config";
+import { blankLineComments, type CssDialect, ROLE_DIRECTIVES, scanTopLevelAtRules } from "@teacss/config";
 import { opensUrl, stringEnd, urlEnd } from "./css-items";
 
 const COMMENT_RE = /\/\*[\s\S]*?\*\//g;
@@ -54,6 +54,7 @@ export function spliceEntry(entryCss: string, layers: string, dialect: CssDialec
   const edits: Edit[] = [];
   let leading = true;
   let cursor = 0;
+  const code = dialect === "css" ? entryCss : blankLineComments(entryCss, dialect);
 
   for (const rule of scanTopLevelAtRules(entryCss, false, dialect)) {
     leading &&= !entryCss.slice(cursor, rule.start).replace(COMMENT_RE, "").trim();
@@ -65,8 +66,10 @@ export function spliceEntry(entryCss: string, layers: string, dialect: CssDialec
     } else if ((name === "import" || (name === "layer" && leading)) && rule.terminator === ";") {
       imports.push(entryCss.slice(rule.start, rule.end));
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
-    } else if (name === "import" && rule.terminator === "eof" && closesAll(entryCss.slice(rule.start, rule.end).trimEnd())) {
-      imports.push(`${entryCss.slice(rule.start, rule.end).trimEnd()};`);
+    } else if (name === "import" && rule.terminator === "eof" && closesAll(code.slice(rule.start, rule.end).trimEnd())) {
+      // The `;` goes after the code, before a trailing `//` comment.
+      const codeEnd = rule.start + code.slice(rule.start, rule.end).trimEnd().length;
+      imports.push(`${entryCss.slice(rule.start, codeEnd)};${entryCss.slice(codeEnd, rule.end).trimEnd()}`);
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
     } else if (((ROLE_DIRECTIVES as readonly string[]).includes(rule.name) || rule.name === "presets" || rule.name === "source" || rule.name === "shortcut" || rule.name === "safelist") && rule.terminator === ";") {
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
