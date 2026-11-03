@@ -36,7 +36,6 @@ export interface ScannedTopLevelAtRule {
 }
 
 const CUSTOM = "@custom";
-const NAME_CHAR_RE = /[A-Za-z0-9-]/;
 const AT_RULE_NAME_CHAR_RE = /[\w-]/;
 const URL_NAME_BEFORE_RE = /[\w.#-]/;
 const CSS_SPACE_RE = /\s/;
@@ -253,11 +252,7 @@ function scanDeclarations(css: string, start: number, end: number): ScannedCusto
     }
 
     let propertyEnd = i + 2;
-    while (propertyEnd < end && NAME_CHAR_RE.test(css[propertyEnd])) propertyEnd++;
-    if (propertyEnd === i + 2) {
-      i = valueEnd + 1;
-      continue;
-    }
+    while (propertyEnd < end && css[propertyEnd] !== ":" && !CSS_SPACE_RE.test(css[propertyEnd]) && !css.startsWith("/*", propertyEnd)) propertyEnd++;
 
     let colon = propertyEnd;
     while (colon < end) {

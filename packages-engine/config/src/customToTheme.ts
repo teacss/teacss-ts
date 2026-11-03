@@ -1,3 +1,4 @@
+import { isCssNameCharacter } from "@teacss/core";
 import { COLOR_STEP_SET } from "./color-steps";
 import type { EntryCustomBlock } from "./parseEntry";
 
@@ -84,6 +85,7 @@ function recordAt(target: Record<string, any>, key: string): Record<string, any>
  * theme-patch builder and the LSP/build diagnostics so they never drift.
  */
 export function classifyCustomVar(name: string, namespaces: Namespace[]): CustomClassification {
+  if (![...name].every(isCssNameCharacter)) return { ok: false, reason: "unknown-prefix" };
   const matches = namespaces.filter((n) => name === n.prefix || name.startsWith(`${n.prefix}-`));
   const paletteColor = matches.find((n) => n.key === "colors");
   const semanticColor = matches.find((n) => n.semanticColor);

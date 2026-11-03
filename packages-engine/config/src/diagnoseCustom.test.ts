@@ -1,5 +1,7 @@
 import { describe, expect, test } from "bun:test";
+import { customToTheme } from "./customToTheme";
 import { diagnoseCustom } from "./diagnoseCustom";
+import { parseEntry } from "./parseEntry";
 
 const KEYS = ["colors", "semanticColors", "spacing", "radius", "fontFamily"];
 
@@ -86,5 +88,18 @@ describe("diagnoseCustom — retired themes", () => {
       expect(out[0].message).toContain("removed");
     }
     expect(diagnoseCustom("@custom theme-dark { --color-brand-500: red; }", KEYS)).toEqual([]);
+  });
+
+  test("a name with an underscore, a non-ASCII or an invalid character is classified, not dropped", () => {
+    const css = `@custom { --foo_bar: 1; --spacing_x: 2; --spacing-a.b: 3; --: 4; --radius-大: 5px; --spacing-x /* c */: 6px; }`;
+    expect(diagnoseCustom(css, KEYS).map(({ property, reason }) => [property, reason])).toEqual([
+      ["--foo_bar", "unknown-prefix"],
+      ["--spacing_x", "unknown-prefix"],
+      ["--spacing-a.b", "unknown-prefix"],
+      ["--", "unknown-prefix"],
+    ]);
+    const { theme, unknown } = customToTheme(parseEntry(css).custom, KEYS);
+    expect(unknown).toEqual(["--foo_bar", "--spacing_x", "--spacing-a.b", "--"]);
+    expect(theme).toEqual({ radius: { 大: "5px" }, spacing: { x: "6px" } });
   });
 });
