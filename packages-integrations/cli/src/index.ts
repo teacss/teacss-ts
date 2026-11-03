@@ -759,6 +759,8 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       }
 
       if (configSources.has(absolutePath)) {
+        // A config source reconciling starts watching reports itself as added; the load that named it already read it.
+        if (type === "add" && configSourceState(absolutePath) === loadedConfigSourceStates.get(ctx)?.get(absolutePath)) return;
         await handleConfigSourceEvent(type, file);
       } else {
         await handleSourceEvent(type, file, absolutePath);

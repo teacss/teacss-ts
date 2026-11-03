@@ -820,6 +820,44 @@ it("warns about the config once at startup and again after an edit", async () =>
   }
 });
 
+it("reloads the config once when an entry edit starts importing an existing file", async () => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "teacss-cli-watch-import-once-")));
+  const output = join(root, "dist", "tea.css");
+  const entry = join(root, "src", "index.css");
+  const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
+  const reportInfo = spyOn(consola, "info").mockImplementation(ignoreLog);
+  const reloads = () => reportInfo.mock.calls.filter((call) => String(call[0]).startsWith("Watching for changes in")).length - 1;
+  for (const directory of ["src", "styles", "dist"]) mkdirSync(join(root, directory));
+  writeFileSync(join(root, "package.json"), "{}\n");
+  writeFileSync(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [[/^w:(\\d+)$/, ([, width]) => ({ width: width + "px" })]] };');
+  writeFileSync(entry, '@presets "../preset.mjs"; @teacss;');
+  writeFileSync(join(root, "src", "index.html"), '<div class="w:4"></div>\n');
+  writeFileSync(join(root, "styles", "theme.css"), '@safelist "w:7";\n');
+
+  try {
+    const session = await build({ cwd: root, patterns: ["src/*.html"], outFile: "dist/tea.css", watch: true, preflights: false });
+    try {
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("4px") && reloads() === 0, "the first write");
+      let writes = 0;
+      await applyUntilObserved(
+        () => {
+          writes++;
+          writeFileSync(entry, '@presets "../preset.mjs"; @import "../styles/theme.css"; @teacss;');
+        },
+        () => readFileSync(output, "utf8").includes("7px"),
+        "the new import to reload the entry",
+      );
+      await new Promise((resolve) => setTimeout(resolve, 1_000));
+      expect(reloads()).toBeLessThanOrEqual(writes);
+    } finally {
+      await session.dispose();
+    }
+  } finally {
+    reportInfo.mockRestore();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("stops watching config dependencies removed from a reloaded graph", async () => {
   const base = join(import.meta.dir, ".tmp");
   mkdirSync(base, { recursive: true });
