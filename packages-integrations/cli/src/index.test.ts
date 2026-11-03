@@ -313,6 +313,40 @@ it("adds nothing to an output that carries no directive", async () => {
   }
 });
 
+it("rebases the relative URLs of a merged CSS source onto the output's directory, and only there", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-rebase-"));
+  mkdirSync(join(root, "src/sub"), { recursive: true });
+  const unchanged = ['.b { mask: url(#m); background: url(/i.png), url(//cdn.test/i.png), url(https://cdn.test/i.png), url("data:image/png;base64,AA=="); }', '.c { content: "url(./i.png)"; } /* url(./i.png) @import "./x.css"; */'];
+  const source = ['@import "./x.css";', "@import url(x.css) print;", ".a { background: url(./i.png), url(\"../j.png\"), URL( 'k.png?v=1#top' ); }", ...unchanged].join("\n");
+  const rebased = ['@import "../src/sub/x.css";', "@import url(../src/sub/x.css) print;", ".a { background: url(../src/sub/i.png), url(\"../src/j.png\"), URL( '../src/sub/k.png?v=1#top' ); }", ...unchanged].join("\n");
+  writeFileSync(join(root, "src/sub/z.css"), source);
+  const options = { cwd: root, patterns: ["src/**/*.css"], preset: "standard" as const, preflights: false };
+  const write = spyOn(process.stdout, "write").mockImplementation(() => true);
+  try {
+    await build({ ...options, outFile: "out/tea.css" });
+    expect(readFileSync(join(root, "out/tea.css"), "utf8")).toStartWith(`${rebased}\n`);
+    await build({ ...options, outFile: "src/sub/tea.css" });
+    expect(readFileSync(join(root, "src/sub/tea.css"), "utf8")).toStartWith(`${source}\n`);
+    await build({ ...options, stdout: true });
+    expect(write.mock.calls.map(([chunk]) => String(chunk)).join("")).toStartWith(`${source}\n`);
+  } finally {
+    write.mockRestore();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("escapes the directory names a rebased URL gains", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-rebase-escape-"));
+  mkdirSync(join(root, "src/my dir#1 (old)"), { recursive: true });
+  writeFileSync(join(root, "src/my dir#1 (old)/z.css"), ".a { background: url(./i.png), url('../j.png'); }");
+  try {
+    await build({ cwd: root, patterns: ["src/**/*.css"], outFile: "tea.css", preset: "standard", preflights: false });
+    expect(readFileSync(join(root, "tea.css"), "utf8")).toEqual(".a { background: url(./src/my%20dir%231%20%28old%29/i.png), url('./src/j.png'); }");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("replaces the output in one step, keeps its mode and leaves no temporary file", async () => {
   await withProject(async (root) => {
     const output = join(root, "out.css");

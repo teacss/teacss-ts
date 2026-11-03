@@ -1,4 +1,5 @@
 import { existsSync, promises as fs, watch as watchFileSystem } from "node:fs";
+import { posix } from "node:path";
 import process from "node:process";
 import { ROLE_DIRECTIVES, scanTopLevelAtRules } from "@teacss/config";
 import { createSourceDeclarationCheck, planSourceWatches, probeSourceDeclarations, SourceWatchRegistry, scanSourceFiles, sourceDeclarationMemberPaths, sourceDeclarationStateOf, sourceDeclarationWatchTargets } from "@teacss/config/internal/source-scan";
@@ -238,6 +239,32 @@ async function writeOutput(file: string, css: string) {
     if (process.platform !== "win32" && code !== "EACCES" && code !== "EPERM" && code !== "EBUSY" && code !== "EXDEV") throw error;
     await fs.writeFile(target, css, "utf-8");
   }
+}
+
+const CSS_COMMENT = String.raw`/\*[\s\S]*?(?:\*/|$)`;
+const CSS_ESCAPE = String.raw`\\[\s\S]`;
+const CSS_STRING_WITH_URL_LEAD = String.raw`(?<lead>@import\s*|(?<![\w-])url\(\s*)?(?<quote>["'])(?<quoted>(?:\\[\s\S]|(?!\k<quote>)[^\\\n])*)\k<quote>`;
+const CSS_UNQUOTED_URL = String.raw`(?<![\w-])(?<urlLead>url\(\s*)(?<unquoted>(?:\\[\s\S]|[^\s"'()\\])+)(?=\s*\))`;
+const CSS_URL_RE = new RegExp([CSS_COMMENT, CSS_ESCAPE, CSS_STRING_WITH_URL_LEAD, CSS_UNQUOTED_URL].join("|"), "gi");
+
+const ANCHORED_URL_RE = /^(?:[a-z][\w+.-]*:|[#/?\\])/i;
+
+const encodeUrlPath = (path: string) => path.replace(/[\t\n\f\r "#%'()?\\]/g, (char) => `%${char.charCodeAt(0).toString(16).padStart(2, "0").toUpperCase()}`);
+
+function rebaseCssUrls(css: string, fromDir: string, toDir: string) {
+  if (fromDir === toDir) return css;
+  const prefix = encodeUrlPath(relative(toDir, fromDir));
+  const rebase = (url: string) => {
+    if (!url || ANCHORED_URL_RE.test(url)) return url;
+    const pathEnd = url.search(/[#?]|$/);
+    const path = posix.join(prefix, url.slice(0, pathEnd));
+    return `${path.startsWith(".") ? "" : "./"}${path}${url.slice(pathEnd)}`;
+  };
+  return css.replace(CSS_URL_RE, (...match) => {
+    const { lead, quote, quoted, urlLead, unquoted }: Partial<Record<string, string>> = match.at(-1);
+    if (unquoted !== undefined) return `${urlLead}${rebase(unquoted)}`;
+    return lead === undefined || quoted === undefined ? match[0] : `${lead}${quote}${rebase(quoted)}${quote}`;
+  });
 }
 
 async function parseEntries(options: ResolvedCliOptions, cache: Map<string, FileEntryItem[]>) {
@@ -647,12 +674,14 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
   const rewriter = [];
   const css = [];
   const annotateCssSources = !process.env.CI && process.env.NODE_ENV !== "test" && !options.minify;
+  const outFileResolved = resolve(options.cwd, outFile);
 
   for (const file of files) {
     const prepared = preparedFiles.get(file)!;
     const { input } = prepared;
     if (input && file.id.endsWith(".css")) {
-      css.push(annotateCssSources ? `/* Source: ${relative(options.cwd, file.id)} */\n${input}`.trim() : input);
+      const sourceCss = options.stdout ? input : rebaseCssUrls(input, dirname(file.id), dirname(outFileResolved));
+      css.push(annotateCssSources ? `/* Source: ${relative(options.cwd, file.id)} */\n${sourceCss}`.trim() : sourceCss);
     } else {
       prepared.tokens.forEach((token) => tokens.add(token));
     }
@@ -706,7 +735,6 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
     debugDetailsTable(options, outFile, files);
   }
 
-  const outFileResolved = resolve(options.cwd, outFile);
   const dir = dirname(outFileResolved);
   if (!existsSync(dir)) await fs.mkdir(dir, { recursive: true });
   await writeOutput(outFileResolved, sealOutput(await writeBundledAssets(finalCss, outFileResolved)));
