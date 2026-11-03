@@ -25,6 +25,11 @@ the last `@` segment of a token whose conditions no variant resolves, so
 `p:4@ho` suggests `p:4@hover`. The Standard preset adds its condition names
 this way.
 
+With `matchType: "fuzzy"`, every expansion of every template is a candidate.
+Candidates are scored as teacss-rs scores them with nucleo-matcher, exactly
+for ASCII text. Higher scores come first, then shorter suggestions, then
+code-unit order. A template with more than 50,000 expansions offers none.
+
 Results are bounded to 1,000 suggestions and 600,000 characters. Candidate
 scanning, template concurrency, and caching also have independent limits.
 Completion output follows the generator's resolved configuration.

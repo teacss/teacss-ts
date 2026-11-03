@@ -829,6 +829,53 @@ function isUsableThemeKey(key: string) {
   return !!key && key[0] !== "_" && !ignoredThemeKeys.includes(key);
 }
 
+export function getTemplateExpansionChoices(parts: readonly AutocompleteTemplatePart[], themeLeaves: Map<Record<string, unknown>, string[] | undefined>) {
+  if (!parts.length) return;
+  const choices: string[][] = [];
+  let expansions = 1;
+  for (const part of parts) {
+    const values = part.type === "static" ? [part.value] : part.type === "group" ? part.values : getThemePartLeaves(part.objects, themeLeaves);
+    if (!values?.length) return;
+    expansions *= values.length;
+    if (expansions > maxGroupExpansion) return;
+    choices.push(values);
+  }
+  return choices;
+}
+
+function getThemePartLeaves(objects: readonly Record<string, unknown>[], themeLeaves: Map<Record<string, unknown>, string[] | undefined>) {
+  if (objects.length === 1) return getThemeLeaves(objects[0], themeLeaves);
+  const leaves = new Set<string>();
+  for (const object of objects) {
+    const objectLeaves = getThemeLeaves(object, themeLeaves);
+    if (!objectLeaves) return;
+    for (const leaf of objectLeaves) leaves.add(leaf);
+  }
+  return [...leaves];
+}
+
+function getThemeLeaves(object: Record<string, unknown>, themeLeaves: Map<Record<string, unknown>, string[] | undefined>) {
+  if (!themeLeaves.has(object)) themeLeaves.set(object, collectThemeLeaves(object));
+  return themeLeaves.get(object);
+}
+
+function collectThemeLeaves(object: Record<string, unknown>) {
+  const leaves = new Set<string>();
+  const visit = (current: Record<string, unknown>, path: string): boolean => {
+    for (const key of Object.keys(current)) {
+      if (!isUsableThemeKey(key)) continue;
+      const value = current[key];
+      if (value === null || value === undefined) continue;
+      const leaf = path ? `${path}-${key}` : key;
+      const nested = typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : undefined;
+      if (!nested || (Object.hasOwn(nested, "DEFAULT") && nested.DEFAULT !== null && nested.DEFAULT !== undefined)) leaves.add(leaf);
+      if (leaves.size > maxGroupExpansion || (nested && !visit(nested, leaf))) return false;
+    }
+    return true;
+  };
+  return visit(object, "") ? [...leaves] : undefined;
+}
+
 interface ThemeScanWork {
   initial: number;
   remaining: number;

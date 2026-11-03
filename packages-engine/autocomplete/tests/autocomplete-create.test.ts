@@ -643,6 +643,18 @@ test("caps final fuzzy suggestions from public autocomplete", async () => {
   expect((await autocomplete.suggest("it")).length).toEqual(1_000);
 });
 
+test("ranks every function-provided fuzzy candidate, not the first ones offered", async () => {
+  const suffix = "x".repeat(64);
+  const values = Array.from({ length: 250_000 }, (_, index) => `item:${(249_999 - index).toString().padStart(6, "0")}-${suffix}`);
+  const generator = await createGenerator({
+    autocomplete: {
+      templates: [(input) => (input === "it" ? values : [])],
+    },
+  });
+
+  expect(await createAutocomplete(generator, { matchType: "fuzzy" }).suggest("it")).toEqual(values.slice(-1_000).reverse());
+}, 10_000);
+
 test("caps aggregate prefix suggestions across parsed templates", async () => {
   const values = Array.from({ length: 1_000 }, (_, index) => `value-${index}`).join("|");
   const autocomplete = createAutocomplete(
@@ -670,20 +682,35 @@ test("caps and deduplicates prefix suggestions across variant branches", async (
   expect(new Set(suggestions).size).toEqual(1_000);
 });
 
-test("keeps source order for an allowed empty fuzzy query", async () => {
+test("orders an allowed empty fuzzy query by length, then by code unit", async () => {
   const generator = await createGenerator({
     rules: [
       ["value:longer", { value: "value:longer" }],
       ["value:x", { value: "value:x" }],
       ["value:mid", { value: "value:mid" }],
+      ["value:abc", { value: "value:abc" }],
     ],
   });
   const autocomplete = createAutocomplete(generator, { matchType: "fuzzy" });
 
-  expect(await autocomplete.suggest("", true)).toEqual(["value:longer", "value:x", "value:mid"]);
+  expect(await autocomplete.suggest("", true)).toEqual(["value:x", "value:abc", "value:mid", "value:longer"]);
 });
 
-test("keeps single-character fuzzy parsed suggestions prefix-only", async () => {
+test("orders fuzzy matches by teacss-rs's score, then length, then code unit", async () => {
+  const autocomplete = createAutocomplete(
+    await createGenerator({
+      rules: ["x:ab", "x:a-b", "x:b", "bg-color:red", "p-b:1", "p:12", "p:1", "z:ed", "Z:ed"].map((name): Rule => [name, { value: name }]),
+    }),
+    { matchType: "fuzzy" },
+  );
+
+  expect(await autocomplete.suggest("b")).toEqual(["bg-color:red", "x:b", "p-b:1", "x:a-b", "x:ab"]);
+  expect(await autocomplete.suggest("p:1")).toEqual(["p:1", "p:12", "p-b:1"]);
+  expect(await autocomplete.suggest("Z")).toEqual(["Z:ed"]);
+  expect(await autocomplete.suggest("z")).toEqual(["Z:ed", "z:ed"]);
+});
+
+test("matches one fuzzy character anywhere in a parsed suggestion", async () => {
   const autocomplete = createAutocomplete(
     await createGenerator({
       autocomplete: { templates: ["(alpha|beta)"] },
@@ -691,11 +718,11 @@ test("keeps single-character fuzzy parsed suggestions prefix-only", async () => 
     { matchType: "fuzzy" },
   );
 
-  expect(await autocomplete.suggest("e")).toEqual([]);
+  expect(await autocomplete.suggest("e")).toEqual(["beta"]);
   expect(await autocomplete.suggest("al")).toEqual(["alpha"]);
 });
 
-test("does not recover through a leading static prefix for one-character fuzzy input", async () => {
+test("ranks one fuzzy character at a word start above one inside a word", async () => {
   const autocomplete = createAutocomplete(
     await createGenerator({
       autocomplete: { templates: ["x-(alpha|beta)"] },
@@ -703,7 +730,7 @@ test("does not recover through a leading static prefix for one-character fuzzy i
     { matchType: "fuzzy" },
   );
 
-  expect(await autocomplete.suggest("a")).toEqual([]);
+  expect(await autocomplete.suggest("a")).toEqual(["x-alpha", "x-beta"]);
   expect(await autocomplete.suggest("al")).toEqual(["x-alpha"]);
 });
 
@@ -853,33 +880,20 @@ test("ranks parsed prefix suggestions fairly across templates", async () => {
   expect(suggestions.includes("tm")).toEqual(true);
 });
 
-test("recovers fuzzy choices behind a real static template prefix", async () => {
-  const nonEndpointGenerator = await createGenerator({
-    autocomplete: {
-      templates: [`x-(a|m|z)(a|n|y)(a|o|x)${"(a|b)".repeat(16)}`],
-    },
-  });
-  const endpointGenerator = await createGenerator({
-    autocomplete: {
-      templates: [`x-(a|z)(a|y)(a|x)(a|w)${"(a|b)".repeat(16)}`],
-    },
-  });
-
-  expect((await createAutocomplete(nonEndpointGenerator, { matchType: "fuzzy" }).suggest("mno")).some((suggestion) => suggestion.startsWith("x-mno"))).toEqual(true);
-  expect((await createAutocomplete(endpointGenerator, { matchType: "fuzzy" }).suggest("zyxw")).some((suggestion) => suggestion.startsWith("x-zyxw"))).toEqual(true);
-});
-
-test("recovers a non-prefix fuzzy subsequence across several dynamic axes", async () => {
+test("matches a fuzzy subsequence across dynamic axes and skips a template past 50,000 expansions", async () => {
   const autocomplete = createAutocomplete(
     await createGenerator({
       autocomplete: {
-        templates: [`q-(a|z)(a|y)(a|x)(a|w)${"(a|b)".repeat(16)}`],
+        templates: [`yxw-${"(a|b)".repeat(16)}`, `r-(a|z)(a|y)(a|x)(a|w)${"(a|b)".repeat(11)}`],
       },
     }),
     { matchType: "fuzzy" },
   );
 
-  expect((await autocomplete.suggest("yxw")).some((suggestion) => suggestion.startsWith("q-ayxw"))).toEqual(true);
+  const suggestions = await autocomplete.suggest("yxw");
+  expect(suggestions.length).toEqual(1_000);
+  expect(suggestions.every((suggestion) => suggestion.startsWith("r-"))).toEqual(true);
+  expect(suggestions[0]).toEqual(`r-ayxw${"a".repeat(11)}`);
 });
 
 test("recovers late function candidates without sending the full source to fuzzy matching", async () => {
