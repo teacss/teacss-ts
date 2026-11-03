@@ -435,8 +435,8 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
     // With lightningcss doing both steps, Vite's preprocessing only inlines @import; the minify pass
     // below applies the same options plus targets, so a stylesheet without @import skips it.
     if (lightningcss && cssMinify === "lightningcss" && !/@import/i.test(prepared)) return minifyWithLightningcss(prepared, filename, config);
-    const preprocessConfig = { ...config, build: { ...config.build, cssMinify: lightningcss ? false : cssMinify } };
-    const output = (await preprocessCSS(prepared, filename, preprocessConfig)).code;
+    // preprocessCSS never minifies a stylesheet, so it needs no cssMinify override.
+    const output = (await preprocessCSS(prepared, filename, config)).code;
     if (!cssMinify) return output;
 
     if (cssMinify === "esbuild") {
