@@ -483,11 +483,12 @@ it("leaves a bare specifier or a bundler alias as written, and rebases a bare na
   writeFileSync(join(root, "node_modules/fakepkg/style.css"), ".pkg{color:red}\n");
   writeFileSync(join(root, "src/sub/img.png"), "");
   writeFileSync(join(root, "src/sub/my img.png"), "");
+  writeFileSync(join(root, "src/sub/a(1).png"), "");
   const kept = ['@import "fakepkg/style.css";', '@import "@fontsource/inter/400.css";', ".a { background: url(@/assets/logo.png), url(~/x.png), url(missing.png); }"];
-  writeFileSync(join(root, "src/sub/z.css"), [...kept, ".b { background: url(img.png), url(my%20img.png), url(./gone.png); }"].join("\n"));
+  writeFileSync(join(root, "src/sub/z.css"), [...kept, '.b { background: url(img.png), url(my%20img.png), url(./gone.png), url(my\\ img.png), url("my\\20 img.png"), url(a\\(1\\).png); }'].join("\n"));
   try {
     await build({ cwd: root, patterns: ["src/**/*.css"], outFile: "out/tea.css", preset: "standard", preflights: false });
-    expect(readFileSync(join(root, "out/tea.css"), "utf8")).toStartWith([...kept, ".b { background: url(../src/sub/img.png), url(../src/sub/my%20img.png), url(../src/sub/gone.png); }"].join("\n"));
+    expect(readFileSync(join(root, "out/tea.css"), "utf8")).toStartWith([...kept, '.b { background: url(../src/sub/img.png), url(../src/sub/my%20img.png), url(../src/sub/gone.png), url(../src/sub/my\\ img.png), url("../src/sub/my\\20 img.png"), url(../src/sub/a\\(1\\).png); }'].join("\n"));
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

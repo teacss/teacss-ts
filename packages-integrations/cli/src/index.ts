@@ -267,11 +267,13 @@ const IMAGE_SET_FUNCTIONS = new Set(["image-set", "-webkit-image-set"]);
 const encodeUrlPath = (path: string) => path.replace(/[\t\n\f\r "#%'()?\\]/g, (char) => `%${char.charCodeAt(0).toString(16).padStart(2, "0").toUpperCase()}`);
 const dotRelative = (path: string) => (path.startsWith(".") ? path : `./${path}`);
 
+/** The file name a URL path names, with its CSS escapes and percent escapes read. */
 function decodeUrlPath(path: string) {
+  const unescaped = path.replace(/\\(?:([\da-f]{1,6})[ \t\n\f]?|([^\n\r\f]))/gi, (_, hex: string | undefined, char: string | undefined) => (hex ? String.fromCodePoint(Math.min(Number.parseInt(hex, 16), 0x10ffff) || 0xfffd) : char!));
   try {
-    return decodeURIComponent(path);
+    return decodeURIComponent(unescaped);
   } catch {
-    return path;
+    return unescaped;
   }
 }
 
