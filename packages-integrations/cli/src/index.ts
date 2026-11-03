@@ -299,6 +299,11 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
       }
       // false: discard CSS files
     });
+
+    // An output whose sources are gone regenerates empty rather than keeping stale CSS.
+    for (const key of [outFile, singleKey]) {
+      if (cache.has(key) && !newCache.has(key)) newCache.set(key, []);
+    }
   }
 
   for (const entries of reusableEntries.values()) {
@@ -330,6 +335,8 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
    */
   const fileCache = new Map<string, FileEntryItem[]>();
   const fileEntryCacheState = createFileEntryCacheState();
+  /** Multi-mode outputs this watch run wrote; a run never removes a file it did not write. */
+  const writtenMultiOutputs = new Set<string>();
   const configResult = await initializeConfig(_options);
   const options = await resolveOptions(_options, configResult.config, configResult.ctx);
   const logger = options.stdout ? createConsola({ stderr: process.stderr, stdout: process.stderr }) : consola;
@@ -387,7 +394,20 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       outputs.flatMap(([, entries]) => entries),
       fileEntryCacheState,
     );
-    return Promise.all(outputs.map(([outFile, entries]) => generateSingle(options, outFile, entries, prepared)));
+    const results = await Promise.all(outputs.map(([outFile, entries]) => generateSingle(options, outFile, entries, prepared)));
+    if (options.watch && !options.stdout) await reconcileMultiOutputs(options);
+    return results;
+  }
+
+  async function reconcileMultiOutputs(options: ResolvedCliOptions) {
+    for (const output of writtenMultiOutputs) {
+      if (fileCache.has(output)) continue;
+      writtenMultiOutputs.delete(output);
+      await fs.rm(resolve(options.cwd, output), { force: true });
+    }
+    for (const output of fileCache.keys()) {
+      if (isMultiOutputPath(options.cwd, resolve(options.cwd, output))) writtenMultiOutputs.add(output);
+    }
   }
 
   async function startWatcher(): Promise<CliWatchSession> {
@@ -562,6 +582,8 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
           }
         }
         await ctx.extract("", absolutePath);
+        // Multi-mode output names depend on which sources remain.
+        if (options.entries.some((entry) => entry.splitCss === "multi")) rescanBeforeBuild = true;
       } else if (type === "add") {
         logger.log(`${green(type)} ${dim(file)}`);
         await parseEntries(options, fileCache);

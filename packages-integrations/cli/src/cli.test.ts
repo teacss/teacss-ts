@@ -360,6 +360,57 @@ it("settles in watch mode when font output lands in a watched root", async () =>
   }
 }, 30_000);
 
+async function waitUntil(check: () => boolean, message: string) {
+  for (let attempt = 0; attempt < 400; attempt++) {
+    if (check()) return;
+    await new Promise((done) => setTimeout(done, 50));
+  }
+  throw new Error(`timed out waiting for ${message}`);
+}
+
+it("clears the output in watch mode when a removed directory held the last sources", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-watch-empty-"));
+  dirs.push(dir);
+  const output = join(dir, "tea.css");
+  const read = () => (existsSync(output) ? readFileSync(output, "utf8") : "");
+  mkdirSync(join(dir, "src", "x"), { recursive: true });
+  writeFileSync(join(dir, "src", "x", "index.html"), '<div class="p:4"></div>\n');
+
+  const child = spawn("node", [bin, "src/**/*.html", "--preset", "standard", "--no-preflights", "-w", "-o", "tea.css"], { cwd: dir, stdio: "ignore" });
+  try {
+    await waitUntil(() => read().includes("padding:"), "the first build");
+    rmSync(join(dir, "src", "x"), { recursive: true });
+    await waitUntil(() => !read().includes("padding:"), "the stale utility to go");
+    expect(existsSync(output)).toEqual(true);
+  } finally {
+    child.kill();
+  }
+}, 30_000);
+
+it("removes a multi-mode output this watch run wrote when its source is deleted", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-watch-multi-"));
+  dirs.push(dir);
+  for (const name of ["earlier", "one", "two", "three"]) writeFileSync(join(dir, `${name}.css`), `.${name} { color: red; }\n`);
+  const args = [bin, "*.css", "--split-css", "multi", "--preset", "standard", "--no-preflights", "-o", "bundle.css"];
+  const outputs = (name: string) => readdirSync(dir).filter((file) => new RegExp(`^${name}-[\\da-z]{6}\\.css$`).test(file));
+
+  expect(spawnSync("node", args, { cwd: dir, encoding: "utf8" }).status).toEqual(0);
+  expect(outputs("earlier")).toHaveLength(1);
+  rmSync(join(dir, "earlier.css"));
+
+  const child = spawn("node", [...args, "-w"], { cwd: dir, stdio: "ignore" });
+  try {
+    await new Promise((done) => setTimeout(done, 1_500));
+    rmSync(join(dir, "one.css"));
+    await waitUntil(() => outputs("one").length === 0, "the output of the deleted source to go");
+    expect(outputs("two")).toHaveLength(1);
+    expect(outputs("three")).toHaveLength(1);
+    expect(outputs("earlier")).toHaveLength(1);
+  } finally {
+    child.kill();
+  }
+}, 30_000);
+
 it("keeps multi-mode output names when the project moves", () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-cli-multi-moved-"));
   dirs.push(dir);
