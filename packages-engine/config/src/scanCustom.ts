@@ -55,8 +55,8 @@ function skipString(css: string, start: number, end: number): number {
   return end;
 }
 
-/** Past the `)` of an unquoted `url(` at `start`; `start` when none starts there or it never closes. */
-function skipUnquotedUrl(css: string, start: number): number {
+/** @internal Past the `)` of an unquoted `url(` at `start`; `start` when none starts there or it never closes. */
+export function skipUnquotedUrl(css: string, start: number): number {
   if (css.slice(start, start + 4).toLowerCase() !== "url(" || URL_NAME_BEFORE_RE.test(css[start - 1] ?? "")) return start;
   let i = start + 4;
   while (CSS_SPACE_RE.test(css[i] ?? "")) i++;
@@ -225,6 +225,8 @@ function findValueEnd(css: string, start: number, end: number): number {
     const char = css[i];
     if (char === "/" && css[i + 1] === "*") i = skipComment(css, i, end) - 1;
     else if (char === '"' || char === "'") i = skipString(css, i, end) - 1;
+    else if (char === "\\") i++;
+    else if (skipUnquotedUrl(css, i) > i) i = skipUnquotedUrl(css, i) - 1;
     else if (char === "(") closers.push(")");
     else if (char === "[") closers.push("]");
     else if (char === "{") closers.push("}");
