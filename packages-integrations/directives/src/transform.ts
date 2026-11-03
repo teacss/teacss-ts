@@ -266,7 +266,7 @@ function rejectThemeCalls(walk: Walk, span: Span) {
   if (themeCalls(walk, span).length) throw new Error(`[@teacss] theme() cannot be resolved in "${walk.source.slice(...span).trim()}"; use it in a declaration value, an at-rule condition or a preprocessor value${walk.filename ? ` in ${walk.filename}` : ""}`);
 }
 
-/** `icon()` is a `url()`, which no at-rule prelude reads; in a preprocessor file a function of its own may share the name. */
+/** `icon()` is a `url()`, which no selector or at-rule prelude reads; in a preprocessor file a function of its own may share the name. */
 function rejectIconCalls({ source, hasFn, filename }: Walk, [start, end]: Span) {
   const text = source.slice(start, end);
   if (!hasFn || !hasIconFn(text)) return;
@@ -288,6 +288,7 @@ async function resolveThemeCalls(walk: Walk, span: Span, property: string | unde
 async function walkHead(walk: Walk, span: Span): Promise<string> {
   if (walk.preprocessor) return resolveThemeCalls(walk, span, "value", walk.literalColors);
   rejectThemeCalls(walk, span);
+  rejectIconCalls(walk, span);
   return walk.source.slice(...span);
 }
 

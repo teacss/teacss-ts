@@ -292,6 +292,19 @@ it("rejects icon() in a plain CSS at-rule prelude", async () => {
   }
 });
 
+it("rejects icon() in a plain CSS selector, as it does theme()", async () => {
+  for (const css of [".a:is(icon('lucide-house')) { color: red }", '.a[x="y"]:nth-child(icon("lucide-house")) { color: red }']) {
+    await expect(transform("a.css", css)).rejects.toThrow("icon() cannot be resolved in");
+  }
+});
+
+expectOutputs("a selector's icon() is left alone where it is no TeaCSS call", [
+  ["a.scss", ".a:is(icon('dark')) { color: red }", ".a:is(icon('dark')) { color: red }"],
+  ["a.less", ".a:is(icon('dark')) { color: red }", ".a:is(icon('dark')) { color: red }"],
+  ["a.css", ".a[data-x=\"icon('dark')\"] { color: red }", ".a[data-x=\"icon('dark')\"] { color: red }"],
+  ["a.css", ".my-icon:is(.b) { color: red }", ".my-icon:is(.b) { color: red }"],
+]);
+
 expectOutputs("an at-rule prelude's icon() is left alone where it is no TeaCSS call", [
   ["a.scss", "@if icon('dark') == 1 { .a { color: red } }", "@if icon('dark') == 1 { .a { color: red } }"],
   ["a.scss", "@media (x: icon('dark')) { .a { color: red } }", "@media (x: icon('dark')) { .a { color: red } }"],
