@@ -40,10 +40,13 @@ export type { CliOptions, CliWatchSession } from "./types";
 const FILE_READ_BATCH_SIZE = 32;
 const declarationSnapshots = new WeakMap<object, ReturnType<typeof sourceDeclarationStateOf>>();
 const loadedConfigSourceStates = new WeakMap<object, Map<string, string>>();
+const configLoadStarts = new WeakMap<object, number>();
 
-function configSourceState(file: string) {
+function configSourceState(file: string, loadStartedAt = Number.POSITIVE_INFINITY) {
   try {
     const stats = statSync(file);
+    // A file written in a later millisecond than the load began may hold an edit the load did not read.
+    if (Math.floor(stats.mtimeMs) > loadStartedAt) return "written while loading";
     return `${stats.mtimeMs}:${stats.ctimeMs}:${stats.size}:${stats.ino}`;
   } catch (error) {
     return (error as NodeJS.ErrnoException).code ?? String(error);
@@ -118,14 +121,17 @@ async function resolveOptions(options: CliOptions, userConfig: ResolvedConfig, c
 
 export async function initializeConfig(options: CliOptions) {
   const { cwd = process.cwd(), config: configPath, preset } = options;
+  // Creating the context starts the first load.
+  const loadStartedAt = Date.now();
   // Always register the directives transformer so `@apply` (+ `@screen`/`theme()`/
   // `icon()`) is inlined in `.css` — not only the no-config fallback path.
   // Diagnostics are opt-in: `--unmatched warn|error` flows into the context
   // defaults (an explicit config-file `unmatched` still wins).
   const ctx = createContext<UserConfig>(configPath, { transformers: [transformerDirectives()], ...(options.unmatched !== undefined ? { unmatched: options.unmatched } : {}) }, (result) => {
     declarationSnapshots.set(ctx, sourceDeclarationStateOf(result));
-    loadedConfigSourceStates.set(ctx, new Map(resolveConfigWatchFiles(cwd, configPath, result.sources).map((file) => [file, configSourceState(file)])));
+    loadedConfigSourceStates.set(ctx, new Map(resolveConfigWatchFiles(cwd, configPath, result.sources).map((file) => [file, configSourceState(file, configLoadStarts.get(ctx))])));
   });
+  configLoadStarts.set(ctx, loadStartedAt);
   await ctx.updateRoot(cwd);
   await applyStandalonePreset(ctx, preset);
 
@@ -706,6 +712,7 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       }
       let operationError: { cause: unknown } | undefined;
       try {
+        configLoadStarts.set(ctx, Date.now());
         await ctx.reloadConfig();
         if (_options.preset) await applyStandalonePreset(ctx, _options.preset);
         const newOptions = await resolveOptions(_options, ctx.generator.config, ctx);
