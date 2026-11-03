@@ -579,12 +579,12 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
         if (!disposed) void debouncedBuild();
         return;
       }
+      if (isOutputFile(options.cwd, fileCache.keys(), absolutePath)) return;
       if (type === "addDir" || type === "unlinkDir") {
         rescanBeforeBuild = true;
         void debouncedBuild();
         return;
       }
-      if (isOutputFile(options.cwd, fileCache.keys(), absolutePath)) return;
 
       if (configSources.has(absolutePath)) {
         await handleConfigSourceEvent(type, file);

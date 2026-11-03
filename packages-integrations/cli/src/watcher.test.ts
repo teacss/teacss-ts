@@ -288,13 +288,19 @@ it("ignores .git and node_modules below the project, wherever the project lives"
     await waitForWatcherReady(watcher);
     writeFileSync(join(root, ".git", "HEAD"), "ref\n");
     writeFileSync(join(root, "node_modules", "dep", "index.js"), "1\n");
-    writeFileSync(join(root, "src", ".gitlab", "ci.html"), "1\n");
-    await waitFor(() => seen.includes(join("src", ".gitlab", "ci.html")), "the tracked file to be reported");
+    await writeUntilObserved(join(root, "src", ".gitlab", "ci.html"), `${Date.now()}\n`, () => seen.includes(join("src", ".gitlab", "ci.html")), "the tracked file to be reported");
     expect(seen.filter((file) => file.split(sep).some((segment) => segment === ".git" || segment === "node_modules"))).toEqual([]);
   } finally {
     await watcher.close();
     rmSync(workspace, { recursive: true, force: true });
   }
+});
+
+it("treats the font directory beside an output as output", () => {
+  expect(isOutputFile("/repo", ["src/tea.css"], "/repo/src/teacss-fonts")).toEqual(true);
+  expect(isOutputFile("/repo", ["src/tea.css"], "/repo/src/teacss-fonts/teacss-abc.woff2")).toEqual(true);
+  expect(isOutputFile("/repo", ["src/tea.css"], "/repo/src/teacss-fonts-notes.html")).toEqual(false);
+  expect(isOutputFile("/repo", ["src/tea.css"], "/repo/teacss-fonts/teacss-abc.woff2")).toEqual(false);
 });
 
 it("returns independently disposable watch sessions", async () => {

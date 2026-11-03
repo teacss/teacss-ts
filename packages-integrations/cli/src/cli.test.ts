@@ -1,6 +1,6 @@
 import { afterEach, expect, it } from "bun:test";
-import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { spawn, spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -336,6 +336,29 @@ it("does not rescan a multi-mode output whose source file was deleted", () => {
     expect(readFileSync(join(dir, file), "utf8").split("/* Source:").length - 1).toBeLessThan(2);
   }
 });
+
+// Node, not the in-process watcher: Bun's file watching does not deliver the events of this loop.
+it("settles in watch mode when font output lands in a watched root", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-watch-fonts-"));
+  dirs.push(dir);
+  const fonts = join(dir, "src", "teacss-fonts");
+  mkdirSync(join(dir, "src"));
+  writeFileSync(join(dir, "src", "index.html"), '<p class="font-family:sans">Hello</p>\n');
+  const fontTimes = () => readdirSync(fonts).map((file) => statSync(join(fonts, file)).mtimeMs);
+  const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+  const child = spawn("node", [bin, "src/*.html", "--preset", "standard", "-w", "-o", "src/tea.css"], { cwd: dir, stdio: "ignore" });
+  try {
+    for (let attempt = 0; attempt < 300 && !(existsSync(fonts) && readdirSync(fonts).length > 0); attempt++) await pause(50);
+    expect(fontTimes().length).toBeGreaterThan(0);
+    await pause(1_000);
+    const settled = fontTimes();
+    await pause(1_000);
+    expect(fontTimes()).toEqual(settled);
+  } finally {
+    child.kill();
+  }
+}, 30_000);
 
 it("keeps multi-mode output names when the project moves", () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-cli-multi-moved-"));

@@ -1,8 +1,11 @@
 import { expect, spyOn, test } from "bun:test";
 import { createHash } from "node:crypto";
+import { mkdtempSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import * as cssTree from "css-tree";
 import { parse, walk } from "css-tree";
-import { collectBundledAssets, rewriteBundledAssets } from "./bundled-assets";
+import { collectBundledAssets, rewriteBundledAssets, writeBundledAssets } from "./bundled-assets";
 
 const bytes = Buffer.from("wOF2test font fixture");
 const digest = createHash("sha256").update(bytes).digest("hex");
@@ -19,6 +22,23 @@ test("rewrites only real owned CSS URLs and emits each resource once", async () 
   expect(emitted).toEqual([digest]);
   expect(output.toString()).toBe(`/* url('${url}') */a{content:"url('${url}')";src:url("fonts/font.woff2");--font:url("fonts/font.woff2");background:url('${authored}')}`);
   expect(output.generateMap({ hires: true }).mappings).not.toBe("");
+});
+
+test("keeps a written font untouched and replaces a truncated one", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-bundled-assets-"));
+  const font = join(dir, "teacss-fonts", `teacss-${digest}.woff2`);
+  try {
+    await writeBundledAssets(`a{src:url('${url}')}`, join(dir, "tea.css"));
+    utimesSync(font, 1, 1);
+    await writeBundledAssets(`a{src:url('${url}')}`, join(dir, "tea.css"));
+    expect(statSync(font).mtimeMs).toBe(1000);
+
+    writeFileSync(font, bytes.subarray(0, 4));
+    await writeBundledAssets(`a{src:url('${url}')}`, join(dir, "tea.css"));
+    expect(readFileSync(font)).toEqual(bytes);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("rejects changed bytes with an intact owned digest", () => {

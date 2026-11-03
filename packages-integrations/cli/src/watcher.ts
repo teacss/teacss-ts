@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import process from "node:process";
 import { entryDiscoveryFiles } from "@teacss/config";
+import { BUNDLED_ASSET_DIRECTORY } from "@teacss/runtime/internal/bundled-assets";
 import type { FSWatcher } from "chokidar";
 import { basename, dirname, join, normalize, relative, resolve } from "pathe";
 import { debounce } from "perfect-debounce";
@@ -129,7 +130,7 @@ export function isOutputFile(cwd: string, outputFiles: Iterable<string>, file: s
   const absoluteFile = resolve(cwd, file);
   for (const outputFile of outputFiles) {
     const output = resolve(cwd, outputFile);
-    if (output === absoluteFile || outputTempPath(output) === absoluteFile) return true;
+    if (output === absoluteFile || outputTempPath(output) === absoluteFile || watchPathContains(join(dirname(output), BUNDLED_ASSET_DIRECTORY), absoluteFile)) return true;
   }
   return false;
 }
