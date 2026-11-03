@@ -521,6 +521,17 @@ it("leads a merged output with a @charset only when it declares UTF-8, and drops
   }
 });
 
+it("leaves a final @import that ends in an escape where it stands, since a semicolon after it would be escaped", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-hoist-escape-"));
+  writeFileSync(join(root, "a.css"), '.a{color:red}\n@import "x.css" \\');
+  try {
+    await build({ cwd: root, patterns: ["a.css"], outFile: "tea.css", preset: "standard", preflights: false });
+    expect(readFileSync(join(root, "tea.css"), "utf8")).toStartWith('.a{color:red}\n@import "x.css" \\\n/* teacss-cli output ');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("keeps a byte order mark leading a merged output and an unfinished final @import where it stands", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-hoist-bom-"));
   mkdirSync(join(root, "sub"));
