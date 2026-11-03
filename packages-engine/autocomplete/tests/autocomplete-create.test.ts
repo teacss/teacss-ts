@@ -690,6 +690,15 @@ test("finishes a template that outgrows its share with the prefix work other tem
   expect(await autocomplete.suggest("x")).toEqual(Array.from({ length: 1_000 }, (_, index) => `xa-k${String(index).padStart(4, "0")}`));
 });
 
+test("expands a template whose digit-free completions rank before a full list of numbered ones", async () => {
+  const numbered = Array.from({ length: 1_000 }, (_, index) => index).join("|");
+  const autocomplete = createAutocomplete(await createGenerator({ autocomplete: { templates: [`xa-(${numbered})`, "xb-(p|q)"] } }));
+
+  const suggestions = await autocomplete.suggest("x");
+  expect(suggestions).toHaveLength(1_000);
+  expect(suggestions.slice(0, 3)).toEqual(["xb-p", "xb-q", "xa-0"]);
+});
+
 test("caps and deduplicates prefix suggestions across variant branches", async () => {
   const rules = Array.from({ length: 1_000 }, (_, index): Rule => [`p:${index}`, { padding: `${index}px` }]);
   const autocomplete = createAutocomplete(

@@ -214,11 +214,18 @@ function getLeadingStatic(parsed: ParsedAutocompleteTemplate) {
   return leading;
 }
 
+function ranksAfter(parsed: ParsedAutocompleteTemplate, last: string) {
+  const alwaysHasDigit = parsed.parts.some((part) => (part.type === "static" ? hasAsciiDigit(part.value) : part.type === "group" && part.values.every(hasAsciiDigit)));
+  if (alwaysHasDigit !== hasAsciiDigit(last)) return alwaysHasDigit;
+  return compareNatural(getLeadingStatic(parsed), last) > 0;
+}
+
 function orderParsedTemplatesForQuery(parsedTemplates: readonly ParsedAutocompleteTemplate[], input: string) {
-  if (!input) return { reachedCount: 0, templates: [...parsedTemplates] };
+  if (!input) return { matchableCount: parsedTemplates.length, reachedCount: 0, templates: [...parsedTemplates] };
 
   const normalizedInput = input.replace(/-/g, "");
   const compatible: Array<{ category: number; index: number; parsed: ParsedAutocompleteTemplate; prefixLength: number }> = [];
+  const unanchored: ParsedAutocompleteTemplate[] = [];
   const remaining: ParsedAutocompleteTemplate[] = [];
 
   for (let index = 0; index < parsedTemplates.length; index++) {
@@ -230,14 +237,16 @@ function orderParsedTemplatesForQuery(parsedTemplates: readonly ParsedAutocomple
     else if (normalizedLeading && normalizedInput.startsWith(normalizedLeading)) category = 1;
     else if (leading.startsWith(input)) category = 2;
     else if (normalizedLeading.startsWith(normalizedInput)) category = 3;
-    if (category < 0) remaining.push(parsed);
-    else compatible.push({ category, index, parsed, prefixLength: category < 2 ? (category ? normalizedLeading.length : leading.length) : 0 });
+    if (category >= 0) compatible.push({ category, index, parsed, prefixLength: category < 2 ? (category ? normalizedLeading.length : leading.length) : 0 });
+    else if (normalizedLeading) remaining.push(parsed);
+    else unanchored.push(parsed);
   }
 
   compatible.sort((first, second) => first.category - second.category || second.prefixLength - first.prefixLength || first.index - second.index);
   return {
+    matchableCount: compatible.length + unanchored.length,
     reachedCount: compatible.filter(({ category }) => category < 2).length,
-    templates: [...compatible.map(({ parsed }) => parsed), ...remaining],
+    templates: [...compatible.map(({ parsed }) => parsed), ...unanchored, ...remaining],
   };
 }
 
@@ -623,31 +632,38 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
     let attempts = 0;
     let characters = 0;
     let scans = 0;
-    const { reachedCount, templates } = orderParsedTemplatesForQuery([...templateCache.values()], input);
-    const parsedTemplates = templates.slice(0, maxParsedTemplateProbes);
+    const expand = (parsedTemplates: readonly ParsedAutocompleteTemplate[], reachedCount: number) => {
+      const outgrown: ParsedAutocompleteTemplate[] = [];
+      for (let index = 0; index < parsedTemplates.length; index++) {
+        const remainingAttempts = maxQueryRecoveryAttempts - attempts;
+        const remainingCharacters = maxPrefixScannedCharacters - characters;
+        const remainingScans = maxParsedTemplateDiscoveryScans - scans;
+        if (remainingCharacters <= 0 || remainingAttempts <= 0 || remainingScans <= 0 || !hasPrefixCandidateBudget(collector)) break;
+        if (collector.heap.length === collector.limit && ranksAfter(parsedTemplates[index], collector.heap[0])) continue;
 
-    for (let index = 0; index < parsedTemplates.length; index++) {
-      const remainingAttempts = maxQueryRecoveryAttempts - attempts;
-      const remainingCharacters = maxPrefixScannedCharacters - characters;
-      const remainingScans = maxParsedTemplateDiscoveryScans - scans;
-      if (remainingCharacters <= 0 || remainingAttempts <= 0 || remainingScans <= 0 || !hasPrefixCandidateBudget(collector)) break;
-
-      const remainingTemplates = (index < reachedCount ? reachedCount : parsedTemplates.length) - index;
-      const templateAttempts = Math.max(1, Math.floor(remainingAttempts / remainingTemplates));
-      const generated = suggestAutocompleteStrictPrefix(parsedTemplates[index], input, {
-        maxAttempts: templateAttempts,
-        maxCandidateLength: maxPrefixCandidateLength,
-        maxCandidates: templateAttempts,
-        maxCharacters: Math.max(1, Math.floor(remainingCharacters / remainingTemplates)),
-        maxScans: Math.max(1, Math.floor(remainingScans / remainingTemplates)),
-      });
-      attempts += generated.attempts;
-      characters += generated.characters;
-      scans += generated.scans;
-      for (const candidate of generated.suggestions) {
-        if (!addPrefixCandidate(collector, candidate)) break;
+        const remainingTemplates = (index < reachedCount ? reachedCount : parsedTemplates.length) - index;
+        const templateAttempts = Math.max(1, Math.floor(remainingAttempts / remainingTemplates));
+        const generated = suggestAutocompleteStrictPrefix(parsedTemplates[index], input, {
+          maxAttempts: templateAttempts,
+          maxCandidateLength: maxPrefixCandidateLength,
+          maxCandidates: templateAttempts,
+          maxCharacters: Math.max(1, Math.floor(remainingCharacters / remainingTemplates)),
+          maxScans: Math.max(1, Math.floor(remainingScans / remainingTemplates)),
+        });
+        attempts += generated.attempts;
+        characters += generated.characters;
+        scans += generated.scans;
+        if (generated.truncated || generated.attempts >= templateAttempts) outgrown.push(parsedTemplates[index]);
+        for (const candidate of generated.suggestions) {
+          if (!addPrefixCandidate(collector, candidate)) break;
+        }
       }
-    }
+      return outgrown;
+    };
+
+    const { matchableCount, reachedCount, templates } = orderParsedTemplatesForQuery([...templateCache.values()], input);
+    const outgrown = expand(templates.slice(0, Math.min(matchableCount, maxParsedTemplateProbes)), reachedCount);
+    expand(outgrown, 0);
     return finishPrefixCandidates(collector);
   }
 
