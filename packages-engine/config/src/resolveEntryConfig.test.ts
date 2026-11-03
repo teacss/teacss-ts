@@ -230,6 +230,23 @@ describe("resolveEntryConfig", () => {
     }
   });
 
+  test("a statement after an import whose last statement has no semicolon is still read", async () => {
+    mkdirSync(join(here, ".tmp"), { recursive: true });
+    const directory = mkdtempSync(join(here, ".tmp", "open-import-"));
+    try {
+      writeFileSync(join(directory, "rules.sass"), ".card\n  color: red\n");
+      writeFileSync(join(directory, "mixed.styl"), '@source "./from-child";\n.card\n  color red\n');
+      writeFileSync(join(directory, "_tokens.scss"), "$gap: 4px\n");
+      const read = (css: string, file: string) => resolveEntryConfig(css, directory, join(directory, file));
+      expect((await read('@presets "standard";\n@import "./rules.sass";\n@source "./after-import";\n@teacss;\n', "index.scss")).config.content?.filesystem).toEqual(["./after-import"]);
+      expect((await read('@presets "standard";\n@import "./rules.sass";\n@shortcut btn "p:4";\n@teacss;\n', "index.css")).config.shortcuts).toEqual({ btn: "p:4" });
+      expect((await read('@presets "standard";\n@import "./mixed.styl";\n@source "./after-import";\n@teacss;\n', "index.css")).config.content?.filesystem).toEqual(["./from-child", "./after-import"]);
+      expect((await read('@presets "standard";\n@import "./_tokens.scss";\n@source "./after-import";\n@teacss;\n', "index.scss")).config.content?.filesystem).toEqual(["./after-import"]);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
   test("an import in another dialect reads as it does on its own", async () => {
     const directory = mkdtempSync(join(tmpdir(), "teacss-mixed-dialect-"));
     try {

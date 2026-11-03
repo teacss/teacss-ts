@@ -85,6 +85,18 @@ function applyEdits(css: string, edits: Edit[]): string {
   return out + css.slice(cursor);
 }
 
+/** Whether `css` ends inside a statement a braced reader would continue past the end: its last character outside trailing comments and whitespace is no `;` or `}`. */
+function leavesStatementOpen(css: string): boolean {
+  let end = css.length;
+  for (;;) {
+    while (end > 0 && /\s/.test(css[end - 1]!)) end--;
+    const open = css.endsWith("*/", end) ? css.lastIndexOf("/*", end - 3) : -1;
+    if (open === -1) break;
+    end = open;
+  }
+  return end > 0 && css[end - 1] !== ";" && css[end - 1] !== "}";
+}
+
 /**
  * `css`, written in `from`, as a reader in `to` finds the same top-level statements in it. An
  * indented file's statements that a line break ends gain the `;` a braced reader needs, and a braced
@@ -185,8 +197,8 @@ function expand(source: string, base: string, visited: Set<string>, files: strin
     let childCss = expand(sourceOverrides?.get(file) ?? fs.readFileSync(file, "utf8"), childDir, visited, files, missing, aliases, depth + 1, sourceOverrides, file);
     const childDialect = cssDialectOf(file);
     childCss = readableAs(rebaseDirectivePaths(childCss, childDir, base, childDialect), childDialect, dialect);
-    // End of file closes the child's last at-rule; the parent's text after it must not extend it.
-    const unterminated = scanTopLevelAtRules(childCss, false, dialect).at(-1)?.terminator === "eof";
+    // End of file closes the child's last statement; the parent's text after it must not extend it.
+    const unterminated = scanTopLevelAtRules(childCss, false, dialect).at(-1)?.terminator === "eof" || (dialect !== "indented" && leavesStatementOpen(childCss));
     edits.push({ start: rule.start, end: rule.end, replacement: unterminated ? `${childCss};` : childCss });
   }
   return applyEdits(css, edits);
