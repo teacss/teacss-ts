@@ -29,10 +29,11 @@ export function spliceEntry(entryCss: string, layers: string): string {
   for (const rule of scanTopLevelAtRules(entryCss)) {
     leading &&= !entryCss.slice(cursor, rule.start).replace(COMMENT_RE, "").trim();
     cursor = rule.end;
-    if (rule.name === "charset" && rule.terminator === ";") {
+    const name = rule.name.toLowerCase();
+    if (name === "charset" && rule.terminator === ";") {
       charsets.push(entryCss.slice(rule.start, rule.end));
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
-    } else if ((rule.name === "import" || (rule.name === "layer" && leading)) && rule.terminator === ";") {
+    } else if ((name === "import" || (name === "layer" && leading)) && rule.terminator === ";") {
       imports.push(entryCss.slice(rule.start, rule.end));
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
     } else if (((ROLE_DIRECTIVES as readonly string[]).includes(rule.name) || rule.name === "presets" || rule.name === "source" || rule.name === "shortcut" || rule.name === "safelist") && rule.terminator === ";") {

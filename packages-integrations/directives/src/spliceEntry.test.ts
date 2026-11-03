@@ -16,6 +16,11 @@ describe("spliceEntry", () => {
     expect(out.match(/LAYERS/g)?.length).toBe(1);
   });
 
+  test("hoists native at-rules in any case", () => {
+    expect(spliceEntry(`.a{}\n@teacss;\n@IMPORT "x.css";\n@Charset "utf-8";`, `LAYERS`)).toBe(`@Charset "utf-8";\n@IMPORT "x.css";\n.a{}\nLAYERS\n\n`);
+    expect(spliceEntry(`@LAYER a, b;\n@teacss;`, `LAYERS`)).toBe(`@LAYER a, b;\n\nLAYERS`);
+  });
+
   test("@safelist is stripped from the final stylesheet", () => {
     const out = spliceEntry(`@safelist "bg-color:red-500 {p:4;m:2}@hover";\n@teacss;`, `LAYERS`);
     expect(out).not.toContain("@safelist");
