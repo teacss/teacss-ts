@@ -497,7 +497,7 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
 
   function suggestConditions(input: string) {
     const { body, conditions } = parseClassToken(input);
-    const partial = input.endsWith("@") ? "" : conditions.at(-1);
+    const partial = conditions.at(-1);
     if (!body || partial === undefined) return [];
     const head = input.slice(0, input.length - partial.length);
     return conditionNames

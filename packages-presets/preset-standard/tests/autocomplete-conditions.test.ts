@@ -15,6 +15,16 @@ test("an unresolved condition completes to the condition names", async () => {
   expect(await autocomplete.suggest("p:4@!ho")).toEqual([]);
 });
 
+test("an @ inside an unclosed bracket or string completes no condition", async () => {
+  const fuzzy = createAutocomplete(generator, { matchType: "fuzzy" });
+  for (const input of ["content:['user@", 'content:["user@', "bg-image:[url(/img/logo@", "p:4@[&@"]) {
+    expect(await autocomplete.suggest(input)).toEqual([]);
+    expect(await fuzzy.suggest(input)).toEqual([]);
+  }
+  expect(await autocomplete.suggest("content:['a']@ho")).toEqual(["content:['a']@hover", "content:['a']@hover-hover", "content:['a']@hover-none"]);
+  expect(await autocomplete.suggest("bg-image:[url(/img/logo@2x.png)]@")).toHaveLength(107);
+});
+
 test("an empty condition offers every name the resolvers accept", async () => {
   const names = await autocomplete.suggest("p:4@");
   expect(names).toHaveLength(107);
