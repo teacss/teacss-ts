@@ -173,6 +173,19 @@ describe("splitCode — bracket regions survive the split", () => {
     expect(jsx.includes("m:2")).toEqual(true);
   });
 
+  it("does not open a host regex literal at the end of a block comment", () => {
+    const token = "outline-style:solid@[&:has(>[data-slot='a/b']:focus-visible)]";
+    const cases = [
+      `const f=(i)=>/* c */ a(i);const M=\`p:4 ${token}\`;const g={s:\`x/y\`};`,
+      `const f=(i)=>/* @__PURE__ */ a(i);const M="p:4 ${token}";const g={s:"x/y"};`,
+      `const v=/* c */a(i);const M=\`${token}\`;const g=\`x/y\`;`,
+      `f(/* c */a,/* d */b);const M=\`${token}\`;const g=\`x/y\`;`,
+      `function h(){return/* c */a}const M=\`${token}\`;const g=\`x/y\`;`,
+    ];
+
+    expect(cases.filter((code) => !tokens(code).includes(token))).toEqual([]);
+  });
+
   it("does not mask compact object string arrays that contain class tokens", () => {
     expect(tokens('const variants = { active:["p:4", "m:2"] }')).toEqual(expect.arrayContaining(["p:4", "m:2"]));
     expect(tokens('const variants = { active:["d:flex"] }')).toEqual(expect.arrayContaining(["d:flex"]));
