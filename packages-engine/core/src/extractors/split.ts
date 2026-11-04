@@ -289,6 +289,8 @@ function followsHostStatementBlock(code: string, close: number): boolean {
 
 function startsHostRegexLiteral(code: string, slash: number): boolean {
   if (code[slash + 1] === "/" || code[slash + 1] === "*") return false;
+  // The `/` of a block comment's `*/`: outside brackets the split does not track comments.
+  if (code[slash - 1] === "*") return false;
   if (code[slash - 1] === "<" && (code[slash + 1] === ">" || /[A-Z_$]/i.test(code[slash + 1] ?? ""))) return false;
   let before = slash - 1;
   while (before >= 0 && /\s/.test(code[before])) before--;
