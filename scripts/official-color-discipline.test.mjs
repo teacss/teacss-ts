@@ -4,7 +4,7 @@ import { colors } from "../packages-presets/preset-standard/src/themes/colors.ts
 import { COLOR_STEPS, ROLE_DEFAULTS } from "../packages-presets/preset-standard/src/themes/roles.ts";
 
 // Official specimens and the Storybook shell follow the data-dense color
-// profile (teacss-rs notes/specs/v19.1-data-dense-color-profile.md §2.1–2.3): components write
+// profile (teacss-rs docs/specs/v19.1-data-dense-color-profile.md §2.1–2.3): components write
 // roles, never palette names, and each signal role appears only in its
 // allowed forms. Neutral builds structure with every step; primary has the
 // brand face (800/850 + 000), the value (900), selection (200, 300 hovered, 950 on it)

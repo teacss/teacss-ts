@@ -3,7 +3,7 @@ import { createGenerator, type Preset } from "@teacss/core";
 import { presetStandard, type Theme } from "@teacss/preset-standard";
 import { shortcuts as officialShortcuts, presetOfficial } from "../src";
 
-// Dense layout profile (teacss-rs notes/specs/v20.1-dense-layout-profile.md §5, §6).
+// Dense layout profile (teacss-rs docs/specs/v20.1-dense-layout-profile.md §5, §6).
 const generator = await createGenerator<Theme>({ presets: [presetStandard({ preflight: false }) as unknown as Preset<Theme>, presetOfficial()] });
 const shortcuts = new Map<string, string[]>(officialShortcuts.flatMap((entry) => (typeof entry[0] === "string" && Array.isArray(entry[1]) ? [[entry[0], entry[1].filter((token): token is string => typeof token === "string")]] : [])));
 
@@ -18,7 +18,7 @@ describe("dense layout geometry", () => {
     expect(table).toContain("font-size:1x@[:where(&)_thead_th]");
   });
 
-  // Density is context (teacss-rs notes/specs/v22.1-official-looks-modifiers-density.md §5):
+  // Density is context (teacss-rs docs/specs/v22.1-official-looks-modifiers-density.md §5):
   // every density-sensitive declaration of a control reads a control property,
   // so a `compact` ancestor or the control itself switches all of them.
   // Gap is density-driven on btn only: the shell and tab gaps never changed when compact.

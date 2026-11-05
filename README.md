@@ -125,14 +125,14 @@ for its coverage and how to author presentation on top of it.
 ## Documentation
 
 - [TeaCSS Skill](https://github.com/teacss/teacss-rs/blob/master/skills/teacss/SKILL.md): agent entry point and reference map.
-- [Current v0 contract](https://github.com/teacss/teacss-rs/blob/master/notes/proposals/v12-teacss.md): implemented architecture
+- [Current v0 contract](https://github.com/teacss/teacss-rs/blob/master/docs/proposals/v12-teacss.md): implemented architecture
   and behavior.
-- [Upgrade from 0.5.2 to 0.6.9](https://github.com/teacss/teacss-rs/blob/master/notes/guides/upgrading-to-0-6.md): dependencies, Classes, configuration, colors, and verification.
-- [Upgrade from 0.6.9 to 0.7.2](https://github.com/teacss/teacss-rs/blob/master/notes/guides/upgrading-to-0-7.md): alignment shorthands, `logo` icons, the Yiplex `lime`, the data-dense color and layout profiles, and the removal of `--scaling`.
-- [Upgrade to 0.10.x](https://github.com/teacss/teacss-rs/blob/master/notes/guides/upgrading-to-0-10.md): `@teacss/vite-ts`, `teacss-cli`, the removed packages and `engine` option.
-- [Upgrade to 0.8.x](https://github.com/teacss/teacss-rs/blob/master/notes/guides/upgrading-to-0-8.md): state looks, density context, dense tables, radius rules, `@custom` color aliases and the site-bound focus color in 0.8.0; the Astro `pluginTeacss` rename and the removed exports in 0.8.2; Geist fonts, typography roles, materials and buttons in 0.8.5.
-- [Guides](notes/guides/index.md): repository and release workflows.
-- [Design knowledge](https://github.com/teacss/teacss-rs/blob/master/notes/knowledge/index.md): reusable findings for future design.
+- [Upgrade from 0.5.2 to 0.6.9](https://github.com/teacss/teacss-rs/blob/master/docs/guides/upgrading-to-0-6.md): dependencies, Classes, configuration, colors, and verification.
+- [Upgrade from 0.6.9 to 0.7.2](https://github.com/teacss/teacss-rs/blob/master/docs/guides/upgrading-to-0-7.md): alignment shorthands, `logo` icons, the Yiplex `lime`, the data-dense color and layout profiles, and the removal of `--scaling`.
+- [Upgrade to 0.10.x](https://github.com/teacss/teacss-rs/blob/master/docs/guides/upgrading-to-0-10.md): `@teacss/vite-ts`, `teacss-cli`, the removed packages and `engine` option.
+- [Upgrade to 0.8.x](https://github.com/teacss/teacss-rs/blob/master/docs/guides/upgrading-to-0-8.md): state looks, density context, dense tables, radius rules, `@custom` color aliases and the site-bound focus color in 0.8.0; the Astro `pluginTeacss` rename and the removed exports in 0.8.2; Geist fonts, typography roles, materials and buttons in 0.8.5.
+- [Guides](docs/guides/index.md): repository and release workflows.
+- [Design knowledge](https://github.com/teacss/teacss-rs/blob/master/docs/knowledge/index.md): reusable findings for future design.
 - Package READMEs: package-specific APIs, exports, and examples.
 
 ## Workspace
