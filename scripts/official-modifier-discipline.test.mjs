@@ -3,7 +3,7 @@ import { shortcuts } from "../packages-presets/preset-official/src/index.ts";
 import { componentLooks } from "./official-look-names.mjs";
 
 // Official modifiers describe shape: direction, position, mode or part
-// structure (teacss-rs notes/specs/v22.1-official-looks-modifiers-density.md §1.3, §4).
+// structure (teacss-rs docs/specs/v22.1-official-looks-modifiers-density.md §1.3, §4).
 // The approved button variants carry role steps; runtime state attributes handed to
 // consumers stay out of Official, and a modifier that is only a few plain root
 // utilities is not worth a name unless it belongs to a position family.

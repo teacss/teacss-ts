@@ -75,7 +75,7 @@ describe("release configuration", () => {
 
   it("keeps the partial-release runbook pinned to the release version", () => {
     const { version } = JSON.parse(readFileSync("package.json", "utf8"));
-    const runbook = readFileSync(join("notes", "guides", "npm-release-recovery.md"), "utf8");
+    const runbook = readFileSync(join("docs", "guides", "npm-release-recovery.md"), "utf8");
     const versions = [...new Set(runbook.match(/\d+\.\d+\.\d+(?:-[0-9A-Za-z]+(?:\.\d+)*)?/g) ?? [])];
 
     // The runbook is run verbatim during a failed publish, so a stale version is

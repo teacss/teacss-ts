@@ -12,9 +12,9 @@ here to check teacss-rs output.
 ## Read by task
 
 - Start with [README.md](README.md) and relevant code and tests. Use the
-  [current contract](https://github.com/teacss/teacss-rs/blob/master/notes/proposals/v12-teacss.md) for behavior, the
+  [current contract](https://github.com/teacss/teacss-rs/blob/master/docs/proposals/v12-teacss.md) for behavior, the
   [TeaCSS Skill](https://github.com/teacss/teacss-rs/blob/master/skills/teacss/SKILL.md) for usage, package READMEs for APIs,
-  and the [maintaining guide](notes/guides/maintaining.md) for procedures.
+  and the [maintaining guide](docs/guides/maintaining.md) for procedures.
 
 ## Change rules
 
@@ -34,7 +34,7 @@ here to check teacss-rs output.
 - Keep changes local to their package and the pipeline in the current contract.
   Do not invent public names or silently change syntax, CSS output, exports,
   CLI flags, configuration, dependencies, or release defaults.
-- The approved [0.6.1 naming migration](https://github.com/teacss/teacss-rs/blob/master/notes/proposals/v13-standard-logical-axes.md)
+- The approved [0.6.1 naming migration](https://github.com/teacss/teacss-rs/blob/master/docs/proposals/v13-standard-logical-axes.md)
   replaces old names outright: no legacy aliases, deprecation window, fallback
   branches, or old-name normalization. Migrate all affected TeaCSS and Astrosim
   call sites, internal names, generated data, tests, docs, and Skills together.

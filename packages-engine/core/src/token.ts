@@ -5,7 +5,7 @@
  * later stage (the `@` condition axis, escaping, rules) can build on one source
  * of truth. This module is pure structure: it does not resolve rules, variants,
  * or CSS. The current token shape is documented in
- * teacss-rs `notes/proposals/v12-teacss.md`.
+ * teacss-rs `docs/proposals/v12-teacss.md`.
  *
  * Token shape:
  *

@@ -10,7 +10,7 @@ import { parseClassToken } from "@teacss/core";
  * refines the categories from the resolved config: which values are colors,
  * which conditions are breakpoints, etc.
  *
- * See teacss-rs `notes/proposals/v12-teacss.md` (Language Contract).
+ * See teacss-rs `docs/proposals/v12-teacss.md` (Language Contract).
  */
 
 /**

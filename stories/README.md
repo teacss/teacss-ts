@@ -33,4 +33,4 @@ same group name.
 Run `bun run audit:story-structure`, `bun run audit:stories`,
 `bun run audit:learning`, and `bun run check:generated` after Storybook changes.
 For Standard authoring steps and verification commands, see
-[`notes/guides/storybook-gallery.md`](../notes/guides/storybook-gallery.md).
+[`docs/guides/storybook-gallery.md`](../docs/guides/storybook-gallery.md).

@@ -8,7 +8,7 @@ TeaCSS's design records (the v0 contract, proposals, specs, knowledge, plans),
 the upgrade guides and the published TeaCSS Skill moved to
 [teacss-rs](https://github.com/teacss/teacss-rs) on 2026-10-27 (its spec v11.1),
 together with the Skill writing standard. This repository keeps only its own
-maintenance guides in `notes/guides/` and the Storybook documentation site.
+maintenance guides in `docs/guides/` and the Storybook documentation site.
 Use lowercase ASCII kebab-case filenames and keep relative links valid.
 
 ## Verification
@@ -53,7 +53,7 @@ The regression fixture also records single-stop `linear()` support, native CSS
 assignment and generated declarations, and sampled Web Animations output. Draft
 support may advance without failing the gate, but accepted values must produce
 the specified constant output. Two-stop controls and malformed values remain
-mandatory assertions; see the [easing investigation](https://github.com/teacss/teacss-rs/blob/master/notes/knowledge/linear-easing-single-stop.md).
+mandatory assertions; see the [easing investigation](https://github.com/teacss/teacss-rs/blob/master/docs/knowledge/linear-easing-single-stop.md).
 It also covers `steps()` boundaries, all positions, Bézier overshoot, escapes,
 comments and substitutions. Calculated Bézier x regression cases compare generated
 output with independent, spec-equivalent literal curves and sample both timing
@@ -61,7 +61,7 @@ properties in every output mode; helper tests also check repeated optimizer pass
 The original native support probes remain separate. Calculated range/type support gaps are observations;
 the known Firefox count-clamping failures are logged and saved explicitly as
 `knownDiscrepancies`, with actual and expected samples. See the
-[steps/Bézier audit](https://github.com/teacss/teacss-rs/blob/master/notes/knowledge/steps-and-cubic-bezier-easing.md).
+[steps/Bézier audit](https://github.com/teacss/teacss-rs/blob/master/docs/knowledge/steps-and-cubic-bezier-easing.md).
 
 The authored integration gate, `check-authored-easing-browser.mjs`, builds real
 Vite fixtures without Standard and samples their easing output in
@@ -69,7 +69,7 @@ all three engines. Its report is
 `.cache/browser-checks/authored-easing-report.json`. Native Vite Lightning CSS
 imports are mandatory regressions with and without minification. Every
 integration path must preserve x clamping, y overshoot and invalid literal
-controls. See the [authored-CSS audit](https://github.com/teacss/teacss-rs/blob/master/notes/knowledge/steps-and-cubic-bezier-easing.md#authored-css-exposure).
+controls. See the [authored-CSS audit](https://github.com/teacss/teacss-rs/blob/master/docs/knowledge/steps-and-cubic-bezier-easing.md#authored-css-exposure).
 
 The same command also runs `check-official-browser.mjs`, reusing
 `fragments-browser.ts`, `popover-browser.ts`, `tabs-browser.ts`,
@@ -450,7 +450,7 @@ teacss-rs owns the integration names without the `-ts` suffix (`@teacss/vite`,
 `astro`, `rsbuild`, `bun`, `postcss`, `inspector`), the unscoped `teacss`
 package and the `yiqilaitech.teacss` VS Code extension. A TypeScript package
 whose name collides with a teacss-rs package takes the `-ts` suffix. See the
-[0.10 upgrade guide](https://github.com/teacss/teacss-rs/blob/master/notes/guides/upgrading-to-0-10.md) for what users change.
+[0.10 upgrade guide](https://github.com/teacss/teacss-rs/blob/master/docs/guides/upgrading-to-0-10.md) for what users change.
 
 teacss-ts is a pure TypeScript ecosystem. It depends on no teacss-rs package and
 pins none, so the two repositories release independently.
@@ -580,5 +580,5 @@ plain TypeScript helpers and excluding teaching-only reference fragments.
 `AGENTS.md` is the single source. Keep `CLAUDE.md` and other tool entry
 files as thin pointers.
 
-The 0.6.2 [implementation record](https://github.com/teacss/teacss-rs/blob/master/notes/knowledge/v0.6.2-implementation.md) records
+The 0.6.2 [implementation record](https://github.com/teacss/teacss-rs/blob/master/docs/knowledge/v0.6.2-implementation.md) records
 the new root-theme, responsive scaling, shadow and CSS-output acceptance results.
