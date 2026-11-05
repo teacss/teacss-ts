@@ -14,11 +14,10 @@ export const EXACT_AUDIT_ALLOWANCES = [
     },
   },
   {
-    // Fixed only in 11.0.1; nx pins 10.2.5 exactly and the other parents require ^3 and ^10. Dev tooling reads only this repository's own patterns.
+    // Fixed only in 11.0.1; nx pins 10.2.5 exactly and glob 13 requires ^10. Dev tooling reads only this repository's own patterns.
     advisoryId: "GHSA-g3hv-75wg-m249",
     packageName: "minimatch",
     pathsByVersion: {
-      "3.1.5": ["minimatch@3.1.5 > glob@7.2.3 > @devjskit/rimraf@1.0.0 > dev @teacss/workspace"],
       "10.2.5": [
         "minimatch@10.2.5 > @nx/devkit@23.2.1 > @nx/js@23.2.1 > dev @teacss/workspace",
         "minimatch@10.2.5 > @nx/devkit@23.2.1 > @nx/workspace@23.2.1 > @nx/js@23.2.1 > dev @teacss/workspace",
