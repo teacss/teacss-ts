@@ -147,6 +147,22 @@ describe("variant-group", () => {
     expect(expandVariantGroup("a-(b c-(d e f))")).toEqual("a-b a-c-d a-c-e a-c-f");
   });
 
+  it("expands a group that starts inside a token of an outer group before the outer group", () => {
+    const cases = [
+      ["a-(.b-(c))", "a-.b-c"],
+      ["hover:(?b:(c))", "hover:?b:c"],
+      ["a-(x .b-(c))", "a-x a-.b-c"],
+      ["a-(.b-(c d))", "a-.b-c a-b-d"],
+      ["a-(.b-(c).d-(e))", "a-.b-c.d-e"],
+      ["a:(.b:(.c:(d)))", "a:.b:.c:d"],
+      // A token that starts with a group keeps only that group.
+      ["a-(b-(c)x)", "a-b-c"],
+      ["a-(b-(c).d-(e))", "a-b-c"],
+    ];
+
+    expect(cases.map(([input]) => expandVariantGroup(input))).toEqual(cases.map(([, expected]) => expected));
+  });
+
   it("reports whether any variant group was expanded", () => {
     expect(parseVariantGroup("a b c").hasChanged).toEqual(false);
     expect(parseVariantGroup("a:(b c)").hasChanged).toEqual(true);
