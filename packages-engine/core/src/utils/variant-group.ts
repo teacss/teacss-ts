@@ -1,7 +1,7 @@
 import { ownArrayValues } from "../array-internal";
 import { BoundedMap } from "../bounded-cache";
 import { splitClassTokens } from "../literal";
-import { appendOwnArrayValue as appendOwn, type BracketRange, isHostStringArrayStart, isHostStringArrayValue } from "../literal-internal";
+import { appendOwnArrayValue as appendOwn, type BracketRange, isHostStringArrayStart } from "../literal-internal";
 import type { HighlightAnnotation, MagicStringLike } from "../types";
 import { escapeRegExp } from "./escape";
 import { notNull } from "./helpers";
@@ -12,103 +12,112 @@ function snapshotStrings(values: string[]): string[] {
   return [...ownArrayValues(values)];
 }
 
-function startsWithSeparator(input: string, offset: number, separators: string[]): boolean {
-  return separators.some((separator) => input.startsWith(separator, offset));
+function endsWithSeparator(input: string, end: number, separators: string[]): boolean {
+  return separators.some((separator) => end >= separator.length && input.slice(end - separator.length, end) === separator);
 }
 
+/** Whether the prefix run ending at `start` follows a group's `sep(`, as in `a:(b`. */
 function followsVariantGroupOpening(input: string, start: number, separators: string[]): boolean {
-  let prefixStart = start - 1;
-  while (prefixStart > 0 && /[\w$-]/.test(input[prefixStart - 1])) prefixStart--;
-  let opening = prefixStart - 1;
-  while (opening >= 0 && /\s/.test(input[opening])) opening--;
-  if (input[opening] !== "(") return false;
-  return separators.some((separator) => input.slice(opening - separator.length, opening) === separator);
+  let index = start;
+  while (index > 0 && /[\w$-]/.test(input[index - 1])) index--;
+  while (index > 0 && /\s/.test(input[index - 1])) index--;
+  if (index === 0 || input[index - 1] !== "(") return false;
+  return endsWithSeparator(input, index - 1, separators);
 }
 
-function startsStringArray(input: string, start: number): boolean {
-  let index = start + 1;
-  while (/\s/.test(input[index] ?? "")) index++;
-  return input[index] === '"' || input[index] === "'" || input[index] === "`";
+/** `input.slice(start + 1, end)` holds only JS strings and commas, at least one string. */
+function holdsOnlyStrings(input: string, start: number, end: number): boolean {
+  let hasString = false;
+  let requiresComma = false;
+  for (let index = start + 1; index < end; ) {
+    const char = input[index];
+    if (/\s/.test(char)) {
+      index++;
+    } else if (char === ",") {
+      requiresComma = false;
+      index++;
+    } else if (char === '"' || char === "'" || char === "`") {
+      if (requiresComma) return false;
+      hasString = true;
+      requiresComma = true;
+      for (index++; index < end; ) {
+        if (input[index] === char) {
+          index++;
+          break;
+        }
+        index += input[index] === "\\" ? 2 : 1;
+      }
+    } else {
+      return false;
+    }
+  }
+  return hasString;
 }
 
+/**
+ * Brackets that hold no group: ranges masked whole, and barrier `[`s masked alone so a group
+ * prefix cannot run through them. Quotes are tracked inside and outside brackets. A bracket after
+ * `@`, `:` or a separator is an attached value and is masked whole, as is any bracket holding an
+ * attached value or a group opened inside another group's body. A quoted value of an object key
+ * is a host string array, and so is a bracket holding only strings.
+ */
 function scanSourceBrackets(input: string, separators: string[]): { barrierStarts: Set<number>; ranges: BracketRange[] } {
   const barrierStarts = new Set<number>();
   const ranges: BracketRange[] = [];
-  type BracketFrame = { containsCandidate: boolean; start: number };
-  type Quote = { bracketStarts: BracketFrame[]; character: string };
-  const stack: Array<BracketFrame & { parentQuote: Quote | undefined }> = [];
-  const quoteStates: Quote[] = [];
-  let quote: Quote | undefined;
+  type Frame = { containsCandidate: boolean; hostStringArray: boolean; parentQuote: string | undefined; start: number };
+  const frames: Frame[] = [];
+  let quote: string | undefined;
 
-  const markParentCandidate = () => {
-    const quotedParent = quote?.bracketStarts.at(-1);
-    if (quotedParent) quotedParent.containsCandidate = true;
-    else {
-      const parent = stack.at(-1);
-      if (parent) parent.containsCandidate = true;
+  const lastFrameIndex = (parentQuote: string | undefined) => {
+    for (let index = frames.length - 1; index >= 0; index--) {
+      if (frames[index].parentQuote === parentQuote) return index;
     }
+    return -1;
+  };
+  const markLastFrame = (parentQuote: string | undefined) => {
+    const index = lastFrameIndex(parentQuote);
+    if (index !== -1) frames[index].containsCandidate = true;
   };
 
   for (let index = 0; index < input.length; index++) {
     const char = input[index];
-    const attachedStart = char === "[" && (input[index - 1] === ":" || input[index - 1] === "@");
-    if (attachedStart || (char === "[" && !quote)) {
-      const hostStringArrayStart = startsStringArray(input, index) && (!attachedStart || (isHostStringArrayStart(input, index) && !followsVariantGroupOpening(input, index, separators)));
-      if (hostStringArrayStart) barrierStarts.add(index);
-      appendOwn(stack, { containsCandidate: false, parentQuote: quote, start: index });
-      quote = undefined;
-      continue;
-    }
-    if (stack.length === 0) continue;
-    if (quote) {
-      if (char === "\\") index++;
-      else if (char === quote.character) {
-        if (quote.bracketStarts.some((frame) => frame.containsCandidate)) {
-          for (const frame of quote.bracketStarts) {
-            if (frame.containsCandidate) barrierStarts.add(frame.start);
-          }
-          const parent = stack.at(-1);
-          if (parent) parent.containsCandidate = true;
-        }
-        quote = undefined;
-      } else if (char === "[") appendOwn(quote.bracketStarts, { containsCandidate: false, start: index });
-      else if (char === "]") {
-        const frame = quote.bracketStarts.pop();
-        if (frame && startsWithSeparator(input, index + 1, separators)) {
-          appendOwn(ranges, { start: frame.start, end: index + 1 });
-          barrierStarts.delete(frame.start);
-          markParentCandidate();
-        } else if (frame?.containsCandidate) {
-          barrierStarts.add(frame.start);
-          markParentCandidate();
-        }
-      }
-    } else if (char === '"' || char === "'" || char === "`") {
-      quote = { bracketStarts: [], character: char };
-      appendOwn(quoteStates, quote);
-    } else if (char === "\\") {
+    if (char === "\\") {
       index++;
+    } else if (quote) {
+      if (char === quote) quote = undefined;
+      else if (char === "[") appendOwn(frames, { containsCandidate: false, hostStringArray: false, parentQuote: quote, start: index });
+      else if (char === "]") {
+        const frame = lastFrameIndex(quote);
+        if (frame !== -1) frames.splice(frame, 1);
+      } else if (char === "(" && followsVariantGroupOpening(input, index, separators)) markLastFrame(quote);
+    } else if (char === '"' || char === "'" || char === "`") {
+      quote = char;
+    } else if (char === "[") {
+      let attached = false;
+      let hostStringArray = false;
+      if (input[index - 1] === "@") attached = true;
+      else if (input[index - 1] === ":") {
+        // A quoted value of an object key is a host string array, unless the key is a token in a
+        // group body (`a:(key:["…"])`); any other `:[` is a bracket value.
+        hostStringArray = isHostStringArrayStart(input, index) && !followsVariantGroupOpening(input, index - 1, separators);
+        attached = !hostStringArray;
+      } else attached = endsWithSeparator(input, index, separators);
+      if (hostStringArray) barrierStarts.add(index);
+      appendOwn(frames, { containsCandidate: attached, hostStringArray, parentQuote: undefined, start: index });
     } else if (char === "]") {
-      const frame = stack.pop()!;
-      const start = frame.start;
-      const end = index + 1;
-      const hostStringArray = barrierStarts.has(start) || (isHostStringArrayValue(input, start, end) && !followsVariantGroupOpening(input, start, separators));
-      const candidate = (input[start - 1] === ":" || input[start - 1] === "@" || startsWithSeparator(input, end, separators)) && !hostStringArray;
-      if (candidate) {
-        appendOwn(ranges, { start, end });
-        barrierStarts.delete(start);
-      } else if (frame.containsCandidate) barrierStarts.add(start);
-      quote = frame.parentQuote;
-      if (candidate || frame.containsCandidate) markParentCandidate();
+      const frameIndex = lastFrameIndex(undefined);
+      if (frameIndex === -1) continue;
+      const [frame] = frames.splice(frameIndex, 1);
+      if (frame.containsCandidate && !frame.hostStringArray) {
+        appendOwn(ranges, { start: frame.start, end: index + 1 });
+        markLastFrame(undefined);
+      } else if (holdsOnlyStrings(input, frame.start, index)) barrierStarts.add(frame.start);
+    } else if (char === "(" && followsVariantGroupOpening(input, index, separators)) {
+      markLastFrame(undefined);
     }
   }
-  for (const frame of stack) {
-    if (frame.containsCandidate) barrierStarts.add(frame.start);
-  }
-  for (const state of quoteStates) {
-    for (const frame of state.bracketStarts) {
-      if (frame.containsCandidate) barrierStarts.add(frame.start);
-    }
+  for (const frame of frames) {
+    if (frame.containsCandidate || frame.parentQuote !== undefined) barrierStarts.add(frame.start);
   }
   const outermost: BracketRange[] = [];
   for (const range of ranges.sort((left, right) => left.start - right.start || right.end - left.end)) {
@@ -152,14 +161,70 @@ interface VariantGroup {
   items: HighlightAnnotation[];
 }
 
+const PREFIX_UNIT = 1;
+const BODY_UNIT = 2;
+/** The ASCII characters a group prefix or body may hold, as flags. */
+const asciiUnits = new Uint8Array(128);
+for (let code = 0; code < 128; code++) {
+  const char = String.fromCharCode(code);
+  if (/[\w!@*<~+:-]/.test(char)) asciiUnits[code] |= PREFIX_UNIT;
+  if (/[\w~!@<>:/\\,%#.$?\t\n\v\f\r -]/.test(char)) asciiUnits[code] |= BODY_UNIT;
+}
+// Group bodies read whitespace as Rust's `char::is_whitespace` does, as teacss-rs reads them.
+const bodyNonAsciiWhitespaceRE = /[\x85\xa0\u{1680}\u{2000}-\u{200a}\u{2028}\u{2029}\u{202f}\u{205f}\u{3000}]/u;
+
+/** For each `[` of `text`, the index after the `]` that balances it, or -1. */
+function bracketClosers(text: string): Int32Array {
+  const closers = new Int32Array(text.length).fill(-1);
+  const open: number[] = [];
+  for (let index = 0; index < text.length; index++) {
+    if (text[index] === "[") appendOwn(open, index);
+    else if (text[index] === "]" && open.length) closers[open.pop()!] = index + 1;
+  }
+  return closers;
+}
+
+/** The end of the unit at `at`: a balanced `[…]`, or one character the unit allows. */
+function unitEnd(masked: string, closers: Int32Array, at: number, body: boolean): number | undefined {
+  const code = masked.charCodeAt(at);
+  if (Number.isNaN(code)) return;
+  if (code === 91) return closers[at] === -1 ? undefined : closers[at];
+  if (code < 128) return asciiUnits[code] & (body ? BODY_UNIT : PREFIX_UNIT) ? at + 1 : undefined;
+  if (body && bodyNonAsciiWhitespaceRE.test(masked[at])) return at + 1;
+}
+
+/** The `)` closing a non-empty body that starts at `open`, unless an arrow `=>` follows it. */
+function groupBodyEnd(masked: string, closers: Int32Array, open: number): number | undefined {
+  for (let index = open; index < masked.length; ) {
+    if (masked[index] === ")") {
+      let rest = index + 1;
+      while (" \t\n\f\r".includes(masked[rest] ?? "x")) rest++;
+      return index > open && !masked.startsWith("=>", rest) ? index : undefined;
+    }
+    const next = unitEnd(masked, closers, index, true);
+    if (next === undefined) return;
+    index = next;
+  }
+}
+
+/** The first separator, longest first, that opens a group at `at`, and the group's `)`. */
+function groupOpening(masked: string, closers: Int32Array, separators: string[], at: number): [separator: string, bodyEnd: number] | undefined {
+  for (const separator of separators) {
+    const open = at + separator.length;
+    if (!masked.startsWith(separator, at) || masked[open] !== "(") continue;
+    const bodyEnd = groupBodyEnd(masked, closers, open + 1);
+    if (bodyEnd !== undefined) return [separator, bodyEnd];
+  }
+}
+
 /**
- * Take the groups an earlier pass left inside one token of an outer group's body. A group's
- * placeholder holds no whitespace, so it lies within a single token.
+ * Take the groups an earlier pass left inside `text`, which starts at `offset`. A group's
+ * placeholder holds no whitespace and balanced brackets, so it lies within one token or prefix.
  */
-function takeNestedGroups(groupsByOffset: Map<number, VariantGroup>, token: string, offset: number): Array<[number, VariantGroup]> {
+function takeNestedGroups(groupsByOffset: Map<number, VariantGroup>, text: string, offset: number): Array<[number, VariantGroup]> {
   const nested: Array<[number, VariantGroup]> = [];
-  for (let index = 0; index < token.length; index++) {
-    if (token[index] !== "$") continue;
+  for (let index = 0; index < text.length; index++) {
+    if (text[index] !== "$") continue;
     const group = groupsByOffset.get(offset + index);
     if (!group) continue;
     groupsByOffset.delete(offset + index);
@@ -169,33 +234,37 @@ function takeNestedGroups(groupsByOffset: Map<number, VariantGroup>, token: stri
   return nested;
 }
 
+/** `text`, which starts at `offset`, with each nested group replaced by its class names. */
+function expandInPlace(text: string, offset: number, nested: Array<[number, VariantGroup]>): string {
+  let expanded = "";
+  let previousEnd = 0;
+  for (const [groupOffset, group] of nested) {
+    expanded += text.slice(previousEnd, groupOffset - offset);
+    expanded += group.items.map((item) => item.className).join(" ");
+    previousEnd = groupOffset - offset + group.length;
+  }
+  return expanded + text.slice(previousEnd);
+}
+
 /**
  * A token that starts with a group stands for that group alone. A group later in the token is
  * replaced by its expansion, and the token is split again, as if the inner group expanded first.
  */
 function tokenItems(token: string, offset: number, nested: Array<[number, VariantGroup]>): HighlightAnnotation[] {
   if (nested[0]?.[0] === offset) return nested[0][1].items;
-  let expanded = "";
-  let previousEnd = 0;
-  for (const [groupOffset, group] of nested) {
-    expanded += token.slice(previousEnd, groupOffset - offset);
-    expanded += group.items.map((item) => item.className).join(" ");
-    previousEnd = groupOffset - offset + group.length;
-  }
-  expanded += token.slice(previousEnd);
-  return splitClassTokens(expanded).map((className) => ({ offset, length: token.length, className }));
+  return splitClassTokens(expandInPlace(token, offset, nested)).map((className) => ({ offset, length: token.length, className }));
 }
 
 export function parseVariantGroup(str: string | MagicStringLike, separators = ["-", ":"], depth = 5) {
   const stableSeparators = snapshotStrings(separators);
-  const regexClassGroup = getRegexClassGroup(stableSeparators);
+  const separatorsLongestFirst = [...stableSeparators].sort((a, b) => b.length - a.length);
   let hasChanged = false;
   const source = typeof str === "string" ? str : str.original;
   let content = source;
   const prefixes = new Set<string>();
   const groupsByOffset = new Map<number, VariantGroup>();
 
-  if (depth > 0) {
+  if (depth > 0 && stableSeparators.join("") && content.includes("(")) {
     let masked = maskBracketLiterals(content, stableSeparators);
     let changedThisPass: boolean;
     if (stableSeparators.some((separator) => masked.includes(`${separator}(`))) {
@@ -203,22 +272,37 @@ export function parseVariantGroup(str: string | MagicStringLike, separators = ["
         changedThisPass = false;
         let nextContent = "";
         let previousEnd = 0;
-        regexClassGroup.lastIndex = 0;
-        let match: RegExpExecArray | null;
+        const closers = bracketClosers(masked);
+        // `fails[p]`: no group opens along the prefix chain from `p`. Every start reaching `p`
+        // continues the same chain, so it reads the answer instead of rescanning.
+        const fails = new Uint8Array(masked.length + 1);
+        const chain: number[] = [];
 
-        while ((match = regexClassGroup.exec(masked))) {
-          const groupOffset = match.index;
-          const [maskedFrom, maskedPre, sep, maskedBody] = match;
+        for (let start = 0; start < masked.length; ) {
+          let prefixEnd = unitEnd(masked, closers, start, false);
+          let opening: [string, number] | undefined;
+          chain.length = 0;
+          while (prefixEnd !== undefined && !fails[prefixEnd]) {
+            opening = groupOpening(masked, closers, separatorsLongestFirst, prefixEnd);
+            if (opening) break;
+            appendOwn(chain, prefixEnd);
+            prefixEnd = unitEnd(masked, closers, prefixEnd, false);
+          }
+          if (!opening || prefixEnd === undefined) {
+            for (const position of chain) fails[position] = 1;
+            start++;
+            continue;
+          }
 
+          const [sep, bodyEnd] = opening;
           hasChanged = true;
           changedThisPass = true;
-          const groupLength = maskedFrom.length;
-          const pre = content.slice(groupOffset, groupOffset + maskedPre.length);
+          const pre = expandInPlace(content.slice(start, prefixEnd), start, takeNestedGroups(groupsByOffset, content.slice(start, prefixEnd), start));
           prefixes.add(pre + sep);
-          const bodyOffset = groupOffset + pre.length + sep.length + 1;
-          const body = content.slice(bodyOffset, bodyOffset + maskedBody.length);
-          const group: VariantGroup = { length: groupLength, items: [] };
-          groupsByOffset.set(groupOffset, group);
+          const bodyOffset = prefixEnd + sep.length + 1;
+          const body = content.slice(bodyOffset, bodyEnd);
+          const end = bodyEnd + 1;
+          const group: VariantGroup = { length: end - start, items: [] };
 
           let itemSearchOffset = 0;
           for (const className of splitClassTokens(body)) {
@@ -233,13 +317,15 @@ export function parseVariantGroup(str: string | MagicStringLike, separators = ["
               appendOwn(group.items, item);
             }
           }
+          groupsByOffset.set(start, group);
           // The replacement string just needs to be the same length (so it doesn't mess up offsets)
           // and not contain any grouping/separator characters (so any outer groups will match on
           // the next pass). The final value of `content` won't be used; we construct the final result
           // below using groupsByOffset.
-          nextContent += content.slice(previousEnd, groupOffset);
-          nextContent += "$".repeat(groupLength);
-          previousEnd = groupOffset + groupLength;
+          nextContent += content.slice(previousEnd, start);
+          nextContent += "$".repeat(end - start);
+          previousEnd = end;
+          start = end;
         }
         if (changedThisPass) content = nextContent + content.slice(previousEnd);
         depth -= 1;
