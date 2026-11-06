@@ -152,6 +152,40 @@ interface VariantGroup {
   items: HighlightAnnotation[];
 }
 
+/**
+ * Take the groups an earlier pass left inside one token of an outer group's body. A group's
+ * placeholder holds no whitespace, so it lies within a single token.
+ */
+function takeNestedGroups(groupsByOffset: Map<number, VariantGroup>, token: string, offset: number): Array<[number, VariantGroup]> {
+  const nested: Array<[number, VariantGroup]> = [];
+  for (let index = 0; index < token.length; index++) {
+    if (token[index] !== "$") continue;
+    const group = groupsByOffset.get(offset + index);
+    if (!group) continue;
+    groupsByOffset.delete(offset + index);
+    appendOwn(nested, [offset + index, group]);
+    index += group.length - 1;
+  }
+  return nested;
+}
+
+/**
+ * A token that starts with a group stands for that group alone. A group later in the token is
+ * replaced by its expansion, and the token is split again, as if the inner group expanded first.
+ */
+function tokenItems(token: string, offset: number, nested: Array<[number, VariantGroup]>): HighlightAnnotation[] {
+  if (nested[0]?.[0] === offset) return nested[0][1].items;
+  let expanded = "";
+  let previousEnd = 0;
+  for (const [groupOffset, group] of nested) {
+    expanded += token.slice(previousEnd, groupOffset - offset);
+    expanded += group.items.map((item) => item.className).join(" ");
+    previousEnd = groupOffset - offset + group.length;
+  }
+  expanded += token.slice(previousEnd);
+  return splitClassTokens(expanded).map((className) => ({ offset, length: token.length, className }));
+}
+
 export function parseVariantGroup(str: string | MagicStringLike, separators = ["-", ":"], depth = 5) {
   const stableSeparators = snapshotStrings(separators);
   const regexClassGroup = getRegexClassGroup(stableSeparators);
@@ -191,20 +225,9 @@ export function parseVariantGroup(str: string | MagicStringLike, separators = ["
             const relativeItemOffset = body.indexOf(className, itemSearchOffset);
             const itemOffset = bodyOffset + relativeItemOffset;
             itemSearchOffset = relativeItemOffset + className.length;
-            let innerItems = groupsByOffset.get(itemOffset)?.items;
-            if (innerItems) {
-              // We won't need to look up this group from this offset again.
-              // It gets added to the current group below.
-              groupsByOffset.delete(itemOffset);
-            } else {
-              innerItems = [
-                {
-                  offset: itemOffset,
-                  length: className.length,
-                  className,
-                },
-              ];
-            }
+            // Inner groups leave the lookup here, so no two recorded groups overlap.
+            const nested = takeNestedGroups(groupsByOffset, className, itemOffset);
+            const innerItems = nested.length ? tokenItems(className, itemOffset, nested) : [{ offset: itemOffset, length: className.length, className }];
             for (const item of innerItems) {
               item.className = item.className === "~" ? (sep === ":" ? `${pre}${sep}~` : pre) : item.className.replace(/^(!?)(.*)/, (_match, important, body) => `${important}${pre}${sep}${body}`);
               appendOwn(group.items, item);
