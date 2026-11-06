@@ -13,7 +13,7 @@
  * negated stay unresolved instead of silently becoming their positive form.
  */
 
-import type { ConditionResolver } from "@teacss/core";
+import { type ConditionResolver, consumeCssIdentifier, decodeCssIdentifier } from "@teacss/core";
 
 /**
  * Negate an at-rule parent: `@media (q)` → `@media not (q)`, likewise `@supports`
@@ -36,6 +36,25 @@ function negateAtRule(parent: string): string | undefined {
   return `${head}not ${wrapped}`;
 }
 
+const LEGACY_PSEUDO_ELEMENTS = new Set(["before", "after", "first-line", "first-letter"]);
+
+function skipComments(selector: string, start: number): number {
+  let index = start;
+  while (selector[index] === "/" && selector[index + 1] === "*") {
+    const close = selector.indexOf("*/", index + 2);
+    if (close === -1) return index;
+    index = close + 2;
+  }
+  return index;
+}
+
+/** A single-colon legacy pseudo-element, read as Core reads one: case, escapes and comments do not hide it. */
+function isLegacyPseudoElement(selector: string, colon: number): boolean {
+  const start = skipComments(selector, colon + 1);
+  const end = consumeCssIdentifier(selector, start);
+  return end !== undefined && LEGACY_PSEUDO_ELEMENTS.has(decodeCssIdentifier(selector.slice(start, end)).toLowerCase());
+}
+
 function hasPseudoElement(selector: string): boolean {
   let quote: '"' | "'" | undefined;
 
@@ -49,13 +68,18 @@ function hasPseudoElement(selector: string): boolean {
       if (character === quote) quote = undefined;
       continue;
     }
+    if (character === "/" && selector[index + 1] === "*") {
+      const close = selector.indexOf("*/", index + 2);
+      if (close === -1) return false;
+      index = close + 1;
+      continue;
+    }
     if (character === '"' || character === "'") {
       quote = character;
       continue;
     }
     if (character !== ":") continue;
-    if (selector[index + 1] === ":") return true;
-    if (/^:(?:before|after|first-line|first-letter)(?![\w-])/.test(selector.slice(index))) return true;
+    if (selector[skipComments(selector, index + 1)] === ":" || isLegacyPseudoElement(selector, index)) return true;
   }
 
   return false;
