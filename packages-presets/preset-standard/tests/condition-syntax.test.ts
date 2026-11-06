@@ -70,6 +70,11 @@ describe("trailing condition syntax", () => {
   assertMatched("d:none@![::before]", []);
   assertRule("d:none@![:before]", "");
   assertMatched("d:none@![:before]", []);
+  // `:not()` takes no pseudo-element in any case, escape or comment spelling.
+  for (const token of ["d:none@![:BEFORE]", String.raw`d:none@![:be\66ore]`, "d:none@![:/**/after]", "d:none@![.a:First-Line]"]) {
+    assertRule(token, "");
+    assertMatched(token, []);
+  }
   assertRule("d:none@![:has(>li)]", ".d\\:none\\@\\!\\[\\:has\\(\\>li\\)\\]:not(:has(>li)){display:none;}");
   assertRule("d:none@!print", "@media not print{.d\\:none\\@\\!print{display:none;}}");
 });
