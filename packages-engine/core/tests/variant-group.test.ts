@@ -235,6 +235,28 @@ describe("variant-group", () => {
     ]);
   });
 
+  it("masks brackets as teacss-rs does", () => {
+    const cases = [
+      // A top-level quote is tracked: a bracket inside it is not an attached value.
+      ['":[a-(b c)]"', '":[a-b a-c]"'],
+      ['":[p:(4 2)]"', '":[p:4 p:2]"'],
+      ['"@[a-(b c)]"', '"@[a-b a-c]"'],
+      ['"key:[a-(b c)]"', '"key:[a-b a-c]"'],
+      // A bracket holding an attached value is masked whole.
+      ["[:[a-(b c)] e-(f g)]", "[:[a-(b c)] e-(f g)]"],
+      ["[@[a-(b c)] e-(f g)]", "[@[a-(b c)] e-(f g)]"],
+      ['[: ["x", b-(c-(d))]]', '[: ["x", b-(c-(d))]]'],
+      // An unattached bracket is masked once a group sits inside it.
+      ['key: ["x", b-(c-(d))]', 'key: ["x", b-(c-(d))]'],
+      ["a:(p: [[a-(b)]])", "a:p: a:[[a-(b)]]"],
+      ["a:(.5: [[a-(b)]])", "a:.5: a:[[a-(b)]]"],
+      // A bracket followed by a separator is not attached, so a group inside it expands.
+      ["[a-(a)]:(b:(c))", "[a-a]:b:c"],
+    ];
+
+    expect(cases.map(([input]) => expandVariantGroup(input))).toEqual(cases.map(([, expected]) => expected));
+  });
+
   it("spaces", () => {
     expect(expandVariantGroup("a-( ~ b c )")).toEqual("a a-b a-c");
   });

@@ -165,10 +165,6 @@ export function isHostStringArrayStart(input: string, start: number): boolean {
   return isHostArrayStart(input, start);
 }
 
-export function isHostStringArrayValue(input: string, start: number, end: number): boolean {
-  return isHostStringArrayStart(input, start) && isStringList(input, start, end);
-}
-
 /** `input.slice(start, end)` is a bracket holding only comma-separated JS string literals. */
 export function isStringList(input: string, start: number, end: number): boolean {
   let index = start + 1;
