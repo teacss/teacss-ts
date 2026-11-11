@@ -928,11 +928,26 @@ it("throws on a directive in a stylesheet whose statements cannot be read", asyn
   const transform = (source: string) => transformDirectives(new MagicString(source), generator, {}, "test.css");
   // An unclosed `(` or `[` runs to the end of the file, so no rule after it exists.
   for (const source of [".a:x( { @apply p:4@hover; }", ".a[x { @apply p:4; }", ".a:is(.b { @apply p:4; }", ".a:x( { @apply p:4@hover; }\n.b { color: blue; }", ".a:x( { color: red; }\n.b { @apply p:4; }", ".b { @apply p:4; }\n.a:x( { color: red; }", "@media (min-width: 1px { .a { @apply p:4; } }"]) {
-    await expect(transform(source)).rejects.toThrow("[@teacss] CSS statement has no semicolon or block in test.css");
+    await expect(transform(source)).rejects.toThrow(/^CSS statement has no semicolon or block in test\.css$/);
   }
   for (const source of [".a { @apply p:4", ".a { .b { @apply p:4; }", ".a { color: theme('spacing.4')"]) {
-    await expect(transform(source)).rejects.toThrow("[@teacss] CSS block is not closed in test.css");
+    await expect(transform(source)).rejects.toThrow(/^CSS block is not closed in test\.css$/);
   }
+});
+
+it("leaves an unclosed bracket in a preprocessor file to the preprocessor", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  // A preprocessor statement may end with the file, and the preprocessor reports its own brackets.
+  for (const id of ["a.scss", "a.less", "a.styl", "App.vue?vue&type=style&lang.scss"]) {
+    const source = ".a:x( { @apply p:4; }\n.b { @apply m:2; }";
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, id);
+    expect(code.toString()).toEqual(source);
+    await expect(transformDirectives(new MagicString(".a { @apply p:4"), generator, {}, id)).rejects.toThrow(`CSS block is not closed in ${id}`);
+  }
+  const scss = new MagicString(".a { @apply p:4; }\n$x: 1px");
+  await transformDirectives(scss, generator, {}, "a.scss");
+  expect(scss.toString()).toContain("padding:calc(var(--spacing) * 4)");
 });
 
 it("leaves an unreadable stylesheet without a directive alone", async () => {
