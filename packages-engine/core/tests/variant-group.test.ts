@@ -307,6 +307,12 @@ describe("variant-group", () => {
     expect(expandVariantGroup("[ broken a:(p:4 m:2)")).toEqual("[ broken a:p:4 a:m:2");
   });
 
+  it("does not read a masked bracket as a dollar separator", () => {
+    expect(expandVariantGroup('x = "a[(b c)"', ["$", ":"])).toEqual('x = "a[(b c)"');
+    expect(expandVariantGroup('"a[(b c)', ["$"])).toEqual('"a[(b c)');
+    expect(expandVariantGroup("a$(b c) x:[y]", ["$", ":"])).toEqual("a$b a$c x:[y]");
+  });
+
   it("treats dollar signs in prefixes and separators as literal text", () => {
     expect(expandVariantGroup("x$(a b)", ["$"])).toEqual("x$a x$b");
     expect(expandVariantGroup('[data-x="$&"]:(p:4 m:2)')).toEqual('[data-x="$&"]:p:4 [data-x="$&"]:m:2');
