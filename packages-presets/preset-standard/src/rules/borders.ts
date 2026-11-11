@@ -160,7 +160,7 @@ function resolveRadiusValue(value: string, theme: Theme, maxComponents: number, 
     const withinBudget = (part: string | undefined) => part == null || (part.length > 0 && splitTopLevelWhitespace(part).length <= maxComponents);
     return withinBudget(first) && withinBudget(second) && first.length > 0 ? arbitrary : undefined;
   }
-  if (value.startsWith("-") || /rpx$/i.test(value)) return;
+  if (value.startsWith("-")) return;
   const resolved = h.fraction(value) ?? h.rem(value);
   return resolved != null && isValidRadiusSyntax(String(resolved), maxComponents, allowSlash) ? resolved : undefined;
 }
@@ -253,7 +253,7 @@ function resolveBorderWidth(value: string, theme: Theme, maxComponents: number):
     // (css-backgrounds-3 border-width takes 1-4 components; sides take one).
     return splitTopLevelWhitespace(arbitrary).length <= maxComponents ? arbitrary : undefined;
   }
-  if (value === "px" || value.startsWith("-") || value.endsWith("%") || /rpx$/i.test(value)) return;
+  if (value === "px" || value.startsWith("-") || value.endsWith("%")) return;
   const resolved = h.px(value);
   return resolved != null && isNonnegativeLength(String(resolved)) ? resolved : undefined;
 }

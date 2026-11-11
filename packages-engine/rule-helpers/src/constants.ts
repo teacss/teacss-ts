@@ -54,11 +54,11 @@ export const cssLengthUnits = [
   "cqmax",
 ] as const;
 
-/** CSS `<length>` units, excluding TeaCSS's spacing-only `rpx` and percentage. */
-export const cssLengthUnitRESource = `(?:${cssLengthUnits.filter((unit) => unit !== "rpx" && unit !== "%").join("|")})`;
+/** The `<length>` units: every unit of the list but the percentage. */
+export const cssLengthUnitRESource = `(?:${cssLengthUnits.filter((unit) => unit !== "%").join("|")})`;
 
-/** CSS `<length-percentage>` units from the same canonical unit list. */
-export const cssLengthPercentageUnitRESource = `(?:%|${cssLengthUnits.filter((unit) => unit !== "rpx" && unit !== "%").join("|")})`;
+/** The `<length-percentage>` units: the whole list. */
+export const cssLengthPercentageUnitRESource = `(?:${cssLengthUnits.join("|")})`;
 
 /**
  * CSS Color 4 `<named-color>` set (+ `transparent`), the single source of truth for recognizing a

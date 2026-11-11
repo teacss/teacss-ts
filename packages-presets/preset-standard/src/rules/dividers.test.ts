@@ -114,7 +114,7 @@ describe("logical divider value grammar", () => {
   assertRule("divide-block-style:$style", ":where(.divide-block-style\\:\\$style>:not(:last-child)){--T-divide-block-style:var(--style);}");
   // Preserve the existing arbitrary-value escape, not just the keyword grammar.
   assertRule("divide-inline-style:[wavy]", ":where(.divide-inline-style\\:\\[wavy\\]>:not(:last-child)){--T-divide-inline-style:wavy;}");
-  assertMatched("divide-inline-width:-2 divide-block-width:2rpx divide-inline-width:px divide-block-width:[2px_4px] divide-inline-width:inherit divide-block-color:inherit divide-inline-color:inherit/50 divide-inline-style:inherit divide-block-style:wavy divide-inline-style:[]", []);
+  assertMatched("divide-inline-width:-2 divide-block-width:-2rpx divide-inline-width:px divide-block-width:[2px_4px] divide-inline-width:inherit divide-block-color:inherit divide-inline-color:inherit/50 divide-inline-style:inherit divide-block-style:wavy divide-inline-style:[]", []);
 });
 
 describe("canonical divide width order", () => {

@@ -46,7 +46,6 @@ function nonnegativeLength(value: string) {
   if (variable != null) return variable;
   if (value.includes("%")) return;
   if (value.startsWith("-")) return;
-  if (/rpx$/i.test(value)) return;
   const length = h.px(value);
   if (length != null) return String(length);
   const match = value.match(nonnegativeCssLengthRe);

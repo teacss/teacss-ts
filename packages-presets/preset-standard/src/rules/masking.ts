@@ -25,7 +25,7 @@ export const masking: Rule<Theme>[] = [
   makeGlobalValueRule(/^mask-mode:(.+)$/, "mask-mode", "mask-mode:[]"),
   makeGlobalValueRule(/^mask-composite:(.+)$/, "mask-composite", "mask-composite:[]"),
   // Bare numbers ride the shared --spacing scale with spacing theme keys.
-  [/^mask-size:(.+)$/, ([, value], { theme }) => ({ "mask-size": h.bracket.cssvar.global(value) ?? (isNegativeNumericLiteral(value) || /rpx$/i.test(value) ? undefined : (resolveStandardThemeVariable(theme, "spacing", value) ?? h.spacing.rem(value))) }), { autocomplete: "mask-size:[]" }],
-  [/^mask-position:(.+)$/, ([, value], { theme }) => ({ "mask-position": h.bracket.cssvar.global(value) ?? (/rpx$/i.test(value) ? undefined : (resolveStandardThemeVariable(theme, "spacing", value) ?? h.spacing.rem(value))) }), { autocomplete: "mask-position:[]" }],
+  [/^mask-size:(.+)$/, ([, value], { theme }) => ({ "mask-size": h.bracket.cssvar.global(value) ?? (isNegativeNumericLiteral(value) ? undefined : (resolveStandardThemeVariable(theme, "spacing", value) ?? h.spacing.rem(value))) }), { autocomplete: "mask-size:[]" }],
+  [/^mask-position:(.+)$/, ([, value], { theme }) => ({ "mask-position": h.bracket.cssvar.global(value) ?? resolveStandardThemeVariable(theme, "spacing", value) ?? h.spacing.rem(value) }), { autocomplete: "mask-position:[]" }],
   makeGlobalValueRule(/^mask-image:(.+)$/, "mask-image", "mask-image:[]"),
 ];
