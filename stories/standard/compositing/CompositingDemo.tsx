@@ -237,13 +237,7 @@ export function BackgroundBlendModeDemo() {
           {
             title: "Layer blend modes",
             note: "Use this when the blend should happen within one element rather than between an element and its backdrop.",
-            samples: [
-              <BackgroundBlendSample key="normal" mode="normal" />,
-              <BackgroundBlendSample key="multiply" mode="multiply" />,
-              <BackgroundBlendSample key="screen" mode="screen" />,
-              <BackgroundBlendSample key="overlay" mode="overlay" />,
-              <BackgroundBlendSample key="color" mode="color" />,
-            ],
+            samples: [<BackgroundBlendSample key="normal" mode="normal" />, <BackgroundBlendSample key="multiply" mode="multiply" />, <BackgroundBlendSample key="screen" mode="screen" />, <BackgroundBlendSample key="overlay" mode="overlay" />, <BackgroundBlendSample key="color" mode="color" />],
           },
         ]}
       />
