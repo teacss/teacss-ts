@@ -168,6 +168,18 @@ it("resolves theme() inside @apply arbitrary values", async () => {
   expect(conditioned.toString()).not.toContain("theme(");
 });
 
+it("reads an apply variable's unquoted theme() as @apply does", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  for (const body of ["text-color:[theme(colors.red.500)]", "text-color:[theme(colors.red.500/50%)]@hover", "{text-color:theme(colors.red.500)}@hover"]) {
+    const apply = new MagicString(`.a { @apply ${body}; }`);
+    const variable = new MagicString(`.a { --at-apply: ${body}; }`);
+    await transformDirectives(apply, generator, {}, "a.css");
+    await transformDirectives(variable, generator, {}, "a.css");
+    expect(apply.toString()).toContain("--color-red-500");
+    expect(variable.toString()).toEqual(apply.toString());
+  }
+});
+
 it("expands group syntax in @apply", async () => {
   const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
 
@@ -888,6 +900,13 @@ it("hosts @apply in @scope whatever the case of the at-rule name", async () => {
     const code = new MagicString(`@${name} (.w) { @apply p:4@hover; }`);
     await transformDirectives(code, generator, {}, "a.css");
     expect(code.toString()).toEqual(`@${name} (.w) {  :scope:hover{padding:calc(var(--spacing) * 4);}}`);
+  }
+});
+
+it("throws on an @apply or apply variable that names no token", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  for (const source of [".a{ @apply; }", ".a{ @apply p:4; @apply /* nothing */; }", ".a{ --at-apply: ; }", '.a{ @apply ""; }', ".a{ --at-apply: ''; }"]) {
+    await expect(transformDirectives(new MagicString(source), generator, {}, "test.css")).rejects.toThrow("[@teacss] @apply: no token to apply in test.css");
   }
 });
 
