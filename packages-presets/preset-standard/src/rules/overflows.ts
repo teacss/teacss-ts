@@ -29,7 +29,7 @@ export const overflows: Rule<Theme>[] = [
   [
     /^line-clamp:(none|\d+|\[.+?\]|\$[\w-]+(?:\|.+)?)$/,
     ([, v]) => {
-      if (v === "none") return { "-webkit-line-clamp": "none" };
+      if (v === "none" || h.bracket(v) === "none") return { "-webkit-line-clamp": "none" };
       const value = resolveLineClamp(v);
       return value == null ? undefined : { "-webkit-line-clamp": value, overflow: "hidden", display: "-webkit-box", "-webkit-box-orient": "vertical" };
     },

@@ -1,6 +1,6 @@
 import { type CSSObject, type CSSValueInput, type DynamicMatcher, type Rule, type RuleContext } from "@teacss/core";
 import { type CSSCustomPropertyName, defineProperty, getOwn, h } from "@teacss/rule-helpers";
-import { topLevelWhitespaceSpans } from "@teacss/rule-helpers/css-syntax";
+import { splitTopLevelCommas, topLevelWhitespaceSpans } from "@teacss/rule-helpers/css-syntax";
 import { isCssColorValue } from "@teacss/rule-helpers/css-value-syntax";
 import { isNonnegativeLengthValue, isValidOpacityModifier, normalizeShadowLength, splitOpacity, splitShadowLayers } from "@teacss/rule-helpers/value-resolvers";
 import { colorHandler } from "../helpers";
@@ -153,6 +153,8 @@ function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", property:
     const global = h.global(value);
     if (global != null && layerVar != null) return;
     const bracketOrVariable = h.bracket.cssvar(value);
+    // A bracket with an empty layer, as in `[0_1px_red,]`, is no shadow list.
+    if (bracketOrVariable != null && value.startsWith("[") && splitTopLevelCommas(bracketOrVariable).some((layer) => !layer.trim())) return;
     const escaped = bracketOrVariable != null && scaleKey === "insetShadow" && value.startsWith("[") ? insetLayers(bracketOrVariable) : bracketOrVariable;
     if (escaped != null && layerVar != null && h.global(escaped) != null) return;
 

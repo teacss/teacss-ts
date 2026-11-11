@@ -20,10 +20,6 @@ const EXCLUDED_COMPOSED_PREFIXES = new Set([
   "grid-row-span",
 ]);
 
-// teacss-rs: `line-clamp:none` resets the clamp alone, while the bracket feeds the
-// integer of the clamp bundle, so `[none]` stays unmatched on both engines.
-const BARE_ONLY_BRACKETS = ["line-clamp:[none]"];
-
 const BRACKET_PAYLOADS = ["[var(--x)]", "[a]", "[1px]", "[1s]", "[red]", "[45deg]", "[1]"];
 
 const generator = await createGenerator({ presets: [presetStandard()] });
@@ -80,7 +76,7 @@ describe("escape hatch sweep", () => {
         }
       }
     }
-    expect(narrower).toEqual(BARE_ONLY_BRACKETS);
+    expect(narrower).toEqual([]);
   }, 60_000);
 
   it("no custom-property slot prefix matches a CSS-wide keyword", async () => {
