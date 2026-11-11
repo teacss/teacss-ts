@@ -5,12 +5,12 @@ import type { CSSObject, Preset } from "@teacss/core";
 import { definePreset, getEnvFlags, PRESET_OPTIONS_KEYS, tagPresetOptions, warnOnce } from "@teacss/core";
 import { BUNDLED_COLLECTIONS, loadBundledIcon } from "./bundled";
 import { iconRuleRE } from "./syntax";
-import type { IconsOptions, ParsedIcon } from "./types";
+import type { CustomCollection, IconsOptions, ParsedIcon } from "./types";
 
 /**
  * Collection prefixes the preset recognizes on its own — the ones with bundled
  * data. Any other prefix has to be supplied through the `collections` option,
- * whose keys join this set per instance.
+ * whose custom names join the bundled ones in use per instance.
  */
 const icons = BUNDLED_COLLECTIONS;
 
@@ -29,16 +29,21 @@ export interface IconsAPI {
   resolveIcon: (name: string) => Promise<ParsedIcon | undefined>;
 }
 
-/**
- * Try the bundled datasets first, then `loadIcon` for the caller's
- * `collections` entries. Bundled data is imported on demand and cached by the
- * module system, so no memoization is needed here.
- */
-async function loadAnyIcon(collection: string, name: string, options: IconifyLoaderOptions): Promise<string | undefined> {
-  return (await loadBundledIcon(collection, name, options)) ?? (await loadIcon(collection, name, options));
+interface CollectionSources {
+  /** The bundled collections icons resolve from: the ones the option names, or all of them when it names none. */
+  readonly bundled: readonly string[];
+  /** The caller's collections. One under a bundled name replaces that collection. */
+  readonly custom: Record<string, CustomCollection>;
 }
 
-type CollectionEntry = NonNullable<IconsOptions["collections"]>[string];
+function collectionSources(collections: IconsOptions["collections"] = {}): CollectionSources {
+  const entries: [string, true | CustomCollection | undefined][] = Array.isArray(collections) ? collections.map((name) => [name, true]) : Object.entries(collections);
+  const named = entries.filter(([, source]) => source === true).map(([name]) => name);
+  const unknown = named.find((name) => !icons.includes(name));
+  if (unknown !== undefined) throw new TypeError(`[@teacss/preset-icons] collections: "${unknown}" is not a bundled collection (${icons.join(", ")}); give it data or a loader`);
+  const custom = entries.filter((entry): entry is [string, CustomCollection] => entry[1] !== true && entry[1] !== undefined);
+  return { bundled: named.length ? named : icons, custom: Object.fromEntries(custom) };
+}
 
 /**
  * Map key for one icon's recorded loader failure. The separator is a NUL, which
@@ -59,7 +64,7 @@ function failureKey(collection: string, name: string): string {
  * only thing that decides whether anything is printed, and the reason iconify
  * would otherwise swallow is recorded for the warning below.
  */
-function guardCollection(collection: string, entry: CollectionEntry, failures: Map<string, string>): CollectionEntry {
+function guardCollection(collection: string, entry: CustomCollection, failures: Map<string, string>): CustomCollection {
   const record = (name: string, error: unknown) => {
     failures.set(failureKey(collection, name), error instanceof Error ? error.message : String(error));
   };
@@ -74,10 +79,8 @@ function guardCollection(collection: string, entry: CollectionEntry, failures: M
         record(name, error);
         return undefined;
       }
-    }) as CollectionEntry;
+    }) as CustomCollection;
   }
-
-  if (!entry) return entry;
 
   // An `InlineCollection`: each value may itself be a throwing function.
   return Object.fromEntries(
@@ -94,17 +97,18 @@ function guardCollection(collection: string, entry: CollectionEntry, failures: M
           }
         : value,
     ]),
-  ) as CollectionEntry;
+  ) as CustomCollection;
 }
 
 export const presetIcons = /* @__PURE__ */ definePreset((options: IconsOptions = {}) => {
-  const { scale = 1, mode = "auto", warn = false, collections: customCollections, extraProperties = {}, customizations = {}, layer = "icons", unit, processor } = options;
+  const { scale = 1, mode = "auto", warn = false, extraProperties = {}, customizations = {}, layer = "icons", unit, processor } = options;
+  const sources = collectionSources(options.collections);
 
   const flags = getEnvFlags();
 
   // Reasons recorded by `guardCollection`, keyed per icon and consumed once.
   const loaderFailures = new Map<string, string>();
-  const guardedCollections = customCollections ? Object.fromEntries(Object.entries(customCollections).map(([collection, entry]) => [collection, guardCollection(collection, entry, loaderFailures)])) : undefined;
+  const guardedCollections = Object.fromEntries(Object.entries(sources.custom).map(([collection, entry]) => [collection, guardCollection(collection, entry, loaderFailures)]));
 
   const loaderOptions: IconifyLoaderOptions = {
     addXmlNs: true,
@@ -125,13 +129,15 @@ export const presetIcons = /* @__PURE__ */ definePreset((options: IconsOptions =
       },
     },
   };
-  const collectionNames = new Set<string>([...icons, ...Object.keys(customCollections || {})]);
+  const collectionNames = new Set<string>([...sources.bundled, ...Object.keys(sources.custom)]);
 
   const resolveIcon = async (name: string, usedProps?: Record<string, string>): Promise<ParsedIcon | undefined> => {
     const parsedName = parseIconName(name, collectionNames);
     if (!parsedName) return;
 
-    const svg = await loadAnyIcon(parsedName.collection, parsedName.name, usedProps ? { ...loaderOptions, usedProps } : loaderOptions);
+    // Bundled data is imported on demand and cached by the module system, so no memoization is needed here.
+    const load = Object.hasOwn(sources.custom, parsedName.collection) ? loadIcon : loadBundledIcon;
+    const svg = await load(parsedName.collection, parsedName.name, usedProps ? { ...loaderOptions, usedProps } : loaderOptions);
     if (svg) return { ...parsedName, svg };
 
     // `loadIcon` swallows a throwing loader and returns nothing, so the reason

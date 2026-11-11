@@ -96,12 +96,9 @@ export function bundledSpellingId(dataset: IconifyJSON, icon: string): string | 
   return spellingIndex(dataset).get(icon.toLowerCase());
 }
 
-/** Resolve one icon from bundled data; other collections fall through. */
+/** Resolve one icon from the bundled data of `collection`, one of `BUNDLED_COLLECTIONS`. */
 export async function loadBundledIcon(collection: string, icon: string, options: IconifyLoaderOptions): Promise<string | undefined> {
-  const loadDataset = BUNDLED_DATASETS.get(collection);
-  if (!loadDataset) return;
-
-  const dataset = await loadDataset();
+  const dataset = await BUNDLED_DATASETS.get(collection)!();
   // The written name first so an exact id always wins, then its lowercase form,
   // then whichever id spells itself that way in camelCase.
   const lowercased = icon.toLowerCase();
