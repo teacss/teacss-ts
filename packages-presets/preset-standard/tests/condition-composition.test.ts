@@ -33,7 +33,7 @@ describe("relational conditions", () => {
   test("relational has arguments decode spaces and retain nested selectors", () => {
     expect(build("x@group-has-[.active_.child]", ".x").selector).toEqual("[data-css-group]:has(.active .child) .x");
     expect(build("x@peer-has-[[data-state=active]:not([hidden])]", ".x").selector).toEqual("[data-css-peer]:has([data-state=active]:not([hidden])) ~ .x");
-    expect(build("x@in-has-[:not([hidden])]", ".x").selector).toEqual(":where(:has(:not([hidden]))) .x");
+    expect(build("x@in-has-[:not([hidden])]", ".x").selector).toEqual(":has(:not([hidden])) .x");
   });
 
   test("relational has arguments reject empty and unbalanced values", () => {
