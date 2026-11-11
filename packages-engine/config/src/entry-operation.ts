@@ -1,6 +1,8 @@
 import { expandClassGroups, mergeDeep, type Preset, resolveConfig, splitClassTokens, type UserConfig } from "@teacss/core";
+import picomatch from "picomatch";
+import { EntryConfigError, type EntryDiagnostic } from "./entry-lists";
 import { expandEntryImports } from "./expandEntryImports";
-import { type EntryShortcut, parseEntry } from "./parseEntry";
+import { type EntryShortcut, type EntrySource, parseEntry } from "./parseEntry";
 import { resolveCustomTheme } from "./resolveCustomTheme";
 import { addPresetSourcesToError, resolvePresetGraph } from "./resolvePresets";
 import { cssDialectOf } from "./scanCustom";
@@ -50,6 +52,18 @@ function scanSourceDirectives(snapshot: SourceDeclarationSnapshot): SourceDirect
   return { shortcuts, safelist, files, snapshot };
 }
 
+/** One diagnostic per `@source` the matcher cannot read as a glob, which would otherwise match nothing unnoticed. */
+function diagnoseSourceGlobs(sources: readonly EntrySource[], file: string | undefined): EntryDiagnostic[] {
+  return sources.flatMap(({ glob, exclude }) => {
+    try {
+      picomatch.makeRe(glob, { strictBrackets: true });
+      return [];
+    } catch (error) {
+      return [{ file, start: 0, end: 0, message: `@source "${exclude ? "!" : ""}${glob}" is not a glob: ${(error as Error).message}` }];
+    }
+  });
+}
+
 /**
  * Resolve a CSS entry into a `UserConfig` — the single source every integration
  * uses. `@presets` → presets (no implicit default — an entry with no `@presets`
@@ -76,6 +90,13 @@ async function resolveEntry(entryCss: string, base: string, entryFile: string | 
   const entry = parseEntry(imports.css, undefined, dialect);
   let aliasIndex = 0;
   for (const block of entry.custom) if (block.alias) block.alias = imports.aliases[aliasIndex++];
+
+  const notGlobs = diagnoseSourceGlobs(entry.sources, entryFile);
+  if (notGlobs.length) {
+    const error = new EntryConfigError(notGlobs);
+    addPresetSourcesToError(error, importSources);
+    throw error;
+  }
 
   const intent = sourceDeclarationIntent(
     base,
