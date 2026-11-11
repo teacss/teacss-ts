@@ -604,6 +604,26 @@ it("resolves icon() from the bundled lucide data without configuration", async (
   expect(code.toString()).not.toContain("icon(");
 });
 
+it("keeps icon() of a bundled collection that collections leaves out, as it keeps a missing icon", async () => {
+  const declarations = '.a{background:icon("lucide-sun")}.b{background:icon("carbon-sun")}.c{background:icon("lucide-no-such-icon")}';
+  const transform = async (collections?: string[]) => {
+    const generator = await createGenerator({ presets: [presetIcons({ collections })] });
+    const code = new MagicString(declarations);
+    await transformDirectives(code, generator, {}, "test.css");
+    return code.toString();
+  };
+
+  const listed = await transform(["lucide"]);
+  expect(listed).toStartWith('.a{background:url("data:image/svg+xml;utf8,');
+  expect(listed).toEndWith('.b{background:icon("carbon-sun")}.c{background:icon("lucide-no-such-icon")}');
+
+  for (const collections of [undefined, []]) {
+    const all = await transform(collections);
+    expect(all.split('url("data:image/svg+xml;utf8,').length - 1).toEqual(2);
+    expect(all).toEndWith('.c{background:icon("lucide-no-such-icon")}');
+  }
+});
+
 it("applies a color argument to icon()", async () => {
   const generator = await createGenerator({ presets: [presetIcons({ collections: { test: { tea: ICON_SVG } } })] });
   const code = new MagicString(".a{ background-image: icon('test-tea', 'red'); }");
