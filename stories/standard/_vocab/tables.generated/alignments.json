@@ -199,6 +199,10 @@
       "css": "align-content:center;"
     },
     {
+      "class": "alc:safe-center",
+      "css": "align-content:safe center;"
+    },
+    {
       "class": "alc:start",
       "css": "align-content:start;"
     },
@@ -213,6 +217,10 @@
     {
       "class": "alc:flex-end",
       "css": "align-content:flex-end;"
+    },
+    {
+      "class": "alc:safe-end",
+      "css": "align-content:safe end;"
     },
     {
       "class": "alc:normal",

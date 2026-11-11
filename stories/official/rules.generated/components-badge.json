@@ -12,7 +12,7 @@
   "gap:2": "/* layer: utilities */\n.gap\\:2{gap:calc(var(--spacing) * 2);}",
   "label-1x": "/* layer: shortcuts */\n.label-1x{font-size:var(--font-size-1x);font-weight:var(--font-weight-4x);}\n:where(.label-1x) strong{font-weight:var(--font-weight-6x);}\n.label-1x{line-height:1rem;letter-spacing:var(--letter-spacing-1x);}",
   "max-w:100%": "/* layer: utilities */\n.max-w\\:100\\%{max-width:100%;}",
-  "min-w:0": "/* layer: utilities */\n.min-w\\:0{min-width:calc(var(--spacing) * 0);}",
+  "min-w:0": "/* layer: utilities */\n.min-w\\:0{min-width:0;}",
   "p:3": "/* layer: utilities */\n.p\\:3{padding:calc(var(--spacing) * 3);}",
   "rd:0": "/* layer: utilities */\n.rd\\:0{border-radius:0;}",
   "rd:1x": "/* layer: utilities */\n.rd\\:1x{border-radius:var(--radius-1x);}",

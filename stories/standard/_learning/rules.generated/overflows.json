@@ -20,6 +20,6 @@
   "text-overflow:clip": "/* layer: utilities */\n.text-overflow\\:clip{text-overflow:clip;}",
   "text-overflow:ellipsis": "/* layer: utilities */\n.text-overflow\\:ellipsis{text-overflow:ellipsis;}",
   "line-clamp:1": "/* layer: utilities */\n.line-clamp\\:1{-webkit-line-clamp:1;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}",
-  "line-clamp:5": "/* layer: utilities */\n.line-clamp\\:5{-webkit-line-clamp:5;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}",
-  "line-clamp:9": "/* layer: utilities */\n.line-clamp\\:9{-webkit-line-clamp:9;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}"
+  "line-clamp:6": "/* layer: utilities */\n.line-clamp\\:6{-webkit-line-clamp:6;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}",
+  "line-clamp:none": "/* layer: utilities */\n.line-clamp\\:none{-webkit-line-clamp:none;}"
 }

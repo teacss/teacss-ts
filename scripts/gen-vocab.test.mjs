@@ -120,9 +120,9 @@ describe("gen-vocab script", () => {
     expect(embeddedGlobals).toEqual([]);
     expect(mismatchedGlobals).toEqual([]);
     // Includes the native box-shadow:none reset alongside the whole-property forms.
-    expect(generatedClasses.length).toEqual(25_046);
-    expect(new Set(generatedClasses).size).toEqual(24_482);
-    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("5b0a46be52e00a7add88eb5d7a5581cc2fc0eb7eb37109cc5e5ba9acd741f894");
+    expect(generatedClasses.length).toEqual(25_087);
+    expect(new Set(generatedClasses).size).toEqual(24_523);
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("22f2be84eb863996905257252b7f88346f57d54515880e0596b5ee603755be23");
   });
 
   it("keeps removed preset shortcuts out of property vocabulary", () => {

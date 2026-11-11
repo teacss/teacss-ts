@@ -19,7 +19,7 @@
   "look-ring@[&:has(>:is(input,textarea,select):focus-visible)]": "/* layer: shortcuts */\n.look-ring\\@\\[\\&\\:has\\(\\>\\:is\\(input\\,textarea\\,select\\)\\:focus-visible\\)\\]:has(>:is(input,textarea,select):focus-visible){outline-style:auto;outline-width:2px;outline-offset:2px;}",
   "look-ring@focus-visible": "/* layer: shortcuts */\n.look-ring\\@focus-visible:focus-visible{outline-style:auto;outline-width:2px;outline-offset:2px;}",
   "min-h:8": "/* layer: utilities */\n.min-h\\:8{min-height:calc(var(--spacing) * 8);}",
-  "min-w:0": "/* layer: utilities */\n.min-w\\:0{min-width:calc(var(--spacing) * 0);}",
+  "min-w:0": "/* layer: utilities */\n.min-w\\:0{min-width:0;}",
   "outline-color:focused-900@focus-visible": "/* layer: utilities */\n.outline-color\\:focused-900\\@focus-visible:focus-visible{outline-color:var(--color-focused-900);}",
   "outline-style:none": "/* layer: utilities */\n.outline-style\\:none{outline-style:none;}",
   "outline-style:solid@focus-visible": "/* layer: utilities */\n.outline-style\\:solid\\@focus-visible:focus-visible{outline-style:solid;}",

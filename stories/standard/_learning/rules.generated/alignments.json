@@ -9,7 +9,7 @@
   "jus:end": "/* layer: utilities */\n.jus\\:end{justify-self:end;}",
   "jus:[self-start]": "/* layer: utilities */\n.jus\\:\\[self-start\\]{justify-self:self-start;}",
   "alc:center": "/* layer: utilities */\n.alc\\:center{align-content:center;}",
-  "alc:space-between": "/* layer: utilities */\n.alc\\:space-between{align-content:space-between;}",
+  "alc:normal": "/* layer: utilities */\n.alc\\:normal{align-content:normal;}",
   "alc:[safe_center]": "/* layer: utilities */\n.alc\\:\\[safe_center\\]{align-content:safe center;}",
   "ali:center": "/* layer: utilities */\n.ali\\:center{align-items:center;}",
   "ali:flex-end": "/* layer: utilities */\n.ali\\:flex-end{align-items:flex-end;}",

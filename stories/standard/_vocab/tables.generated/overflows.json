@@ -571,6 +571,10 @@
     {
       "class": "line-clamp:9",
       "css": "-webkit-line-clamp:9;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;"
+    },
+    {
+      "class": "line-clamp:none",
+      "css": "-webkit-line-clamp:none;"
     }
   ]
 }

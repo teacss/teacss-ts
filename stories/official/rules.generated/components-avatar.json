@@ -15,7 +15,7 @@
   "h:16": "/* layer: utilities */\n.h\\:16{height:calc(var(--spacing) * 16);}",
   "label-1x": "/* layer: shortcuts */\n.label-1x{font-size:var(--font-size-1x);font-weight:var(--font-weight-4x);}\n:where(.label-1x) strong{font-weight:var(--font-weight-6x);}\n.label-1x{line-height:1rem;letter-spacing:var(--letter-spacing-1x);}",
   "max-w:100%": "/* layer: utilities */\n.max-w\\:100\\%{max-width:100%;}",
-  "min-w:0": "/* layer: utilities */\n.min-w\\:0{min-width:calc(var(--spacing) * 0);}",
+  "min-w:0": "/* layer: utilities */\n.min-w\\:0{min-width:0;}",
   "overflow-wrap:anywhere": "/* layer: utilities */\n.overflow-wrap\\:anywhere{overflow-wrap:anywhere;}",
   "p:3": "/* layer: utilities */\n.p\\:3{padding:calc(var(--spacing) * 3);}",
   "rd:0": "/* layer: utilities */\n.rd\\:0{border-radius:0;}",

@@ -126,7 +126,7 @@
     },
     {
       "class": "w:0",
-      "css": "width:calc(var(--spacing) * 0);"
+      "css": "width:0;"
     },
     {
       "class": "w:0.5",
@@ -310,7 +310,7 @@
     },
     {
       "class": "min-w:0",
-      "css": "min-width:calc(var(--spacing) * 0);"
+      "css": "min-width:0;"
     },
     {
       "class": "min-w:0.5",
@@ -494,7 +494,7 @@
     },
     {
       "class": "max-w:0",
-      "css": "max-width:calc(var(--spacing) * 0);"
+      "css": "max-width:0;"
     },
     {
       "class": "max-w:4",
@@ -676,7 +676,7 @@
     },
     {
       "class": "h:0",
-      "css": "height:calc(var(--spacing) * 0);"
+      "css": "height:0;"
     },
     {
       "class": "h:0.5",
@@ -860,7 +860,7 @@
     },
     {
       "class": "min-h:0",
-      "css": "min-height:calc(var(--spacing) * 0);"
+      "css": "min-height:0;"
     },
     {
       "class": "min-h:0.5",
@@ -1044,7 +1044,7 @@
     },
     {
       "class": "max-h:0",
-      "css": "max-height:calc(var(--spacing) * 0);"
+      "css": "max-height:0;"
     },
     {
       "class": "max-h:4",
@@ -1226,7 +1226,7 @@
     },
     {
       "class": "inline-size:0",
-      "css": "inline-size:calc(var(--spacing) * 0);"
+      "css": "inline-size:0;"
     },
     {
       "class": "inline-size:0.5",
@@ -1410,7 +1410,7 @@
     },
     {
       "class": "min-inline-size:0",
-      "css": "min-inline-size:calc(var(--spacing) * 0);"
+      "css": "min-inline-size:0;"
     },
     {
       "class": "min-inline-size:0.5",
@@ -1594,7 +1594,7 @@
     },
     {
       "class": "max-inline-size:0",
-      "css": "max-inline-size:calc(var(--spacing) * 0);"
+      "css": "max-inline-size:0;"
     },
     {
       "class": "max-inline-size:4",
@@ -1776,7 +1776,7 @@
     },
     {
       "class": "block-size:0",
-      "css": "block-size:calc(var(--spacing) * 0);"
+      "css": "block-size:0;"
     },
     {
       "class": "block-size:0.5",
@@ -1960,7 +1960,7 @@
     },
     {
       "class": "min-block-size:0",
-      "css": "min-block-size:calc(var(--spacing) * 0);"
+      "css": "min-block-size:0;"
     },
     {
       "class": "min-block-size:0.5",
@@ -2144,7 +2144,7 @@
     },
     {
       "class": "max-block-size:0",
-      "css": "max-block-size:calc(var(--spacing) * 0);"
+      "css": "max-block-size:0;"
     },
     {
       "class": "max-block-size:4",
@@ -2326,7 +2326,7 @@
     },
     {
       "class": "dimensions:0",
-      "css": "width:calc(var(--spacing) * 0);height:calc(var(--spacing) * 0);"
+      "css": "width:0;height:0;"
     },
     {
       "class": "dimensions:0.5",
@@ -2510,7 +2510,7 @@
     },
     {
       "class": "min-dimensions:0",
-      "css": "min-width:calc(var(--spacing) * 0);min-height:calc(var(--spacing) * 0);"
+      "css": "min-width:0;min-height:0;"
     },
     {
       "class": "min-dimensions:0.5",
@@ -2694,7 +2694,7 @@
     },
     {
       "class": "max-dimensions:0",
-      "css": "max-width:calc(var(--spacing) * 0);max-height:calc(var(--spacing) * 0);"
+      "css": "max-width:0;max-height:0;"
     },
     {
       "class": "max-dimensions:4",
@@ -2876,7 +2876,7 @@
     },
     {
       "class": "size:0",
-      "css": "inline-size:calc(var(--spacing) * 0);block-size:calc(var(--spacing) * 0);"
+      "css": "inline-size:0;block-size:0;"
     },
     {
       "class": "size:0.5",
@@ -3060,7 +3060,7 @@
     },
     {
       "class": "min-size:0",
-      "css": "min-inline-size:calc(var(--spacing) * 0);min-block-size:calc(var(--spacing) * 0);"
+      "css": "min-inline-size:0;min-block-size:0;"
     },
     {
       "class": "min-size:0.5",
@@ -3244,7 +3244,7 @@
     },
     {
       "class": "max-size:0",
-      "css": "max-inline-size:calc(var(--spacing) * 0);max-block-size:calc(var(--spacing) * 0);"
+      "css": "max-inline-size:0;max-block-size:0;"
     },
     {
       "class": "max-size:4",
