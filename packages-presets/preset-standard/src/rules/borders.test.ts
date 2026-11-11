@@ -66,6 +66,15 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertRule("border-u-width:$x", ".border-u-width\\:\\$x{border-block-start-width:var(--x);}");
   assertRule("border-n-width:$x", ".border-n-width\\:\\$x{border-block-end-width:var(--x);}");
   assertRule("border-d-width:$x", "");
+  // The width keywords of CSS.
+  assertRule("border-width:thin", ".border-width\\:thin{border-width:thin;}");
+  assertRule("border-x-width:medium", ".border-x-width\\:medium{border-left-width:medium;border-right-width:medium;}");
+  assertRule("border-x-width:thick", ".border-x-width\\:thick{border-left-width:thick;border-right-width:thick;}");
+  assertRule("border-t-width:medium", ".border-t-width\\:medium{border-top-width:medium;}");
+  assertRule("border-t-width:thick", ".border-t-width\\:thick{border-top-width:thick;}");
+  assertRule("border-s-width:thin", ".border-s-width\\:thin{border-inline-start-width:thin;}");
+  assertRule("border-width:THIN", "");
+  assertRule("border-width:hairline", "");
   assertRule("border-style:[foo]", ".border-style\\:\\[foo\\]{border-style:foo;}");
   assertRule("border-style:[solid_dashed]", ".border-style\\:\\[solid_dashed\\]{border-style:solid dashed;}");
   assertRule("border-t-style:[solid_dashed]", "");
