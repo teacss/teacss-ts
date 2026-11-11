@@ -46,6 +46,18 @@ it("does not read the entry matched by its own @source as a declaration file", a
   ]);
 });
 
+it("does not read an entry named by a relative path as its own declaration file", async () => {
+  const root = fixture();
+  fs.mkdirSync(join(root, "src"));
+  fs.writeFileSync(join(root, "src", "a.css"), '@shortcut chip "m:1";\n');
+  const css = '@source "./**/*.css";\n@shortcut card "p:1";\n@teacss;';
+  fs.writeFileSync(join(root, "index.css"), css);
+  for (const entry of ["index.css", `${root}/./index.css`]) {
+    const { config } = await resolveEntryConfig(css, root, entry);
+    expect(Object.keys(config.shortcuts as Record<string, string>)).toEqual(["chip", "card"]);
+  }
+});
+
 it("does not certify a declaration removed between enumeration and reading", async () => {
   const root = fixture();
   const file = join(root, "defs.css");

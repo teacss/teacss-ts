@@ -193,6 +193,13 @@ it("limits bundled collections to the ones collections names, and always adds cu
   }
 });
 
+it("ignores a collections entry that is null or false", async () => {
+  const collections = { my: null, lucide: false } as unknown as IconsOptions["collections"];
+  const generator = await createGenerator({ presets: [presetIcons({ collections })] });
+  const { matched } = await generator.generate(new Set(["icon:lucide-house", "icon:carbon-sun"]), { preflights: false });
+  expect([...matched].sort()).toEqual(["icon:carbon-sun", "icon:lucide-house"]);
+});
+
 it("rejects a collections name that is no bundled collection and has no data", () => {
   const message = '[@teacss/preset-icons] collections: "tabler" is not a bundled collection (carbon, crypto, flagpack, logo, lucide); give it data or a loader';
   expect(() => presetIcons({ collections: ["lucide", "tabler"] })).toThrow(message);

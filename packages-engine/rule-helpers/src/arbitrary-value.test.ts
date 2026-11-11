@@ -122,6 +122,8 @@ describe("decodeArbitraryValue", () => {
     expect(decodeArbitraryValue("[string:hello_world]")).toEqual("hello world");
     expect(decodeArbitraryValue("[string:hello__world]")).toEqual("hello  world");
     expect(decodeArbitraryValue("[quoted:hello_world]")).toEqual('"hello world"');
+    expect(decodeArbitraryValue("[QUOTED:a]")).toEqual('"a"');
+    expect(decodeArbitraryValue("[STRING:--x]")).toEqual("--x");
     expect(decodeArbitraryValue("[quoted:hello__world]")).toEqual('"hello  world"');
     expect(decodeArbitraryValue("[string:--foo]")).toEqual("--foo");
     expect(decodeArbitraryValue("[quoted:--foo]")).toEqual('"--foo"');
