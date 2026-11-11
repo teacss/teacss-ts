@@ -1,5 +1,4 @@
 import { expandClassGroups, mergeDeep, type Preset, resolveConfig, splitClassTokens, type UserConfig } from "@teacss/core";
-import picomatch from "picomatch";
 import { EntryConfigError, type EntryDiagnostic } from "./entry-lists";
 import { expandEntryImports } from "./expandEntryImports";
 import { type EntryShortcut, type EntrySource, parseEntry } from "./parseEntry";
@@ -52,16 +51,52 @@ function scanSourceDirectives(snapshot: SourceDeclarationSnapshot): SourceDirect
   return { shortcuts, safelist, files, snapshot };
 }
 
-/** One diagnostic per `@source` the matcher cannot read as a glob, which would otherwise match nothing unnoticed. */
-function diagnoseSourceGlobs(sources: readonly EntrySource[], file: string | undefined): EntryDiagnostic[] {
-  return sources.flatMap(({ glob, exclude }) => {
-    try {
-      picomatch.makeRe(glob, { strictBrackets: true });
-      return [];
-    } catch (error) {
-      return [{ file, start: 0, end: 0, message: `@source "${exclude ? "!" : ""}${glob}" is not a glob: ${(error as Error).message}` }];
+/**
+ * Why globset, the matcher teacss-rs reads `@source` with, would refuse `glob`. Parentheses and a `]`
+ * outside a class are literal characters there.
+ */
+function sourceGlobError(glob: string): string | undefined {
+  let groups = 0;
+  for (let index = 0; index < glob.length; index++) {
+    const char = glob[index];
+    if (char === "\\") {
+      if (++index >= glob.length) return "dangling '\\'";
+    } else if (char === "{") {
+      groups++;
+    } else if (char === "}") {
+      if (groups-- === 0) return "unopened alternate group; missing '{' (maybe escape '}' with '[}]'?)";
+    } else if (char === "[") {
+      // A class runs to the first `]` after its first member; a `-` between two members is a range.
+      let cursor = index + 1;
+      if (glob[cursor] === "!" || glob[cursor] === "^") cursor++;
+      let first = true;
+      let rangeStart: string | undefined;
+      let previous: string | undefined;
+      for (; ; cursor++) {
+        const member = glob[cursor];
+        if (member === undefined) return "unclosed character class; missing ']'";
+        if (member === "]" && !first) break;
+        if (member === "-" && !first && rangeStart === undefined) rangeStart = previous;
+        else {
+          if (rangeStart !== undefined && member < rangeStart) return "invalid character range";
+          rangeStart = undefined;
+          previous = member;
+        }
+        first = false;
+      }
+      index = cursor;
     }
-  });
+  }
+  if (groups > 0) return "unclosed alternate group; missing '}' (maybe escape '{' with '[{]'?)";
+}
+
+/** The first `@source` that is not a glob, which would otherwise match nothing unnoticed. */
+function diagnoseSourceGlobs(sources: readonly EntrySource[], file: string | undefined): EntryDiagnostic[] {
+  for (const { glob, exclude } of sources) {
+    const reason = sourceGlobError(glob);
+    if (reason) return [{ file, start: 0, end: 0, message: `@source "${exclude ? "!" : ""}${glob}" is not a glob: ${reason}` }];
+  }
+  return [];
 }
 
 /**

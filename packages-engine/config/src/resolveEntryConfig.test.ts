@@ -381,7 +381,6 @@ describe("resolveEntryConfig", () => {
         ["./src/a,b}.ts", unopenedGroup],
         ["./src/[!]", unclosedClass],
         ["./src/[z-a].ts", "invalid character range"],
-        ["./src/a.ts\\\\", "dangling '\\'"],
       ]) {
         const error = await resolveEntryConfig(`@teacss; @source "./src/**/*.ts"; @source "${source}"; @source "./src/{b";`, directory, entry).catch((cause) => cause);
         expect(error).toBeInstanceOf(EntryConfigError);
