@@ -72,3 +72,33 @@ describe("border spacing axes isolate internal state", () => {
   assertProperties("border-spacing-x:20px", '@property --T-bsp-x{syntax:"*";inherits:false;}@property --T-bsp-y{syntax:"*";inherits:false;}');
   assertProperties("border-spacing-y:[3px]", '@property --T-bsp-x{syntax:"*";inherits:false;}@property --T-bsp-y{syntax:"*";inherits:false;}');
 });
+
+describe("bracket values cannot carry declaration structure", () => {
+  // A `{}` block at the top level of an ordinary value would end the declaration.
+  assertRule(["cursor:[hover,_*{color:red}]"], "");
+  assertRule(["cursor:[{a}]"], "");
+  assertRule(["cursor:[a_{b}]"], "");
+  // A top-level `!` is the importance flag, which a value cannot carry.
+  assertRule(["cursor:[a!important]"], "");
+  assertRule(["$x:[a!important]"], "");
+  assertRule(["p:$x|a!important"], "");
+  assertRule(["$x:$y|a!b"], "");
+  assertRule(["$x:a!important"], "");
+  // An ordinary value of only whitespace declares nothing.
+  assertRule(["cursor:[_]"], "");
+  assertRule(["cursor:[ ]"], "");
+  assertRule(["cursor:[_]!"], "");
+  assertRule(["content:[string:_]"], "");
+  // Inside a string, a raw `url()` or parentheses neither is structure, and a custom property may hold both a block and an empty value.
+  assertRule(['cursor:["a!{"]'], '.cursor\\:\\[\\"a\\!\\{\\"\\]{cursor:"a!{";}');
+  assertRule(["cursor:[url(a!b{c),_auto]"], ".cursor\\:\\[url\\(a\\!b\\{c\\)\\,_auto\\]{cursor:url(a!b{c), auto;}");
+  assertRule(["cursor:[url(a!b)]"], ".cursor\\:\\[url\\(a\\!b\\)\\]{cursor:url(a!b);}");
+  assertRule(["content:['a!b']"], ".content\\:\\[\\'a\\!b\\'\\]{content:'a!b';}");
+  assertRule(["cursor:[fn({a})]"], ".cursor\\:\\[fn\\(\\{a\\}\\)\\]{cursor:fn({a});}");
+  assertRule(["p:$x|(a!b)"], ".p\\:\\$x\\|\\(a\\!b\\){padding:var(--x, (a!b));}");
+  assertRule(["$x:[a_{b}]"], ".\\$x\\:\\[a_\\{b\\}\\]{--x:a {b};}");
+  assertRule(["$x:[_]"], ".\\$x\\:\\[_\\]{--x: ;}");
+  // A gradient component fallback whose bracket does not decode is not read as raw text.
+  assertRule(["bg-linear:$x|[{a}]"], "");
+  assertRule(["bg-linear:$x|[a!b]"], "");
+});
