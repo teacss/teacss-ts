@@ -122,7 +122,9 @@ function readTrailingConditions(code: string, from: number, limit = code.length)
     }
     if (state.closers.length === 0 && isTrailingConditionBoundary(code, i)) break;
   }
-  return { conds: code.slice(from, i), end: i };
+  // An escape as the last unit before `limit` consumes the unit after it.
+  const end = Math.min(i, limit);
+  return { conds: code.slice(from, end), end };
 }
 
 /** A group's `!` and `@` conditions after its `}`; the `!` makes every member important. */
