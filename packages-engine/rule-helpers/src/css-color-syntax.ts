@@ -1,6 +1,6 @@
 import { cssNamedColors } from "./constants";
 import { isCssIdentifier } from "./css-identifier";
-import { cssAngleRe, cssNumberRe, cssPercentageRe, inferNumericFunction } from "./css-numeric-syntax";
+import { cssAngleRe, cssNumberRe, cssPercentageRe, inferNumericFunction, withinValueNesting } from "./css-numeric-syntax";
 import { interpolationOutputs, isValidArbitrarySubstitutionFunction, isValidAttrFunctionArgs, isValidSubstitutionFunction } from "./css-substitution-syntax";
 import { splitTopLevelCommas, splitTopLevelWhitespace } from "./css-syntax";
 import { type CssFunctionCall, isCssDashedIdentifier, normalizedCssIdentifier, parseCompleteFunction } from "./css-value-tokenizer";
@@ -214,6 +214,10 @@ function isValidColorFunction(call: CssFunctionCall): boolean {
 
 /** True for a complete standard CSS <color> value or an unresolved substitution. */
 export function isCssColorValue(value: string): boolean {
+  return withinValueNesting(() => isColorValue(value)) ?? false;
+}
+
+function isColorValue(value: string): boolean {
   const normalized = value.trim();
   const lower = normalizedCssIdentifier(normalized);
   if (!normalized) return false;

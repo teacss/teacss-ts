@@ -139,6 +139,21 @@ function inferAttrType(args: string): CssNumericType | undefined {
   return "unknown";
 }
 
+/** How deep a value's math and color functions may nest; a deeper value resolves to nothing. */
+const MAX_VALUE_NESTING = 64;
+let valueNesting = 0;
+
+/** One level of a recursive value parser: `undefined` at the limit, so one token cannot exhaust the stack. */
+export function withinValueNesting<T>(parse: () => T): T | undefined {
+  if (valueNesting === MAX_VALUE_NESTING) return;
+  valueNesting++;
+  try {
+    return parse();
+  } finally {
+    valueNesting--;
+  }
+}
+
 function inferMathExpression(value: string, allowedIdents: ReadonlySet<string>, allowAnyIdentifier: boolean, allowLengthPercentage = false): CssNumericType | undefined {
   let index = 0;
 
@@ -146,7 +161,9 @@ function inferMathExpression(value: string, allowedIdents: ReadonlySet<string>, 
     while (isCssWhitespace(value[index])) index++;
   };
 
-  const parsePrimary = (): CssNumericType | undefined => {
+  const parsePrimary = (): CssNumericType | undefined => withinValueNesting(readPrimary);
+
+  const readPrimary = (): CssNumericType | undefined => {
     skipWhitespace();
     const char = value[index];
     if (char === "(") {
