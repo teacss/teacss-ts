@@ -6,7 +6,7 @@ import type { FunctionNode } from "css-tree";
 import { type ApplyTarget, applyNoHostError, Enclosing, handleApply, placeStandalone } from "./apply";
 import { hasPseudoElement } from "./apply-core";
 import { generateApplyPreflights } from "./apply-preflights";
-import { type AtRuleItem, type CallItem, type CssItem, type DeclarationItem, opensUrl, parseItems, type RuleItem, type Span, stringEnd, urlEnd } from "./css-items";
+import { type AtRuleItem, type CallItem, type CssItem, type DeclarationItem, opensUrl, parseItems, type RuleItem, type Span, stringEnd, unreadableStatement, urlEnd } from "./css-items";
 import { findFunctionNodes, isReadableCall } from "./function-core";
 import { handleFunction } from "./functions";
 import { handleScreen } from "./screen";
@@ -137,6 +137,9 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
   if (preprocessor === "sass") throw new Error(`TeaCSS directives need braces; indented Sass is not supported, write it as SCSS${filename ? ` in ${filename}` : ""}`);
   if (blockDepth > MAX_CSS_NESTING) throw new Error(`[@teacss] CSS blocks nest deeper than ${MAX_CSS_NESTING} levels${filename ? ` in ${filename}` : ""}`);
   if (unclosedUrl) throw new Error(`[@teacss] url() is not closed${filename ? ` in ${filename}` : ""}`);
+  // Stylus ends a statement with its line, so its last statement needs no semicolon.
+  const unreadable = preprocessor === "styl" || preprocessor === "stylus" ? undefined : unreadableStatement(source, preprocessor !== undefined);
+  if (unreadable) throw new Error(`[@teacss] ${unreadable}${filename ? ` in ${filename}` : ""}`);
   if ((preprocessor === "styl" || preprocessor === "stylus") && hasIndentedDirective(source, 0, source.length, ["@apply", "@screen", ...applyVariable])) throw new Error(`TeaCSS directives need braces; indented Stylus is not supported, write it with braces${filename ? ` in ${filename}` : ""}`);
 
   const applyUtilities = new Map<number, StringifiedUtil[]>();
