@@ -329,7 +329,7 @@ async function walkAtRule(walk: Walk, item: AtRuleItem, outerHost: string | unde
   if (!block) return;
   if (walk.preprocessor && isIncludedBody(walk, item)) return walkIncludedBody(walk, block);
   if (/keyframes$/i.test(item.name)) return within(walk, { nesting: "keyframes", enclosing: walk.enclosing }, () => walkBlock(walk, block, undefined));
-  const scope = item.name === "scope";
+  const scope = /^scope$/i.test(item.name);
   const host = scope ? ":scope" : outerHost;
   let enclosing: Enclosing | undefined;
   if (walk.enclosing && host === "&") {
