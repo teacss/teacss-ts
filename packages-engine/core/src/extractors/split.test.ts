@@ -99,6 +99,16 @@ describe("splitCode — `{decl;decl}@cond` groups still expand", () => {
   it("protects an attached literal exposed by a nested group's expansion", () => {
     expect(tokens('p:2 {p:4;{custom:fn("x;{a;b}")}@hover}@md')).toEqual(["p:2", "p:4@md", 'custom:fn("x;{a;b}")@hover@md']);
   });
+
+  it("does not expand a group whose expansion passes the size limit", () => {
+    const count = 12_000;
+    const quadratic = `{${"a;".repeat(count)}}@${"x".repeat(count)}`;
+    const code = `const a = "${quadratic} {p:4;m:2}@md";`;
+    const found = tokens(code);
+    expect(found.reduce((units, token) => units + token.length, 0)).toBeLessThanOrEqual(code.length * 4 + 1_048_576);
+    expect(found).toContain("p:4@md");
+    expect(found).toContain("m:2@md");
+  });
 });
 
 describe("splitCode — bracket regions survive the split", () => {

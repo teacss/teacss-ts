@@ -745,4 +745,20 @@ describe("expandClassGroups", () => {
 
     expect(result).toEqual("p:4 m:2");
   });
+
+  test("leaves a group whose expansion passes the size limit as written", () => {
+    // Members times conditions: 24 KB would expand to 144 MB.
+    const count = 12_000;
+    const quadratic = `{${"a;".repeat(count)}}@${"x".repeat(count)}`;
+    expect(expandClassGroups(quadratic) === quadratic).toBe(true);
+
+    const linear = `{${"a;".repeat(count)}}@md`;
+    expect(expandClassGroups(linear) === Array(count).fill("a@md").join(" ")).toBe(true);
+
+    // A group after the refused one still expands, within what is left of the limit.
+    const both = `${quadratic} {p:4;m:2}@md`;
+    const text = expandClassGroups(both);
+    expect(text.slice(-40)).toEndWith(" p:4@md m:2@md");
+    expect(text.length).toBeLessThanOrEqual(both.length * 4 + 1_048_576);
+  });
 });
