@@ -41,7 +41,7 @@ function collectionSources(collections: IconsOptions["collections"] = {}): Colle
   const named = entries.filter(([, source]) => source === true).map(([name]) => name);
   const unknown = named.find((name) => !icons.includes(name));
   if (unknown !== undefined) throw new TypeError(`[@teacss/preset-icons] collections: "${unknown}" is not a bundled collection (${icons.join(", ")}); give it data or a loader`);
-  const custom = entries.filter((entry): entry is [string, CustomCollection] => entry[1] !== true && entry[1] !== undefined);
+  const custom = entries.filter((entry): entry is [string, CustomCollection] => typeof entry[1] === "function" || (typeof entry[1] === "object" && entry[1] !== null));
   return { bundled: named.length ? named : icons, custom: Object.fromEntries(custom) };
 }
 

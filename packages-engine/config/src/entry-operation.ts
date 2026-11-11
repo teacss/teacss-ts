@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import { expandClassGroups, mergeDeep, type Preset, resolveConfig, splitClassTokens, type UserConfig } from "@teacss/core";
 import { EntryConfigError, type EntryDiagnostic } from "./entry-lists";
 import { expandEntryImports } from "./expandEntryImports";
@@ -137,7 +138,7 @@ async function resolveEntry(entryCss: string, base: string, entryFile: string | 
     base,
     entry.sources.filter((source) => !source.exclude).map((source) => source.glob),
     // The entry and its imports are read as the entry; a `@source` that matches them does not make them declaration files too.
-    entryFile === undefined ? imports.files : [...imports.files, entryFile],
+    entryFile === undefined ? imports.files : [...imports.files, resolve(base, entryFile)],
     entry.sources.filter((source) => source.exclude).map((source) => source.glob),
   );
   const sourceScanTask = observeSourceDeclarations(intent, sourceOverrides).then((attempt) => {

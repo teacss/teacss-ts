@@ -496,7 +496,7 @@ function decode(value: string, accepts: (decoded: string) => boolean): string | 
   let fragment = value.slice(type?.[0].length ?? 1, -1);
   if (!fragment || fragment === '=""') return;
 
-  const hintedType = type?.[1];
+  const hintedType = type?.[1] === undefined ? undefined : toAsciiLowerCase(type[1]);
   // The `quoted:` hint emits a quoted, escaped CSS string — structurally inert.
   if (hintedType === "quoted") return hasBalancedSquareBrackets(fragment) ? quoteCssString(decodePlainUnderscores(fragment)) : undefined;
   // Everything else — including the raw-text `string:` hint — lands unquoted
