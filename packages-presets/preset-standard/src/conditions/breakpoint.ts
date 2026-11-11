@@ -16,7 +16,7 @@
 import type { ConditionResolveContext, ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
 import { isCssLengthValue } from "@teacss/rule-helpers/css-value-syntax";
-import { decodeConditionBracket } from "./bracket-value";
+import { decodeQueryLength } from "./bracket-value";
 import { type BreakpointMap, DEFAULT_BREAKPOINTS } from "./vocabulary";
 
 export { type BreakpointMap, DEFAULT_BREAKPOINTS } from "./vocabulary";
@@ -41,8 +41,8 @@ export const breakpointConditionResolver: ConditionResolver = (cond: ParsedCondi
   // arbitrary: min-[600px] / max-[600px] (no theme needed)
   for (const kind of ["min", "max"] as const) {
     if (!value.startsWith(`${kind}-[`)) continue;
-    const width = decodeConditionBracket(value.slice(kind.length + 1));
-    return width != null && isCssLengthValue(width.trim()) ? { parent: kind === "min" ? mediaMin(width) : mediaMax(width) } : undefined;
+    const width = decodeQueryLength(value.slice(kind.length + 1));
+    return width != null ? { parent: kind === "min" ? mediaMin(width) : mediaMax(width) } : undefined;
   }
 
   const breakpoints = breakpointsOf(ctx?.theme);

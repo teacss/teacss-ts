@@ -16,7 +16,7 @@ import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@tea
 import { getOwn, h } from "@teacss/rule-helpers";
 import { findFirstTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
 import { isCssLengthValue, normalizedCssIdentifier } from "@teacss/rule-helpers/css-value-syntax";
-import { decodeConditionBracket } from "./bracket-value";
+import { decodeQueryLength } from "./bracket-value";
 import { type ContainerMap, DEFAULT_CONTAINERS } from "./vocabulary";
 
 export { type ContainerMap, DEFAULT_CONTAINERS } from "./vocabulary";
@@ -48,8 +48,8 @@ export function createContainerConditionResolver(containers: ContainerMap = DEFA
     // arbitrary: container-min-[475px] / container-max-[475px]
     for (const kind of ["min", "max"] as const) {
       if (!rest.startsWith(`${kind}-[`)) continue;
-      const size = decodeConditionBracket(rest.slice(kind.length + 1));
-      return size != null && isCssLengthValue(size.trim()) ? { parent: atContainer(name, kind === "min" ? "min-width" : "max-width", size) } : undefined;
+      const size = decodeQueryLength(rest.slice(kind.length + 1));
+      return size != null ? { parent: atContainer(name, kind === "min" ? "min-width" : "max-width", size) } : undefined;
     }
 
     // container-max-<name>
