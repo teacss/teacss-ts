@@ -1,4 +1,4 @@
-import { expandGroupsReportingNesting, MAX_GROUP_NESTING, type SourceJsxPolicy } from "../group";
+import { expandGroupsReportingNesting, groupExpansionLimit, MAX_GROUP_NESTING, type SourceJsxPolicy } from "../group";
 import { appendOwnArrayValue, balancedLiteralEnd, isHostArrayStart, isHostStringArrayStart, isStringList } from "../literal-internal";
 import type { Extractor } from "../types";
 import { hash } from "../utils/source";
@@ -682,6 +682,7 @@ function restoreBracketRegions(code: string, map: ReadonlyMap<string, string>): 
 }
 
 function splitCodeWithJsxPolicy(code: string, jsxPolicy: SourceJsxPolicy): string[] {
+  const limit = groupExpansionLimit(code.length);
   const skipMap = new Map<string, string>();
   // Keep Unicode selector characters intact before group and attribute scanning.
   if (conditionUnicodeSpaceRE.test(code)) code = maskConditionLiterals(code, skipMap);
@@ -693,7 +694,7 @@ function splitCodeWithJsxPolicy(code: string, jsxPolicy: SourceJsxPolicy): strin
 
   // Expand `{decl;decl}@cond` grouping before splitting; the default split
   // eats `{};` and would otherwise shred the group + detach its trailing @cond.
-  let expansion = expandGroupsReportingNesting(code, jsxPolicy);
+  let expansion = expandGroupsReportingNesting(code, jsxPolicy, limit);
   code = expansion.code;
   // A group body may hold another group: that pass expanded the inner one and
   // left the outer brace, so repeat. A pass reports when it actually stopped on
@@ -705,7 +706,7 @@ function splitCodeWithJsxPolicy(code: string, jsxPolicy: SourceJsxPolicy): strin
     let masked = code;
     if (masked.includes("[")) masked = maskBracketRegions(masked, skipMap);
     if (masked.includes("(")) masked = maskAttachedParentheses(masked, skipMap);
-    expansion = expandGroupsReportingNesting(masked, jsxPolicy);
+    expansion = expandGroupsReportingNesting(masked, jsxPolicy, limit);
     if (expansion.code === masked) break;
     code = expansion.code;
   }

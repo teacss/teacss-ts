@@ -1941,9 +1941,10 @@ function hostLiteralGroupLimit(code: string, from: number, quote: HostQuote | un
 
 /**
  * Expand every `{…}@cond` group in `code` into space-separated atomic tokens.
- * Non-group text is preserved. Unbalanced `{` (no matching `}`) is left as-is.
+ * Non-group text is preserved. Unbalanced `{` (no matching `}`) is left as-is,
+ * and so is a group whose expansion would take the text past `limit` units.
  */
-function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: NestedGroupSignal): string {
+function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, limit: number, nesting?: NestedGroupSignal): string {
   if (!code.includes("{")) return code;
 
   const jsxTypeArgumentEnds = new Map<number, number>();
@@ -2149,7 +2150,8 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
       const bodyEnd = script ? scriptBodyEnd(i) : -1;
       if (bodyEnd !== -1) {
         if (code.slice(i, bodyEnd).includes("{")) {
-          out += code.slice(copiedUntil, i) + expandHostGroups(code.slice(i, bodyEnd), jsxPolicy, nesting);
+          out += code.slice(copiedUntil, i);
+          out += expandHostGroups(code.slice(i, bodyEnd), jsxPolicy, limit - out.length - (code.length - bodyEnd), nesting);
           copiedUntil = bodyEnd;
         }
         i = bodyEnd;
@@ -2337,7 +2339,7 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
     const body = code.slice(i + 1, end);
     const { conds, end: after, important } = readGroupSuffix(code, end + 1, literalLimit);
     const decls = splitDeclarations(body, true);
-    if (decls.length === 0) {
+    if (decls.length === 0 || out.length + (i - copiedUntil) + expandedLength(decls, conds) + (code.length - after) > limit) {
       i++;
       continue;
     }
@@ -2381,9 +2383,25 @@ export interface GroupExpansion {
   nestedOpening: boolean;
 }
 
+/**
+ * How many UTF-16 units a text of `units` units may grow to through group
+ * expansion, over all passes. Members times conditions is otherwise quadratic
+ * in the length of one group.
+ */
+export function groupExpansionLimit(units: number): number {
+  return units * 4 + 1_048_576;
+}
+
+/** What a group's members and their conditions take once expanded, separators included. */
+function expandedLength(declarations: readonly string[], conds: string): number {
+  let length = 0;
+  for (const declaration of declarations) length += declaration.length + conds.length + 2;
+  return length;
+}
+
 /** Expand groups in host source, including groups nested in strings/arrays. */
 export function expandGroups(code: string): string {
-  return expandHostGroups(code, "auto");
+  return expandHostGroups(code, "auto", groupExpansionLimit(code.length));
 }
 
 /**
@@ -2392,13 +2410,17 @@ export function expandGroups(code: string): string {
  * again without that would read a literal the previous round kept whole.
  */
 export function expandGroupsWithJsxPolicy(code: string, jsxPolicy: SourceJsxPolicy): string {
-  return expandHostGroups(code, jsxPolicy);
+  return expandHostGroups(code, jsxPolicy, groupExpansionLimit(code.length));
 }
 
-/** The same single pass, reporting whether repeating it could settle anything. */
-export function expandGroupsReportingNesting(code: string, jsxPolicy: SourceJsxPolicy): GroupExpansion {
+/**
+ * The same single pass, reporting whether repeating it could settle anything.
+ * `limit` is that of the text the passes started from, so that together they
+ * cannot multiply it.
+ */
+export function expandGroupsReportingNesting(code: string, jsxPolicy: SourceJsxPolicy, limit = groupExpansionLimit(code.length)): GroupExpansion {
   const nesting: NestedGroupSignal = { seen: false };
-  const expanded = expandHostGroups(code, jsxPolicy, nesting);
+  const expanded = expandHostGroups(code, jsxPolicy, limit, nesting);
   return { code: expanded, nestedOpening: nesting.seen };
 }
 
@@ -2474,19 +2496,20 @@ function attachedClassFunctionRanges(code: string): readonly BracketRange[] {
 /** Expand groups in a class list while preserving braces inside attached literals. */
 export function expandClassGroups(code: string): string {
   const nesting: NestedGroupSignal = { seen: false };
-  let expanded = expandClassGroupPass(code, nesting);
+  const limit = groupExpansionLimit(code.length);
+  let expanded = expandClassGroupPass(code, limit, nesting);
 
   // Each pass re-reads the attached literals, so a nested group settles here.
   for (let depth = 1; depth < MAX_GROUP_NESTING && nesting.seen; depth++) {
     nesting.seen = false;
-    const next = expandClassGroupPass(expanded, nesting);
+    const next = expandClassGroupPass(expanded, limit, nesting);
     if (next === expanded) break;
     expanded = next;
   }
   return expanded;
 }
 
-function expandClassGroupPass(code: string, nesting?: NestedGroupSignal): string {
+function expandClassGroupPass(code: string, limit: number, nesting: NestedGroupSignal): string {
   if (!code.includes("{")) return code;
 
   let out = "";
@@ -2528,7 +2551,7 @@ function expandClassGroupPass(code: string, nesting?: NestedGroupSignal): string
 
     const boundary = findClassGroupBoundary(code, index);
     if (boundary.kind !== "close") {
-      if (boundary.kind === "open" && nesting) nesting.seen = true;
+      if (boundary.kind === "open") nesting.seen = true;
       out += code.slice(index, boundary.index);
       index = boundary.index;
       continue;
@@ -2537,7 +2560,7 @@ function expandClassGroupPass(code: string, nesting?: NestedGroupSignal): string
     const body = code.slice(index + 1, end);
     const { conds, end: after, important } = readGroupSuffix(code, end + 1);
     const declarations = splitDeclarations(body, true);
-    if (declarations.length === 0) {
+    if (declarations.length === 0 || out.length + expandedLength(declarations, conds) + (code.length - after) > limit) {
       out += ch;
       index++;
       continue;
