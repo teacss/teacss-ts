@@ -39,7 +39,10 @@ describe("@ condition axis — live generator integration", () => {
   // Both guards sit on the styled element, so `@rtl@dark` and `@dark@rtl` hold on the same element.
   assertRule("p:4@rtl@dark", '.p\\:4\\@rtl\\@dark:is([dir="rtl"],[dir="rtl"] *):is(:root:where(html[data-css-appearance="dark"]),:where(html[data-css-appearance="dark"]) *){padding:calc(var(--spacing) * 4);}');
   assertRule("p:4@dark@rtl", '.p\\:4\\@dark\\@rtl:is(:root:where(html[data-css-appearance="dark"]),:where(html[data-css-appearance="dark"]) *):is([dir="rtl"],[dir="rtl"] *){padding:calc(var(--spacing) * 4);}');
-  assertRule(["p:4@peer-checked@ltr", "p:4@in-focus@rtl@>li"], ':where(:focus) .p\\:4\\@in-focus\\@rtl\\@\\>li:is([dir="rtl"],[dir="rtl"] *) > li,[data-css-peer]:checked ~ .p\\:4\\@peer-checked\\@ltr:is([dir="ltr"],[dir="ltr"] *){padding:calc(var(--spacing) * 4);}');
+  assertRule(["p:4@peer-checked@ltr", "p:4@in-focus@rtl@>li"], ':focus .p\\:4\\@in-focus\\@rtl\\@\\>li:is([dir="rtl"],[dir="rtl"] *) > li,[data-css-peer]:checked ~ .p\\:4\\@peer-checked\\@ltr:is([dir="ltr"],[dir="ltr"] *){padding:calc(var(--spacing) * 4);}');
+  // A bare ancestor state has the specificity of `.x:hover`, so it follows the unconditional utility it overrides.
+  assertRule(["d:none", "d:block@in-hover"], ":hover .d\\:block\\@in-hover{display:block;}.d\\:none{display:none;}");
+  assertRule(["opacity:100@in-aria-[checked=true]", "p:2@in-data-open"], '[data-open] .p\\:2\\@in-data-open{padding:calc(var(--spacing) * 2);}[aria-checked="true"] .opacity\\:100\\@in-aria-\\[checked\\=true\\]{opacity:100%;}');
 
   // A member with too many pseudo-elements is unmatched while the shortcut's other members apply.
   test("a shortcut member with two pseudo-elements does not block the others", async () => {
