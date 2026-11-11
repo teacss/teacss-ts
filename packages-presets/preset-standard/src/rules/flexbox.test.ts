@@ -79,6 +79,8 @@ describe("flex-basis (flex-basis)", () => {
   assertRule("flex-basis:[-2px]", "");
   assertRule("flex-basis:[calc(-2px)]", ".flex-basis\\:\\[calc\\(-2px\\)\\]{flex-basis:calc(-2px);}");
   assertRule("flex-basis:[NONE]", "");
+  // `flex-basis` takes one value.
+  assertRule("flex-basis:[1px_2px]", "");
 });
 
 describe("flex-grow (flex-grow)", () => {
