@@ -882,6 +882,15 @@ it("applies inside @scope to the scoping root", async () => {
   }
 });
 
+it("hosts @apply in @scope whatever the case of the at-rule name", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  for (const name of ["scope", "SCOPE", "Scope"]) {
+    const code = new MagicString(`@${name} (.w) { @apply p:4@hover; }`);
+    await transformDirectives(code, generator, {}, "a.css");
+    expect(code.toString()).toEqual(`@${name} (.w) {  :scope:hover{padding:calc(var(--spacing) * 4);}}`);
+  }
+});
+
 it("throws on @apply outside a style rule or @scope", async () => {
   const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
   for (const [source, body] of [
