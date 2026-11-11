@@ -48,11 +48,13 @@ ruleset, mixin, guard or `:extend()` rule hosts `@apply` as `&`. A `.sass` file
 that uses a directive fails the transform; write it as `.scss`. A keyframe block
 takes only tokens without a selector or condition.
 
-A stylesheet that uses a directive must be readable as statements. An unclosed
-`(` or `[` in a selector or prelude, or a block left open, fails the transform:
-either runs to the end of the file, so the directive has no rule to land in. A
-stylesheet without a directive is left as written. Stylus is exempt from the
-statement check, because a Stylus statement ends with its line.
+A stylesheet that uses a directive must be readable as statements. A block left
+open fails the transform in every dialect. In plain CSS, so does an unclosed `(`
+or `[` in a selector or prelude, or a last statement with no `;` or block: each
+runs to the end of the file, so the directive has no rule to land in. An SCSS,
+Less or Stylus file with an unclosed bracket is left as written for its
+preprocessor to report, and its last statement may end with the file. A
+stylesheet without a directive is left as written.
 
 An `@apply` or apply variable that names no token fails the transform. In a
 `.less` file, `@screen: 768px;` and `@apply: x;` are Less variables and stay as
