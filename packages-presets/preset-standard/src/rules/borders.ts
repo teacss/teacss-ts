@@ -242,6 +242,8 @@ function cornerValueRule(matcher: RegExp, autocomplete: string): Rule<Theme> {
   return [matcher, ([, key, value]: string[], { theme }: RuleContext<Theme>) => cornerDeclaration(key, cornerValue(value, theme)), { autocomplete }];
 }
 
+const borderWidthKeywords = new Set(["thin", "medium", "thick"]);
+
 function resolveBorderWidth(value: string, theme: Theme, maxComponents: number): string | number | undefined {
   const themed = resolveStandardThemeVariable(theme, "spacing", value);
   if (themed != null) return themed;
@@ -253,6 +255,7 @@ function resolveBorderWidth(value: string, theme: Theme, maxComponents: number):
     // (css-backgrounds-3 border-width takes 1-4 components; sides take one).
     return splitTopLevelWhitespace(arbitrary).length <= maxComponents ? arbitrary : undefined;
   }
+  if (borderWidthKeywords.has(value)) return value;
   if (value === "px" || value.startsWith("-") || value.endsWith("%")) return;
   const resolved = h.px(value);
   return resolved != null && isNonnegativeLength(String(resolved)) ? resolved : undefined;
@@ -342,11 +345,11 @@ export const borders: Rule<Theme>[] = [
   // Interleave exact and fallback rules by directional scope so rule-index
   // ordering remains root → axis → edge across every value grammar.
   ...borderStaticRules("width", constants.borderWidthValues, 0, borderWidthValue),
-  [/^border-width:(.+)$/, matchBorderWidth, { autocomplete: "border-width:<num>" }],
+  [/^border-width:(.+)$/, matchBorderWidth, { autocomplete: ["border-width:<num>", "border-width:(thin|medium|thick)"] }],
   ...borderStaticRules("width", constants.borderWidthValues, 1, borderWidthValue),
-  [/^border-(x|y|inline|block)-width:(.+)$/, matchBorderWidth, { autocomplete: "border-(x|y|inline|block)-width:<num>" }],
+  [/^border-(x|y|inline|block)-width:(.+)$/, matchBorderWidth, { autocomplete: ["border-(x|y|inline|block)-width:<num>", "border-(x|y|inline|block)-width:(thin|medium|thick)"] }],
   ...borderStaticRules("width", constants.borderWidthValues, 2, borderWidthValue),
-  [/^border-(s|e|u|n|t|r|b|l)-width:(.+)$/, matchBorderWidth, { autocomplete: "border-(s|e|u|n|t|r|b|l)-width:<num>" }],
+  [/^border-(s|e|u|n|t|r|b|l)-width:(.+)$/, matchBorderWidth, { autocomplete: ["border-(s|e|u|n|t|r|b|l)-width:<num>", "border-(s|e|u|n|t|r|b|l)-width:(thin|medium|thick)"] }],
 
   ...borderStyleStaticRules(0),
   [/^border-style:(.+)$/, matchBorderStyle, { autocomplete: "border-style:[]" }],
