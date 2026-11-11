@@ -1,5 +1,5 @@
 import type { AutoCompleteExtractorResult, AutoCompleteFunction, AutoCompleteTemplate, SuggestResult, TeacssGenerator } from "@teacss/core";
-import { parseClassToken, toArray, uniq } from "@teacss/core";
+import { parseClassToken, toArray } from "@teacss/core";
 import { LRUCache } from "lru-cache";
 import type { FuzzyRanking } from "./fuzzy";
 import { createFuzzyRanking, finishFuzzyRanking, rankFuzzyExpansions, rankFuzzySuggestion } from "./fuzzy";
@@ -27,14 +27,27 @@ interface FunctionTemplateLimiter {
   waiters: Array<() => void>;
 }
 
+/**
+ * The variants a suggestion puts back around a utility, and whether the result
+ * may be suggested. As in teacss-rs, a candidate is ranked by its wrapped text
+ * and rejected before it takes one of the 1,000 places.
+ */
+interface CandidateWrap {
+  accepts: (candidate: string) => boolean;
+  prefix: string;
+  suffix: string;
+}
+
+const unwrapped: CandidateWrap = { accepts: () => true, prefix: "", suffix: "" };
+
 interface PrefixCandidateCollector {
   attempts: number;
   heap: string[];
-  limit: number;
   maxAttempts: number;
   maxScannedCharacters: number;
   retained: Set<string>;
   scannedCharacters: number;
+  wrap: CandidateWrap;
 }
 
 /**
@@ -123,26 +136,29 @@ function comparePrefixSuggestions(first: string, second: string) {
   return first < second ? -1 : 1;
 }
 
-function createPrefixCandidateCollector(limit: number, maxAttempts = maxQueryRecoveryAttempts, maxScannedCharacters = maxPrefixScannedCharacters): PrefixCandidateCollector {
-  return { attempts: 0, heap: [], limit, maxAttempts, maxScannedCharacters, retained: new Set(), scannedCharacters: 0 };
+function createPrefixCandidateCollector(wrap = unwrapped, maxAttempts = maxQueryRecoveryAttempts, maxScannedCharacters = maxPrefixScannedCharacters): PrefixCandidateCollector {
+  return { attempts: 0, heap: [], maxAttempts, maxScannedCharacters, retained: new Set(), scannedCharacters: 0, wrap };
 }
 
 function hasPrefixCandidateBudget(collector: PrefixCandidateCollector) {
   return collector.attempts < collector.maxAttempts && collector.scannedCharacters < collector.maxScannedCharacters;
 }
 
-function addPrefixCandidate(collector: PrefixCandidateCollector, candidate: string) {
+function addPrefixCandidate(collector: PrefixCandidateCollector, utility: string) {
   if (!hasPrefixCandidateBudget(collector)) return false;
   collector.attempts++;
-  if (!candidate || collector.retained.has(candidate) || candidate.length > maxPrefixCandidateLength || candidate.length > collector.maxScannedCharacters - collector.scannedCharacters) return true;
-  collector.scannedCharacters += candidate.length;
-  retainPrefixCandidate(collector, candidate);
+  if (!utility || utility.length > maxPrefixCandidateLength || utility.length > collector.maxScannedCharacters - collector.scannedCharacters) return true;
+  const candidate = collector.wrap.prefix + utility + collector.wrap.suffix;
+  if (collector.retained.has(candidate)) return true;
+  collector.scannedCharacters += utility.length;
+  const ranksWithin = collector.heap.length < maxSuggestions || comparePrefixSuggestions(candidate, collector.heap[0]) < 0;
+  if (ranksWithin && collector.wrap.accepts(candidate)) retainPrefixCandidate(collector, candidate);
   return true;
 }
 
 function retainPrefixCandidate(collector: PrefixCandidateCollector, candidate: string) {
   if (!candidate || collector.retained.has(candidate) || candidate.length > maxPrefixCandidateLength) return;
-  if (collector.heap.length < collector.limit) {
+  if (collector.heap.length < maxSuggestions) {
     collector.heap.push(candidate);
     collector.retained.add(candidate);
     siftPrefixCandidateUp(collector.heap, collector.heap.length - 1);
@@ -214,10 +230,10 @@ function getLeadingStatic(parsed: ParsedAutocompleteTemplate) {
   return leading;
 }
 
-function ranksAfter(parsed: ParsedAutocompleteTemplate, last: string) {
-  const alwaysHasDigit = parsed.parts.some((part) => (part.type === "static" ? hasAsciiDigit(part.value) : part.type === "group" && part.values.every(hasAsciiDigit)));
+function ranksAfter(parsed: ParsedAutocompleteTemplate, last: string, { prefix, suffix }: CandidateWrap) {
+  const alwaysHasDigit = hasAsciiDigit(prefix) || hasAsciiDigit(suffix) || parsed.parts.some((part) => (part.type === "static" ? hasAsciiDigit(part.value) : part.type === "group" && part.values.every(hasAsciiDigit)));
   if (alwaysHasDigit !== hasAsciiDigit(last)) return alwaysHasDigit;
-  return compareNatural(getLeadingStatic(parsed), last) > 0;
+  return compareNatural(prefix + getLeadingStatic(parsed), last) > 0;
 }
 
 function orderParsedTemplatesForQuery(parsedTemplates: readonly ParsedAutocompleteTemplate[], input: string) {
@@ -269,29 +285,18 @@ async function mapWithConcurrency<Input, Output>(values: readonly Input[], concu
   return results;
 }
 
-function selectPrefixSourceCandidates(candidates: Iterable<string>, limit = maxSuggestions) {
-  const collector = createPrefixCandidateCollector(limit);
-  for (const candidate of candidates) {
-    if (!addPrefixCandidate(collector, candidate)) break;
+function selectPrefixSourceCandidates(utilities: Iterable<string>, wrap = unwrapped) {
+  const collector = createPrefixCandidateCollector(wrap);
+  for (const utility of utilities) {
+    if (!addPrefixCandidate(collector, utility)) break;
   }
   return finishPrefixCandidates(collector);
 }
 
-function selectSortedPrefixCandidates(candidates: readonly string[], input: string) {
-  const selected: string[] = [];
-  const seen = new Set<string>();
-  let attempts = 0;
-  let characters = 0;
+function* iteratePrefixMatches(candidates: readonly string[], input: string) {
   for (const candidate of candidates) {
-    if (!candidate.startsWith(input)) continue;
-    if (attempts === maxQueryRecoveryAttempts || selected.length === maxSuggestions || characters >= maxPrefixSuggestionCharacters) break;
-    attempts++;
-    if (!candidate || seen.has(candidate) || candidate.length > maxPrefixCandidateLength || characters + candidate.length > maxPrefixSuggestionCharacters) continue;
-    seen.add(candidate);
-    selected.push(candidate);
-    characters += candidate.length;
+    if (candidate.startsWith(input)) yield candidate;
   }
-  return selected;
 }
 
 export function createAutocomplete(generator: TeacssGenerator, options: AutocompleteOptions = {}): TeacssAutocomplete {
@@ -418,8 +423,10 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
               await rankFuzzySources(fuzzyRanking, processed, variantPrefix, variantSuffix, requestConfig, requestEpoch);
               return [];
             }
-            const sources = [suggestSelf(processed, requestConfig, requestEpoch), suggestStatic(processed), suggestInstanceCache(processed), suggestFromTemplates(processed, requestConfig, requestEpoch)];
-            return processSuggestions(await Promise.all(sources), variantPrefix, variantSuffix);
+            const wrap = wrapUtilities(variantPrefix, variantSuffix);
+            const self = suggestSelf(processed, requestConfig, requestEpoch).then((utilities) => selectPrefixSourceCandidates(utilities, wrap));
+            const sources = [self, suggestStatic(processed, wrap), suggestInstanceCache(processed, wrap), suggestFromTemplates(processed, wrap, requestConfig, requestEpoch)];
+            return selectPrefixSourceCandidates((await Promise.all(sources)).flat());
           }),
         ),
         requestConfig,
@@ -499,9 +506,9 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
     return i ? [input] : [];
   }
 
-  async function suggestStatic(input: string) {
+  async function suggestStatic(input: string, wrap: CandidateWrap) {
     sortedStaticUtils ??= [...staticUtils].sort(comparePrefixSuggestions);
-    return selectSortedPrefixCandidates(sortedStaticUtils, input);
+    return selectPrefixSourceCandidates(iteratePrefixMatches(sortedStaticUtils, input), wrap);
   }
 
   function suggestConditions(input: string) {
@@ -515,8 +522,8 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
       .filter((suggestion) => !generator.isBlocked(suggestion));
   }
 
-  async function suggestInstanceCache(input: string) {
-    return selectPrefixSourceCandidates(iterateMatchingCacheKeys(input));
+  async function suggestInstanceCache(input: string, wrap: CandidateWrap) {
+    return selectPrefixSourceCandidates(iterateMatchingCacheKeys(input), wrap);
   }
 
   function* iterateMatchingCacheKeys(input: string) {
@@ -530,18 +537,15 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
     }
   }
 
-  async function suggestFromTemplates(input: string, requestConfig: TeacssGenerator["config"], requestEpoch: number) {
+  async function suggestFromTemplates(input: string, wrap: CandidateWrap, requestConfig: TeacssGenerator["config"], requestEpoch: number) {
     const functionTemplates = templates.filter((template): template is AutoCompleteFunction => typeof template === "function");
-    const parsedSuggestions = suggestParsedTemplateCompletions(input);
-    const functionSuggestions = await suggestFunctionTemplateCompletions(functionTemplates, input, requestConfig, requestEpoch);
+    const parsedSuggestions = suggestParsedTemplateCompletions(input, wrap);
+    const functionSuggestions = await suggestFunctionTemplateCompletions(functionTemplates, input, wrap, requestConfig, requestEpoch);
     return [...parsedSuggestions, ...functionSuggestions];
   }
 
   async function rankFuzzySources(ranking: FuzzyRanking, input: string, prefix: string, suffix: string, requestConfig: TeacssGenerator["config"], requestEpoch: number) {
-    const accept = (text: string) => {
-      const utility = text.slice(prefix.length, text.length - suffix.length);
-      return !!utility && !utility.endsWith("-") && !generator.isBlocked(utility) && (text === utility || !generator.isBlocked(text));
-    };
+    const accept = wrapUtilities(prefix, suffix).accepts;
     const rank = (utility: string) => rankFuzzySuggestion(ranking, prefix + utility + suffix, accept);
 
     for (const utility of await suggestSelf(input, requestConfig, requestEpoch)) rank(utility);
@@ -560,16 +564,16 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
     }
   }
 
-  async function suggestFunctionTemplateCompletions(functionTemplates: readonly AutoCompleteFunction[], input: string, requestConfig: TeacssGenerator["config"], requestEpoch: number) {
+  async function suggestFunctionTemplateCompletions(functionTemplates: readonly AutoCompleteFunction[], input: string, wrap: CandidateWrap, requestConfig: TeacssGenerator["config"], requestEpoch: number) {
     if (!functionTemplates.length) return [];
-    const collector = createPrefixCandidateCollector(maxSuggestions);
-    const spareCollector = createPrefixCandidateCollector(maxSuggestions);
+    const collector = createPrefixCandidateCollector();
+    const spareCollector = createPrefixCandidateCollector(wrap);
     for (let start = 0; start < functionTemplates.length; start += functionTemplatePrefixConcurrency) {
       const batch = await mapWithConcurrency(functionTemplates.slice(start, start + functionTemplatePrefixConcurrency), functionTemplatePrefixConcurrency, (template) => callFunctionTemplate(template, input, requestConfig, requestEpoch));
       if (isStaleRequest(requestConfig, requestEpoch)) return [];
       const batchAttemptBudget = distributedRangeBudget(maxQueryRecoveryAttempts, start, batch.length, functionTemplates.length);
       const batchCharacterBudget = distributedRangeBudget(maxPrefixScannedCharacters, start, batch.length, functionTemplates.length);
-      const batchCollector = createPrefixCandidateCollector(maxSuggestions, batchAttemptBudget, batchCharacterBudget);
+      const batchCollector = createPrefixCandidateCollector(wrap, batchAttemptBudget, batchCharacterBudget);
       const batchSource = interleaveCandidateSources(batch.filter((values): values is string[] => !!values?.length));
       while (hasPrefixCandidateBudget(batchCollector)) {
         const next = batchSource.next();
@@ -579,7 +583,7 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
       for (const candidate of finishPrefixCandidates(batchCollector)) {
         retainPrefixCandidate(collector, candidate);
       }
-      const fairOverflowCollector = createPrefixCandidateCollector(maxSuggestions, batchAttemptBudget, batchCharacterBudget);
+      const fairOverflowCollector = createPrefixCandidateCollector(wrap, batchAttemptBudget, batchCharacterBudget);
       while (hasPrefixCandidateBudget(fairOverflowCollector)) {
         const next = batchSource.next();
         if (next.done) break;
@@ -627,8 +631,8 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
     else limiter.active--;
   }
 
-  function suggestParsedTemplateCompletions(input: string) {
-    const collector = createPrefixCandidateCollector(maxSuggestions);
+  function suggestParsedTemplateCompletions(input: string, wrap: CandidateWrap) {
+    const collector = createPrefixCandidateCollector(wrap);
     let attempts = 0;
     let characters = 0;
     let scans = 0;
@@ -639,7 +643,7 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
         const remainingCharacters = maxPrefixScannedCharacters - characters;
         const remainingScans = maxParsedTemplateDiscoveryScans - scans;
         if (remainingCharacters <= 0 || remainingAttempts <= 0 || remainingScans <= 0 || !hasPrefixCandidateBudget(collector)) break;
-        if (collector.heap.length === collector.limit && ranksAfter(parsedTemplates[index], collector.heap[0])) continue;
+        if (collector.heap.length === maxSuggestions && ranksAfter(parsedTemplates[index], collector.heap[0], wrap)) continue;
 
         const remainingTemplates = (index < reachedCount ? reachedCount : parsedTemplates.length) - index;
         const templateAttempts = Math.max(1, Math.floor(remainingAttempts / remainingTemplates));
@@ -765,9 +769,14 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
     });
   }
 
-  function processSuggestions(suggestions: (string[] | undefined)[], prefix = "", suffix = "") {
-    const filtered = uniq(suggestions.flat()).filter((i): i is string => !!(i && !i.endsWith("-") && !generator.isBlocked(i) && !generator.isBlocked(prefix + i + suffix)));
-    filtered.sort(comparePrefixSuggestions);
-    return selectPrefixSourceCandidates(filtered.map((i) => prefix + i + suffix));
+  function wrapUtilities(prefix: string, suffix: string): CandidateWrap {
+    return {
+      accepts(candidate) {
+        const utility = candidate.slice(prefix.length, candidate.length - suffix.length);
+        return !!utility && !utility.endsWith("-") && !generator.isBlocked(utility) && (candidate === utility || !generator.isBlocked(candidate));
+      },
+      prefix,
+      suffix,
+    };
   }
 }
