@@ -1,12 +1,8 @@
 import { ownArrayValues } from "../array-internal";
-import { BoundedMap } from "../bounded-cache";
 import { splitClassTokens } from "../literal";
 import { appendOwnArrayValue as appendOwn, type BracketRange, isHostStringArrayStart } from "../literal-internal";
 import type { HighlightAnnotation, MagicStringLike } from "../types";
-import { escapeRegExp } from "./escape";
 import { notNull } from "./helpers";
-
-const regexCache = new BoundedMap<string, RegExp>(256, undefined, true);
 
 function snapshotStrings(values: string[]): string[] {
   return [...ownArrayValues(values)];
@@ -135,25 +131,6 @@ function maskBracketLiterals(input: string, separators: string[]): string {
     for (let index = range.start + 1; index < range.end - 1; index++) masked[index] = "$";
   }
   return masked.join("");
-}
-
-function getRegexClassGroup(separators: string[]): RegExp {
-  const key = JSON.stringify(separators);
-  const matcher = regexCache.getOrInsertComputed(key, () => {
-    const separatorSource = [...separators]
-      .sort((a, b) => b.length - a.length)
-      .map(escapeRegExp)
-      .join("|");
-    const bracketSource = "\\[[^\\]]*?\\]";
-    return separatorSource ? new RegExp(`((?:[!@*<~\\w+:_-]|${bracketSource})+?)(${separatorSource})\\(((?:[~!@<>\\w\\s:/\\\\,%#.$?-]|${bracketSource})+?)\\)(?!\\s*?=>)`, "gm") : new RegExp("(?!)", "gm");
-  });
-  matcher.lastIndex = 0;
-  return matcher;
-}
-
-export function makeRegexClassGroup(separators = ["-", ":"]) {
-  const cached = getRegexClassGroup(snapshotStrings(separators));
-  return new RegExp(cached.source, cached.flags);
 }
 
 interface VariantGroup {
