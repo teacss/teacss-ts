@@ -8,6 +8,20 @@ describe("sheet order around important tokens", () => {
   });
 });
 
+describe("math and color functions nest at most 64 levels", () => {
+  const deep = (open: string, depth: number, inner = "1px", close = ")") => `${open.repeat(depth)}${inner}${close.repeat(depth)}`;
+  const calcs = (depth: number) => `p:[${deep("calc(", depth)}]`;
+  const parentheses = (depth: number) => `p:[calc(${deep("(", depth)})]`;
+  const lightDark = (depth: number) => `text-color:${deep("light-dark(", depth, "red", ",blue)")}`;
+
+  it("matches a value at the limit and none past it", async () => {
+    const tester = await testerPromise;
+    const within = ["p:[calc((1px))]", calcs(64), parentheses(63), lightDark(63)];
+    const past = [calcs(65), parentheses(64), lightDark(64), parentheses(13_000), calcs(6_000), lightDark(8_000)];
+    await tester.assertMatched([...within, ...past], within);
+  });
+});
+
 describe("merged shorthand and longhand output", () => {
   it("preserves an explicit border edge override after merging", async () => {
     const tester = await testerPromise;
