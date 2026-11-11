@@ -453,7 +453,8 @@ whose name collides with a teacss-rs package takes the `-ts` suffix. See the
 [0.10 upgrade guide](https://github.com/teacss/teacss-rs/blob/master/docs/guides/upgrading-to-0-10.md) for what users change.
 
 teacss-ts is a pure TypeScript ecosystem. It depends on no teacss-rs package and
-pins none, so the two repositories release independently.
+pins none. It still uses the teacss-rs version number, and publishes a version
+only after teacss-rs has published that version.
 
 Authenticate outside the repository:
 
