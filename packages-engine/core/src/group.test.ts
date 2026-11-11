@@ -668,6 +668,11 @@ describe("expandGroups", () => {
 
     expect(expandGroups(source)).toEqual(source);
   });
+
+  test("a condition ending in a backslash stops at the end of its comment", () => {
+    expect(expandGroups("/* {p:4;m:2}@md\\*/ const o = {a:1;b:2}")).toBe("/* p:4@md\\ m:2@md\\*/ const o = {a:1;b:2}");
+    expect(expandGroups("// {p:4;m:2}@md\\\nconst o = {a:1;b:2}")).toBe("// p:4@md\\ m:2@md\\\nconst o = {a:1;b:2}");
+  });
 });
 
 describe("expandClassGroups", () => {
