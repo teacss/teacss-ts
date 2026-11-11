@@ -3,6 +3,7 @@ import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync }
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { consola } from "consola";
+import { EntryConfigError } from "./entry-lists";
 import { resolveEntryConfig } from "./resolveEntryConfig";
 
 const here = import.meta.dir;
@@ -360,6 +361,27 @@ describe("resolveEntryConfig", () => {
     } finally {
       chmodSync(skipped, 0o700);
       chmodSync(walked, 0o700);
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("an @source that is not a glob fails the load, as teacss-rs does", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-source-glob-"));
+    try {
+      mkdirSync(join(directory, "src"));
+      writeFileSync(join(directory, "src", "a.ts"), 'export const a = "p:4";');
+      const entry = join(directory, "index.css");
+      for (const [source, reason] of [
+        ["./src/{a,b.ts", 'Missing closing: "}" - use "\\\\}" to match literal characters'],
+        ["!./src/[a.ts", 'Missing closing: "]" - use "\\\\]" to match literal characters'],
+      ]) {
+        const error = await resolveEntryConfig(`@teacss; @source "./src/**/*.ts"; @source "${source}";`, directory, entry).catch((cause) => cause);
+        expect(error).toBeInstanceOf(EntryConfigError);
+        expect(error.diagnostics).toEqual([{ file: entry, start: 0, end: 0, message: `@source "${source}" is not a glob: ${reason}` }]);
+      }
+      const { config } = await resolveEntryConfig('@teacss; @source "./src/**/*.{ts,tsx}"; @source "!./src/[ab].ts"; @source "./src/\\{a.ts";', directory, entry);
+      expect(config.content?.filesystem).toEqual(["./src/**/*.{ts,tsx}", "./src/\\{a.ts", "!./src/[ab].ts"]);
+    } finally {
       rmSync(directory, { recursive: true, force: true });
     }
   });
