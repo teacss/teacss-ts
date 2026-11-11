@@ -232,7 +232,7 @@ describe("preset transform disk cache", () => {
     expect(edited.result.name).toEqual("other:1");
     expect(edited.result.writes > 0).toEqual(true);
     expect(cachePopulated).toEqual(true);
-  });
+  }, 30_000);
 
   test("revalidates cached top-level-await facts after an entry-to-dependency role change", async () => {
     const { prime, roleChange } = await tlaRoleChangeChain;

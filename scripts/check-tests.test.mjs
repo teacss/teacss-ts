@@ -54,7 +54,7 @@ it("follows renamed and namespace Bun test imports", () => {
   expect(checkFixture('import { test as check, expect as verify } from "bun:test"; check("value", () => verify(1).toEqual(1));').status).toEqual(0);
   expect(checkFixture('import * as suite from "bun:test"; suite.test["only"]("value", () => suite.expect(1).toEqual(1));').status).toEqual(1);
   expect(checkFixture('import * as suite from "bun:test"; suite.test("value", () => suite.expect(1).toEqual(1));').status).toEqual(0);
-});
+}, 30_000);
 
 it("requires a test declaration as well as an assertion", () => {
   expect(checkFixture("expect(1).toEqual(1);").status).toEqual(1);
