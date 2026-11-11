@@ -173,6 +173,10 @@ export function applyNoHostError(body: string, filename?: string): Error {
   return new Error(`[@teacss] @apply: "${body}" is outside a style rule or @scope${filename ? ` in ${filename}` : ""}`);
 }
 
+function applyEmptyError(filename?: string): Error {
+  return new Error(`[@teacss] @apply: no token to apply${filename ? ` in ${filename}` : ""}`);
+}
+
 function applyInKeyframesError(body: string, filename?: string): Error {
   return new Error(`[@teacss] @apply: "${body}" needs a selector or condition, which a @keyframes block cannot hold${filename ? ` in ${filename}` : ""}`);
 }
@@ -258,14 +262,13 @@ async function parseApply(ctx: TransformerDirectivesContext, target: ApplyTarget
       .join(" ");
   } else return;
 
-  if (!body) return;
-
   body = removeComments(body);
 
   // Resolve `theme()` before token parsing: the utility bodies are emitted from this text.
   body = transformThemeFn(body, generator.config.theme, options.throwOnMissing ?? true, themeColorVariable(generator));
 
   const classNames = splitClassTokens(expandVariantGroup(expandClassGroups(body)));
+  if (!classNames.length) throw applyEmptyError(filename);
 
   // Resolve each token; track the ones that matched no rule (typo / undefined
   // token) so unknown @apply fails loudly instead of silently shipping raw.
