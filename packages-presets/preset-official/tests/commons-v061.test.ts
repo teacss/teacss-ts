@@ -33,7 +33,7 @@ const expectedCommons = {
   "material-fullscreen": ["bg-color:neutral-100", "border-width:1", "border-color:transparent", "border-color:neutral-500@dark", "shadow:6x", "rd:6x"],
 };
 
-const zero = "calc(var(--spacing)*0)";
+const zero = "0";
 const expectedDeclarations: Record<string, Record<string, string>> = {
   "stack-row": { display: "flex", "flex-direction": "row", "align-items": "center" },
   "stack-row-inline": { display: "inline-flex", "flex-direction": "row", "align-items": "center" },
