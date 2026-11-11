@@ -1,4 +1,4 @@
-export { decodeArbitraryValue, isBareDashedIdentifier } from "./arbitrary-value";
+export { decodeArbitraryValue, decodeCustomPropertyValue, isBareDashedIdentifier } from "./arbitrary-value";
 export { calcMaxWidthBySize } from "./breakpoint-range";
 export {
   alphaPlaceholders,

@@ -46,9 +46,27 @@ function hasBalancedSquareBrackets(value: string): boolean {
 /**
  * Emitted declaration values must not be able to break out of their rule.
  * Shared by every path that splices caller text into a declaration: bracket
- * values and `$name|fallback` fallbacks.
+ * values and `$name|fallback` fallbacks. A top-level `!` is the importance
+ * flag, which a value cannot carry.
  */
 export function hasSafeDeclarationStructure(value: string): boolean {
+  return topLevelBlock(value) != null;
+}
+
+/**
+ * Safe as the whole value of an ordinary property: also no top-level `{}`
+ * block, which would end the declaration there, and something other than
+ * whitespace.
+ */
+function isPropertyValue(value: string): boolean {
+  if (topLevelBlock(value) !== false) return false;
+  for (const character of value) if (!isCssWhitespace(character)) return true;
+  return false;
+}
+
+/** `undefined` when the value is not safe, otherwise whether it holds a `{}` block at its top level. */
+function topLevelBlock(value: string): boolean | undefined {
+  let block = false;
   const closers: string[] = [];
   let quote: string | undefined;
   for (let index = 0; index < value.length; index++) {
@@ -64,7 +82,7 @@ export function hasSafeDeclarationStructure(value: string): boolean {
           while (isCssWhitespace(value[argument])) argument++;
           if (value[argument] !== '"' && value[argument] !== "'") {
             const close = consumeUnquotedUrl(value, argument);
-            if (close == null) return false;
+            if (close == null) return;
             index = close - 1;
             continue;
           }
@@ -80,27 +98,31 @@ export function hasSafeDeclarationStructure(value: string): boolean {
         continue;
       }
       const end = consumeCssEscape(value, index);
-      if (end == null) return false;
+      if (end == null) return;
       index = end - 1;
       continue;
     }
     if (quote) {
       if (character === quote) quote = undefined;
-      else if (/[\n\r\f]/.test(character)) return false;
+      else if (/[\n\r\f]/.test(character)) return;
       continue;
     }
     if (character === '"' || character === "'") quote = character;
     else if (character === "/" && value[index + 1] === "*") {
       const close = value.indexOf("*/", index + 2);
-      if (close === -1) return false;
+      if (close === -1) return;
       index = close + 1;
-    } else if (character === "*" && value[index + 1] === "/") return false;
-    else if (character === "(" || character === "[" || character === "{") closers.push(character === "(" ? ")" : character === "[" ? "]" : "}");
-    else if (character === ")" || character === "]" || character === "}") {
-      if (closers.pop() !== character) return false;
-    } else if (character === ";" && closers.length === 0) return false;
+    } else if (character === "*" && value[index + 1] === "/") return;
+    else if (character === "(") closers.push(")");
+    else if (character === "[") closers.push("]");
+    else if (character === "{") {
+      block ||= closers.length === 0;
+      closers.push("}");
+    } else if (character === ")" || character === "]" || character === "}") {
+      if (closers.pop() !== character) return;
+    } else if ((character === ";" || character === "!") && closers.length === 0) return;
   }
-  return quote == null && closers.length === 0;
+  return quote == null && closers.length === 0 ? block : undefined;
 }
 
 function consumeUnquotedUrl(value: string, start: number): number | undefined {
@@ -119,15 +141,17 @@ function quoteCssString(value: string): string {
   return `"${value.replace(/[\0-\x1f\x7f"\\]/g, (character) => (character === "\0" ? "�" : character === '"' || character === "\\" ? `\\${character}` : `\\${character.charCodeAt(0).toString(16)} `))}"`;
 }
 
-/** @internal Return a plain bracket body only when decoding cannot change it. */
+/** @internal Return a plain bracket body only when decoding cannot change it and it needs no structure check. */
 function decodePlainArbitraryValue(value: string): string | undefined {
   if (!value) return;
   const end = value.length - 1;
   if (end < 2 || value.charCodeAt(0) !== 91 || value.charCodeAt(end) !== 93) return;
   if (value.charCodeAt(1) === 45 && value.charCodeAt(2) === 45) return;
 
+  let blank = true;
   for (let index = 1; index < end; index++) {
     switch (value.charCodeAt(index)) {
+      case 33: // !
       case 34: // "
       case 39: // '
       case 40: // (
@@ -147,11 +171,20 @@ function decodePlainArbitraryValue(value: string): string | undefined {
       case 42: // *
       case 47: // /
         if (value.charCodeAt(index + 1) === 42 || value.charCodeAt(index + 1) === 47) return;
+        blank = false;
         break;
+      case 9: // \t
+      case 10: // \n
+      case 12: // \f
+      case 13: // \r
+      case 32: // space
+        break;
+      default:
+        blank = false;
     }
   }
 
-  return value.slice(1, end);
+  return blank ? undefined : value.slice(1, end);
 }
 
 function decodePlainUnderscores(value: string): string {
@@ -454,7 +487,7 @@ function findFunctionEnd(value: string, start: number): number | undefined {
   }
 }
 
-function decode(value: string): string | undefined {
+function decode(value: string, accepts: (decoded: string) => boolean): string | undefined {
   const plain = decodePlainArbitraryValue(value);
   if (plain !== undefined) return plain;
   if (!value?.startsWith("[") || !value.endsWith("]")) return;
@@ -473,14 +506,19 @@ function decode(value: string): string | undefined {
   // must not be rewritten into a var() reference inside a string.
   if (hintedType === "string") {
     const decoded = decodePlainUnderscores(fragment);
-    return hasSafeDeclarationStructure(decoded) ? decoded : undefined;
+    return accepts(decoded) ? decoded : undefined;
   }
   if (isBareDashedIdentifier(fragment)) fragment = `var(${fragment})`;
   const decoded = normalizeMathFunctions(decodeUnderscores(fragment));
-  return hasSafeDeclarationStructure(decoded) ? decoded : undefined;
+  return accepts(decoded) ? decoded : undefined;
 }
 
 /** Decode a TeaCSS arbitrary value using the same rules as `h.bracket`. */
 export function decodeArbitraryValue(value: string): string | undefined {
-  return decode(value);
+  return decode(value, isPropertyValue);
+}
+
+/** Decode a bracket written as the value of a custom property, which may hold a `{}` block and may be empty. */
+export function decodeCustomPropertyValue(value: string): string | undefined {
+  return decode(value, hasSafeDeclarationStructure);
 }

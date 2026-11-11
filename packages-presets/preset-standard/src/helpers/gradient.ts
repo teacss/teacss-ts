@@ -23,6 +23,7 @@ function resolveComponentVariable(value: string, isValidFallback: (fragment: str
 
   const fallback = value.slice(separator + 1);
   const arbitraryFallback = h.bracket(fallback);
+  if (arbitraryFallback == null && fallback.startsWith("[")) return;
   const resolvedFallback = arbitraryFallback ?? fallback;
   if (!isValidFallback(resolvedFallback, arbitraryFallback != null)) return;
   return h.cssvar(`${value.slice(0, separator)}|${resolvedFallback}`);

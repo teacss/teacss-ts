@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { decodeArbitraryValue, hasSafeDeclarationStructure, isBareDashedIdentifier } from "./arbitrary-value";
+import { decodeArbitraryValue, decodeCustomPropertyValue, hasSafeDeclarationStructure, isBareDashedIdentifier } from "./arbitrary-value";
 
 describe("hasSafeDeclarationStructure", () => {
   it("accepts values whose brackets, comments, and quotes all close", () => {
@@ -159,9 +159,19 @@ describe("decodeArbitraryValue", () => {
     // The `quoted:` hint emits an escaped CSS string — structurally inert.
     expect(decodeArbitraryValue("[quoted:a(b]")).toEqual('"a(b"');
     expect(decodeArbitraryValue("[quoted:x;}.evil{]")).toEqual('"x;}.evil{"');
-    // Semicolons inside parens stay writable (data URIs), as do balanced braces.
+    // Semicolons inside parens stay writable (data URIs), as do braces inside them.
     expect(decodeArbitraryValue("[url(data:image/png;base64,AAA=)]")).toEqual("url(data:image/png;base64,AAA=)");
-    expect(decodeArbitraryValue("[string:{a:1}]")).toEqual("{a:1}");
+    expect(decodeArbitraryValue("[fn({a:1})]")).toEqual("fn({a:1})");
+    // A top-level block ends an ordinary declaration; a custom property may hold one.
+    expect(decodeArbitraryValue("[string:{a:1}]")).toEqual(undefined);
+    expect(decodeCustomPropertyValue("[string:{a:1}]")).toEqual("{a:1}");
+    // Only a custom property may be empty.
+    expect(decodeArbitraryValue("[_]")).toEqual(undefined);
+    expect(decodeCustomPropertyValue("[_]")).toEqual(" ");
+    // A top-level `!` is the importance flag in either.
+    expect(decodeArbitraryValue("[a!b]")).toEqual(undefined);
+    expect(decodeCustomPropertyValue("[a!b]")).toEqual(undefined);
+    expect(decodeArbitraryValue("[url(a!b)]")).toEqual("url(a!b)");
     // Unquoted URL paths retain their local apostrophe compatibility.
     expect(decodeArbitraryValue("[url(/img/o'brien.png)]")).toEqual("url(/img/o'brien.png)");
     expect(decodeArbitraryValue("[url(/img/rock'n'roll.png)]")).toEqual("url(/img/rock'n'roll.png)");
