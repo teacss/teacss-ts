@@ -1,6 +1,6 @@
 {
   "name": "@teacss/runtime",
-  "version": "0.10.11",
+  "version": "0.10.12",
   "description": "Build-pipeline runtime for TeaCSS (context, content extraction, transformers, layers).",
   "homepage": "https://css.teasim.com",
   "funding": "https://github.com/sponsors/billgo",
