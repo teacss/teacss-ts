@@ -3,7 +3,6 @@ import { DemoCanvasWithReference } from "@teacss/storybooks/standard/DemoCanvas"
 import { demoSampleGridClassName, LabeledSample } from "@teacss/storybooks/standard/DemoPrimitives";
 import { type RuleGuidanceRow, type RuleReferenceGroup, ruleFrameClassName } from "@teacss/storybooks/standard/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/storybooks/standard/StandardStorySections";
-import { BrowserGatedCssNote } from "@teacss/storybooks/standard/SupportNotes";
 import { referenceRows, rowsByTokenValue } from "@teacss/storybooks/standard/tokenReferenceRows";
 import type { ReactNode } from "react";
 
@@ -21,12 +20,12 @@ const isolationCaptionClassName = "pos:relative max-w:[25ch] font-size:[11.5px] 
 const isolationBlenderClassName = "mix-blend-mode:multiply jus:end d:grid pli:center w:[112px] min-h:[48px] p:2x bg-color:cyan-400 text-color:[#172554] font-size:[12px] font-weight:7x text-align:center";
 const opacityValues = ["0", "5", "10", "20", "25", "30", "40", "50", "60", "70", "75", "80", "90", "95", "100"] as const;
 const blendModes = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-lighter"] as const;
-const backgroundBlendModes = blendModes;
+const backgroundBlendModes = blendModes.filter((mode) => mode !== "plus-lighter");
 type BlendMode = (typeof blendModes)[number];
 const compositingSourceHint = [
   "opacity:0 opacity:5 opacity:10 opacity:20 opacity:25 opacity:30 opacity:40 opacity:50 opacity:60 opacity:70 opacity:75 opacity:80 opacity:90 opacity:95 opacity:100",
   "mix-blend-mode:normal mix-blend-mode:multiply mix-blend-mode:screen mix-blend-mode:overlay mix-blend-mode:darken mix-blend-mode:lighten mix-blend-mode:color-dodge mix-blend-mode:color-burn mix-blend-mode:hard-light mix-blend-mode:soft-light mix-blend-mode:difference mix-blend-mode:exclusion mix-blend-mode:hue mix-blend-mode:saturation mix-blend-mode:color mix-blend-mode:luminosity mix-blend-mode:plus-lighter",
-  "bg-blend-mode:normal bg-blend-mode:multiply bg-blend-mode:screen bg-blend-mode:overlay bg-blend-mode:darken bg-blend-mode:lighten bg-blend-mode:color-dodge bg-blend-mode:color-burn bg-blend-mode:hard-light bg-blend-mode:soft-light bg-blend-mode:difference bg-blend-mode:exclusion bg-blend-mode:hue bg-blend-mode:saturation bg-blend-mode:color bg-blend-mode:luminosity bg-blend-mode:plus-lighter",
+  "bg-blend-mode:normal bg-blend-mode:multiply bg-blend-mode:screen bg-blend-mode:overlay bg-blend-mode:darken bg-blend-mode:lighten bg-blend-mode:color-dodge bg-blend-mode:color-burn bg-blend-mode:hard-light bg-blend-mode:soft-light bg-blend-mode:difference bg-blend-mode:exclusion bg-blend-mode:hue bg-blend-mode:saturation bg-blend-mode:color bg-blend-mode:luminosity",
 ].join(" ");
 function CompositingCoreExamples({ groups }: { groups: readonly CompositingExampleGroup[] }) {
   return <CoreExampleGroups groups={groups} listAttribute="data-compositing-example-list" renderSamples={(group) => <div className={demoSampleGridClassName}>{group.samples}</div>} rowAttribute="data-compositing-example-row" sourceHint={compositingSourceHint} />;
@@ -233,7 +232,6 @@ export function BackgroundBlendModeDemo() {
       reference={cssKeywordTokenReference("compositing-background-blend-mode", rows, backgroundBlendModes)}
       referenceNote="CSS blend-mode keywords for background-blend-mode."
     >
-      <BrowserGatedCssNote property="background-blend-mode" value="plus-lighter" effect="the additive blend result in every browser" />
       <CompositingCoreExamples
         groups={[
           {
@@ -245,7 +243,6 @@ export function BackgroundBlendModeDemo() {
               <BackgroundBlendSample key="screen" mode="screen" />,
               <BackgroundBlendSample key="overlay" mode="overlay" />,
               <BackgroundBlendSample key="color" mode="color" />,
-              <BackgroundBlendSample key="plus-lighter" mode="plus-lighter" />,
             ],
           },
         ]}
