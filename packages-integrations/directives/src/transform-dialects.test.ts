@@ -185,6 +185,11 @@ expectOutputs("a @screen head after any whitespace or comment", [
   ["a.css", ".a{@screen /* c */ md{color:red}}", ".a{@media (min-width: 1024px){color:red}}"],
 ]);
 
+expectOutputs("a @screen block leaves its comments and strings alone, and a nested @screen takes its own breakpoint", [
+  ["a.css", '@screen md {\n  /* @screen lg */\n  .a { content: "@screen lg" }\n}', '@media (min-width: 1024px){\n  /* @screen lg */\n  .a { content: "@screen lg" }\n}'],
+  ["a.css", "@screen md {\n@screen at-xl {.a{color:red}}\n}", "@media (min-width: 1024px){\n@media (min-width: 1440px){.a{color:red}}\n}"],
+]);
+
 it("rejects indented Sass that uses a directive", async () => {
   for (const id of ["a.sass", "App.vue?vue&type=style&index=0&lang.sass"]) expect(transform(id, ".a\n  @apply p:4\n")).rejects.toThrow("indented Sass");
   expect(await transform("a.sass", ".a\n  color: red\n")).toBe(".a\n  color: red\n");
