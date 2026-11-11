@@ -371,14 +371,26 @@ describe("resolveEntryConfig", () => {
       mkdirSync(join(directory, "src"));
       writeFileSync(join(directory, "src", "a.ts"), 'export const a = "p:4";');
       const entry = join(directory, "index.css");
+      const unclosedGroup = "unclosed alternate group; missing '}' (maybe escape '{' with '[{]'?)";
+      const unopenedGroup = "unopened alternate group; missing '{' (maybe escape '}' with '[}]'?)";
+      const unclosedClass = "unclosed character class; missing ']'";
       for (const [source, reason] of [
-        ["./src/{a,b.ts", 'Missing closing: "}" - use "\\\\}" to match literal characters'],
-        ["!./src/[a.ts", 'Missing closing: "]" - use "\\\\]" to match literal characters'],
+        ["./src/{a,b.ts", unclosedGroup],
+        ["!./src/[a.ts", unclosedClass],
+        ["./src/a}.ts", unopenedGroup],
+        ["./src/a,b}.ts", unopenedGroup],
+        ["./src/[!]", unclosedClass],
+        ["./src/[z-a].ts", "invalid character range"],
+        ["./src/a.ts\\\\", "dangling '\\'"],
       ]) {
-        const error = await resolveEntryConfig(`@teacss; @source "./src/**/*.ts"; @source "${source}";`, directory, entry).catch((cause) => cause);
+        const error = await resolveEntryConfig(`@teacss; @source "./src/**/*.ts"; @source "${source}"; @source "./src/{b";`, directory, entry).catch((cause) => cause);
         expect(error).toBeInstanceOf(EntryConfigError);
         expect(error.diagnostics).toEqual([{ file: entry, start: 0, end: 0, message: `@source "${source}" is not a glob: ${reason}` }]);
       }
+      // Parentheses and a `]` outside a class are literal characters, as in a Next.js catch-all route.
+      const literal = ["./app/[[...slug]]/page.tsx", "./src/(a.ts", "./src/a].ts", "./src/smile:).ts", "./src/a**", "./src/{a,{b,c}}.ts"];
+      const loaded = await resolveEntryConfig(`@teacss; ${literal.map((source) => `@source "${source}";`).join(" ")}`, directory, entry);
+      expect(loaded.config.content?.filesystem).toEqual(literal);
       const { config } = await resolveEntryConfig('@teacss; @source "./src/**/*.{ts,tsx}"; @source "!./src/[ab].ts"; @source "./src/\\{a.ts";', directory, entry);
       expect(config.content?.filesystem).toEqual(["./src/**/*.{ts,tsx}", "./src/\\{a.ts", "!./src/[ab].ts"]);
     } finally {
