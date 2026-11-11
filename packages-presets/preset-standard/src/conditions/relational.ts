@@ -53,7 +53,7 @@ function resolveStateSegment(state: string): string | undefined {
  *   group-<state>/<name>   -> `[data-css-group~="<name>"]<state> ` (named group)
  *   peer-<state>           -> `[data-css-peer]<state> ~ ` (subsequent sibling)
  *   peer-<state>/<name>    -> `[data-css-peer~="<name>"]<state> ~ `
- *   in-<state>             -> `:where(<state>) ` (any ancestor, marker-less)
+ *   in-<state>             -> `<state> ` (any ancestor, marker-less)
  */
 export const relationalConditionResolver: ConditionResolver = (cond: ParsedCondition): ResolvedCondition | undefined => {
   if (cond.kind !== "named") return undefined;
@@ -80,11 +80,12 @@ export const relationalConditionResolver: ConditionResolver = (cond: ParsedCondi
     }
   }
 
-  // marker-less ancestor state: in-focus -> :where(:focus)
+  // Marker-less ancestor state: in-focus -> `:focus `. It is written bare so the rule has the
+  // specificity of `.x:hover` and sorts after the unconditional utility it overrides.
   if (value.startsWith("in-")) {
     const state = resolveStateSegment(value.slice(3));
     if (state == null) return undefined;
-    return { prefix: `:where(${state}) ` };
+    return { prefix: `${state} ` };
   }
 
   return undefined;
