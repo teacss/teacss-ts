@@ -1,6 +1,6 @@
 import { mathFunctionNames } from "@teacss/core";
 import { cssLengthUnits } from "./constants";
-import { consumeCssEscape, consumeCssIdentifier, decodeCssIdentifier, isCssIdentifier, isCssNameCharacter, isCssWhitespace } from "./css-identifier";
+import { consumeCssEscape, consumeCssIdentifier, decodeCssIdentifier, isCssIdentifier, isCssNameCharacter, isCssWhitespace, toAsciiLowerCase } from "./css-identifier";
 import { bracketTypeRe } from "./css-value-patterns";
 
 const attrTypeNames = new Set([...cssLengthUnits, "angle", "color", "dpcm", "deg", "dpi", "dppx", "flex", "fr", "frequency", "grad", "hz", "integer", "khz", "length", "ms", "number", "percentage", "rad", "raw-string", "resolution", "s", "string", "time", "turn", "url", "x"]);
@@ -59,7 +59,7 @@ export function hasSafeDeclarationStructure(value: string): boolean {
         // Raw URL and bad-URL tokens both end at the first unescaped `)`.
         // Their contents do not open nested blocks, comments, or strings.
         // Hashes and at-keywords consume the name instead of starting a function.
-        if (value[index - 1] !== "#" && value[index - 1] !== "@" && value[end] === "(" && decodeCssIdentifier(value.slice(index, end)).toLowerCase() === "url") {
+        if (value[index - 1] !== "#" && value[index - 1] !== "@" && value[end] === "(" && toAsciiLowerCase(decodeCssIdentifier(value.slice(index, end))) === "url") {
           let argument = end + 1;
           while (isCssWhitespace(value[argument])) argument++;
           if (value[argument] !== '"' && value[argument] !== "'") {
@@ -206,7 +206,7 @@ function attrNameEnd(value: string, start: number, identifierEnd: number): numbe
   const separator = lastUnescapedUnderscore(value, start, identifierEnd);
   if (separator < start) return identifierEnd;
   if (separator === identifierEnd - 1 && value[identifierEnd] === "%") return separator;
-  const type = decodeCssIdentifier(value.slice(separator + 1, identifierEnd)).toLowerCase();
+  const type = toAsciiLowerCase(decodeCssIdentifier(value.slice(separator + 1, identifierEnd)));
   if (attrTypeNames.has(type) || (type === "type" && value[identifierEnd] === "(")) return separator;
   return identifierEnd;
 }
@@ -238,15 +238,38 @@ interface LiteralRange {
   start: number;
 }
 
+const calculationPlaceholder = "--calc";
+
+/**
+ * `var(--name` names are set aside as `--calc`, binary operators after an operand
+ * get spaces, and the names come back where they were; a `--calc` the author
+ * wrote is left alone.
+ */
 function normalizeCalculation(calculation: string): string {
-  const variables: string[] = [];
-  return calculation
-    .replace(/var\((--.+?)[,)]/g, (variable, name) => {
-      variables.push(name);
-      return variable.replace(name, "--calc");
-    })
-    .replace(/(-?\d*\.?\d(?!-\d.+[,)](?![^+\-/*])\D)(?:%|[a-z]+)?|\))(?!(?<=\d[eE])[+-]\d)([+\-/*])/g, "$1 $2 ")
-    .replace(/--calc/g, () => variables.shift()!);
+  // Each set-aside name with the offset of its placeholder in `masked`.
+  const variables: [offset: number, name: string][] = [];
+  let shortened = 0;
+  const masked = calculation.replace(/var\((--.+?)[,)]/g, (variable: string, name: string, offset: number) => {
+    variables.push([offset + 4 - shortened, name]);
+    shortened += name.length - calculationPlaceholder.length;
+    return `var(${calculationPlaceholder}${variable.at(-1)}`;
+  });
+  // Where each spaced operator sat in `masked`: everything after it moves two characters right.
+  const operators: number[] = [];
+  const spaced = masked.replace(/(-?\d*\.?\d(?!-\d.+[,)](?![^+\-/*])\D)(?:%|[a-z]+)?|\))(?!(?<=\d[eE])[+-]\d)([+\-/*])/g, (_, operand: string, operator: string, offset: number) => {
+    operators.push(offset + operand.length);
+    return `${operand} ${operator} `;
+  });
+  let restored = "";
+  let copied = 0;
+  let spacedBefore = 0;
+  for (const [offset, name] of variables) {
+    while (spacedBefore < operators.length && operators[spacedBefore] < offset) spacedBefore++;
+    const start = offset + 2 * spacedBefore;
+    restored += spaced.slice(copied, start) + name;
+    copied = start + calculationPlaceholder.length;
+  }
+  return restored + spaced.slice(copied);
 }
 
 const mathFunctionSource = `(?:${[...mathFunctionNames].join("|")})\\(`;
@@ -364,7 +387,7 @@ function collectProtectedUnderscores(value: string): { indexes: ReadonlySet<numb
       continue;
     }
 
-    const name = decodeCssIdentifier(value.slice(index, identifierEnd)).toLowerCase();
+    const name = toAsciiLowerCase(decodeCssIdentifier(value.slice(index, identifierEnd)));
     if (name === "url") {
       const end = findFunctionEnd(value, identifierEnd + 1);
       if (end == null) break;

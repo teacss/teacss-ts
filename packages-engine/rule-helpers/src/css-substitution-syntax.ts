@@ -1,4 +1,4 @@
-import { consumeCssEscape, consumeCssIdentifier, decodeCssIdentifier, isCssIdentifier } from "./css-identifier";
+import { consumeCssEscape, consumeCssIdentifier, decodeCssIdentifier, isCssIdentifier, toAsciiLowerCase } from "./css-identifier";
 import { hasTopLevelDelimiter, splitTopLevelCommas, splitTopLevelDelimiter, splitTopLevelWhitespace } from "./css-syntax";
 import { isCssCustomIdentifier, isCssDashedIdentifier, normalizedCssIdentifier, parseCompleteFunction } from "./css-value-tokenizer";
 
@@ -54,7 +54,7 @@ function collectCssSubstitutionFallbacks(value: string): CssSubstitutionFallback
         index = nameEnd;
         continue;
       }
-      const name = decodeCssIdentifier(value.slice(index, nameEnd)).toLowerCase();
+      const name = toAsciiLowerCase(decodeCssIdentifier(value.slice(index, nameEnd)));
       const substitution = name === "var" || name === "env";
       frames.push({ start: index, open: nameEnd, close: ")", name, activeSubstitution: substitution && substitutionDepth === 0 });
       if (substitution) substitutionDepth++;

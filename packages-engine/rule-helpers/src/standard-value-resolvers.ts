@@ -2,7 +2,7 @@ import { escapeSelector, parseClassToken } from "@teacss/core";
 import { decodeArbitraryValue, hasSafeDeclarationStructure } from "./arbitrary-value";
 import { globalKeywords } from "./constants";
 import { isCompleteCssFunction } from "./css-function";
-import { decodeCssIdentifier, isCssIdentifier } from "./css-identifier";
+import { decodeCssIdentifier, isCssIdentifier, toAsciiLowerCase } from "./css-identifier";
 import { numberRE, numberWithUnitRE, unitOnlyMap, unitOnlyRE } from "./css-value-patterns";
 
 const globalKeywordSet = new Set<string>(globalKeywords);
@@ -143,7 +143,7 @@ export function positiveInteger(str: string) {
 
 export function customIdent(str: string) {
   if (!isCssIdentifier(str)) return;
-  const keyword = decodeCssIdentifier(str).toLowerCase();
+  const keyword = toAsciiLowerCase(decodeCssIdentifier(str));
   if (keyword === "default" || globalKeywordSet.has(keyword)) return;
   return str;
 }
@@ -176,7 +176,7 @@ export function fraction(str: string) {
   const denominator = Number(right);
   if (denominator === 0) return;
   const num = Number(left) / denominator;
-  if (Number.isFinite(num)) {
+  if (Number.isFinite(num * 100)) {
     if (num === 0) return "0";
     return `${round(num * 100)}%`;
   }

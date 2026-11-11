@@ -1,5 +1,5 @@
 import { cssLengthPercentageUnitRESource, cssLengthUnitRESource } from "./constants";
-import { consumeCssIdentifier, isCssWhitespace } from "./css-identifier";
+import { consumeCssIdentifier, isCssWhitespace, toAsciiLowerCase } from "./css-identifier";
 import { interpolationOutputs, isValidArbitrarySubstitutionFunction, isValidAttrFunctionArgs, isValidSubstitutionFunction } from "./css-substitution-syntax";
 import { findClosingParenthesis, splitTopLevelCommas, splitTopLevelWhitespace } from "./css-syntax";
 import { isCssCustomIdentifier, isCssDashedIdentifier, normalizedCssIdentifier, parseCompleteFunction } from "./css-value-tokenizer";
@@ -131,7 +131,7 @@ function inferAttrType(args: string): CssNumericType | undefined {
 
   const call = parseCompleteFunction(rawType);
   if (call?.name !== "type") return "unknown";
-  const syntax = call.args.replace(/\s+/g, "").toLowerCase();
+  const syntax = toAsciiLowerCase(call.args.replace(/\s+/g, ""));
   if (syntax === "<number>" || syntax === "<integer>") return "number";
   if (syntax === "<percentage>") return "percentage";
   if (/^<(?:angle|flex|frequency|length|resolution|time)>$/.test(syntax)) return syntax.slice(1, -1) as CssBaseDimension;

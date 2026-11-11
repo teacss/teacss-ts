@@ -1,5 +1,5 @@
 import type { CSSObject, CSSValueInput, Rule, RuleContext } from "@teacss/core";
-import { decodeCssIdentifier, getOwn, h, makeGlobalRules } from "@teacss/rule-helpers";
+import { decodeCssIdentifier, getOwn, h, makeGlobalRules, toAsciiLowerCase } from "@teacss/rule-helpers";
 import { cssNumberRe, inferNumericFunction, isCssLengthPercentageValue, simpleCssLengthPercentageRe, splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { resolveKeywordList, resolveNonnegativeTime, resolveTime } from "@teacss/rule-helpers/value-resolvers";
 import * as constants from "../constants";
@@ -111,7 +111,7 @@ function resolveAnimationTimeline(value: string): string | undefined {
 }
 
 function isKeyframesName(value: string): boolean {
-  return decodeCssIdentifier(value).toLowerCase() !== "none" && h.customIdent(value) != null;
+  return toAsciiLowerCase(decodeCssIdentifier(value)) !== "none" && h.customIdent(value) != null;
 }
 
 function quoteAnimationName(value: string): string {

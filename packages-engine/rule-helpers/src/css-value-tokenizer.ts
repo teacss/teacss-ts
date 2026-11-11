@@ -1,12 +1,11 @@
 import { globalKeywords } from "./constants";
-import { consumeCssIdentifier, decodeCssIdentifier, isCssIdentifier } from "./css-identifier";
+import { consumeCssIdentifier, decodeCssIdentifier, isCssIdentifier, toAsciiLowerCase } from "./css-identifier";
 import { findClosingParenthesis } from "./css-syntax";
 
 const excludedCustomIdentifiers = new Set(["default", ...globalKeywords]);
 
 export function normalizedCssIdentifier(value: string): string {
-  if (!value.includes("\\")) return value.toLowerCase();
-  return isCssIdentifier(value) ? decodeCssIdentifier(value).toLowerCase() : value.toLowerCase();
+  return toAsciiLowerCase(value.includes("\\") && isCssIdentifier(value) ? decodeCssIdentifier(value) : value);
 }
 
 export function isCssDashedIdentifier(value: string): boolean {
@@ -16,7 +15,7 @@ export function isCssDashedIdentifier(value: string): boolean {
 }
 
 export function isCssCustomIdentifier(value: string): boolean {
-  return isCssIdentifier(value) && !excludedCustomIdentifiers.has(decodeCssIdentifier(value).toLowerCase());
+  return isCssIdentifier(value) && !excludedCustomIdentifiers.has(toAsciiLowerCase(decodeCssIdentifier(value)));
 }
 
 export interface CssFunctionCall {
@@ -31,7 +30,7 @@ export function parseCompleteFunction(value: string): CssFunctionCall | undefine
   const closeIndex = findClosingParenthesis(value, openIndex);
   if (closeIndex !== value.length - 1) return;
   return {
-    name: decodeCssIdentifier(value.slice(0, openIndex)).toLowerCase(),
+    name: toAsciiLowerCase(decodeCssIdentifier(value.slice(0, openIndex))),
     args: value.slice(openIndex + 1, closeIndex).trim(),
   };
 }

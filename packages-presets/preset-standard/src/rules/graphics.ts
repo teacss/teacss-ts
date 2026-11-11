@@ -1,5 +1,5 @@
 import type { Rule } from "@teacss/core";
-import { h, makeArbitraryValueRule, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
+import { h, makeArbitraryValueRule, makeGlobalRules, makeGlobalValueRule, makeStaticRules, toAsciiLowerCase } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import type { Theme } from "../types";
 
@@ -33,7 +33,7 @@ function aspectRatioValue(value: string) {
 function willChangeValue(value: string) {
   const escaped = h.bracket.cssvar.global(value);
   if (escaped != null) return escaped;
-  if (invalidWillChangeIdents.has(value.toLowerCase())) return;
+  if (invalidWillChangeIdents.has(toAsciiLowerCase(value))) return;
   return h.customIdent(value);
 }
 

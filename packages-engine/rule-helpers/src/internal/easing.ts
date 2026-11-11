@@ -1,4 +1,4 @@
-import { consumeCssName, decodeCssIdentifier } from "../css-identifier";
+import { consumeCssName, decodeCssIdentifier, toAsciiLowerCase } from "../css-identifier";
 import { findClosingParenthesis, splitTopLevelCommas } from "../css-syntax";
 import { inferNumericFunction } from "../css-value-syntax";
 
@@ -8,7 +8,7 @@ const trivia = /^(?:[ \t\n\r\f]|\/\*(?:[^*]|\*(?!\/))*\*\/)+|(?:[ \t\n\r\f]|\/\*
 function clampCoordinate(argument: string): string {
   const value = argument.replace(trivia, "");
   const end = consumeCssName(value, 0);
-  const name = decodeCssIdentifier(value.slice(0, end)).toLowerCase();
+  const name = toAsciiLowerCase(decodeCssIdentifier(value.slice(0, end)));
   // var()/env() substitute tokens; wrapping them could make an invalid literal
   // valid. Only math results have the implicit range we are making explicit.
   if (value[end] !== "(" || !mathFunctions.has(name) || findClosingParenthesis(value, end) !== value.length - 1) return argument;
@@ -50,7 +50,7 @@ export function prepareEasingOutput(value: string): string {
       index++;
       continue;
     }
-    const name = decodeCssIdentifier(value.slice(index, end)).toLowerCase();
+    const name = toAsciiLowerCase(decodeCssIdentifier(value.slice(index, end)));
     if (value[end] === "(") {
       const close = findClosingParenthesis(value, end);
       if (close == null) break;

@@ -1,5 +1,5 @@
 import { escapeRegExp } from "@teacss/core";
-import { isCssNameCharacter } from "./css-identifier";
+import { isCssNameCharacter, toAsciiLowerCase } from "./css-identifier";
 import { getOwn } from "./object-access";
 import { getStringComponents } from "./string-components";
 
@@ -49,7 +49,7 @@ export function parseCssColor(str = ""): CSSColorValue | undefined {
   if (color == null || color === false) return;
 
   const { type: casedType, components, alpha } = color;
-  const type = casedType.toLowerCase();
+  const type = toAsciiLowerCase(casedType);
 
   if (components.length === 0) return;
 
@@ -73,7 +73,7 @@ export function colorToString(color: CSSColorValue | string, alphaOverride?: str
   const { components } = color;
   let { alpha, type } = color;
   alpha = alphaOverride ?? alpha;
-  type = type.toLowerCase();
+  type = toAsciiLowerCase(type);
 
   if (["hsla", "rgba"].includes(type)) return `${type}(${components.join(", ")}${alpha == null ? "" : `, ${alpha}`})`;
 
