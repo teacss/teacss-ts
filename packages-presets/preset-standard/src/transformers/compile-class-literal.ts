@@ -58,6 +58,7 @@ export function isJavaScriptLiteral(source: string, start: number, id: string): 
 }
 
 const escapes: Record<string, string> = { b: "\b", f: "\f", n: "\n", r: "\r", t: "\t", v: "\v", "0": "\0" };
+const lowSurrogateEscapeRE = /^\\u(d[c-f][\da-f]{2})$/i;
 
 export function hasTemplateExpressions(body: string): boolean {
   for (let index = 0; index < body.length; index++) {
@@ -87,10 +88,17 @@ export function decodeJavaScriptLiteral(body: string, quote: string): string | u
       const end = braced ? body.indexOf("}", from) : from + (char === "x" ? 2 : 4);
       const digits = body.slice(from, end);
       if (end < from || (!braced && end > body.length) || !/^[\da-f]+$/i.test(digits)) return;
-      const value = Number.parseInt(digits, 16);
-      if (value > 0x10ffff) return;
-      result += String.fromCodePoint(value);
+      let value = Number.parseInt(digits, 16);
       index = end - (braced ? 0 : 1);
+      // A high surrogate escape pairs with the low surrogate escape right after it.
+      const low = !braced && value >= 0xd800 && value <= 0xdbff ? lowSurrogateEscapeRE.exec(body.slice(index + 1, index + 7)) : null;
+      if (low) {
+        value = 0x10000 + ((value - 0xd800) << 10) + (Number.parseInt(low[1], 16) - 0xdc00);
+        index += 6;
+      }
+      // teacss-rs cannot hold a lone surrogate, so such a literal stays the host's.
+      if (value > 0x10ffff || (value >= 0xd800 && value <= 0xdfff)) return;
+      result += String.fromCodePoint(value);
     } else result += Object.hasOwn(escapes, char) ? escapes[char] : char;
   }
   return result;
