@@ -24,20 +24,12 @@ describe("Compositing demos", () => {
     expect(html.includes("style=")).toEqual(false);
   });
 
-  it("teaches the supported additive blend mode without plus-darker", () => {
+  it("teaches the additive blend mode for mix-blend-mode only, without plus-darker", () => {
     const html = renderDemo(MixBlendModeDemo) + renderDemo(BackgroundBlendModeDemo);
 
     expect(html.includes("mix-blend-mode:plus-lighter")).toEqual(true);
-    expect(html.includes("bg-blend-mode:plus-lighter")).toEqual(true);
+    expect(html.includes("bg-blend-mode:plus-lighter")).toEqual(false);
     expect(html.includes("plus-darker")).toEqual(false);
-  });
-
-  it("marks background plus-lighter as browser-gated while keeping the standard value inspectable", () => {
-    const html = renderDemo(BackgroundBlendModeDemo);
-
-    expect(html.includes('data-support-property="background-blend-mode"')).toEqual(true);
-    expect(html.includes('data-support-value="plus-lighter"')).toEqual(true);
-    expect(html.includes("bg-blend-mode:plus-lighter")).toEqual(true);
   });
 
   it("includes the background color in background layer blending", () => {
