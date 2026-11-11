@@ -101,7 +101,8 @@ async function resolveEntry(entryCss: string, base: string, entryFile: string | 
   const intent = sourceDeclarationIntent(
     base,
     entry.sources.filter((source) => !source.exclude).map((source) => source.glob),
-    imports.files,
+    // The entry and its imports are read as the entry; a `@source` that matches them does not make them declaration files too.
+    entryFile === undefined ? imports.files : [...imports.files, entryFile],
     entry.sources.filter((source) => source.exclude).map((source) => source.glob),
   );
   const sourceScanTask = observeSourceDeclarations(intent, sourceOverrides).then((attempt) => {
