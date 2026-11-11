@@ -38,6 +38,12 @@ fallbacks cannot shadow exact keyword rules.
 `h` is a first-match handler chain for bracket values, variables, global
 keywords, numbers, percentages, lengths, times, identifiers, colors, and URLs.
 Use `makeArbitraryValueRule` for dynamic bracket and variable fallbacks.
+A length accepts `rpx` wherever it accepts `px`.
+
+`decodeArbitraryValue` rejects a bracket value that holds a top-level `{}` block
+or `!`, or only whitespace. `decodeCustomPropertyValue` keeps a block and
+whitespace, for custom properties. `toAsciiLowerCase` lowers ASCII letters only,
+which is how CSS compares keywords: `K` (U+212A) is not `k`.
 
 `getOwn(record, key)` reads configured own properties, including names such as
 `constructor`, while ignoring inherited values. Reuse the exported CSS

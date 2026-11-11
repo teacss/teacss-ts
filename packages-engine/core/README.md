@@ -102,4 +102,10 @@ receive the current call's generated utilities through `context.generated`.
 
 The compatibility helpers `parseVariantGroup()` and `expandVariantGroup()`
 accept a `MagicStringLike` buffer and reject overlapping or unreadable target
-ranges before writing group edits.
+ranges before writing group edits. `makeRegexClassGroup()` is removed: expansion
+no longer follows a regular expression, so use these two helpers.
+
+Group expansion is bounded. Across passes, expanded groups may add up to four
+times the source length plus 1,048,576 UTF-16 units; a group that would exceed
+that stays as written. Math and color functions in a value nest at most 64
+levels; a deeper value does not match.

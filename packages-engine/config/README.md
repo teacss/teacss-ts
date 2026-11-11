@@ -25,6 +25,12 @@ entry's directory, even when a glob spells the name. It walks a `node_modules`
 the glob's path spells, such as `"./node_modules/pkg/dist/**"`, but no other
 `node_modules`, including any below the spelled one.
 
+An `@source` that is not a glob fails the load: an unclosed `{` or `[`, a `}`
+with no `{`, a reversed range such as `[z-a]`, or a trailing backslash.
+Parentheses and a `]` outside a class are literal, so
+`"./app/[[...slug]]/page.tsx"` names that file. The entry and its imports are
+never their own `@source` declaration files, even when a glob matches them.
+
 ```ts
 import { createRecoveryConfigLoader } from "@teacss/config";
 
