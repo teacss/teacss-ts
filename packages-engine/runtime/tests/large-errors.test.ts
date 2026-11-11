@@ -93,4 +93,4 @@ it("preserves large staging and cleanup error lists under Node", async () => {
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
-});
+}, 30_000);

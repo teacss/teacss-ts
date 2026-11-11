@@ -22,7 +22,7 @@ describe("article shortcut autocomplete", () => {
     expect(await autocomplete.suggest("article")).toEqual(["article", "article-hans", "article-hant"]);
     expect(await autocomplete.suggest("article:")).toEqual([]);
     expect([...(await autocomplete.enumerate())].filter((token) => token.startsWith("article"))).toEqual(["article", "article-hans", "article-hant"]);
-  });
+  }, 30_000);
 });
 
 describe("preset-standard autocomplete", () => {

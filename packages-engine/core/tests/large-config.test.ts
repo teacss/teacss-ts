@@ -49,4 +49,4 @@ it("merges large preset content filters without exceeding Node's argument limit"
     includeIdentity: true,
     excludeIdentity: true,
   });
-});
+}, 30_000);

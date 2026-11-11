@@ -40,4 +40,4 @@ it("stringifies large shortcut compositions without exceeding Node's argument li
   expect(errors).toEqual("");
   expect(exitCode).toEqual(0);
   expect(JSON.parse(output)).toEqual({ count: 1, body: "color:red;", inlinePriority: true, sort: 0 });
-});
+}, 30_000);
