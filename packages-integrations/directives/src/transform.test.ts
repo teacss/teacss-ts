@@ -923,6 +923,34 @@ it("hosts @apply in @scope whatever the case of the at-rule name", async () => {
   }
 });
 
+it("throws on a directive in a stylesheet whose statements cannot be read", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const transform = (source: string) => transformDirectives(new MagicString(source), generator, {}, "test.css");
+  // An unclosed `(` or `[` runs to the end of the file, so no rule after it exists.
+  for (const source of [".a:x( { @apply p:4@hover; }", ".a[x { @apply p:4; }", ".a:is(.b { @apply p:4; }", ".a:x( { @apply p:4@hover; }\n.b { color: blue; }", ".a:x( { color: red; }\n.b { @apply p:4; }", ".b { @apply p:4; }\n.a:x( { color: red; }", "@media (min-width: 1px { .a { @apply p:4; } }"]) {
+    await expect(transform(source)).rejects.toThrow("[@teacss] CSS statement has no semicolon or block in test.css");
+  }
+  for (const source of [".a { @apply p:4", ".a { .b { @apply p:4; }", ".a { color: theme('spacing.4')"]) {
+    await expect(transform(source)).rejects.toThrow("[@teacss] CSS block is not closed in test.css");
+  }
+});
+
+it("leaves an unreadable stylesheet without a directive alone", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  for (const source of [".a:x( { color: red; }", ".a { color: red"]) {
+    const code = new MagicString(source);
+    await transformDirectives(code, generator, {}, "test.css");
+    expect(code.toString()).toEqual(source);
+  }
+});
+
+it("reads a last statement that ends with the file", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  const code = new MagicString(".a { @apply p:4 }\n@import 'x.css'");
+  await transformDirectives(code, generator, {}, "test.css");
+  expect(code.toString()).toContain("padding:calc(var(--spacing) * 4)");
+});
+
 it("throws on an @apply or apply variable that names no token", async () => {
   const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
   for (const source of [".a{ @apply; }", ".a{ @apply p:4; @apply /* nothing */; }", ".a{ --at-apply: ; }", '.a{ @apply ""; }', ".a{ --at-apply: ''; }"]) {

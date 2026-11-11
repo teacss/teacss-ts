@@ -15,7 +15,7 @@ export type AtRuleItem = Extract<CssItem, { kind: "at-rule" }>;
 export type DeclarationItem = Extract<CssItem, { kind: "declaration" }>;
 export type CallItem = Extract<CssItem, { kind: "call" }>;
 
-type HeaderEnd = { readonly type: "block" | "semicolon" | "end"; readonly at: number };
+type HeaderEnd = { readonly type: "block" | "semicolon" | "end"; readonly at: number /** The text ended inside a `(` or `[`. */; readonly open?: boolean };
 
 /** Sass `#{…}` or Less `@{…}`. */
 export function opensInterpolation(text: string, index: number): boolean {
@@ -115,7 +115,7 @@ function scanHeader(text: string, start: number, limit: number, nestBraces: bool
     }
     index++;
   }
-  return { type: "end", at: limit };
+  return { type: "end", at: limit, open: closers.length > 0 };
 }
 
 /** The `}` that closes the block opened at `open`; `limit` when the text ends first. */
@@ -222,6 +222,37 @@ function atRuleNameEnd(text: string, start: number, limit: number): number {
   let index = start;
   while (index < limit && /[\w-]/.test(text[index])) index++;
   return index;
+}
+
+/**
+ * Why the top-level statements of a stylesheet cannot be read. An unclosed `(` or `[` runs to the
+ * end of the text, and so does an unclosed block, so no rule after either exists and a directive
+ * there has no rule to land in. An at-rule may end with the text; other statements may not.
+ */
+export function unreadableStatement(text: string, preprocessor: boolean): string | undefined {
+  const limit = text.length;
+  let index = 0;
+  while (index < limit) {
+    if (text.startsWith("/*", index)) {
+      index = skipOpaque(text, index, limit, preprocessor);
+      continue;
+    }
+    if (/[\s;}]/.test(text[index])) {
+      index++;
+      continue;
+    }
+    const isApply = text.startsWith("@apply", index) && atRuleNameEnd(text, index + 1, limit) === index + 6;
+    const header = scanHeader(text, index, limit, isApply, preprocessor);
+    if (header.type === "block") {
+      const close = findBlockEnd(text, header.at, limit, preprocessor);
+      if (close === limit) return "CSS block is not closed";
+      index = close + 1;
+    } else if (header.type === "end" && header.at === limit && (header.open || text[index] !== "@")) {
+      return "CSS statement has no semicolon or block";
+    } else {
+      index = header.at + 1;
+    }
+  }
 }
 
 /**
