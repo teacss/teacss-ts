@@ -18,6 +18,29 @@ describe("paired physical and logical sizing", () => {
   assertRule("min-dimensions:-4", "");
 });
 
+describe("zero sizes", () => {
+  // A zero size is `0`, as a zero padding is.
+  assertRule("w:0", ".w\\:0{width:0;}");
+  assertRule("h:0", ".h\\:0{height:0;}");
+  assertRule("min-w:0", ".min-w\\:0{min-width:0;}");
+  assertRule("min-h:0", ".min-h\\:0{min-height:0;}");
+  assertRule("max-w:0", ".max-w\\:0{max-width:0;}");
+  assertRule("max-h:0", ".max-h\\:0{max-height:0;}");
+  assertRule("size:0", ".size\\:0{inline-size:0;block-size:0;}");
+  assertRule("min-size:0", ".min-size\\:0{min-inline-size:0;min-block-size:0;}");
+  assertRule("max-size:0", ".max-size\\:0{max-inline-size:0;max-block-size:0;}");
+  assertRule("dimensions:0", ".dimensions\\:0{width:0;height:0;}");
+  assertRule("min-dimensions:0", ".min-dimensions\\:0{min-width:0;min-height:0;}");
+  assertRule("max-dimensions:0", ".max-dimensions\\:0{max-width:0;max-height:0;}");
+  assertRule("inline-size:0", ".inline-size\\:0{inline-size:0;}");
+  assertRule("block-size:0", ".block-size\\:0{block-size:0;}");
+  assertRule("min-inline-size:0", ".min-inline-size\\:0{min-inline-size:0;}");
+  assertRule("min-block-size:0", ".min-block-size\\:0{min-block-size:0;}");
+  assertRule("max-inline-size:0", ".max-inline-size\\:0{max-inline-size:0;}");
+  assertRule("max-block-size:0", ".max-block-size\\:0{max-block-size:0;}");
+  assertRule("w:0.0", ".w\\:0\\.0{width:0;}");
+});
+
 describe("width sizing rules", () => {
   assertRule("w:auto", ".w\\:auto{width:auto;}");
   assertRule("w:a", "");

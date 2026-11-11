@@ -11,7 +11,7 @@ test("toolbar confines horizontal overflow on its sunken surface and leaves focu
   expect(matched.has("toolbar")).toEqual(true);
   expect(css.includes("display:flex")).toEqual(true);
   expect(css.includes("flex-direction:row")).toEqual(true);
-  expect(css.includes("min-inline-size:calc(var(--spacing) * 0)")).toEqual(true);
+  expect(css.includes("min-inline-size:0;")).toEqual(true);
   expect(css.includes("overflow-x:auto")).toEqual(true);
   expect(css.includes("scroll-padding:calc(var(--spacing) * 1)")).toEqual(true);
   expect(css).toContain("border-color:transparent");
