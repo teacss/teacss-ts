@@ -28,6 +28,9 @@ describe("width sizing rules", () => {
   assertRule("w:4", ".w\\:4{width:calc(var(--spacing) * 4);}");
   assertRule("w:0.5", ".w\\:0\\.5{width:calc(var(--spacing) * 0.5);}");
   assertRule("w:1/2", ".w\\:1\\/2{width:50%;}");
+  assertRule("w:1e308/1", "");
+  assertRule("w:[calc(--calc-size(2)+1px)]", ".w\\:\\[calc\\(--calc-size\\(2\\)\\+1px\\)\\]{width:calc(--calc-size(2) + 1px);}");
+  assertRule("w:[calc(--calc(1)+var(--a)*var(--calc))]", ".w\\:\\[calc\\(--calc\\(1\\)\\+var\\(--a\\)\\*var\\(--calc\\)\\)\\]{width:calc(--calc(1) + var(--a) * var(--calc));}");
   assertRule("w:px", ".w\\:px{width:1px;}");
   assertRule("w:1q", ".w\\:1q{width:1q;}");
   assertRule("w:screen", ".w\\:screen{width:100vw;}");

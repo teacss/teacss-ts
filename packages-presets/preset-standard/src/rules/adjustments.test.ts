@@ -25,6 +25,8 @@ describe("accent-color", () => {
 
   assertRule("accent-color:auto", ".accent-color\\:auto{accent-color:auto;}");
   assertRule("accent-color:inherit/50", "");
+  assertRule("accent-color:auto/50", "");
+  assertRule("accent-color:[inherit]/50", "");
   assertRule("accent-color:current", ".accent-color\\:current{accent-color:currentColor;}");
   assertRule("accent-color:[#abc]", ".accent-color\\:\\[\\#abc\\]{accent-color:#abc;}");
   assertRule("accent-color:[foo]", ".accent-color\\:\\[foo\\]{accent-color:foo;}");

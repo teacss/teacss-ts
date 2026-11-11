@@ -91,6 +91,9 @@ describe("text-orientation (text-orientation)", () => {
 
 describe("text-color (text-color)", () => {
   assertRule("text-color:red", ".text-color\\:red{color:red;}");
+  // U+212A KELVIN SIGN is not an ASCII `k`.
+  assertRule("text-color:blac\u212a", "");
+  assertRule("text-color:[inherit]/50", "");
   assertRule("text-color:red-800", ".text-color\\:red-800{color:var(--color-red-800);}");
   assertRule("text-color:current", ".text-color\\:current{color:currentColor;}");
   assertRule("text-color:[#abc]", ".text-color\\:\\[\\#abc\\]{color:#abc;}");
