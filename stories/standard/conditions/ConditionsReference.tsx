@@ -155,8 +155,8 @@ const relationRows: Row[] = [
   { token: "@group-data-active", out: "[data-css-group][data-active] &", effect: "prefix" },
   { token: "@peer-checked", out: "[data-css-peer]:checked ~ &", effect: "prefix", note: "preceding sibling [data-css-peer]" },
   { token: "@peer-aria-[expanded=true]", out: '[data-css-peer][aria-expanded="true"] ~ &', effect: "prefix" },
-  { token: "@in-focus", out: ":where(:focus) &", effect: "prefix", note: "marker-less ancestor" },
-  { token: "@in-aria-checked", out: ':where([aria-checked="true"]) &', effect: "prefix" },
+  { token: "@in-focus", out: ":focus &", effect: "prefix", note: "marker-less ancestor" },
+  { token: "@in-aria-checked", out: '[aria-checked="true"] &', effect: "prefix" },
 ];
 const attributeRows: Row[] = [
   { token: "@aria-checked", out: '&[aria-checked="true"]', effect: "suffix", note: "booleans: busy checked disabled expanded grabbed hidden pressed readonly required selected" },

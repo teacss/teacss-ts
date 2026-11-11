@@ -33,7 +33,7 @@ describe("relational conditions", () => {
   test("relational has arguments decode spaces and retain nested selectors", () => {
     expect(build("x@group-has-[.active_.child]", ".x").selector).toEqual("[data-css-group]:has(.active .child) .x");
     expect(build("x@peer-has-[[data-state=active]:not([hidden])]", ".x").selector).toEqual("[data-css-peer]:has([data-state=active]:not([hidden])) ~ .x");
-    expect(build("x@in-has-[:not([hidden])]", ".x").selector).toEqual(":where(:has(:not([hidden]))) .x");
+    expect(build("x@in-has-[:not([hidden])]", ".x").selector).toEqual(":has(:not([hidden])) .x");
   });
 
   test("relational has arguments reject empty and unbalanced values", () => {
@@ -66,9 +66,9 @@ describe("relational conditions", () => {
     expect(build("x@peer-has-[.active]/", ".x").unresolved.map((condition) => condition.value)).toEqual(["peer-has-[.active]/"]);
   });
 
-  test("@in-focus -> :where(:focus) .…", () => {
+  test("@in-focus -> :focus .…", () => {
     const { selector } = build("x@in-focus", ".x");
-    expect(selector).toBe(":where(:focus) .x");
+    expect(selector).toBe(":focus .x");
   });
 
   test("does not resolve inherited pseudo-state names", () => {
@@ -288,7 +288,7 @@ describe("relational ARIA and data conditions", () => {
   });
   test("group-data-* and marker-less in-aria-*", () => {
     expect(build("x@group-data-active", ".x").selector).toBe("[data-css-group][data-active] .x");
-    expect(build("x@in-aria-checked", ".x").selector).toBe(':where([aria-checked="true"]) .x');
+    expect(build("x@in-aria-checked", ".x").selector).toBe('[aria-checked="true"] .x');
   });
 });
 
