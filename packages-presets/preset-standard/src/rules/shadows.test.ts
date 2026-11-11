@@ -195,6 +195,8 @@ describe("inset-shadow: (value prefix) — themed key resolves locally; color vi
   assertRule("inset-shadow:3x", `.inset-shadow\\:3x{--T-inset-shadow:${INSET_3X};${BOX}}`);
   assertRule("inset-shadow:[inset_0_2px_4px_red]", `.inset-shadow\\:\\[inset_0_2px_4px_red\\]{--T-inset-shadow:inset 0 2px 4px red;${BOX}}`);
   // A bracket layer written without `inset` gets it; one that has it, or a lone reference, is kept.
+  // A bracket with an empty layer is no shadow list.
+  for (const token of ["shadow:[0_1px_red,]", "inset-shadow:[0_1px_red,]", "inset-shadow:[0_1px_red,,0_2px_blue]", "text-shadow:[,0_1px_red]"]) assertRule(token, "");
   assertRule("inset-shadow:[0_1px_red]", `.inset-shadow\\:\\[0_1px_red\\]{--T-inset-shadow:inset 0 1px red;${BOX}}`);
   assertRule("inset-shadow:[0_1px_red,inset_0_2px_blue]", `.inset-shadow\\:\\[0_1px_red\\,inset_0_2px_blue\\]{--T-inset-shadow:inset 0 1px red, inset 0 2px blue;${BOX}}`);
   assertRule("inset-shadow:[var(--s)]", `.inset-shadow\\:\\[var\\(--s\\)\\]{--T-inset-shadow:var(--s);${BOX}}`);
