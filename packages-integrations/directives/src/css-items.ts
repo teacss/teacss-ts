@@ -225,11 +225,12 @@ function atRuleNameEnd(text: string, start: number, limit: number): number {
 }
 
 /**
- * Why the top-level statements of a stylesheet cannot be read. An unclosed `(` or `[` runs to the
- * end of the text, and so does an unclosed block, so no rule after either exists and a directive
- * there has no rule to land in. An at-rule may end with the text; other statements may not.
+ * Why the top-level statements of a stylesheet cannot be read. An unclosed `(` or `[` (`bracket`)
+ * runs to the end of the text, and so does an unclosed `block`, so no rule after either exists and
+ * a directive there has no rule to land in. A `statement` other than an at-rule ends with the text
+ * without `;` or a block, which CSS does not allow and a preprocessor does.
  */
-export function unreadableStatement(text: string, preprocessor: boolean): string | undefined {
+export function unreadableStatement(text: string, preprocessor: boolean): "block" | "bracket" | "statement" | undefined {
   const limit = text.length;
   let index = 0;
   while (index < limit) {
@@ -245,10 +246,10 @@ export function unreadableStatement(text: string, preprocessor: boolean): string
     const header = scanHeader(text, index, limit, isApply, preprocessor);
     if (header.type === "block") {
       const close = findBlockEnd(text, header.at, limit, preprocessor);
-      if (close === limit) return "CSS block is not closed";
+      if (close === limit) return "block";
       index = close + 1;
     } else if (header.type === "end" && header.at === limit && (header.open || text[index] !== "@")) {
-      return "CSS statement has no semicolon or block";
+      return header.open ? "bracket" : "statement";
     } else {
       index = header.at + 1;
     }
