@@ -1,5 +1,5 @@
 import type { DynamicRule, Rule, RuleMeta } from "@teacss/core";
-import { consumeCssEscape, consumeCssName, decodeCssIdentifier, h, isCssNameStartCharacter, makeGlobalRules, makeGlobalValueRule } from "@teacss/rule-helpers";
+import { consumeCssEscape, consumeCssName, decodeCssIdentifier, h, isCssNameStartCharacter, makeGlobalRules, makeGlobalValueRule, toAsciiLowerCase } from "@teacss/rule-helpers";
 import { areCssSubstitutionFallbacksValid, isCssVariableSubstitutionValue, normalizedCssIdentifier, splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { resolveNonnegativeTime } from "@teacss/rule-helpers/value-resolvers";
 import * as constants from "../constants";
@@ -52,7 +52,7 @@ function cssDimensionAt(value: string, start: number): { end: number; unit: stri
   const unitStart = start + number.length;
   if (!startsCssIdentifier(value, unitStart)) return;
   const end = consumeCssName(value, unitStart);
-  return { end, unit: decodeCssIdentifier(value.slice(unitStart, end)).toLowerCase() };
+  return { end, unit: toAsciiLowerCase(decodeCssIdentifier(value.slice(unitStart, end))) };
 }
 
 function containsDecibel(value: string): boolean {

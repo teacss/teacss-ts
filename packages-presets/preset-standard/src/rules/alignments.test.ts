@@ -56,10 +56,12 @@ describe("alc (align-content)", () => {
   assertRule("align-c:center", "");
 
   assertRule("alc:center", ".alc\\:center{align-content:center;}");
+  assertRule("alc:safe-center", ".alc\\:safe-center{align-content:safe center;}");
   assertRule("alc:start", ".alc\\:start{align-content:start;}");
   assertRule("alc:end", ".alc\\:end{align-content:end;}");
   assertRule("alc:flex-start", ".alc\\:flex-start{align-content:flex-start;}");
   assertRule("alc:flex-end", ".alc\\:flex-end{align-content:flex-end;}");
+  assertRule("alc:safe-end", ".alc\\:safe-end{align-content:safe end;}");
   assertRule("alc:normal", ".alc\\:normal{align-content:normal;}");
   assertRule("alc:between", "");
   assertRule("alc:around", "");

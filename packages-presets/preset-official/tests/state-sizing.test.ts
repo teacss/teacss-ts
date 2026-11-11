@@ -29,7 +29,7 @@ describe("Official state and sizing contracts", () => {
     const { css } = await generator.generate("dropdown-panel", { preflights: false });
     const minimum = "min-inline-size:min(calc(var(--spacing) * 32),max(0px,calc(100vw - 2rem)))";
     expect(css).toContain(minimum);
-    expect(css.indexOf(minimum)).toBeGreaterThan(css.indexOf("min-inline-size:calc(var(--spacing) * 0)"));
+    expect(css.indexOf(minimum)).toBeGreaterThan(css.indexOf("min-inline-size:0;"));
     expect(css).not.toContain("min-width:");
   });
 

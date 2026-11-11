@@ -1,4 +1,4 @@
-import { consumeCssEscape, isCssNameCharacter } from "./css-identifier";
+import { consumeCssEscape, isCssNameCharacter, toAsciiLowerCase } from "./css-identifier";
 
 /** Find an exact CSS function token, excluding suffixes such as `mytheme()`. */
 export function findCssFunctionStart(value: string, name: string, searchFrom = 0): number {
@@ -45,7 +45,7 @@ export function hasCssFunction(value: string, name: string): boolean {
 export function isCompleteCssFunction(value: string, name: string, ignoreCase = false): boolean {
   if (value.length <= name.length + 1 || value[name.length] !== "(" || value.at(-1) !== ")") return false;
   const actualName = value.slice(0, name.length);
-  if (ignoreCase ? actualName.toLowerCase() !== name.toLowerCase() : actualName !== name) return false;
+  if (ignoreCase ? toAsciiLowerCase(actualName) !== toAsciiLowerCase(name) : actualName !== name) return false;
 
   let depth = 1;
   let quote: "'" | '"' | undefined;

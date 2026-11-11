@@ -332,3 +332,16 @@ describe("scroll-initial-target", () => {
   assertRule("scroll-initial-target:inherit", ".scroll-initial-target\\:inherit{scroll-initial-target:inherit;}");
   assertRule("scroll-initial-target:auto", "");
 });
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("scroll-p:10rpx", ".scroll-p\\:10rpx{scroll-padding:10rpx;}");
+  assertRule("scroll-p-x:10rpx", ".scroll-p-x\\:10rpx{scroll-padding-left:10rpx;scroll-padding-right:10rpx;}");
+  assertRule("scroll-m:-10rpx", ".scroll-m\\:-10rpx{scroll-margin:-10rpx;}");
+  assertRule("scroll-p:-10rpx", "");
+  assertRule("scroll-p:[10rpx]", ".scroll-p\\:\\[10rpx\\]{scroll-padding:10rpx;}");
+  assertRule("scroll-p:[10rpx_auto]", ".scroll-p\\:\\[10rpx_auto\\]{scroll-padding:10rpx auto;}");
+  assertRule("scroll-m:[-10rpx]", ".scroll-m\\:\\[-10rpx\\]{scroll-margin:-10rpx;}");
+  assertRule("scroll-p:[-10rpx]", "");
+  assertRule("scroll-p:$a|10rpx", ".scroll-p\\:\\$a\\|10rpx{scroll-padding:var(--a, 10rpx);}");
+  assertRule("scroll-m-x:$a|-10rpx", ".scroll-m-x\\:\\$a\\|-10rpx{scroll-margin-left:var(--a, -10rpx);scroll-margin-right:var(--a, -10rpx);}");
+});

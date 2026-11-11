@@ -66,6 +66,15 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertRule("border-u-width:$x", ".border-u-width\\:\\$x{border-block-start-width:var(--x);}");
   assertRule("border-n-width:$x", ".border-n-width\\:\\$x{border-block-end-width:var(--x);}");
   assertRule("border-d-width:$x", "");
+  // The width keywords of CSS.
+  assertRule("border-width:thin", ".border-width\\:thin{border-width:thin;}");
+  assertRule("border-x-width:medium", ".border-x-width\\:medium{border-left-width:medium;border-right-width:medium;}");
+  assertRule("border-x-width:thick", ".border-x-width\\:thick{border-left-width:thick;border-right-width:thick;}");
+  assertRule("border-t-width:medium", ".border-t-width\\:medium{border-top-width:medium;}");
+  assertRule("border-t-width:thick", ".border-t-width\\:thick{border-top-width:thick;}");
+  assertRule("border-s-width:thin", ".border-s-width\\:thin{border-inline-start-width:thin;}");
+  assertRule("border-width:THIN", "");
+  assertRule("border-width:hairline", "");
   assertRule("border-style:[foo]", ".border-style\\:\\[foo\\]{border-style:foo;}");
   assertRule("border-style:[solid_dashed]", ".border-style\\:\\[solid_dashed\\]{border-style:solid dashed;}");
   assertRule("border-t-style:[solid_dashed]", "");
@@ -332,4 +341,18 @@ describe("border-image (source / slice / width / outset / repeat + shorthand)", 
   assertRule("border-image-repeat:foo", "");
   assertRule("border-repeat:round", "");
   assertRule("border-image:[url(b.png)_30_round]", ".border-image\\:\\[url\\(b\\.png\\)_30_round\\]{border-image:url(b.png) 30 round;}");
+});
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("border-width:2rpx", ".border-width\\:2rpx{border-width:2rpx;}");
+  assertRule("border-x-width:2rpx", ".border-x-width\\:2rpx{border-left-width:2rpx;border-right-width:2rpx;}");
+  assertRule("border-width:-2rpx", "");
+  assertRule("rd:10rpx", ".rd\\:10rpx{border-radius:10rpx;}");
+  assertRule("rd-t:10rpx", ".rd-t\\:10rpx{border-top-left-radius:10rpx;border-top-right-radius:10rpx;}");
+  assertRule("rd:-10rpx", "");
+  assertRule("corner:10rpx", ".corner\\:10rpx{corner:10rpx;}");
+  assertRule("corner-tl:-10rpx", "");
+  assertRule("border-image-width:[10rpx_auto]", ".border-image-width\\:\\[10rpx_auto\\]{border-image-width:10rpx auto;}");
+  assertRule("border-image-outset:[10rpx]", ".border-image-outset\\:\\[10rpx\\]{border-image-outset:10rpx;}");
+  assertRule("border-image-outset:[-10rpx]", "");
 });

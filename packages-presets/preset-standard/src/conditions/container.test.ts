@@ -23,3 +23,9 @@ describe("container query names reject CSS reserved identifiers", () => {
   assertRule("d:block@container-sm/not-panel", String.raw`@container not-panel (min-width: 24rem){.d\:block\@container-sm\/not-panel{display:block;}}`);
   assertMatched(String.raw`d:block@container-sm/\000073idebar`, [String.raw`d:block@container-sm/\000073idebar`]);
 });
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("p:1@container-min-[10rpx]", "@container (min-width: 10rpx){.p\\:1\\@container-min-\\[10rpx\\]{padding:calc(var(--spacing) * 1);}}");
+  assertRule("p:1@container-max-[10rpx]/side", "@container side (max-width: 10rpx){.p\\:1\\@container-max-\\[10rpx\\]\\/side{padding:calc(var(--spacing) * 1);}}");
+  assertRule(["p:1@container-max-[100rpx]", "p:2@container-max-[200rpx]"], "@container (max-width: 200rpx){.p\\:2\\@container-max-\\[200rpx\\]{padding:calc(var(--spacing) * 2);}}@container (max-width: 100rpx){.p\\:1\\@container-max-\\[100rpx\\]{padding:calc(var(--spacing) * 1);}}");
+});

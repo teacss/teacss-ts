@@ -38,16 +38,33 @@ that inherits its color takes the parent's forced text color. Iconify `hFlip`,
 }
 ```
 
-## Custom collections
+## Collections
 
-Pass local data or a loader through `collections`:
+`collections` maps a collection name to its source. `true` names a bundled
+collection; local data or a loader is a custom collection. A list of names
+reads as each name with `true`.
 
 ```ts
 import { icons as tabler } from "@iconify-json/tabler";
 import { presetIcons } from "@teacss/preset-icons";
 
+presetIcons({ collections: ["lucide", "logo"] });
+presetIcons({ collections: { lucide: true, tabler: () => tabler } });
 presetIcons({ collections: { tabler: () => tabler } });
 ```
+
+- Without `collections`, or with none of the bundled names in it, all five
+  bundled collections resolve.
+- Naming one or more bundled collections leaves the others out. An icon of a
+  bundled collection that is left out is treated like an icon that does not
+  exist: its `icon:` class emits nothing and its `icon()` call stays as written.
+- Custom collections are always added. One under a bundled name replaces that
+  collection and does not count as naming it.
+- `true`, or a list item, for a name that is not bundled throws when the preset
+  is created.
+
+The three calls above resolve, in order: `lucide` and `logo`; `lucide` and
+`tabler`; the five bundled collections and `tabler`.
 
 Generation never downloads or installs collections. An unknown collection,
 missing icon, or failed loader emits nothing. Set `warn: true` to report it.

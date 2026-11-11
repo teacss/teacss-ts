@@ -454,3 +454,13 @@ describe("conditional child spacing", () => {
     );
   });
 });
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("p:[10rpx]", ".p\\:\\[10rpx\\]{padding:10rpx;}");
+  assertRule("p-x:[10RPX]", ".p-x\\:\\[10RPX\\]{padding-left:10RPX;padding-right:10RPX;}");
+  assertRule("p:[10rpx_20rpx]", ".p\\:\\[10rpx_20rpx\\]{padding:10rpx 20rpx;}");
+  assertRule("p:[calc(10rpx_+_1rpx)]", ".p\\:\\[calc\\(10rpx_\\+_1rpx\\)\\]{padding:calc(10rpx + 1rpx);}");
+  assertRule("p:[-10rpx]", "");
+  assertRule("space-x:[10rpx]", ":where(.space-x\\:\\[10rpx\\]>:not(:last-child)){--T-space-x-reverse:0;margin-left: calc(10rpx * var(--T-space-x-reverse));margin-right: calc(10rpx * calc(1 - var(--T-space-x-reverse)));}");
+  assertRule("space-y:[-10rpx]", ":where(.space-y\\:\\[-10rpx\\]>:not(:last-child)){--T-space-y-reverse:0;margin-top: calc(-10rpx * var(--T-space-y-reverse));margin-bottom: calc(-10rpx * calc(1 - var(--T-space-y-reverse)));}");
+});

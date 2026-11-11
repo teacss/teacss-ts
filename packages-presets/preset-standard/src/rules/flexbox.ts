@@ -24,6 +24,7 @@ function resolveFlexBasis(theme: Theme | undefined, value: string): string | num
   if (value.startsWith("-")) return;
   const arbitrary = h.bracket(value);
   if (arbitrary != null) {
+    if (splitTopLevelWhitespace(arbitrary).length !== 1) return;
     if (normalizedCssIdentifier(arbitrary.trim()) === "none") return;
     return hasDefiniteNegativeComponent(arbitrary) ? undefined : arbitrary;
   }

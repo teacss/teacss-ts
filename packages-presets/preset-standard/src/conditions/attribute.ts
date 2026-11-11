@@ -46,6 +46,18 @@ function quoteAttributeValue(value: string): string {
   return `"${value.replaceAll("\\", "\\\\").replaceAll('"', '\\"')}"`;
 }
 
+/** One double-quoted CSS string: its only unescaped quotes are the two ends and it holds no line break. */
+function isDoubleQuotedString(value: string): boolean {
+  if (value.length < 2) return false;
+  for (let index = 1; index < value.length - 1; index++) {
+    const character = value[index];
+    if (character === "\\") {
+      if (++index === value.length - 1) return false;
+    } else if (character === '"' || character === "\n" || character === "\r" || character === "\f") return false;
+  }
+  return true;
+}
+
 /** Turn `k=v` / `k` inside an arbitrary bracket into an attribute selector body. */
 function bracketToAttr(prefix: string, body: string): string | undefined {
   const eq = findFirstTopLevelDelimiter(body, "=");
@@ -53,7 +65,10 @@ function bracketToAttr(prefix: string, body: string): string | undefined {
   const attribute = `${prefix}-${key}`;
   if (!key || key.trim() !== key || !isCssIdentifier(attribute)) return undefined;
   if (eq === -1) return `[${attribute}]`;
-  return `[${prefix}-${key}=${quoteAttributeValue(body.slice(eq + 1))}]`;
+  const value = body.slice(eq + 1);
+  // A value written with double quotes is emitted as written, so it has to be one string.
+  if (value.startsWith('"') && value.endsWith('"') && !isDoubleQuotedString(value)) return undefined;
+  return `[${attribute}=${quoteAttributeValue(value)}]`;
 }
 
 /**

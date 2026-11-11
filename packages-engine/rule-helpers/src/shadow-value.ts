@@ -15,12 +15,11 @@ function shadowComponents(value: string): string[] {
 }
 
 function isDirectLength(value: string): boolean {
-  if (/rpx$/i.test(value) || cssPercentageRe.test(value)) return false;
+  if (cssPercentageRe.test(value)) return false;
   return unitOnlyRE.test(value) || cssLengthRe.test(value);
 }
 
 export function normalizeShadowLength(value: string): string | undefined {
-  if (/rpx$/i.test(value)) return undefined;
   const existing = h.px(value);
   if (existing != null) return existing;
   const match = value.match(cssLengthRe);

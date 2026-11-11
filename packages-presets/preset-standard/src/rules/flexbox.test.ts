@@ -79,6 +79,8 @@ describe("flex-basis (flex-basis)", () => {
   assertRule("flex-basis:[-2px]", "");
   assertRule("flex-basis:[calc(-2px)]", ".flex-basis\\:\\[calc\\(-2px\\)\\]{flex-basis:calc(-2px);}");
   assertRule("flex-basis:[NONE]", "");
+  // `flex-basis` takes one value.
+  assertRule("flex-basis:[1px_2px]", "");
 });
 
 describe("flex-grow (flex-grow)", () => {
@@ -154,4 +156,9 @@ describe("flex-basis reserved value precedence", () => {
     // `full` is no longer a grammar keyword, so a custom container key owns the name.
     expect(themedFull.getLayer("utilities")).toEqual(".flex-basis\\:full{flex-basis:var(--container-full);}");
   });
+});
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("flex-basis:[-10rpx]", "");
+  assertRule("flex:[-10rpx]", "");
 });

@@ -86,3 +86,10 @@ describe("CSS Exclusions wrap controls", () => {
   assertRule("wrap-through:[none]", ".wrap-through\\:\\[none\\]{wrap-through:none;}");
   assertRule("wrap-through:auto", "");
 });
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("shape-margin:10rpx", ".shape-margin\\:10rpx{shape-margin:10rpx;}");
+  assertRule("shape-margin:-10rpx", "");
+  assertRule("shape-margin:[10rpx]", ".shape-margin\\:\\[10rpx\\]{shape-margin:10rpx;}");
+  assertRule("shape-margin:[-10rpx]", "");
+});

@@ -36,7 +36,7 @@
   "rd:50%": "/* layer: utilities */\n.rd\\:50\\%{border-radius:50%;}",
   "reset-button": "/* layer: shortcuts */\n.reset-button{display:inline-block;font-stretch:inherit;font-size:inherit;font-weight:normal;font-family:inherit;font-style:normal;line-height:inherit;letter-spacing:inherit;text-align:inherit;color:inherit;text-indent:initial;background-image:none;background-color:transparent;border-radius:0px;appearance:none;}",
   "reset-checkbox": "/* layer: shortcuts */\n.reset-checkbox{display:inline-block;color:inherit;background-image:none;background-color:transparent;border-radius:0px;appearance:none;}",
-  "reset-fieldset": "/* layer: shortcuts */\n.reset-fieldset{padding:0;margin:0;min-inline-size:calc(var(--spacing) * 0);border-width:0px;}",
+  "reset-fieldset": "/* layer: shortcuts */\n.reset-fieldset{padding:0;margin:0;min-inline-size:0;border-width:0px;}",
   "reset-heading": "/* layer: shortcuts */\n.reset-heading{font-stretch:unset;font-size:unset;font-weight:unset;font-family:unset;font-style:unset;line-height:unset;}",
   "reset-input": "/* layer: shortcuts */\n.reset-input{display:block;font-stretch:inherit;font-size:inherit;font-weight:normal;font-family:inherit;font-style:normal;line-height:inherit;letter-spacing:inherit;text-align:start;color:inherit;text-indent:initial;background-image:none;background-color:transparent;border-radius:0px;appearance:none;cursor:text;}",
   "reset-list": "/* layer: shortcuts */\n.reset-list{list-style-position:outside;list-style-type:none;list-style-image:none;}",

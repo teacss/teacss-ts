@@ -195,10 +195,6 @@
     {
       "class": "bg-blend-mode:luminosity",
       "css": "background-blend-mode:luminosity;"
-    },
-    {
-      "class": "bg-blend-mode:plus-lighter",
-      "css": "background-blend-mode:plus-lighter;"
     }
   ],
   "isolation": [

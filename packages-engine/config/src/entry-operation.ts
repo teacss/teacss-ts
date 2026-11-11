@@ -1,6 +1,8 @@
+import { resolve } from "node:path";
 import { expandClassGroups, mergeDeep, type Preset, resolveConfig, splitClassTokens, type UserConfig } from "@teacss/core";
+import { EntryConfigError, type EntryDiagnostic } from "./entry-lists";
 import { expandEntryImports } from "./expandEntryImports";
-import { type EntryShortcut, parseEntry } from "./parseEntry";
+import { type EntryShortcut, type EntrySource, parseEntry } from "./parseEntry";
 import { resolveCustomTheme } from "./resolveCustomTheme";
 import { addPresetSourcesToError, resolvePresetGraph } from "./resolvePresets";
 import { cssDialectOf } from "./scanCustom";
@@ -51,6 +53,54 @@ function scanSourceDirectives(snapshot: SourceDeclarationSnapshot): SourceDirect
 }
 
 /**
+ * Why globset, the matcher teacss-rs reads `@source` with, would refuse `glob`. Parentheses and a `]`
+ * outside a class are literal characters there.
+ */
+function sourceGlobError(glob: string): string | undefined {
+  let groups = 0;
+  for (let index = 0; index < glob.length; index++) {
+    const char = glob[index];
+    if (char === "\\") {
+      if (++index >= glob.length) return "dangling '\\'";
+    } else if (char === "{") {
+      groups++;
+    } else if (char === "}") {
+      if (groups-- === 0) return "unopened alternate group; missing '{' (maybe escape '}' with '[}]'?)";
+    } else if (char === "[") {
+      // A class runs to the first `]` after its first member; a `-` between two members is a range.
+      let cursor = index + 1;
+      if (glob[cursor] === "!" || glob[cursor] === "^") cursor++;
+      let first = true;
+      let rangeStart: string | undefined;
+      let previous: string | undefined;
+      for (; ; cursor++) {
+        const member = glob[cursor];
+        if (member === undefined) return "unclosed character class; missing ']'";
+        if (member === "]" && !first) break;
+        if (member === "-" && !first && rangeStart === undefined) rangeStart = previous;
+        else {
+          if (rangeStart !== undefined && member < rangeStart) return "invalid character range";
+          rangeStart = undefined;
+          previous = member;
+        }
+        first = false;
+      }
+      index = cursor;
+    }
+  }
+  if (groups > 0) return "unclosed alternate group; missing '}' (maybe escape '{' with '[{]'?)";
+}
+
+/** The first `@source` that is not a glob, which would otherwise match nothing unnoticed. */
+function diagnoseSourceGlobs(sources: readonly EntrySource[], file: string | undefined): EntryDiagnostic[] {
+  for (const { glob, exclude } of sources) {
+    const reason = sourceGlobError(glob);
+    if (reason) return [{ file, start: 0, end: 0, message: `@source "${exclude ? "!" : ""}${glob}" is not a glob: ${reason}` }];
+  }
+  return [];
+}
+
+/**
  * Resolve a CSS entry into a `UserConfig` — the single source every integration
  * uses. `@presets` → presets (no implicit default — an entry with no `@presets`
  * gets no presets, and the caller warns); `@source` → `content.filesystem`
@@ -77,10 +127,18 @@ async function resolveEntry(entryCss: string, base: string, entryFile: string | 
   let aliasIndex = 0;
   for (const block of entry.custom) if (block.alias) block.alias = imports.aliases[aliasIndex++];
 
+  const notGlobs = diagnoseSourceGlobs(entry.sources, entryFile);
+  if (notGlobs.length) {
+    const error = new EntryConfigError(notGlobs);
+    addPresetSourcesToError(error, importSources);
+    throw error;
+  }
+
   const intent = sourceDeclarationIntent(
     base,
     entry.sources.filter((source) => !source.exclude).map((source) => source.glob),
-    imports.files,
+    // The entry and its imports are read as the entry; a `@source` that matches them does not make them declaration files too.
+    entryFile === undefined ? imports.files : [...imports.files, resolve(base, entryFile)],
     entry.sources.filter((source) => source.exclude).map((source) => source.glob),
   );
   const sourceScanTask = observeSourceDeclarations(intent, sourceOverrides).then((attempt) => {

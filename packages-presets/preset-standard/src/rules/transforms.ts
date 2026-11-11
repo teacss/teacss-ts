@@ -229,11 +229,11 @@ export const transforms: Rule<Theme>[] = [
   [/^rotate(?:-([xyz]))?:(.+)$/, rotateMatcher, { autocomplete: ["rotate:<degree>", "rotate-(x|y|z):<degree>"] }],
 
   // scale (individual property) — root owns the native property; explicit axes compose.
-  [/^scale(?:-([xyz]))?:(.+)$/, scaleMatcher, { autocomplete: ["scale:<num>", "scale-(x|y|z):<num>"] }],
+  [/^scale(?:-([xyz]))?:(.+)$/, scaleMatcher, { autocomplete: ["scale:(0|50|75|90|95|100|105|110|125|150|200)", "scale-(x|y|z):(0|50|75|90|95|100|105|110|125|150|200)"] }],
 
   // skew (transform property) — composes through the shared transform chain with rotate.
   // `skew:` preserves the CSS skew(ax, ay?) function; `skew-x`/`-y` add separate axis functions.
   [/^skew(?:-([xy]))?:(.+)$/, skewMatcher, { autocomplete: ["skew:<degree>", "skew-(x|y):<degree>"] }],
   makeGlobalValueRule(/^transform:(.+)$/, "transform", "transform:[]"),
-  [/^zoom:(.+)$/, ([, v]) => ({ zoom: zoomValue(v) }), { autocomplete: ["zoom:<num>", "zoom:<percent>"] }],
+  [/^zoom:(.+)$/, ([, v]) => ({ zoom: zoomValue(v) }), { autocomplete: "zoom:(0.5|0.75|1|1.25|1.5|2)" }],
 ];

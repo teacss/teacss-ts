@@ -39,9 +39,8 @@ describe("background-position (bg-position)", () => {
   assertRule("bg-position:1x", ".bg-position\\:1x{background-position:var(--spacing-1x);}");
   assertRule("bg-size:4", ".bg-size\\:4{background-size:calc(var(--spacing) * 4);}");
   assertRule("bg-size:1x", ".bg-size\\:1x{background-size:var(--spacing-1x);}");
-  // The spacing-only rpx unit never reaches standard CSS properties.
-  assertRule("bg-size:2rpx", "");
-  assertRule("bg-position:2rpx", "");
+  assertRule("bg-size:2rpx", ".bg-size\\:2rpx{background-size:2rpx;}");
+  assertRule("bg-position:2rpx", ".bg-position\\:2rpx{background-position:2rpx;}");
   assertRule("bg-position:top", ".bg-position\\:top{background-position:top;}");
   assertRule("bg-position:top-left", ".bg-position\\:top-left{background-position:top left;}");
   assertRule("bg-position:bottom-right", ".bg-position\\:bottom-right{background-position:bottom right;}");
@@ -154,3 +153,8 @@ describe("background-size (bg-size)", () => {
 });
 
 describe("merge behavior", () => {});
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("bg-size:-2rpx", "");
+  assertRule("bg-position:-2rpx", ".bg-position\\:-2rpx{background-position:-2rpx;}");
+});

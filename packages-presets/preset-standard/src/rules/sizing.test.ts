@@ -18,6 +18,29 @@ describe("paired physical and logical sizing", () => {
   assertRule("min-dimensions:-4", "");
 });
 
+describe("zero sizes", () => {
+  // A zero size is `0`, as a zero padding is.
+  assertRule("w:0", ".w\\:0{width:0;}");
+  assertRule("h:0", ".h\\:0{height:0;}");
+  assertRule("min-w:0", ".min-w\\:0{min-width:0;}");
+  assertRule("min-h:0", ".min-h\\:0{min-height:0;}");
+  assertRule("max-w:0", ".max-w\\:0{max-width:0;}");
+  assertRule("max-h:0", ".max-h\\:0{max-height:0;}");
+  assertRule("size:0", ".size\\:0{inline-size:0;block-size:0;}");
+  assertRule("min-size:0", ".min-size\\:0{min-inline-size:0;min-block-size:0;}");
+  assertRule("max-size:0", ".max-size\\:0{max-inline-size:0;max-block-size:0;}");
+  assertRule("dimensions:0", ".dimensions\\:0{width:0;height:0;}");
+  assertRule("min-dimensions:0", ".min-dimensions\\:0{min-width:0;min-height:0;}");
+  assertRule("max-dimensions:0", ".max-dimensions\\:0{max-width:0;max-height:0;}");
+  assertRule("inline-size:0", ".inline-size\\:0{inline-size:0;}");
+  assertRule("block-size:0", ".block-size\\:0{block-size:0;}");
+  assertRule("min-inline-size:0", ".min-inline-size\\:0{min-inline-size:0;}");
+  assertRule("min-block-size:0", ".min-block-size\\:0{min-block-size:0;}");
+  assertRule("max-inline-size:0", ".max-inline-size\\:0{max-inline-size:0;}");
+  assertRule("max-block-size:0", ".max-block-size\\:0{max-block-size:0;}");
+  assertRule("w:0.0", ".w\\:0\\.0{width:0;}");
+});
+
 describe("width sizing rules", () => {
   assertRule("w:auto", ".w\\:auto{width:auto;}");
   assertRule("w:a", "");
@@ -28,6 +51,9 @@ describe("width sizing rules", () => {
   assertRule("w:4", ".w\\:4{width:calc(var(--spacing) * 4);}");
   assertRule("w:0.5", ".w\\:0\\.5{width:calc(var(--spacing) * 0.5);}");
   assertRule("w:1/2", ".w\\:1\\/2{width:50%;}");
+  assertRule("w:1e308/1", "");
+  assertRule("w:[calc(--calc-size(2)+1px)]", ".w\\:\\[calc\\(--calc-size\\(2\\)\\+1px\\)\\]{width:calc(--calc-size(2) + 1px);}");
+  assertRule("w:[calc(--calc(1)+var(--a)*var(--calc))]", ".w\\:\\[calc\\(--calc\\(1\\)\\+var\\(--a\\)\\*var\\(--calc\\)\\)\\]{width:calc(--calc(1) + var(--a) * var(--calc));}");
   assertRule("w:px", ".w\\:px{width:1px;}");
   assertRule("w:1q", ".w\\:1q{width:1q;}");
   assertRule("w:screen", ".w\\:screen{width:100vw;}");
@@ -172,4 +198,10 @@ describe("sizing reserved value precedence", () => {
     // `full` is no longer a grammar keyword, so a custom container key owns the name.
     expect(themedFull.getLayer("utilities")).toEqual(".w\\:full{width:var(--container-full);}");
   });
+});
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("w:[-10rpx]", "");
+  assertRule("max-h:[-10rpx]", "");
+  assertRule("size:[-10rpx]", "");
 });

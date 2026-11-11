@@ -48,6 +48,11 @@ ruleset, mixin, guard or `:extend()` rule hosts `@apply` as `&`. A `.sass` file
 that uses a directive fails the transform; write it as `.scss`. A keyframe block
 takes only tokens without a selector or condition.
 
+An `@apply` or apply variable that names no token fails the transform. In a
+`.less` file, `@screen: 768px;` and `@apply: x;` are Less variables and stay as
+written. An at-rule name is read without regard to ASCII case, so `@SCOPE` hosts
+an `@apply` as `@scope` does.
+
 When a host selector ends with a pseudo-element, a condition goes before it, also
 for an `@apply` in a nested `@media`, `@supports`, `@container`, `@layer`,
 `@starting-style`, `@screen` or `&` rule: `.a::before { @media (x) { @apply

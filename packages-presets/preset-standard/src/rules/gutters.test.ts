@@ -256,3 +256,13 @@ describe("removed gap and rule x/y spellings", () => {
   assertRule("rule-y-width:thick", "");
   assertRule("rule-c-width:2", "");
 });
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("gap:10rpx", ".gap\\:10rpx{gap:10rpx;}");
+  assertRule("gap-row:10rpx", ".gap-row\\:10rpx{row-gap:10rpx;}");
+  assertRule("gap-column:10RPX", ".gap-column\\:10RPX{column-gap:10RPX;}");
+  assertRule("gap:-10rpx", "");
+  assertRule("rule-width:2rpx", ".rule-width\\:2rpx{rule-width:2rpx;}");
+  assertRule("rule-column-width:2rpx", ".rule-column-width\\:2rpx{column-rule-width:2rpx;}");
+  assertRule("rule-width:-2rpx", "");
+});

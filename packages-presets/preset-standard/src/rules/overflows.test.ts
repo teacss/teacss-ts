@@ -61,7 +61,7 @@ describe("overflow-anchor / overflow-clip-m", () => {
   assertRule("overflow-clip-m:[calc(-2px)]", ".overflow-clip-m\\:\\[calc\\(-2px\\)\\]{overflow-clip-margin:calc(-2px);}");
   assertRule("overflow-clip-m:[content-box_10px]", ".overflow-clip-m\\:\\[content-box_10px\\]{overflow-clip-margin:content-box 10px;}");
   assertRule("overflow-clip-m:foo", "");
-  assertRule("overflow-clip-m:2rpx", "");
+  assertRule("overflow-clip-m:2rpx", ".overflow-clip-m\\:2rpx{overflow-clip-margin:2rpx;}");
   assertRule("overflow-clip-m:[1px_2px]", "");
   assertRule("overflow-clip-m-x:5", ".overflow-clip-m-x\\:5{overflow-clip-margin-left:5px;overflow-clip-margin-right:5px;}");
   assertRule("overflow-clip-m-y:2", ".overflow-clip-m-y\\:2{overflow-clip-margin-top:2px;overflow-clip-margin-bottom:2px;}");
@@ -96,7 +96,7 @@ describe("text-overflow", () => {
 
 describe("line-clamp", () => {
   assertRule("line-clamp:3", ".line-clamp\\:3{-webkit-line-clamp:3;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
-  assertRule("line-clamp:none", "");
+  assertRule("line-clamp:none", ".line-clamp\\:none{-webkit-line-clamp:none;}");
 
   assertRule("line-c:3", "");
   assertRule("line-clamp:[5]", ".line-clamp\\:\\[5\\]{-webkit-line-clamp:5;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
@@ -111,4 +111,11 @@ describe("properties not provided without Chromium support", () => {
   assertRule("block-ellipsis:auto", "");
   assertRule("continue:auto", "");
   assertRule("max-lines:3", "");
+});
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("overflow-clip-m-x:2rpx", ".overflow-clip-m-x\\:2rpx{overflow-clip-margin-left:2rpx;overflow-clip-margin-right:2rpx;}");
+  assertRule("overflow-clip-m:-2rpx", "");
+  assertRule("overflow-clip-m:[10rpx]", ".overflow-clip-m\\:\\[10rpx\\]{overflow-clip-margin:10rpx;}");
+  assertRule("overflow-clip-m:[-10rpx]", "");
 });

@@ -98,7 +98,7 @@ describe("component selector behavior", () => {
     expect(await declarations("dock", "height")).toEqual([]);
     expect(await declarations("dock", "min-height")).toEqual([".dock{min-height:calc(4rem + env(safe-area-inset-bottom))}"]);
     expect(await declarations("dock-item", "height")).toEqual([":where(.dock-item)>svg{height:calc(var(--spacing)*5)}"]);
-    expect(await declarations("dock-item", "min-inline-size")).toEqual([".dock-item{min-inline-size:calc(var(--spacing)*0)}"]);
+    expect(await declarations("dock-item", "min-inline-size")).toEqual([".dock-item{min-inline-size:0}"]);
     expect(await declarations("dock-label", "overflow-wrap")).toEqual([".dock-label{overflow-wrap:anywhere}"]);
     expect(await declarations("dock-item", "justify-content")).toEqual([".dock-item{justify-content:start}"]);
     expect(await declarations("dock", "gap")).toEqual([".dock{gap:calc(var(--spacing)*1)}"]);
@@ -106,7 +106,7 @@ describe("component selector behavior", () => {
 
   it("bounds hero layering to one shrinkable column and wraps long content", async () => {
     expect(await declarations("hero", "grid-template-columns")).toEqual([".hero{grid-template-columns:minmax(0,1fr)}"]);
-    expect(await declarations("hero-content", "min-inline-size")).toEqual([".hero-content{min-inline-size:calc(var(--spacing)*0)}"]);
+    expect(await declarations("hero-content", "min-inline-size")).toEqual([".hero-content{min-inline-size:0}"]);
     expect(await declarations("hero-content", "overflow-wrap")).toEqual([".hero-content{overflow-wrap:anywhere}"]);
   });
 
@@ -140,7 +140,7 @@ describe("component selector behavior", () => {
   it("contains carousel scrolling on the active vertical axis", async () => {
     expect(await declarations("carousel", "overscroll-behavior-x")).toEqual([".carousel{overscroll-behavior-x:contain}"]);
     expect(await declarations("carousel--vertical", "overscroll-behavior-y")).toEqual([".carousel.carousel--vertical{overscroll-behavior-y:contain}"]);
-    expect(await declarations("carousel--vertical", "min-height")).toEqual([".carousel.carousel--vertical{min-height:calc(var(--spacing)*0)}"]);
+    expect(await declarations("carousel--vertical", "min-height")).toEqual([".carousel.carousel--vertical{min-height:0}"]);
   });
 
   it("reads wrapped toggle state only from a direct input", async () => {
@@ -174,7 +174,7 @@ describe("component selector behavior", () => {
   it("preserves the frame layout and sticky side offset after renaming", async () => {
     expect(await declarations("frame", "display")).toEqual([".frame{display:flex}"]);
     expect(await declarations("frame", "width")).toEqual([".frame{width:100%}"]);
-    expect(await declarations("frame frame-main", "min-inline-size")).toEqual([".frame,.frame-main{min-inline-size:calc(var(--spacing)*0)}"]);
+    expect(await declarations("frame frame-main", "min-inline-size")).toEqual([".frame,.frame-main{min-inline-size:0}"]);
     expect(await declarations("frame-side", "flex-shrink")).toEqual([".frame-side{flex-shrink:0}"]);
     expect(await declarations("frame-side", "position")).toEqual([".frame-side{position:sticky}", "@media print .frame-side{position:static}"]);
     expect(await declarations("frame-side", "top")).toEqual([".frame-side{top:var(--frame-offset,0px)}"]);
@@ -351,7 +351,7 @@ describe("component selector behavior", () => {
     const pull = "calc(var(--teacss-official-control-p-block,calc(var(--spacing) * 1))*-1)";
     expect(await declarations("input-affix", "padding-block")).toEqual([".input-affix{padding-block:var(--teacss-official-control-p-block,calc(var(--spacing) * 1))}"]);
     expect(await declarations("input-affix", "margin-block")).toEqual([`.input-affix{margin-block:${pull}}`, `.input-affix>.btn{margin-block:${pull}}`]);
-    expect(await declarations("input-affix", "min-block-size")).toEqual([".input-affix>.btn{min-block-size:calc(var(--spacing)*0)}"]);
+    expect(await declarations("input-affix", "min-block-size")).toEqual([".input-affix>.btn{min-block-size:0}"]);
   });
 });
 

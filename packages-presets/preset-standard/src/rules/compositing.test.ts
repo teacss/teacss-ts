@@ -52,7 +52,7 @@ describe("background-blend-mode", () => {
   assertRule("bg-blend-mode:normal", ".bg-blend-mode\\:normal{background-blend-mode:normal;}");
   assertRule("bg-blend-mode:multiply", ".bg-blend-mode\\:multiply{background-blend-mode:multiply;}");
   assertRule("bg-blend-mode:luminosity", ".bg-blend-mode\\:luminosity{background-blend-mode:luminosity;}");
-  assertRule("bg-blend-mode:plus-lighter", ".bg-blend-mode\\:plus-lighter{background-blend-mode:plus-lighter;}");
+  assertRule("bg-blend-mode:plus-lighter", "");
 
   assertRule("bg-blend-mode:[multiply]", ".bg-blend-mode\\:\\[multiply\\]{background-blend-mode:multiply;}");
   assertRule("bg-blend-mode:$x", ".bg-blend-mode\\:\\$x{background-blend-mode:var(--x);}");

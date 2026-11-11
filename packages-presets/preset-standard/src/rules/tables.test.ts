@@ -88,3 +88,10 @@ describe("W3C: global keywords", () => {
   assertRule("empty-cells:revert", ".empty-cells\\:revert{empty-cells:revert;}");
   assertRule("border-spacing:inherit", ".border-spacing\\:inherit{border-spacing:inherit;}");
 });
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("border-spacing:10rpx", ".border-spacing\\:10rpx{border-spacing:10rpx;}");
+  assertRule("border-spacing-x:10rpx", ".border-spacing-x\\:10rpx{--T-bsp-x:10rpx;border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
+  assertRule("border-spacing:-10rpx", "");
+  assertRule("border-spacing-y:-10rpx", "");
+});

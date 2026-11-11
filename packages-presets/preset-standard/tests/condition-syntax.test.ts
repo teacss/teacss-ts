@@ -170,3 +170,23 @@ describe("view-transition arguments, cue lists and namespace prefixes", () => {
   for (const token of ["d:none@+|*", "d:none@>*|li", "d:none@>|li", "d:none@_*|li", "d:none@group-has-[*|a]", "d:none@peer-has-[>|a]", "d:none@~*|li.a:hover"]) assertMatched(token, [token]);
   for (const token of ["d:none@>svg|a", "d:none@>*|", "d:none@>||li", "d:none@>*|.a", "d:none@group-has-[svg|a]"]) assertMatched(token, []);
 });
+
+describe("a width query takes a length in rpx as written", () => {
+  assertRule("p:1@min-[10rpx]", String.raw`@media (min-width: 10rpx){.p\:1\@min-\[10rpx\]{padding:calc(var(--spacing) * 1);}}`);
+  assertRule("p:1@max-[10RPX]", String.raw`@media (max-width: 10RPX){.p\:1\@max-\[10RPX\]{padding:calc(var(--spacing) * 1);}}`);
+  assertRule("p:1@!min-[10rpx]", String.raw`@media not (min-width: 10rpx){.p\:1\@\!min-\[10rpx\]{padding:calc(var(--spacing) * 1);}}`);
+  assertRule("p:1@min-[calc(10rpx+1rpx)]", String.raw`@media (min-width: calc(10rpx + 1rpx)){.p\:1\@min-\[calc\(10rpx\+1rpx\)\]{padding:calc(var(--spacing) * 1);}}`);
+  assertRule("p:4@min-[750rpx]", String.raw`@media (min-width: 750rpx){.p\:4\@min-\[750rpx\]{padding:calc(var(--spacing) * 4);}}`);
+  assertRule("p:4@max-[750rpx]", String.raw`@media (max-width: 750rpx){.p\:4\@max-\[750rpx\]{padding:calc(var(--spacing) * 4);}}`);
+  assertRule("p:4@container-min-[750rpx]", String.raw`@container (min-width: 750rpx){.p\:4\@container-min-\[750rpx\]{padding:calc(var(--spacing) * 4);}}`);
+  assertRule("p:4@container-max-[750rpx]", String.raw`@container (max-width: 750rpx){.p\:4\@container-max-\[750rpx\]{padding:calc(var(--spacing) * 4);}}`);
+});
+
+describe("rpx width queries sort by number among themselves and after px", () => {
+  assertRule(["p:1@min-[100rpx]", "p:2@min-[90rpx]"], String.raw`@media (min-width: 90rpx){.p\:2\@min-\[90rpx\]{padding:calc(var(--spacing) * 2);}}@media (min-width: 100rpx){.p\:1\@min-\[100rpx\]{padding:calc(var(--spacing) * 1);}}`);
+  assertRule(["p:1@max-[100rpx]", "p:2@max-[200rpx]"], String.raw`@media (max-width: 200rpx){.p\:2\@max-\[200rpx\]{padding:calc(var(--spacing) * 2);}}@media (max-width: 100rpx){.p\:1\@max-\[100rpx\]{padding:calc(var(--spacing) * 1);}}`);
+  assertRule(
+    ["p:1@min-[90rpx]", "p:2@min-[100rpx]", "p:3@min-[95px]"],
+    String.raw`@media (min-width: 95px){.p\:3\@min-\[95px\]{padding:calc(var(--spacing) * 3);}}@media (min-width: 90rpx){.p\:1\@min-\[90rpx\]{padding:calc(var(--spacing) * 1);}}@media (min-width: 100rpx){.p\:2\@min-\[100rpx\]{padding:calc(var(--spacing) * 2);}}`,
+  );
+});

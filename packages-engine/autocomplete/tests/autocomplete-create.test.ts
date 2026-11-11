@@ -444,6 +444,38 @@ test("restarts file suggestions when an async extractor belongs to an old config
   expect(result?.resolveReplacement("new:token")).toEqual({ start: 2, end: 4, replacement: "new:new:token" });
 });
 
+test("fills a bounded prefix list past blocked candidates", async () => {
+  const keys = Array.from({ length: 1_002 }, (_, index) => `k${String(index).padStart(4, "0")}`);
+  const generator = await createGenerator({
+    autocomplete: { templates: [`y:(${keys.join("|")})`] },
+    blocklist: ["x:k0000", /^y:k0001$/],
+    rules: keys.map((key): Rule => [`x:${key}`, { order: key }]),
+  });
+  const autocomplete = createAutocomplete(generator);
+
+  expect(await autocomplete.suggest("x:")).toEqual(keys.slice(1, 1_001).map((key) => `x:${key}`));
+  expect(await autocomplete.suggest("y:")).toEqual(
+    keys
+      .filter((key) => key !== "k0001")
+      .slice(0, 1_000)
+      .map((key) => `y:${key}`),
+  );
+});
+
+test("ranks a bounded prefix list by the text with its condition put back", async () => {
+  const numbers = Array.from({ length: 1_000 }, (_, index) => `${index}`);
+  const generator = await createGenerator({
+    autocomplete: { templates: [`y:(auto|${numbers.join("|")})`] },
+    rules: [["x:auto", { order: "auto" }], ...numbers.map((number): Rule => [`x:${number}`, { order: number }])],
+    variants: [(matcher) => (matcher.endsWith("@nth-[2]") ? { matcher: matcher.slice(0, -"@nth-[2]".length) } : undefined)],
+  });
+  const autocomplete = createAutocomplete(generator);
+
+  expect((await autocomplete.suggest("x:"))[0]).toEqual("x:auto");
+  expect(await autocomplete.suggest("x:@nth-[2]")).toEqual(numbers.map((number) => `x:${number}@nth-[2]`));
+  expect(await autocomplete.suggest("y:@nth-[2]")).toEqual(numbers.map((number) => `y:${number}@nth-[2]`));
+});
+
 test("sorts nonnumeric suggestions first and numeric suffixes numerically", async () => {
   const generator = await createGenerator({
     rules: [

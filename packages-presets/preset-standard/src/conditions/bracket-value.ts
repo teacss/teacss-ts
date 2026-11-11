@@ -1,6 +1,7 @@
 import { normalizeArbitraryValue } from "@teacss/core";
 import { decodeArbitraryValue } from "@teacss/rule-helpers";
 import { findClosingParenthesis } from "@teacss/rule-helpers/css-syntax";
+import { isCssLengthValue } from "@teacss/rule-helpers/css-value-syntax";
 
 /** Decode a non-empty condition bracket while rejecting unbalanced functions or quotes. */
 export function decodeConditionBracket(value: string): string | undefined {
@@ -9,4 +10,10 @@ export function decodeConditionBracket(value: string): string | undefined {
 
   const wrapped = `(${decoded})`;
   return findClosingParenthesis(wrapped, 0) === wrapped.length - 1 ? decoded : undefined;
+}
+
+/** Decode a bracket that is a length a width query can compare: `var()` is not substituted in a media or container query. */
+export function decodeQueryLength(value: string): string | undefined {
+  const length = decodeConditionBracket(value);
+  return length != null && isCssLengthValue(length.trim()) && !/var\(/i.test(length) ? length : undefined;
 }

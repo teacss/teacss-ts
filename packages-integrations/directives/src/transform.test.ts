@@ -168,6 +168,18 @@ it("resolves theme() inside @apply arbitrary values", async () => {
   expect(conditioned.toString()).not.toContain("theme(");
 });
 
+it("reads an apply variable's unquoted theme() as @apply does", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  for (const body of ["text-color:[theme(colors.red.500)]", "text-color:[theme(colors.red.500/50%)]@hover", "{text-color:theme(colors.red.500)}@hover"]) {
+    const apply = new MagicString(`.a { @apply ${body}; }`);
+    const variable = new MagicString(`.a { --at-apply: ${body}; }`);
+    await transformDirectives(apply, generator, {}, "a.css");
+    await transformDirectives(variable, generator, {}, "a.css");
+    expect(apply.toString()).toContain("--color-red-500");
+    expect(variable.toString()).toEqual(apply.toString());
+  }
+});
+
 it("expands group syntax in @apply", async () => {
   const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
 
@@ -592,6 +604,26 @@ it("resolves icon() from the bundled lucide data without configuration", async (
   expect(code.toString()).not.toContain("icon(");
 });
 
+it("keeps icon() of a bundled collection that collections leaves out, as it keeps a missing icon", async () => {
+  const declarations = '.a{background:icon("lucide-sun")}.b{background:icon("carbon-sun")}.c{background:icon("lucide-no-such-icon")}';
+  const transform = async (collections?: string[]) => {
+    const generator = await createGenerator({ presets: [presetIcons({ collections })] });
+    const code = new MagicString(declarations);
+    await transformDirectives(code, generator, {}, "test.css");
+    return code.toString();
+  };
+
+  const listed = await transform(["lucide"]);
+  expect(listed).toStartWith('.a{background:url("data:image/svg+xml;utf8,');
+  expect(listed).toEndWith('.b{background:icon("carbon-sun")}.c{background:icon("lucide-no-such-icon")}');
+
+  for (const collections of [undefined, []]) {
+    const all = await transform(collections);
+    expect(all.split('url("data:image/svg+xml;utf8,').length - 1).toEqual(2);
+    expect(all).toEndWith('.c{background:icon("lucide-no-such-icon")}');
+  }
+});
+
 it("applies a color argument to icon()", async () => {
   const generator = await createGenerator({ presets: [presetIcons({ collections: { test: { tea: ICON_SVG } } })] });
   const code = new MagicString(".a{ background-image: icon('test-tea', 'red'); }");
@@ -879,6 +911,22 @@ it("applies inside @scope to the scoping root", async () => {
     const code = new MagicString(source);
     await transformDirectives(code, generator, {}, "test.css");
     expect(code.toString()).toEqual(expected);
+  }
+});
+
+it("hosts @apply in @scope whatever the case of the at-rule name", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  for (const name of ["scope", "SCOPE", "Scope"]) {
+    const code = new MagicString(`@${name} (.w) { @apply p:4@hover; }`);
+    await transformDirectives(code, generator, {}, "a.css");
+    expect(code.toString()).toEqual(`@${name} (.w) {  :scope:hover{padding:calc(var(--spacing) * 4);}}`);
+  }
+});
+
+it("throws on an @apply or apply variable that names no token", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
+  for (const source of [".a{ @apply; }", ".a{ @apply p:4; @apply /* nothing */; }", ".a{ --at-apply: ; }", '.a{ @apply ""; }', ".a{ --at-apply: ''; }"]) {
+    await expect(transformDirectives(new MagicString(source), generator, {}, "test.css")).rejects.toThrow("[@teacss] @apply: no token to apply in test.css");
   }
 });
 

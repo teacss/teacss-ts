@@ -37,7 +37,6 @@ function offsetDistanceValue(value: string, theme: Theme) {
   const arbitrary = h.bracket(value);
   // Raw escape hatch: structural checks plus the single-value budget.
   if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 ? arbitrary : undefined;
-  if (/rpx$/i.test(value)) return undefined;
   // Bare numbers ride the shared --spacing scale with spacing theme keys,
   // like every other spacing-scale length utility.
   return resolveStandardThemeVariable(theme, "spacing", value) ?? h.spacing.rem(value);

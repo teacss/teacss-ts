@@ -908,8 +908,8 @@
         "token": "alc:center"
       },
       {
-        "key": "token-6f1f61c419",
-        "token": "alc:space-between"
+        "key": "token-f6b74a6897",
+        "token": "alc:normal"
       },
       {
         "key": "token-4f475e1adf",
@@ -1834,8 +1834,8 @@
         "token": "border-width:0"
       },
       {
-        "key": "token-3dffa99e63",
-        "token": "border-width:1x"
+        "key": "token-914d21228e",
+        "token": "border-width:medium"
       },
       {
         "key": "token-4998d06a19",
@@ -1846,8 +1846,8 @@
         "token": "border-t-width:0"
       },
       {
-        "key": "token-0b9e8f7f24",
-        "token": "border-t-width:1x"
+        "key": "token-4382ade784",
+        "token": "border-t-width:medium"
       },
       {
         "key": "token-dd461fd8f2",
@@ -1858,8 +1858,8 @@
         "token": "border-r-width:0"
       },
       {
-        "key": "token-5d8ed9ac25",
-        "token": "border-r-width:1x"
+        "key": "token-dd2a82683c",
+        "token": "border-r-width:medium"
       }
     ],
     "border-style": [
@@ -2970,12 +2970,12 @@
         "token": "line-clamp:1"
       },
       {
-        "key": "token-ce11df14a9",
-        "token": "line-clamp:5"
+        "key": "token-76973babb4",
+        "token": "line-clamp:6"
       },
       {
-        "key": "token-92bc1da2c0",
-        "token": "line-clamp:9"
+        "key": "token-ac71ee366c",
+        "token": "line-clamp:none"
       }
     ]
   },
@@ -6004,8 +6004,8 @@
         "token": "bg-blend-mode:hard-light"
       },
       {
-        "key": "token-181d1f4c82",
-        "token": "bg-blend-mode:plus-lighter"
+        "key": "token-b1624dd39e",
+        "token": "bg-blend-mode:luminosity"
       }
     ],
     "isolation": [

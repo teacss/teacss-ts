@@ -86,6 +86,17 @@ function themedShadowValue(layers: string[] | string, colorVar: string, ambient?
   return values.map((layer) => wrapShadowColor(layer, colorVar, ambient)).join(",");
 }
 
+/** A bracket value for the inset slot: a layer of offsets written without `inset` gets it, since the slot would otherwise paint an outer shadow. */
+function insetLayers(value: string): string {
+  const isOuter = (layer: string) => {
+    const components = shadowComponents(layer);
+    return components.length > 1 && !components.some((component) => /^inset$/i.test(component.value));
+  };
+  const layers = splitShadowLayers(value);
+  if (!layers.some(isOuter)) return value;
+  return layers.map((layer) => (isOuter(layer) ? `inset ${layer.trim()}` : layer.trim())).join(", ");
+}
+
 function shadowDeclaration(property: string, layerVar: string | null, value: string | number): CSSObject {
   return layerVar ? { [layerVar]: value, "box-shadow": BOX_SHADOW } : { [property]: value };
 }
@@ -141,7 +152,8 @@ function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", property:
     const scale = getOwn(theme as unknown as Record<string, Record<string, string[] | string>>, scaleKey);
     const global = h.global(value);
     if (global != null && layerVar != null) return;
-    const escaped = h.bracket.cssvar(value);
+    const bracketOrVariable = h.bracket.cssvar(value);
+    const escaped = bracketOrVariable != null && scaleKey === "insetShadow" && value.startsWith("[") ? insetLayers(bracketOrVariable) : bracketOrVariable;
     if (escaped != null && layerVar != null && h.global(escaped) != null) return;
 
     // Opacity belongs to the explicit *-shadow-color: utilities, not a size token.

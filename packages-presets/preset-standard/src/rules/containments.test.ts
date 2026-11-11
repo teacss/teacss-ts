@@ -132,3 +132,11 @@ describe("contain-intrinsic-w / -h / -inline-size / -block-size", () => {
   assertRule("contain-intrinsic-a-size:50", "");
   assertRule("contain-intrinsic-c-size:50", "");
 });
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("contain-intrinsic-w:10rpx", ".contain-intrinsic-w\\:10rpx{contain-intrinsic-width:10rpx;}");
+  assertRule("contain-intrinsic-block-size:10rpx", ".contain-intrinsic-block-size\\:10rpx{contain-intrinsic-block-size:10rpx;}");
+  assertRule("contain-intrinsic-h:-10rpx", "");
+  assertRule("contain-intrinsic-w:[10rpx]", ".contain-intrinsic-w\\:\\[10rpx\\]{contain-intrinsic-width:10rpx;}");
+  assertRule("contain-intrinsic-h:[-10rpx]", "");
+});

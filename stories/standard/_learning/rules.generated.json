@@ -95,7 +95,7 @@
   "min-h:9": "/* layer: utilities */\n.min-h\\:9{min-height:calc(var(--spacing) * 9);}",
   "min-h:[200px]": "/* layer: utilities */\n.min-h\\:\\[200px\\]{min-height:200px;}",
   "min-h:[96px]": "/* layer: utilities */\n.min-h\\:\\[96px\\]{min-height:96px;}",
-  "min-w:0": "/* layer: utilities */\n.min-w\\:0{min-width:calc(var(--spacing) * 0);}",
+  "min-w:0": "/* layer: utilities */\n.min-w\\:0{min-width:0;}",
   "outline-color:focused-900@focus-visible": "/* layer: utilities */\n.outline-color\\:focused-900\\@focus-visible:focus-visible{outline-color:var(--color-focused-900);}",
   "outline-offset:2": "/* layer: utilities */\n.outline-offset\\:2{outline-offset:2px;}",
   "outline-style:solid@focus-visible": "/* layer: utilities */\n.outline-style\\:solid\\@focus-visible:focus-visible{outline-style:solid;}",

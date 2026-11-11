@@ -1,5 +1,5 @@
 import { cssLengthPercentageUnitRESource, cssLengthUnitRESource } from "./constants";
-import { consumeCssIdentifier, isCssWhitespace } from "./css-identifier";
+import { consumeCssIdentifier, isCssWhitespace, toAsciiLowerCase } from "./css-identifier";
 import { interpolationOutputs, isValidArbitrarySubstitutionFunction, isValidAttrFunctionArgs, isValidSubstitutionFunction } from "./css-substitution-syntax";
 import { findClosingParenthesis, splitTopLevelCommas, splitTopLevelWhitespace } from "./css-syntax";
 import { isCssCustomIdentifier, isCssDashedIdentifier, normalizedCssIdentifier, parseCompleteFunction } from "./css-value-tokenizer";
@@ -131,12 +131,27 @@ function inferAttrType(args: string): CssNumericType | undefined {
 
   const call = parseCompleteFunction(rawType);
   if (call?.name !== "type") return "unknown";
-  const syntax = call.args.replace(/\s+/g, "").toLowerCase();
+  const syntax = toAsciiLowerCase(call.args.replace(/\s+/g, ""));
   if (syntax === "<number>" || syntax === "<integer>") return "number";
   if (syntax === "<percentage>") return "percentage";
   if (/^<(?:angle|flex|frequency|length|resolution|time)>$/.test(syntax)) return syntax.slice(1, -1) as CssBaseDimension;
   if (syntax === "<length-percentage>") return "length-percentage";
   return "unknown";
+}
+
+/** How deep a value's math and color functions may nest; a deeper value resolves to nothing. */
+const MAX_VALUE_NESTING = 64;
+let valueNesting = 0;
+
+/** One level of a recursive value parser: `undefined` at the limit, so one token cannot exhaust the stack. */
+export function withinValueNesting<T>(parse: () => T): T | undefined {
+  if (valueNesting === MAX_VALUE_NESTING) return;
+  valueNesting++;
+  try {
+    return parse();
+  } finally {
+    valueNesting--;
+  }
 }
 
 function inferMathExpression(value: string, allowedIdents: ReadonlySet<string>, allowAnyIdentifier: boolean, allowLengthPercentage = false): CssNumericType | undefined {
@@ -146,7 +161,9 @@ function inferMathExpression(value: string, allowedIdents: ReadonlySet<string>, 
     while (isCssWhitespace(value[index])) index++;
   };
 
-  const parsePrimary = (): CssNumericType | undefined => {
+  const parsePrimary = (): CssNumericType | undefined => withinValueNesting(readPrimary);
+
+  const readPrimary = (): CssNumericType | undefined => {
     skipWhitespace();
     const char = value[index];
     if (char === "(") {

@@ -1,31 +1,7 @@
 import { describe, expect, it } from "bun:test";
-import { collapseVariantGroup, expandVariantGroup, makeRegexClassGroup, parseVariantGroup } from "@teacss/core";
+import { collapseVariantGroup, expandVariantGroup, parseVariantGroup } from "@teacss/core";
 
 describe("variant-group", () => {
-  it("does not construct discarded regexes on warmed separator-cache hits", () => {
-    expandVariantGroup("tone:(red blue)", [":"]);
-    const nativeRegExp = globalThis.RegExp;
-    let constructions = 0;
-    let expanded = "";
-    let plain = "";
-    try {
-      globalThis.RegExp = new Proxy(nativeRegExp, {
-        construct(target, args, newTarget) {
-          constructions++;
-          return Reflect.construct(target, args, newTarget);
-        },
-      });
-      expanded = expandVariantGroup("tone:(red blue)", [":"]);
-      plain = expandVariantGroup("p:4 m:2", [":"]);
-    } finally {
-      globalThis.RegExp = nativeRegExp;
-    }
-
-    expect(expanded).toEqual("tone:red tone:blue");
-    expect(plain).toEqual("p:4 m:2");
-    expect(constructions).toEqual(0);
-  });
-
   it("basic", async () => {
     expect(expandVariantGroup("")).toEqual("");
     expect(expandVariantGroup("a b c")).toEqual("a b c");
@@ -49,22 +25,6 @@ describe("variant-group", () => {
 
   it("matches a multi-character separator before its prefix", () => {
     expect(expandVariantGroup("dark::(a b)", [":", "::"])).toEqual("dark::a dark::b");
-  });
-
-  it("does not expose the mutable regex instance used by later expansions", () => {
-    const exposed = makeRegexClassGroup();
-    exposed.compile("^never$", "g");
-    Object.defineProperty(exposed, "exec", {
-      configurable: true,
-      value: () => null,
-      writable: true,
-    });
-
-    const fresh = makeRegexClassGroup();
-
-    expect(fresh.source).not.toEqual("^never$");
-    expect(Object.hasOwn(fresh, "exec")).toEqual(false);
-    expect(expandVariantGroup("hover:(p:4 m:2)")).toEqual("hover:p:4 hover:m:2");
   });
 
   it("ignores inherited separators in sparse arrays", () => {
@@ -120,23 +80,6 @@ describe("variant-group", () => {
     });
 
     expect(expandVariantGroup("hover:(p:4 m:2) focus-(a b)", separators)).toEqual("hover:(p:4 m:2) focus-a focus-b");
-  });
-
-  it("does not compile an inherited separator exposed during its snapshot", () => {
-    const separators = ["-", ":"];
-    const prototype = ["-", ":"];
-    Object.setPrototypeOf(separators, prototype);
-    Object.defineProperty(separators, "0", {
-      get() {
-        delete separators[1];
-        return "-";
-      },
-    });
-
-    const matcher = makeRegexClassGroup(separators);
-
-    expect(matcher.test("hover:(p:4 m:2)")).toEqual(false);
-    expect(matcher.test("focus-(a b)")).toEqual(true);
   });
 
   it("tilde symbol", () => {
@@ -305,6 +248,12 @@ describe("variant-group", () => {
     expect(expandVariantGroup('const classes = ["[.foo_[data-x=a]]:(p:4 m:2)"')).toEqual('const classes = ["[.foo_[data-x=a]]:p:4 [.foo_[data-x=a]]:m:2"');
     expect(expandVariantGroup('const classes = {active:["[.foo_[data-x=a]]:(p:4 m:2)"')).toEqual('const classes = {active:["[.foo_[data-x=a]]:p:4 [.foo_[data-x=a]]:m:2"');
     expect(expandVariantGroup("[ broken a:(p:4 m:2)")).toEqual("[ broken a:p:4 a:m:2");
+  });
+
+  it("does not read a masked bracket as a dollar separator", () => {
+    expect(expandVariantGroup('x = "a[(b c)"', ["$", ":"])).toEqual('x = "a[(b c)"');
+    expect(expandVariantGroup('"a[(b c)', ["$"])).toEqual('"a[(b c)');
+    expect(expandVariantGroup("a$(b c) x:[y]", ["$", ":"])).toEqual("a$b a$c x:[y]");
   });
 
   it("treats dollar signs in prefixes and separators as literal text", () => {

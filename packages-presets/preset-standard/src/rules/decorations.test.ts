@@ -91,6 +91,9 @@ describe("text-orientation (text-orientation)", () => {
 
 describe("text-color (text-color)", () => {
   assertRule("text-color:red", ".text-color\\:red{color:red;}");
+  // U+212A KELVIN SIGN is not an ASCII `k`.
+  assertRule("text-color:blac\u212a", "");
+  assertRule("text-color:[inherit]/50", "");
   assertRule("text-color:red-800", ".text-color\\:red-800{color:var(--color-red-800);}");
   assertRule("text-color:current", ".text-color\\:current{color:currentColor;}");
   assertRule("text-color:[#abc]", ".text-color\\:\\[\\#abc\\]{color:#abc;}");
@@ -103,7 +106,7 @@ describe("text-indent", () => {
   // Bare numbers ride the shared --spacing scale with spacing theme keys.
   assertRule("text-indent:2", ".text-indent\\:2{text-indent:calc(var(--spacing) * 2);}");
   assertRule("text-indent:1x", ".text-indent\\:1x{text-indent:var(--spacing-1x);}");
-  assertRule("text-indent:2rpx", "");
+  assertRule("text-indent:2rpx", ".text-indent\\:2rpx{text-indent:2rpx;}");
   assertRule("text-indent:50%", ".text-indent\\:50\\%{text-indent:50%;}");
   assertRule("text-indent:1/2", ".text-indent\\:1\\/2{text-indent:50%;}");
   assertRule("text-indent:[2em]", ".text-indent\\:\\[2em\\]{text-indent:2em;}");
@@ -319,4 +322,13 @@ describe("text-wrap-style", () => {
   assertRule("text-wrap-style:inherit", ".text-wrap-style\\:inherit{text-wrap-style:inherit;}");
   assertRule("text-wrap-style:[pretty]", ".text-wrap-style\\:\\[pretty\\]{text-wrap-style:pretty;}");
   assertRule("text-wrap-style:$x", ".text-wrap-style\\:\\$x{text-wrap-style:var(--x);}");
+});
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("text-indent:-2rpx", ".text-indent\\:-2rpx{text-indent:-2rpx;}");
+  assertRule("decoration-thickness:2rpx", ".decoration-thickness\\:2rpx{text-decoration-thickness:2rpx;}");
+  assertRule("underline-offset:-2rpx", ".underline-offset\\:-2rpx{text-underline-offset:-2rpx;}");
+  assertRule("text-stroke-width:2rpx", ".text-stroke-width\\:2rpx{-webkit-text-stroke-width:2rpx;}");
+  assertRule("text-stroke-width:-2rpx", "");
+  assertRule("text-indent:$a|10rpx", ".text-indent\\:\\$a\\|10rpx{text-indent:var(--a, 10rpx);}");
 });

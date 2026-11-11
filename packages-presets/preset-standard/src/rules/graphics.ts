@@ -1,5 +1,5 @@
 import type { Rule } from "@teacss/core";
-import { h, makeArbitraryValueRule, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
+import { h, makeArbitraryValueRule, makeGlobalRules, makeGlobalValueRule, makeStaticRules, toAsciiLowerCase } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import type { Theme } from "../types";
 
@@ -33,7 +33,7 @@ function aspectRatioValue(value: string) {
 function willChangeValue(value: string) {
   const escaped = h.bracket.cssvar.global(value);
   if (escaped != null) return escaped;
-  if (invalidWillChangeIdents.has(value.toLowerCase())) return;
+  if (invalidWillChangeIdents.has(toAsciiLowerCase(value))) return;
   return h.customIdent(value);
 }
 
@@ -53,7 +53,7 @@ export const graphics: Rule<Theme>[] = [
   [/^will-change:(.+)$/, ([, v]) => ({ "will-change": willChangeValue(v) }), { autocomplete: "will-change:[]" }],
   makeGlobalValueRule(/^object-fit:(.+)$/, "object-fit", "object-fit:[]"),
   // The same bare <length-percentage> fallback as bg-position/mask-position.
-  [/^object-position:(.+)$/, ([, s]) => ({ "object-position": h.bracket.cssvar.global(s) ?? (/rpx$/i.test(s) ? undefined : h.rem(s)) }), { autocomplete: "object-position:[]" }],
+  [/^object-position:(.+)$/, ([, s]) => ({ "object-position": h.bracket.cssvar.global(s) ?? h.rem(s) }), { autocomplete: "object-position:[]" }],
   makeArbitraryValueRule(/^text-rendering:(.+)$/, "text-rendering", "text-rendering:[]"),
   makeArbitraryValueRule(/^image-rendering:(.+)$/, "image-rendering", "image-rendering:[]"),
   [/^image-resolution:(.+)$/, ([, v]) => ({ "image-resolution": imageResolutionValue(v) }), { autocomplete: ["image-resolution:from-image", "image-resolution:300dpi", "image-resolution:[from-image_300dpi]"] }],

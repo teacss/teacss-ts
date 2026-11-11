@@ -23,7 +23,7 @@ describe("dividers", () => {
   assertRule("divide-y-width:2@peer-checked", `:where([data-css-peer]:checked ~ .divide-y-width\\:2\\@peer-checked>:not(:last-child)){--T-divide-y-width:2px;${DIVIDE_Y}}`);
   assertRule("divide-y-width:2@in-focus", `:where(:where(:focus) .divide-y-width\\:2\\@in-focus>:not(:last-child)){--T-divide-y-width:2px;${DIVIDE_Y}}`);
   assertRule("divide-x-width:-2", "");
-  assertRule("divide-x-width:2rpx", "");
+  assertRule("divide-x-width:2rpx", `:where(.divide-x-width\\:2rpx>:not(:last-child)){--T-divide-x-width:2rpx;${DIVIDE_X}}`);
   assertRule("divide-x-width:[-2px]", `:where(.divide-x-width\\:\\[-2px\\]>:not(:last-child)){--T-divide-x-width:-2px;${DIVIDE_X}}`);
   assertRule("divide-x-width:[2px_4px]", "");
   assertRule("divide-x-width:[3px]", `:where(.divide-x-width\\:\\[3px\\]>:not(:last-child)){--T-divide-x-width:3px;${DIVIDE_X}}`);
@@ -114,7 +114,7 @@ describe("logical divider value grammar", () => {
   assertRule("divide-block-style:$style", ":where(.divide-block-style\\:\\$style>:not(:last-child)){--T-divide-block-style:var(--style);}");
   // Preserve the existing arbitrary-value escape, not just the keyword grammar.
   assertRule("divide-inline-style:[wavy]", ":where(.divide-inline-style\\:\\[wavy\\]>:not(:last-child)){--T-divide-inline-style:wavy;}");
-  assertMatched("divide-inline-width:-2 divide-block-width:2rpx divide-inline-width:px divide-block-width:[2px_4px] divide-inline-width:inherit divide-block-color:inherit divide-inline-color:inherit/50 divide-inline-style:inherit divide-block-style:wavy divide-inline-style:[]", []);
+  assertMatched("divide-inline-width:-2 divide-block-width:-2rpx divide-inline-width:px divide-block-width:[2px_4px] divide-inline-width:inherit divide-block-color:inherit divide-inline-color:inherit/50 divide-inline-style:inherit divide-block-style:wavy divide-inline-style:[]", []);
 });
 
 describe("canonical divide width order", () => {
@@ -139,4 +139,9 @@ describe("canonical divide width order", () => {
     await tester.assertShortcut("thin-to-thick", `:where(.thin-to-thick>:not(:last-child)){--T-divide-x-width:1px;${DIVIDE_X}--T-divide-x-width:2px;${DIVIDE_X}}`);
     await tester.assertShortcut("thick-to-thin", `:where(.thick-to-thin>:not(:last-child)){--T-divide-x-width:2px;${DIVIDE_X}--T-divide-x-width:1px;${DIVIDE_X}}`);
   });
+});
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("divide-inline-width:2rpx", `:where(.divide-inline-width\\:2rpx>:not(:last-child)){--T-divide-inline-width:2rpx;${DIVIDE_INLINE}}`);
+  assertRule("divide-y-width:-2rpx", "");
 });

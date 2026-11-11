@@ -344,7 +344,7 @@ export const categories: Record<string, VocabGroup[]> = {
     {
       property: "border-width",
       prefixes: ["border-width", "border-t-width", "border-r-width", "border-b-width", "border-l-width", "border-x-width", "border-y-width", "border-inline-width", "border-block-width", "border-s-width", "border-e-width", "border-u-width", "border-n-width"],
-      values: [...c.borderWidthValues, ...spacingValues, "[3px]", "$width"],
+      values: [...c.borderWidthValues, "thin", "medium", "thick", ...spacingValues, "[3px]", "$width"],
       globals: true,
     },
     {
@@ -459,7 +459,7 @@ export const categories: Record<string, VocabGroup[]> = {
       values: ["0", "2", "4", "content-box", "[1rem]", "[content-box_2px]"],
     },
     { property: "text-overflow", prefixes: ["text-overflow"], values: c.textOverflowValues },
-    { property: "line-clamp", prefixes: ["line-clamp"], values: c.lineClampValues, tier: "advanced", kind: "composite", browserGate: "Uses the legacy WebKit clamp composite utility; it is not the standard line-clamp shorthand." },
+    { property: "line-clamp", prefixes: ["line-clamp"], values: [...c.lineClampValues, "none"], tier: "advanced", kind: "composite", browserGate: "Uses the legacy WebKit clamp composite utility; it is not the standard line-clamp shorthand." },
   ],
 
   scrolling: [

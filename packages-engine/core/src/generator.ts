@@ -155,7 +155,7 @@ const PX_PER_UNIT: Record<string, number> = {
  * Units whose pixel value depends on the viewport, the font, or a query container.
  * Each orders against its own kind and against nothing else.
  */
-const RELATIVE_UNIT_PATTERN = "[sld]?v(?:[whib]|min|max)|cq(?:[whib]|min|max)|r?(?:ch|ex|cap|ic|lh)|%";
+const RELATIVE_UNIT_PATTERN = "[sld]?v(?:[whib]|min|max)|cq(?:[whib]|min|max)|r?(?:ch|ex|cap|ic|lh)|rpx|%";
 
 /**
  * The unit set is closed on purpose. An open one reads any trailing letters as a unit,

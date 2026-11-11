@@ -3,7 +3,7 @@ import { createGenerator } from "@teacss/core";
 import * as browserEntry from "./browser";
 import { bundledSpellingId } from "./bundled";
 import * as nodeEntry from "./index";
-import presetIcons, { type IconsAPI, icons } from "./index";
+import presetIcons, { type IconsAPI, type IconsOptions, icons } from "./index";
 
 const SVG = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v16H4z"/></svg>';
 
@@ -161,6 +161,49 @@ it("emits nothing for a collection without bundled data or a collections entry",
 
   expect([...matched]).toEqual([]);
   expect(String(css ?? "")).toEqual("");
+});
+
+it("limits bundled collections to the ones collections names, and always adds custom ones", async () => {
+  const mine = { a: SVG };
+  const tokens = ["icon:lucide-house", "icon:carbon-sun", "icon:logo-github", "icon:crypto-btc", "icon:mine-a", "icon:lucide-a"];
+  const bundled = ["icon:lucide-house", "icon:carbon-sun", "icon:logo-github", "icon:crypto-btc"];
+  const cases: [collections: IconsOptions["collections"], matched: string[]][] = [
+    [undefined, bundled],
+    [[], bundled],
+    [{}, bundled],
+    [["lucide"], ["icon:lucide-house"]],
+    [{ lucide: true }, ["icon:lucide-house"]],
+    [
+      ["lucide", "carbon"],
+      ["icon:lucide-house", "icon:carbon-sun"],
+    ],
+    [{ lucide: true, mine }, ["icon:lucide-house", "icon:mine-a"]],
+    [{ mine }, [...bundled, "icon:mine-a"]],
+    [{ lucide: mine }, ["icon:carbon-sun", "icon:logo-github", "icon:crypto-btc", "icon:lucide-a"]],
+  ];
+  for (const [collections, expected] of cases) {
+    const preset = presetIcons({ collections });
+    const generator = await createGenerator({ presets: [preset] });
+    const { matched } = await generator.generate(tokens, { preflights: false });
+    expect([...matched].sort()).toEqual([...expected].sort());
+    for (const token of tokens) {
+      const resolved = await (preset.api as IconsAPI).resolveIcon(token.slice("icon:".length));
+      expect(resolved !== undefined).toEqual(expected.includes(token));
+    }
+  }
+});
+
+it("ignores a collections entry that is null or false", async () => {
+  const collections = { my: null, lucide: false } as unknown as IconsOptions["collections"];
+  const generator = await createGenerator({ presets: [presetIcons({ collections })] });
+  const { matched } = await generator.generate(new Set(["icon:lucide-house", "icon:carbon-sun"]), { preflights: false });
+  expect([...matched].sort()).toEqual(["icon:carbon-sun", "icon:lucide-house"]);
+});
+
+it("rejects a collections name that is no bundled collection and has no data", () => {
+  const message = '[@teacss/preset-icons] collections: "tabler" is not a bundled collection (carbon, crypto, flagpack, logo, lucide); give it data or a loader';
+  expect(() => presetIcons({ collections: ["lucide", "tabler"] })).toThrow(message);
+  expect(() => presetIcons({ collections: { tabler: true } })).toThrow(message);
 });
 
 it("exposes the same public symbols from Node and browser entries", () => {

@@ -14,8 +14,6 @@ function isBracketValue(value: string): boolean {
 }
 
 function isRemValue(value: string): boolean {
-  // The spacing-only rpx unit never reaches standard CSS properties.
-  if (/rpx$/i.test(value)) return false;
   if (unitOnlyRE.test(value)) return true;
   const match = value.match(numberWithUnitRE);
   return match != null && !Number.isNaN(Number.parseFloat(match[1]));

@@ -407,6 +407,18 @@
       "css": "border-width:9px;"
     },
     {
+      "class": "border-width:thin",
+      "css": "border-width:thin;"
+    },
+    {
+      "class": "border-width:medium",
+      "css": "border-width:medium;"
+    },
+    {
+      "class": "border-width:thick",
+      "css": "border-width:thick;"
+    },
+    {
       "class": "border-width:1x",
       "css": "border-width:var(--spacing-1x);"
     },
@@ -509,6 +521,18 @@
     {
       "class": "border-t-width:9",
       "css": "border-top-width:9px;"
+    },
+    {
+      "class": "border-t-width:thin",
+      "css": "border-top-width:thin;"
+    },
+    {
+      "class": "border-t-width:medium",
+      "css": "border-top-width:medium;"
+    },
+    {
+      "class": "border-t-width:thick",
+      "css": "border-top-width:thick;"
     },
     {
       "class": "border-t-width:1x",
@@ -615,6 +639,18 @@
       "css": "border-right-width:9px;"
     },
     {
+      "class": "border-r-width:thin",
+      "css": "border-right-width:thin;"
+    },
+    {
+      "class": "border-r-width:medium",
+      "css": "border-right-width:medium;"
+    },
+    {
+      "class": "border-r-width:thick",
+      "css": "border-right-width:thick;"
+    },
+    {
       "class": "border-r-width:1x",
       "css": "border-right-width:var(--spacing-1x);"
     },
@@ -717,6 +753,18 @@
     {
       "class": "border-b-width:9",
       "css": "border-bottom-width:9px;"
+    },
+    {
+      "class": "border-b-width:thin",
+      "css": "border-bottom-width:thin;"
+    },
+    {
+      "class": "border-b-width:medium",
+      "css": "border-bottom-width:medium;"
+    },
+    {
+      "class": "border-b-width:thick",
+      "css": "border-bottom-width:thick;"
     },
     {
       "class": "border-b-width:1x",
@@ -823,6 +871,18 @@
       "css": "border-left-width:9px;"
     },
     {
+      "class": "border-l-width:thin",
+      "css": "border-left-width:thin;"
+    },
+    {
+      "class": "border-l-width:medium",
+      "css": "border-left-width:medium;"
+    },
+    {
+      "class": "border-l-width:thick",
+      "css": "border-left-width:thick;"
+    },
+    {
       "class": "border-l-width:1x",
       "css": "border-left-width:var(--spacing-1x);"
     },
@@ -925,6 +985,18 @@
     {
       "class": "border-x-width:9",
       "css": "border-left-width:9px;border-right-width:9px;"
+    },
+    {
+      "class": "border-x-width:thin",
+      "css": "border-left-width:thin;border-right-width:thin;"
+    },
+    {
+      "class": "border-x-width:medium",
+      "css": "border-left-width:medium;border-right-width:medium;"
+    },
+    {
+      "class": "border-x-width:thick",
+      "css": "border-left-width:thick;border-right-width:thick;"
     },
     {
       "class": "border-x-width:1x",
@@ -1031,6 +1103,18 @@
       "css": "border-top-width:9px;border-bottom-width:9px;"
     },
     {
+      "class": "border-y-width:thin",
+      "css": "border-top-width:thin;border-bottom-width:thin;"
+    },
+    {
+      "class": "border-y-width:medium",
+      "css": "border-top-width:medium;border-bottom-width:medium;"
+    },
+    {
+      "class": "border-y-width:thick",
+      "css": "border-top-width:thick;border-bottom-width:thick;"
+    },
+    {
       "class": "border-y-width:1x",
       "css": "border-top-width:var(--spacing-1x);border-bottom-width:var(--spacing-1x);"
     },
@@ -1133,6 +1217,18 @@
     {
       "class": "border-inline-width:9",
       "css": "border-inline-width:9px;"
+    },
+    {
+      "class": "border-inline-width:thin",
+      "css": "border-inline-width:thin;"
+    },
+    {
+      "class": "border-inline-width:medium",
+      "css": "border-inline-width:medium;"
+    },
+    {
+      "class": "border-inline-width:thick",
+      "css": "border-inline-width:thick;"
     },
     {
       "class": "border-inline-width:1x",
@@ -1239,6 +1335,18 @@
       "css": "border-block-width:9px;"
     },
     {
+      "class": "border-block-width:thin",
+      "css": "border-block-width:thin;"
+    },
+    {
+      "class": "border-block-width:medium",
+      "css": "border-block-width:medium;"
+    },
+    {
+      "class": "border-block-width:thick",
+      "css": "border-block-width:thick;"
+    },
+    {
       "class": "border-block-width:1x",
       "css": "border-block-width:var(--spacing-1x);"
     },
@@ -1341,6 +1449,18 @@
     {
       "class": "border-s-width:9",
       "css": "border-inline-start-width:9px;"
+    },
+    {
+      "class": "border-s-width:thin",
+      "css": "border-inline-start-width:thin;"
+    },
+    {
+      "class": "border-s-width:medium",
+      "css": "border-inline-start-width:medium;"
+    },
+    {
+      "class": "border-s-width:thick",
+      "css": "border-inline-start-width:thick;"
     },
     {
       "class": "border-s-width:1x",
@@ -1447,6 +1567,18 @@
       "css": "border-inline-end-width:9px;"
     },
     {
+      "class": "border-e-width:thin",
+      "css": "border-inline-end-width:thin;"
+    },
+    {
+      "class": "border-e-width:medium",
+      "css": "border-inline-end-width:medium;"
+    },
+    {
+      "class": "border-e-width:thick",
+      "css": "border-inline-end-width:thick;"
+    },
+    {
       "class": "border-e-width:1x",
       "css": "border-inline-end-width:var(--spacing-1x);"
     },
@@ -1551,6 +1683,18 @@
       "css": "border-block-start-width:9px;"
     },
     {
+      "class": "border-u-width:thin",
+      "css": "border-block-start-width:thin;"
+    },
+    {
+      "class": "border-u-width:medium",
+      "css": "border-block-start-width:medium;"
+    },
+    {
+      "class": "border-u-width:thick",
+      "css": "border-block-start-width:thick;"
+    },
+    {
       "class": "border-u-width:1x",
       "css": "border-block-start-width:var(--spacing-1x);"
     },
@@ -1653,6 +1797,18 @@
     {
       "class": "border-n-width:9",
       "css": "border-block-end-width:9px;"
+    },
+    {
+      "class": "border-n-width:thin",
+      "css": "border-block-end-width:thin;"
+    },
+    {
+      "class": "border-n-width:medium",
+      "css": "border-block-end-width:medium;"
+    },
+    {
+      "class": "border-n-width:thick",
+      "css": "border-block-end-width:thick;"
     },
     {
       "class": "border-n-width:1x",

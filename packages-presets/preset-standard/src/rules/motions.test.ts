@@ -25,7 +25,7 @@ describe("offset-distance", () => {
   assertRule("offset-distance:+2px", ".offset-distance\\:\\+2px{offset-distance:2px;}");
   assertRule("offset-distance:1e2px", ".offset-distance\\:1e2px{offset-distance:100px;}");
   assertRule("offset-distance:1Q", ".offset-distance\\:1Q{offset-distance:1Q;}");
-  assertRule("offset-distance:10rpx", "");
+  assertRule("offset-distance:10rpx", ".offset-distance\\:10rpx{offset-distance:10rpx;}");
   assertRule("offset-distance:+.5", ".offset-distance\\:\\+\\.5{offset-distance:calc(var(--spacing) * 0.5);}");
   assertRule("offset-distance:1e2", ".offset-distance\\:1e2{offset-distance:calc(var(--spacing) * 100);}");
   assertRule("offset-distance:[10px]", ".offset-distance\\:\\[10px\\]{offset-distance:10px;}");
@@ -76,4 +76,8 @@ describe("offset-position", () => {
   assertRule("offset-position:inherit", ".offset-position\\:inherit{offset-position:inherit;}");
   assertRule("offset-position:unset", ".offset-position\\:unset{offset-position:unset;}");
   assertRule("offset-position:garbage", "");
+});
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("offset-distance:-10rpx", ".offset-distance\\:-10rpx{offset-distance:-10rpx;}");
 });

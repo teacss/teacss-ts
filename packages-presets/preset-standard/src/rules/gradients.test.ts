@@ -94,7 +94,7 @@ describe("mask edge indexed explicit stops", () => {
   assertRule("mask-t-1-position:20%", `.mask-t-1-position\\:20\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:20%;}`);
   assertRule("mask-t-1-position:1e1%", `.mask-t-1-position\\:1e1\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:10%;}`);
   assertRule("mask-t-1-position:1q", `.mask-t-1-position\\:1q{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:1q;}`);
-  assertRule("mask-t-1-position:2rpx", "");
+  assertRule("mask-t-1-position:2rpx", `.mask-t-1-position\\:2rpx{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:2rpx;}`);
   assertRule("mask-t-1-position:4", `.mask-t-1-position\\:4{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:calc(var(--spacing) * 4);}`);
   assertRule("mask-t-1-position:1/2", `.mask-t-1-position\\:1\\/2{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:50%;}`);
   assertRule("mask-t-1-position:1/3", `.mask-t-1-position\\:1\\/3{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:33.3333333333%;}`);
@@ -550,4 +550,12 @@ describe("additive mask activation", () => {
   assertMatched("mask-g-radial:off mask-g-radial:0 mask-g-radial:1 mask-g-radial:true mask-g-radial:false mask-g-radial:initial mask-g-radial:$mask mask-g-radial:[on]", []);
   assertMatched("mask-g-conic:off mask-g-conic:0 mask-g-conic:1 mask-g-conic:true mask-g-conic:false mask-g-conic:unset mask-g-conic:$mask mask-g-conic:[on]", []);
   assertMatched("mask-g-linear:on!@hover mask-g-radial:on@focus mask-g-conic:on!", ["mask-g-linear:on!@hover", "mask-g-radial:on@focus", "mask-g-conic:on!"]);
+});
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("g-1-position:10rpx", ".g-1-position\\:10rpx{--T-g-1-at-position:10rpx;--T-g-1-position:, var(--T-g-1-color,transparent) var(--T-g-1-at-position,0%);}");
+  assertRule("bg-g-2-position:-10rpx", ".bg-g-2-position\\:-10rpx{--T-g-bg-2-at-position:-10rpx;--T-g-bg-2-position:, var(--T-g-bg-2-color,var(--T-g-2-color,transparent)) var(--T-g-bg-2-at-position,var(--T-g-2-at-position,20%));}");
+  assertRule("g-shape:10rpx", ".g-shape\\:10rpx{--T-g-shape:10rpx;}");
+  assertRule("mask-g-shape:-10rpx", "");
+  assertRule("mask-x-9-position:-2rpx", `.mask-x-9-position\\:-2rpx{${MASK_EDGE_BASE}${MASK_EDGE_LEFT}--T-mask-l-9-position:-2rpx;${MASK_EDGE_RIGHT}--T-mask-r-9-position:-2rpx;}`);
 });

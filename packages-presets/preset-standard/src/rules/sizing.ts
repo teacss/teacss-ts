@@ -53,7 +53,7 @@ function resolveSize(theme: Theme, axis: "w" | "h", value: string, kind: SizeKin
   if (themeVar != null) return themeVar;
 
   const n = h.number(value);
-  if (n != null) return Number(n) < 0 ? undefined : `calc(var(--spacing) * ${n})`;
+  if (n != null) return Number(n) < 0 ? undefined : h.spacing(value);
 
   const fraction = h.fraction(value);
   if (fraction != null) return typeof fraction === "string" && fraction.startsWith("-") ? undefined : fraction;

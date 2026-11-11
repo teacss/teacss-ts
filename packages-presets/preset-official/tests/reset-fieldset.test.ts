@@ -9,7 +9,7 @@ test("reset-fieldset removes only native group box spacing and minimum size", as
   expect(matched.has("reset-fieldset")).toEqual(true);
   expect(css.includes("margin:0;")).toEqual(true);
   expect(css.includes("padding:0;")).toEqual(true);
-  expect(css.includes("min-inline-size:calc(var(--spacing) * 0)")).toEqual(true);
+  expect(css.includes("min-inline-size:0;")).toEqual(true);
   expect(css.includes("border-width:0px")).toEqual(true);
   expect(css.includes("display:")).toEqual(false);
   expect(css.includes("outline:")).toEqual(false);

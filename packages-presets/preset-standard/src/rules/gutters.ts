@@ -18,7 +18,7 @@ function gapValue(theme: Theme, size: string, maxComponents: number): string | n
     const components = splitTopLevelWhitespace(arbitrary);
     return components.length >= 1 && components.length <= maxComponents ? arbitrary : undefined;
   }
-  if (size.startsWith("-") || /rpx$/i.test(size)) return;
+  if (size.startsWith("-")) return;
   return spacingScale(theme, size);
 }
 

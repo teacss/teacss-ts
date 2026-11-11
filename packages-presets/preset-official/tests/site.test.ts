@@ -60,7 +60,7 @@ describe("site shortcuts", () => {
   });
 
   it("keeps utility overrides later than the preset", async () => {
-    expect(await declarations("site-intro min-h:0", "min-height")).toEqual([".site-intro{min-height:calc(var(--spacing)*48)}", ".min-h\\:0{min-height:calc(var(--spacing)*0)}"]);
+    expect(await declarations("site-intro min-h:0", "min-height")).toEqual([".site-intro{min-height:calc(var(--spacing)*48)}", ".min-h\\:0{min-height:0}"]);
   });
 
   it("uses generatable classes in the site specimen", async () => {

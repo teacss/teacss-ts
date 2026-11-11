@@ -26,6 +26,24 @@ describe("article shortcut autocomplete", () => {
 });
 
 describe("preset-standard autocomplete", () => {
+  it("offers the scale and zoom steps teacss-rs offers", async () => {
+    const autocomplete = await autocompletePromise;
+    const enumerated = await enumeratedTokensPromise;
+    const scale = [0, 50, 75, 90, 95, 100, 105, 110, 125, 150, 200];
+    const expected = {
+      "zoom:": ["0.5", "0.75", "1", "1.25", "1.5", "2"],
+      "scale:": scale,
+      "scale-x:": scale,
+      "scale-y:": scale,
+      "scale-z:": scale,
+    };
+    for (const [prefix, values] of Object.entries(expected)) {
+      const tokens = values.map((value) => `${prefix}${value}`).sort();
+      expect((await autocomplete.suggest(prefix)).sort()).toEqual(tokens);
+      expect(enumerated.filter((token) => token.startsWith(prefix)).sort()).toEqual(tokens);
+    }
+  });
+
   it("parses every standard template without silently dropping suggestions", async () => {
     const generator = await generatorPromise;
     const autocomplete = createAutocomplete(generator, { throwErrors: false });

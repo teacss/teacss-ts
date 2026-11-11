@@ -194,6 +194,12 @@ describe("inset-shadow: (value prefix) — themed key resolves locally; color vi
   assertRule("inset-shadow:2x", `.inset-shadow\\:2x{--T-inset-shadow:${INSET_2X};${BOX}}`);
   assertRule("inset-shadow:3x", `.inset-shadow\\:3x{--T-inset-shadow:${INSET_3X};${BOX}}`);
   assertRule("inset-shadow:[inset_0_2px_4px_red]", `.inset-shadow\\:\\[inset_0_2px_4px_red\\]{--T-inset-shadow:inset 0 2px 4px red;${BOX}}`);
+  // A bracket layer written without `inset` gets it; one that has it, or a lone reference, is kept.
+  assertRule("inset-shadow:[0_1px_red]", `.inset-shadow\\:\\[0_1px_red\\]{--T-inset-shadow:inset 0 1px red;${BOX}}`);
+  assertRule("inset-shadow:[0_1px_red,inset_0_2px_blue]", `.inset-shadow\\:\\[0_1px_red\\,inset_0_2px_blue\\]{--T-inset-shadow:inset 0 1px red, inset 0 2px blue;${BOX}}`);
+  assertRule("inset-shadow:[var(--s)]", `.inset-shadow\\:\\[var\\(--s\\)\\]{--T-inset-shadow:var(--s);${BOX}}`);
+  assertRule("inset-shadow:[INSET_0_1px_red]", `.inset-shadow\\:\\[INSET_0_1px_red\\]{--T-inset-shadow:INSET 0 1px red;${BOX}}`);
+  assertRule("inset-shadow:[inset_0_1px_red,inset_0_2px_blue]", `.inset-shadow\\:\\[inset_0_1px_red\\,inset_0_2px_blue\\]{--T-inset-shadow:inset 0 1px red,inset 0 2px blue;${BOX}}`);
   assertRule("inset-shadow:$x", `.inset-shadow\\:\\$x{--T-inset-shadow:var(--x);${BOX}}`);
   assertRule("inset-shadow:inherit", "");
   assertRule("inset-shadow:[inherit]", "");
@@ -256,7 +262,7 @@ describe("shadow-outline-width (explicit shadow-outline width — handles [], $v
   assertRule("shadow-outline-width:2", `.shadow-outline-width\\:2{--T-shadow-outline-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);${BOX}}`);
   assertRule("shadow-outline-width:+2px", `.shadow-outline-width\\:\\+2px{--T-shadow-outline-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);${BOX}}`);
   assertRule("shadow-outline-width:1e2px", `.shadow-outline-width\\:1e2px{--T-shadow-outline-shadow:${OFFSET}, 0 0 0 calc(100px + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);${BOX}}`);
-  assertRule("shadow-outline-width:2rpx", "");
+  assertRule("shadow-outline-width:2rpx", `.shadow-outline-width\\:2rpx{--T-shadow-outline-shadow:${OFFSET}, 0 0 0 calc(2rpx + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);${BOX}}`);
   assertRule("shadow-outline-width:[3px]", `.shadow-outline-width\\:\\[3px\\]{--T-shadow-outline-shadow:${OFFSET}, 0 0 0 calc(3px + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);${BOX}}`);
   assertRule(
     "shadow-outline-width:[calc(1px_*_progress(50%,_0%,_100%))]",
@@ -353,4 +359,13 @@ describe("shadow composition vars are @property inherits:false (no bleed to chil
     expect(shadowOutline).toContain('@property --T-shadow-outline-shadow{syntax:"*";inherits:false;}');
     expect(insetShadowOutline).toContain('@property --T-inset-shadow-outline-shadow{syntax:"*";inherits:false;}');
   });
+});
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("shadow-outline-offset:2rpx", ".shadow-outline-offset\\:2rpx{--T-shadow-outline-offset-width:2rpx;}");
+  assertRule("inset-shadow-outline-width:2rpx", `.inset-shadow-outline-width\\:2rpx{--T-inset-shadow-outline-shadow:inset 0 0 0 2rpx var(--T-inset-shadow-outline-color, currentColor);${BOX}}`);
+  assertRule("shadow-outline-width:-2rpx", "");
+  assertRule("shadow-outline-width:[2rpx]", `.shadow-outline-width\\:\\[2rpx\\]{--T-shadow-outline-shadow:${OFFSET}, 0 0 0 calc(2rpx + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);${BOX}}`);
+  assertRule("shadow-outline-offset:[max(2rpx,1rpx)]", ".shadow-outline-offset\\:\\[max\\(2rpx\\,1rpx\\)\\]{--T-shadow-outline-offset-width:max(2rpx,1rpx);}");
+  assertRule("inset-shadow-outline-width:[-2rpx]", "");
 });

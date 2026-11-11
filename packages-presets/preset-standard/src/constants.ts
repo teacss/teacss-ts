@@ -74,7 +74,7 @@ export const gridAutoFlowValues = ["row", "column", "dense", "row-dense", "colum
 export const justifyContentValues = ["center", "safe-center", "start", "end", "flex-start", "flex-end", "safe-end", "normal", "space-between", "space-around", "space-evenly", "stretch"] as const;
 export const justifyItemsValues = ["center", "safe-center", "start", "end", "safe-end", "normal", "stretch"] as const;
 export const justifySelfValues = ["auto", "center", "safe-center", "start", "end", "safe-end", "stretch"] as const;
-export const alignContentValues = ["center", "start", "end", "flex-start", "flex-end", "normal", "space-between", "space-around", "space-evenly", "baseline", "stretch"] as const;
+export const alignContentValues = ["center", "safe-center", "start", "end", "flex-start", "flex-end", "safe-end", "normal", "space-between", "space-around", "space-evenly", "baseline", "stretch"] as const;
 export const alignItemsValues = ["center", "safe-center", "start", "end", "flex-start", "flex-end", "safe-end", "baseline", "last", "stretch"] as const;
 export const alignSelfValues = ["auto", "center", "safe-center", "start", "end", "flex-start", "flex-end", "safe-end", "baseline", "last", "stretch"] as const;
 export const placeContentValues = ["center", "safe-center", "start", "end", "safe-end", "space-between", "space-around", "space-evenly", "stretch"] as const;
@@ -203,8 +203,8 @@ export const tabSizeValues = ["0", "1", "2", "4", "8"] as const;
 
 // backgrounds
 export const backgroundPositionValues = [...placementKeywords] as const;
-// W3C `<blend-mode>` (16 modes) + `plus-lighter`. Globals via the dynamic fallback.
-export const backgroundBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-lighter"] as const;
+// W3C `<blend-mode>` (16 modes). Globals via the dynamic fallback.
+export const backgroundBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"] as const;
 // W3C `scroll | fixed | local`. Globals via the dynamic fallback.
 export const backgroundAttachmentValues = ["fixed", "local", "scroll"] as const;
 // W3C `border-box | padding-box | content-box | text`. Globals via the dynamic fallback.

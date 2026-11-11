@@ -1,5 +1,5 @@
 import type { RuleContext } from "@teacss/core";
-import { cssNamedColors, getOwn, h } from "@teacss/rule-helpers";
+import { cssNamedColors, getOwn, h, toAsciiLowerCase } from "@teacss/rule-helpers";
 import { isCssColorValue } from "@teacss/rule-helpers/css-value-syntax";
 import { applyOpacity, isValidOpacityModifier, splitOpacity } from "@teacss/rule-helpers/value-resolvers";
 import { DEFAULT_CONTRAST_STEP } from "../themes/roles";
@@ -78,7 +78,7 @@ function resolveColor(color: string, theme: Theme, extraKeywords?: ReadonlySet<s
 export function isDefiniteColor(value: string, theme: Theme): boolean {
   const [colorPart] = splitOpacity(value);
   if (colorPart[0] === "#" || colorPart.includes("(") || colorPart === "current") return true;
-  if (cssNamedColors.has(colorPart.toLowerCase())) return true;
+  if (cssNamedColors.has(toAsciiLowerCase(colorPart))) return true;
   const resolved = resolveColor(colorPart, theme);
   return typeof resolved === "string" && resolved.startsWith("var(--color-");
 }
@@ -96,6 +96,8 @@ export function applyColor(property: string, value: string, theme: Theme, extraK
   const resolved = resolveColor(colorPart, theme, extraKeywords);
   // Invalid palette reference (e.g. `red-20`) — emit no declaration.
   if (resolved == null) return undefined;
+  // Neither can a keyword of the property (`auto`) or a CSS-wide keyword written in brackets.
+  if (opacity != null && (h.global(resolved) != null || extraKeywords?.has(resolved))) return undefined;
   return { [property]: applyOpacity(resolved, opacity) };
 }
 

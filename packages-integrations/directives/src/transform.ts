@@ -177,7 +177,7 @@ async function walkItems(walk: Walk, items: readonly CssItem[], host: string | u
     if (walk.stripped.has(item.start)) continue;
     if (item.kind === "rule") await walkRule(walk, item);
     else if (item.kind === "at-rule") {
-      if (item.name === "apply") throw applyNoHostError(walk.source.slice(...item.prelude), walk.filename);
+      if (item.name === "apply" && !isLessVariable(walk, item)) throw applyNoHostError(walk.source.slice(...item.prelude), walk.filename);
       await walkAtRule(walk, item, host);
     } else if (item.kind === "declaration") {
       if (host === undefined && walk.hasApply && walk.applyVariable.includes(item.name)) throw applyNoHostError(walk.source.slice(...item.value), walk.filename);
@@ -189,6 +189,14 @@ async function walkItems(walk: Walk, items: readonly CssItem[], host: string | u
 async function walkCall(walk: Walk, { start, end, rulesets }: CallItem) {
   await walkHead(walk, [start, rulesets[0]?.[0] ?? end]);
   for (const ruleset of rulesets) await walkIncludedBody(walk, ruleset);
+}
+
+/**
+ * `@screen: 768px;`, `@apply: x;`: a Less variable that happens to be named like a directive.
+ * No directive's prelude opens with a colon; a detached ruleset (`@r: { … }`) has a block and is walked.
+ */
+function isLessVariable({ source, preprocessor }: Walk, { block, prelude }: AtRuleItem): boolean {
+  return preprocessor && !block && source.startsWith(":", prelude[0]);
 }
 
 /** A Sass `@mixin` body or `@include` content block, or a Less detached ruleset (`@r: {…}`, a `{…}` call argument). */
@@ -324,12 +332,12 @@ async function walkPrelude(walk: Walk, item: AtRuleItem): Promise<string> {
 /** Declarations directly in `@scope` apply to its scoping root (CSS Cascade 6 §2.5). */
 async function walkAtRule(walk: Walk, item: AtRuleItem, outerHost: string | undefined) {
   const prelude = await walkPrelude(walk, item);
-  if (walk.hasScreen && item.name === "screen") handleScreen(walk, item);
+  if (walk.hasScreen && item.name === "screen" && !isLessVariable(walk, item)) handleScreen(walk, item);
   const { block } = item;
   if (!block) return;
   if (walk.preprocessor && isIncludedBody(walk, item)) return walkIncludedBody(walk, block);
   if (/keyframes$/i.test(item.name)) return within(walk, { nesting: "keyframes", enclosing: walk.enclosing }, () => walkBlock(walk, block, undefined));
-  const scope = item.name === "scope";
+  const scope = /^scope$/i.test(item.name);
   const host = scope ? ":scope" : outerHost;
   let enclosing: Enclosing | undefined;
   if (walk.enclosing && host === "&") {

@@ -28,8 +28,8 @@ describe("standard mask properties", () => {
   assertRule("mask-mode:match-source", ".mask-mode\\:match-source{mask-mode:match-source;}");
   assertRule("mask-size:full", "");
   assertRule("mask-size:100%", ".mask-size\\:100\\%{mask-size:100%;}");
-  assertRule("mask-size:2rpx", "");
-  assertRule("mask-position:2rpx", "");
+  assertRule("mask-size:2rpx", ".mask-size\\:2rpx{mask-size:2rpx;}");
+  assertRule("mask-position:2rpx", ".mask-position\\:2rpx{mask-position:2rpx;}");
   // Bare numbers ride the shared --spacing scale with spacing theme keys.
   assertRule("mask-position:4", ".mask-position\\:4{mask-position:calc(var(--spacing) * 4);}");
   assertRule("mask-size:1x", ".mask-size\\:1x{mask-size:var(--spacing-1x);}");
@@ -57,4 +57,9 @@ describe("removed mask-border vocabulary", () => {
   assertRule("mask-border-outset:2", "");
   assertRule("mask-border-repeat:repeat", "");
   assertRule("mask-border-mode:alpha", "");
+});
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("mask-size:-2rpx", "");
+  assertRule("mask-position:-2rpx", ".mask-position\\:-2rpx{mask-position:-2rpx;}");
 });

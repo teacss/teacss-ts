@@ -26,7 +26,7 @@
   "pos:relative": "/* layer: utilities */\n.pos\\:relative{position:relative;}",
   "rd:4x": "/* layer: utilities */\n.rd\\:4x{border-radius:var(--radius-4x);}",
   "rd:9999px": "/* layer: utilities */\n.rd\\:9999px{border-radius:9999px;}",
-  "scroll-x": "/* layer: shortcuts */\n.scroll-x{min-width:calc(var(--spacing) * 0);overflow-x:auto;overscroll-behavior-x:contain;}",
+  "scroll-x": "/* layer: shortcuts */\n.scroll-x{min-width:0;overflow-x:auto;overscroll-behavior-x:contain;}",
   "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",
   "w:100%": "/* layer: utilities */\n.w\\:100\\%{width:100%;}",
   "w:[18rem]": "/* layer: utilities */\n.w\\:\\[18rem\\]{width:18rem;}",
