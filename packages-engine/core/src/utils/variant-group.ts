@@ -208,10 +208,11 @@ function groupBodyEnd(masked: string, closers: Int32Array, open: number): number
 }
 
 /** The first separator, longest first, that opens a group at `at`, and the group's `)`. */
-function groupOpening(masked: string, closers: Int32Array, separators: string[], at: number): [separator: string, bodyEnd: number] | undefined {
+function groupOpening(content: string, masked: string, closers: Int32Array, separators: string[], at: number): [separator: string, bodyEnd: number] | undefined {
   for (const separator of separators) {
     const open = at + separator.length;
-    if (!masked.startsWith(separator, at) || masked[open] !== "(") continue;
+    // The separator is read from the source too: masking writes `$`, which may itself be a separator.
+    if (!masked.startsWith(separator, at) || !content.startsWith(separator, at) || masked[open] !== "(") continue;
     const bodyEnd = groupBodyEnd(masked, closers, open + 1);
     if (bodyEnd !== undefined) return [separator, bodyEnd];
   }
@@ -283,7 +284,7 @@ export function parseVariantGroup(str: string | MagicStringLike, separators = ["
           let opening: [string, number] | undefined;
           chain.length = 0;
           while (prefixEnd !== undefined && !fails[prefixEnd]) {
-            opening = groupOpening(masked, closers, separatorsLongestFirst, prefixEnd);
+            opening = groupOpening(content, masked, closers, separatorsLongestFirst, prefixEnd);
             if (opening) break;
             appendOwn(chain, prefixEnd);
             prefixEnd = unitEnd(masked, closers, prefixEnd, false);
