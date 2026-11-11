@@ -196,3 +196,11 @@ test("parseApplyHost reads interpolation as part of a name", () => {
   expect(parseApplyHost(".a, /* legacy */\n.b").selector).toBe(".a,.b");
   expect(parseApplyHost(" a ( ").selector).toBe("a (");
 });
+
+test("parseApplyHost keeps unclosed pseudo arguments as written", () => {
+  for (const selector of [":x(", ":nth-child(2n", "a::part(", '.a:lang("(é']) expect(parseApplyHost(selector).selector).toBe(selector);
+});
+
+test("parseApplyHost does not close pseudo arguments on a parenthesis in a string, a comment or an escape", () => {
+  for (const selector of ['.a:lang("(") .b', '.a:lang(")") .b', '.a:lang("(") é', ".a:x(/*)*/y) .b", ".a:x(\\)) .b"]) expect(parseApplyHost(selector).selector).toBe(selector);
+});
