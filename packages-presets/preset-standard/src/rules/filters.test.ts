@@ -35,7 +35,7 @@ describe("filter sub-filters (colon syntax)", () => {
   assertRule("blur:+.5px", `.blur\\:\\+\\.5px{--T-blur:blur(0.5px);filter:${F};}`);
   assertRule("blur:1e2px", `.blur\\:1e2px{--T-blur:blur(100px);filter:${F};}`);
   assertRule("blur:1Q", `.blur\\:1Q{--T-blur:blur(1Q);filter:${F};}`);
-  assertRule("blur:2rpx", "");
+  assertRule("blur:2rpx", `.blur\\:2rpx{--T-blur:blur(2rpx);filter:${F};}`);
   assertRule("blur:50%", "");
   // Raw escape hatch: the length-type gate binds bare spellings only.
   assertRule("blur:[50%]", `.blur\\:\\[50\\%\\]{--T-blur:blur(50%);filter:${F};}`);
@@ -177,7 +177,7 @@ describe("backdrop sub-filters (colon syntax)", () => {
   assertRule("backdrop-blur:2px", `.backdrop-blur\\:2px{--T-backdrop-blur:blur(2px);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
   assertRule("backdrop-blur:4", `.backdrop-blur\\:4{--T-backdrop-blur:blur(4px);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
   assertRule("backdrop-blur:1q", `.backdrop-blur\\:1q{--T-backdrop-blur:blur(1q);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
-  assertRule("backdrop-blur:2rpx", "");
+  assertRule("backdrop-blur:2rpx", `.backdrop-blur\\:2rpx{--T-backdrop-blur:blur(2rpx);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
   assertRule("backdrop-blur:50%", "");
   assertRule("backdrop-blur:[50%]", `.backdrop-blur\\:\\[50\\%\\]{--T-backdrop-blur:blur(50%);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
   assertRule("backdrop-blur:[calc(50%)]", `.backdrop-blur\\:\\[calc\\(50\\%\\)\\]{--T-backdrop-blur:blur(calc(50%));-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
@@ -333,4 +333,9 @@ describe("old dash syntax removed", () => {
   assertRule("brightness-50", "");
   assertRule("hue-rotate-90", "");
   assertRule("backdrop-opacity-50", "");
+});
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("blur:-2rpx", "");
+  assertRule("backdrop-blur:-2rpx", "");
 });

@@ -155,3 +155,8 @@ describe("flex-basis reserved value precedence", () => {
     expect(themedFull.getLayer("utilities")).toEqual(".flex-basis\\:full{flex-basis:var(--container-full);}");
   });
 });
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("flex-basis:[-10rpx]", "");
+  assertRule("flex:[-10rpx]", "");
+});

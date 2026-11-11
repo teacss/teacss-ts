@@ -38,7 +38,7 @@ describe("object-fit and object-position utilities; the object shorthand is unsu
   // The same bare <length-percentage> fallback as bg-position/mask-position.
   assertRule("object-position:50%", ".object-position\\:50\\%{object-position:50%;}");
   assertRule("object-position:10px", ".object-position\\:10px{object-position:10px;}");
-  assertRule("object-position:2rpx", "");
+  assertRule("object-position:2rpx", ".object-position\\:2rpx{object-position:2rpx;}");
   assertRule("object-position:top-left", ".object-position\\:top-left{object-position:top left;}");
   assertRule("object-position:top-right", ".object-position\\:top-right{object-position:top right;}");
   assertRule("object-position:bottom-left", ".object-position\\:bottom-left{object-position:bottom left;}");
@@ -141,3 +141,7 @@ describe("dynamic-range-limit", () => {
 });
 
 describe("merge behavior", () => {});
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("object-position:-2rpx", ".object-position\\:-2rpx{object-position:-2rpx;}");
+});

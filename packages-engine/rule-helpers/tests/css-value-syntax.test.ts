@@ -52,6 +52,16 @@ describe("CSS numeric facade", () => {
     expect(isCssLengthValue("min(10%, 2rem)")).toEqual(false);
   });
 
+  it("reads rpx as a length unit, in any case", () => {
+    expect(isCssLengthValue("10rpx")).toEqual(true);
+    expect(isCssLengthValue("10RPX")).toEqual(true);
+    expect(isCssLengthPercentageValue("-10rpx")).toEqual(true);
+    expect(isCssLengthValue("calc(10rpx + 1px)")).toEqual(true);
+    expect(isCssLengthValue("max(10rpx, 1px)")).toEqual(true);
+    expect(inferNumericFunction("calc(10rpx * 2)", new Set())).toEqual("length");
+    expect(isCssLengthValue("calc(10rpx + 1deg)")).toEqual(false);
+  });
+
   it("rejects a trailing bare dot inside math functions (a CSS number never ends in '.')", () => {
     expect(isCssLengthValue("calc(1.px)")).toEqual(false);
     expect(isCssLengthValue("min(1.px, 2px)")).toEqual(false);

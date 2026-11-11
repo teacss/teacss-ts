@@ -386,3 +386,11 @@ it("suggests accepted animation timeline and range forms", async () => {
   expect(rangeEndSuggestions.includes("animation-range-end:exit-crossing")).toEqual(true);
   expect(rangeEndSuggestions.includes("animation-range-end:90%")).toEqual(true);
 });
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("animation-range-start:10rpx", ".animation-range-start\\:10rpx{animation-range-start:10rpx;}");
+  assertRule("animation-range-end:-10rpx", ".animation-range-end\\:-10rpx{animation-range-end:-10rpx;}");
+  assertRule("animation-range-start:+10rpx", "");
+  assertRule("animation-range-start:[10rpx]", ".animation-range-start\\:\\[10rpx\\]{animation-range-start:10rpx;}");
+  assertRule("animation-range-end:[cover_-10rpx]", ".animation-range-end\\:\\[cover_-10rpx\\]{animation-range-end:cover -10rpx;}");
+});

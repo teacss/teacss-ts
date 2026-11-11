@@ -457,3 +457,14 @@ describe("properties not provided without Chromium support", () => {
   assertRule("hanging-punctuation:first", "");
   assertRule("hanging-punctuation:[first_force-end]", "");
 });
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("line-height:10rpx", ".line-height\\:10rpx{line-height:10rpx;}");
+  assertRule("line-height:-10rpx", "");
+  assertRule("initial-letter-wrap:10rpx", ".initial-letter-wrap\\:10rpx{initial-letter-wrap:10rpx;}");
+  assertRule("line-padding:10rpx", ".line-padding\\:10rpx{line-padding:10rpx;}");
+  assertRule("tab-size:10rpx", ".tab-size\\:10rpx{tab-size:10rpx;}");
+  assertRule("tab-size:-10rpx", "");
+  assertRule("tab-size:[10rpx]", ".tab-size\\:\\[10rpx\\]{tab-size:10rpx;}");
+  assertRule("tab-size:[-10rpx]", "");
+});

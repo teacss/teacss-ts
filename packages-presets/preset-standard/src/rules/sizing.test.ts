@@ -176,3 +176,9 @@ describe("sizing reserved value precedence", () => {
     expect(themedFull.getLayer("utilities")).toEqual(".w\\:full{width:var(--container-full);}");
   });
 });
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("w:[-10rpx]", "");
+  assertRule("max-h:[-10rpx]", "");
+  assertRule("size:[-10rpx]", "");
+});

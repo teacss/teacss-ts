@@ -256,7 +256,7 @@ describe("shadow-outline-width (explicit shadow-outline width — handles [], $v
   assertRule("shadow-outline-width:2", `.shadow-outline-width\\:2{--T-shadow-outline-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);${BOX}}`);
   assertRule("shadow-outline-width:+2px", `.shadow-outline-width\\:\\+2px{--T-shadow-outline-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);${BOX}}`);
   assertRule("shadow-outline-width:1e2px", `.shadow-outline-width\\:1e2px{--T-shadow-outline-shadow:${OFFSET}, 0 0 0 calc(100px + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);${BOX}}`);
-  assertRule("shadow-outline-width:2rpx", "");
+  assertRule("shadow-outline-width:2rpx", `.shadow-outline-width\\:2rpx{--T-shadow-outline-shadow:${OFFSET}, 0 0 0 calc(2rpx + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);${BOX}}`);
   assertRule("shadow-outline-width:[3px]", `.shadow-outline-width\\:\\[3px\\]{--T-shadow-outline-shadow:${OFFSET}, 0 0 0 calc(3px + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);${BOX}}`);
   assertRule(
     "shadow-outline-width:[calc(1px_*_progress(50%,_0%,_100%))]",
@@ -353,4 +353,13 @@ describe("shadow composition vars are @property inherits:false (no bleed to chil
     expect(shadowOutline).toContain('@property --T-shadow-outline-shadow{syntax:"*";inherits:false;}');
     expect(insetShadowOutline).toContain('@property --T-inset-shadow-outline-shadow{syntax:"*";inherits:false;}');
   });
+});
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("shadow-outline-offset:2rpx", ".shadow-outline-offset\\:2rpx{--T-shadow-outline-offset-width:2rpx;}");
+  assertRule("inset-shadow-outline-width:2rpx", `.inset-shadow-outline-width\\:2rpx{--T-inset-shadow-outline-shadow:inset 0 0 0 2rpx var(--T-inset-shadow-outline-color, currentColor);${BOX}}`);
+  assertRule("shadow-outline-width:-2rpx", "");
+  assertRule("shadow-outline-width:[2rpx]", `.shadow-outline-width\\:\\[2rpx\\]{--T-shadow-outline-shadow:${OFFSET}, 0 0 0 calc(2rpx + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);${BOX}}`);
+  assertRule("shadow-outline-offset:[max(2rpx,1rpx)]", ".shadow-outline-offset\\:\\[max\\(2rpx\\,1rpx\\)\\]{--T-shadow-outline-offset-width:max(2rpx,1rpx);}");
+  assertRule("inset-shadow-outline-width:[-2rpx]", "");
 });

@@ -194,3 +194,11 @@ describe("running (GCPM alternative proposal)", () => {
 describe("properties not provided without Chromium support", () => {
   assertRule("m-trim:block", "");
 });
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("column-width:10rpx", ".column-width\\:10rpx{column-width:10rpx;}");
+  assertRule("column-height:10rpx", ".column-height\\:10rpx{column-height:10rpx;}");
+  assertRule("column-width:-10rpx", "");
+  assertRule("column-width:[10rpx]", ".column-width\\:\\[10rpx\\]{column-width:10rpx;}");
+  assertRule("column-height:[-10rpx]", "");
+});

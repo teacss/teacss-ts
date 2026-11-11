@@ -288,3 +288,12 @@ describe("backface-visibility (backface-vis)", () => {
   assertRule("backface-visibility:hidden", "");
   assertRule("backface:hidden", "");
 });
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("translate:10rpx", ".translate\\:10rpx{translate:10rpx;}");
+  assertRule("translate-x:-10rpx", `.translate-x\\:-10rpx{--T-translate-x:-10rpx;translate:${TR};}`);
+  assertRule("translate-z:10RPX", `.translate-z\\:10RPX{--T-translate-z:10RPX;translate:${TR};}`);
+  assertRule("translate:[10rpx_20rpx]", ".translate\\:\\[10rpx_20rpx\\]{translate:10rpx 20rpx;}");
+  assertRule("translate-x:[calc(10rpx_*_-1)]", `.translate-x\\:\\[calc\\(10rpx_\\*_-1\\)\\]{--T-translate-x:calc(10rpx * -1);translate:${TR};}`);
+  assertRule("translate-z:[-10rpx]", `.translate-z\\:\\[-10rpx\\]{--T-translate-z:-10rpx;translate:${TR};}`);
+});

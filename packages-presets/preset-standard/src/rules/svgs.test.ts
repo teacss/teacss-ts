@@ -226,7 +226,7 @@ describe("stroke-width (explicit) / stroke-color (explicit color escape)", () =>
   assertRule("stroke-width:+.5", ".stroke-width\\:\\+\\.5{stroke-width:+.5px;}");
   assertRule("stroke-width:1e-2", ".stroke-width\\:1e-2{stroke-width:1e-2px;}");
   assertRule("stroke-width:1Q", ".stroke-width\\:1Q{stroke-width:1Q;}");
-  assertRule("stroke-width:1rpx", "");
+  assertRule("stroke-width:1rpx", ".stroke-width\\:1rpx{stroke-width:1rpx;}");
   assertRule("stroke-width:[2px]", ".stroke-width\\:\\[2px\\]{stroke-width:2px;}");
   assertRule("stroke-width:[thin,_2px,_10%]", ".stroke-width\\:\\[thin\\,_2px\\,_10\\%\\]{stroke-width:thin, 2px, 10%;}");
   assertRule("stroke-width:[2px,_10%]", ".stroke-width\\:\\[2px\\,_10\\%\\]{stroke-width:2px, 10%;}");
@@ -401,3 +401,12 @@ describe("fill and stroke shorthand utilities are unsupported", () => {
 });
 
 describe("merge behavior", () => {});
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("stroke-dasharray:2rpx", ".stroke-dasharray\\:2rpx{stroke-dasharray:2rpx;}");
+  assertRule("stroke-dashoffset:-2rpx", ".stroke-dashoffset\\:-2rpx{stroke-dashoffset:-2rpx;}");
+  assertRule("stroke-width:-1rpx", "");
+  assertRule("stroke-dasharray:-2rpx", "");
+  assertRule("stroke-dashoffset:[10rpx]", ".stroke-dashoffset\\:\\[10rpx\\]{stroke-dashoffset:10rpx;}");
+  assertRule("stroke-dashoffset:[-10rpx]", ".stroke-dashoffset\\:\\[-10rpx\\]{stroke-dashoffset:-10rpx;}");
+});

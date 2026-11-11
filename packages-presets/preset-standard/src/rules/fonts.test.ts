@@ -358,3 +358,8 @@ describe("properties not provided without Chromium support", () => {
   assertRule("font-width:condensed", "");
   assertRule("font-synthesis-position:auto", "");
 });
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("font-size:10rpx", ".font-size\\:10rpx{font-size:10rpx;}");
+  assertRule("font-size:-10rpx", "");
+});

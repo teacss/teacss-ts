@@ -21,7 +21,7 @@ describe("outline-width / -offset / -color / -style longhands", () => {
   assertRule("outline-width:$x", ".outline-width\\:\\$x{outline-width:var(--x);}");
   assertRule("outline-width:inherit", ".outline-width\\:inherit{outline-width:inherit;}");
   assertRule("outline-width:-1", "");
-  assertRule("outline-width:2rpx", "");
+  assertRule("outline-width:2rpx", ".outline-width\\:2rpx{outline-width:2rpx;}");
   assertRule("outline-width:[-1px]", ".outline-width\\:\\[-1px\\]{outline-width:-1px;}");
   assertRule("outline-width:[thin]", ".outline-width\\:\\[thin\\]{outline-width:thin;}");
   assertRule("outline-width:[1px_2px]", "");
@@ -44,4 +44,9 @@ describe("outline-width / -offset / -color / -style longhands", () => {
   assertRule("outline-style:$x", ".outline-style\\:\\$x{outline-style:var(--x);}");
   assertRule("outline-style:inherit", ".outline-style\\:inherit{outline-style:inherit;}");
   assertRule("outline-style:hidden", "");
+});
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("outline-offset:-2rpx", ".outline-offset\\:-2rpx{outline-offset:-2rpx;}");
+  assertRule("outline-width:-2rpx", "");
 });

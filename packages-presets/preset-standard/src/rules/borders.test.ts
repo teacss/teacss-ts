@@ -333,3 +333,17 @@ describe("border-image (source / slice / width / outset / repeat + shorthand)", 
   assertRule("border-repeat:round", "");
   assertRule("border-image:[url(b.png)_30_round]", ".border-image\\:\\[url\\(b\\.png\\)_30_round\\]{border-image:url(b.png) 30 round;}");
 });
+
+describe("rpx is a length wherever a length is accepted", () => {
+  assertRule("border-width:2rpx", ".border-width\\:2rpx{border-width:2rpx;}");
+  assertRule("border-x-width:2rpx", ".border-x-width\\:2rpx{border-left-width:2rpx;border-right-width:2rpx;}");
+  assertRule("border-width:-2rpx", "");
+  assertRule("rd:10rpx", ".rd\\:10rpx{border-radius:10rpx;}");
+  assertRule("rd-t:10rpx", ".rd-t\\:10rpx{border-top-left-radius:10rpx;border-top-right-radius:10rpx;}");
+  assertRule("rd:-10rpx", "");
+  assertRule("corner:10rpx", ".corner\\:10rpx{corner:10rpx;}");
+  assertRule("corner-tl:-10rpx", "");
+  assertRule("border-image-width:[10rpx_auto]", ".border-image-width\\:\\[10rpx_auto\\]{border-image-width:10rpx auto;}");
+  assertRule("border-image-outset:[10rpx]", ".border-image-outset\\:\\[10rpx\\]{border-image-outset:10rpx;}");
+  assertRule("border-image-outset:[-10rpx]", "");
+});

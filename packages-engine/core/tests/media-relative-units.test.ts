@@ -13,7 +13,8 @@ it("compares logical viewport and root font units on their own scales", () => {
   expect(comparableWidth("9rcap")).toEqual({ unit: "rcap", value: 9 });
   expect(comparableWidth("9ric")).toEqual({ unit: "ric", value: 9 });
   expect(comparableWidth("+1e1DVI")).toEqual({ unit: "dvi", value: 10 });
-  expect(comparableWidth("9rpx")).toEqual(null);
+  expect(comparableWidth("9rpx")).toEqual({ unit: "rpx", value: 9 });
+  expect(comparableWidth("750RPX")).toEqual({ unit: "rpx", value: 750 });
   expect(comparableWidth("9sfoo")).toEqual(null);
 });
 
@@ -23,6 +24,9 @@ it("orders minimums ascending and maximums descending without mixing scales", ()
   expect(compareParentAtRules(orders, "@media (max-width: 10dvb)", "@media (max-width: 9dvb)") < 0).toEqual(true);
   expect(compareParentAtRules(orders, "@media (min-width: 9rch)", "@media (min-width: 10rch)") < 0).toEqual(true);
   expect(compareParentAtRules(orders, "@media (min-width: 900px)", "@media (min-width: 1ric)") < 0).toEqual(true);
+  expect(compareParentAtRules(orders, "@media (min-width: 90rpx)", "@media (min-width: 100rpx)") < 0).toEqual(true);
+  expect(compareParentAtRules(orders, "@media (max-width: 100rpx)", "@media (max-width: 90rpx)") < 0).toEqual(true);
+  expect(compareParentAtRules(orders, "@media (min-width: 900px)", "@media (min-width: 1rpx)") < 0).toEqual(true);
 });
 
 it("generates the numeric cascade regardless of token insertion order", async () => {
