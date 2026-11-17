@@ -233,7 +233,7 @@ pointer and cursor policy stay on the base.
 | `look-offscreen-block-start` / `-block-end` | `translate-y:-100%` / `100%` |
 | `look-offscreen-inline-start` / `-inline-end` | `translate-x:-100%` / `100%`, mirrored in RTL |
 | `look-ring` / `look-ring-flat` / `look-ring-inset` | native `outline-style:auto`, 2px width, 2px / 0px / -2px offset |
-| `look-ring-solid` | solid 2px `focused-900` outline with a 2px offset; `btn` takes it on `:focus-visible`, and `input`, `textarea`, `select`, `breadcrumb-link` and `pagination-link` take it at zero specificity so a ring on the same element replaces it; `input-shell` draws it when its direct input or textarea has keyboard focus |
+| `look-ring-solid` | solid 2px `focused-900` outline with a 2px offset; `btn`, `input`, `textarea`, `select`, `breadcrumb-link` and `pagination-link` take it on `:focus-visible` at zero specificity, so a ring on the same element replaces it; `input-shell` draws it when its direct input or textarea has keyboard focus |
 | `look-ring-shadow` / `look-ring-shadow-flat` | 2px shadow ring with a 1px / 0px gap, native outline removed, solid `Highlight` outline in forced colors |
 
 ```html
