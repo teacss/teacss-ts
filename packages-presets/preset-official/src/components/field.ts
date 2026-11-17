@@ -62,6 +62,8 @@ export const fieldShortcuts: CustomShortcut[] = [
       "stack-row-inline",
       "gap:2",
       "cursor:text",
+      "look-ring-solid@[:where(&:has(>:is(input,textarea):focus-visible))]",
+      "outline-style:none@[:where(&)_>_:is(input,textarea)]",
       "appearance:none@[:where(&)_>_:is(input,textarea)]",
       "flex:1@[:where(&)_>_:is(input,textarea)]",
       "inline-size:100%@[:where(&)_>_:is(input,textarea)]",

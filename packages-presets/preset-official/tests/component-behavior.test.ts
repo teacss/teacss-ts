@@ -61,10 +61,24 @@ describe("component selector behavior", () => {
     expect(await declarations("field-error--visible", "visibility")).toEqual([".field-error--visible{visibility:visible}"]);
   });
 
-  it("gives the button a solid keyboard outline while preserving the native ring utility", async () => {
-    expect((await declarations("btn", "outline-style")).at(-1)).toBe(".btn:focus-visible{outline-style:solid}");
-    expect(await declarations("btn", "outline-color")).toContain(".btn:focus-visible{outline-color:var(--color-focused-900)}");
+  it("gives the button a solid keyboard outline at zero specificity while preserving the native ring utility", async () => {
+    expect((await declarations("btn", "outline-style")).at(-1)).toBe(":where(.btn:focus-visible){outline-style:solid}");
+    expect(await declarations("btn", "outline-color")).toContain(":where(.btn:focus-visible){outline-color:var(--color-focused-900)}");
     expect(await declarations("look-ring", "outline-style")).toEqual([".look-ring{outline-style:auto}"]);
+  });
+
+  it("gives fields, selects and links a solid ring at zero specificity", async () => {
+    expect(await declarations("look-ring-solid", "outline-color")).toEqual([".look-ring-solid{outline-color:var(--color-focused-900)}"]);
+    for (const name of ["input", "textarea", "select", "breadcrumb-link", "pagination-link"]) {
+      expect(await declarations(name, "outline-style")).toContain(`:where(.${name}:focus-visible){outline-style:solid}`);
+      expect(await declarations(name, "outline-color")).toContain(`:where(.${name}:focus-visible){outline-color:var(--color-focused-900)}`);
+    }
+  });
+
+  it("moves the input-shell ring from the inner control to the shell", async () => {
+    const styles = await declarations("input-shell", "outline-style");
+    expect(styles.some((rule) => rule.includes(":where(.input-shell:has(>:is(input,textarea):focus-visible))") && rule.endsWith("{outline-style:solid}"))).toBe(true);
+    expect(styles).toContain(":where(.input-shell)>:is(input,textarea){outline-style:none}");
   });
 
   it("gives native ranges an explicit keyboard perimeter", async () => {

@@ -1616,18 +1616,20 @@ describe("catalogue correctness", () => {
     expect(css).not.toMatch(/(?:^|[;{\s])height:/u);
   });
 
-  test("only opt-in shadow focus replaces the native outline, with a system fallback", () => {
-    // Existing controls retain native focus. Only the two shadow-ring looks may
-    // suppress it; the consumer supplies the focus trigger, and forced colors
-    // restore a system outline.
+  test("only opt-in shadow focus and the input-shell ring replace an outline, each with a fallback", () => {
+    // Existing controls retain their focus outline. The two shadow-ring looks
+    // may suppress it (forced colors restore a system outline), and input-shell
+    // removes its inner control's outline because the shell draws the ring.
     const optIn = new Set(["look-ring-shadow", "look-ring-shadow-flat"]);
     const SUPPRESSES = /^outline(?:-style)?:none!?$/u;
 
     const offenders = Object.entries(shortcuts)
-      .flatMap(([name, body]) => body.split(/\s+/u).map((token) => ({ name, token: token.split("@")[0] ?? "" })))
-      .filter(({ name, token }) => SUPPRESSES.test(token) && !optIn.has(name));
+      .flatMap(([name, body]) => body.split(/\s+/u).map((token) => ({ name, token })))
+      .filter(({ name, token }) => SUPPRESSES.test(token.split("@")[0] ?? "") && !optIn.has(name))
+      .filter(({ name, token }) => !(name === "input-shell" && token === "outline-style:none@[:where(&)_>_:is(input,textarea)]"));
 
     expect(offenders).toEqual([]);
+    expect(shortcuts["input-shell"]).toContain("look-ring-solid@[:where(&:has(>:is(input,textarea):focus-visible))]");
     for (const name of optIn) {
       const body = shortcuts[name] ?? "";
       expect(body.split(/\s+/u).filter((token) => SUPPRESSES.test(token.split("@")[0] ?? ""))).toEqual(["outline-style:none"]);

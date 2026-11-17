@@ -2,7 +2,6 @@
 @presets "standard,icons,official";
 @primary "ink,lime,gray,gold,red,blue";
 @neutral "gray,sage,slate";
-@custom focused "primary";
 
 /* Teaching dictionary: its meanings and palette choices belong to the application. */
 @custom office "indigo";

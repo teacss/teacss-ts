@@ -223,6 +223,7 @@ const added: string[] = [
   "look-ring",
   "look-ring-flat",
   "look-ring-inset",
+  "look-ring-solid",
   "look-ring-shadow",
   "look-ring-shadow-flat",
   // v08 §2.2, in registry order

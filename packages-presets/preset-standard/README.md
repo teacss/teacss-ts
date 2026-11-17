@@ -115,7 +115,7 @@ Standard does not register those classes.
 ### Global role palettes and color scheme
 
 Standard has seven roles: primary → ink, neutral → gray, focused →
-neutral, success → jade, warning → amber, failure → red, and general → blue.
+primary, success → jade, warning → amber, failure → red, and general → blue.
 Use numbered roles directly, such as `bg-color:primary-800 text-color:primary-000`;
 steps follow Radix's layout: `100`–`400` backgrounds, `500`–`700` borders,
 `800`/`850` solids, `900`/`950` text. `000` is the text on `800`/`850`, Radix's
@@ -151,7 +151,6 @@ The CSS entry registers the selectable built-in physical palettes:
 @presets "standard,icons,official";
 @primary "ink,gray,gold,red,blue";
 @neutral "gray,sage,slate";
-@custom focused "primary";
 @success "jade,green";
 @warning "amber,orange";
 @failure "red,ruby";
@@ -178,9 +177,9 @@ has no public Theme field; programmatic consumers load the CSS entry with
 Only html role attributes, `data-css-appearance` and configured mode aliases select
 colors. Descendants inherit; the same markers on descendants have no effect.
 Missing, empty, unknown or undeclared role values use configured defaults.
-Focused defaults to final global neutral while preserving explicit default
-step overrides. The site may bind focus once with `@custom focused "primary";`,
-`"neutral"` or a complete palette. `@focused` lists are removed; `data-css-focused`
+Focused defaults to the final global primary while preserving explicit default
+step overrides, so the focus ring changes with `data-css-primary`. The site may
+bind focus once with `@custom focused "neutral";`, `"primary"` or a complete palette. `@focused` lists are removed; `data-css-focused`
 has no effect. The other six roles retain their selectable lists.
 Changing root attributes switches registered candidates without regenerating CSS.
 

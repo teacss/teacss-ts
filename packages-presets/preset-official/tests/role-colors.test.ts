@@ -22,7 +22,7 @@ for (const preflight of [true, "on-demand"] as const) {
     expect(css).toContain("border-color:var(--color-neutral-500)");
     expect(css).toContain(":hover{background-color:var(--color-primary-300)");
     expect(css).toContain(":focus-visible{outline-color:var(--color-focused-900)");
-    expect(css).toContain("--color-focused-900:var(--color-neutral-900)");
+    expect(css).toContain("--color-focused-900:var(--color-primary-900)");
     expect(css).not.toMatch(/--color-(?:primary|neutral|focused|success|warning|failure|general)(?:-(?:background|foreground|border|solid)[a-z-]*)?:/);
     expect(css).not.toMatch(/--color-(?:background|foreground|border|backdrop):/);
   });

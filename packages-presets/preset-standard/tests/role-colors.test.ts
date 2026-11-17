@@ -29,7 +29,7 @@ test("Standard owns 91 role steps and an empty semantic namespace", () => {
   for (const role of COLOR_ROLES) for (const step of COLOR_STEPS) expect((theme.colors as Record<string, Record<string, string>>)[role][step]).toBe(step === "000" ? `var(--color-${ROLE_DEFAULTS[role]}-000, white)` : `var(--color-${ROLE_DEFAULTS[role]}-${step})`);
 });
 
-test("default role palettes expose all 13 ink, gray and inherited focus steps in both modes", async () => {
+test("default role palettes expose all 13 ink, gray and primary-following focus steps in both modes", async () => {
   const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
   const { css } = await generator.generate("");
   const base = css.match(/:where\(html\)\{([^}]*)\}/)?.[1];
@@ -38,39 +38,43 @@ test("default role palettes expose all 13 ink, gray and inherited focus steps in
     const fallback = step === "000" ? ", white" : "";
     expect(base).toContain(`--color-primary-${step}:var(--color-ink-${step}${fallback})`);
     expect(base).toContain(`--color-neutral-${step}:var(--color-gray-${step}${fallback})`);
-    expect(base).toContain(`--color-focused-${step}:var(--color-neutral-${step}${fallback})`);
+    expect(base).toContain(`--color-focused-${step}:var(--color-primary-${step}${fallback})`);
     expect(base).toContain(`--color-ink-${step}:${theme.colors.ink[step]}`);
     expect(dark).toContain(`--color-ink-${step}:${theme.modes.dark.colors.ink[step]}`);
   }
   expect(css).not.toContain('[data-css-primary="ink"]');
 });
 
-test("on-demand defaults retain ink fills and gray focus without unused palette steps", async () => {
+test("on-demand defaults retain ink fills and an ink focus without unused palette steps", async () => {
   const generator = await createGenerator({ presets: [presetStandard({ preflight: "on-demand" })] });
   const { css } = await generator.generate("bg-color:primary-800 text-color:primary-100 outline-color:focused-900@focus-visible");
-  for (const step of ["100", "800"]) {
+  for (const step of ["100", "800", "900"]) {
     expect(css).toContain(`--color-primary-${step}:var(--color-ink-${step})`);
     expect(css).toContain(`--color-ink-${step}:`);
   }
-  expect(css).toContain("--color-focused-900:var(--color-neutral-900)");
-  expect(css).toContain("--color-neutral-900:var(--color-gray-900)");
-  expect(css).toContain("--color-gray-900:");
-  for (const name of ["ink-850", "primary-850", "neutral-800", "sage-900", "blue-800"]) expect(css).not.toContain(`--color-${name}:`);
+  expect(css).toContain("--color-focused-900:var(--color-primary-900)");
+  for (const name of ["ink-850", "primary-850", "neutral-900", "gray-900", "sage-900", "blue-800"]) expect(css).not.toContain(`--color-${name}:`);
 });
 
-test("focus defaults follow neutral selections even without a focused palette list", async () => {
-  for (const extra of ["", '@custom focused "neutral";']) {
-    const generator = await createGenerator(await roleConfig(`@neutral "slate"; ${extra}`));
-    const { css } = await generator.generate("outline-color:focused-900@focus-visible");
-    expect(css).toContain("--color-focused-900:var(--color-neutral-900)");
-    expect(css).toContain("--color-neutral-900:var(--color-gray-900)");
-    expect(css).toContain("--color-neutral-900:var(--color-slate-900)");
-    expect(css).toContain("--color-slate-900:");
-    expect(css).toContain("--color-gray-900:");
-    expect(css).not.toContain("--color-sage-900:");
-    expect(css).not.toContain("--color-neutral-150:");
-    expect(css).not.toContain("--color-focused-150:");
-  }
+test("focus defaults follow primary selections", async () => {
+  const generator = await createGenerator(await roleConfig('@primary "blue";'));
+  const { css } = await generator.generate("outline-color:focused-900@focus-visible");
+  expect(css).toContain("--color-focused-900:var(--color-primary-900)");
+  expect(css).toContain("--color-primary-900:var(--color-blue-900)");
+  expect(css).not.toContain("--color-neutral-900:");
+});
+
+test("an explicit neutral focus follows neutral selections", async () => {
+  const generator = await createGenerator(await roleConfig('@neutral "slate"; @custom focused "neutral";'));
+  const { css } = await generator.generate("outline-color:focused-900@focus-visible");
+  expect(css).toContain("--color-focused-900:var(--color-neutral-900)");
+  expect(css).toContain("--color-neutral-900:var(--color-gray-900)");
+  expect(css).toContain("--color-neutral-900:var(--color-slate-900)");
+  expect(css).toContain("--color-slate-900:");
+  expect(css).toContain("--color-gray-900:");
+  expect(css).not.toContain("--color-sage-900:");
+  expect(css).not.toContain("--color-neutral-150:");
+  expect(css).not.toContain("--color-focused-150:");
 });
 
 test("role output puts state colors after primary and neutral", async () => {
