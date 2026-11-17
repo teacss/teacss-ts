@@ -188,7 +188,7 @@ const rows = [
   ]),
   specimenRow("nested field errors", [
     {
-      caption: "field-error--visible shows the owner error above its control. The project field keeps its own message hidden.",
+      caption: "vis:visible shows the owner error above its control. The project field keeps its own message hidden.",
       node: (
         <div className="field w:[20rem] max-w:100%">
           <label className={`field-label ${tone.text}`} htmlFor="field-project">
@@ -199,7 +199,7 @@ const rows = [
             <label className={`field-label ${tone.text}`} htmlFor="field-owner">
               Owner
             </label>
-            <p id="field-owner-error" className={`field-error field-error--visible ${ERROR}`}>
+            <p id="field-owner-error" className={`field-error vis:visible ${ERROR}`}>
               Choose an existing owner.
             </p>
             <input id="field-owner" className={`input ${tone.input}`} aria-invalid="true" aria-describedby="field-owner-error" defaultValue="Unknown owner" />

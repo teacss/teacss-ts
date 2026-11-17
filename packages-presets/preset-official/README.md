@@ -249,10 +249,13 @@ needs nothing extra: `control-base`, `field-base` and `checkable-base` dim on
 their wrapper when the direct native input has keyboard focus. Components with a
 state of their own name it `component--state`: `checkbox--checked`,
 `checkbox--mixed`, `radio--checked`, `toggle--checked`, `collapse--open`,
-`collapse-content--open`, `collapse-icon--open`, `collapse-chevron--open`,
-`tree-chevron--open`, `breadcrumb-link--current`, `dock-item--current`,
-`dropzone--active`, `filter-choice--collapsed` and `toast--shown`. A framework
-attaches them to its own attribute, for example `radio radio--checked@data-checked`.
+`collapse-content--open`, `collapse-chevron--open`, `filter-choice--collapsed`
+and `toast--shown`. A framework attaches them to its own attribute, for example
+`radio radio--checked@data-checked`. A state that is one plain utility has no
+modifier; write the utility on the trigger: `font-weight:5x@aria-[current=page]`
+on `breadcrumb-link` and `dock-item`, `rotate:180@in-data-open` on
+`collapse-icon`, `border-style:solid@data-dragover` on `dropzone` and
+`vis:visible` on `field-error`. `tree-chevron` turns itself under `details[open]`.
 Across elements, use Standard relation conditions:
 `collapse-content--open@in-data-open`, `opacity:100@peer-checked`.
 
@@ -1040,18 +1043,18 @@ Long divider labels can opt into `white-space:normal overflow-wrap:anywhere`.
 alert         alert alert-title alert-description
 avatar        avatar avatar-image avatar-fallback avatar-group avatar-group--ring
 badge         badge badge--link
-breadcrumb    breadcrumb breadcrumb-list breadcrumb-item breadcrumb-link breadcrumb-link--current breadcrumb-current
+breadcrumb    breadcrumb breadcrumb-list breadcrumb-item breadcrumb-link breadcrumb-current
 btn           btn btn--primary btn--outline btn--neutral btn--minimal btn--general btn--success btn--warning btn--failure btn--large btn-spinner
 calendar      calendar calendar-header calendar-grid calendar-weekday calendar-cell calendar-day
 card          card card-header card-body card-footer card-title card-description card-action card-media card-overlay card--side
 carousel      carousel-root carousel carousel--vertical carousel-item carousel-control carousel-control--start carousel-control--end
 chat          chat chat--start chat--end chat-media chat-header chat-footer chat-bubble
 checkbox      checkbox checkbox--checked checkbox--mixed checkbox-control checkbox-indicator checkbox-indicator-mixed
-collapse      collapse collapse-title collapse-icon collapse-content collapse-folds collapse-marker-reset collapse-chevron collapse-motion collapse--open collapse-content--open collapse-icon--open collapse-chevron--open
+collapse      collapse collapse-title collapse-icon collapse-content collapse-folds collapse-marker-reset collapse-chevron collapse-motion collapse--open collapse-content--open collapse-chevron--open
 divider       divider divider--block
-dock          dock dock-item dock-item--current dock-label
+dock          dock dock-item dock-label
 dropdown      dropdown dropdown-panel dropdown-panel--popover dropdown-panel--floating dropdown-content dropdown--end dropdown--top
-dropzone      dropzone dropzone--active dropzone-input dropzone-content dropzone-selection
+dropzone      dropzone dropzone-input dropzone-content dropzone-selection
 empty         empty empty-header empty-media empty-title empty-description empty-content
 fab           fab
 color-input   color-input
@@ -1094,7 +1097,7 @@ toast         toast toast-list toast-motion toast--shown
 toggle        toggle toggle--checked
 toolbar       toolbar toolbar-group toolbar-separator toolbar--vertical
 tooltip       tooltip tooltip-content tooltip-content--top tooltip-content--bottom tooltip-content--inline-start tooltip-content--inline-end tooltip-content--motion
-tree          tree tree-item tree-disclosure tree-summary tree-branch tree-row tree-chevron tree-chevron--open tree-spacer tree-icon tree-label
+tree          tree tree-item tree-disclosure tree-summary tree-branch tree-row tree-chevron tree-spacer tree-icon tree-label
 ```
 
 The TypeScript authoring sources live in `src/commons` and `src/components`.

@@ -28,6 +28,5 @@ export const breadcrumbShortcuts: CustomShortcut[] = [
     ],
   ],
   ["breadcrumb-link", ["center-flex-inline", "gap:2", "min-inline-size:0", "rd:1x", "cursor:pointer", "decoration-line:none", "underline-offset:4", "look-ring-solid@[:where(&:focus-visible)]"]],
-  ["breadcrumb-link--current", ["decoration-line:none", "font-weight:5x"]],
   ["breadcrumb-current", ["font-weight:5x", "overflow-wrap:anywhere"]],
 ];

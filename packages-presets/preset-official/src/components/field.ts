@@ -54,7 +54,6 @@ export const fieldShortcuts: CustomShortcut[] = [
       `vis:visible@[:where(.field>${fieldSource}[aria-invalid]:not([aria-invalid=false]))~&]`,
     ],
   ],
-  ["field-error--visible", ["vis:visible"]],
   [
     "input-shell",
     [

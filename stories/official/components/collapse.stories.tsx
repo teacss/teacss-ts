@@ -16,10 +16,10 @@ function DataOpenCollapse() {
     <div className={`collapse collapse--open@data-open ${SURFACE} w:[22rem] max-w:100%`} data-open={open ? "" : undefined}>
       <button aria-controls={contentId} aria-expanded={open} className="collapse-title" onClick={() => setOpen((was) => !was)} type="button">
         Billing details
-        <span aria-hidden="true" className="collapse-icon collapse-icon--open@in-data-open chevron-down" />
+        <span aria-hidden="true" className="collapse-icon rotate:180@in-data-open chevron-down" />
       </button>
       <div className={`collapse-content collapse-content--open@in-data-open ${BODY}`} id={contentId}>
-        collapse--open@data-open, collapse-content--open@in-data-open and collapse-icon--open@in-data-open follow the attribute.
+        collapse--open@data-open, collapse-content--open@in-data-open and rotate:180@in-data-open on the icon follow the attribute.
       </div>
     </div>
   );
