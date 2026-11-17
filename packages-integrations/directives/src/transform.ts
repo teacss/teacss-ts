@@ -75,7 +75,7 @@ function parseSource(css: string, dialect: CssDialect, keepsValue: (property: st
       index = end - 1;
       continue;
     }
-    if (lineComments && declarationStart && customPropertyValueEnd(css, index, dialect) > index && keepsValue(/^--[\w-]*/.exec(css.slice(index, index + 256))![0])) {
+    if (lineComments && declarationStart && customPropertyValueEnd(css, index, dialect) > index && keepsValue(/^--[\w\u0080-\uffff-]*/.exec(css.slice(index, index + 256))![0])) {
       index = customPropertyValueEnd(css, index, dialect) - 1;
       declarationStart = false;
       continue;
