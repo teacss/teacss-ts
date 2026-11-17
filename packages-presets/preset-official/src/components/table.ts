@@ -35,6 +35,7 @@ export const tableShortcuts: CustomShortcut[] = [
   ["table-sort--ascending", ["opacity:100@::after", "rotate:225@::after"], { sort: 1 }],
   ["table-sort--descending", ["opacity:100@::after", "rotate:45@::after"], { sort: 1 }],
   ["table-caption", ["caption-side:bottom", "m-u:3", "text-align:start", "font-size:1x", "line-height:2x"]],
+  ["table-cell--pinned", ["pos:sticky", "i-s:[var(--teacss-official-table-pin-offset,0px)]", "z-index:3"]],
   ["table--pin-rows", ["pos:sticky@[:where(&)_>_thead]", "i-t:0@[:where(&)_>_thead]", "z-index:4@[:where(&)_>_thead]", "pos:sticky@[:where(&)_>_tfoot]", "i-b:0@[:where(&)_>_tfoot]", "z-index:4@[:where(&)_>_tfoot]"]],
   [
     "table--pin-cols",

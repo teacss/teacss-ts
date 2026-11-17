@@ -11,6 +11,7 @@ export const componentLooks = [
   "collapse-chevron--open",
   "dock-item--current",
   "dropzone--active",
+  "field-error--visible",
   "filter-choice--collapsed",
   "radio--checked",
   "table-sort--ascending",

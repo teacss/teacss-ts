@@ -14,8 +14,8 @@ function Formatting({ title, vertical = false, rtl = false, narrow = false }: { 
   return (
     <fieldset className={`m:0 p:0 border-width:0 min-inline-size:0 max-w:100% ${narrow ? "w:[14rem]" : "w:[24rem]"}`} dir={rtl ? "rtl" : "ltr"} lang={rtl ? "ar" : "en"}>
       <legend className="sr-only">{title}</legend>
-      <div className={`toolbar ${vertical ? "toolbar--vertical" : ""} text-color:neutral-950`} onFocusCapture={(event) => event.target.scrollIntoView({ block: "nearest", inline: "nearest" })}>
-        <div className={`toolbar-group ${vertical ? "flex-wrap:wrap" : ""}`}>
+      <div className={`toolbar ${vertical ? "toolbar--vertical toolbar--wrap" : ""} text-color:neutral-950`} onFocusCapture={(event) => event.target.scrollIntoView({ block: "nearest", inline: "nearest" })}>
+        <div className="toolbar-group">
           <button aria-pressed={bold} className={CONTROL} onClick={() => setBold(!bold)} type="button">
             {rtl ? "عريض" : "Bold"}
           </button>
@@ -24,7 +24,7 @@ function Formatting({ title, vertical = false, rtl = false, narrow = false }: { 
           </button>
         </div>
         <span aria-hidden="true" className="toolbar-separator border-color:neutral-500" />
-        <div className={`toolbar-group ${vertical ? "flex-wrap:wrap" : ""}`}>
+        <div className="toolbar-group">
           <button aria-pressed={underline} className={CONTROL} onClick={() => setUnderline(!underline)} type="button">
             {rtl ? "تسطير" : "Underline"}
           </button>
@@ -44,7 +44,7 @@ const rows = [
   ]),
   specimenRow("vertical", [
     {
-      caption: "toolbar · toolbar--vertical — Groups stack; this example lets controls wrap within each group when space is limited.",
+      caption: "toolbar--vertical stacks groups. toolbar--wrap lets each group and its button labels wrap within the available width.",
       node: <Formatting title="Vertical formatting" vertical />,
     },
   ]),

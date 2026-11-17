@@ -40,6 +40,33 @@ describe("component selector behavior", () => {
     expect(await declarations("field-row", "overflow-wrap")).toEqual([".field-row{overflow-wrap:anywhere}"]);
   });
 
+  it("pins an individual table cell at its configurable logical offset", async () => {
+    expect(await declarations("table-cell--pinned", "inset-inline-start")).toEqual([".table-cell--pinned{inset-inline-start:var(--teacss-official-table-pin-offset,0px)}"]);
+    expect(await declarations("table-cell--pinned", "position")).toEqual([".table-cell--pinned{position:sticky}"]);
+    expect(await declarations("table-cell--pinned", "z-index")).toEqual([".table-cell--pinned{z-index:3}"]);
+  });
+
+  it("wraps only the toolbar's direct groups and their button labels", async () => {
+    const toolbar = "toolbar--wrap";
+    const group = ".toolbar--wrap>.toolbar-group";
+    expect(await declarations(toolbar, "flex-wrap")).toEqual([".toolbar--wrap{flex-wrap:wrap}", `${group}{flex-wrap:wrap}`]);
+    expect(await declarations(toolbar, "flex-shrink")).toEqual([`${group}{flex-shrink:1}`]);
+    expect(await declarations(toolbar, "min-inline-size")).toEqual([`${group}{min-inline-size:0}`]);
+    expect(await declarations(toolbar, "white-space")).toEqual([`${group}>.btn{white-space:normal}`]);
+    expect(await declarations(toolbar, "max-inline-size")).toEqual([`${group}>.btn{max-inline-size:100%}`]);
+    expect(await declarations(toolbar, "overflow-wrap")).toEqual([`${group}>.btn{overflow-wrap:anywhere}`]);
+  });
+
+  it("shows an explicit field error independently of markup order", async () => {
+    expect(await declarations("field-error--visible", "visibility")).toEqual([".field-error--visible{visibility:visible}"]);
+  });
+
+  it("gives the button a solid keyboard outline while preserving the native ring utility", async () => {
+    expect((await declarations("btn", "outline-style")).at(-1)).toBe(".btn:focus-visible{outline-style:solid}");
+    expect(await declarations("btn", "outline-color")).toContain(".btn:focus-visible{outline-color:var(--color-focused-900)}");
+    expect(await declarations("look-ring", "outline-style")).toEqual([".look-ring{outline-style:auto}"]);
+  });
+
   it("gives native ranges an explicit keyboard perimeter", async () => {
     expect((await declarations("range", "outline-style")).includes(".range:focus-visible{outline-style:solid}")).toEqual(true);
     expect((await declarations("range", "outline-width")).includes(".range:focus-visible{outline-width:2px}")).toEqual(true);

@@ -215,6 +215,10 @@ const changed = new Set<string>([
   "menu-indicator",
 ]);
 const added: string[] = [
+  // v31.1: opt-in enterprise layouts and message visibility.
+  "table-cell--pinned",
+  "toolbar--wrap",
+  "field-error--visible",
   // v08 §2.1
   "look-ring",
   "look-ring-flat",

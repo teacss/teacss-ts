@@ -101,15 +101,15 @@ const rows = [
   ]),
   specimenRow("table--pin-rows", [
     {
-      caption: "table--pin-rows — Keeps the header and footer visible while the table scrolls",
+      caption: "table--pin-rows keeps the header and footer visible. table-cell--pinned keeps each member’s name visible when scrolling across columns.",
       node: (
         // biome-ignore lint/a11y/noNoninteractiveTabindex: The overflow container must be keyboard-scrollable.
         <section aria-label="Scrollable pinned rows table" className={`table-scroll ${FRAME} w:[24rem] max-h:[13rem]`} tabIndex={0}>
-          <table className="table table--pin-rows">
+          <table className="table table--pin-rows min-inline-size:[32rem]">
             <caption className="sr-only">Workspace members with pinned rows</caption>
             <thead>
               <tr className="table-row">
-                <th className={`${PINNED} ${SEPARATOR}`} scope="col">
+                <th className={`table-cell--pinned ${PINNED} ${SEPARATOR}`} scope="col">
                   Name
                 </th>
                 <th className={`${PINNED} ${SEPARATOR}`} scope="col">
@@ -123,7 +123,9 @@ const rows = [
             <tbody className="table-body">
               {ROWS.map((row) => (
                 <tr className="table-row" key={row.name}>
-                  <td className={SEPARATOR}>{row.name}</td>
+                  <th className={`table-cell--pinned ${PINNED} ${SEPARATOR}`} scope="row">
+                    {row.name}
+                  </th>
                   <td className={SEPARATOR}>{row.plan}</td>
                   <td className={SEPARATOR}>{row.status}</td>
                 </tr>

@@ -4,7 +4,7 @@ import { Table } from "./components/table.stories";
 
 test("pinned table footer counts the rendered rows and active states", () => {
   const html = renderDemo(Table.Component);
-  const pinnedTable = html.split('<table class="table table--pin-rows">')[1]?.split("</table>")[0];
+  const pinnedTable = html.split(/<table class="[^"]*\btable--pin-rows\b[^"]*">/u)[1]?.split("</table>")[0];
   const body = pinnedTable?.split("<tbody")[1]?.split("</tbody>")[0];
   const footer = pinnedTable?.split("<tfoot")[1]?.split("</tfoot>")[0];
 

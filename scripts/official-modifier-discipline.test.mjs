@@ -6,7 +6,7 @@ import { componentLooks } from "./official-look-names.mjs";
 // structure (teacss-rs docs/specs/v22.1-official-looks-modifiers-density.md §1.3, §4).
 // The approved button variants carry role steps; runtime state attributes handed to
 // consumers stay out of Official, and a modifier that is only a few plain root
-// utilities is not worth a name unless it belongs to a position family.
+// utilities needs an approved positioning contract.
 // Configuration and content attributes (data-prefix, data-filter-mode) remain.
 const colorRole = /^(?:bg-color|text-color|border-color|outline-color|fill|stroke|shadow-color|shadow-outline-color|decoration-color):(?:primary|neutral|success|warning|failure|general|focused)-/u;
 const buttonVariants = new Set(["btn--primary", "btn--outline", "btn--neutral", "btn--minimal", "btn--general", "btn--success", "btn--warning", "btn--failure"]);
@@ -42,7 +42,8 @@ export function inventedTriggers(list) {
 export function smallModifiers(list) {
   return list
     .filter(([name, body]) => {
-      if (positionFamilies.some((family) => name.startsWith(family))) return false;
+      // v31.1 gives a chosen cell a logical sticky offset and the shared pinned layer.
+      if (name === "table-cell--pinned" || positionFamilies.some((family) => name.startsWith(family))) return false;
       const parts = tokens(body);
       const objectBody = Array.isArray(body) && body.some((part) => typeof part === "object" && part !== null);
       return !objectBody && parts.length <= smallLimit && parts.every((token) => !token.includes("@"));
@@ -59,7 +60,7 @@ describe("Official modifier discipline", () => {
     expect(inventedTriggers(entries)).toEqual([]);
   });
 
-  it("names a small modifier only inside a position family", () => {
+  it("reserves small modifiers for positional contracts", () => {
     expect(smallModifiers(modifiers)).toEqual([]);
   });
 

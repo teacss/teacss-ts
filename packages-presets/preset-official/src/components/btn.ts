@@ -13,6 +13,7 @@ export const btnShortcuts: CustomShortcut[] = [
       controlBlock("p-block", 1),
       "decoration-line:none",
       "look-ring@focus-visible",
+      "outline-style:solid@focus-visible",
       "outline-color:focused-900@focus-visible",
       "transition-property:[color,background-color,border-color]",
       "transition-duration:100",

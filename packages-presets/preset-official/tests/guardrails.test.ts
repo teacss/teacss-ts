@@ -644,6 +644,9 @@ describe("catalogue correctness", () => {
     const generator = await createGenerator(libraryConfig as never);
     const modifiers = [
       ...Object.values(COMPONENT_MODIFIER_RENAMES),
+      "field-error--visible",
+      "table-cell--pinned",
+      "toolbar--wrap",
       "input-shell--grid",
       "input-affix--inline-start",
       "input-affix--inline-end",
