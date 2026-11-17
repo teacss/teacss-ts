@@ -56,12 +56,17 @@ const rows = [
   ]),
   specimenRow("state alerts", [
     {
-      caption: "alert--failure · alert--warning · alert--success · alert--general — a state border, title and icon color; the description keeps its own",
+      caption: "alert--failure · alert--warning · alert--success · alert--general — a state border, title and icon color; a grouped title still takes it and the action keeps its column",
       node: (
         <div className="stack-column gap:3 w:[28rem] max-w:100%">
           <div className="alert alert--failure" role="alert">
-            <h3 className="alert-title">Delete failed</h3>
-            <p className="alert-description">The record is locked by another reviewer.</p>
+            <div>
+              <h3 className="alert-title">Delete failed</h3>
+              <p className="alert-description">The record is locked by another reviewer.</p>
+            </div>
+            <button className="btn btn--failure" type="button">
+              Delete anyway
+            </button>
           </div>
           <div className="alert alert--warning">
             <h3 className="alert-title">Budget exceeds the limit</h3>

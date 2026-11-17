@@ -63,6 +63,19 @@ describe("component selector behavior", () => {
     expect(await declarations("look-ring", "outline-style")).toEqual([".look-ring{outline-style:auto}"]);
   });
 
+  it("colors a direct or once-grouped alert title, not a nested alert's", async () => {
+    const selectors = (await declarations("alert--failure", "color")).flatMap((rule) => (rule.endsWith("{color:var(--color-failure-900)}") ? (rule.split("{")[0] ?? "").split(",") : []));
+    expect(selectors).toContain(":where(.alert--failure)>.alert-title");
+    expect(selectors).toContain(":where(.alert--failure)>*>.alert-title");
+    expect(selectors.some((selector) => selector.includes(":where(.alert--failure) .alert-title"))).toBe(false);
+  });
+
+  it("indents treegrid rows through aria-level 16", async () => {
+    const levels = await declarations("treegrid-label", "--teacss-official-tree-level");
+    expect(levels).toHaveLength(15);
+    expect(levels.at(-1)).toBe('tr[aria-level="16"] .treegrid-label{--teacss-official-tree-level:15}');
+  });
+
   it("gives fields, selects and links a solid ring at zero specificity", async () => {
     expect(await declarations("look-ring-solid", "outline-color")).toEqual([".look-ring-solid{outline-color:var(--color-focused-900)}"]);
     for (const name of ["input", "textarea", "select", "breadcrumb-link", "pagination-link"]) {
