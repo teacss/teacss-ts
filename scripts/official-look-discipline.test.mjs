@@ -37,7 +37,7 @@ describe("Official look discipline", () => {
   it("registers every listed look", () => {
     const names = new Set(looks.map(([name]) => name));
     expect(componentLooks.filter((name) => !names.has(name))).toEqual([]);
-    expect([...names].filter((name) => name.startsWith("look-")).length).toEqual(14);
+    expect([...names].filter((name) => name.startsWith("look-")).length).toEqual(15);
   });
 
   it("keeps triggers and policy out of every look", () => {

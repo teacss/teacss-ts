@@ -67,6 +67,20 @@ describe("component selector behavior", () => {
     expect(await declarations("look-ring", "outline-style")).toEqual([".look-ring{outline-style:auto}"]);
   });
 
+  it("gives fields, selects and links a solid ring at zero specificity", async () => {
+    expect(await declarations("look-ring-solid", "outline-color")).toEqual([".look-ring-solid{outline-color:var(--color-focused-900)}"]);
+    for (const name of ["input", "textarea", "select", "breadcrumb-link", "pagination-link"]) {
+      expect(await declarations(name, "outline-style")).toContain(`:where(.${name}:focus-visible){outline-style:solid}`);
+      expect(await declarations(name, "outline-color")).toContain(`:where(.${name}:focus-visible){outline-color:var(--color-focused-900)}`);
+    }
+  });
+
+  it("moves the input-shell ring from the inner control to the shell", async () => {
+    const styles = await declarations("input-shell", "outline-style");
+    expect(styles.some((rule) => rule.includes(":where(.input-shell:has(>:is(input,textarea):focus-visible))") && rule.endsWith("{outline-style:solid}"))).toBe(true);
+    expect(styles).toContain(":where(.input-shell)>:is(input,textarea){outline-style:none}");
+  });
+
   it("gives native ranges an explicit keyboard perimeter", async () => {
     expect((await declarations("range", "outline-style")).includes(".range:focus-visible{outline-style:solid}")).toEqual(true);
     expect((await declarations("range", "outline-width")).includes(".range:focus-visible{outline-width:2px}")).toEqual(true);
