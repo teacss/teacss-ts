@@ -44,7 +44,52 @@ export const controlShortcuts: CustomShortcut[] = [
   ["control-base", ["center-flex-inline", "control-icon", ...nativeControlDisabled, ...responsiveControlText, "flex-shrink:0", controlGap(2), "white-space:nowrap", "rd:2x", "border-width:1", "font-weight:5x", "cursor:pointer"]],
   [
     "field-base",
-    [...responsiveControlText, "font-family:inherit", ...nativeFieldDisabled, "inline-size:100%", "min-inline-size:0", "rd:2x", "border-width:1", controlInline("p-inline", 3), controlBlock("p-block", 1), "block-size:auto", ...controlSize("min-block-size", 9, 8), "look-ring-solid@[:where(&:focus-visible)]"],
+    [
+      ...responsiveControlText,
+      "font-family:inherit",
+      ...nativeFieldDisabled,
+      "inline-size:100%",
+      "min-inline-size:0",
+      "rd:2x",
+      "border-width:1",
+      controlInline("p-inline", 3),
+      controlBlock("p-block", 1),
+      "block-size:auto",
+      ...controlSize("min-block-size", 9, 8),
+      "look-ring-solid@[:where(&:focus-visible)]",
+      "border-color:failure-900@[&:is(:user-invalid,[aria-invalid]:where(:not([aria-invalid=false])))]",
+    ],
+  ],
+  [
+    "hit-area",
+    [
+      "pos:relative@[:where(&)]",
+      "content:empty@any-pointer-coarse@::before",
+      "pos:absolute@any-pointer-coarse@::before",
+      "i-s:50%@any-pointer-coarse@::before",
+      "i-t:50%@any-pointer-coarse@::before",
+      "translate-x:-50%@any-pointer-coarse@::before",
+      "translate-y:-50%@any-pointer-coarse@::before",
+      "translate-x:50%@any-pointer-coarse@[:where(:dir(rtl))]@::before",
+      "w:100%@any-pointer-coarse@::before",
+      "h:100%@any-pointer-coarse@::before",
+      "min-w:11@any-pointer-coarse@::before",
+      "min-h:11@any-pointer-coarse@::before",
+    ],
+  ],
+  // Restores the default control metrics inside a compact container.
+  [
+    "comfortable",
+    [
+      {
+        [`${control}-size`]: "initial",
+        [`${control}-p-inline`]: "initial",
+        [`${control}-p-block`]: "initial",
+        [`${control}-gap`]: "initial",
+        [`${control}-font-size`]: "initial",
+        [`${control}-line-height`]: "initial",
+      },
+    ],
   ],
   // 24px controls with 14/20 text at every width, for table rows and toolbars;
   // set on a container, every control inside follows.

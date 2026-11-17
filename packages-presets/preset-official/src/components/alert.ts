@@ -32,4 +32,8 @@ export const alertShortcuts: CustomShortcut[] = [
     ["stack-row", "heading-inherit", "text-balance", "gap:2", "m:0", "font-size:2x", "line-height:3x", "font-weight:5x", "w:4@[:where(&)_svg]", "h:4@[:where(&)_svg]", `${iconGlyphSize(4)}@[:where(&)_${iconGlyph}]`, `flex-shrink:0@[:where(&)_${svgOrIconGlyph}]`, `pointer-events:none@[:where(&)_${svgOrIconGlyph}]`],
   ],
   ["alert-description", ["m:0", "font-size:2x", "line-height:3x", "text-wrap:pretty", "overflow-wrap:break-word"]],
+  ["alert--general", ["border-color:general-900@[.alert&]", "border-color:general-900@surface-layered@[.alert&]", "text-color:general-900@[:where(&)>.alert-title]", `text-color:general-900@[:where(&)>${svgOrIconGlyph}]`]],
+  ["alert--success", ["border-color:success-900@[.alert&]", "border-color:success-900@surface-layered@[.alert&]", "text-color:success-900@[:where(&)>.alert-title]", `text-color:success-900@[:where(&)>${svgOrIconGlyph}]`]],
+  ["alert--warning", ["border-color:warning-900@[.alert&]", "border-color:warning-900@surface-layered@[.alert&]", "text-color:warning-900@[:where(&)>.alert-title]", `text-color:warning-900@[:where(&)>${svgOrIconGlyph}]`]],
+  ["alert--failure", ["border-color:failure-900@[.alert&]", "border-color:failure-900@surface-layered@[.alert&]", "text-color:failure-900@[:where(&)>.alert-title]", `text-color:failure-900@[:where(&)>${svgOrIconGlyph}]`]],
 ];

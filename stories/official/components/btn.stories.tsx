@@ -157,11 +157,24 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("busy with its label", [
+    {
+      caption: "btn-spinner--inline — the label stays, the spinner holds its place and appears 500ms after aria-busy",
+      node: (
+        <button aria-busy="true" aria-disabled="true" className="btn btn--primary" type="button">
+          <span>Submit for review</span>
+          <svg aria-hidden="true" className="loading btn-spinner btn-spinner--inline" viewBox="0 0 16 16">
+            <path d="M8 1a7 7 0 0 1 7 7" fill="none" stroke="currentColor" />
+          </svg>
+        </button>
+      ),
+    },
+  ]),
 ];
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--btn", rows, [...variants, "large", "loading", "solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "press-color", "compact"], learningRules, "btn", {
+  ...officialStory("official-components--btn", rows, [...variants, "large", "loading", "solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "press-color", "compact", "btn-spinner-inline"], learningRules, "btn", {
     loading: {
       code: () => loadingSource,
       tokens: () => ["btn", "btn--primary", "btn-spinner", "loading", "select", "stack-column", "gap:2", "ali:start", "prose-2x", "m:0"],

@@ -127,11 +127,28 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("density and touch target", [
+    {
+      caption: "hit-area · comfortable — a 44px touch target on coarse pointers; comfortable restores default metrics inside compact",
+      node: (
+        <div className="compact stack-row gap:2">
+          <button className="btn btn--outline hit-area" type="button">
+            Compact
+          </button>
+          <span className="comfortable">
+            <button className="btn btn--outline" type="button">
+              Comfortable
+            </button>
+          </span>
+        </div>
+      ),
+    },
+  ]),
 ];
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--control", rows, [null, "control-base", "the-escape-hatch", "native-disabled-removes-the-pointer-target-aria-disabled-only-dims-so-consumers", "the-form-control-contract", null, "field-base-select"], learningRules, "control"),
+  ...officialStory("official-commons--control", rows, [null, "control-base", "the-escape-hatch", "native-disabled-removes-the-pointer-target-aria-disabled-only-dims-so-consumers", "the-form-control-contract", null, "field-base-select", "hit-area-comfortable"], learningRules, "control"),
 });
 
 export const Control = meta.story({ name: "control" });

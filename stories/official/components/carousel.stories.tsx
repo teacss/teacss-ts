@@ -157,11 +157,34 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("paged", [
+    {
+      caption: "carousel--paged · carousel-nav · carousel-position — one item at a time with Previous and Next and a live position",
+      node: (
+        <div className="carousel-root w:[24rem] max-w:100%">
+          <div className="carousel carousel--paged">
+            <figure className="carousel-item material-surface p:6 m:0">North entrance</figure>
+          </div>
+          <div className="carousel-nav m-u:2">
+            <button aria-disabled="true" className="btn btn--outline" type="button">
+              Previous item
+            </button>
+            <span aria-live="polite" className="carousel-position">
+              Item 1 of 4
+            </span>
+            <button className="btn btn--outline" type="button">
+              Next item
+            </button>
+          </div>
+        </div>
+      ),
+    },
+  ]),
 ];
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--carousel", rows, [null, null, null, null, null, null, null, null], learningRules, "carousel"),
+  ...officialStory("official-components--carousel", rows, [null, null, null, null, null, null, null, null, null], learningRules, "carousel"),
 });
 
 export const Carousel = meta.story({ name: "carousel" });

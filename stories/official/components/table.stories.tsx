@@ -193,11 +193,55 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("treegrid", [
+    {
+      caption: "treegrid-label · treegrid-toggle — rows indent by aria-level and the toggle turns its chevron with aria-expanded",
+      node: (
+        <div className="table-scroll w:[28rem] max-w:100%">
+          {/* biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: a treegrid is the ARIA pattern for a table whose rows expand. */}
+          <table aria-label="Budget lines" className="table table--pin-cols" role="treegrid">
+            <thead>
+              <tr className="table-row bg-color:neutral-150">
+                <th scope="col">Line</th>
+                <th className="table-numeric" scope="col">
+                  Amount
+                </th>
+              </tr>
+            </thead>
+            <tbody className="table-body">
+              <tr aria-expanded="true" aria-level={1} aria-selected="false" className="table-row bg-color:neutral-100 bg-color:neutral-300@hover@hover-hover bg-color:primary-200@aria-selected">
+                <th scope="row">
+                  <span className="treegrid-label">
+                    <button aria-label="Collapse Operations" className="treegrid-toggle" type="button">
+                      <svg aria-hidden="true" className="tree-chevron" viewBox="0 0 16 16">
+                        <path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" />
+                      </svg>
+                    </button>
+                    Operations
+                  </span>
+                </th>
+                <td className="table-numeric">185,000.00</td>
+              </tr>
+              <tr aria-level={2} aria-selected="true" className="table-row bg-color:neutral-100 bg-color:neutral-300@hover@hover-hover bg-color:primary-200@aria-selected">
+                <th scope="row">
+                  <span className="treegrid-label">
+                    <span className="tree-spacer" />
+                    Travel
+                  </span>
+                </th>
+                <td className="table-numeric">5,000.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      ),
+    },
+  ]),
 ];
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--table", rows, ["table-scroll-table-table-row-table-body-table-footer-table-caption-table-numeric", "compact-table-sort", "table-pin-rows", "table-pin-cols"], learningRules, "table"),
+  ...officialStory("official-components--table", rows, ["table-scroll-table-table-row-table-body-table-footer-table-caption-table-numeric", "compact-table-sort", "table-pin-rows", "table-pin-cols", "treegrid-label-treegrid-toggle"], learningRules, "table"),
 });
 
 export const Table = meta.story({ name: "table" });
