@@ -178,8 +178,9 @@ function trimmed(text: string, start: number, end: number): Span {
   return [from, from + slice.trim().length];
 }
 
-function withoutFlags(text: string, [start, end]: Span): Span {
-  const match = /(?:\s*!\s*(?:important|default|global))+$/i.exec(text.slice(start, end));
+// One trailing `!important`, as teacss-rs reads it; `!default` and `!global` stay in the value.
+function withoutImportant(text: string, [start, end]: Span): Span {
+  const match = /\s*!\s*important$/i.exec(text.slice(start, end));
   return match ? [start, start + match.index] : [start, end];
 }
 
@@ -191,7 +192,7 @@ function parseDeclaration(text: string, start: number, end: number, interpolatio
   const name = text.slice(nameStart, nameEnd);
   // A custom property's value may be empty (CSS Variables §2).
   if (!name || (value[0] === value[1] && !name.startsWith("--"))) return;
-  return { name, value: withoutFlags(text, value) };
+  return { name, value: withoutImportant(text, value) };
 }
 
 /** The `{…}` arguments of a statement that is not a rule, which can only stand in parentheses. */

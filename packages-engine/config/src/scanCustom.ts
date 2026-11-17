@@ -125,7 +125,8 @@ export function cssDialectOf(file: string | undefined): CssDialect {
   return extension === "scss" ? "braced" : extension === "less" ? "less" : "indented";
 }
 
-const CUSTOM_PROPERTY_RE = /--[\w-]*\s*:/y;
+// A name takes any non-ASCII character, as teacss-rs reads it.
+const CUSTOM_PROPERTY_RE = /--[\w\u0080-\uffff-]*\s*:/y;
 
 const isLineBreak = (char: string | undefined) => char === "\n" || char === "\r" || char === "\f";
 

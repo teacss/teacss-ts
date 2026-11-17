@@ -61,6 +61,12 @@ function roleReference(value: string, step: string): { palette: string; fallback
   return { palette: variable.slice(0, -step.length - 1), fallback: comma === -1 ? undefined : inner.slice(comma + 1).trim() };
 }
 
+/** A C0 control other than tab and the line breaks, or DEL: css-tree rejects it where teacss-rs reads it as part of the next argument. */
+function isControl(character: string | undefined): boolean {
+  const code = character?.charCodeAt(0) ?? 32;
+  return code === 0x7f || (code < 0x20 && code !== 0x09 && code !== 0x0a && code !== 0x0c && code !== 0x0d);
+}
+
 /**
  * The call at `start`, whose `(` is at `open`, with the inside of each nested
  * parenthesis masked at its length: a fallback is read from the source, and its
@@ -78,7 +84,7 @@ function maskedCall(value: string, start: number, open: number): string | undefi
     else if (character === "(") depth++;
     else if (character === ")") depth--;
     const opensNested = character === "(" && depth === 2;
-    text += depth > 1 && !opensNested ? "_".repeat(end - index) : value.slice(index, end);
+    text += (depth > 1 && !opensNested) || isControl(character) ? "_".repeat(end - index) : value.slice(index, end);
     if (depth === 0) return text;
     index = end;
   }
