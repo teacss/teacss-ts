@@ -5,7 +5,6 @@ export const collapseShortcuts: CustomShortcut[] = [
   // framework attaches its own (`collapse--open@data-open`).
   ["collapse--open", ["grid-rows:[max-content_1fr]"]],
   ["collapse-content--open", ["vis:visible", "p-b:4"]],
-  ["collapse-icon--open", ["rotate:180"]],
   ["collapse-chevron--open", ["rotate:225@::after"], { sort: 1 }],
   [
     "collapse",
@@ -41,7 +40,7 @@ export const collapseShortcuts: CustomShortcut[] = [
       "h:auto@[details&[open]::details-content]@supports(interpolate-size:allow-keywords)@motion-safe",
     ],
   ],
-  ["collapse-icon", ["pos:absolute", "i-e:4", "center-flex-inline", "w:4", "h:4", "flex-shrink:0", "pointer-events:none", "transition-transform", "transition:none@motion-reduce", "collapse-icon--open@[.collapse[open]_>_.collapse-title_>_&]"]],
+  ["collapse-icon", ["pos:absolute", "i-e:4", "center-flex-inline", "w:4", "h:4", "flex-shrink:0", "pointer-events:none", "transition-transform", "transition:none@motion-reduce", "rotate:180@[.collapse[open]_>_.collapse-title_>_&]"]],
   ["collapse-folds", ["d:none@[&:not([open])_>_*:not(summary)]"]],
   ["collapse-content", ["grid-row-start:2", "grid-column-start:1", "min-h:0", "min-inline-size:0", "overflow:clip", "overflow-clip-m:4", "vis:hidden@[:where(&)]", "p-x:4", "p-b:0", "collapse-content--open@[[open]_>_&]", "transition:[padding_150ms_ease-out,visibility_200ms_ease-out]", "transition:none@motion-reduce"]],
 ];

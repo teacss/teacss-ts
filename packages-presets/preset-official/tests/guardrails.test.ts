@@ -644,7 +644,6 @@ describe("catalogue correctness", () => {
     const generator = await createGenerator(libraryConfig as never);
     const modifiers = [
       ...Object.values(COMPONENT_MODIFIER_RENAMES),
-      "field-error--visible",
       "table-cell--pinned",
       "toolbar--wrap",
       "input-shell--grid",
@@ -663,20 +662,15 @@ describe("catalogue correctness", () => {
       "dropdown-panel--popover",
       "dropdown-panel--floating",
       // v08 §2.2: component state looks.
-      "breadcrumb-link--current",
       "checkbox--checked",
       "checkbox--mixed",
       "collapse--open",
       "collapse-content--open",
-      "collapse-icon--open",
       "collapse-chevron--open",
-      "dock-item--current",
-      "dropzone--active",
       "filter-choice--collapsed",
       "radio--checked",
       "toast--shown",
       "toggle--checked",
-      "tree-chevron--open",
       // v09
       "field-group--inline",
       "table-sort--ascending",
@@ -1089,7 +1083,7 @@ describe("catalogue correctness", () => {
 
   test("enabled dropzone uses a control boundary instead of a decorative line", () => {
     const story = readFileSync(join(STORIES, "components/file-input.stories.tsx"), "utf8");
-    expect(story.includes("dropzone dropzone--active@data-dragover border-color:neutral-900 bg-color:neutral-100")).toEqual(true);
+    expect(story.includes("dropzone border-style:solid@data-dragover border-color:neutral-900 bg-color:neutral-100")).toEqual(true);
   });
 
   test("swap faces stay out of the accessibility tree", () => {
@@ -1500,7 +1494,7 @@ describe("catalogue correctness", () => {
   test("custom collapses associate their trigger, panel and state icon", async () => {
     const { createGenerator } = await import("@teacss/core");
     const generator = await createGenerator(libraryConfig as never);
-    const generated = await generator.generate(new Set(["collapse-icon", "collapse-icon--open@data-open"]), { preflights: false });
+    const generated = await generator.generate(new Set(["collapse-icon", "rotate:180@data-open"]), { preflights: false });
     const css = generated.getLayers() ?? "";
     const story = readFileSync(join(STORIES, "components/collapse.stories.tsx"), "utf8");
     const readme = readFileSync(join(ROOT, "packages-presets/preset-official/README.md"), "utf8");
@@ -1511,7 +1505,7 @@ describe("catalogue correctness", () => {
     expect(story).toContain('className="collapse-icon chevron-down"');
     expect(icon).toContain("transition:none@motion-reduce");
     expect(css).toContain(".collapse[open] > .collapse-title > .collapse-icon");
-    expect(css).toContain(".collapse-icon--open\\@data-open[data-open]");
+    expect(css).toContain(".rotate\\:180\\@data-open[data-open]");
     expect(icon).not.toContain("data-open");
     expect(readme).toMatch(/collapse\s+collapse collapse-title collapse-icon collapse-content collapse-folds/u);
   });

@@ -113,9 +113,9 @@ const rows = [
       ),
     },
     {
-      caption: "breadcrumb-link--current@aria-[current=page] — the current link's look, attached to the attribute the markup exposes",
+      caption: "font-weight:5x@aria-[current=page] — the current link's weight, attached to the attribute the markup exposes",
       node: (
-        <a aria-current="page" className="breadcrumb-link breadcrumb-link--current@aria-[current=page]" href="#look-current">
+        <a aria-current="page" className="breadcrumb-link font-weight:5x@aria-[current=page]" href="#look-current">
           Current page
         </a>
       ),
