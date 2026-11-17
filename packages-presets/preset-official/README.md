@@ -251,11 +251,13 @@ state of their own name it `component--state`: `checkbox--checked`,
 `checkbox--mixed`, `radio--checked`, `toggle--checked`, `collapse--open`,
 `collapse-content--open`, `collapse-chevron--open`, `filter-choice--collapsed`
 and `toast--shown`. A framework attaches them to its own attribute, for example
-`radio radio--checked@data-checked`. A state that is one plain utility has no
-modifier; write the utility on the trigger: `font-weight:5x@aria-[current=page]`
-on `breadcrumb-link` and `dock-item`, `rotate:180@in-data-open` on
-`collapse-icon`, `border-style:solid@data-dragover` on `dropzone` and
-`vis:visible` on `field-error`. `tree-chevron` turns itself under `details[open]`.
+`radio radio--checked@data-checked`. The current link's weight, the collapse
+icon's turn, the drag border and an explicit field error are plain utilities on
+the element itself: `font-weight:5x@aria-[current=page]` on `breadcrumb-link`
+and `dock-item`, `rotate:180@in-data-open` on `collapse-icon`,
+`border-style:solid@data-dragover` on `dropzone` and `vis:visible` on
+`field-error`. `tree-chevron` turns itself under `details[open]`; a tree driven
+by its own state writes `rotate:90@<condition>` on the chevron.
 Across elements, use Standard relation conditions:
 `collapse-content--open@in-data-open`, `opacity:100@peer-checked`.
 
