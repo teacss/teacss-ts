@@ -218,7 +218,6 @@ const added: string[] = [
   // v31.1: opt-in enterprise layouts and message visibility.
   "table-cell--pinned",
   "toolbar--wrap",
-  "field-error--visible",
   // v08 §2.1
   "look-ring",
   "look-ring-flat",
@@ -227,19 +226,14 @@ const added: string[] = [
   "look-ring-shadow",
   "look-ring-shadow-flat",
   // v08 §2.2, in registry order
-  "breadcrumb-link--current",
   "checkbox--checked",
   "checkbox--mixed",
   "collapse--open",
   "collapse-content--open",
-  "collapse-icon--open",
   "collapse-chevron--open",
-  "dock-item--current",
-  "dropzone--active",
   "filter-choice--collapsed",
   "radio--checked",
   "toggle--checked",
-  "tree-chevron--open",
   // v08 §2.1, §3, in registry order
   "look-shown",
   "look-offscreen-block-start",

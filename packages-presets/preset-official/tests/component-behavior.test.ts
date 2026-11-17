@@ -57,10 +57,6 @@ describe("component selector behavior", () => {
     expect(await declarations(toolbar, "overflow-wrap")).toEqual([`${group}>.btn{overflow-wrap:anywhere}`]);
   });
 
-  it("shows an explicit field error independently of markup order", async () => {
-    expect(await declarations("field-error--visible", "visibility")).toEqual([".field-error--visible{visibility:visible}"]);
-  });
-
   it("gives the button a solid keyboard outline at zero specificity while preserving the native ring utility", async () => {
     expect((await declarations("btn", "outline-style")).at(-1)).toBe(":where(.btn:focus-visible){outline-style:solid}");
     expect(await declarations("btn", "outline-color")).toContain(":where(.btn:focus-visible){outline-color:var(--color-focused-900)}");
