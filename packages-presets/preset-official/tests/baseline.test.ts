@@ -56,6 +56,8 @@ const removed = new Set<string>([
   "text-label",
 ]);
 const changed = new Set<string>([
+  // teacss-rs #831: the chevron also turns inside a treegrid toggle.
+  "tree-chevron",
   "icon-crossfade",
   "sheet-motion",
   "sheet--block-start",
@@ -215,6 +217,21 @@ const changed = new Set<string>([
   "menu-indicator",
 ]);
 const added: string[] = [
+  // teacss-rs #831: enterprise recipes.
+  "alert--general",
+  "alert--success",
+  "alert--warning",
+  "alert--failure",
+  "btn-spinner--inline",
+  "carousel--paged",
+  "carousel-nav",
+  "carousel-position",
+  "comfortable",
+  "hit-area",
+  "link",
+  "loading--delayed",
+  "treegrid-label",
+  "treegrid-toggle",
   // v31.1: opt-in enterprise layouts and message visibility.
   "table-cell--pinned",
   "toolbar--wrap",
