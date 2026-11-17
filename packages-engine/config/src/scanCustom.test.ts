@@ -128,3 +128,10 @@ test("a closing brace ends an at-rule with no semicolon", () => {
   expect(css.slice(nested[0]!.start, nested[0]!.end)).toBe("@apply p:4 ");
   expect(scanTopLevelAtRules('@media (a } b);@source "x";').map((rule) => rule.name)).toEqual(["media", "source"]);
 });
+
+test("reads a custom property whose name has non-ASCII characters, as teacss-rs does", () => {
+  const css = '.a { --\u00e9 : a // b;\n}\n@safelist "m:2";';
+  expect(blankLineComments(css, "braced")).toBe(css);
+  expect(blankLineComments(".a { --a\u00e9b\u3000: a // b;\n}", "braced")).toBe(".a { --a\u00e9b\u3000: a // b;\n}");
+  expect(blankLineComments(".a { color: a // b;\n}", "braced")).toBe(`.a { color: a ${" ".repeat(5)}\n}`);
+});

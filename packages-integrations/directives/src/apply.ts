@@ -330,7 +330,7 @@ function hoist(hoisted: string[], css: string) {
 }
 
 function removeQuotes(value: string) {
-  return value.replace(/^(['"])(.*)\1$/, "$2");
+  return value.replace(/^(['"])([\s\S]*)\1$/, "$2");
 }
 
 function removeComments(value: string) {
