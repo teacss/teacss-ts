@@ -208,6 +208,8 @@ export interface BaseContext<Theme extends object = object> {
 export interface PreflightContext<Theme extends object = object> extends BaseContext<Theme> {
   /** Utilities produced for this generate() call after postprocessing, including cache hits and excluding preflights. */
   generated?: readonly StringifiedUtil<Theme>[];
+  /** Safelist entries starting with `--`, trimmed and in safelist order; empty when the call passes `safelist: false`. They name variables to keep and generate no utility. */
+  safelistVariables?: readonly string[];
 }
 
 export interface SafeListContext<Theme extends object = object> extends BaseContext<Theme> {}
@@ -482,6 +484,8 @@ export interface ConfigBase<Theme extends object = object> {
   /**
    * Utilities always included in generation, unless `safelist: false` is passed.
    * Static entries and callback results support `{a;b}@condition` groups.
+   * An entry starting with `--` is a variable entry: it generates no utility and
+   * reaches preflights as `PreflightContext.safelistVariables`.
    */
   safelist?: (string | ((context: SafeListContext<Theme>) => Arrayable<string>))[];
 
@@ -1050,7 +1054,7 @@ export interface GenerateOptions<T extends boolean> {
   preflights?: boolean;
 
   /**
-   * Includes safelist
+   * Includes safelist entries, variable entries included
    */
   safelist?: boolean;
 

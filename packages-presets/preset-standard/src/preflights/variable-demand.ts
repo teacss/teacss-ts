@@ -35,3 +35,10 @@ export function referencedVariableClosure(prefixedInitialKeys: Iterable<string>,
   }
   return includedKeys;
 }
+
+/** Theme variable identities a `--` safelist entry keeps: one exact name, or every name under a stem ending in `-*`. */
+export function keptThemeVariables(identities: ReadonlySet<string>, entry: string): string[] {
+  if (!entry.endsWith("*")) return identities.has(entry) ? [entry] : [];
+  const stem = entry.slice(0, -1);
+  return stem.endsWith("-") ? [...identities].filter((identity) => identity.startsWith(stem)) : [];
+}

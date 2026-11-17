@@ -2474,6 +2474,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     }
     if (isStale()) return retry();
 
+    const safelistVariables: string[] = [];
     try {
       if (safelist) {
         const safelistContext: SafeListContext<Theme> = {
@@ -2490,8 +2491,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
             if (!trimmedS) continue;
             const members = trimmedS.includes("{") ? expandInputGroups(new Set([trimmedS])) : [trimmedS];
             for (const member of members) {
+              if (member.startsWith("--")) appendOwn(safelistVariables, member);
               // Safelist guarantees presence; it must not inflate source occurrence counts.
-              if (!tokens.has(member)) tokens.add(member);
+              else if (!tokens.has(member)) tokens.add(member);
             }
           }
         }
@@ -2593,6 +2595,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         const preflightContext: PreflightContext<Theme> = {
           generator: this,
           generated: this.copyValidatedStringifiedUtils(generated, false),
+          safelistVariables,
           theme: config.theme,
         };
 

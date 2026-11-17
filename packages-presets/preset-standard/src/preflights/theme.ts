@@ -8,7 +8,7 @@ import { configuredRolePalettes, roleEntries, validateRolePalettes } from "../ro
 import { themeVariables } from "../theme-variables";
 import type { PresetStandardOptions, Theme } from "../types";
 import { resetPreflightCSS } from "./reset";
-import { type ModeBlock, prefixedEntries, referencedVariableClosure } from "./variable-demand";
+import { keptThemeVariables, type ModeBlock, prefixedEntries, referencedVariableClosure } from "./variable-demand";
 
 const resetPreflightVariableReferences = extractCssVariableReferences(resetPreflightCSS);
 
@@ -26,7 +26,7 @@ export function preflightColorScheme(options: PresetStandardOptions): Preflight<
 
 export function preflightTheme(options: PresetStandardOptions): Preflight<Theme> {
   return {
-    getCSS({ generated = [], theme, generator }) {
+    getCSS({ generated = [], safelistVariables = [], theme, generator }) {
       validateContextNames(theme);
       validateRolePalettes(generator.config, options);
       const { base, modes } = themeVariables(theme, options);
@@ -42,18 +42,21 @@ export function preflightTheme(options: PresetStandardOptions): Preflight<Theme>
         entries: roleEntries(role, palette),
       }));
       const variablePrefix = options.variablePrefix ?? "T-";
-      const included =
-        options.preflight === "on-demand"
-          ? referencedVariableClosure(
-              [...resetPreflightVariableReferences, ...generated.flatMap((utility) => extractCssVariableReferences(utility[2])), ...generated.flatMap((utility) => utility[4]?.custom?.preflightKeys ?? []).map((key) => decodeCssIdentifier(rewriteInternalVariableName(key, variablePrefix)))],
-              [...blocks, ...roleBlocks],
-              variablePrefix,
-            )
-          : undefined;
+      const identity = (key: string) => decodeCssIdentifier(rewriteInternalVariableName(key, variablePrefix));
+      const allBlocks = [...blocks, ...roleBlocks];
+      let included: Set<string> | undefined;
+      if (options.preflight === "on-demand") {
+        const themeIdentities = safelistVariables.length ? new Set(allBlocks.flatMap((block) => block.entries.map(([key]) => identity(key)))) : new Set<string>();
+        included = referencedVariableClosure(
+          [...resetPreflightVariableReferences, ...generated.flatMap((utility) => extractCssVariableReferences(utility[2])), ...generated.flatMap((utility) => utility[4]?.custom?.preflightKeys ?? []).map(identity), ...safelistVariables.flatMap((entry) => keptThemeVariables(themeIdentities, entry))],
+          allBlocks,
+          variablePrefix,
+        );
+      }
       const points = toArray(getOwn(theme, "preflightRoot") ?? []).flatMap(splitTopLevelCommas);
-      return [...blocks, ...roleBlocks]
+      return allBlocks
         .map((block) => {
-          const entries = block.entries.filter(([key]) => !included || included.has(decodeCssIdentifier(rewriteInternalVariableName(key, variablePrefix))));
+          const entries = block.entries.filter(([key]) => !included || included.has(identity(key)));
           if (!entries.length) return "";
           return `${declarationSelector(block.selector, points)}{${entriesToCss(prefixedEntries(entries, variablePrefix))}}`;
         })

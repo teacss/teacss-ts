@@ -64,9 +64,13 @@ axis needs its own width. To change axes at a breakpoint, set the old width to
 
 Preflight emits low-specificity reset rules and theme variables. The default,
 `preflight: "on-demand"`, limits variables to referenced keys (including the
-reset's sans and monospace families). Set `preflight: true` to emit every theme
-and `@custom` variable for CSS or inline styles that read them directly, or
-`preflight: false` to disable both.
+reset's sans and monospace families). To keep variables that only scripts read,
+list them in `@safelist` with a leading `--`: an exact name keeps one variable,
+and a name ending in `-*` keeps every variable with that prefix, as in
+`@safelist "--color-office-* --color-retail-900";`. Kept variables bring their
+alias targets and per-mode values, and generate no class. Set
+`preflight: true` to emit every theme and `@custom` variable for CSS or inline
+styles that read them directly, or `preflight: false` to disable both.
 
 Selecting `@presets "standard"` also normalizes headings, links, lists, media,
 tables, horizontal rules, code typography, and form-control typography. Headings
