@@ -205,8 +205,9 @@ preserving width. Applications own timing, completion/error feedback and cleanup
 Supply an accessible status. `aria-busy` does not disable an action; use native
 `disabled` or implement `aria-disabled` behavior in the controller. A busy button
 is not dimmed by `disabled` or `aria-disabled`. `btn-spinner--inline` keeps the
-label: the spinner sits in the flow beside it and appears 500ms after `aria-busy`,
-so the controller can mount it at once.
+label: keep the spinner mounted, where it reserves its space beside the label,
+and it appears 500ms after `aria-busy` turns on. A spinner inserted in the same
+update as `aria-busy` appears at once.
 
 The following markup shows the pending state after the delay:
 
@@ -291,7 +292,8 @@ width: set it on a table, a toolbar or a single control. It sets
 inside a compact region follow too. `comfortable` resets those properties, so a
 region inside `compact` returns to the default metrics. An ordinary utility such
 as `min-h:8` restores one control. `hit-area` adds a 44px touch target on coarse
-pointers without changing the control's size. Reducing
+pointers without changing the control's size. It draws the target with `::before`,
+so do not put it on `toggle`, `checkbox` or `radio`, which already use that. Reducing
 root `--spacing` reduces spacing while content can keep the control taller than
 that minimum; font size and line height do not shrink.
 `textarea` retains its 20-unit minimum. If an explicit height should be smaller
@@ -361,8 +363,10 @@ rows with sibling directories, `tree-icon` sizes decorative icons, and
 use links for navigation and do not add `role="tree"` without its keyboard model.
 
 In a `role="treegrid"` table, `treegrid-label` indents a row header by its row's
-`aria-level` (20px per level, up to level 8) and `treegrid-toggle` is the 20px
-expand button; a `tree-chevron` inside it turns with the row's `aria-expanded`.
+`aria-level` (20px per level, up to level 8; deeper rows are not indented) and
+`treegrid-toggle` is the 20px expand button; a `tree-chevron` inside it turns with
+the row's `aria-expanded`. As with `role="tree"`, supply the treegrid keyboard
+model before you add the role.
 
 The ordinary `select` indicator stays downward-pointing at inline-end in LTR,
 RTL and nested direction overrides.
@@ -515,8 +519,9 @@ padding at both the base and sm breakpoints.
 `carousel` contains scrolling on the horizontal axis; `carousel--vertical`
 reuses `scroll-y` to contain vertical scrolling and allow block-axis shrinking.
 Both pad `p:1 scroll-p:1`, so an edge item's focus ring stays in view without a
-negative margin; `tab-list` does the same. `carousel--paged` shows one item at a
-time with no scroll snapping; pair it with `carousel-nav` for Previous and Next
+negative margin; `tab-list` does the same. `carousel--paged` turns the carousel
+into a clipped grid with no scroll snapping, for a consumer that renders only the
+current item; pair it with `carousel-nav` for Previous and Next
 and `carousel-position` for a tabular "Item 1 of 4" the consumer announces.
 
 Icon slots take an `svg` or an Icons glyph, an element whose class list has a
@@ -622,6 +627,8 @@ filters do not drive its collapsing or reset visibility. Checkboxes (or
 text, and floors every cell at a 32px row plus the row line. Rows stay one step
 taller than the controls in them: `compact` on the table, or on one cell, makes
 its controls 24px with 4px above and below, and text rows match their height.
+`table-cell--pinned` and the `table--pin-cols` cells take `bg-color:inherit`, so a
+pinned cell on an opaque row shows the row's fill as other cells scroll under it.
 `table-sort` is a sortable header: it reserves the inline end for a 12px chevron
 at 40% opacity, and the consumer attaches the direction looks to the state it
 exposes: `table-sort table-sort--ascending@aria-[sort=ascending]

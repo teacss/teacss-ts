@@ -209,7 +209,7 @@ const rows = [
               </tr>
             </thead>
             <tbody className="table-body">
-              <tr aria-expanded="true" aria-level={1} aria-selected="false" className="table-row bg-color:neutral-100 bg-color:neutral-300@hover@hover-hover bg-color:primary-200@aria-selected">
+              <tr aria-expanded="true" aria-level={1} aria-selected="false" className="table-row bg-color:neutral-100 bg-color:neutral-300@hover@hover-hover bg-color:primary-200@aria-selected bg-color:primary-300@aria-selected@hover@hover-hover">
                 <th scope="row">
                   <span className="treegrid-label">
                     <button aria-label="Collapse Operations" className="treegrid-toggle" type="button">
@@ -222,7 +222,7 @@ const rows = [
                 </th>
                 <td className="table-numeric">185,000.00</td>
               </tr>
-              <tr aria-level={2} aria-selected="true" className="table-row bg-color:neutral-100 bg-color:neutral-300@hover@hover-hover bg-color:primary-200@aria-selected">
+              <tr aria-level={2} aria-selected="true" className="table-row bg-color:neutral-100 bg-color:neutral-300@hover@hover-hover bg-color:primary-200@aria-selected bg-color:primary-300@aria-selected@hover@hover-hover">
                 <th scope="row">
                   <span className="treegrid-label">
                     <span className="tree-spacer" />

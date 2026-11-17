@@ -159,7 +159,7 @@ const rows = [
   ]),
   specimenRow("busy with its label", [
     {
-      caption: "btn-spinner--inline — the label stays, the spinner holds its place and appears 500ms after aria-busy",
+      caption: "btn-spinner--inline — shown already busy: the label stays and the mounted spinner sits beside it; it appears 500ms after aria-busy turns on",
       node: (
         <button aria-busy="true" aria-disabled="true" className="btn btn--primary" type="button">
           <span>Submit for review</span>
