@@ -13,8 +13,8 @@ import { officialStory, portableOfficialCode } from "./officialLearning";
 const pages = [...new Glob("{commons,components}/*.stories.tsx").scanSync({ cwd: import.meta.dir, absolute: true })].sort();
 
 describe("Official in-page learning", () => {
-  it("keeps all 71 leaves and only serializable page state", async () => {
-    expect(pages).toHaveLength(71);
+  it("keeps all 72 leaves and only serializable page state", async () => {
+    expect(pages).toHaveLength(72);
     let scenes = 0;
     for (const page of pages) {
       const module = await import(page);
@@ -65,6 +65,7 @@ describe("Official in-page learning", () => {
       "aria-disabled",
       "press-color",
       "compact",
+      "btn-spinner-inline",
     ]);
     const page = Btn.meta.input.render?.({ scene: "disabled" }, {} as never);
     const html = renderStoryNode(page);
