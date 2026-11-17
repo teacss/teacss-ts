@@ -101,6 +101,27 @@ describe("resolveEntryConfig", () => {
     expect(config.safelist).toEqual(["bg-color:red-500", "p:4@hover", "m:2@md", "text-color:white@md"]);
   });
 
+  test("@safelist entries starting with -- keep theme variables without generating rules", async () => {
+    const { createGenerator } = await import("@teacss/core");
+    const { config } = await resolveEntryConfig(
+      `
+@presets "@teacss/preset-standard";
+@safelist "--color-office-* --color-red-900 p:4";
+@custom { --color-office-500: #0f766e; --color-office-900: #134e4a; }
+@teacss;
+`,
+      here,
+    );
+    expect(config.safelist).toEqual(["--color-office-*", "--color-red-900", "p:4"]);
+
+    const gen = await createGenerator(config);
+    const result = await gen.generate("", { minify: true });
+
+    expect([...result.matched]).toEqual(["p:4"]);
+    for (const variable of ["--color-office-500", "--color-office-900", "--color-red-900"]) expect(result.css).toContain(`${variable}:`);
+    expect(result.css).not.toContain("--color-red-800:");
+  });
+
   test("@safelist collapses duplicate tokens across directives", async () => {
     const { config } = await resolveEntryConfig(`@safelist "p:1 p:1";\n@safelist "p:1 m:2";\n@teacss;`, here);
     expect(config.safelist).toEqual(["p:1", "m:2"]);

@@ -55,9 +55,11 @@ unmatched without warnings.
 ## Generation
 
 `generate()` accepts tokens and configured safelist entries. Safelists support
-group syntax such as `{p:4;m:2}@hover`; pass
-`safelist: false` to omit them for a call. For a large direct token set, pass a
-positive `tokenConcurrency` limit. Output order remains deterministic.
+group syntax such as `{p:4;m:2}@hover`. An entry that starts with `--` is a
+variable entry: it generates no rule, is never reported as unmatched, and
+reaches preflights as `safelistVariables` in their context. Pass
+`safelist: false` to omit both kinds for a call. For a large direct token set,
+pass a positive `tokenConcurrency` limit. Output order remains deterministic.
 
 ```ts
 await generator.generate(tokens, { tokenConcurrency: 256 });
