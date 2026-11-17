@@ -46,6 +46,7 @@ export const selectShortcuts: CustomShortcut[] = [
       "appearance:auto@[[size]]",
       "bg-image:none@[[size]]",
       "p-e:3@[[size]]",
+      "look-ring-solid@[:where(&:focus-visible)]",
     ],
   ],
   [

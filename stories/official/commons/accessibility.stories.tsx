@@ -32,9 +32,9 @@ const rows = [
       ),
     },
     {
-      caption: "look-ring@focus-visible · focused-900 — Choose the site's focused palette at the point of use; keyboard focus still controls when the outline appears.",
+      caption: "look-ring-solid@focus-visible — Draw a solid focused-900 outline; the focused palette follows primary unless the site binds it.",
       node: (
-        <button className={`look-ring@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible ${FRAME}`} type="button">
+        <button className={`look-ring-solid@focus-visible ${FRAME}`} type="button">
           Themed focus
         </button>
       ),
@@ -96,7 +96,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--accessibility", rows, ["look-ring", "look-ring-flat", "look-ring-inset", "look-ring-focused-900", "look-ring-shadow", "look-ring-shadow-flat", "look-ring-shadow-within", "focus-on-a-wrapper", "sr-only-sr-visible"], learningRules, "accessibility"),
+  ...officialStory("official-commons--accessibility", rows, ["look-ring", "look-ring-flat", "look-ring-inset", "look-ring-solid", "look-ring-shadow", "look-ring-shadow-flat", "look-ring-shadow-within", "focus-on-a-wrapper", "sr-only-sr-visible"], learningRules, "accessibility"),
 });
 
 export const Accessibility = meta.story({ name: "accessibility" });

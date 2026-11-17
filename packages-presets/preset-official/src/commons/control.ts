@@ -42,7 +42,10 @@ export const controlShortcuts: CustomShortcut[] = [
   ],
   ["checkable-base", [...nativeFieldDisabled, "appearance:none", "box-sizing:border-box", "d:inline-block", "pos:relative", "vertical-align:middle", "flex-shrink:0", "cursor:pointer"]],
   ["control-base", ["center-flex-inline", "control-icon", ...nativeControlDisabled, ...responsiveControlText, "flex-shrink:0", controlGap(2), "white-space:nowrap", "rd:2x", "border-width:1", "font-weight:5x", "cursor:pointer"]],
-  ["field-base", [...responsiveControlText, "font-family:inherit", ...nativeFieldDisabled, "inline-size:100%", "min-inline-size:0", "rd:2x", "border-width:1", controlInline("p-inline", 3), controlBlock("p-block", 1), "block-size:auto", ...controlSize("min-block-size", 9, 8)]],
+  [
+    "field-base",
+    [...responsiveControlText, "font-family:inherit", ...nativeFieldDisabled, "inline-size:100%", "min-inline-size:0", "rd:2x", "border-width:1", controlInline("p-inline", 3), controlBlock("p-block", 1), "block-size:auto", ...controlSize("min-block-size", 9, 8), "look-ring-solid@[:where(&:focus-visible)]"],
+  ],
   // 24px controls with 14/20 text at every width, for table rows and toolbars;
   // set on a container, every control inside follows.
   [

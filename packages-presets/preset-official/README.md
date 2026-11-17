@@ -13,7 +13,7 @@ no theme tokens. Components use numbered role colors directly:
 
 Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
 
-The roles are primary (ink), neutral (gray), focused (follows neutral), success
+The roles are primary (ink), neutral (gray), focused (follows primary), success
 (jade), warning (amber), failure (red), and general (blue). Declare available
 palettes centrally with `@primary "red,blue";`, then select with
 `data-css-primary="red"`. Components keep their color classes when the theme changes.
@@ -187,7 +187,7 @@ with every built-in primary choice and default neutral and state palettes.
 | `btn--general`, `btn--success`, `btn--warning`, `btn--failure` | role-900 | neutral-100 | transparent | role-950 | role-950, inset-shadow:1x |
 
 Hover colors change over 100ms only on hover-capable devices. Pressed feedback
-applies immediately without scaling. Focus uses `look-ring` and `focused-900`.
+applies immediately without scaling. Focus uses `look-ring-solid`: a solid 2px `focused-900` outline.
 `btn--large` sets a 48px minimum height, 24px inline padding and `label-4x`
 for marketing. Application labels stay within 1x–3x; enlarge hit areas separately.
 Ordinary controls retain their small-screen 16px text.
@@ -233,6 +233,7 @@ pointer and cursor policy stay on the base.
 | `look-offscreen-block-start` / `-block-end` | `translate-y:-100%` / `100%` |
 | `look-offscreen-inline-start` / `-inline-end` | `translate-x:-100%` / `100%`, mirrored in RTL |
 | `look-ring` / `look-ring-flat` / `look-ring-inset` | native `outline-style:auto`, 2px width, 2px / 0px / -2px offset |
+| `look-ring-solid` | solid 2px `focused-900` outline with a 2px offset; `btn` takes it on `:focus-visible`, and `input`, `textarea`, `select`, `breadcrumb-link` and `pagination-link` take it at zero specificity so a ring on the same element replaces it; `input-shell` draws it when its direct input or textarea has keyboard focus |
 | `look-ring-shadow` / `look-ring-shadow-flat` | 2px shadow ring with a 1px / 0px gap, native outline removed, solid `Highlight` outline in forced colors |
 
 ```html
@@ -1012,7 +1013,7 @@ background-pattern bg-pattern-checkerboard bg-pattern-checkerboard-grid bg-patte
 chevron       chevron-up chevron-down chevron-left chevron-right
 content       content-wrap content-inline-bounds
 control       choice-marker control-icon checkable-base control-base field-base compact
-look          look-dimmed look-pressed look-faded look-faded-down look-shown look-offscreen-block-start look-offscreen-block-end look-offscreen-inline-start look-offscreen-inline-end look-ring look-ring-flat look-ring-inset look-ring-shadow look-ring-shadow-flat
+look          look-dimmed look-pressed look-faded look-faded-down look-shown look-offscreen-block-start look-offscreen-block-end look-offscreen-inline-start look-offscreen-inline-end look-ring look-ring-flat look-ring-inset look-ring-solid look-ring-shadow look-ring-shadow-flat
 layout        stack-row stack-row-inline stack-column center-flex center-flex-inline center-grid fill-flex fill-absolute fill-fixed scroll-x scroll-y scroll-inline scroll-block
 media         media-cover media-contain media-fluid
 overlay       overlay-bounds overlay-content

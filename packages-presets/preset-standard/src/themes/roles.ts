@@ -1,6 +1,6 @@
 import type { ColorRole } from "../types";
 
-export const ROLE_DEFAULTS = { primary: "ink", neutral: "gray", focused: "neutral", success: "jade", warning: "amber", failure: "red", general: "blue" } as const;
+export const ROLE_DEFAULTS = { primary: "ink", neutral: "gray", focused: "primary", success: "jade", warning: "amber", failure: "red", general: "blue" } as const;
 export const COLOR_ROLES = Object.keys(ROLE_DEFAULTS) as ColorRole[];
 /** The twelve Radix-layout steps, light to dark in the default mode. */
 export const SCALE_STEPS = ["100", "150", "200", "300", "400", "500", "600", "700", "800", "850", "900", "950"] as const;

@@ -127,8 +127,8 @@ Old `@preset`, malformed lists and nested configuration directives fail.
 
 With Standard enabled, `@primary "red,blue";` enables DOM selections through
 `data-css-primary`. The same syntax applies to neutral, success, warning,
-failure and general. Focused follows neutral by default; the site binds it once
-with `@custom focused "primary";` or a palette target. `@focused` lists are removed. Repeated/imported lists union; sources are complete physical palettes
+failure and general. Focused follows primary by default; the site binds it once
+with `@custom focused "neutral";` or a palette target. `@focused` lists are removed. Repeated/imported lists union; sources are complete physical palettes
 with no role dependencies. `@custom` defines base values, `@custom dark` color
 overrides. Whole-theme variants are removed. Configuration failures retain original alias source ranges and
 import/preset dependency paths for editor and development-server recovery.
