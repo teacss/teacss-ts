@@ -53,6 +53,7 @@
     ["official-components--indicator", "story", "official/components", "indicator"],
     ["official-components--join", "story", "official/components", "join"],
     ["official-components--kbd", "story", "official/components", "kbd"],
+    ["official-components--link", "story", "official/components", "link"],
     ["official-components--list", "story", "official/components", "list"],
     ["official-components--listbox", "story", "official/components", "listbox"],
     ["official-components--loading", "story", "official/components", "loading"],

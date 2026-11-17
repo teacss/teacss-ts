@@ -464,7 +464,7 @@ describe("catalogue documentation", () => {
   test("stories use the shared CSF factory authoring pattern", () => {
     const stories = storySources();
 
-    expect(stories).toHaveLength(71);
+    expect(stories).toHaveLength(72);
     expect(stories.every((source) => source.includes('import preview from "#.storybook/preview";'))).toBe(true);
     expect(stories.every((source) => source.includes("const rows = [") && source.includes("preview.meta({") && /officialStory\(\s*"official-[^"]+",\s*rows,/u.test(source) && source.includes("meta.story({"))).toBe(true);
     expect(stories.every((source) => !source.includes("args: { rows"))).toBe(true);
@@ -506,7 +506,7 @@ describe("catalogue documentation", () => {
 
     expect(preview).toMatch(/"official",\s*\[\s*"commons",\s*"components",\s*"\*"\s*\]/u);
     expect(titles.filter((title) => title === "official/commons")).toHaveLength(14);
-    expect(titles.filter((title) => title === "official/components")).toHaveLength(57);
+    expect(titles.filter((title) => title === "official/components")).toHaveLength(58);
     expect(titles.every((title) => title?.startsWith("official/"))).toBe(true);
   });
 
@@ -661,6 +661,14 @@ describe("catalogue correctness", () => {
       "sheet--left",
       "dropdown-panel--popover",
       "dropdown-panel--floating",
+      // teacss-rs #831: enterprise recipes.
+      "alert--general",
+      "alert--success",
+      "alert--warning",
+      "alert--failure",
+      "btn-spinner--inline",
+      "carousel--paged",
+      "loading--delayed",
       // v08 §2.2: component state looks.
       "checkbox--checked",
       "checkbox--mixed",

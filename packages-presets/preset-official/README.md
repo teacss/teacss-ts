@@ -203,7 +203,11 @@ activation immediately, then mount a direct `btn-spinner` child after about
 busy with a spinner hides it with opacity and reveals the centred spinner,
 preserving width. Applications own timing, completion/error feedback and cleanup.
 Supply an accessible status. `aria-busy` does not disable an action; use native
-`disabled` or implement `aria-disabled` behavior in the controller.
+`disabled` or implement `aria-disabled` behavior in the controller. A busy button
+is not dimmed by `disabled` or `aria-disabled`. `btn-spinner--inline` keeps the
+label: keep the spinner mounted, where it reserves its space beside the label,
+and it appears 500ms after `aria-busy` turns on. A spinner inserted in the same
+update as `aria-busy` appears at once.
 
 The following markup shows the pending state after the delay:
 
@@ -285,8 +289,11 @@ width: set it on a table, a toolbar or a single control. It sets
 `--teacss-official-control-*` properties that `btn`, `input`, `file-input`,
 `input-shell` (also `input-shell--grid`) and its affixes, `select`, `tab` and
 `pagination-link` read; non-portalled popups
-inside a compact region follow too. An ordinary utility such as `min-h:8`
-restores one control. Reducing
+inside a compact region follow too. `comfortable` resets those properties, so a
+region inside `compact` returns to the default metrics. An ordinary utility such
+as `min-h:8` restores one control. `hit-area` adds a 44px touch target on coarse
+pointers without changing the control's size. It draws the target with `::before`,
+so do not put it on `toggle`, `checkbox` or `radio`, which already use that. Reducing
 root `--spacing` reduces spacing while content can keep the control taller than
 that minimum; font size and line height do not shrink.
 `textarea` retains its 20-unit minimum. If an explicit height should be smaller
@@ -335,6 +342,9 @@ trigger the outer error.
 </div>
 ```
 
+`input`, `textarea`, `select` and `input-shell` take a `failure-900` border on
+`:user-invalid` or `aria-invalid` (not `aria-invalid="false"`).
+
 Hidden errors reserve space. Applications supply validation, error text and
 accessible associations; use `vis:hidden` to suppress an automatic error, or
 explicit visibility utilities for other structures.
@@ -351,6 +361,12 @@ mirror in RTL and motion runs only when motion-safe. `tree-spacer` aligns leaf
 rows with sibling directories, `tree-icon` sizes decorative icons, and
 `tree-label` allows long names to wrap. Supply branch border colors and emphasis;
 use links for navigation and do not add `role="tree"` without its keyboard model.
+
+In a `role="treegrid"` table, `treegrid-label` indents a row header by its row's
+`aria-level` (20px per level, up to level 8; deeper rows are not indented) and
+`treegrid-toggle` is the 20px expand button; a `tree-chevron` inside it turns with
+the row's `aria-expanded`. As with `role="tree"`, supply the treegrid keyboard
+model before you add the role.
 
 The ordinary `select` indicator stays downward-pointing at inline-end in LTR,
 RTL and nested direction overrides.
@@ -503,7 +519,10 @@ padding at both the base and sm breakpoints.
 `carousel` contains scrolling on the horizontal axis; `carousel--vertical`
 reuses `scroll-y` to contain vertical scrolling and allow block-axis shrinking.
 Both pad `p:1 scroll-p:1`, so an edge item's focus ring stays in view without a
-negative margin; `tab-list` does the same.
+negative margin; `tab-list` does the same. `carousel--paged` turns the carousel
+into a clipped grid with no scroll snapping, for a consumer that renders only the
+current item; pair it with `carousel-nav` for Previous and Next
+and `carousel-position` for a tabular "Item 1 of 4" the consumer announces.
 
 Icon slots take an `svg` or an Icons glyph, an element whose class list has a
 token starting with `icon:`: `alert`, `alert-title`, `badge`, `control-icon` and
@@ -512,6 +531,14 @@ the controls built on it (`btn`, `tab`, `menu-action`, `listbox-option`,
 sizes an `svg` with width and height and a glyph with `font-size`, so
 `font-size:24px` or `w:5 h:5` on the glyph still wins. Write the `icon:` token
 itself on the glyph; a shortcut that expands to it is not recognized.
+
+`alert--general`, `alert--success`, `alert--warning` and `alert--failure` give an
+`alert` a role-900 border, title and leading icon; the description and any
+action keep their own colors, so pair a failure alert with `btn--failure`.
+
+`link` is an inline text link: `primary-900` text, an underline, `primary-950` on
+hover and the solid keyboard ring at zero specificity. `loading--delayed` keeps a
+spinner invisible for its first 500ms, so a quick response never shows it.
 
 `textarea--autosize` disables manual resizing only when `field-sizing:content`
 is supported; otherwise the base textarea retains vertical manual resizing.
@@ -600,6 +627,8 @@ filters do not drive its collapsing or reset visibility. Checkboxes (or
 text, and floors every cell at a 32px row plus the row line. Rows stay one step
 taller than the controls in them: `compact` on the table, or on one cell, makes
 its controls 24px with 4px above and below, and text rows match their height.
+`table-cell--pinned` and the `table--pin-cols` cells take `bg-color:inherit`, so a
+pinned cell on an opaque row shows the row's fill as other cells scroll under it.
 `table-sort` is a sortable header: it reserves the inline end for a 12px chevron
 at 40% opacity, and the consumer attaches the direction looks to the state it
 exposes: `table-sort table-sort--ascending@aria-[sort=ascending]
@@ -1017,7 +1046,7 @@ accessibility  sr-only sr-visible
 background-pattern bg-pattern-checkerboard bg-pattern-checkerboard-grid bg-pattern-crosshatch-art bg-pattern-diagonal-stripes bg-pattern-dense-hatch bg-pattern-diagonal bg-pattern-dot-grid bg-pattern-fine-grain bg-pattern-graph-paper bg-pattern-line-grid bg-pattern-sparse-grain bg-pattern-reverse-diagonal
 chevron       chevron-up chevron-down chevron-left chevron-right
 content       content-wrap content-inline-bounds
-control       choice-marker control-icon checkable-base control-base field-base compact
+control       choice-marker control-icon checkable-base control-base field-base hit-area comfortable compact
 look          look-dimmed look-pressed look-faded look-faded-down look-shown look-offscreen-block-start look-offscreen-block-end look-offscreen-inline-start look-offscreen-inline-end look-ring look-ring-flat look-ring-inset look-ring-solid look-ring-shadow look-ring-shadow-flat
 layout        stack-row stack-row-inline stack-column center-flex center-flex-inline center-grid fill-flex fill-absolute fill-fixed scroll-x scroll-y scroll-inline scroll-block
 media         media-cover media-contain media-fluid
@@ -1042,14 +1071,14 @@ ARIA-disabled inputs. Native vertical Home/End behavior can differ between brows
 Long divider labels can opt into `white-space:normal overflow-wrap:anywhere`.
 
 ```txt
-alert         alert alert-title alert-description
+alert         alert alert-title alert-description alert--general alert--success alert--warning alert--failure
 avatar        avatar avatar-image avatar-fallback avatar-group avatar-group--ring
 badge         badge badge--link
 breadcrumb    breadcrumb breadcrumb-list breadcrumb-item breadcrumb-link breadcrumb-current
-btn           btn btn--primary btn--outline btn--neutral btn--minimal btn--general btn--success btn--warning btn--failure btn--large btn-spinner
+btn           btn btn--primary btn--outline btn--neutral btn--minimal btn--general btn--success btn--warning btn--failure btn--large btn-spinner btn-spinner--inline
 calendar      calendar calendar-header calendar-grid calendar-weekday calendar-cell calendar-day
 card          card card-header card-body card-footer card-title card-description card-action card-media card-overlay card--side
-carousel      carousel-root carousel carousel--vertical carousel-item carousel-control carousel-control--start carousel-control--end
+carousel      carousel-root carousel carousel--vertical carousel-item carousel-control carousel-control--start carousel-control--end carousel--paged carousel-nav carousel-position
 chat          chat chat--start chat--end chat-media chat-header chat-footer chat-bubble
 checkbox      checkbox checkbox--checked checkbox--mixed checkbox-control checkbox-indicator checkbox-indicator-mixed
 collapse      collapse collapse-title collapse-icon collapse-content collapse-folds collapse-marker-reset collapse-chevron collapse-motion collapse--open collapse-content--open collapse-chevron--open
@@ -1069,9 +1098,10 @@ hero          hero hero-content hero-actions hero-decoration
 indicator     indicator indicator-item indicator-item--start indicator-item--center indicator-item--end indicator-item--top indicator-item--middle indicator-item--bottom
 join          join join--block join-separator join-text
 kbd           kbd kbd-group
+link          link
 list          list list-row list-content list-media list-media--icon list-media--image list-title list-description list-col-wrap
 listbox       listbox listbox-option listbox-group listbox-empty
-loading       loading-shell loading
+loading       loading-shell loading loading--delayed
 menu          menu menu--horizontal menu-item menu-action menu-indicator menu-label menu-submenu menu-separator menu-shortcut
 meter         meter meter-header meter-value meter-track meter-indicator
 mockup        mockup-code mockup-code-header mockup-code-title mockup-code-language mockup-code-actions mockup-code-body mockup-phone mockup-phone-camera mockup-phone-display
@@ -1099,7 +1129,7 @@ toast         toast toast-list toast-motion toast--shown
 toggle        toggle toggle--checked
 toolbar       toolbar toolbar-group toolbar-separator toolbar--vertical
 tooltip       tooltip tooltip-content tooltip-content--top tooltip-content--bottom tooltip-content--inline-start tooltip-content--inline-end tooltip-content--motion
-tree          tree tree-item tree-disclosure tree-summary tree-branch tree-row tree-chevron tree-spacer tree-icon tree-label
+tree          tree tree-item tree-disclosure tree-summary tree-branch tree-row tree-chevron tree-spacer tree-icon tree-label treegrid-label treegrid-toggle
 ```
 
 The TypeScript authoring sources live in `src/commons` and `src/components`.

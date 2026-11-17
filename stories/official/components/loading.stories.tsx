@@ -63,11 +63,24 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("delayed", [
+    {
+      caption: "loading--delayed — appears 500ms after it is inserted, so a quick response shows no spinner",
+      node: (
+        <span className="stack-row-inline gap:2 label-2x text-color:neutral-950">
+          <span aria-hidden="true" className="loading loading--delayed">
+            <LoaderCircleIcon className="d:block w:100% h:100%" />
+          </span>
+          Checking the balance
+        </span>
+      ),
+    },
+  ]),
 ];
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--loading", rows, ["loading-shell-loading", "muted-tone", "btn-loading", "inline-loading-aligns-with-surrounding-text", "loading-w-12"], learningRules, "loading"),
+  ...officialStory("official-components--loading", rows, ["loading-shell-loading", "muted-tone", "btn-loading", "inline-loading-aligns-with-surrounding-text", "loading-w-12", "loading-delayed"], learningRules, "loading"),
 });
 
 export const Loading = meta.story({ name: "loading" });

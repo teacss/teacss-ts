@@ -54,11 +54,36 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("state alerts", [
+    {
+      caption: "alert--failure · alert--warning · alert--success · alert--general — a state border, title and icon color; the description keeps its own",
+      node: (
+        <div className="stack-column gap:3 w:[28rem] max-w:100%">
+          <div className="alert alert--failure" role="alert">
+            <h3 className="alert-title">Delete failed</h3>
+            <p className="alert-description">The record is locked by another reviewer.</p>
+          </div>
+          <div className="alert alert--warning">
+            <h3 className="alert-title">Budget exceeds the limit</h3>
+            <p className="alert-description">Submitting sends it to a second approver.</p>
+          </div>
+          <div className="alert alert--success">
+            <h3 className="alert-title">Import finished</h3>
+            <p className="alert-description">412 rows were added.</p>
+          </div>
+          <div className="alert alert--general">
+            <h3 className="alert-title">Scheduled maintenance</h3>
+            <p className="alert-description">Reports refresh after 02:00 UTC.</p>
+          </div>
+        </div>
+      ),
+    },
+  ]),
 ];
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--alert", rows, ["alert", "alert-2", "alert-gap-2-p-2-rd-0"], learningRules, "alert"),
+  ...officialStory("official-components--alert", rows, ["alert", "alert-2", "alert-gap-2-p-2-rd-0", "alert-failure-alert-warning-alert-success-alert-general"], learningRules, "alert"),
 });
 
 export const Alert = meta.story({ name: "alert" });

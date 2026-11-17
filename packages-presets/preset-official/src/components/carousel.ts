@@ -8,4 +8,7 @@ export const carouselShortcuts: CustomShortcut[] = [
   ["carousel-control", ["pos:absolute"]],
   ["carousel-control--start", ["i-y:0", "m-y:auto", "i-s:1", "i-s:-12@md"]],
   ["carousel-control--end", ["i-y:0", "m-y:auto", "i-e:1", "i-e:-12@md"]],
+  ["carousel--paged", ["d:grid@[.carousel&]", "overflow:hidden@[.carousel&]", "scroll-snap-type:none@[.carousel&]", "min-inline-size:0@[.carousel&>.carousel-item]"]],
+  ["carousel-nav", ["stack-row", "flex-wrap:wrap", "gap:2", "min-inline-size:0"]],
+  ["carousel-position", ["label-2x", "font-variant-numeric:tabular-nums", "m-x:auto"]],
 ];

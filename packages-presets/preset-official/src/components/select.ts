@@ -14,6 +14,7 @@ export const selectShortcuts: CustomShortcut[] = [
       ...responsiveControlText,
       "font-family:inherit",
       ...nativeFieldDisabled,
+      "border-color:failure-900@[&:is(:user-invalid,[aria-invalid]:where(:not([aria-invalid=false])))]",
       "box-sizing:border-box",
       "d:block",
       "w:100%",

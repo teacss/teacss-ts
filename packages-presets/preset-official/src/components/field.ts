@@ -58,6 +58,7 @@ export const fieldShortcuts: CustomShortcut[] = [
     "input-shell",
     [
       "field-base",
+      "border-color:failure-900@[&:has(>:is(input,textarea,select):is(:user-invalid,[aria-invalid]:where(:not([aria-invalid=false]))))]",
       "stack-row-inline",
       "gap:2",
       "cursor:text",

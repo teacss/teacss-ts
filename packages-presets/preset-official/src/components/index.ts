@@ -26,6 +26,7 @@ import { heroShortcuts } from "./hero";
 import { indicatorShortcuts } from "./indicator";
 import { joinShortcuts } from "./join";
 import { kbdShortcuts } from "./kbd";
+import { linkShortcuts } from "./link";
 import { listShortcuts } from "./list";
 import { listboxShortcuts } from "./listbox";
 import { loadingShortcuts } from "./loading";
@@ -84,6 +85,7 @@ export const componentsShortcuts: CustomShortcut[] = [
   ...indicatorShortcuts,
   ...joinShortcuts,
   ...kbdShortcuts,
+  ...linkShortcuts,
   ...listShortcuts,
   ...listboxShortcuts,
   ...loadingShortcuts,
