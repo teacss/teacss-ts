@@ -363,7 +363,8 @@ rows with sibling directories, `tree-icon` sizes decorative icons, and
 use links for navigation and do not add `role="tree"` without its keyboard model.
 
 In a `role="treegrid"` table, `treegrid-label` indents a row header by its row's
-`aria-level` (20px per level, up to level 8; deeper rows are not indented) and
+`aria-level` (20px per level, up to level 16; set `--teacss-official-tree-level`
+yourself for deeper rows) and
 `treegrid-toggle` is the 20px expand button; a `tree-chevron` inside it turns with
 the row's `aria-expanded`. As with `role="tree"`, supply the treegrid keyboard
 model before you add the role.
@@ -533,8 +534,10 @@ sizes an `svg` with width and height and a glyph with `font-size`, so
 itself on the glyph; a shortcut that expands to it is not recognized.
 
 `alert--general`, `alert--success`, `alert--warning` and `alert--failure` give an
-`alert` a role-900 border, title and leading icon; the description and any
-action keep their own colors, so pair a failure alert with `btn--failure`.
+`alert` a role-900 border, title and leading icon. The title may be a direct child
+or grouped once with the description, which leaves the action its own column; a
+nested alert keeps its own colors. The description and any action keep their own
+colors, so pair a failure alert with `btn--failure`.
 
 `link` is an inline text link: `primary-900` text, an underline, `primary-950` on
 hover and the solid keyboard ring at zero specificity. `loading--delayed` keeps a

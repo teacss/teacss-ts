@@ -4,44 +4,92 @@
     {
       "layer": "shortcuts",
       "kind": "moved",
+      "block": "tr[aria-level=\"10\"] .treegrid-label{--teacss-official-tree-level:9}",
+      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The aria-level rules keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
+    },
+    {
+      "layer": "shortcuts",
+      "kind": "moved",
+      "block": "tr[aria-level=\"11\"] .treegrid-label{--teacss-official-tree-level:10}",
+      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The aria-level rules keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
+    },
+    {
+      "layer": "shortcuts",
+      "kind": "moved",
+      "block": "tr[aria-level=\"12\"] .treegrid-label{--teacss-official-tree-level:11}",
+      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The aria-level rules keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
+    },
+    {
+      "layer": "shortcuts",
+      "kind": "moved",
+      "block": "tr[aria-level=\"13\"] .treegrid-label{--teacss-official-tree-level:12}",
+      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The aria-level rules keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
+    },
+    {
+      "layer": "shortcuts",
+      "kind": "moved",
+      "block": "tr[aria-level=\"14\"] .treegrid-label{--teacss-official-tree-level:13}",
+      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The aria-level rules keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
+    },
+    {
+      "layer": "shortcuts",
+      "kind": "moved",
+      "block": "tr[aria-level=\"15\"] .treegrid-label{--teacss-official-tree-level:14}",
+      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The aria-level rules keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
+    },
+    {
+      "layer": "shortcuts",
+      "kind": "moved",
+      "block": "tr[aria-level=\"16\"] .treegrid-label{--teacss-official-tree-level:15}",
+      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The aria-level rules keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
+    },
+    {
+      "layer": "shortcuts",
+      "kind": "moved",
       "block": "tr[aria-level=\"2\"] .treegrid-label{--teacss-official-tree-level:1}",
-      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The seven keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
+      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The aria-level rules keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
     },
     {
       "layer": "shortcuts",
       "kind": "moved",
       "block": "tr[aria-level=\"3\"] .treegrid-label{--teacss-official-tree-level:2}",
-      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The seven keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
+      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The aria-level rules keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
     },
     {
       "layer": "shortcuts",
       "kind": "moved",
       "block": "tr[aria-level=\"4\"] .treegrid-label{--teacss-official-tree-level:3}",
-      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The seven keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
+      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The aria-level rules keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
     },
     {
       "layer": "shortcuts",
       "kind": "moved",
       "block": "tr[aria-level=\"5\"] .treegrid-label{--teacss-official-tree-level:4}",
-      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The seven keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
+      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The aria-level rules keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
     },
     {
       "layer": "shortcuts",
       "kind": "moved",
       "block": "tr[aria-level=\"6\"] .treegrid-label{--teacss-official-tree-level:5}",
-      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The seven keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
+      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The aria-level rules keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
     },
     {
       "layer": "shortcuts",
       "kind": "moved",
       "block": "tr[aria-level=\"7\"] .treegrid-label{--teacss-official-tree-level:6}",
-      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The seven keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
+      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The aria-level rules keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
     },
     {
       "layer": "shortcuts",
       "kind": "moved",
       "block": "tr[aria-level=\"8\"] .treegrid-label{--teacss-official-tree-level:7}",
-      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The seven keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
+      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The aria-level rules keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
+    },
+    {
+      "layer": "shortcuts",
+      "kind": "moved",
+      "block": "tr[aria-level=\"9\"] .treegrid-label{--teacss-official-tree-level:8}",
+      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The aria-level rules keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
     }
   ]
 }
