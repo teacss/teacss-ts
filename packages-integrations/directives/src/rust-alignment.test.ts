@@ -62,3 +62,33 @@ it("blanks the line comments in --at-apply even when it is not an apply variable
   await transformDirectives(t, generator, { applyVariable: false }, "a.scss");
   expect(t.toString()).toBe('.a { --at-apply: 0.25rem // theme("spacing");\n}');
 });
+
+it("stops at the first syntax error in text order, as teacss-rs parses it", async () => {
+  const apply = ".a { --at-apply: m:2; }";
+  await expect(transform(`${apply}\n@x "abc`, "a.css")).rejects.toThrow("CSS statement has no semicolon or block in a.css");
+  await expect(transform(`@x "abc\n${apply}`, "a.css")).rejects.toThrow("CSS statement has no semicolon or block in a.css");
+  await expect(transform(`.b { content: "x\n; }\n${apply}`, "a.css")).rejects.toThrow("CSS block is not closed in a.css");
+  expect(await transform(`${apply}\n@x "abc`, "a.scss")).toBe('.a { margin:calc(var(--spacing) * 2); }\n@x "abc');
+  await expect(transform(`${apply}\n/* x`, "a.css")).rejects.toThrow("unclosed CSS comment in a.css");
+  await expect(transform(`/* x\n${apply}`, "a.css")).rejects.toThrow("unclosed CSS comment in a.css");
+  await expect(transform(".a { --at-apply: m:2; /* x }", "a.scss")).rejects.toThrow("unclosed CSS comment in a.scss");
+  await expect(transform(".a /* y { --at-apply: m:2; }", "a.css")).rejects.toThrow("unclosed CSS comment in a.css");
+  await expect(transform(".a { --at-apply: m:2; background: url(x }", "a.css")).rejects.toThrow("CSS block is not closed in a.css");
+  await expect(transform(`}\n.a { --at-apply: m:2; background: url(x }`, "a.css")).rejects.toThrow("unexpected closing brace in a.css");
+  await expect(transform(`${".a{".repeat(513)}--at-apply: m:2;${"}".repeat(513)}`, "a.css")).rejects.toThrow("CSS blocks nest deeper than 512 levels in a.css");
+  await expect(transform(`}${".a{".repeat(513)}--at-apply: m:2;${"}".repeat(513)}`, "a.css")).rejects.toThrow("unexpected closing brace in a.css");
+});
+
+it("checks the rulesets of a preprocessor statement that is not a declaration, as teacss-rs does", async () => {
+  const apply = ".z { --at-apply: m:2; }";
+  await expect(transform(`${apply}\nfoo({`, "a.scss")).rejects.toThrow("CSS block is not closed in a.scss");
+  await expect(transform(`${apply}\n#{a`, "a.scss")).rejects.toThrow("CSS block is not closed in a.scss");
+  await expect(transform(`${apply}\nfoo({);`, "a.scss")).rejects.toThrow("CSS block is not closed in a.scss");
+  expect(await transform(`${apply}\nfoo(`, "a.scss")).toBe(".z { margin:calc(var(--spacing) * 2); }\nfoo(");
+  expect(await transform(`${apply}\n.m({a:b});`, "a.less")).toBe(".z { margin:calc(var(--spacing) * 2); }\n.m({a:b});");
+});
+
+it("bounds the walk where it reads blocks the teacss-rs check does not see", async () => {
+  await expect(transform(`@x "\n${".a{".repeat(600)}--at-apply: m:2;${"}".repeat(600)}`, "a.scss")).rejects.toThrow("CSS blocks nest deeper than 512 levels in a.scss");
+  await expect(transform(`.b{${".url({".repeat(600)}--at-apply: m:2;${"})".repeat(600)};}`, "a.less")).rejects.toThrow("CSS blocks nest deeper than 512 levels in a.less");
+});

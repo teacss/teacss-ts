@@ -225,36 +225,154 @@ function atRuleNameEnd(text: string, start: number, limit: number): number {
   return index;
 }
 
+/** The deepest block nesting a stylesheet with directives may have. */
+export const MAX_CSS_NESTING = 512;
+
+class CssSyntaxError {
+  constructor(readonly message: string) {}
+}
+
+const fail = (message: string): never => {
+  throw new CssSyntaxError(message);
+};
+
+/** Past the block comment at `start`, failing when it is not closed. */
+function rustCommentEnd(text: string, start: number, limit: number): number {
+  const close = text.indexOf("*/", start + 2);
+  return close === -1 || close + 2 > limit ? fail("unclosed CSS comment") : close + 2;
+}
+
+function isUrlNameCharacter(character: string): boolean {
+  return /[A-Za-z0-9_\\-]/.test(character) || character.charCodeAt(0) >= 0x80;
+}
+
+/** teacss-rs's end of an unquoted `url(` whose `(` is at `open`: past its matching `)`, or `limit`. */
+function rustUrlEnd(text: string, open: number, limit: number): number | undefined {
+  if (text[open] !== "(" || open < 3 || text.slice(open - 3, open).toLowerCase() !== "url" || (open > 3 && isUrlNameCharacter(text[open - 4]!))) return undefined;
+  let value = open + 1;
+  while (value < limit && /[ \t\n\f\r]/.test(text[value]!)) value++;
+  if (text[value] === '"' || text[value] === "'") return undefined;
+  let depth = 0;
+  for (let index = open; index < limit; index++) {
+    if (text[index] === "\\") index++;
+    else if (text[index] === "(") depth++;
+    else if (text[index] === ")" && --depth === 0) return index + 1;
+  }
+  return limit;
+}
+
 /**
- * Why the top-level statements of a stylesheet cannot be read. An unclosed `(` or `[` (`bracket`)
- * runs to the end of the text, and so does an unclosed `block`, so no rule after either exists and
- * a directive there has no rule to land in. A `statement` other than an at-rule ends with the text
- * without `;` or a block, which CSS does not allow and a preprocessor does. A stray `}` (`close`),
- * at the start of a statement or inside it, stops both. CSS also reads its top level as a list of rules, as teacss-rs does: a statement other
- * than an at-rule without a block, an empty `;` included (`rule`), and an at sign without a `name` stop it.
+ * Scans the statement or block at `start` as teacss-rs does: a quote runs to its match whatever
+ * lines it spans, a block comment must close, and a `{` outside brackets past `MAX_CSS_NESTING`
+ * levels fails. Returns where the statement's header ends, or the `}` that closes the block.
  */
-export function unreadableStatement(text: string, preprocessor: boolean): "block" | "bracket" | "statement" | "close" | "rule" | "name" | undefined {
+function rustScan(text: string, start: number, limit: number, mode: { readonly block: boolean; readonly nestBraces: boolean; readonly interpolation: boolean }): { at: number; type: "block" | "semicolon" | "end"; open: boolean; quoted: boolean } {
+  const closers: string[] = [];
+  let quote: string | undefined;
+  let depth = 1;
+  let index = start;
+  while (index < limit) {
+    const character = text[index]!;
+    if (quote) {
+      if (character === "\\") index += 2;
+      else {
+        if (character === quote) quote = undefined;
+        index++;
+      }
+      continue;
+    }
+    if (character === "\\") {
+      index += 2;
+      continue;
+    }
+    if (character === "/" && text[index + 1] === "*") {
+      index = rustCommentEnd(text, index, limit);
+      continue;
+    }
+    if (mode.interpolation && opensInterpolation(text, index)) {
+      closers.push("}");
+      index += 2;
+      continue;
+    }
+    const url = rustUrlEnd(text, index, limit);
+    if (url !== undefined) {
+      index = url;
+      continue;
+    }
+    if (character === '"' || character === "'") quote = character;
+    else if (character === "(" || character === "[") closers.push(character === "(" ? ")" : "]");
+    else if (!mode.block && mode.nestBraces && character === "{") closers.push("}");
+    else if (closers.at(-1) === character) closers.pop();
+    else if (!closers.length && mode.block) {
+      if (character === "{" && ++depth > MAX_CSS_NESTING) fail(`CSS blocks nest deeper than ${MAX_CSS_NESTING} levels`);
+      if (character === "}" && --depth === 0) return { at: index, type: "block", open: false, quoted: false };
+    } else if (!closers.length) {
+      if (character === "{") return { at: index, type: "block", open: false, quoted: false };
+      if (character === ";") return { at: index, type: "semicolon", open: false, quoted: false };
+      if (character === "}") fail("unexpected closing brace");
+    }
+    index++;
+  }
+  if (mode.block) fail("CSS block is not closed");
+  return { at: limit, type: "end", open: closers.length > 0, quoted: quote !== undefined };
+}
+
+/** Whether teacss-rs reads the preprocessor statement in `[start, end)` as a declaration. */
+function isRustDeclaration(text: string, start: number, end: number): boolean {
+  const declaration = parseDeclaration(text, start, end, true);
+  return declaration !== undefined && (declaration.value[0] < declaration.value[1] || declaration.name.startsWith("--"));
+}
+
+/** Checks the `{…}` rulesets and interpolations of a statement in `[start, limit)` as teacss-rs's `detached_rulesets` does. */
+function rustDetachedRulesets(text: string, start: number, limit: number): void {
+  let quote: string | undefined;
+  for (let index = start; index < limit; index++) {
+    const character = text[index]!;
+    if (quote) {
+      if (character === "\\") index++;
+      else if (character === quote) quote = undefined;
+    } else if (character === "\\") index++;
+    else if (character === "/" && text[index + 1] === "*") index = rustCommentEnd(text, index, limit) - 1;
+    else if (opensInterpolation(text, index)) index = rustScan(text, index + 2, limit, { block: true, nestBraces: false, interpolation: true }).at;
+    else if (rustUrlEnd(text, index, limit) !== undefined) index = rustUrlEnd(text, index, limit)! - 1;
+    else if (character === '"' || character === "'") quote = character;
+    else if (character === "{") index = rustScan(text, index + 1, limit, { block: true, nestBraces: false, interpolation: true }).at;
+  }
+}
+
+/**
+ * What stops teacss-rs from reading the top level of a stylesheet with directives, the first in
+ * text order. CSS reads it as a list of rules: a statement other than an at-rule needs a block,
+ * and an at-rule a name. A preprocessor also takes a statement or an at sign without them, and a
+ * statement the text ends, but the `{…}` rulesets of one that is not a declaration must close.
+ */
+export function syntaxProblem(text: string, preprocessor: boolean): string | undefined {
   const limit = text.length;
   let index = 0;
-  while (index < limit) {
-    if (text.startsWith("/*", index)) {
-      index = skipOpaque(text, index, limit, preprocessor);
-      continue;
+  try {
+    while (index < limit) {
+      if (/\s/.test(text[index]!)) {
+        index++;
+        continue;
+      }
+      if (text.startsWith("/*", index)) {
+        index = rustCommentEnd(text, index, limit);
+        continue;
+      }
+      if (text[index] === "}") fail("unexpected closing brace");
+      const isApply = text.startsWith("@apply", index) && atRuleNameEnd(text, index + 1, limit) === index + 6;
+      const header = rustScan(text, index, limit, { block: false, nestBraces: isApply, interpolation: preprocessor });
+      if (header.type === "end" && !preprocessor && (text[index] !== "@" || header.open || header.quoted)) fail("CSS statement has no semicolon or block");
+      // A preprocessor statement that is not a declaration may hold `{…}` rulesets, and each must close.
+      if (preprocessor && header.type !== "block" && (text[index] !== "@" || opensInterpolation(text, index)) && !isRustDeclaration(text, index, header.at)) rustDetachedRulesets(text, index, header.at);
+      const end = header.type === "block" ? rustScan(text, header.at + 1, limit, { block: true, nestBraces: false, interpolation: preprocessor }).at + 1 : header.at + 1;
+      if (!preprocessor && text[index] === "@" && atRuleNameEnd(text, index + 1, header.at) === index + 1) fail("at-rule name is empty");
+      if (!preprocessor && text[index] !== "@" && header.type !== "block") fail("qualified rule requires a block");
+      index = end;
     }
-    if (/\s/.test(text[index]) || (preprocessor && text[index] === ";")) {
-      index++;
-      continue;
-    }
-    if (text[index] === "}") return "close";
-    const isApply = text.startsWith("@apply", index) && atRuleNameEnd(text, index + 1, limit) === index + 6;
-    const header = scanHeader(text, index, limit, isApply, preprocessor);
-    const close = header.type === "block" ? findBlockEnd(text, header.at, limit, preprocessor) : -1;
-    if (close === limit) return "block";
-    if (header.type === "end" && header.at < limit && text[header.at] === "}") return "close";
-    if (header.type === "end" && header.at === limit && (header.open || text[index] !== "@")) return header.open ? "bracket" : "statement";
-    if (!preprocessor && text[index] === "@" && atRuleNameEnd(text, index + 1, header.at) === index + 1) return "name";
-    if (!preprocessor && text[index] !== "@" && header.type !== "block") return "rule";
-    index = close === -1 ? header.at + 1 : close + 1;
+  } catch (error) {
+    if (error instanceof CssSyntaxError) return error.message;
+    throw error;
   }
 }
 
