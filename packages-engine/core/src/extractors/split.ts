@@ -7,9 +7,6 @@ import { hash } from "../utils/source";
 const defaultSplitMatcher = /[\\:]?[\s'"`;{}]+/g;
 export const defaultSplitRE = new RegExp(defaultSplitMatcher);
 
-// A different rule than the plain-whitespace split, for handling `:(...)` syntax.
-export const splitWithVariantGroupRE = /([\\:]?[\s"'`;<>]|:\(|\)"|\)\s)/g;
-
 // Arbitrary values / selectors live in `[…]` and may hold characters the split RE
 // treats as boundaries — the quotes in `content:[""]`, an interior space, a `;`.
 // Mask bracket regions attached to a TeaCSS value/condition (or followed by an

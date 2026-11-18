@@ -1,5 +1,5 @@
 import type { SourceCodeTransformer, StaticShortcut, TeacssGenerator } from "@teacss/core";
-import { escapeRegExp, expandClassGroups, expandVariantGroup, hash, splitClassTokens } from "@teacss/core";
+import { escapeRegExp, expandClassGroups, hash, splitClassTokens } from "@teacss/core";
 import { decodeJavaScriptLiteral, encodeJavaScriptLiteral, hasTemplateExpressions, isJavaScriptLiteral, isMarkupAttribute } from "./compile-class-literal";
 
 interface RegisteredCompileClass {
@@ -94,8 +94,8 @@ function svelteExpressionLength(source: string): number {
 }
 
 /**
- * The offsets of the `(` and `[` outside expressions that no later `)` or `]`
- * closes: they must not join the words after them (`[x {a} m:1` keeps `m:1` static).
+ * The offsets of the `[` outside expressions that no later `]` closes: they
+ * must not join the words after them (`[x {a} m:1` keeps `m:1` static).
  */
 function unclosedBrackets(body: string): Set<number> {
   const open: number[] = [];
@@ -105,8 +105,8 @@ function unclosedBrackets(body: string): Set<number> {
       index += svelteExpressionLength(body.slice(index));
       continue;
     }
-    if (char === "(" || char === "[") open.push(index);
-    else if (char === ")" || char === "]") open.pop();
+    if (char === "[") open.push(index);
+    else if (char === "]") open.pop();
     index++;
   }
   return new Set(open);
@@ -115,7 +115,7 @@ function unclosedBrackets(body: string): Set<number> {
 /**
  * Svelte reads every `{…}` in a markup attribute as an expression. Each
  * whitespace-separated word that holds one is dynamic, so it is taken out whole,
- * with any group or bracket around the expression, and only the static words compile.
+ * with any bracket around the expression, and only the static words compile.
  */
 function takeSvelteExpressions(body: string): [text: string, dynamic: string[]] {
   const unclosed = unclosedBrackets(body);
@@ -136,8 +136,8 @@ function takeSvelteExpressions(body: string): [text: string, dynamic: string[]] 
       index += svelteExpressionLength(body.slice(index));
       continue;
     }
-    if ((char === "(" || char === "[") && !unclosed.has(index)) depth++;
-    else if (char === ")" || char === "]") depth = Math.max(0, depth - 1);
+    if (char === "[" && !unclosed.has(index)) depth++;
+    else if (char === "]") depth = Math.max(0, depth - 1);
     else if (depth === 0 && /\s/.test(char)) {
       endWord(index);
       text += char;
@@ -342,8 +342,7 @@ export default function transformerCompileClass(options: CompileClassOptions = {
           const decodedBody = javascript ? decodeJavaScriptLiteral(rawBody, match[1]) : rawBody;
           if (decodedBody == null) continue;
           const [literalBody, expressions] = !javascript && decodedBody.includes("{") && /^[^?#]*\.svelte(?:[?#]|$)/i.test(id) && isMarkupAttribute(s.original, start) ? takeSvelteExpressions(decodedBody) : [decodedBody, []];
-          const expandedBody = expandVariantGroup(literalBody.trim());
-          const bodyTokens = splitClassTokens(expandClassGroups(expandedBody));
+          const bodyTokens = splitClassTokens(expandClassGroups(literalBody.trim()));
           let body = bodyTokens.join(" ");
 
           const replacements = [];

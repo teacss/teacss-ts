@@ -18,7 +18,7 @@ await autocomplete.suggestInFile(code, offset);
 File-aware suggestions support quoted class attributes, valid unquoted HTML
 values such as `class=p:4`, strings inside a class attribute's `{…}` expression,
 and every operand of `@apply` and `--at-apply:`. They complete the text before
-the cursor, and each one replaces the whole class or variant-group member.
+the cursor, and each one replaces the whole class or `{…}` group member.
 
 An autocomplete template that starts with `@` names a condition. It completes
 the last `@` segment of a token whose conditions no variant resolves, so

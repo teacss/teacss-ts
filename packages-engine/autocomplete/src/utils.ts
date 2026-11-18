@@ -64,7 +64,7 @@ function searchToken(text: string, region: number, cursor: number, delimiter: Va
   return { start, end: text.length };
 }
 
-/** Narrows a token to the variant-group member around `cursor`, so a replacement keeps the group. */
+/** Narrows a token to the `{…}` group member around `cursor`, so a replacement keeps the group. */
 function searchGroupMember(text: string, tokenStart: number, tokenEnd: number, cursor: number) {
   let start = tokenStart;
   let end = tokenEnd;
