@@ -1177,10 +1177,10 @@
             "scene": "overlay-content"
           },
           "expected": {
-            "code": "<section aria-label=\"Overlay content example\" className=\"material-menu w:[16rem] text-color:neutral-950\">\n  <div className=\"overlay-content\">\n    <h3 className=\"label-2x font-weight:5x m:0\">Workspace details</h3>\n    <p className=\"prose-2x m:0\">\n      One padding owner works across different component trees.\n    </p>\n    <button className=\"btn look-ring@focus-visible btn--outline\" type=\"button\">\n      View workspace\n    </button>\n  </div>\n</section>",
-            "preview": "<section aria-label=\"Overlay content example\" class=\"material-menu w:[16rem] text-color:neutral-950\"><div class=\"overlay-content\"><h3 class=\"label-2x font-weight:5x m:0\">Workspace details</h3><p class=\"prose-2x m:0\">One padding owner works across different component trees.</p><button class=\"btn look-ring@focus-visible btn--outline\" type=\"button\">View workspace</button></div></section>",
+            "code": "<section aria-label=\"Overlay content example\" className=\"surface-menu w:[16rem] text-color:neutral-950\">\n  <div className=\"overlay-content\">\n    <h3 className=\"label-2x font-weight:5x m:0\">Workspace details</h3>\n    <p className=\"prose-2x m:0\">\n      One padding owner works across different component trees.\n    </p>\n    <button className=\"btn look-ring@focus-visible btn--outline\" type=\"button\">\n      View workspace\n    </button>\n  </div>\n</section>",
+            "preview": "<section aria-label=\"Overlay content example\" class=\"surface-menu w:[16rem] text-color:neutral-950\"><div class=\"overlay-content\"><h3 class=\"label-2x font-weight:5x m:0\">Workspace details</h3><p class=\"prose-2x m:0\">One padding owner works across different component trees.</p><button class=\"btn look-ring@focus-visible btn--outline\" type=\"button\">View workspace</button></div></section>",
             "tokens": [
-              "material-menu",
+              "surface-menu",
               "w:[16rem]",
               "text-color:neutral-950",
               "overlay-content",
@@ -1202,10 +1202,10 @@
             "scene": "overlay-content-p-0"
           },
           "expected": {
-            "code": "<section aria-label=\"Padded viewport example\" className=\"material-menu w:[16rem] text-color:neutral-950\">\n  <div className=\"p:4\">\n    <div className=\"overlay-content p:0\">\n      <h3 className=\"label-2x font-weight:5x m:0\">Separate viewport</h3>\n      <p className=\"prose-2x m:0\">\n        Current and previous panels remain outside this inner flex gap.\n      </p>\n    </div>\n  </div>\n</section>",
-            "preview": "<section aria-label=\"Padded viewport example\" class=\"material-menu w:[16rem] text-color:neutral-950\"><div class=\"p:4\"><div class=\"overlay-content p:0\"><h3 class=\"label-2x font-weight:5x m:0\">Separate viewport</h3><p class=\"prose-2x m:0\">Current and previous panels remain outside this inner flex gap.</p></div></div></section>",
+            "code": "<section aria-label=\"Padded viewport example\" className=\"surface-menu w:[16rem] text-color:neutral-950\">\n  <div className=\"p:4\">\n    <div className=\"overlay-content p:0\">\n      <h3 className=\"label-2x font-weight:5x m:0\">Separate viewport</h3>\n      <p className=\"prose-2x m:0\">\n        Current and previous panels remain outside this inner flex gap.\n      </p>\n    </div>\n  </div>\n</section>",
+            "preview": "<section aria-label=\"Padded viewport example\" class=\"surface-menu w:[16rem] text-color:neutral-950\"><div class=\"p:4\"><div class=\"overlay-content p:0\"><h3 class=\"label-2x font-weight:5x m:0\">Separate viewport</h3><p class=\"prose-2x m:0\">Current and previous panels remain outside this inner flex gap.</p></div></div></section>",
             "tokens": [
-              "material-menu",
+              "surface-menu",
               "w:[16rem]",
               "text-color:neutral-950",
               "p:4",
@@ -1533,7 +1533,7 @@
       "form": "interactive",
       "reason": "Finite examples within the existing leaf",
       "defaultArgs": {
-        "scene": "material-surface"
+        "scene": "surface-panel"
       },
       "capabilities": {
         "controls": false,
@@ -1542,124 +1542,118 @@
       },
       "scenes": [
         {
-          "key": "material-surface",
+          "key": "surface-panel",
           "defaults": {
-            "scene": "material-surface"
+            "scene": "surface-panel"
           },
           "expected": {
-            "code": "<div className=\"p:6 bg-color:neutral-100 bg-color:neutral-150@surface-layered\">\n  <div className=\"material-surface p:5 text-color:neutral-950\">\n    material-surface\n  </div>\n</div>",
-            "preview": "<div class=\"p:6 bg-color:neutral-100 bg-color:neutral-150@surface-layered\"><div class=\"material-surface p:5 text-color:neutral-950\">material-surface</div></div>",
+            "code": "<div className=\"p:6 bg-color:neutral-100\">\n  <div className=\"surface-panel p:5 text-color:neutral-950\">surface-panel</div>\n</div>",
+            "preview": "<div class=\"p:6 bg-color:neutral-100\"><div class=\"surface-panel p:5 text-color:neutral-950\">surface-panel</div></div>",
             "tokens": [
               "p:6",
               "bg-color:neutral-100",
-              "bg-color:neutral-150@surface-layered",
-              "material-surface",
+              "surface-panel",
               "p:5",
               "text-color:neutral-950"
             ]
           },
           "parameters": {},
-          "label": "material surface"
+          "label": "surface panel"
         },
         {
-          "key": "material-sunken",
+          "key": "surface-sunken",
           "defaults": {
-            "scene": "material-sunken"
+            "scene": "surface-sunken"
           },
           "expected": {
-            "code": "<div className=\"p:6 bg-color:neutral-100 bg-color:neutral-150@surface-layered\">\n  <div className=\"material-sunken p:5 text-color:neutral-950\">\n    material-sunken\n  </div>\n</div>",
-            "preview": "<div class=\"p:6 bg-color:neutral-100 bg-color:neutral-150@surface-layered\"><div class=\"material-sunken p:5 text-color:neutral-950\">material-sunken</div></div>",
+            "code": "<div className=\"p:6 bg-color:neutral-100\">\n  <div className=\"surface-sunken p:5 text-color:neutral-950\">\n    surface-sunken\n  </div>\n</div>",
+            "preview": "<div class=\"p:6 bg-color:neutral-100\"><div class=\"surface-sunken p:5 text-color:neutral-950\">surface-sunken</div></div>",
             "tokens": [
               "p:6",
               "bg-color:neutral-100",
-              "bg-color:neutral-150@surface-layered",
-              "material-sunken",
+              "surface-sunken",
               "p:5",
               "text-color:neutral-950"
             ]
           },
           "parameters": {},
-          "label": "material sunken"
+          "label": "surface sunken"
         },
         {
-          "key": "material-tooltip",
+          "key": "surface-tooltip",
           "defaults": {
-            "scene": "material-tooltip"
+            "scene": "surface-tooltip"
           },
           "expected": {
-            "code": "<div className=\"p:6 bg-color:neutral-100 bg-color:neutral-150@surface-layered\">\n  <div className=\"material-tooltip p:5 text-color:neutral-950\">\n    material-tooltip\n  </div>\n</div>",
-            "preview": "<div class=\"p:6 bg-color:neutral-100 bg-color:neutral-150@surface-layered\"><div class=\"material-tooltip p:5 text-color:neutral-950\">material-tooltip</div></div>",
+            "code": "<div className=\"p:6 bg-color:neutral-100\">\n  <div className=\"surface-tooltip p:5 text-color:neutral-950\">\n    surface-tooltip\n  </div>\n</div>",
+            "preview": "<div class=\"p:6 bg-color:neutral-100\"><div class=\"surface-tooltip p:5 text-color:neutral-950\">surface-tooltip</div></div>",
             "tokens": [
               "p:6",
               "bg-color:neutral-100",
-              "bg-color:neutral-150@surface-layered",
-              "material-tooltip",
+              "surface-tooltip",
               "p:5",
               "text-color:neutral-950"
             ]
           },
           "parameters": {},
-          "label": "material tooltip"
+          "label": "surface tooltip"
         },
         {
-          "key": "material-menu",
+          "key": "surface-menu",
           "defaults": {
-            "scene": "material-menu"
+            "scene": "surface-menu"
           },
           "expected": {
-            "code": "<div className=\"p:6 bg-color:neutral-100 bg-color:neutral-150@surface-layered\">\n  <div className=\"material-menu p:5 text-color:neutral-950\">material-menu</div>\n</div>",
-            "preview": "<div class=\"p:6 bg-color:neutral-100 bg-color:neutral-150@surface-layered\"><div class=\"material-menu p:5 text-color:neutral-950\">material-menu</div></div>",
+            "code": "<div className=\"p:6 bg-color:neutral-100\">\n  <div className=\"surface-menu p:5 text-color:neutral-950\">surface-menu</div>\n</div>",
+            "preview": "<div class=\"p:6 bg-color:neutral-100\"><div class=\"surface-menu p:5 text-color:neutral-950\">surface-menu</div></div>",
             "tokens": [
               "p:6",
               "bg-color:neutral-100",
-              "bg-color:neutral-150@surface-layered",
-              "material-menu",
+              "surface-menu",
               "p:5",
               "text-color:neutral-950"
             ]
           },
           "parameters": {},
-          "label": "material menu"
+          "label": "surface menu"
         },
         {
-          "key": "material-dialog",
+          "key": "surface-dialog",
           "defaults": {
-            "scene": "material-dialog"
+            "scene": "surface-dialog"
           },
           "expected": {
-            "code": "<div className=\"p:6 bg-color:neutral-100 bg-color:neutral-150@surface-layered\">\n  <div className=\"material-dialog p:5 text-color:neutral-950\">\n    material-dialog\n  </div>\n</div>",
-            "preview": "<div class=\"p:6 bg-color:neutral-100 bg-color:neutral-150@surface-layered\"><div class=\"material-dialog p:5 text-color:neutral-950\">material-dialog</div></div>",
+            "code": "<div className=\"p:6 bg-color:neutral-100\">\n  <div className=\"surface-dialog p:5 text-color:neutral-950\">\n    surface-dialog\n  </div>\n</div>",
+            "preview": "<div class=\"p:6 bg-color:neutral-100\"><div class=\"surface-dialog p:5 text-color:neutral-950\">surface-dialog</div></div>",
             "tokens": [
               "p:6",
               "bg-color:neutral-100",
-              "bg-color:neutral-150@surface-layered",
-              "material-dialog",
+              "surface-dialog",
               "p:5",
               "text-color:neutral-950"
             ]
           },
           "parameters": {},
-          "label": "material dialog"
+          "label": "surface dialog"
         },
         {
-          "key": "material-fullscreen",
+          "key": "surface-fullscreen",
           "defaults": {
-            "scene": "material-fullscreen"
+            "scene": "surface-fullscreen"
           },
           "expected": {
-            "code": "<div className=\"p:6 bg-color:neutral-100 bg-color:neutral-150@surface-layered\">\n  <div className=\"material-fullscreen p:5 text-color:neutral-950\">\n    material-fullscreen\n  </div>\n</div>",
-            "preview": "<div class=\"p:6 bg-color:neutral-100 bg-color:neutral-150@surface-layered\"><div class=\"material-fullscreen p:5 text-color:neutral-950\">material-fullscreen</div></div>",
+            "code": "<div className=\"p:6 bg-color:neutral-100\">\n  <div className=\"surface-fullscreen p:5 text-color:neutral-950\">\n    surface-fullscreen\n  </div>\n</div>",
+            "preview": "<div class=\"p:6 bg-color:neutral-100\"><div class=\"surface-fullscreen p:5 text-color:neutral-950\">surface-fullscreen</div></div>",
             "tokens": [
               "p:6",
               "bg-color:neutral-100",
-              "bg-color:neutral-150@surface-layered",
-              "material-fullscreen",
+              "surface-fullscreen",
               "p:5",
               "text-color:neutral-950"
             ]
           },
           "parameters": {},
-          "label": "material fullscreen"
+          "label": "surface fullscreen"
         }
       ],
       "retainedContent": "Original examples and full reference remain in the same leaf",
@@ -4397,8 +4391,8 @@
             "scene": "compact"
           },
           "expected": {
-            "code": "<span className=\"compact d:inline-flex gap:2 ali:center\">\n  <button className=\"btn btn--primary\" type=\"button\">Apply filters</button>\n  <button className=\"btn btn--outline@surface-hairline btn--neutral@surface-layered\" type=\"button\">\n    Edit selection\n  </button>\n</span>",
-            "preview": "<span class=\"compact d:inline-flex gap:2 ali:center\"><button class=\"btn btn--primary\" type=\"button\">Apply filters</button><button class=\"btn btn--outline@surface-hairline btn--neutral@surface-layered\" type=\"button\">Edit selection</button></span>",
+            "code": "<span className=\"compact d:inline-flex gap:2 ali:center\">\n  <button className=\"btn btn--primary\" type=\"button\">Apply filters</button>\n  <button className=\"btn btn--outline\" type=\"button\">Edit selection</button>\n</span>",
+            "preview": "<span class=\"compact d:inline-flex gap:2 ali:center\"><button class=\"btn btn--primary\" type=\"button\">Apply filters</button><button class=\"btn btn--outline\" type=\"button\">Edit selection</button></span>",
             "tokens": [
               "compact",
               "d:inline-flex",
@@ -4406,8 +4400,7 @@
               "ali:center",
               "btn",
               "btn--primary",
-              "btn--outline@surface-hairline",
-              "btn--neutral@surface-layered"
+              "btn--outline"
             ]
           },
           "parameters": {},
@@ -8335,11 +8328,11 @@
             "scene": "menu-menu-item-menu-action"
           },
           "expected": {
-            "code": "import { InboxIcon } from \"lucide-react\";\n\n<ul className=\"menu material-surface p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem]\">\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-inbox\">\n      <InboxIcon />\n      Inbox\n    </a>\n  </li>\n  <li className=\"menu-item\">\n    <a aria-current=\"page\" className=\"menu-action white-space:normal flex-wrap:wrap@!sm bg-color:neutral-200 text-color:primary-900 font-weight:5x\" href=\"#menu-drafts\">\n      Drafts\n    </a>\n  </li>\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-archive\">\n      Archive\n    </a>\n  </li>\n</ul>",
-            "preview": "<ul class=\"menu material-surface p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem]\"><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-inbox\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-inbox\" aria-hidden=\"true\"><polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"></polyline><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"></path></svg>Inbox</a></li><li class=\"menu-item\"><a aria-current=\"page\" class=\"menu-action white-space:normal flex-wrap:wrap@!sm bg-color:neutral-200 text-color:primary-900 font-weight:5x\" href=\"#menu-drafts\">Drafts</a></li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-archive\">Archive</a></li></ul>",
+            "code": "import { InboxIcon } from \"lucide-react\";\n\n<ul className=\"menu surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem]\">\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-inbox\">\n      <InboxIcon />\n      Inbox\n    </a>\n  </li>\n  <li className=\"menu-item\">\n    <a aria-current=\"page\" className=\"menu-action white-space:normal flex-wrap:wrap@!sm bg-color:neutral-200 text-color:primary-900 font-weight:5x\" href=\"#menu-drafts\">\n      Drafts\n    </a>\n  </li>\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-archive\">\n      Archive\n    </a>\n  </li>\n</ul>",
+            "preview": "<ul class=\"menu surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem]\"><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-inbox\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-inbox\" aria-hidden=\"true\"><polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"></polyline><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"></path></svg>Inbox</a></li><li class=\"menu-item\"><a aria-current=\"page\" class=\"menu-action white-space:normal flex-wrap:wrap@!sm bg-color:neutral-200 text-color:primary-900 font-weight:5x\" href=\"#menu-drafts\">Drafts</a></li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-archive\">Archive</a></li></ul>",
             "tokens": [
               "menu",
-              "material-surface",
+              "surface-panel",
               "p:1",
               "max-w:100%",
               "overflow-wrap:anywhere",
@@ -8365,12 +8358,12 @@
             "scene": "menu-horizontal"
           },
           "expected": {
-            "code": "<ul className=\"menu menu--horizontal material-surface p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950\">\n  <li className=\"menu-item\">\n    <a aria-current=\"page\" className=\"menu-action white-space:normal flex-wrap:wrap@!sm bg-color:neutral-200 text-color:primary-900 font-weight:5x\" href=\"#menu-overview\">\n      Overview\n    </a>\n  </li>\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-activity\">\n      Activity\n    </a>\n  </li>\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-settings\">\n      Settings\n    </a>\n  </li>\n</ul>",
-            "preview": "<ul class=\"menu menu--horizontal material-surface p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950\"><li class=\"menu-item\"><a aria-current=\"page\" class=\"menu-action white-space:normal flex-wrap:wrap@!sm bg-color:neutral-200 text-color:primary-900 font-weight:5x\" href=\"#menu-overview\">Overview</a></li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-activity\">Activity</a></li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-settings\">Settings</a></li></ul>",
+            "code": "<ul className=\"menu menu--horizontal surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950\">\n  <li className=\"menu-item\">\n    <a aria-current=\"page\" className=\"menu-action white-space:normal flex-wrap:wrap@!sm bg-color:neutral-200 text-color:primary-900 font-weight:5x\" href=\"#menu-overview\">\n      Overview\n    </a>\n  </li>\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-activity\">\n      Activity\n    </a>\n  </li>\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-settings\">\n      Settings\n    </a>\n  </li>\n</ul>",
+            "preview": "<ul class=\"menu menu--horizontal surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950\"><li class=\"menu-item\"><a aria-current=\"page\" class=\"menu-action white-space:normal flex-wrap:wrap@!sm bg-color:neutral-200 text-color:primary-900 font-weight:5x\" href=\"#menu-overview\">Overview</a></li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-activity\">Activity</a></li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-settings\">Settings</a></li></ul>",
             "tokens": [
               "menu",
               "menu--horizontal",
-              "material-surface",
+              "surface-panel",
               "p:1",
               "max-w:100%",
               "overflow-wrap:anywhere",
@@ -8395,11 +8388,11 @@
             "scene": "menu-label-menu-separator"
           },
           "expected": {
-            "code": "<ul className=\"menu material-surface p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem]\">\n  <li className=\"menu-label text-color:neutral-900\">Workspace</li>\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-general\">\n      General\n    </a>\n  </li>\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-members\">\n      Members\n    </a>\n  </li>\n  <li aria-hidden=\"true\" className=\"menu-separator border-color:neutral-500\" />\n  <li className=\"menu-label text-color:neutral-900\">Account</li>\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-billing\">\n      Billing\n    </a>\n  </li>\n</ul>",
-            "preview": "<ul class=\"menu material-surface p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem]\"><li class=\"menu-label text-color:neutral-900\">Workspace</li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-general\">General</a></li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-members\">Members</a></li><li aria-hidden=\"true\" class=\"menu-separator border-color:neutral-500\"></li><li class=\"menu-label text-color:neutral-900\">Account</li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-billing\">Billing</a></li></ul>",
+            "code": "<ul className=\"menu surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem]\">\n  <li className=\"menu-label text-color:neutral-900\">Workspace</li>\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-general\">\n      General\n    </a>\n  </li>\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-members\">\n      Members\n    </a>\n  </li>\n  <li aria-hidden=\"true\" className=\"menu-separator border-color:neutral-500\" />\n  <li className=\"menu-label text-color:neutral-900\">Account</li>\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-billing\">\n      Billing\n    </a>\n  </li>\n</ul>",
+            "preview": "<ul class=\"menu surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem]\"><li class=\"menu-label text-color:neutral-900\">Workspace</li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-general\">General</a></li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-members\">Members</a></li><li aria-hidden=\"true\" class=\"menu-separator border-color:neutral-500\"></li><li class=\"menu-label text-color:neutral-900\">Account</li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-billing\">Billing</a></li></ul>",
             "tokens": [
               "menu",
-              "material-surface",
+              "surface-panel",
               "p:1",
               "max-w:100%",
               "overflow-wrap:anywhere",
@@ -8425,11 +8418,11 @@
             "scene": "menu-submenu"
           },
           "expected": {
-            "code": "<ul className=\"menu material-surface p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem]\">\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-projects\">\n      Projects\n    </a>\n    <ul className=\"menu-submenu border-color:neutral-500\">\n      <li className=\"menu-item\">\n        <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-teacss\">\n          TeaCSS\n        </a>\n      </li>\n      <li className=\"menu-item\">\n        <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-astrosim\">\n          astrosim\n        </a>\n      </li>\n    </ul>\n  </li>\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-templates\">\n      Templates\n    </a>\n  </li>\n</ul>",
-            "preview": "<ul class=\"menu material-surface p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem]\"><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-projects\">Projects</a><ul class=\"menu-submenu border-color:neutral-500\"><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-teacss\">TeaCSS</a></li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-astrosim\">astrosim</a></li></ul></li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-templates\">Templates</a></li></ul>",
+            "code": "<ul className=\"menu surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem]\">\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-projects\">\n      Projects\n    </a>\n    <ul className=\"menu-submenu border-color:neutral-500\">\n      <li className=\"menu-item\">\n        <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-teacss\">\n          TeaCSS\n        </a>\n      </li>\n      <li className=\"menu-item\">\n        <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-astrosim\">\n          astrosim\n        </a>\n      </li>\n    </ul>\n  </li>\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-templates\">\n      Templates\n    </a>\n  </li>\n</ul>",
+            "preview": "<ul class=\"menu surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem]\"><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-projects\">Projects</a><ul class=\"menu-submenu border-color:neutral-500\"><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-teacss\">TeaCSS</a></li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-astrosim\">astrosim</a></li></ul></li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-templates\">Templates</a></li></ul>",
             "tokens": [
               "menu",
-              "material-surface",
+              "surface-panel",
               "p:1",
               "max-w:100%",
               "overflow-wrap:anywhere",
@@ -8453,11 +8446,11 @@
             "scene": "menu-shortcut"
           },
           "expected": {
-            "code": "<ul className=\"menu material-surface p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[16rem]\">\n  <li className=\"menu-item\">\n    <button className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" type=\"button\">\n      Search\n      <span className=\"menu-shortcut text-color:neutral-900\">⌘K</span>\n    </button>\n  </li>\n  <li className=\"menu-item\">\n    <button className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" type=\"button\">\n      New document\n      <span className=\"menu-shortcut text-color:neutral-900\">⌘N</span>\n    </button>\n  </li>\n</ul>",
-            "preview": "<ul class=\"menu material-surface p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[16rem]\"><li class=\"menu-item\"><button class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" type=\"button\">Search<span class=\"menu-shortcut text-color:neutral-900\">⌘K</span></button></li><li class=\"menu-item\"><button class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" type=\"button\">New document<span class=\"menu-shortcut text-color:neutral-900\">⌘N</span></button></li></ul>",
+            "code": "<ul className=\"menu surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[16rem]\">\n  <li className=\"menu-item\">\n    <button className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" type=\"button\">\n      Search\n      <span className=\"menu-shortcut text-color:neutral-900\">⌘K</span>\n    </button>\n  </li>\n  <li className=\"menu-item\">\n    <button className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" type=\"button\">\n      New document\n      <span className=\"menu-shortcut text-color:neutral-900\">⌘N</span>\n    </button>\n  </li>\n</ul>",
+            "preview": "<ul class=\"menu surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[16rem]\"><li class=\"menu-item\"><button class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" type=\"button\">Search<span class=\"menu-shortcut text-color:neutral-900\">⌘K</span></button></li><li class=\"menu-item\"><button class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" type=\"button\">New document<span class=\"menu-shortcut text-color:neutral-900\">⌘N</span></button></li></ul>",
             "tokens": [
               "menu",
-              "material-surface",
+              "surface-panel",
               "p:1",
               "max-w:100%",
               "overflow-wrap:anywhere",
@@ -8482,11 +8475,11 @@
             "scene": "disabled-aria-disabled"
           },
           "expected": {
-            "code": "<ul className=\"menu material-surface p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem]\">\n  <li className=\"menu-item\">\n    <button className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" disabled type=\"button\">\n      Move to trash\n    </button>\n  </li>\n  <li className=\"menu-item\">\n    <button aria-disabled=\"true\" className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" onClick={(event) => event.preventDefault()} type=\"button\">\n      Transfer ownership\n    </button>\n  </li>\n</ul>",
-            "preview": "<ul class=\"menu material-surface p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem]\"><li class=\"menu-item\"><button class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" disabled=\"\" type=\"button\">Move to trash</button></li><li class=\"menu-item\"><button aria-disabled=\"true\" class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" type=\"button\">Transfer ownership</button></li></ul>",
+            "code": "<ul className=\"menu surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem]\">\n  <li className=\"menu-item\">\n    <button className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" disabled type=\"button\">\n      Move to trash\n    </button>\n  </li>\n  <li className=\"menu-item\">\n    <button aria-disabled=\"true\" className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" onClick={(event) => event.preventDefault()} type=\"button\">\n      Transfer ownership\n    </button>\n  </li>\n</ul>",
+            "preview": "<ul class=\"menu surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem]\"><li class=\"menu-item\"><button class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" disabled=\"\" type=\"button\">Move to trash</button></li><li class=\"menu-item\"><button aria-disabled=\"true\" class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" type=\"button\">Transfer ownership</button></li></ul>",
             "tokens": [
               "menu",
-              "material-surface",
+              "surface-panel",
               "p:1",
               "max-w:100%",
               "overflow-wrap:anywhere",

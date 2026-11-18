@@ -42,7 +42,7 @@ function OfficialClasses({ usage }: { usage: OfficialUsage }) {
         Classes
         <span aria-hidden="true" className="flex:1 border-u-width:1 border-color:neutral-500" />
       </h2>
-      <div className="material-surface overflow:hidden">
+      <div className="surface-panel overflow:hidden">
         <table className="table" data-official-classes="">
           <thead>
             <tr className="table-row">

@@ -6,7 +6,7 @@ import { StoryLink } from "./StoryLink";
 type OutlineEntry = { id: string; title: string };
 
 const quietLink = "text-color:neutral-900 text-color:neutral-950@hover decoration-line:none outline-offset:4 outline-color:focused-900@focus-visible overflow-wrap:anywhere";
-const readingLink = "d:grid gap:1 min-w:0 p:4 material-surface decoration-line:none text-color:neutral-950 bg-color:neutral-300@hover outline-offset:4 outline-color:focused-900@focus-visible";
+const readingLink = "d:grid gap:1 min-w:0 p:4 surface-panel decoration-line:none text-color:neutral-950 bg-color:neutral-300@hover outline-offset:4 outline-color:focused-900@focus-visible";
 const sectionLink = `${quietLink} d:block box-sizing:border-box min-h:9 min-h:8@sm p-block:1 p-inline:3 rd:2x bg-color:neutral-300@hover`;
 
 export function SiteFrame({ id, title, name, navigate, globals, children }: { id: string; title: string; name: string; navigate?: (storyId: string) => void; globals?: SiteGlobals; children: ReactNode }) {
@@ -47,7 +47,7 @@ export function SiteFrame({ id, title, name, navigate, globals, children }: { id
 
   return (
     <SiteContext.Provider value={{ name, navigate, globals }}>
-      <div className={`box-sizing:border-box min-h:[100vh] text-color:neutral-950 font-family:sans ${id === "concepts-report--report" ? "bg-color:neutral-100" : "bg-color:neutral-100 bg-color:neutral-150@surface-layered"}`} data-site-section={section.id}>
+      <div className="box-sizing:border-box min-h:[100vh] text-color:neutral-950 font-family:sans bg-color:neutral-100" data-site-section={section.id}>
         <div className="max-w:[1320px] m-x:auto p:6">
           <a
             href={`#${mainId}`}
@@ -79,10 +79,8 @@ export function SiteFrame({ id, title, name, navigate, globals, children }: { id
             </nav>
 
             {outline.length > 1 ? (
-              <details className="min-w:0 max-w:100% m-s:auto w:100%@open p:1@open material-surface@open">
-                <summary className="box-sizing:border-box min-h:9 min-h:8@sm p-block:1 p-inline:3 rd:2x border-width:1 btn--outline@surface-hairline btn--neutral@surface-layered cursor:pointer font-size:3x font-size:2x@sm line-height:3x line-height:2x@sm font-weight:6x outline-offset:4 outline-color:focused-900@focus-visible">
-                  On this page
-                </summary>
+              <details className="min-w:0 max-w:100% m-s:auto w:100%@open p:1@open surface-panel@open">
+                <summary className="box-sizing:border-box min-h:9 min-h:8@sm p-block:1 p-inline:3 rd:2x border-width:1 btn--outline cursor:pointer font-size:3x font-size:2x@sm line-height:3x line-height:2x@sm font-weight:6x outline-offset:4 outline-color:focused-900@focus-visible">On this page</summary>
                 <nav aria-label="Page sections" className="d:grid gap:2 p-u:2 font-size:3x font-size:2x@sm line-height:3x line-height:2x@sm">
                   {outline.map((entry) => (
                     <a

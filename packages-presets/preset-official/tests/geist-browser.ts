@@ -5,11 +5,11 @@ import { transform } from "lightningcss";
 import { BUILTIN_ROLE_PALETTES } from "../../preset-standard/src/role-palettes";
 import { presetOfficial } from "../src";
 
-const materials = ["surface", "sunken", "tooltip", "menu", "dialog", "fullscreen"];
+const materials = ["panel", "sunken", "tooltip", "menu", "dialog", "fullscreen"];
 const sheetSides = ["block-start", "block-end", "inline-start", "inline-end", "top", "bottom", "left", "right"];
 const variants = ["primary", "outline", "neutral", "minimal", "general", "success", "warning", "failure"];
 const markup = `
-<div id="materials">${materials.map((name) => `<div id="material-${name}" class="material-${name} p:4 m:4">${name}</div>`).join("")}</div>
+<div id="materials">${materials.map((name) => `<div id="surface-${name}" class="surface-${name} p:4 m:4">${name}</div>`).join("")}</div>
 <div id="buttons">${variants.map((name) => `<button id="btn-${name}" class="btn btn--${name}" type="button"><span>${name}</span></button>`).join("")}</div>
 <button id="pending" class="btn btn--primary" type="button"><span>Save changes</span></button>
 <button id="loading" class="btn btn--primary" type="button"><span>Save changes</span><span class="btn-spinner" aria-hidden="true">◌</span></button>
@@ -31,7 +31,7 @@ const pages = new Map<string, string>();
 for (const preflight of [true, "on-demand"] as const) {
   for (const layers of [false, true]) {
     const generator = await createGenerator({ ...config, presets: [presetStandard({ preflight }), ...config.presets!, presetOfficial()], outputToCssLayers: layers } as never);
-    const { css } = await generator.generate(markup + " bg-color:neutral-100 bg-color:neutral-150@surface-layered text-color:neutral-950");
+    const { css } = await generator.generate(markup + " bg-color:neutral-100 text-color:neutral-950");
     for (const minify of [false, true]) {
       const route = `?preflight=${preflight}&layers=${Number(layers)}&minify=${Number(minify)}`;
       pages.set(route, minify ? transform({ filename: "geist.css", code: Buffer.from(css), minify: true }).code.toString() : css);
@@ -44,7 +44,7 @@ const server = Bun.serve({
   fetch(request) {
     const route = new URL(request.url).search;
     return new Response(
-      `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Geist alignment</title><style>${pages.get(route)}body{padding:24px}#materials{display:flex;flex-wrap:wrap}#buttons{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}#modal{position:static;margin:20px 0}#grid{margin:20px}#materials>div{min-width:120px}</style><body class="bg-color:neutral-100 bg-color:neutral-150@surface-layered text-color:neutral-950">${markup}</body></html>`,
+      `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Geist alignment</title><style>${pages.get(route)}body{padding:24px}#materials{display:flex;flex-wrap:wrap}#buttons{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}#modal{position:static;margin:20px 0}#grid{margin:20px}#materials>div{min-width:120px}</style><body class="bg-color:neutral-100 text-color:neutral-950">${markup}</body></html>`,
       { headers: { "content-type": "text/html" } },
     );
   },

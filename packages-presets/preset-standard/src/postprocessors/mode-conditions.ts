@@ -1,7 +1,8 @@
 import type { Postprocessor } from "@teacss/core";
 import { consumeCssEscape } from "@teacss/rule-helpers";
 import { splitTopLevelCommas } from "@teacss/rule-helpers/css-syntax";
-import { modeConditionSuffix, surfaceConditionSuffix } from "../context";
+import { MODES } from "../conditions/vocabulary";
+import { modeConditionSuffix } from "../context";
 import type { PresetStandardOptions } from "../types";
 
 /** Normalize only exact generated root guards at the selector's top level. */
@@ -47,11 +48,11 @@ function normalizeGuards(selector: string, guards: string[]): string | undefined
 
 /** Nested shortcuts may repeat or contradict the same page-wide condition. */
 export function postprocessModeConditions(options: PresetStandardOptions): Postprocessor {
-  const axes = [(["dark", "light"] as const).map((mode) => modeConditionSuffix(mode, options.modeSelectors)), (["surface-hairline", "surface-layered"] as const).map(surfaceConditionSuffix)];
+  const guards = MODES.map((mode) => modeConditionSuffix(mode, options.modeSelectors));
   return (util) => {
-    if (!axes.some((guards) => guards.some((guard) => util.selector.includes(guard)))) return;
+    if (!guards.some((guard) => util.selector.includes(guard))) return;
     const selectors = splitTopLevelCommas(util.selector)
-      .map((selector) => axes.reduce<string | undefined>((normalized, guards) => (normalized === undefined ? undefined : normalizeGuards(normalized, guards)), selector))
+      .map((selector) => normalizeGuards(selector, guards))
       .filter((selector) => selector !== undefined);
     if (!selectors.length) return [];
     util.selector = selectors.join(",");

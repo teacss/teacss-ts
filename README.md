@@ -115,8 +115,8 @@ See [report patterns](https://github.com/teacss/teacss-rs/blob/master/skills/tea
 
 Standard bundles Geist Sans and Geist Mono with Latin and Latin Extended subsets.
 Official uses `label-Nx`, `prose-Nx` and `heading-Nx`, including `-mono` variants.
-Select `data-css-surface="hairline"` or `"layered"` on html for the global panel
-style. See [materials and buttons](https://github.com/teacss/teacss-rs/blob/master/skills/teacss/references/presets.md#materials).
+Panels, menus and dialogs use the `surface-*` shortcuts. See
+[surfaces and buttons](https://github.com/teacss/teacss-rs/blob/master/skills/teacss/references/presets.md#surfaces).
 
 Standard includes a default element reset for headings, links, lists, media,
 tables, and control typography. See [Preflight](https://github.com/teacss/teacss-rs/blob/master/skills/teacss/references/standard.md#preflight)

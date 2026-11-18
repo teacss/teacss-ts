@@ -150,7 +150,7 @@ const rows = [
           <button className={`btn btn--primary`} type="button">
             Apply filters
           </button>
-          <button className="btn btn--outline@surface-hairline btn--neutral@surface-layered" type="button">
+          <button className="btn btn--outline" type="button">
             Edit selection
           </button>
         </span>

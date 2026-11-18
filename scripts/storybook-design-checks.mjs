@@ -50,64 +50,54 @@ export async function checkDocumentationDesign(page, base) {
         assert.match((await style(code.getByRole("button", { name: "Copy code", exact: true }))).font, /Geist Sans/, "Copy action must not inherit code font");
         assert.match((await style(code.locator("code"))).font, /Geist Mono/, "Code keeps its machine-text face");
       });
-      for (const surface of ["hairline", "layered"]) {
-        await page.evaluate((surface) => {
-          document.documentElement.dataset.cssSurface = surface;
-        }, surface);
-        await page.mouse.move(0, 0);
+      await page.mouse.move(0, 0);
+      await page.waitForFunction((node) => node.getAnimations().length === 0, await primary.elementHandle());
+      await page.waitForFunction((node) => node.getAnimations().length === 0, await secondary.elementHandle());
+      await check(`${theme}/${width} guide surfaces`, async () => {
+        const panel = await style(card);
+        assert.equal(panel.borderWidth, "1px", "Guide card reserves its surface border");
+        assert.equal(panel.border, palette["neutral-500"]);
+        assert.equal(panel.background, palette["neutral-100"]);
+        assert.equal(panel.radius, "8px");
+        const source = await style(code);
+        assert.equal(source.background, palette["neutral-150"], "Code uses the sunken fill");
+        assert.equal(source.radius, "8px", "Standalone code is a surface, not a joined band");
+        assert.equal(source.border, "rgba(0, 0, 0, 0)", "Standalone code must not inherit the workbench separator");
+      });
+      await check(`${theme}/${width} introduction actions`, async () => {
+        const normal = await style(primary);
+        assert.equal(normal.background, palette["primary-900"], "Introduction uses the approved contrast step");
+        assert.equal(normal.color, palette["neutral-100"]);
+        assert.equal(normal.radius, "4px");
+        const ordinary = await style(secondary);
+        assert.equal(ordinary.background, "rgba(0, 0, 0, 0)");
+        assert.equal(ordinary.border, palette["neutral-600"]);
+        await primary.hover();
         await page.waitForFunction((node) => node.getAnimations().length === 0, await primary.elementHandle());
-        await page.waitForFunction((node) => node.getAnimations().length === 0, await secondary.elementHandle());
-        await check(`${theme}/${width}/${surface} guide materials`, async () => {
-          const panel = await style(card);
-          assert.equal(panel.borderWidth, "1px", "Guide card reserves its material border");
-          assert.equal(panel.border, surface === "hairline" ? palette["neutral-500"] : "rgba(0, 0, 0, 0)");
-          assert.equal(panel.background, palette["neutral-100"]);
-          assert.equal(panel.radius, "8px");
-          const source = await style(code);
-          assert.equal(source.background, palette["neutral-150"], "Code uses the sunken fill");
-          assert.equal(source.radius, "8px", "Standalone code is a surface, not a joined band");
-          assert.equal(source.border, "rgba(0, 0, 0, 0)", "Standalone code must not inherit the workbench separator");
-        });
-        await check(`${theme}/${width}/${surface} introduction actions`, async () => {
-          const normal = await style(primary);
-          assert.equal(normal.background, palette["primary-900"], "Introduction uses the approved contrast step");
-          assert.equal(normal.color, palette["neutral-100"]);
-          assert.equal(normal.radius, "4px");
-          const ordinary = await style(secondary);
-          assert.equal(ordinary.background, surface === "hairline" ? "rgba(0, 0, 0, 0)" : palette["neutral-200"]);
-          assert.equal(ordinary.border, surface === "hairline" ? palette["neutral-600"] : "rgba(0, 0, 0, 0)");
-          await primary.hover();
-          await page.waitForFunction((node) => node.getAnimations().length === 0, await primary.elementHandle());
-          assert.equal((await style(primary)).background, palette["primary-950"]);
-          await primary.evaluate((node) => node.addEventListener("click", (event) => event.preventDefault(), { once: true }));
-          await page.mouse.down();
-          try {
-            const pressed = await style(primary);
-            assert.equal(pressed.background, palette["primary-950"]);
-            assert.equal(pressed.scale, "none");
-            assert.equal(pressed.transition, "0s");
-          } finally {
-            await page.mouse.up();
-            await page.mouse.move(0, 0);
-          }
-        });
-      }
+        assert.equal((await style(primary)).background, palette["primary-950"]);
+        await primary.evaluate((node) => node.addEventListener("click", (event) => event.preventDefault(), { once: true }));
+        await page.mouse.down();
+        try {
+          const pressed = await style(primary);
+          assert.equal(pressed.background, palette["primary-950"]);
+          assert.equal(pressed.scale, "none");
+          assert.equal(pressed.transition, "0s");
+        } finally {
+          await page.mouse.up();
+          await page.mouse.move(0, 0);
+        }
+      });
       await check(`${theme}/${width} guide fits viewport`, async () => {
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
       });
     }
     await open("concepts-installation--installation", theme);
     const choice = page.getByRole("region", { name: "Vite adapter", exact: true });
-    for (const surface of ["hairline", "layered"]) {
-      await page.evaluate((surface) => {
-        document.documentElement.dataset.cssSurface = surface;
-      }, surface);
-      await check(`${theme}/${surface} installation choice material`, async () => {
-        const actual = await style(choice);
-        assert.equal(actual.borderWidth, "1px");
-        assert.equal(actual.border, surface === "hairline" ? (await colors())["neutral-500"] : "rgba(0, 0, 0, 0)");
-      });
-    }
+    await check(`${theme} installation choice surface`, async () => {
+      const actual = await style(choice);
+      assert.equal(actual.borderWidth, "1px");
+      assert.equal(actual.border, (await colors())["neutral-500"]);
+    });
     await open("official-components--sheet", theme);
     const trigger = page.getByRole("button", { name: "Open inline end sheet", exact: true });
     await trigger.click();

@@ -8,7 +8,7 @@ export const mockupShortcuts: CustomShortcut[] = [
       "pos:relative",
       "w:100%",
       "overflow-y:hidden",
-      "material-sunken",
+      "surface-sunken",
       "rd:4x",
       "p-y:5",
       "direction:ltr",

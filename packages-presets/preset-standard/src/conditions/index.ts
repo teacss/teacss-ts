@@ -23,7 +23,7 @@ import { createMediaConditionResolver, type MediaConditionOptions } from "./medi
 import { withNot } from "./not";
 import { pseudoConditionResolver } from "./pseudo";
 import { relationalConditionResolver } from "./relational";
-import { DEFAULT_CONTAINERS, DIRECTIONS, MEDIA_FEATURES, PSEUDO_CLASSES, PSEUDO_FUNCTIONS, ROOT_CONDITION_AXES, STATE_ATTRS } from "./vocabulary";
+import { DEFAULT_CONTAINERS, DIRECTIONS, MEDIA_FEATURES, MODES, PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "./vocabulary";
 
 export * from "./arbitrary";
 export * from "./at-rule";
@@ -70,7 +70,7 @@ export function conditionAutocomplete(theme: Theme, options: ConditionResolverOp
     "data-",
     "aria-",
     "lang-",
-    ...Object.keys(ROOT_CONDITION_AXES),
+    ...MODES,
     ...Object.keys(MEDIA_FEATURES),
     ...Object.keys(DIRECTIONS),
     "media(",

@@ -124,7 +124,7 @@ async function checkSurfaces(page, fixture, result, check) {
       }
       return out;
     }, shot);
-    const floor = { "material-menu": 1.07, "dropdown-panel": 1.07, "popover-content": 1.07, "material-dialog": 1.2, modal: 1.2 };
+    const floor = { "surface-menu": 1.07, "dropdown-panel": 1.07, "popover-content": 1.07, "surface-dialog": 1.2, modal: 1.2 };
     for (const [name, value] of Object.entries(contrast)) check(`${mode} ${name}: shadow edge contrast ≥ ${floor[name]}`, value >= floor[name], contrast);
     result.routes.push(`surfaces ${mode}`);
   }

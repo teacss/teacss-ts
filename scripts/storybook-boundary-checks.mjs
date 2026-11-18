@@ -23,7 +23,7 @@ export async function checkComponentBoundaries(page, base) {
   async function footerContour(panel) {
     await panel.scrollIntoViewIfNeeded();
     return panel.evaluate((node) => {
-      const frame = node.closest(".material-surface");
+      const frame = node.closest(".surface-panel");
       const outer = getComputedStyle(frame);
       const rect = node.getBoundingClientRect();
       const corners = [rect.left + 1, rect.right - 1].map((x) => {
@@ -40,43 +40,38 @@ export async function checkComponentBoundaries(page, base) {
       const panel = workbench.locator("[data-code-presentation]");
       const usage = workbench.getByRole("tab", { name: "Usage code", exact: true });
       const disclosure = workbench.locator("[data-code-disclosure]");
-      for (const surface of ["hairline", "layered"]) {
-        await page.evaluate((surface) => {
-          document.documentElement.dataset.cssSurface = surface;
-        }, surface);
-        for (const dir of ["ltr", "rtl"]) {
-          await workbench.evaluate((node, dir) => {
-            node.dir = dir;
-          }, dir);
-          const label = `${theme}/${width}/${surface}/${dir}`;
-          await check(`${label} Official code shows usage only`, async () => {
-            const before = await usage.evaluate((node) => {
-              const s = getComputedStyle(node);
-              return { shadow: s.boxShadow, radius: s.borderTopLeftRadius };
-            });
-            assert.equal(before.shadow, "none", "Rounded selection must not also draw a bottom inset line");
-            assert.equal(before.radius, "4px");
-            assert.equal(await workbench.getByRole("tab").count(), 1, "Official pages show no generated CSS");
-            assert.equal(await usage.getAttribute("aria-selected"), "true");
+      for (const dir of ["ltr", "rtl"]) {
+        await workbench.evaluate((node, dir) => {
+          node.dir = dir;
+        }, dir);
+        const label = `${theme}/${width}/${dir}`;
+        await check(`${label} Official code shows usage only`, async () => {
+          const before = await usage.evaluate((node) => {
+            const s = getComputedStyle(node);
+            return { shadow: s.boxShadow, radius: s.borderTopLeftRadius };
           });
-          for (const expanded of [false, true]) {
-            if ((await disclosure.getAttribute("aria-expanded")) !== String(expanded)) await disclosure.click();
-            await check(`${label}/${expanded ? "expanded" : "collapsed"} footer follows outer corners`, async () => {
-              const contour = await footerContour(panel);
-              assert.equal(contour.outerRadius, 8);
-              assert.deepEqual(contour.corners, [true, true], "Code background may not paint into either outer rounded corner");
-              assert.ok(Math.abs(contour.bottom - contour.frameBottom) <= 1, "Footer meets the enclosing frame without an extra seam");
-              assert.equal(contour.overflow, "visible", "Preview overflow stays available outside the code footer");
-              await usage.focus();
-              await page.keyboard.press("Tab");
-              const focus = await page.evaluate(() => {
-                const node = document.activeElement;
-                const s = getComputedStyle(node);
-                return { width: Number.parseFloat(s.outlineWidth), offset: Number.parseFloat(s.outlineOffset), visible: node.matches(":focus-visible") };
-              });
-              assert.ok(focus.visible && focus.width >= 2 && focus.offset <= -focus.width, "Footer keyboard focus must stay inside the clipped surface");
+          assert.equal(before.shadow, "none", "Rounded selection must not also draw a bottom inset line");
+          assert.equal(before.radius, "4px");
+          assert.equal(await workbench.getByRole("tab").count(), 1, "Official pages show no generated CSS");
+          assert.equal(await usage.getAttribute("aria-selected"), "true");
+        });
+        for (const expanded of [false, true]) {
+          if ((await disclosure.getAttribute("aria-expanded")) !== String(expanded)) await disclosure.click();
+          await check(`${label}/${expanded ? "expanded" : "collapsed"} footer follows outer corners`, async () => {
+            const contour = await footerContour(panel);
+            assert.equal(contour.outerRadius, 8);
+            assert.deepEqual(contour.corners, [true, true], "Code background may not paint into either outer rounded corner");
+            assert.ok(Math.abs(contour.bottom - contour.frameBottom) <= 1, "Footer meets the enclosing frame without an extra seam");
+            assert.equal(contour.overflow, "visible", "Preview overflow stays available outside the code footer");
+            await usage.focus();
+            await page.keyboard.press("Tab");
+            const focus = await page.evaluate(() => {
+              const node = document.activeElement;
+              const s = getComputedStyle(node);
+              return { width: Number.parseFloat(s.outlineWidth), offset: Number.parseFloat(s.outlineOffset), visible: node.matches(":focus-visible") };
             });
-          }
+            assert.ok(focus.visible && focus.width >= 2 && focus.offset <= -focus.width, "Footer keyboard focus must stay inside the clipped surface");
+          });
         }
       }
       await check(`${theme}/${width} inset preview owns a surface radius`, async () => {

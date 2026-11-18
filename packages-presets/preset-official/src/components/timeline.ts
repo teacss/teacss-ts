@@ -40,5 +40,5 @@ export const timelineShortcuts: CustomShortcut[] = [
   ["timeline-start", ["grid-area:[1/1/2/4]@[:where(&)]", "pls:[end_center]@[:where(&)]", "m:1", "min-inline-size:0"]],
   ["timeline-middle", ["center-flex", "grid-row-start:2", "grid-column-start:2"]],
   ["timeline-end", ["grid-area:[3/1/4/4]@[:where(&)]", "pls:[start_center]@[:where(&)]", "m:1", "min-inline-size:0"]],
-  ["timeline-box", ["d:block", "min-inline-size:0", "material-surface", "p-y:2", "p-x:4"]],
+  ["timeline-box", ["d:block", "min-inline-size:0", "surface-panel", "p-y:2", "p-x:4"]],
 ];

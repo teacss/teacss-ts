@@ -1,7 +1,7 @@
 import type { CustomShortcut } from "../types";
 
 export const cardShortcuts: CustomShortcut[] = [
-  ["card", ["stack-column", "min-inline-size:0", "material-surface", "overflow:clip"]],
+  ["card", ["stack-column", "min-inline-size:0", "surface-panel", "overflow:clip"]],
   ["card-header", ["d:grid", "grid-columns:[minmax(0,1fr)_auto]", "gap:1.5", "p-x:6", "p-t:6"]],
   ["card-body", ["stack-column", "gap:2", "p:6", "min-inline-size:0"]],
   ["card-footer", ["stack-row", "flex-wrap:wrap", "gap:2", "p-x:6", "p-b:6"]],

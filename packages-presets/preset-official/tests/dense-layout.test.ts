@@ -65,7 +65,7 @@ describe("dense layout geometry", () => {
       return (
         tokens.find((token) => /^rd:\dx$/.test(token)) ??
         tokens
-          .filter((token) => token.startsWith("material-"))
+          .filter((token) => token.startsWith("surface-"))
           .map(radius)
           .find(Boolean)
       );
@@ -88,7 +88,7 @@ describe("dense layout geometry", () => {
     expect((shortcuts.get("tab-list") ?? []).includes("p:1")).toBe(true);
     // join's outer corners match the 4px controls it joins.
     expect((shortcuts.get("join") ?? []).filter((token) => /^rd-[se]:/.test(token) && !token.startsWith("rd-s:0") && !token.startsWith("rd-e:0")).every((token) => token.startsWith("rd-s:2x") || token.startsWith("rd-e:2x"))).toBe(true);
-    for (const name of ["material-surface", "material-menu", "tab-content", "popover-content"]) expect({ name, radius: radius(name) }).toEqual({ name, radius: "rd:4x" });
+    for (const name of ["surface-panel", "surface-menu", "tab-content", "popover-content"]) expect({ name, radius: radius(name) }).toEqual({ name, radius: "rd:4x" });
   });
 
   it("pulls input-affix by the same inline padding the shell uses", async () => {

@@ -1,8 +1,8 @@
 {
   "btn": "Every button and button-like link; add one variant.",
   "btn--primary": "The main action of a task; one per task.",
-  "btn--outline": "An ordinary action in a product that uses hairline surfaces.",
-  "btn--neutral": "An ordinary action in a product that uses layered surfaces.",
+  "btn--outline": "An ordinary action, bordered; a product uses this or btn--neutral, not both.",
+  "btn--neutral": "An ordinary action, filled; a product uses this or btn--outline, not both.",
   "btn--minimal": "Low emphasis: toolbars, icon buttons, row actions and Cancel.",
   "btn--general": "The action of an informational callout, such as View details.",
   "btn--success": "The approving side of a decision.",

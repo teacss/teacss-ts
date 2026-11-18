@@ -2,7 +2,7 @@ import { nativeFieldDisabled } from "../commons/control";
 import type { CustomShortcut } from "../types";
 
 export const calendarShortcuts: CustomShortcut[] = [
-  ["calendar", ["d:inline-flex", "flex-direction:column", "gap:3", "p:3", "material-surface"]],
+  ["calendar", ["d:inline-flex", "flex-direction:column", "gap:3", "p:3", "surface-panel"]],
   ["calendar-header", ["stack-row", "juc:space-between", "gap:2"]],
   ["calendar-grid", ["border-collapse:collapse", "table-layout:fixed"]],
   ["calendar-weekday", ["label-1x", "w:9", "h:8", "w:8@sm", "h:7@sm", "p:0", "font-weight:5x", "text-align:center"]],

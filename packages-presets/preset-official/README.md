@@ -744,29 +744,26 @@ it preserves intrinsic sizing on the block axis and may enlarge small images.
 it neither forces full width nor guarantees that padding, margins or content
 cannot overflow. Combine them when both behaviors are needed.
 
-### Materials
+### Surfaces
 
-Choose one style on `<html data-css-surface="hairline">` or `"layered"`.
-Missing, empty and unknown values select `hairline`; descendant attributes
-have no effect. The conditions are `@surface-hairline` and `@surface-layered`.
-Use `bg-color:neutral-100 bg-color:neutral-150@surface-layered` on the page.
+The page uses `bg-color:neutral-100`.
 
-| Material | Fill | Border | Shadow | Radius |
+| Surface | Fill | Border | Shadow | Radius |
 | --- | --- | --- | --- | --- |
-| `material-surface` | neutral-100 | neutral-500; transparent in layered | none | 4x |
-| `material-sunken` | neutral-150 | transparent | none | component-owned |
-| `material-tooltip` | neutral-100 | transparent; neutral-500 in dark | 2x | 2x |
-| `material-menu` | neutral-100 | neutral-500 | 4x | 4x |
-| `material-dialog` | neutral-100 | transparent; neutral-500 in dark | 5x | 4x |
-| `material-fullscreen` | neutral-100 | transparent; neutral-500 in dark | 6x | 6x |
+| `surface-panel` | neutral-100 | neutral-500 | none | 4x |
+| `surface-sunken` | neutral-150 | transparent | none | component-owned |
+| `surface-tooltip` | neutral-100 | transparent; neutral-500 in dark | 2x | 2x |
+| `surface-menu` | neutral-100 | neutral-500 | 4x | 4x |
+| `surface-dialog` | neutral-100 | transparent; neutral-500 in dark | 5x | 4x |
+| `surface-fullscreen` | neutral-100 | transparent; neutral-500 in dark | 6x | 6x |
 
 All six keep a 1px border, including transparent borders, and a visible border
-in forced colors. Materials set no text color, padding, layout or hover state.
+in forced colors. Surfaces set no text color, padding, layout or hover state.
 Interactive cards can add `border-color:neutral-600@hover@hover-hover`.
-Cards, stat groups, timeline boxes, calendars, dropzones and alerts use surface;
+Cards, stat groups, timeline boxes, calendars, dropzones and alerts use panel;
 toolbars and code mockups use sunken. Dropdowns and popovers use menu, modals
-and sheets use dialog, and tooltips use tooltip. Choose one material before
-merging classes; `cn` does not resolve different material names.
+and sheets use dialog, and tooltips use tooltip. Choose one surface before
+merging classes; `cn` does not resolve different surface names.
 
 Dark outer shadows use `--shadow-ambient`; `shadow-color:` overrides it.
 
@@ -785,7 +782,7 @@ Materials use Standard role colors and radius variables. With preflight disabled
 the application supplies those variables and the border baseline.
 
 Choose one complete mode before calling `cn`. Different shortcut names remain
-independent: `media-cover media-contain` and `material-menu material-surface` both
+independent: `media-cover media-contain` and `surface-menu surface-panel` both
 survive merging, and class text order does not choose the CSS winner. Ordinary
 utilities override ordinary shortcut defaults at equal specificity. When both
 are important, utilities win with native layers disabled; the shortcut layer
@@ -1056,7 +1053,7 @@ media         media-cover media-contain media-fluid
 overlay       overlay-bounds overlay-content
 reset         reset-fieldset reset-heading reset-list reset-button reset-select reset-textarea reset-input reset-checkbox reset-radio
 skeleton      skeleton
-material       material-surface material-sunken material-tooltip material-menu material-dialog material-fullscreen
+material       surface-panel surface-sunken surface-tooltip surface-menu surface-dialog surface-fullscreen
 transition    icon-crossfade transition-none transition-all transition-colors transition-opacity transition-shadow transition-overlay transition-transform
 typography     label-1x … label-9x prose-1x … prose-9x heading-1x … heading-9x and their -mono variants; text-balance text-pretty plain-list heading-inherit text-truncate
 ```

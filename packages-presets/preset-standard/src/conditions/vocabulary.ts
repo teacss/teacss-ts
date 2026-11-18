@@ -3,12 +3,8 @@ import { breakpoint } from "../themes/breakpoint";
 export type BreakpointMap = Record<string, string>;
 export type ContainerMap = Record<string, string>;
 
-export const ROOT_CONDITION_AXES: Record<string, "appearance" | "surface"> = {
-  dark: "appearance",
-  light: "appearance",
-  "surface-hairline": "surface",
-  "surface-layered": "surface",
-};
+/** The page-wide appearance conditions, guarded on the html element. */
+export const MODES = ["dark", "light"] as const;
 
 /** Default viewport breakpoints = the preset's `theme.breakpoint` (single source). */
 export const DEFAULT_BREAKPOINTS: BreakpointMap = breakpoint;

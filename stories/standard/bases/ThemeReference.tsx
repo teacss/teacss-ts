@@ -18,7 +18,7 @@ const bands = [
   ["800 / 850", "Raw solid / hovered solid fills", "bg-color:primary-800 · bg-color:primary-850@hover"],
   ["900 / 950", "Supporting / high-contrast text", "text-color:neutral-900 · text-color:neutral-950"],
 ];
-const code = "m:0 p:4 material-sunken rd:2x text-color:neutral-950 prose-2x-mono white-space:pre-wrap overflow-wrap:anywhere";
+const code = "m:0 p:4 surface-sunken rd:2x text-color:neutral-950 prose-2x-mono white-space:pre-wrap overflow-wrap:anywhere";
 const section = "d:grid gap:4 p-y:5 border-b-width:1 border-color:neutral-500";
 const cell = "p:3 text-align:left vertical-align:top border-b-width:1 border-color:neutral-500";
 const link = "text-color:primary-900 decoration-line:underline outline-offset:2";

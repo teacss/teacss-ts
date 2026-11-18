@@ -48,8 +48,3 @@ export function modeConditionSuffix(mode: "dark" | "light", selectors?: ModeSele
   const root = rootModeSelector(mode, selectors);
   return `:is(:root:where(${root}),:where(${root}) *)`;
 }
-
-export function surfaceConditionSuffix(surface: "surface-hairline" | "surface-layered"): string {
-  const root = surface === "surface-layered" ? 'html[data-css-surface="layered"]' : 'html:not([data-css-surface="layered"])';
-  return `:is(:root:where(${root}),:where(${root}) *)`;
-}

@@ -5,7 +5,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import usage from "./menu.usage.json";
 
-const PANEL = "material-surface p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
+const PANEL = "surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
 const ROW = "white-space:normal flex-wrap:wrap@!sm text-color:neutral-950";
 const SELECTED = "white-space:normal flex-wrap:wrap@!sm bg-color:neutral-200 text-color:primary-900 font-weight:5x";
 const CHECKBOX_ITEMS = ["Show archived", "Show drafts"] as const;
