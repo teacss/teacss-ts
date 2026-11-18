@@ -87,7 +87,7 @@ it("resolves the camelCase spelling of every bundled id, digits included", async
   // Guessing the kebab form back from the written name cannot work: once the
   // case boundary is gone `barChart3` could be `bar-chart3` or `bar-chart-3`.
   // These spellings used to fail under a guessed kebab-case conversion.
-  const generator = await createGenerator({ presets: [presetIcons({ warn: false })] });
+  const generator = await createGenerator({ presets: [presetIcons()] });
 
   const { matched } = await generator.generate("icon:carbon-addAlt icon:carbon-db2Database icon:lucide-barChart3 icon:lucide-arrowDown01 icon:carbon-bottles01Dash", { preflights: false });
 
@@ -95,7 +95,7 @@ it("resolves the camelCase spelling of every bundled id, digits included", async
 });
 
 it("resolves a camelCase spelling to the same icon as its kebab id", async () => {
-  const generator = await createGenerator({ presets: [presetIcons({ warn: false })] });
+  const generator = await createGenerator({ presets: [presetIcons()] });
 
   const kebab = (await generator.generate("icon:carbon-add-alt", { preflights: false, minify: true })).css;
   const camel = (await generator.generate("icon:carbon-addAlt", { preflights: false, minify: true })).css;
@@ -122,7 +122,7 @@ it("resolves a shared camel spelling through the id with fewer separators", asyn
 });
 
 it("accepts case and digit-joining but not an arbitrary re-hyphenation", async () => {
-  const generator = await createGenerator({ presets: [presetIcons({ warn: false })] });
+  const generator = await createGenerator({ presets: [presetIcons()] });
 
   const { matched } = await generator.generate("icon:carbon-Sun icon:carbon-rotate180 icon:carbon-add--alt icon:carbon-noSuchIcon", { preflights: false });
 
@@ -498,10 +498,10 @@ it("resolves concurrent icon rules from the one bundled dataset", async () => {
   expect([...matched].sort()).toEqual(["icon:lucide-house", "icon:lucide-moon", "icon:lucide-sun"]);
 });
 
-it("prints nothing when a collection loader throws and warn is off", async () => {
+it("prints nothing when a collection loader throws", async () => {
   // @iconify/utils warns with a raw stack on both throw paths and consults
-  // neither its own `warn` option nor this preset's, so `warn: false` used to
-  // print anyway. Asserting silence keeps this test quiet by construction.
+  // neither its own `warn` option nor this preset's options, so the preset
+  // guards the loader. Asserting silence keeps this test quiet by construction.
   const seen: unknown[][] = [];
   const restore = console.warn;
   console.warn = (...args: unknown[]) => void seen.push(args);
@@ -538,4 +538,20 @@ it("tags the preset with the raw factory options for engine facades", () => {
   expect((presetIcons() as unknown as Record<symbol, unknown>)[ICONS]).toEqual({});
   expect(Object.getOwnPropertyDescriptor(preset, ICONS)?.enumerable).toBe(false);
   expect((browserEntry.presetIcons() as unknown as Record<symbol, unknown>)[ICONS]).toEqual({});
+});
+
+it("reports a missing icon as an unmatched token and accepts no warn option", async () => {
+  const seen: unknown[][] = [];
+  const restore = console.warn;
+  console.warn = (...args: unknown[]) => void seen.push(args);
+  try {
+    const generator = await createGenerator({ unmatched: "warn", presets: [presetIcons()] });
+    const { diagnostics } = await generator.generate(["icon:lucide-no-such-glyph", "icon:lucide-house"], { preflights: false });
+    expect(diagnostics?.unmatched?.map(({ token }) => token)).toEqual(["icon:lucide-no-such-glyph"]);
+  } finally {
+    console.warn = restore;
+  }
+  expect(seen.map((args) => args.join(" "))).toEqual(['[Teacss] unmatched token "icon:lucide-no-such-glyph"']);
+  // @ts-expect-error `warn` is not an icons option.
+  presetIcons({ warn: true });
 });

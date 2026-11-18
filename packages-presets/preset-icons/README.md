@@ -67,7 +67,8 @@ The three calls above resolve, in order: `lucide` and `logo`; `lucide` and
 `tabler`; the five bundled collections and `tabler`.
 
 Generation never downloads or installs collections. An unknown collection,
-missing icon, or failed loader emits nothing. Set `warn: true` to report it.
-Programmatic integrations can call `preset.api.resolveIcon(name)`.
+missing icon, or failed loader emits nothing and leaves the class unmatched;
+the generator's `unmatched: "warn"` option reports it. `preset.api.resolveIcon(name)`
+rejects with a failed loader's reason.
 
 Pre-1.0. Output follows the bundled Iconify datasets.
