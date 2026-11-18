@@ -56,8 +56,8 @@ const markup = `<main class="stack-column gap:4 p:4">
     <label id="proxy" class="look-ring@[&:has(>:is(input,textarea,select):focus-visible)]"><input id="proxy-input" class="sr-only" type="checkbox">Existing proxy</label>
   </section>
   <section id="integration" class="stack-column gap:4">
-    <article data-framework="astro" class="material-surface p:4" style="background:#fff;color:#171717"><h2>Local Astro card</h2><button class="btn look-ring-shadow-flat@focus-visible" style="background:#185abc;color:white">Astro button</button><div class="progress"><div class="progress-indicator" style="inline-size:40%"></div></div></article>
-    <div data-framework="react" class="material-surface p:4" style="background:#171717;color:white"><strong>Local React card</strong><div><button class="btn look-ring-shadow-flat@focus-visible" style="background:#9ecbff;color:#171717">React button</button></div><div class="progress"><span class="progress-indicator" style="inline-size:40%"></span></div></div>
+    <article data-framework="astro" class="surface-panel p:4" style="background:#fff;color:#171717"><h2>Local Astro card</h2><button class="btn look-ring-shadow-flat@focus-visible" style="background:#185abc;color:white">Astro button</button><div class="progress"><div class="progress-indicator" style="inline-size:40%"></div></div></article>
+    <div data-framework="react" class="surface-panel p:4" style="background:#171717;color:white"><strong>Local React card</strong><div><button class="btn look-ring-shadow-flat@focus-visible" style="background:#9ecbff;color:#171717">React button</button></div><div class="progress"><span class="progress-indicator" style="inline-size:40%"></span></div></div>
   </section>
   <pre id="results"></pre>
 </main>`;

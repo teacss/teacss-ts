@@ -1,8 +1,8 @@
 {
-  "material-surface": "Cards, panels and groups that sit on the page.",
-  "material-sunken": "Recessed areas: sidebars, toolbars and code blocks.",
-  "material-tooltip": "A tooltip surface.",
-  "material-menu": "Dropdowns, popovers and pickers.",
-  "material-dialog": "Dialogs and sheets.",
-  "material-fullscreen": "A surface that takes over the whole screen."
+  "surface-panel": "Cards, panels and groups that sit on the page.",
+  "surface-sunken": "Recessed areas: sidebars, toolbars and code blocks.",
+  "surface-tooltip": "A tooltip surface.",
+  "surface-menu": "Dropdowns, popovers and pickers.",
+  "surface-dialog": "Dialogs and sheets.",
+  "surface-fullscreen": "A surface that takes over the whole screen."
 }

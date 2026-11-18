@@ -64,7 +64,7 @@ const rows = [
     {
       caption: "overlay-content — Flex column, gap:4 and p:4. This inner content owns spacing; the outer surface owns positioning and paint.",
       node: (
-        <section aria-label="Overlay content example" className={`material-menu w:[16rem] ${tone.text}`}>
+        <section aria-label="Overlay content example" className={`surface-menu w:[16rem] ${tone.text}`}>
           <div className="overlay-content">
             <h3 className="label-2x font-weight:5x m:0">Workspace details</h3>
             <p className="prose-2x m:0">One padding owner works across different component trees.</p>
@@ -78,7 +78,7 @@ const rows = [
     {
       caption: "overlay-content p:0 — When a Viewport already owns padding, retain only the inner content gap.",
       node: (
-        <section aria-label="Padded viewport example" className={`material-menu w:[16rem] ${tone.text}`}>
+        <section aria-label="Padded viewport example" className={`surface-menu w:[16rem] ${tone.text}`}>
           <div className="p:4">
             <div className="overlay-content p:0">
               <h3 className="label-2x font-weight:5x m:0">Separate viewport</h3>

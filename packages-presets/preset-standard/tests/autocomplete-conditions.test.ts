@@ -22,12 +22,12 @@ test("an @ inside an unclosed bracket or string completes no condition", async (
     expect(await fuzzy.suggest(input)).toEqual([]);
   }
   expect(await autocomplete.suggest("content:['a']@ho")).toEqual(["content:['a']@hover", "content:['a']@hover-hover", "content:['a']@hover-none"]);
-  expect(await autocomplete.suggest("bg-image:[url(/img/logo@2x.png)]@")).toHaveLength(107);
+  expect(await autocomplete.suggest("bg-image:[url(/img/logo@2x.png)]@")).toHaveLength(105);
 });
 
 test("an empty condition offers every name the resolvers accept", async () => {
   const names = await autocomplete.suggest("p:4@");
-  expect(names).toHaveLength(107);
+  expect(names).toHaveLength(105);
   expect(names.slice(0, 3)).toEqual(["p:4@[", "p:4@active", "p:4@any-hover-hover"]);
   const families = names.filter((name) => /[-[(]$/.test(name));
   expect(families).toEqual(["p:4@[", "p:4@aria-", "p:4@container(", "p:4@container-max-[", "p:4@container-min-[", "p:4@data-", "p:4@group-", "p:4@in-", "p:4@lang-", "p:4@max-[", "p:4@media(", "p:4@min-[", "p:4@nth-[", "p:4@nth-last-[", "p:4@nth-last-of-type-[", "p:4@nth-of-type-[", "p:4@peer-", "p:4@supports("]);

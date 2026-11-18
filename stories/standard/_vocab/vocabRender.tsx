@@ -571,7 +571,7 @@ function VocabPageStatus({ property, metadata }: { property: string; metadata: V
   const prefixes = property === "variable" ? [] : Object.entries(metadata.prefixForms);
   const showStatus = metadata.tier === "experimental" || Boolean(metadata.browserGate) || experimentalTokenCount > 0;
   return (
-    <aside hidden={!prefixes.length && !showStatus} aria-label="Property overview" data-vocab-page={property} data-vocab-tier={metadata.tier} data-vocab-kind={metadata.kind} className={prefixes.length || showStatus ? "material-surface d:grid gap:4 p:4 text-color:neutral-950 prose-3x prose-2x@sm min-w:0" : undefined}>
+    <aside hidden={!prefixes.length && !showStatus} aria-label="Property overview" data-vocab-page={property} data-vocab-tier={metadata.tier} data-vocab-kind={metadata.kind} className={prefixes.length || showStatus ? "surface-panel d:grid gap:4 p:4 text-color:neutral-950 prose-3x prose-2x@sm min-w:0" : undefined}>
       {metadata.tier === "experimental" ? <p className="m:0">Experimental authoring syntax may change. Check the generated CSS and browser support before using it.</p> : null}
       {prefixes.length ? (
         <dl className="m:0 d:grid gap:3 min-w:0">

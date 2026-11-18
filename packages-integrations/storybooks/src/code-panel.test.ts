@@ -33,7 +33,7 @@ describe("fitsTeaser", () => {
 
 test("uses one sunken neutral step for both appearances", () => {
   const html = renderToStaticMarkup(createElement(CodePanel, { code: "const ready = true;" }));
-  expect(html.includes("material-sunken")).toEqual(true);
+  expect(html.includes("surface-sunken")).toEqual(true);
   expect(html.includes("@dark")).toEqual(false);
 });
 

@@ -35,7 +35,6 @@ const removed = new Set<string>([
   "prose-hant",
   "surface-card",
   "surface-overlay",
-  "surface-panel",
   "surface-popup",
   "text-1x",
   "text-2x",
@@ -215,6 +214,8 @@ const changed = new Set<string>([
   "kbd",
   "list-media--icon",
   "menu-indicator",
+  // teacss-rs #858: the old surface-panel name returns as the hairline panel surface.
+  "surface-panel",
 ]);
 const added: string[] = [
   // teacss-rs #831: enterprise recipes.
@@ -307,12 +308,11 @@ const added: string[] = [
   "label-8x-mono",
   "label-9x",
   "label-9x-mono",
-  "material-dialog",
-  "material-fullscreen",
-  "material-menu",
-  "material-sunken",
-  "material-surface",
-  "material-tooltip",
+  "surface-dialog",
+  "surface-fullscreen",
+  "surface-menu",
+  "surface-sunken",
+  "surface-tooltip",
   "prose-1x",
   "prose-1x-mono",
   "prose-2x",

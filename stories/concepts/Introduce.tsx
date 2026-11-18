@@ -28,7 +28,7 @@ export function Introduce() {
           <StoryLink storyId="concepts-installation--installation" className="btn btn--primary gap:3 p-y:3 p-x:5">
             Get started <span aria-hidden="true">→</span>
           </StoryLink>
-          <StoryLink storyId="concepts-syntax--syntax" className="btn btn--outline@surface-hairline btn--neutral@surface-layered p-y:3 p-x:5">
+          <StoryLink storyId="concepts-syntax--syntax" className="btn btn--outline p-y:3 p-x:5">
             Read the syntax
           </StoryLink>
         </div>

@@ -25,12 +25,12 @@ const expectedCommons = {
   "media-fluid": ["d:block", "inline-size:100%", "block-size:auto"],
   "content-wrap": ["min-inline-size:0", "overflow-wrap:anywhere"],
   "content-inline-bounds": ["min-inline-size:0", "max-inline-size:100%"],
-  "material-surface": ["bg-color:neutral-100", "border-width:1", "border-color:neutral-500", "border-color:transparent@surface-layered", "rd:4x"],
-  "material-sunken": ["bg-color:neutral-150", "border-width:1", "border-color:transparent"],
-  "material-tooltip": ["bg-color:neutral-100", "border-width:1", "border-color:transparent", "border-color:neutral-500@dark", "shadow:2x", "rd:2x"],
-  "material-menu": ["bg-color:neutral-100", "border-width:1", "border-color:neutral-500", "shadow:4x", "rd:4x"],
-  "material-dialog": ["bg-color:neutral-100", "border-width:1", "border-color:transparent", "border-color:neutral-500@dark", "shadow:5x", "rd:4x"],
-  "material-fullscreen": ["bg-color:neutral-100", "border-width:1", "border-color:transparent", "border-color:neutral-500@dark", "shadow:6x", "rd:6x"],
+  "surface-panel": ["bg-color:neutral-100", "border-width:1", "border-color:neutral-500", "rd:4x"],
+  "surface-sunken": ["bg-color:neutral-150", "border-width:1", "border-color:transparent"],
+  "surface-tooltip": ["bg-color:neutral-100", "border-width:1", "border-color:transparent", "border-color:neutral-500@dark", "shadow:2x", "rd:2x"],
+  "surface-menu": ["bg-color:neutral-100", "border-width:1", "border-color:neutral-500", "shadow:4x", "rd:4x"],
+  "surface-dialog": ["bg-color:neutral-100", "border-width:1", "border-color:transparent", "border-color:neutral-500@dark", "shadow:5x", "rd:4x"],
+  "surface-fullscreen": ["bg-color:neutral-100", "border-width:1", "border-color:transparent", "border-color:neutral-500@dark", "shadow:6x", "rd:6x"],
 };
 
 const zero = "0";
@@ -53,7 +53,7 @@ const expectedDeclarations: Record<string, Record<string, string>> = {
   "media-fluid": { display: "block", "inline-size": "100%", "block-size": "auto" },
   "content-wrap": { "min-inline-size": zero, "overflow-wrap": "anywhere" },
   "content-inline-bounds": { "min-inline-size": zero, "max-inline-size": "100%" },
-  "material-sunken": { "background-color": "var(--color-neutral-150)", "border-color": "transparent", "border-width": "1px" },
+  "surface-sunken": { "background-color": "var(--color-neutral-150)", "border-color": "transparent", "border-width": "1px" },
 };
 
 function declarationList(css: string): [string, string, boolean][] {
@@ -70,27 +70,27 @@ function declarationList(css: string): [string, string, boolean][] {
 }
 
 const extractedComponents: Record<string, (keyof typeof expectedCommons)[]> = {
-  alert: ["material-surface"],
+  alert: ["surface-panel"],
   "avatar-fallback": ["fill-absolute"],
-  calendar: ["material-surface"],
-  card: ["material-surface"],
+  calendar: ["surface-panel"],
+  card: ["surface-panel"],
   "card-overlay": ["fill-absolute"],
   "checkbox-indicator": ["fill-absolute"],
   "checkbox-indicator-mixed": ["fill-absolute"],
   "field-row": ["content-wrap"],
-  dropzone: ["center-grid", "material-surface"],
+  dropzone: ["center-grid", "surface-panel"],
   "dropzone-input": ["fill-absolute"],
   hero: ["center-grid"],
   "hero-content": ["content-wrap"],
   "hero-decoration": ["fill-absolute"],
   "list-content": ["content-wrap"],
-  "mockup-code": ["material-sunken"],
+  "mockup-code": ["surface-sunken"],
   "mockup-code-title": ["content-wrap"],
-  modal: ["material-dialog", "fill-fixed"],
-  "stat-group": ["material-surface"],
+  modal: ["surface-dialog", "fill-fixed"],
+  "stat-group": ["surface-panel"],
   "step-content": ["content-wrap"],
-  "timeline-box": ["material-surface"],
-  toolbar: ["material-sunken"],
+  "timeline-box": ["surface-panel"],
+  toolbar: ["surface-sunken"],
   "tree-label": ["content-wrap"],
 };
 
@@ -128,7 +128,7 @@ describe("0.6.1 Official commons contract", () => {
           .sort(),
       );
     }
-    for (const name of ["material-menu", "material-dialog"]) {
+    for (const name of ["surface-menu", "surface-dialog"]) {
       const { css } = await generator.generate(name, { preflights: false });
       const actual = Object.fromEntries(declarationList(css).map(([property, value]) => [property, value]));
       expect(Object.keys(actual).sort()).toEqual(["background-color", "border-color", "border-width", "border-radius", "--T-shadow", "box-shadow"].sort());

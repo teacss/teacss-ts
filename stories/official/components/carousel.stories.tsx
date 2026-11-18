@@ -163,7 +163,7 @@ const rows = [
       node: (
         <div className="carousel-root w:[24rem] max-w:100%">
           <div className="carousel carousel--paged">
-            <figure className="carousel-item material-surface p:6 m:0">North entrance</figure>
+            <figure className="carousel-item surface-panel p:6 m:0">North entrance</figure>
           </div>
           <div className="carousel-nav m-u:2">
             <button aria-disabled="true" className="btn btn--outline" type="button">

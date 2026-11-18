@@ -195,35 +195,25 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
     }
   });
 
-  await run("Compact ordinary action follows the root surface style", async () => {
+  await run("Compact ordinary action keeps its outline", async () => {
     await open("official-components--btn", { scene: "compact" });
     await page.mouse.move(0, 0);
     const button = page.locator("[data-learning-workbench]").getByRole("button", { name: "Edit selection", exact: true });
-    const previous = await page.locator("html").getAttribute("data-css-surface");
-    try {
-      for (const surface of ["hairline", "layered"]) {
-        await page.evaluate((value) => document.documentElement.setAttribute("data-css-surface", value), surface);
-        const styles = await poll(
-          () =>
-            button.evaluate((node) => {
-              const css = getComputedStyle(node);
-              const probe = document.createElement("span");
-              probe.style.backgroundColor = "var(--color-neutral-200)";
-              probe.style.borderColor = "var(--color-neutral-600)";
-              document.body.append(probe);
-              const expected = getComputedStyle(probe);
-              const result = { background: css.backgroundColor, border: css.borderTopColor, height: node.getBoundingClientRect().height, neutralFill: expected.backgroundColor, neutralBorder: expected.borderTopColor };
-              probe.remove();
-              return result;
-            }),
-          (value) => (surface === "hairline" ? value.background === "rgba(0, 0, 0, 0)" && value.border === value.neutralBorder : value.background === value.neutralFill && value.border === "rgba(0, 0, 0, 0)"),
-          `compact ${surface} computed style`,
-        );
-        check(`Compact ${surface}: ordinary action uses the matching fill and boundary`, styles.height === 24, styles);
-      }
-    } finally {
-      await page.evaluate((value) => (value === null ? document.documentElement.removeAttribute("data-css-surface") : document.documentElement.setAttribute("data-css-surface", value)), previous);
-    }
+    const styles = await poll(
+      () =>
+        button.evaluate((node) => {
+          const css = getComputedStyle(node);
+          const probe = document.createElement("span");
+          probe.style.borderColor = "var(--color-neutral-600)";
+          document.body.append(probe);
+          const result = { background: css.backgroundColor, border: css.borderTopColor, height: node.getBoundingClientRect().height, neutralBorder: getComputedStyle(probe).borderTopColor };
+          probe.remove();
+          return result;
+        }),
+      (value) => value.background === "rgba(0, 0, 0, 0)" && value.border === value.neutralBorder,
+      "compact computed style",
+    );
+    check("Compact: ordinary action uses the outline boundary", styles.height === 24, styles);
   });
 
   await run("Icons: complete catalogs, no selected-icon panel", async () => {

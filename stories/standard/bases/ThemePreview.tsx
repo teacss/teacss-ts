@@ -207,7 +207,7 @@ export function ThemePreview() {
               <p data-css-primary="red" className="m:0 text-color:primary-900">
                 This descendant follows html’s primary selection; its own role attribute has no effect.
               </p>
-              <div className="d:grid gap:4 p:4 material-surface">
+              <div className="d:grid gap:4 p:4 surface-panel">
                 <div>
                   <p className="m:0 font-weight:6x">Project settings</p>
                   <p className="m:0 text-color:neutral-900">Neutral builds the surface, borders and supporting text.</p>
@@ -268,7 +268,7 @@ export function SpacingPreview() {
       <p className="m:0">The document below uses $spacing:0.125rem@sm on html. At 768px, numeric padding and named gaps both halve; below 768px they return to their defaults. For a whole-page size change, prefer browser zoom or the root font size.</p>
       <div className="overflow-x:auto">
         <ThemeFrame mode="light" selected={defaults} rootClassName="$spacing:0.125rem@sm" width={width}>
-          <div className="d:flex gap:5x p:4 material-sunken">
+          <div className="d:flex gap:5x p:4 surface-sunken">
             <div className="p:4 bg-color:neutral-200">p:4</div>
             <div className="p:4x bg-color:neutral-200">p:4x · gap:5x</div>
           </div>

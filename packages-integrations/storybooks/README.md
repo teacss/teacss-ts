@@ -19,7 +19,7 @@ package follows the workspace version but is not published.
   Captions are prose unless the first ` — ` separates a code value from its
   description. Set `captionKind: "code"` for standalone machine tokens, or
   `captionKind: "text"` when prose contains that separator. Framed specimens
-  and guide cards use `material-surface`; guide code uses `material-sunken`.
+  and guide cards use `surface-panel`; guide code uses `surface-sunken`.
 - `CodePanel` and `specimenCode` show copyable consumer markup.
 - `Canvas` and `canvasSpecimen` mark scaffolding that should not appear in
   snippets.

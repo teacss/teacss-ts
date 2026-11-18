@@ -84,7 +84,7 @@ describe("teacss-rs #638 surfaces and layering", () => {
 
   test("a sticky modal footer paints the dialog surface", async () => {
     const footer = plainRule(await css("modal-footer"), "modal-footer");
-    const surface = plainRule(await css("material-dialog"), "material-dialog");
+    const surface = plainRule(await css("surface-dialog"), "surface-dialog");
     expect(declaration(`{${footer}`, "position")).toBe("sticky");
     expect(declaration(`{${surface}`, "background-color")).toBeString();
     expect(declaration(`{${footer}`, "background-color")).toBe(declaration(`{${surface}`, "background-color"));

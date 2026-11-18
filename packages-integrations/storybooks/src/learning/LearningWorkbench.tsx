@@ -96,7 +96,7 @@ export function LearningWorkbench({ parameterControls }: { parameterControls?: R
     </div>
   );
   return (
-    <section className={`${SYNTAX_THEME_CLASS_NAME} material-surface`} data-learning-workbench={definition.id} data-learning-scene={String(args.scene)} data-learning-args={JSON.stringify(args)}>
+    <section className={`${SYNTAX_THEME_CLASS_NAME} surface-panel`} data-learning-workbench={definition.id} data-learning-scene={String(args.scene)} data-learning-args={JSON.stringify(args)}>
       <header data-learning-header="">
         <h2 className="heading-3x" id="learning-example" tabIndex={-1} data-doc-heading="">
           Try it
@@ -186,7 +186,7 @@ export function LearningWorkbench({ parameterControls }: { parameterControls?: R
           ) : null}
         </div>
         <div data-learning-output="">
-          <div key={`${args.scene}:${session.resetRevision ?? 0}`} ref={preview} className="material-sunken rd:4x" data-learning-preview="" data-learning-scene={String(args.scene)}>
+          <div key={`${args.scene}:${session.resetRevision ?? 0}`} ref={preview} className="surface-sunken rd:4x" data-learning-preview="" data-learning-scene={String(args.scene)}>
             {generatedCss === undefined ? null : <style>{generatedCss}</style>}
             {scene.baseline ? (
               <div data-learning-comparison="">

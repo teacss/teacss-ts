@@ -38,7 +38,7 @@ describe("RuleReferenceSection", () => {
     expect(html.includes("grid-columns:[repeat(2,minmax(0,1fr))]@max-[720px]")).toEqual(true);
     expect(html.includes("text-color:$syntax-property-color")).toEqual(true);
     expect(html.includes("anchor-name:--rule-token anchor-scope:--rule-token")).toEqual(true);
-    expect(html.includes("rg-card material-tooltip text-color:neutral-950 position-anchor:--rule-token")).toEqual(true);
+    expect(html.includes("rg-card surface-tooltip text-color:neutral-950 position-anchor:--rule-token")).toEqual(true);
     expect(html.includes("text-color:neutral-950")).toEqual(true);
     expect(html.includes('aria-label="Token reference groups"')).toEqual(true);
     expect(html.includes('type="search"')).toEqual(false);

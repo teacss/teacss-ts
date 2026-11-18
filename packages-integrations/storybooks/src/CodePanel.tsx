@@ -88,7 +88,7 @@ export function CodePanel({ code, defaultOpen = false, toolbar, presentation = "
   }, [code]);
 
   return (
-    <div className="material-sunken min-w:0 rd:inherit overflow:hidden" data-code-presentation={presentation}>
+    <div className="surface-sunken min-w:0 rd:inherit overflow:hidden" data-code-presentation={presentation}>
       <div className="d:flex flex-wrap:wrap ali:center juc:end gap:2 p:1">
         {toolbar}
         {learning && (

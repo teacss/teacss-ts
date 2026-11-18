@@ -21,7 +21,7 @@ export function Specimen({ caption, captionKind, children, code, framed = false 
 
   return (
     <div className="d:flex flex-direction:column gap:2 ali:start min-w:0 max-w:100%">
-      <div className={carded ? "d:flex flex-direction:column als:stretch min-w:0 max-w:100% material-surface" : "d:flex flex-direction:column gap:2 ali:start min-w:0 max-w:100% als:stretch"}>
+      <div className={carded ? "d:flex flex-direction:column als:stretch min-w:0 max-w:100% surface-panel" : "d:flex flex-direction:column gap:2 ali:start min-w:0 max-w:100% als:stretch"}>
         {caption && (
           <p className={`d:flex flex-wrap:wrap gap:1 ali:baseline m:0 min-w:0 ${carded ? "border-b-width:1 border-color:neutral-500 p:4" : ""}`}>
             {value && <span className={`rd:1x p-y:0.5 p-x:1.5 text-color:neutral-950 font-family:mono font-size:1x line-height:2x overflow-wrap:anywhere ${carded ? "bg-color:neutral-200" : "bg-color:neutral-150"}`}>{value}</span>}

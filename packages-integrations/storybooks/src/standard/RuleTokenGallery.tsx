@@ -67,14 +67,14 @@ const referenceFixedTokenListClassNames = {
 } as const;
 const referenceTokenItemClassName = "max-w:100% min-w:0 overflow-wrap:anywhere";
 const guidanceTokenClassName = `rg-token ${referenceTokenItemClassName} anchor-name:--rule-token anchor-scope:--rule-token`;
-const guidanceCardClassName = "rg-card material-tooltip text-color:neutral-950 position-anchor:--rule-token";
+const guidanceCardClassName = "rg-card surface-tooltip text-color:neutral-950 position-anchor:--rule-token";
 const referenceToolbarClassName = "d:grid gap:3 min-w:0";
 const referenceSearchRowClassName = "d:flex flex-wrap:wrap ali:end gap:3 min-w:0";
 const referenceSearchLabelClassName = "d:grid gap:1 flex-grow:1 flex-basis:[240px] min-w:0 font-family:sans label-1x font-weight:6x text-color:neutral-950";
 const referenceSearchClassName =
   "w:100% min-w:0 min-h:9 min-h:8@sm p-block:1 p-inline:3 rd:2x border-width:1 border-style:solid border-color:neutral-600 border-color:neutral-700@hover bg-color:neutral-200 bg-color:neutral-300@hover text-color:neutral-950 font-family:sans font-size:3x font-size:2x@sm line-height:3x line-height:2x@sm outline-width:2@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible outline-offset:2";
 const referenceClearClassName = "min-h:9 min-h:8@sm p-block:1 p-inline:3 rd:2x btn--minimal font-family:sans label-3x label-2x@sm cursor:pointer outline-width:2@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible outline-offset:2";
-const referenceEmptyClassName = "material-surface d:grid gap:2 p:5 text-color:neutral-950 font-family:sans";
+const referenceEmptyClassName = "surface-panel d:grid gap:2 p:5 text-color:neutral-950 font-family:sans";
 const searchableReferenceSize = 48;
 const TokenSelectionContext = createContext<((row: RuleTokenRow, guidance: ReactNode, target: HTMLButtonElement) => void) | null>(null);
 
@@ -290,7 +290,7 @@ export function RuleReferenceSection({ groups, anchorPrefix, groupDataAttribute 
           </div>
         ) : null}
         {selected ? (
-          <section ref={details} className="material-surface d:grid gap:3 p:4 min-w:0" aria-label="Selected token details" data-selected-token={selected.row.className}>
+          <section ref={details} className="surface-panel d:grid gap:3 p:4 min-w:0" aria-label="Selected token details" data-selected-token={selected.row.className}>
             <div className="d:flex flex-wrap:wrap juc:space-between gap:2">
               <h3 ref={detailsHeading} tabIndex={-1} className={referenceSubgroupTitleClassName}>
                 {selected.row.className}

@@ -113,87 +113,77 @@ export async function checkGeist(page, fixture, result, check) {
       }
     });
     for (const mode of ["light", "dark"]) {
-      for (const surface of ["hairline", "layered"]) {
-        await page.evaluate(
-          ({ mode, surface }) => {
-            document.documentElement.dataset.cssAppearance = mode;
-            document.documentElement.dataset.cssSurface = surface;
-          },
-          { mode, surface },
-        );
-        const reference = await page.evaluate(() => {
-          const probe = document.createElement("div");
-          document.body.append(probe);
-          const color = (step) => {
-            probe.style.color = `var(--color-neutral-${step})`;
-            return getComputedStyle(probe).color;
-          };
-          const result = { fill: color(100), sunken: color(150), line: color(500) };
-          probe.remove();
-          return result;
-        });
-        const gridColors = await page.evaluate(() => {
-          const grid = getComputedStyle(document.getElementById("grid"));
-          const cell = getComputedStyle(document.getElementById("grid-cell"));
-          const cross = getComputedStyle(document.getElementById("cross"), "::before");
-          return { grid: grid.borderTopColor, cellInline: cell.borderInlineEndColor, cellBlock: cell.borderBottomColor, cross: cross.borderTopColor, gridText: grid.color, cellText: cell.color };
-        });
-        check(
-          `${mode}/${surface} grid, cell and cross share the neutral line color without changing text`,
-          gridColors.grid === reference.line && gridColors.cellInline === reference.line && gridColors.cellBlock === reference.line && gridColors.cross === reference.line && gridColors.gridText === gridColors.cellText,
-          gridColors,
-        );
-        for (const material of fixture.materials) {
-          const actual = await read(`material-${material}`);
-          const border = material === "menu" || (material === "surface" && surface === "hairline") || (["tooltip", "dialog", "fullscreen"].includes(material) && mode === "dark") ? reference.line : "rgba(0, 0, 0, 0)";
-          check(`${route} ${mode}/${surface} ${material} fill/border`, actual.background === (material === "sunken" ? reference.sunken : reference.fill) && actual.border === border && actual.borderWidth === "1px", actual);
-          check(`${material} radius`, actual.radius === { surface: "8px", sunken: "0px", tooltip: "4px", menu: "8px", dialog: "8px", fullscreen: "16px" }[material], actual);
-          check(`${material} shadow`, ["surface", "sunken"].includes(material) ? actual.shadow === "none" : actual.shadow !== "none", actual);
-        }
-        for (const palette of route === fixture.routes[0] ? fixture.palettes : ["ink"]) {
-          await page.evaluate((palette) => {
-            document.documentElement.dataset.cssPrimary = palette;
-          }, palette);
-          await page.waitForFunction(() => document.getAnimations().length === 0);
-          for (const entry of await contrast()) verifyContrast(`${mode}/${surface}/${palette} ${entry.id} normal contrast`, entry);
-          for (const variant of palette === "ink" ? fixture.variants : ["primary"]) {
-            const button = page.locator(`#btn-${variant}`);
-            const normal = await read(`btn-${variant}`);
-            check(`${variant} normal color step`, normal.background === (await roleColor(buttonSteps[variant][0])), normal);
-            await page.mouse.move(0, 0);
-            await button.focus();
-            const clicksBefore = await button.evaluate((node) => Number(node.dataset.clicks));
-            await page.keyboard.down("Space");
-            const keyboardActive = await read(`btn-${variant}`);
-            check(`${variant} keyboard press retains focus without hover`, keyboardActive.focused && !keyboardActive.hover, keyboardActive);
-            if (result.keyboardActivation.nativeHeldSpaceActive || keyboardActive.active) {
-              check(`${variant} keyboard press uses active step without hover`, keyboardActive.active && keyboardActive.background === (await roleColor(buttonSteps[variant][2])) && keyboardActive.transition === "0s", keyboardActive);
-            } else {
-              check(`${variant} keyboard press preserves baseline styling when native held-Space active is unavailable`, keyboardActive.background === normal.background && keyboardActive.color === normal.color && keyboardActive.shadow === normal.shadow && keyboardActive.transition === normal.transition, {
-                normal,
-                keyboardActive,
-              });
-              result.keyboardActivation.baselineStyleChecks++;
-            }
-            await page.keyboard.up("Space");
-            const clicksAfter = await button.evaluate((node) => Number(node.dataset.clicks));
-            check(`${variant} keyboard release activates exactly once`, clicksAfter - clicksBefore === 1, { clicksBefore, clicksAfter });
-            result.keyboardActivation.officialChecks++;
-            await button.hover();
-            await page.waitForFunction((id) => document.getElementById(id).getAnimations().length === 0, `btn-${variant}`);
-            const hover = (await contrast()).find((entry) => entry.id === `btn-${variant}`);
-            verifyContrast(`${mode}/${surface}/${palette} ${variant} hover contrast`, hover);
-            check(`${variant} hover color step`, hover.background === (await roleColor(buttonSteps[variant][1])), hover);
-            await page.mouse.down();
-            const active = (await contrast()).find((entry) => entry.id === `btn-${variant}`);
-            const state = await read(`btn-${variant}`);
-            verifyContrast(`${mode}/${surface}/${palette} ${variant} active contrast`, active);
-            check(`${variant} active color step`, active.background === (await roleColor(buttonSteps[variant][2])), active);
-            if (["primary", "general", "success", "warning", "failure"].includes(variant)) check(`${variant} inset press cue`, state.shadow !== "none", state);
-            check(`${variant} immediate press without scale`, state.scale === "none" && state.transition === "0s", state);
-            await page.mouse.up();
-            await page.mouse.move(0, 0);
+      await page.evaluate((mode) => {
+        document.documentElement.dataset.cssAppearance = mode;
+      }, mode);
+      const reference = await page.evaluate(() => {
+        const probe = document.createElement("div");
+        document.body.append(probe);
+        const color = (step) => {
+          probe.style.color = `var(--color-neutral-${step})`;
+          return getComputedStyle(probe).color;
+        };
+        const result = { fill: color(100), sunken: color(150), line: color(500) };
+        probe.remove();
+        return result;
+      });
+      const gridColors = await page.evaluate(() => {
+        const grid = getComputedStyle(document.getElementById("grid"));
+        const cell = getComputedStyle(document.getElementById("grid-cell"));
+        const cross = getComputedStyle(document.getElementById("cross"), "::before");
+        return { grid: grid.borderTopColor, cellInline: cell.borderInlineEndColor, cellBlock: cell.borderBottomColor, cross: cross.borderTopColor, gridText: grid.color, cellText: cell.color };
+      });
+      check(`${mode} grid, cell and cross share the neutral line color without changing text`, gridColors.grid === reference.line && gridColors.cellInline === reference.line && gridColors.cellBlock === reference.line && gridColors.cross === reference.line && gridColors.gridText === gridColors.cellText, gridColors);
+      for (const material of fixture.materials) {
+        const actual = await read(`surface-${material}`);
+        const border = material === "menu" || material === "panel" || (["tooltip", "dialog", "fullscreen"].includes(material) && mode === "dark") ? reference.line : "rgba(0, 0, 0, 0)";
+        check(`${route} ${mode} ${material} fill/border`, actual.background === (material === "sunken" ? reference.sunken : reference.fill) && actual.border === border && actual.borderWidth === "1px", actual);
+        check(`${material} radius`, actual.radius === { panel: "8px", sunken: "0px", tooltip: "4px", menu: "8px", dialog: "8px", fullscreen: "16px" }[material], actual);
+        check(`${material} shadow`, ["panel", "sunken"].includes(material) ? actual.shadow === "none" : actual.shadow !== "none", actual);
+      }
+      for (const palette of route === fixture.routes[0] ? fixture.palettes : ["ink"]) {
+        await page.evaluate((palette) => {
+          document.documentElement.dataset.cssPrimary = palette;
+        }, palette);
+        await page.waitForFunction(() => document.getAnimations().length === 0);
+        for (const entry of await contrast()) verifyContrast(`${mode}/${palette} ${entry.id} normal contrast`, entry);
+        for (const variant of palette === "ink" ? fixture.variants : ["primary"]) {
+          const button = page.locator(`#btn-${variant}`);
+          const normal = await read(`btn-${variant}`);
+          check(`${variant} normal color step`, normal.background === (await roleColor(buttonSteps[variant][0])), normal);
+          await page.mouse.move(0, 0);
+          await button.focus();
+          const clicksBefore = await button.evaluate((node) => Number(node.dataset.clicks));
+          await page.keyboard.down("Space");
+          const keyboardActive = await read(`btn-${variant}`);
+          check(`${variant} keyboard press retains focus without hover`, keyboardActive.focused && !keyboardActive.hover, keyboardActive);
+          if (result.keyboardActivation.nativeHeldSpaceActive || keyboardActive.active) {
+            check(`${variant} keyboard press uses active step without hover`, keyboardActive.active && keyboardActive.background === (await roleColor(buttonSteps[variant][2])) && keyboardActive.transition === "0s", keyboardActive);
+          } else {
+            check(`${variant} keyboard press preserves baseline styling when native held-Space active is unavailable`, keyboardActive.background === normal.background && keyboardActive.color === normal.color && keyboardActive.shadow === normal.shadow && keyboardActive.transition === normal.transition, {
+              normal,
+              keyboardActive,
+            });
+            result.keyboardActivation.baselineStyleChecks++;
           }
+          await page.keyboard.up("Space");
+          const clicksAfter = await button.evaluate((node) => Number(node.dataset.clicks));
+          check(`${variant} keyboard release activates exactly once`, clicksAfter - clicksBefore === 1, { clicksBefore, clicksAfter });
+          result.keyboardActivation.officialChecks++;
+          await button.hover();
+          await page.waitForFunction((id) => document.getElementById(id).getAnimations().length === 0, `btn-${variant}`);
+          const hover = (await contrast()).find((entry) => entry.id === `btn-${variant}`);
+          verifyContrast(`${mode}/${palette} ${variant} hover contrast`, hover);
+          check(`${variant} hover color step`, hover.background === (await roleColor(buttonSteps[variant][1])), hover);
+          await page.mouse.down();
+          const active = (await contrast()).find((entry) => entry.id === `btn-${variant}`);
+          const state = await read(`btn-${variant}`);
+          verifyContrast(`${mode}/${palette} ${variant} active contrast`, active);
+          check(`${variant} active color step`, active.background === (await roleColor(buttonSteps[variant][2])), active);
+          if (["primary", "general", "success", "warning", "failure"].includes(variant)) check(`${variant} inset press cue`, state.shadow !== "none", state);
+          check(`${variant} immediate press without scale`, state.scale === "none" && state.transition === "0s", state);
+          await page.mouse.up();
+          await page.mouse.move(0, 0);
         }
       }
     }
@@ -330,7 +320,7 @@ export async function checkGeist(page, fixture, result, check) {
   if (result.name !== "webkit") {
     await page.emulateMedia({ forcedColors: "active" });
     for (const material of fixture.materials) {
-      const actual = await read(`material-${material}`);
+      const actual = await read(`surface-${material}`);
       check(`forced colors ${material} visible border`, actual.borderWidth === "1px" && actual.border !== actual.background && actual.border !== "rgba(0, 0, 0, 0)", actual);
     }
     await page.emulateMedia({ forcedColors: "none" });

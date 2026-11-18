@@ -15,11 +15,11 @@
 
 import { type ConditionResolver, type ParsedCondition, type ResolvedCondition } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
-import { modeConditionSuffix, surfaceConditionSuffix } from "../context";
+import { modeConditionSuffix } from "../context";
 import type { ModeSelectors } from "../types";
-import { DIRECTIONS, MEDIA_FEATURES, ROOT_CONDITION_AXES } from "./vocabulary";
+import { DIRECTIONS, MEDIA_FEATURES, MODES } from "./vocabulary";
 
-export { DIRECTIONS, MEDIA_FEATURES, ROOT_CONDITION_AXES } from "./vocabulary";
+export { DIRECTIONS, MEDIA_FEATURES, MODES } from "./vocabulary";
 
 export interface MediaConditionOptions {
   /**
@@ -30,21 +30,22 @@ export interface MediaConditionOptions {
   modeSelectors?: ModeSelectors;
 }
 
+const isMode = (value: string): value is (typeof MODES)[number] => (MODES as readonly string[]).includes(value);
+
 /** Create the media-feature and direction resolver, with root appearance selection. */
 export function createMediaConditionResolver(options: MediaConditionOptions = {}): ConditionResolver {
   return (cond: ParsedCondition, context): ResolvedCondition | undefined => {
     if (cond.kind !== "named") return undefined;
     const value = cond.value;
 
-    if (value === "dark" || value === "light" || value === "surface-hairline" || value === "surface-layered") {
-      const axis = ROOT_CONDITION_AXES[value];
-      const axisConditions = context.conditions.filter((condition) => condition.kind === "named" && getOwn(ROOT_CONDITION_AXES, condition.value) === axis);
+    if (value === "dark" || value === "light") {
+      const modes = context.conditions.filter((condition) => condition.kind === "named" && isMode(condition.value));
       // Core probes a cloned positive condition to reserve unsupported negations.
-      if (axisConditions.includes(cond) && axisConditions[0] !== cond) return {};
-      if (axisConditions.some((condition) => condition.value !== value)) return { combinator: ":not(*)" };
+      if (modes.includes(cond) && modes[0] !== cond) return {};
+      if (modes.some((condition) => condition.value !== value)) return { combinator: ":not(*)" };
       // The final-target slot follows arbitrary selector wrappers and precedes
       // pseudo-elements. A subject suffix could be swallowed by :where() or :not().
-      return { combinator: value === "dark" || value === "light" ? modeConditionSuffix(value, options.modeSelectors) : surfaceConditionSuffix(value) };
+      return { combinator: modeConditionSuffix(value, options.modeSelectors) };
     }
 
     const feature = getOwn(MEDIA_FEATURES, value);

@@ -9,9 +9,9 @@ const cases = [
   ["media-cover", "object-fit:contain", "object-fit"],
   ["stack-row-inline", "d:flex", "display"],
   ["center-flex-inline", "d:flex", "display"],
-  ["material-surface", "rd:2x", "border-top-left-radius"],
-  ["material-menu", "border-width:3", "border-top-width"],
-  ["material-dialog", "shadow:none", "box-shadow"],
+  ["surface-panel", "rd:2x", "border-top-left-radius"],
+  ["surface-menu", "border-width:3", "border-top-width"],
+  ["surface-dialog", "shadow:none", "box-shadow"],
   ["content-inline-bounds", "min-inline-size:2", "min-inline-size"],
   ["content-inline-bounds", "max-inline-size:50%", "max-inline-size"],
   ["label-3x", "font-size:5x", "font-size"],
@@ -74,7 +74,7 @@ const flowMarkup = flows
     ),
   )
   .join("");
-const markup = `<main><h1>Official commons computed CSS</h1>${overrideMarkup}${flowMarkup}${typographyMarkup}<div class="material-dialog" id="overlay-radius" style="border-radius:13px"></div><div class="material-surface" id="card-shadow" style="box-shadow:1px 2px 3px red"></div><div class="material-surface" id="panel-shadow" style="box-shadow:1px 2px 3px red"></div><pre id="results"></pre></main>`;
+const markup = `<main><h1>Official commons computed CSS</h1>${overrideMarkup}${flowMarkup}${typographyMarkup}<div class="surface-dialog" id="overlay-radius" style="border-radius:13px"></div><div class="surface-panel" id="card-shadow" style="box-shadow:1px 2px 3px red"></div><div class="surface-panel" id="panel-shadow" style="box-shadow:1px 2px 3px red"></div><pre id="results"></pre></main>`;
 
 function checkBrowser(matrix: string[][], layers: boolean) {
   const results: { name: string; passed: boolean; actual?: unknown }[] = [];
