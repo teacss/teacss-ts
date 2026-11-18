@@ -120,3 +120,27 @@ it("reads the top level and at-rule blocks as rule lists first, as teacss-rs doe
 it("reads an uppercase preprocessor extension as that preprocessor, as teacss-rs does", async () => {
   expect(await transform(".a { .m(); @apply m:2; }", "a.LESS")).toBe(".a { .m(); margin:calc(var(--spacing) * 2); }");
 });
+
+it("reads Stylus {name} interpolation and an interpolated custom property name as names, as teacss-rs does", async () => {
+  const m = "margin:calc(var(--spacing) * 2);";
+  for (const [input, expected] of [
+    [".b-{$k}--on:hover { // d\n @apply m:2; }", `.b-{$k}--on:hover { // d\n ${m} }`],
+    [".a { .b-{$k}--on:hover { @apply m:2; } }", `.a { .b-{$k}--on:hover { ${m} } }`],
+    [".icon-{name}::before { @apply p:4@hover; }", ".icon-{name}:hover::before{padding:calc(var(--spacing) * 4);}"],
+    [".a { {$p}-top: 1px; --{$n}: a//b; // c\n @apply m:2; }", `.a { {$p}-top: 1px; --{$n}: a//b; // c\n ${m} }`],
+    [".a{color:red}\n.b { @apply m:2; }", `.a{color:red}\n.b { ${m} }`],
+    [".p {\n  .a{foo()}\n  @apply m:2;\n}", `.p {\n  .a{foo()}\n  ${m}\n}`],
+    [".a {\n  b {c}\n  @apply m:2\n}", `.a {\n  b {c}\n  ${m}\n}`],
+    [".clearfix{clearfix()}\n.btn { color: red; @apply p:4@hover; }", ".clearfix{clearfix()}\n.btn { color: red;  }.btn:hover{padding:calc(var(--spacing) * 4);}"],
+    [".a{foo()}\nm() { @apply p:4@hover }", ".a{foo()}\nm() {  &:hover{padding:calc(var(--spacing) * 4);}}"],
+    ['.a-{"}"} { @apply m:2 }', `.a-{"}"} { ${m} }`],
+    [".a-{k}\n.b { @apply m:2; }", `.a-{k}\n.b { ${m} }`],
+  ] as const)
+    expect(await transform(input, "a.styl"), input).toBe(expected);
+  for (const [input, expected] of [
+    [".a { --#{map-get($m, #{$k})}: a//b; @apply m:2; }", `.a { --#{map-get($m, #{$k})}: a//b; ${m} }`],
+    ['.a { --#{map-get($m, "}")}: a//b; @apply m:2; }', `.a { --#{map-get($m, "}")}: a//b; ${m} }`],
+    [".a { --x-#{$n}-y: a//b; // c\n @apply m:2; }", `.a { --x-#{$n}-y: a//b; // c\n ${m} }`],
+  ] as const)
+    expect(await transform(input, "a.scss"), input).toBe(expected);
+});

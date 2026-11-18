@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { diagnoseEntry } from "./entry-lists";
-import { blankLineComments, cssDialectOf, scanQuotedDirectives, scanTopLevelAtRules } from "./scanCustom";
+import { blankLineComments, cssDialectOf, scanQuotedDirectives, scanTopLevelAtRules, stylusInterpolationEnd, stylusTokenEnd } from "./scanCustom";
 
 describe("scanQuotedDirectives", () => {
   test("reads exact top-level quoted statements and preserves escapes", () => {
@@ -162,4 +162,45 @@ test("a brace that closes a Sass interpolation does not start a declaration, as 
   expect(blankLineComments(value, "braced")).toBe(`a { --x: #{$v}//b; } ${" ".repeat(4)}`);
   const indented = "a\n  #{$b}--c:hover // d\n    --x: e//f";
   expect(blankLineComments(indented, "indented")).toBe(blank(indented, "// d"));
+});
+
+test("an interpolation in a name is part of the name, as teacss-rs reads it", () => {
+  for (const value of ["a { --#{$n}: a//b; }", "a { --x-#{$n}-y: a//b; }"]) expect(blankLineComments(value, "braced")).toBe(value);
+  expect(blankLineComments("a { --#{$n} { color: red; // c\n} }", "braced")).toBe("a { --#{$n} { color: red;     \n} }");
+  expect(blankLineComments(".b-{$k}--on:hover { // d\n @apply m:2; }", "indented")).toBe(".b-{$k}--on:hover {     \n @apply m:2; }");
+  expect(blankLineComments(".a { {$p}-top: 1px; --{$n}: a//b; } // c", "indented")).toBe(".a { {$p}-top: 1px; --{$n}: a//b; }     ");
+  expect(blankLineComments(".a{--x: a//b}", "indented")).toBe(".a{--x: a//b}");
+  expect(blankLineComments(".b-{$k}--on:hover { // d\n}", "braced")).toBe(".b-{$k}--on:hover { // d\n}");
+});
+
+test("Stylus reads an attached one-token brace pair as an interpolation, as teacss-rs does", () => {
+  for (const [text, end] of [
+    ["{$k}", 3],
+    ["{}", undefined],
+    ["{a b}", undefined],
+    ["{a:b}", undefined],
+    ["{a;}", undefined],
+    ["{a{b}}", undefined],
+    ["{a", undefined],
+    ["x{a}", undefined],
+    ["{f()}", undefined],
+    ["{&}", undefined],
+    ["{@a}", undefined],
+    ['{"}"}', undefined],
+    ["{a/b}", undefined],
+  ] as const)
+    expect(stylusTokenEnd(text, 0, text.length), text).toBe(end);
+  for (const [text, open, end] of [
+    ["{a}", 0, undefined],
+    ["{a} {", 0, 2],
+    ["{a}:b", 0, 2],
+    ["b {a}", 2, undefined],
+    ["b {a} \n", 2, undefined],
+    ["b {a};", 2, undefined],
+    ["b {a}}", 2, undefined],
+    ["b-{a}", 2, 4],
+    ["b-{a}\n", 2, 4],
+    ["b {a}-c", 2, 4],
+  ] as const)
+    expect(stylusInterpolationEnd(text, open, text.length), text).toBe(end);
 });

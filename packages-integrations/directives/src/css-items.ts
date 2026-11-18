@@ -1,3 +1,4 @@
+import { stylusInterpolationEnd } from "@teacss/config";
 import { isCssNameCharacter, isCssWhitespace } from "@teacss/rule-helpers";
 
 /** A range of the stylesheet text. */
@@ -14,6 +15,9 @@ export type RuleItem = Extract<CssItem, { kind: "rule" }>;
 export type AtRuleItem = Extract<CssItem, { kind: "at-rule" }>;
 export type DeclarationItem = Extract<CssItem, { kind: "declaration" }>;
 export type CallItem = Extract<CssItem, { kind: "call" }>;
+
+/** Whether a stylesheet is written for a preprocessor, whose `#{…}` and `@{…}` are interpolations; Stylus also reads an attached `{name}` as one. */
+export type Preprocessor = boolean | "stylus";
 
 type HeaderEnd = { readonly type: "block" | "semicolon" | "end"; readonly at: number /** The text ended inside a `(` or `[`. */; readonly open?: boolean };
 
@@ -51,7 +55,7 @@ export function opensUrl(text: string, index: number): boolean {
  * Everything before it is one token (CSS Syntax 3 §4.3.6), so `/*`, `[`, `;` and
  * quotes there open nothing; only an interpolation can hold a `)`.
  */
-export function urlEnd(text: string, start: number, limit: number, interpolation: boolean): number {
+export function urlEnd(text: string, start: number, limit: number, interpolation: Preprocessor): number {
   let braces = 0;
   for (let index = start + 4; index < limit; index++) {
     const character = text[index];
@@ -68,7 +72,7 @@ export function urlEnd(text: string, start: number, limit: number, interpolation
 }
 
 /** Past the escape, comment, string or unquoted `url()` at `index`; `index` when none starts there. */
-function skipOpaque(text: string, index: number, limit: number, interpolation: boolean): number {
+function skipOpaque(text: string, index: number, limit: number, interpolation: Preprocessor): number {
   const character = text[index];
   if (character === "\\") return Math.min(index + 2, limit);
   if (character === '"' || character === "'") return stringEnd(text, index, limit);
@@ -89,7 +93,7 @@ function closerOf(character: string): string | undefined {
 }
 
 /** Where the statement at `start` ends: its block, its `;`, or the end of what can be read. */
-function scanHeader(text: string, start: number, limit: number, nestBraces: boolean, interpolation: boolean): HeaderEnd {
+function scanHeader(text: string, start: number, limit: number, nestBraces: boolean, interpolation: Preprocessor): HeaderEnd {
   const closers: string[] = [];
   let index = start;
   while (index < limit) {
@@ -97,6 +101,13 @@ function scanHeader(text: string, start: number, limit: number, nestBraces: bool
     if (past !== index) {
       index = past;
       continue;
+    }
+    if (interpolation === "stylus") {
+      const close = stylusInterpolationEnd(text, index, limit);
+      if (close !== undefined) {
+        index = close + 1;
+        continue;
+      }
     }
     if (interpolation && opensInterpolation(text, index)) {
       closers.push("}");
@@ -119,7 +130,7 @@ function scanHeader(text: string, start: number, limit: number, nestBraces: bool
 }
 
 /** The `}` that closes the block opened at `open`; `limit` when the text ends first. */
-function findBlockEnd(text: string, open: number, limit: number, interpolation: boolean): number {
+function findBlockEnd(text: string, open: number, limit: number, interpolation: Preprocessor): number {
   const closers: string[] = [];
   let depth = 1;
   let index = open + 1;
@@ -128,6 +139,13 @@ function findBlockEnd(text: string, open: number, limit: number, interpolation: 
     if (past !== index) {
       index = past;
       continue;
+    }
+    if (interpolation === "stylus") {
+      const close = stylusInterpolationEnd(text, index, limit);
+      if (close !== undefined) {
+        index = close + 1;
+        continue;
+      }
     }
     if (interpolation && opensInterpolation(text, index)) {
       closers.push("}");
@@ -148,7 +166,7 @@ function findBlockEnd(text: string, open: number, limit: number, interpolation: 
 }
 
 /** The first `:` of a declaration, outside strings, comments and brackets. */
-function findDeclarationColon(text: string, start: number, limit: number, interpolation: boolean): number {
+function findDeclarationColon(text: string, start: number, limit: number, interpolation: Preprocessor): number {
   const closers: string[] = [];
   let index = start;
   while (index < limit) {
@@ -156,6 +174,13 @@ function findDeclarationColon(text: string, start: number, limit: number, interp
     if (past !== index) {
       index = past;
       continue;
+    }
+    if (interpolation === "stylus") {
+      const close = stylusInterpolationEnd(text, index, limit);
+      if (close !== undefined) {
+        index = close + 1;
+        continue;
+      }
     }
     if (interpolation && opensInterpolation(text, index)) {
       closers.push("}");
@@ -185,7 +210,7 @@ function withoutImportant(text: string, [start, end]: Span): Span {
 }
 
 /** The declaration in `[start, end)`, or why teacss-rs does not read one there. */
-function readDeclaration(text: string, start: number, end: number, interpolation: boolean): { name: string; value: Span } | string {
+function readDeclaration(text: string, start: number, end: number, interpolation: Preprocessor): { name: string; value: Span } | string {
   const colon = findDeclarationColon(text, start, end, interpolation);
   if (colon === -1) return "declaration requires a property name and colon";
   const [nameStart, nameEnd] = trimmed(text, start, colon);
@@ -199,13 +224,13 @@ function readDeclaration(text: string, start: number, end: number, interpolation
   return { name, value: kept };
 }
 
-function parseDeclaration(text: string, start: number, end: number, interpolation: boolean): { name: string; value: Span } | undefined {
+function parseDeclaration(text: string, start: number, end: number, interpolation: Preprocessor): { name: string; value: Span } | undefined {
   const declaration = readDeclaration(text, start, end, interpolation);
   return typeof declaration === "string" ? undefined : declaration;
 }
 
 /** The `{…}` arguments of a statement that is not a rule, which can only stand in parentheses. */
-function detachedRulesets(text: string, start: number, limit: number): Span[] {
+function detachedRulesets(text: string, start: number, limit: number, preprocessor: Preprocessor): Span[] {
   const rulesets: Span[] = [];
   let index = start;
   while (index < limit) {
@@ -214,12 +239,17 @@ function detachedRulesets(text: string, start: number, limit: number): Span[] {
       index = past;
       continue;
     }
+    const stylus = preprocessor === "stylus" ? stylusInterpolationEnd(text, index, limit) : undefined;
+    if (stylus !== undefined) {
+      index = stylus + 1;
+      continue;
+    }
     if (opensInterpolation(text, index)) {
-      index = findBlockEnd(text, index + 1, limit, true) + 1;
+      index = findBlockEnd(text, index + 1, limit, preprocessor) + 1;
       continue;
     }
     if (text[index] === "{") {
-      const close = findBlockEnd(text, index, limit, true);
+      const close = findBlockEnd(text, index, limit, preprocessor);
       rulesets.push([index + 1, close]);
       index = close;
     }
@@ -276,7 +306,7 @@ function rustUrlEnd(text: string, open: number, limit: number): number | undefin
  * lines it spans, a block comment must close, and a `{` outside brackets past `MAX_CSS_NESTING`
  * levels fails. Returns where the statement's header ends, or the `}` that closes the block.
  */
-function rustScan(text: string, start: number, limit: number, mode: { readonly block: boolean; readonly nestBraces: boolean; readonly interpolation: boolean }): { at: number; type: "block" | "semicolon" | "end"; open: boolean; quoted: boolean } {
+function rustScan(text: string, start: number, limit: number, mode: { readonly block: boolean; readonly nestBraces: boolean; readonly interpolation: Preprocessor }): { at: number; type: "block" | "semicolon" | "end"; open: boolean; quoted: boolean } {
   const closers: string[] = [];
   let quote: string | undefined;
   let depth = 1;
@@ -298,6 +328,13 @@ function rustScan(text: string, start: number, limit: number, mode: { readonly b
     if (character === "/" && text[index + 1] === "*") {
       index = rustCommentEnd(text, index, limit);
       continue;
+    }
+    if (mode.interpolation === "stylus") {
+      const close = stylusInterpolationEnd(text, index, limit);
+      if (close !== undefined) {
+        index = close + 1;
+        continue;
+      }
     }
     if (mode.interpolation && opensInterpolation(text, index)) {
       closers.push("}");
@@ -328,12 +365,12 @@ function rustScan(text: string, start: number, limit: number, mode: { readonly b
 }
 
 /** Whether teacss-rs reads the preprocessor statement in `[start, end)` as a declaration. */
-function isRustDeclaration(text: string, start: number, end: number): boolean {
-  return parseDeclaration(text, start, end, true) !== undefined;
+function isRustDeclaration(text: string, start: number, end: number, preprocessor: Preprocessor): boolean {
+  return parseDeclaration(text, start, end, preprocessor) !== undefined;
 }
 
 /** Checks the `{…}` rulesets and interpolations of a statement in `[start, limit)` as teacss-rs's `detached_rulesets` does. */
-function rustDetachedRulesets(text: string, start: number, limit: number): void {
+function rustDetachedRulesets(text: string, start: number, limit: number, preprocessor: Preprocessor): void {
   let quote: string | undefined;
   for (let index = start; index < limit; index++) {
     const character = text[index]!;
@@ -342,10 +379,11 @@ function rustDetachedRulesets(text: string, start: number, limit: number): void 
       else if (character === quote) quote = undefined;
     } else if (character === "\\") index++;
     else if (character === "/" && text[index + 1] === "*") index = rustCommentEnd(text, index, limit) - 1;
-    else if (opensInterpolation(text, index)) index = rustScan(text, index + 2, limit, { block: true, nestBraces: false, interpolation: true }).at;
+    else if (preprocessor === "stylus" && stylusInterpolationEnd(text, index, limit) !== undefined) index = stylusInterpolationEnd(text, index, limit)!;
+    else if (opensInterpolation(text, index)) index = rustScan(text, index + 2, limit, { block: true, nestBraces: false, interpolation: preprocessor }).at;
     else if (rustUrlEnd(text, index, limit) !== undefined) index = rustUrlEnd(text, index, limit)! - 1;
     else if (character === '"' || character === "'") quote = character;
-    else if (character === "{") index = rustScan(text, index + 1, limit, { block: true, nestBraces: false, interpolation: true }).at;
+    else if (character === "{") index = rustScan(text, index + 1, limit, { block: true, nestBraces: false, interpolation: preprocessor }).at;
   }
 }
 
@@ -355,7 +393,7 @@ function rustDetachedRulesets(text: string, start: number, limit: number): void 
  * and an at-rule a name. A preprocessor also takes a statement or an at sign without them, and a
  * statement the text ends, but the `{…}` rulesets of one that is not a declaration must close.
  */
-export function syntaxProblem(text: string, preprocessor: boolean): string | undefined {
+export function syntaxProblem(text: string, preprocessor: Preprocessor): string | undefined {
   const limit = text.length;
   let index = 0;
   try {
@@ -373,7 +411,7 @@ export function syntaxProblem(text: string, preprocessor: boolean): string | und
       const header = rustScan(text, index, limit, { block: false, nestBraces: isApply, interpolation: preprocessor });
       if (header.type === "end" && !preprocessor && (text[index] !== "@" || header.open || header.quoted)) fail("CSS statement has no semicolon or block");
       // A preprocessor statement that is not a declaration may hold `{…}` rulesets, and each must close.
-      if (preprocessor && header.type !== "block" && (text[index] !== "@" || opensInterpolation(text, index)) && !isRustDeclaration(text, index, header.at)) rustDetachedRulesets(text, index, header.at);
+      if (preprocessor && header.type !== "block" && (text[index] !== "@" || opensInterpolation(text, index)) && !isRustDeclaration(text, index, header.at, preprocessor)) rustDetachedRulesets(text, index, header.at, preprocessor);
       const end = header.type === "block" ? rustScan(text, header.at + 1, limit, { block: true, nestBraces: false, interpolation: preprocessor }).at + 1 : header.at + 1;
       if (!preprocessor && text[index] === "@" && atRuleNameEnd(text, index + 1, header.at) === index + 1) fail("at-rule name is empty");
       if (!preprocessor && text[index] !== "@" && header.type !== "block") fail("qualified rule requires a block");
@@ -392,7 +430,7 @@ export function syntaxProblem(text: string, preprocessor: boolean): string | und
  * `.m();`, is a call; without it such text yields no item and is left as
  * written. A block left open ends with the text.
  */
-export function parseItems(text: string, start: number, limit: number, preprocessor: boolean, ruleList = false): CssItem[] {
+export function parseItems(text: string, start: number, limit: number, preprocessor: Preprocessor, ruleList = false): CssItem[] {
   const items: CssItem[] = [];
   let index = start;
   while (index < limit) {
@@ -436,7 +474,7 @@ export function parseItems(text: string, start: number, limit: number, preproces
       const declaration = readDeclaration(text, itemStart, delimiter, preprocessor);
       if (typeof declaration !== "string") items.push({ kind: "declaration", start: itemStart, end, ...declaration });
       else if (!preprocessor) throw new CssSyntaxError(declaration);
-      else items.push({ kind: "call", start: itemStart, end, rulesets: detachedRulesets(text, itemStart, delimiter) });
+      else items.push({ kind: "call", start: itemStart, end, rulesets: detachedRulesets(text, itemStart, delimiter, preprocessor) });
     }
   }
   return items;
@@ -446,7 +484,7 @@ export function parseItems(text: string, start: number, limit: number, preproces
  * The statements of an at-rule's block, as teacss-rs reads them: a list of rules when it is one,
  * and otherwise a list of declarations, where `--name: {…}` is a declaration.
  */
-export function blockItems(text: string, start: number, limit: number, preprocessor: boolean): CssItem[] {
+export function blockItems(text: string, start: number, limit: number, preprocessor: Preprocessor): CssItem[] {
   try {
     return parseItems(text, start, limit, preprocessor, true);
   } catch (error) {

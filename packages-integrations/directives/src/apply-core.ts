@@ -1,3 +1,4 @@
+import { stylusTokenEnd } from "@teacss/config";
 import type { StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { compareParentAtRules, DEFAULT_LAYERS, isPseudoElementChain, LAYER_UTILITIES, notNull } from "@teacss/core";
 import type { CssNode, DeclarationList, ListItem, Rule, Selector, SelectorList, WalkContext } from "css-tree";
@@ -48,7 +49,7 @@ function interpolationEnd(text: string, start: number): number | undefined {
   }
 }
 
-/** `selector` with each `#{…}` and `@{…}` as identifier text, which css-tree reads as part of a name. */
+/** `selector` with each `#{…}`, `@{…}` and Stylus `{name}` as identifier text, which css-tree reads as part of a name. */
 function maskInterpolation(selector: string): string {
   if (!selector.includes("{")) return selector;
   let masked = "";
@@ -57,8 +58,9 @@ function maskInterpolation(selector: string): string {
     const character = selector[index];
     if (character === "\\") index++;
     else if (character === '"' || character === "'") index = stringEnd(selector, index, selector.length) - 1;
-    else if (opensInterpolation(selector, index)) {
-      const end = interpolationEnd(selector, index);
+    else if (opensInterpolation(selector, index) || stylusTokenEnd(selector, index, selector.length) !== undefined) {
+      const token = stylusTokenEnd(selector, index, selector.length);
+      const end = token === undefined ? interpolationEnd(selector, index) : token + 1;
       if (end === undefined) return selector;
       const units = Array.from({ length: end - index }, (_, offset) =>
         selector
