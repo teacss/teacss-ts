@@ -2,7 +2,7 @@ import type { IconifyLoaderOptions } from "@iconify/utils";
 import { loadIcon } from "@iconify/utils";
 import { encodeSvgForCss } from "@iconify/utils/lib/svg/encode-svg-for-css";
 import type { CSSObject, Preset } from "@teacss/core";
-import { definePreset, getEnvFlags, PRESET_OPTIONS_KEYS, tagPresetOptions, warnOnce } from "@teacss/core";
+import { definePreset, PRESET_OPTIONS_KEYS, tagPresetOptions } from "@teacss/core";
 import { BUNDLED_COLLECTIONS, loadBundledIcon } from "./bundled";
 import { iconRuleRE } from "./syntax";
 import type { CustomCollection, IconsOptions, ParsedIcon } from "./types";
@@ -60,9 +60,8 @@ function failureKey(collection: string, name: string): string {
  * `@iconify/utils` prints a raw stack with a bare `console.warn` whenever a
  * `collections` loader throws — once in `loadIcon`, again in `getCustomIcon` —
  * and neither site consults the `warn` loader option. So catch inside the
- * loader: iconify never sees a throw, the preset's own `warn` option stays the
- * only thing that decides whether anything is printed, and the reason iconify
- * would otherwise swallow is recorded for the warning below.
+ * loader: iconify never sees a throw and prints nothing, and the reason it
+ * would otherwise swallow is recorded for `resolveIcon` to reject with.
  */
 function guardCollection(collection: string, entry: CustomCollection, failures: Map<string, string>): CustomCollection {
   const record = (name: string, error: unknown) => {
@@ -101,10 +100,8 @@ function guardCollection(collection: string, entry: CustomCollection, failures: 
 }
 
 export const presetIcons = /* @__PURE__ */ definePreset((options: IconsOptions = {}) => {
-  const { scale = 1, mode = "auto", warn = false, extraProperties = {}, customizations = {}, layer = "icons", unit, processor } = options;
+  const { scale = 1, mode = "auto", extraProperties = {}, customizations = {}, layer = "icons", unit, processor } = options;
   const sources = collectionSources(options.collections);
-
-  const flags = getEnvFlags();
 
   // Reasons recorded by `guardCollection`, keyed per icon and consumed once.
   const loaderFailures = new Map<string, string>();
@@ -114,7 +111,7 @@ export const presetIcons = /* @__PURE__ */ definePreset((options: IconsOptions =
     addXmlNs: true,
     scale,
     customCollections: guardedCollections,
-    // avoid warn from @iconify/loader: we'll warn below if not found
+    // A missing icon is an unmatched token; the loader prints nothing.
     warn: undefined,
     customizations: {
       ...customizations,
@@ -163,24 +160,19 @@ export const presetIcons = /* @__PURE__ */ definePreset((options: IconsOptions =
       [
         iconRuleRE,
         async (matcher) => {
-          let [full, body, _mode = mode] = matcher as [string, string, IconsOptions["mode"]];
+          let [, body, _mode = mode] = matcher as [string, string, IconsOptions["mode"]];
 
           const usedProps: Record<string, string> = {};
           let parsed: ParsedIcon | undefined;
           try {
             parsed = await resolveIcon(body, usedProps);
-          } catch (error) {
+          } catch {
             // A rejected load (a throwing `collections` loader, invalid
             // collection data) degrades like an unresolvable icon instead of
-            // aborting the whole generation.
-            if (warn && !flags.isESLint) warnOnce(`failed to load icon "${full}": ${error instanceof Error ? error.message : String(error)}`);
+            // aborting the whole generation; both are unmatched tokens.
             return;
           }
-
-          if (!parsed) {
-            if (warn && !flags.isESLint) warnOnce(`failed to load icon "${full}"`);
-            return;
-          }
+          if (!parsed) return;
 
           let cssObject: CSSObject;
           const url = `url("data:image/svg+xml;utf8,${encodeSvgForCss(parsed.svg)}")`;

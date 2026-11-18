@@ -43,13 +43,6 @@ export interface IconsOptions {
   extraProperties?: Record<string, string>;
 
   /**
-   * Emit warning when missing icons are matched
-   *
-   * @default false
-   */
-  warn?: boolean;
-
-  /**
    * The collections icons resolve from, by name: `true` names a bundled
    * collection, any other value is a custom collection's data. A list of names
    * reads as each name with `true`.
