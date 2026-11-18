@@ -44,8 +44,8 @@ function closedString(css: string, start: number): { close: number; lineBreaks: 
  * `css` with each line break inside a closed string read as a space, so a
  * quoted `@apply` list may span lines, and, for Sass, Less and Stylus, each
  * `//` comment outside strings, block comments, an unquoted `url(//cdn…)` and a
- * custom property's value blanked; Sass maps and argument lists may hold one.
- * `keepsValue` names the custom properties whose value holds no comment. A string still open at
+ * custom property's value other than `--at-apply`'s blanked; Sass maps and argument lists may hold one.
+ * `keepsValue` names the other custom properties whose value holds no comment. A string still open at
  * the end keeps its line breaks, so it ends at the line as CSS reads it instead
  * of taking in the rest of the file. The length is kept, so offsets still
  * address `css`. Also returns the deepest block nesting, and whether an unquoted
@@ -119,6 +119,14 @@ function hasIndentedDirective(source: string, start: number, end: number, direct
   });
 }
 
+const CSS_SYNTAX_ERRORS = {
+  bracket: "CSS statement has no semicolon or block",
+  statement: "CSS statement has no semicolon or block",
+  close: "unexpected closing brace",
+  rule: "qualified rule requires a block",
+  name: "at-rule name is empty",
+} as const;
+
 export async function transformDirectives(code: MagicStringLike, generator: TeacssGenerator, options: TransformerDirectivesOptions, filename?: string) {
   const preprocessor = preprocessorExtension(filename);
   const applyVariable = toArray((options.applyVariable ?? ["--at-apply"]) || []);
@@ -138,10 +146,11 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
   if (blockDepth > MAX_CSS_NESTING) throw new Error(`[@teacss] CSS blocks nest deeper than ${MAX_CSS_NESTING} levels${filename ? ` in ${filename}` : ""}`);
   if (unclosedUrl) throw new Error(`[@teacss] url() is not closed${filename ? ` in ${filename}` : ""}`);
   const unreadable = unreadableStatement(source, preprocessor !== undefined);
+  if (unreadable === "close") throw new Error(`${CSS_SYNTAX_ERRORS.close}${filename ? ` in ${filename}` : ""}`);
   if (unreadable === "block") throw new Error(`CSS block is not closed${filename ? ` in ${filename}` : ""}`);
   // A preprocessor statement may end with the file, and the preprocessor reports its own brackets.
   if (unreadable === "bracket" && preprocessor !== undefined) return;
-  if (unreadable && preprocessor === undefined) throw new Error(`CSS statement has no semicolon or block${filename ? ` in ${filename}` : ""}`);
+  if (unreadable && preprocessor === undefined) throw new Error(`${CSS_SYNTAX_ERRORS[unreadable]}${filename ? ` in ${filename}` : ""}`);
   if ((preprocessor === "styl" || preprocessor === "stylus") && hasIndentedDirective(source, 0, source.length, ["@apply", "@screen", ...applyVariable])) throw new Error(`TeaCSS directives need braces; indented Stylus is not supported, write it with braces${filename ? ` in ${filename}` : ""}`);
 
   const applyUtilities = new Map<number, StringifiedUtil[]>();

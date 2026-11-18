@@ -229,9 +229,11 @@ function atRuleNameEnd(text: string, start: number, limit: number): number {
  * Why the top-level statements of a stylesheet cannot be read. An unclosed `(` or `[` (`bracket`)
  * runs to the end of the text, and so does an unclosed `block`, so no rule after either exists and
  * a directive there has no rule to land in. A `statement` other than an at-rule ends with the text
- * without `;` or a block, which CSS does not allow and a preprocessor does.
+ * without `;` or a block, which CSS does not allow and a preprocessor does. A stray `}` (`close`),
+ * at the start of a statement or inside it, stops both. CSS also reads its top level as a list of rules, as teacss-rs does: a statement other
+ * than an at-rule without a block, an empty `;` included (`rule`), and an at sign without a `name` stop it.
  */
-export function unreadableStatement(text: string, preprocessor: boolean): "block" | "bracket" | "statement" | undefined {
+export function unreadableStatement(text: string, preprocessor: boolean): "block" | "bracket" | "statement" | "close" | "rule" | "name" | undefined {
   const limit = text.length;
   let index = 0;
   while (index < limit) {
@@ -239,21 +241,20 @@ export function unreadableStatement(text: string, preprocessor: boolean): "block
       index = skipOpaque(text, index, limit, preprocessor);
       continue;
     }
-    if (/[\s;}]/.test(text[index])) {
+    if (/\s/.test(text[index]) || (preprocessor && text[index] === ";")) {
       index++;
       continue;
     }
+    if (text[index] === "}") return "close";
     const isApply = text.startsWith("@apply", index) && atRuleNameEnd(text, index + 1, limit) === index + 6;
     const header = scanHeader(text, index, limit, isApply, preprocessor);
-    if (header.type === "block") {
-      const close = findBlockEnd(text, header.at, limit, preprocessor);
-      if (close === limit) return "block";
-      index = close + 1;
-    } else if (header.type === "end" && header.at === limit && (header.open || text[index] !== "@")) {
-      return header.open ? "bracket" : "statement";
-    } else {
-      index = header.at + 1;
-    }
+    const close = header.type === "block" ? findBlockEnd(text, header.at, limit, preprocessor) : -1;
+    if (close === limit) return "block";
+    if (header.type === "end" && header.at < limit && text[header.at] === "}") return "close";
+    if (header.type === "end" && header.at === limit && (header.open || text[index] !== "@")) return header.open ? "bracket" : "statement";
+    if (!preprocessor && text[index] === "@" && atRuleNameEnd(text, index + 1, header.at) === index + 1) return "name";
+    if (!preprocessor && text[index] !== "@" && header.type !== "block") return "rule";
+    index = close === -1 ? header.at + 1 : close + 1;
   }
 }
 

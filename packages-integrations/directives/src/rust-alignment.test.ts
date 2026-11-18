@@ -37,3 +37,28 @@ it("splits a quoted @apply on U+2028 and U+2029", async () => {
 it("reads the whole non-ASCII name before deciding a custom property is the apply variable", async () => {
   expect(await transform('.a { --at-apply\u00e9: theme("spacing") // theme("spacing");\n}', "a.scss")).toBe(".a { --at-apply\u00e9: 0.25rem // 0.25rem;\n}");
 });
+
+it("reads the top level of plain CSS as a list of rules when it has directives", async () => {
+  const apply = ".a { --at-apply: m:2; }";
+  await expect(transform(`--at-apply: m:2;\n${apply}`, "a.css")).rejects.toThrow("qualified rule requires a block in a.css");
+  await expect(transform(`color: red;\n${apply}`, "a.css")).rejects.toThrow("qualified rule requires a block in a.css");
+  await expect(transform(`;\n${apply}`, "a.css")).rejects.toThrow("qualified rule requires a block in a.css");
+  await expect(transform(`@;\n${apply}`, "a.css")).rejects.toThrow("at-rule name is empty in a.css");
+  await expect(transform(`${apply}\n}`, "a.css")).rejects.toThrow("unexpected closing brace in a.css");
+  await expect(transform(`}\n${apply}`, "a.scss")).rejects.toThrow("unexpected closing brace in a.scss");
+  await expect(transform(`a }\n${apply}`, "a.css")).rejects.toThrow("unexpected closing brace in a.css");
+  await expect(transform(`@import "x" }\n;\n${apply}`, "a.css")).rejects.toThrow("unexpected closing brace in a.css");
+  await expect(transform(`$x: 1 }\n${apply}`, "a.scss")).rejects.toThrow("unexpected closing brace in a.scss");
+  expect(await transform(`$a: 1;;\nfoo;\n${apply}`, "a.scss")).toBe("$a: 1;;\nfoo;\n.a { margin:calc(var(--spacing) * 2); }");
+  expect(await transform("color: red;", "a.css")).toBe("color: red;");
+  expect(await transform(`@media (x) { color: red; }\n${apply}`, "a.css")).toBe("@media (x) { color: red; }\n.a { margin:calc(var(--spacing) * 2); }");
+});
+
+it("blanks the line comments in --at-apply even when it is not an apply variable", async () => {
+  const s = new MagicString(".a { --at-apply: m:2 // c\n; }");
+  await transformDirectives(s, generator, { applyVariable: ["--my-apply"] }, "a.scss");
+  expect(s.toString()).toBe(".a { --at-apply: m:2 // c\n; }");
+  const t = new MagicString('.a { --at-apply: theme("spacing") // theme("spacing");\n}');
+  await transformDirectives(t, generator, { applyVariable: false }, "a.scss");
+  expect(t.toString()).toBe('.a { --at-apply: 0.25rem // theme("spacing");\n}');
+});
