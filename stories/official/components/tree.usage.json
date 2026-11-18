@@ -1,0 +1,14 @@
+{
+  "tree": "A nested list whose branches open and close.",
+  "tree-branch": "The nested list of a branch's children.",
+  "tree-item": "One node.",
+  "tree-row": "The row of a leaf.",
+  "tree-disclosure": "The details element of a branch.",
+  "tree-summary": "The clickable row of a branch.",
+  "tree-spacer": "The empty slot that aligns a leaf with rows that have an arrow.",
+  "tree-chevron": "The arrow that turns when its branch opens.",
+  "tree-icon": "The file or folder icon.",
+  "tree-label": "The node's name; it wraps.",
+  "treegrid-label": "The first cell's content in a tree table; it indents by the row's aria-level.",
+  "treegrid-toggle": "The expand button in a tree table row."
+}

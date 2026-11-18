@@ -1,0 +1,13 @@
+{
+  "collapse--open": "Open a collapse that is not a details element; apply under your open condition.",
+  "collapse-content--open": "Show the content of a collapse you drive yourself.",
+  "collapse-chevron--open": "Turn a drawn chevron to its open position yourself.",
+  "collapse": "A section that opens and closes, on a details element or a div you drive.",
+  "collapse-title": "The clickable heading row.",
+  "collapse-marker-reset": "A summary without the native disclosure triangle.",
+  "collapse-chevron": "A summary with a drawn chevron that turns when its details opens.",
+  "collapse-motion": "Animate the height of a native details; not together with collapse or collapse-folds.",
+  "collapse-icon": "The icon at the end of the title; it turns when a details collapse opens.",
+  "collapse-folds": "A plain details that must fully hide its content while closed.",
+  "collapse-content": "The body that is revealed."
+}

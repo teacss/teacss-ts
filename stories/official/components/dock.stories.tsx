@@ -3,7 +3,7 @@ import { HouseIcon, InboxIcon, SettingsIcon } from "lucide-react";
 import { useLayoutEffect, useRef } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-dock.json";
+import usage from "./dock.usage.json";
 
 /** Reparents the fixed dock into a specimen frame. */
 const FLATTENED = "pos:static w:[24rem] max-w:100% border-width:1 rd:4x";
@@ -107,7 +107,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--dock", rows, [null, "dock-item-dock-label", "dock-label", "disabled-aria-disabled"], learningRules, "dock"),
+  ...officialStory("official-components--dock", rows, [null, "dock-item-dock-label", "dock-label", "disabled-aria-disabled"], usage, "dock"),
 });
 
 export const Dock = meta.story({ name: "dock" });

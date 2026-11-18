@@ -267,7 +267,7 @@ function inspectIconCatalog({ displayName, html, iconCollection }) {
   const root = [...html.matchAll(/<[^>]+\sdata-icon-catalog="[^"]*"[^>]*>/g)].some(([tag]) => renderedAttribute(tag, "data-icon-catalog") === prefix);
   const search = [...html.matchAll(/<input\b[^>]*>/g)].some(([tag]) => renderedAttribute(tag, "type") === "search" && renderedAttribute(tag, "aria-label"));
   const list = [...html.matchAll(/<ul\b[^>]*>[\s\S]*?<\/ul>/g)].find(([markup]) => renderedAttribute(markup.match(/^<ul\b[^>]*>/)?.[0] ?? "", "aria-label") === `${displayName} icons`)?.[0] ?? "";
-  const cells = [...list.matchAll(/<button\b[^>]*\sdata-icon-cell="[^"]+"[^>]*>/g)].map(([tag]) => ({ name: renderedAttribute(tag, "data-icon-cell"), label: renderedAttribute(tag, "aria-label") }));
+  const cells = [...list.matchAll(/<button\b[^>]*\sdata-icon-cell="[^"]+"[^>]*>/g)].map(([tag]) => ({ name: renderedAttribute(tag, "data-icon-cell"), label: renderedAttribute(tag, "title") }));
   const hasCount = [...html.matchAll(/<([a-z][\w:-]*)\b(?=[^>]*\saria-live="polite")[^>]*>[\s\S]*?<\/\1>/g)].some(([markup]) => renderedAttribute(markup.match(/^<[^>]+>/)?.[0] ?? "", "aria-atomic") === "true" && textContent(markup) === `${cells.length} icons`);
 
   if (!root) issues.push("Icon catalog root is missing");

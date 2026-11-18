@@ -1,0 +1,12 @@
+{
+  "card": "A bordered container for one subject.",
+  "card-header": "The top area with the title, description and an optional action.",
+  "card-body": "The main content.",
+  "card-footer": "The row of actions at the bottom.",
+  "card-title": "The card's heading.",
+  "card-description": "Supporting text under the title.",
+  "card-action": "A control at the top end of the header.",
+  "card-media": "An image or video that spans the card's width.",
+  "card-overlay": "Content laid over the media, anchored to its bottom.",
+  "card--side": "Put the media beside the content instead of above it."
+}

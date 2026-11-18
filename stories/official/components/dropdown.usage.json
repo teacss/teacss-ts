@@ -1,0 +1,9 @@
+{
+  "dropdown": "The wrapper around a trigger and its menu, usually a details element.",
+  "dropdown-panel": "A menu surface you position yourself; add --popover or --floating.",
+  "dropdown-panel--popover": "The panel is a native popover: hidden until it opens, in the top layer.",
+  "dropdown-panel--floating": "The panel is shown and hidden with the hidden attribute by a positioning library.",
+  "dropdown-content": "A menu placed under its trigger with CSS alone.",
+  "dropdown--end": "Align the menu to the end edge of the trigger.",
+  "dropdown--top": "Open the menu above the trigger."
+}

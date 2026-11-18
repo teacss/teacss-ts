@@ -3,9 +3,9 @@ import { SettingsIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 import { Specimen } from "../../../packages-integrations/storybooks/src/Specimen";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-btn.json";
 import { ButtonLoading } from "./ButtonLoading";
 import loadingSource from "./ButtonLoading.tsx?raw";
+import usage from "./btn.usage.json";
 
 const variants = ["btn--primary", "btn--outline", "btn--neutral", "btn--minimal", "btn--general", "btn--success", "btn--warning", "btn--failure"];
 const contexts = [
@@ -174,7 +174,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--btn", rows, [...variants, "large", "loading", "solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "press-color", "compact", "btn-spinner-inline"], learningRules, "btn", {
+  ...officialStory("official-components--btn", rows, [...variants, "large", "loading", "solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "press-color", "compact", "btn-spinner-inline"], usage, "btn", {
     loading: {
       code: () => loadingSource,
       tokens: () => ["btn", "btn--primary", "btn-spinner", "loading", "select", "stack-column", "gap:2", "ali:start", "prose-2x", "m:0"],

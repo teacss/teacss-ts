@@ -1,7 +1,7 @@
 import { specimenRow, tone } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-steps.json";
+import usage from "./steps.usage.json";
 
 const UPCOMING_MARKER = "bg-color:neutral-100 text-color:neutral-900 border-color:neutral-500";
 const CONNECTOR = `step-connector ${tone.line}`;
@@ -83,7 +83,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--steps", rows, ["step-group-step-step-row-step-marker-step-connector-step-title-step-content", "step-connector", "step-group-vertical-md", "step-group-vertical", "dir-rtl"], learningRules, "steps"),
+  ...officialStory("official-components--steps", rows, ["step-group-step-step-row-step-marker-step-connector-step-title-step-content", "step-connector", "step-group-vertical-md", "step-group-vertical", "dir-rtl"], usage, "steps"),
 });
 
 export const Steps = meta.story({ name: "steps" });

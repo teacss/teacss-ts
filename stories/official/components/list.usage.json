@@ -1,0 +1,11 @@
+{
+  "list": "A vertical list of records.",
+  "list-row": "One record.",
+  "list-content": "The title and description; it takes the remaining width.",
+  "list-media": "The leading or trailing icon, image or control.",
+  "list-media--icon": "A 32px bordered icon tile.",
+  "list-media--image": "A 40px thumbnail.",
+  "list-title": "The record's name.",
+  "list-description": "Secondary text under the name.",
+  "list-col-wrap": "A part that takes its own line under the rest of the row."
+}

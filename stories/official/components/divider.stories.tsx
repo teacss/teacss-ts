@@ -1,7 +1,7 @@
 import { specimenRow } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-divider.json";
+import usage from "./divider.usage.json";
 
 const TILE = "center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x";
 const RULE = "text-color:neutral-500";
@@ -89,7 +89,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--divider", rows, ["labelled-and-empty", "currentcolor", "divider-block", "align-self-stretch-fills-the-cross-axis-divider-block-resets-the-native-hr-heigh", "stack-column-gap-4-above-gap-1-below"], learningRules, "divider"),
+  ...officialStory("official-components--divider", rows, ["labelled-and-empty", "currentcolor", "divider-block", "align-self-stretch-fills-the-cross-axis-divider-block-resets-the-native-hr-heigh", "stack-column-gap-4-above-gap-1-below"], usage, "divider"),
 });
 
 export const Divider = meta.story({ name: "divider" });

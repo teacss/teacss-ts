@@ -2,7 +2,7 @@ import { blockActivation, specimenHandler, specimenRow, tone } from "@teacss/sto
 import type { KeyboardEvent } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-select.json";
+import usage from "./select.usage.json";
 
 const rows = [
   specimenRow("customizable native picker", [
@@ -152,7 +152,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--select", rows, ["select-select-customizable", "select-customizable-rtl", "select", "min-height", "text-overflow-ellipsis", "dir-rtl", "disabled-aria-disabled", "compact"], learningRules, "select"),
+  ...officialStory("official-components--select", rows, ["select-select-customizable", "select-customizable-rtl", "select", "min-height", "text-overflow-ellipsis", "dir-rtl", "disabled-aria-disabled", "compact"], usage, "select"),
 });
 
 export const Select = meta.story({ name: "select" });

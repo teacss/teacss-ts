@@ -1,0 +1,4 @@
+{
+  "toggle--checked": "Move the thumb to the on position from your own state.",
+  "toggle": "A switch that takes effect immediately: on a checkbox input, a role=switch button, or a wrapper around a hidden input."
+}

@@ -1,0 +1,5 @@
+{
+  "loading-shell": "The role=\"status\" wrapper that names a standalone spinner.",
+  "loading": "The spinning mark; supply the glyph and its color.",
+  "loading--delayed": "Hide a newly mounted mark for 500ms, so short waits show nothing."
+}

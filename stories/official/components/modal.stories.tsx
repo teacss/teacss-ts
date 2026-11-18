@@ -2,7 +2,7 @@ import { specimenRow, tone } from "@teacss/storybooks";
 import { useRef } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-modal.json";
+import usage from "./modal.usage.json";
 
 const SURFACE = "border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
 const ACTION = "btn white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm p-y:2 max-w:100%";
@@ -117,7 +117,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--modal", rows, [null, "modal-header-modal-title-modal-body-modal-footer", "the-action-bar-stacks-on-narrow-screens-and-aligns-to-the-end-above-them"], learningRules, "modal"),
+  ...officialStory("official-components--modal", rows, [null, "modal-header-modal-title-modal-body-modal-footer", "the-action-bar-stacks-on-narrow-screens-and-aligns-to-the-end-above-them"], usage, "modal"),
 });
 
 export const Modal = meta.story({ name: "modal" });

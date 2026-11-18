@@ -1,0 +1,4 @@
+{
+  "content-wrap": "A flex or grid child whose long words and URLs must wrap instead of overflowing.",
+  "content-inline-bounds": "A child that may shrink and must never grow wider than its container."
+}

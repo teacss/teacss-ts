@@ -1,0 +1,6 @@
+{
+  "chevron-up": "Draw an upward chevron at the end of the element, for a disclosure trigger that is open.",
+  "chevron-down": "Draw a downward chevron at the end of the element, for a select or disclosure trigger.",
+  "chevron-left": "Draw a left chevron at the end of the element, for a back or previous control.",
+  "chevron-right": "Draw a right chevron at the end of the element, for a next control or a link that drills in."
+}

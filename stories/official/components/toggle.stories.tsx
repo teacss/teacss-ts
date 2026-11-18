@@ -2,7 +2,7 @@ import { specimenRow, tone } from "@teacss/storybooks";
 import { useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-toggle.json";
+import usage from "./toggle.usage.json";
 
 const TRACK = "border-color:neutral-900 bg-color:neutral-150";
 const KNOB = "text-color:neutral-950 bg-color:currentColor@::before";
@@ -96,7 +96,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--toggle", rows, ["toggle-bg-color-currentcolor-before", null, "disabled-disabled-and-checked", "has-input-checked", "has-input-disabled", "checked-in-ltr-and-rtl", "field-row-toggle"], learningRules, "toggle"),
+  ...officialStory("official-components--toggle", rows, ["toggle-bg-color-currentcolor-before", null, "disabled-disabled-and-checked", "has-input-checked", "has-input-disabled", "checked-in-ltr-and-rtl", "field-row-toggle"], usage, "toggle"),
 });
 
 export const Toggle = meta.story({ name: "toggle" });

@@ -1,0 +1,12 @@
+{
+  "carousel-root": "The wrapper that positions the controls over the track.",
+  "carousel": "The scrolling track; it snaps item by item.",
+  "carousel--vertical": "Scroll the track vertically.",
+  "carousel-item": "One slide.",
+  "carousel-control": "A previous or next button placed over the track.",
+  "carousel-control--start": "Place the control at the start edge.",
+  "carousel-control--end": "Place the control at the end edge.",
+  "carousel--paged": "Render one item at a time and move with buttons instead of scrolling.",
+  "carousel-nav": "The row with Previous, the position and Next.",
+  "carousel-position": "The “2 of 5” text between the buttons."
+}

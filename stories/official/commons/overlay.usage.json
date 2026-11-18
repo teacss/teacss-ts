@@ -1,0 +1,4 @@
+{
+  "overlay-bounds": "A floating surface that must stay within the viewport and scroll inside itself.",
+  "overlay-content": "The padded inner column of an overlay; it adds no surface or positioning."
+}

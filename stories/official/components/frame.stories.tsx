@@ -2,7 +2,7 @@ import { specimenRow } from "@teacss/storybooks";
 import { useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-frame.json";
+import usage from "./frame.usage.json";
 
 const SHELL = "flex-wrap:wrap border-width:1 border-color:neutral-500 rd:4x overflow:hidden overflow-wrap:anywhere bg-color:neutral-100 text-color:neutral-950";
 const FRAME = "max-w:100% border-e-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950";
@@ -133,7 +133,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--frame", rows, ["frame-frame-side-frame-main", "dom-order", "min-inline-size-0", null], learningRules, "frame"),
+  ...officialStory("official-components--frame", rows, ["frame-frame-side-frame-main", "dom-order", "min-inline-size-0", null], usage, "frame"),
 });
 
 export const Frame = meta.story({ name: "frame" });

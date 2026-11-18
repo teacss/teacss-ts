@@ -1,7 +1,7 @@
 import { specimenRow } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/commons-chevron.json";
+import usage from "./chevron.usage.json";
 
 const rows = [
   specimenRow("directions", [
@@ -22,7 +22,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--chevron", rows, ["chevron-up-chevron-down-chevron-left-chevron-right"], learningRules, "chevron"),
+  ...officialStory("official-commons--chevron", rows, ["chevron-up-chevron-down-chevron-left-chevron-right"], usage, "chevron"),
 });
 
 export const Chevron = meta.story({ name: "chevron" });

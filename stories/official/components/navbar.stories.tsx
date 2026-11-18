@@ -1,7 +1,7 @@
 import { specimenRow } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-navbar.json";
+import usage from "./navbar.usage.json";
 
 const BAR = "border-width:1 border-color:neutral-500 rd:4x bg-color:neutral-100 text-color:neutral-950";
 const LINK = "text-color:neutral-900 label-2x";
@@ -124,7 +124,7 @@ const meta = preview.meta({
     "official-components--navbar",
     rows,
     ["named-primary-navigation-regions-stack-below-a-30rem-container-and-balance-horiz", "in-wide-containers-equal-end-regions-keep-the-centre-stable-when-their-content-d", "a-long-brand-truncates-without-displacing-the-centre", "two-regions-split-a-wide-bar-when-no-centre-region-is-present-narrow-containers"],
-    learningRules,
+    usage,
     "navbar",
   ),
 });

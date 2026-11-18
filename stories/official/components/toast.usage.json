@@ -1,0 +1,6 @@
+{
+  "toast": "The fixed region that holds short-lived notifications.",
+  "toast-list": "The list of notifications; it scrolls when it is full.",
+  "toast--shown": "The visible state of a toast; apply under your open condition.",
+  "toast-motion": "A notification that starts hidden and fades in."
+}

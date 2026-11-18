@@ -1,0 +1,10 @@
+{
+  "indicator": "The wrapper around an element that carries a corner badge.",
+  "indicator-item": "The badge; at the top end corner by default.",
+  "indicator-item--start": "Move the badge to the start edge.",
+  "indicator-item--center": "Centre the badge horizontally.",
+  "indicator-item--end": "Move the badge to the end edge.",
+  "indicator-item--top": "Move the badge to the top edge.",
+  "indicator-item--middle": "Centre the badge vertically.",
+  "indicator-item--bottom": "Move the badge to the bottom edge."
+}

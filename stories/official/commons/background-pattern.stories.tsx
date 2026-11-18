@@ -1,7 +1,7 @@
 import { specimenRow } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/commons-background-pattern.json";
+import usage from "./background-pattern.usage.json";
 
 const SWATCH = "w:100% min-h:[12rem] border-width:1 border-color:neutral-400 bg-color:neutral-100 $bg-pattern-primary-color:[color-mix(in_oklab,var(--color-primary-800)_55%,transparent)] $bg-pattern-neutral-color:[color-mix(in_oklab,var(--color-neutral-700)_40%,transparent)]";
 const SURFACE = "w:100% max-w:[32rem] min-h:[12rem] p:6 border-width:1 border-color:neutral-400 bg-color:neutral-100 text-color:neutral-950";
@@ -108,7 +108,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--background-pattern", rows, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], learningRules, "background-pattern"),
+  ...officialStory("official-commons--background-pattern", rows, [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], usage, "background-pattern"),
 });
 
 export const BackgroundPattern = meta.story({ name: "background-pattern" });

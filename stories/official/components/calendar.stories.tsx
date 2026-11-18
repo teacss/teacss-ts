@@ -2,7 +2,7 @@ import { specimenRow, tone } from "@teacss/storybooks";
 import { useId, useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-calendar.json";
+import usage from "./calendar.usage.json";
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const DAY = "calendar-day scroll-m:1 border-color:transparent border-color:current@aria-pressed decoration-line:underline@aria-pressed@forced-colors bg-color:neutral-150@hover text-color:neutral-950";
@@ -88,6 +88,6 @@ const rows = [
 ];
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--calendar", rows, [null, null], learningRules, "calendar"),
+  ...officialStory("official-components--calendar", rows, [null, null], usage, "calendar"),
 });
 export const Calendar = meta.story({ name: "calendar" });

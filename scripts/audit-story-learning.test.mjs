@@ -21,9 +21,9 @@ const completeIconHtml = `
       <input type="search" aria-label="Search icons in lucide" />
       <p aria-live="polite" aria-atomic="true">3 icons</p>
       <ul aria-label="lucide icons">
-        <li><button type="button" data-icon-cell="house" aria-label="icon:lucide-house"></button></li>
-        <li><button type="button" data-icon-cell="check" aria-label="icon:lucide-check"></button></li>
-        <li><button type="button" data-icon-cell="home" aria-label="icon:lucide-home — alias of house"></button></li>
+        <li><button type="button" data-icon-cell="house" title="icon:lucide-house"></button></li>
+        <li><button type="button" data-icon-cell="check" title="icon:lucide-check"></button></li>
+        <li><button type="button" data-icon-cell="home" title="icon:lucide-home — alias of house"></button></li>
       </ul>
     </div>
   </section>
@@ -232,12 +232,12 @@ describe("inspectRenderedCompanionStory", () => {
   });
 
   it("does not let duplicated icons substitute for a missing alias", () => {
-    const duplicate = completeIconHtml.replace('data-icon-cell="home" aria-label="icon:lucide-home — alias of house"', 'data-icon-cell="house" aria-label="icon:lucide-house"');
+    const duplicate = completeIconHtml.replace('data-icon-cell="home" title="icon:lucide-home — alias of house"', 'data-icon-cell="house" title="icon:lucide-house"');
     expect(inspectIcons(duplicate)).toContain("Icon collection or alias coverage is incomplete");
   });
 
   it("requires copy buttons to expose their actual class and alias names", () => {
-    expect(inspectIcons(completeIconHtml.replace('aria-label="icon:lucide-house"', 'aria-label="Copy icon"'))).toContain("Icon class labels are incomplete");
+    expect(inspectIcons(completeIconHtml.replace('title="icon:lucide-house"', 'title="Copy icon"'))).toContain("Icon class labels are incomplete");
     expect(inspectIcons(completeIconHtml.replace("icon:lucide-home — alias of house", "icon:lucide-home"))).toContain("Icon class labels are incomplete");
   });
 

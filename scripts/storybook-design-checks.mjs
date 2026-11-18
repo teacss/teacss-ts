@@ -97,7 +97,7 @@ export async function checkDocumentationDesign(page, base) {
       });
     }
     await open("concepts-installation--installation", theme);
-    const choice = page.getByRole("region", { name: "Development tool and Vite", exact: true });
+    const choice = page.getByRole("region", { name: "Vite adapter", exact: true });
     for (const surface of ["hairline", "layered"]) {
       await page.evaluate((surface) => {
         document.documentElement.dataset.cssSurface = surface;
@@ -348,10 +348,6 @@ export async function checkReviewRegressions(page, base) {
     if (!manager) await page.locator('html[data-css-primary="ink"][data-css-neutral="gray"]').waitFor({ state: "attached" });
     await page.evaluate(() => document.fonts.ready);
   };
-  const style = (node) => {
-    const s = getComputedStyle(node);
-    return { background: s.backgroundColor, color: s.color, border: s.borderColor, weight: s.fontWeight, shadow: s.boxShadow, decoration: s.textDecorationLine, borderWidth: s.borderWidth };
-  };
   for (const theme of ["light", "dark"]) {
     await open("concepts-palette--palette", theme);
     await check(`${theme} palette typography`, async () => {
@@ -380,24 +376,10 @@ export async function checkReviewRegressions(page, base) {
       assert.match(await page.locator("main").innerText(), /primary-900/, "The approved primary action step is documented");
     });
     await open("icons-lucide--lucide", theme);
-    await check(`${theme} icon code selection`, async () => {
-      const details = page.getByRole("region", { name: "Selected icon", exact: true });
-      const usage = details.getByRole("button", { name: "Usage code", exact: true });
-      const css = details.getByRole("button", { name: "Generated CSS", exact: true });
-      for (const [selected, other, pattern] of [
-        [usage, css, /className=/],
-        [css, usage, /mask/],
-        [usage, css, /className=/],
-      ]) {
-        await selected.click();
-        await page.mouse.move(0, 0);
-        await page.waitForFunction((node) => node.getAnimations().length === 0, await selected.elementHandle());
-        assert.equal(await selected.getAttribute("aria-pressed"), "true");
-        assert.equal(await other.getAttribute("aria-pressed"), "false");
-        assert.notDeepEqual(await selected.evaluate(style), await other.evaluate(style), "Selected code mode remains visually distinct without hover");
-        await details.getByRole("region", { name: "Code listing", exact: true }).waitFor();
-        assert.match(await details.getByRole("region", { name: "Code listing", exact: true }).innerText(), pattern);
-      }
+    await check(`${theme} icon page is search and grid`, async () => {
+      await page.locator("[data-icon-cell]").first().waitFor();
+      assert.equal(await page.getByRole("region", { name: "Selected icon", exact: true }).count(), 0, "Clicking a tile copies its class; no selected-icon panel");
+      assert.equal(await page.getByText("Click an icon to copy its class.", { exact: true }).count(), 1);
     });
     await open("standard-bases--theme", theme);
     await check(`${theme} theme primary action example`, async () => {

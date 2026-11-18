@@ -3,7 +3,7 @@ import { CheckIcon, CircleIcon } from "lucide-react";
 import { useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/commons-transition.json";
+import usage from "./transition.usage.json";
 
 const LABEL = `center-flex-inline min-h:8 p-x:3 rd:2x border-width:1 ${tone.outline}`;
 const ICON = "icon-crossfade grid-area:[1/1] w:5 h:5";
@@ -43,7 +43,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--transition", rows, [null, "transition-none-transition-all-transition-colors-transition-opacity-transition-s"], learningRules, "transition"),
+  ...officialStory("official-commons--transition", rows, [null, "transition-none-transition-all-transition-colors-transition-opacity-transition-s"], usage, "transition"),
 });
 
 export const Transition = meta.story({ name: "transition" });

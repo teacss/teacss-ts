@@ -65,7 +65,8 @@ export function LearningWorkbench({ parameterControls }: { parameterControls?: R
   const { definition, args, update, reset } = session;
   const scene = definition.scenes[String(args.scene)];
   const tokens = scene.tokens(args);
-  const tabs = ["usage", "css"];
+  const generatedCss = definition.rules ? learningCss(definition, args) : undefined;
+  const tabs = generatedCss === undefined ? ["usage"] : ["usage", "css"];
   const codeToolbar = (
     <div role="tablist" aria-label="Example code" data-learning-code-tabs="">
       {tabs.map((key) => (
@@ -184,7 +185,7 @@ export function LearningWorkbench({ parameterControls }: { parameterControls?: R
         </div>
         <div data-learning-output="">
           <div key={`${args.scene}:${session.resetRevision ?? 0}`} ref={preview} className="material-sunken rd:4x" data-learning-preview="" data-learning-scene={String(args.scene)}>
-            <style>{learningCss(definition, args)}</style>
+            {generatedCss === undefined ? null : <style>{generatedCss}</style>}
             {scene.baseline ? (
               <div data-learning-comparison="">
                 <div data-learning-example="">
@@ -236,7 +237,7 @@ export function LearningWorkbench({ parameterControls }: { parameterControls?: R
         </div>
       </div>
       <section aria-label="Current usage" data-learning-code="">
-        <CodePanel code={tab === "usage" ? learningCode(definition, args) : learningCss(definition, args)} presentation="learning" toolbar={codeToolbar} listingId={`${codeId}-panel`} labelledBy={`${codeId}-${tab}`} />
+        <CodePanel code={tab === "css" && generatedCss !== undefined ? generatedCss : learningCode(definition, args)} presentation="learning" toolbar={codeToolbar} listingId={`${codeId}-panel`} labelledBy={`${codeId}-${tab}`} />
       </section>
       {definition.applyToken ? (
         <a href="#token-reference" data-learning-reference="">

@@ -2,7 +2,7 @@ import { Canvas, specimenHandler, specimenRow } from "@teacss/storybooks";
 import { type KeyboardEvent, useRef, useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-dropdown.json";
+import usage from "./dropdown.usage.json";
 
 const PANEL = "bg-color:neutral-100 text-color:neutral-950 border-color:neutral-500 max-inline-size:100% overflow-wrap:anywhere";
 const ROOT = "dropdown max-w:100% min-inline-size:0";
@@ -204,7 +204,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--dropdown", rows, ["dropdown-panel-dropdown-panel-popover", null, null, "dropdown-end-dropdown-top", "dropdown-content-max-h-8rem", "dropdown-panel", "dropdown-content-defaults-to-start-aligned-below-the-trigger"], learningRules, "dropdown"),
+  ...officialStory("official-components--dropdown", rows, ["dropdown-panel-dropdown-panel-popover", null, null, "dropdown-end-dropdown-top", "dropdown-content-max-h-8rem", "dropdown-panel", "dropdown-content-defaults-to-start-aligned-below-the-trigger"], usage, "dropdown"),
 });
 
 export const Dropdown = meta.story({ name: "dropdown" });

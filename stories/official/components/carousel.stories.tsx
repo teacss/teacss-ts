@@ -2,7 +2,7 @@ import { specimenRow } from "@teacss/storybooks";
 import { type ReactNode, useId, useRef } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-carousel.json";
+import usage from "./carousel.usage.json";
 
 const SLIDE = "center-flex rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x";
 const TRACK = "border-width:1 border-color:neutral-500 rd:4x p-x:2";
@@ -184,7 +184,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--carousel", rows, [null, null, null, null, null, null, null, null, null], learningRules, "carousel"),
+  ...officialStory("official-components--carousel", rows, [null, null, null, null, null, null, null, null, null], usage, "carousel"),
 });
 
 export const Carousel = meta.story({ name: "carousel" });

@@ -1,0 +1,5 @@
+{
+  "media-cover": "An image or video that fills its box and crops to fit.",
+  "media-contain": "An image or video that fits inside its box without cropping.",
+  "media-fluid": "An image or video that takes the available width and keeps its ratio."
+}

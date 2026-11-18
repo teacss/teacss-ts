@@ -1,10 +1,9 @@
 import { icons } from "@iconify-json/bxl";
 import { IconCatalog } from "./IconCatalog";
 
-export function LogoDemo({ args }: { args?: Record<string, unknown> } = {}) {
+export function LogoDemo() {
   return (
     <IconCatalog
-      args={args}
       collection={icons}
       prefix="icon:logo"
       title="logo"

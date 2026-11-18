@@ -1,5 +1,5 @@
-import { type LearningArgs, type LearningDefinition, type LearningScene, LearningSession, LearningWorkbench, learningStoryParameters, useLearning } from "@teacss/storybooks/learning";
-import { isValidElement, type ReactNode } from "react";
+import { CopyButton, type LearningArgs, type LearningDefinition, type LearningScene, LearningSession, LearningWorkbench, learningStoryParameters, useLearning } from "@teacss/storybooks/learning";
+import { isValidElement, type ReactNode, useId } from "react";
 import { Specimen, type SpecimenProps } from "../../packages-integrations/storybooks/src/Specimen";
 import { specimenCode } from "../../packages-integrations/storybooks/src/specimen-code";
 import { VariantGrid, type VariantGridRow } from "../../packages-integrations/storybooks/src/VariantGrid";
@@ -27,7 +27,51 @@ export function portableOfficialCode(code: string | undefined): string | undefin
   return icons.length ? `import { ${icons.join(", ")} } from "lucide-react";\n\n${code}` : code;
 }
 
-function OfficialContent({ rows, keys, title }: { rows: VariantGridRow[]; keys: readonly (string | null)[]; title: string }) {
+/** Each class of the page and one sentence that says when to use it, from the page's `.usage.json`. */
+export type OfficialUsage = Record<string, string>;
+
+const CELL = "border-color:neutral-500 white-space:normal";
+
+function OfficialClasses({ usage }: { usage: OfficialUsage }) {
+  const heading = useId();
+  return (
+    <section aria-labelledby={heading} className="d:flex flex-direction:column gap:4 min-w:0">
+      <h2 id={heading} data-doc-heading="" className="d:flex ali:center gap:4 m:0 min-w:0 heading-3x text-color:neutral-950">
+        Classes
+        <span aria-hidden="true" className="flex:1 border-u-width:1 border-color:neutral-500" />
+      </h2>
+      <div className="material-surface overflow:hidden">
+        <table className="table" data-official-classes="">
+          <thead>
+            <tr className="table-row">
+              <th className={`${CELL} w:[40%]`} scope="col">
+                Class
+              </th>
+              <th className={CELL} scope="col">
+                When to use
+              </th>
+            </tr>
+          </thead>
+          <tbody className="table-body">
+            {Object.entries(usage).map(([name, sentence]) => (
+              <tr className="table-row" key={name}>
+                <th className={`${CELL} font-weight:4x`} scope="row">
+                  <span className="d:flex flex-wrap:wrap ali:center gap:2 min-w:0">
+                    <code className="label-2x-mono text-color:neutral-950 overflow-wrap:anywhere min-w:0">{name}</code>
+                    <CopyButton text={name} label="Copy class" />
+                  </span>
+                </th>
+                <td className={`${CELL} prose-2x text-color:neutral-900`}>{sentence}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+function OfficialContent({ rows, keys, usage, title }: { rows: VariantGridRow[]; keys: readonly (string | null)[]; usage: OfficialUsage; title: string }) {
   const session = useLearning();
   let index = 0;
   const displayed = rows.map((row) => ({
@@ -45,11 +89,22 @@ function OfficialContent({ rows, keys, title }: { rows: VariantGridRow[]; keys: 
       );
     }),
   }));
-  return <VariantGrid rows={displayed} title={title} workbench={session ? <LearningWorkbench /> : undefined} />;
+  return (
+    <VariantGrid
+      rows={displayed}
+      title={title}
+      workbench={
+        <>
+          <OfficialClasses usage={usage} />
+          {session ? <LearningWorkbench /> : null}
+        </>
+      }
+    />
+  );
 }
 
 /** Explicit scene keys live in each story; rows and React nodes never become Args. */
-export function officialStory(id: string, rows: VariantGridRow[], keys: readonly (string | null)[], rules: Record<string, string>, title: string, overrides: Record<string, Partial<Pick<LearningScene, "code" | "tokens">>> = {}) {
+export function officialStory(id: string, rows: VariantGridRow[], keys: readonly (string | null)[], usage: OfficialUsage, title: string, overrides: Record<string, Partial<Pick<LearningScene, "code" | "tokens">>> = {}) {
   const specimens = rows.flatMap((row) => row.specimens);
   if (specimens.length !== keys.length) throw new Error(`Official scene manifest is stale: ${id}`);
   const scenes: LearningDefinition["scenes"] = {};
@@ -63,13 +118,13 @@ export function officialStory(id: string, rows: VariantGridRow[], keys: readonly
     scenes[key] = { label: key.replaceAll("-", " "), note: specimen.caption ?? title, defaults: {}, render: () => specimen.children, tokens: () => [...new Set(officialTokens(specimen.children))], code: typeof code === "function" ? code : () => code, ...override };
   });
   const defaultScene = Object.keys(scenes)[0];
-  if (!defaultScene) return { parameters: { teacssLearning: { controls: false, code: false, interactions: false }, controls: { disable: true }, docs: { codePanel: false } }, render: () => <VariantGrid rows={rows} title={title} /> };
-  const definition: LearningDefinition = { id, defaultScene, scenes, rules };
+  if (!defaultScene) return { parameters: { teacssLearning: { controls: false, code: false, interactions: false }, controls: { disable: true }, docs: { codePanel: false } }, render: () => <OfficialContent rows={rows} keys={keys} usage={usage} title={title} /> };
+  const definition: LearningDefinition = { id, defaultScene, scenes };
   return {
     ...learningStoryParameters(definition),
     render: (args: LearningArgs) => (
       <LearningSession definition={definition} args={args}>
-        <OfficialContent rows={rows} keys={keys} title={title} />
+        <OfficialContent rows={rows} keys={keys} usage={usage} title={title} />
       </LearningSession>
     ),
   };

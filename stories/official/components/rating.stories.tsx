@@ -3,7 +3,7 @@ import { StarIcon } from "lucide-react";
 import { type KeyboardEvent as ReactKeyboardEvent, useRef, useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-rating.json";
+import usage from "./rating.usage.json";
 
 const STAR = "bg-color:transparent content:empty@::before d:block@::before w:100%@::before h:100%@::before clip-path:[polygon(50%_0%,61%_35%,98%_35%,68%_57%,79%_91%,50%_70%,21%_91%,32%_57%,2%_35%,39%_35%)]@::before bg-color:current@::before d:none@forced-colors@::before";
 const GLYPH = "d:block w:100% h:100%";
@@ -128,7 +128,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--rating", rows, [null, null, null, "read-only", "consumer-sizing"], learningRules, "rating"),
+  ...officialStory("official-components--rating", rows, [null, null, null, "read-only", "consumer-sizing"], usage, "rating"),
 });
 
 export const Rating = meta.story({ name: "rating" });

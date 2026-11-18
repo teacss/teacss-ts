@@ -1,10 +1,9 @@
 import { icons } from "@iconify-json/cryptocurrency-color";
 import { IconCatalog } from "./IconCatalog";
 
-export function CryptocurrencyDemo({ args }: { args?: Record<string, unknown> } = {}) {
+export function CryptocurrencyDemo() {
   return (
     <IconCatalog
-      args={args}
       collection={icons}
       prefix="icon:crypto"
       title="crypto"

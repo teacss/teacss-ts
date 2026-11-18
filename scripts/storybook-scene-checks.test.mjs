@@ -136,49 +136,6 @@ for (const mode of ["generated-ids", "controlled-select", "both", "broken-refere
   }, 15000);
 }
 
-for (const mode of ["working", "wrong-rule", "missing-class"]) {
-  it(`checks ${mode} loaded icon evidence`, async () => {
-    const page = await browser.newPage();
-    const scene = { key: "icon", defaults: { scene: "icon", icon: "one" }, expected: { code: '<span className="icon:fixture-one" />', css: '.icon\\:fixture-one{background:url("data:image/svg+xml,one")}', tokens: ["icon:fixture-one"] } };
-    try {
-      await page.setContent(
-        '<div data-icon-catalog="icon:fixture"><section id="selected-icon"><style data-icon-preview-css="icon:fixture-one"></style><span data-icon-preview="one" style="display:block;width:20px;height:20px"></span><code data-icon-class>icon:fixture-one</code><button>Usage code</button><button>Generated CSS</button><pre><span><span>1</span><span></span></span></pre></section></div>',
-      );
-      await page.evaluate(
-        ({ scene, mode }) => {
-          const catalog = document.querySelector("[data-icon-catalog]");
-          catalog.dataset.learningScene = scene.key;
-          catalog.dataset.learningArgs = JSON.stringify(scene.defaults);
-          const rule = mode === "wrong-rule" ? '.icon\\:fixture-one{background:url("data:image/svg+xml,two")}' : scene.expected.css;
-          document.querySelector("style").textContent = rule;
-          document.querySelector("[data-icon-preview]").className = mode === "missing-class" ? "icon:fixture-two" : scene.expected.tokens[0];
-          const code = document.querySelector("pre > span > span:last-child");
-          code.textContent = `${scene.expected.code}\n`;
-          const buttons = document.querySelectorAll("button");
-          buttons[0].onclick = () => {
-            code.textContent = `${scene.expected.code}\n`;
-          };
-          buttons[1].onclick = () => {
-            code.textContent = `${rule}\n`;
-          };
-        },
-        { scene, mode },
-      );
-      const result = await verifyLearningScenes(page, { id: "icons-fixture", form: "interactive", section: "icons", scenes: [scene] }, { timeout: 250 }).then(
-        (scenes) => ({ scenes }),
-        (error) => ({ error }),
-      );
-      if (mode === "working") expect(result.scenes).toEqual(["icon"]);
-      else {
-        expect(result.error).toBeInstanceOf(Error);
-        expect(result.error.message).toContain("icons-fixture");
-      }
-    } finally {
-      await page.close();
-    }
-  }, 15000);
-}
-
 for (const mode of ["working", "stale-body", "stale-language"]) {
   it(`checks ${mode} isolated root-language content`, async () => {
     const page = await browser.newPage();

@@ -1,10 +1,9 @@
 import { icons } from "@iconify-json/carbon";
 import { IconCatalog } from "./IconCatalog";
 
-export function CarbonDemo({ args }: { args?: Record<string, unknown> } = {}) {
+export function CarbonDemo() {
   return (
     <IconCatalog
-      args={args}
       collection={icons}
       prefix="icon:carbon"
       title="carbon"

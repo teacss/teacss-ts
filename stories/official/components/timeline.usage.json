@@ -1,0 +1,9 @@
+{
+  "timeline": "A sequence of events along a line.",
+  "timeline--vertical": "Run the line top to bottom.",
+  "timeline-item": "One event.",
+  "timeline-start": "Content on the first side of the line, such as the date.",
+  "timeline-middle": "The marker on the line.",
+  "timeline-end": "Content on the second side of the line.",
+  "timeline-box": "A bordered box around an event's content."
+}

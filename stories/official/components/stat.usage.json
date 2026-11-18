@@ -1,0 +1,11 @@
+{
+  "stat-group": "A strip of key figures.",
+  "stat-group--vertical": "Stack the figures.",
+  "stat-group--horizontal": "Return to a row, usually at a breakpoint.",
+  "stat": "One figure with its title and description.",
+  "stat-title": "What the figure measures.",
+  "stat-value": "The number.",
+  "stat-description": "The comparison or period under the number.",
+  "stat-figure": "An icon or chart beside the number.",
+  "stat-actions": "Buttons under the figure."
+}

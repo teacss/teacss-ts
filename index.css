@@ -25,4 +25,5 @@
 @source "!./stories/standard/_vocab/categories.ts";
 @source "!./stories/standard/conditions/ConditionsReference.tsx";
 @source "!./stories/concepts/syntax/syntax.examples.ts";
+@source "!./stories/official/**/*.usage.json";
 @teacss;

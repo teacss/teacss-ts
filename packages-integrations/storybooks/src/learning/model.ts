@@ -19,6 +19,7 @@ export type LearningDefinition = {
   id: string;
   defaultScene: string;
   scenes: Record<string, LearningScene>;
+  /** Generated CSS per token. Without it the example shows only its usage code. */
   rules?: Record<string, string>;
   declarations?: Record<string, string>;
   applyToken?: (token: string) => LearningArgs | null;
@@ -98,7 +99,8 @@ export function withLearningResources(definition: LearningDefinition, loaded?: R
     );
     resourceCache.set(table, declarations);
   }
-  return { ...definition, rules: { ...definition.rules, ...(loaded?.standardLearningRules as Record<string, string> | undefined) }, declarations: declarations ?? definition.declarations };
+  const loadedRules = loaded?.standardLearningRules as Record<string, string> | undefined;
+  return { ...definition, rules: definition.rules || loadedRules ? { ...definition.rules, ...loadedRules } : undefined, declarations: declarations ?? definition.declarations };
 }
 
 export function learningShareUrl(href: string, storyId: string, args: LearningArgs, globals: Record<string, unknown> = {}) {

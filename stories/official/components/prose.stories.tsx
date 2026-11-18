@@ -3,7 +3,7 @@ import preview from "#.storybook/preview";
 import { ProseChineseDemo } from "../_prose/ProseChineseDemo";
 import { ProseDemo } from "../_prose/ProseDemo";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-prose.json";
+import usage from "./prose.usage.json";
 
 const rows = [
   specimenRow("article", [
@@ -69,7 +69,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--prose", rows, ["article", null, null, null], learningRules, "prose"),
+  ...officialStory("official-components--prose", rows, ["article", null, null, null], usage, "prose"),
 });
 
 export const Prose = meta.story({ name: "prose" });

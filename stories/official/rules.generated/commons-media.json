@@ -1,7 +1,0 @@
-{
-  "block-size:24": "/* layer: utilities */\n.block-size\\:24{block-size:calc(var(--spacing) * 24);}",
-  "inline-size:32": "/* layer: utilities */\n.inline-size\\:32{inline-size:calc(var(--spacing) * 32);}",
-  "media-contain": "/* layer: shortcuts */\n.media-contain{inline-size:100%;block-size:100%;display:block;object-fit:contain;}",
-  "media-cover": "/* layer: shortcuts */\n.media-cover{inline-size:100%;block-size:100%;display:block;object-fit:cover;}",
-  "media-fluid": "/* layer: shortcuts */\n.media-fluid{inline-size:100%;block-size:auto;display:block;}"
-}

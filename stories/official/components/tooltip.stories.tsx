@@ -2,7 +2,7 @@ import { Canvas, specimenRow, tone } from "@teacss/storybooks";
 import { useEffect, useId, useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-tooltip.json";
+import usage from "./tooltip.usage.json";
 
 const BUBBLE = "bg-color:neutral-100 text-color:neutral-950 border-color:neutral-500";
 const SLOT = "ali:center juc:center w:[24rem] min-w:[24rem] h:[14rem]";
@@ -120,7 +120,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--tooltip", rows, [null, null, null, null], learningRules, "tooltip"),
+  ...officialStory("official-components--tooltip", rows, [null, null, null, null], usage, "tooltip"),
 });
 
 export const Tooltip = meta.story({ name: "tooltip" });

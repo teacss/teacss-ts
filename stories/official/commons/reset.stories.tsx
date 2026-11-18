@@ -2,7 +2,7 @@ import { specimenRow, tone } from "@teacss/storybooks";
 import { CheckIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/commons-reset.json";
+import usage from "./reset.usage.json";
 
 const BOX = `min-h:8 p-x:3 rd:2x border-width:1 ${tone.outline}`;
 const CHOICE = "pos:relative d:inline-flex w:5 h:5 flex-shrink:0";
@@ -128,7 +128,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--reset", rows, ["reset-fieldset", "disabled-fieldset", "reset-heading-reset-list-reset-button-reset-select-reset-textarea-reset-input-re", "reset-checkbox", "reset-radio"], learningRules, "reset"),
+  ...officialStory("official-commons--reset", rows, ["reset-fieldset", "disabled-fieldset", "reset-heading-reset-list-reset-button-reset-select-reset-textarea-reset-input-re", "reset-checkbox", "reset-radio"], usage, "reset"),
 });
 
 export const Reset = meta.story({ name: "reset" });

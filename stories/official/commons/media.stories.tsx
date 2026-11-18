@@ -1,7 +1,7 @@
 import { specimenRow } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/commons-media.json";
+import usage from "./media.usage.json";
 
 // A wide intrinsic image makes the difference between cover and contain visible.
 const image = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120"><rect width="240" height="120" fill="#efefef"/><circle cx="120" cy="60" r="42" fill="#202020"/><path d="M0 120 40 60 80 120ZM160 120 200 60 240 120Z" fill="#646464"/></svg>')}`;
@@ -41,6 +41,6 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--media", rows, ["media-cover", "media-contain", "media-fluid"], learningRules, "media"),
+  ...officialStory("official-commons--media", rows, ["media-cover", "media-contain", "media-fluid"], usage, "media"),
 });
 export const Media = meta.story({ name: "media" });

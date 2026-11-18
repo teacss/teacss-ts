@@ -1,0 +1,21 @@
+{
+  "field": "One form field: a label, a control, a hint and an error, stacked.",
+  "field-label": "The label of a control.",
+  "field-hint": "Help text under a control.",
+  "input": "A single-line text input.",
+  "textarea": "A multi-line text input.",
+  "field-group": "A fieldset of related fields.",
+  "field-group--inline": "Put labels to the left of their controls in a two-column form.",
+  "field-legend": "The caption of a field group.",
+  "field-row": "A checkbox, radio or switch with its label on one line.",
+  "field-error": "The validation message; hidden until its control is invalid.",
+  "input-shell": "A box that looks like an input and holds an input plus icons or buttons.",
+  "input-affix": "An add-on inside a grid shell: a prefix, unit or button.",
+  "input-shell--grid": "A shell with attached add-ons on any of its four sides.",
+  "input-affix--inline-start": "Attach the add-on before the input.",
+  "input-affix--inline-end": "Attach the add-on after the input.",
+  "input-affix--block-start": "Attach the add-on above the input.",
+  "input-affix--block-end": "Attach the add-on below the input.",
+  "floating-label": "A label that rests inside the input and moves up when it has focus or a value.",
+  "textarea--autosize": "A textarea that grows with its content."
+}

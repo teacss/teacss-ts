@@ -19,8 +19,6 @@
       "!stories/standard/_learning/*.generated.ts",
       "!stories/standard/_learning/*.generated.json",
       "!stories/standard/_learning/rules.generated/**/*",
-      "!stories/icons/rules.generated/**/*",
-      "!stories/official/rules.generated/**/*",
       "!.storybook/coverage.generated.json",
       "!.storybook/navigation-baseline.json",
       "!.storybook/acceptance.json"

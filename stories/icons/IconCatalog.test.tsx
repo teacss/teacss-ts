@@ -42,17 +42,17 @@ describe("icon catalogs", () => {
     const entries = collectionEntries(bxl);
 
     expect((html.match(/data-icon-cell=/g) ?? []).length).toEqual(entries.length);
-    expect(html.includes('aria-label="icon:logo-github"')).toEqual(true);
+    expect(html.includes('title="icon:logo-github"')).toEqual(true);
     expect(html.includes('viewBox="0 0 24 24"')).toEqual(true);
   });
 
-  it("renders every lucide icon as a selection button carrying the class name", () => {
+  it("renders every lucide icon as a copy button carrying the class name", () => {
     const html = renderStoryNode(<LucideDemo />);
     const entries = collectionEntries(lucide);
 
     expect((html.match(/<svg/g) ?? []).length).toEqual(entries.length);
     expect((html.match(/data-icon-cell=/g) ?? []).length).toEqual(entries.length);
-    expect(html.includes('aria-label="icon:lucide-house"')).toEqual(true);
+    expect(html.includes('title="icon:lucide-house"')).toEqual(true);
     expect(html.includes('title="icon:lucide-house"')).toEqual(true);
     expect(html.includes('viewBox="0 0 24 24"')).toEqual(true);
   });
@@ -62,7 +62,7 @@ describe("icon catalogs", () => {
     const entries = collectionEntries(flagpack);
 
     expect((html.match(/<svg/g) ?? []).length).toEqual(entries.length);
-    expect(html.includes('aria-label="icon:flagpack-nl"')).toEqual(true);
+    expect(html.includes('title="icon:flagpack-nl"')).toEqual(true);
     expect(html.includes('viewBox="0 0 32 24"')).toEqual(true);
   });
 
@@ -71,8 +71,8 @@ describe("icon catalogs", () => {
     const entries = collectionEntries(cryptocurrency);
 
     expect((html.match(/<svg/g) ?? []).length).toEqual(entries.length);
-    expect(html.includes('aria-label="icon:crypto-btc"')).toEqual(true);
-    expect(html.includes('aria-label="icon:crypto-0xbtc"')).toEqual(true);
+    expect(html.includes('title="icon:crypto-btc"')).toEqual(true);
+    expect(html.includes('title="icon:crypto-0xbtc"')).toEqual(true);
     expect(html.includes('viewBox="0 0 32 32"')).toEqual(true);
     // Coins carry their own brand colors rather than currentColor.
     expect(html.includes("#F7931A")).toEqual(true);
@@ -83,31 +83,22 @@ describe("icon catalogs", () => {
     const entries = collectionEntries(carbon);
 
     expect((html.match(/<svg/g) ?? []).length).toEqual(entries.length);
-    expect(html.includes('aria-label="icon:carbon-sun"')).toEqual(true);
+    expect(html.includes('title="icon:carbon-sun"')).toEqual(true);
     expect(html.includes('viewBox="0 0 32 32"')).toEqual(true);
   });
 
   it("names an alias after itself and points at what it aliases", () => {
     const html = renderStoryNode(<LucideDemo />);
 
-    expect(html.includes('aria-label="icon:lucide-alarm-check — alias of alarm-clock-check"')).toEqual(true);
+    expect(html.includes('title="icon:lucide-alarm-check — alias of alarm-clock-check"')).toEqual(true);
   });
 
-  it("keeps the grid dense while showing the selected class and explicit copy action", () => {
+  it("names each tile Copy <name> and shows no selected-icon panel", () => {
     const html = renderStoryNode(<FlagpackDemo />);
-    const grid = html.match(/<ul[^>]*aria-label="flagpack icons"[\s\S]*?<\/ul>/u)?.[0] ?? "";
-    expect(grid).not.toBe("");
-    expect(grid.includes(">icon:flagpack-")).toEqual(false);
-    expect(html).toContain('data-icon-class="">icon:flagpack-nl');
-    expect(html).toContain(">Copy class</button>");
-    expect(html).toContain('aria-pressed="true" data-icon-cell="nl"');
-  });
-
-  it("restores an alias selection from Args without changing the complete collection", () => {
-    const html = renderStoryNode(<LucideDemo args={{ scene: "icon", icon: "alarm-check" }} />);
-    expect(html).toContain('data-icon-class="">icon:lucide-alarm-check');
-    expect(html).toContain("Alias of alarm-clock-check");
-    expect((html.match(/data-icon-cell=/g) ?? []).length).toBe(collectionEntries(lucide).length);
-    expect(html).not.toContain("Rule unavailable");
+    expect(html).toContain('<span class="sr-only">Copy </span>nl</span>');
+    expect(html).toContain("Click an icon to copy its class.");
+    expect(html).not.toContain("selected-icon");
+    expect(html).not.toContain("Generated CSS");
+    expect(html).toContain('<p class="sr-only" role="status"></p>');
   });
 });

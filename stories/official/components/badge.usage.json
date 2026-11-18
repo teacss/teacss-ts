@@ -1,0 +1,4 @@
+{
+  "badge": "A short status, count or tag beside a label.",
+  "badge--link": "A badge that is a link or button: it gains a 24px minimum target."
+}

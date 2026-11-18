@@ -1,7 +1,7 @@
 import { specimenRow } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-site.json";
+import usage from "./site.usage.json";
 
 const LINES = "border-color:neutral-500 border-color:neutral-500@::before border-color:neutral-500@::after";
 const SURFACE = "bg-color:neutral-100 text-color:neutral-950";
@@ -137,7 +137,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--site", rows, ["site-cross", "site-site-main-site-section-site-content", "site-content-width-site-gutter", "site-intro-site-rule"], learningRules, "site"),
+  ...officialStory("official-components--site", rows, ["site-cross", "site-site-main-site-section-site-content", "site-content-width-site-gutter", "site-intro-site-rule"], usage, "site"),
 });
 
 export const Site = meta.story({ name: "site" });

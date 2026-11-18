@@ -1,7 +1,7 @@
 import { specimenRow } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-mockup.json";
+import usage from "./mockup.usage.json";
 
 const CODE = "border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
 const HEADER = "border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950";
@@ -129,7 +129,7 @@ const meta = preview.meta({
       "the-camera-and-display-share-one-grid-cell-focus-the-screen-and-use-arrow-keys-i",
       "without-a-camera-fill-the-notch-remains-transparent",
     ],
-    learningRules,
+    usage,
     "mockup",
   ),
 });

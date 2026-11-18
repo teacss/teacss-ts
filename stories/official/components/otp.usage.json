@@ -1,0 +1,5 @@
+{
+  "otp": "A one-time code entry.",
+  "otp-slot": "The box for one character.",
+  "otp-separator": "A divider between groups of boxes."
+}

@@ -2,7 +2,7 @@ import { specimenRow, tone } from "@teacss/storybooks";
 import { SearchIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-field.json";
+import usage from "./field.usage.json";
 
 const ERROR = "text-color:failure-900";
 const START_ADDON = "input-affix input-affix--block-start@!sm input-affix--inline-start@sm";
@@ -344,7 +344,7 @@ const meta = preview.meta({
       "wrapped-row",
       "compact",
     ],
-    learningRules,
+    usage,
     "field",
   ),
 });

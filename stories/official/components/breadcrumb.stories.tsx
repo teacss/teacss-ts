@@ -2,7 +2,7 @@ import { specimenRow, tone } from "@teacss/storybooks";
 import { FolderIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-breadcrumb.json";
+import usage from "./breadcrumb.usage.json";
 
 /** Each item owns its separator, so the final crumb cannot strand a chevron. */
 const CURRENT = `breadcrumb-current ${tone.text}`;
@@ -164,13 +164,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory(
-    "official-components--breadcrumb",
-    rows,
-    ["breadcrumb-breadcrumb-list-breadcrumb-item-breadcrumb-link-breadcrumb-current", "a-hidden-tail-leaves-no-separator-on-the-last-visible-item-a-hidden-middle-item", "ltr-rtl", "breadcrumb-link", "flex-wrap-wrap-overflow-wrap-anywhere"],
-    learningRules,
-    "breadcrumb",
-  ),
+  ...officialStory("official-components--breadcrumb", rows, ["breadcrumb-breadcrumb-list-breadcrumb-item-breadcrumb-link-breadcrumb-current", "a-hidden-tail-leaves-no-separator-on-the-last-visible-item-a-hidden-middle-item", "ltr-rtl", "breadcrumb-link", "flex-wrap-wrap-overflow-wrap-anywhere"], usage, "breadcrumb"),
 });
 
 export const Breadcrumb = meta.story({ name: "breadcrumb" });

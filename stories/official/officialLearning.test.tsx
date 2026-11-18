@@ -1,5 +1,7 @@
 import { describe, expect, it } from "bun:test";
-import { type LearningDefinition, learningCode, learningCss, normalizeLearningArgs } from "@teacss/storybooks/learning";
+import { existsSync, readFileSync } from "node:fs";
+import { basename, dirname, relative } from "node:path";
+import { type LearningDefinition, learningCode, normalizeLearningArgs } from "@teacss/storybooks/learning";
 import { renderStoryNode } from "@teacss/storybooks/testing";
 import { Glob } from "bun";
 import { Specimen } from "../../packages-integrations/storybooks/src/Specimen";
@@ -11,6 +13,74 @@ import { Range } from "./components/range.stories";
 import { officialStory, portableOfficialCode } from "./officialLearning";
 
 const pages = [...new Glob("{commons,components}/*.stories.tsx").scanSync({ cwd: import.meta.dir, absolute: true })].sort();
+const ROOT = `${import.meta.dir}/../..`;
+const PRESET = `${ROOT}/packages-presets/preset-official/src`;
+/** The prose page shows the classes of the preset's article module. */
+const PRESET_MODULE: Record<string, string> = { "components/prose": "components/article" };
+
+async function pageClasses(page: string): Promise<string[]> {
+  const module = await import(`${PRESET}/${PRESET_MODULE[page] ?? page}.ts`);
+  return Object.entries(module)
+    .filter(([name]) => name.endsWith("Shortcuts"))
+    .flatMap(([, shortcuts]) => (shortcuts as [unknown][]).map(([name]) => name))
+    .filter((name): name is string => typeof name === "string");
+}
+
+function parseUsage(text: string, classes: readonly string[], label: string): Record<string, string> {
+  let usage: unknown;
+  try {
+    usage = JSON.parse(text);
+  } catch (error) {
+    throw new Error(`${label}: not valid JSON: ${(error as Error).message}`);
+  }
+  if (usage === null || typeof usage !== "object" || Array.isArray(usage)) throw new Error(`${label}: not an object of class names and sentences`);
+  const entries = usage as Record<string, unknown>;
+  const problems: string[] = [];
+  for (const name of classes) {
+    const sentence = entries[name];
+    if (sentence === undefined) problems.push(`no usage for ${name}`);
+    else if (typeof sentence !== "string" || !/^\S.*\.$/u.test(sentence) || /[.!?]\s/u.test(sentence)) problems.push(`the usage of ${name} is not one sentence that ends with a full stop`);
+  }
+  for (const name of Object.keys(entries)) if (!classes.includes(name)) problems.push(`${name} is not a class of this page`);
+  if (problems.length) throw new Error(problems.map((problem) => `${label}: ${problem}`).join("\n"));
+  return entries as Record<string, string>;
+}
+
+describe("Official class usage", () => {
+  it("says when to use every class of every page, and nothing else", async () => {
+    const errors: string[] = [];
+    for (const story of pages) {
+      const page = `${basename(dirname(story))}/${basename(story, ".stories.tsx")}`;
+      const file = story.replace(/\.stories\.tsx$/u, ".usage.json");
+      const label = relative(ROOT, file);
+      if (!existsSync(file)) {
+        errors.push(`${label}: missing; it says when to use each class of ${page}`);
+        continue;
+      }
+      try {
+        parseUsage(readFileSync(file, "utf8"), await pageClasses(page), label);
+      } catch (error) {
+        errors.push((error as Error).message);
+      }
+    }
+    for (const file of new Glob("{commons,components}/*.usage.json").scanSync({ cwd: import.meta.dir, absolute: true })) {
+      if (!existsSync(file.replace(/\.usage\.json$/u, ".stories.tsx"))) errors.push(`${relative(ROOT, file)}: no Official page`);
+    }
+    expect(errors).toEqual([]);
+  });
+
+  it("rejects a usage file that is not one sentence per class of the page", () => {
+    const classes = ["badge", "badge--link"];
+    expect(parseUsage('{"badge":"A status label.","badge--link":"A linked badge."}', classes, "badge.usage.json")).toEqual({ badge: "A status label.", "badge--link": "A linked badge." });
+    expect(() => parseUsage("{", classes, "badge.usage.json")).toThrow("badge.usage.json: not valid JSON");
+    expect(() => parseUsage('["badge"]', classes, "badge.usage.json")).toThrow("badge.usage.json: not an object");
+    expect(() => parseUsage('{"badge":"A status label."}', classes, "badge.usage.json")).toThrow("badge.usage.json: no usage for badge--link");
+    expect(() => parseUsage('{"badge":"A status label.","badge--link":"A linked badge.","btn":"A button."}', classes, "badge.usage.json")).toThrow("badge.usage.json: btn is not a class of this page");
+    expect(() => parseUsage('{"badge":"A status label. Short.","badge--link":"A linked badge."}', classes, "badge.usage.json")).toThrow("the usage of badge is not one sentence");
+    expect(() => parseUsage('{"badge":"A status label","badge--link":"A linked badge."}', classes, "badge.usage.json")).toThrow("the usage of badge is not one sentence");
+    expect(() => parseUsage('{"badge":" A status label.","badge--link":"A linked badge."}', classes, "badge.usage.json")).toThrow("the usage of badge is not one sentence");
+  });
+});
 
 describe("Official in-page learning", () => {
   it("keeps all 72 leaves and only serializable page state", async () => {
@@ -29,15 +99,14 @@ describe("Official in-page learning", () => {
         continue;
       }
       expect(JSON.parse(JSON.stringify(input.args))).toEqual({ scene: definition.defaultScene });
-      for (const [scene, descriptor] of Object.entries(definition.scenes)) {
+      for (const scene of Object.keys(definition.scenes)) {
         scenes++;
         const args = normalizeLearningArgs(definition, { scene });
         const code = learningCode(definition, args);
         expect(code).not.toBe("");
         expect(code).not.toContain("VariantGrid");
-        for (const token of descriptor.tokens(args)) expect(definition.rules?.[token]).toBeString();
-        expect(learningCss(definition, args)).not.toContain("Rule unavailable");
       }
+      expect(definition.rules).toBeUndefined();
     }
     expect(scenes).toBeGreaterThan(250);
   });
@@ -73,6 +142,10 @@ describe("Official in-page learning", () => {
     expect(html).toContain("Save changes");
     expect(html).toContain("This example is shown in Try it above.");
     expect(html).toContain('data-learning-workbench="official-components--btn"');
+    expect(html.indexOf("data-official-classes")).toBeLessThan(html.indexOf("data-learning-workbench"));
+    expect(html).toContain("When to use");
+    expect(html).toContain("The main action of a task; one per task.");
+    expect(html).not.toContain("Generated CSS");
     const disabledCode = learningCode(definition, { scene: "aria-disabled" });
     expect(disabledCode).toContain('aria-disabled="true"');
     expect(disabledCode).toContain("event.preventDefault()");

@@ -1,0 +1,5 @@
+{
+  "frame": "A page split into a sticky sidebar and a main area.",
+  "frame-side": "The sidebar; it sticks and scrolls on its own.",
+  "frame-main": "The main area; it takes the remaining width."
+}

@@ -1,0 +1,4 @@
+{
+  "sr-only": "Text that only screen readers should get, such as the name of an icon button.",
+  "sr-visible": "Undo sr-only under a condition, for example a skip link shown on focus."
+}

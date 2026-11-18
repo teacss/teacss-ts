@@ -1,0 +1,15 @@
+{
+  "stack-row": "Children in a row, vertically centred.",
+  "stack-row-inline": "The same row as stack-row, on an element that sits inline with text.",
+  "stack-column": "Children in a column.",
+  "center-flex": "Centre children on both axes with flex.",
+  "center-flex-inline": "Centre children on both axes, on an element that sits inline with text.",
+  "center-grid": "Centre one child on both axes with grid.",
+  "fill-flex": "A flex child that takes the remaining space and may shrink below its content.",
+  "fill-absolute": "Cover the nearest positioned ancestor.",
+  "fill-fixed": "Cover the viewport.",
+  "scroll-x": "A region that scrolls horizontally when its content overflows.",
+  "scroll-y": "A region that scrolls vertically when its content overflows.",
+  "scroll-inline": "A region that scrolls along the inline axis, whatever the writing mode.",
+  "scroll-block": "A region that scrolls along the block axis, whatever the writing mode."
+}

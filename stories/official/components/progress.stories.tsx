@@ -2,7 +2,7 @@ import { specimenRow, tone } from "@teacss/storybooks";
 import { useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-progress.json";
+import usage from "./progress.usage.json";
 
 const FORCED_TRACK = "bg-color:Canvas@forced-colors border-width:1@forced-colors border-color:CanvasText@forced-colors";
 const FORCED_NATIVE = `${FORCED_TRACK} bg-color:Canvas@[&::-webkit-progress-bar]@forced-colors bg-color:CanvasText@[&::-webkit-progress-value]@forced-colors bg-color:CanvasText@[&::-moz-progress-bar]@forced-colors`;
@@ -112,7 +112,7 @@ const meta = preview.meta({
       "a-native-progress-element-without-a-value-is-indeterminate",
       "root-utilities-change-the-height-and-radius-of-native-tracks-and-direct-child-in",
     ],
-    learningRules,
+    usage,
     "progress",
   ),
 });

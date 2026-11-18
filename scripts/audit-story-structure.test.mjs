@@ -3,7 +3,7 @@ import { auditStoryStructure, inspectOfficialStory } from "./audit-story-structu
 
 describe("Story structure audit", () => {
   it("keeps Official React rows local and stable scene manifests explicit", () => {
-    const source = 'import { officialStory } from "../officialLearning"; const rows = []; const meta = preview.meta({ title: "official/components", ...officialStory("official-components--btn", rows, ["solid"], rules, "btn") });\nexport const Btn = meta.story({ name: "btn" });';
+    const source = 'import { officialStory } from "../officialLearning"; const rows = []; const meta = preview.meta({ title: "official/components", ...officialStory("official-components--btn", rows, ["solid"], usage, "btn") });\nexport const Btn = meta.story({ name: "btn" });';
     expect(inspectOfficialStory("stories/official/components/btn.stories.tsx", source)).toEqual([]);
     expect(inspectOfficialStory("stories/official/components/btn.stories.tsx", source.replace('rows, ["solid"]', "rows, keys"))).toHaveLength(1);
   });
