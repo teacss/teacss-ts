@@ -52,7 +52,7 @@ it("applies Official display to the final target and preserves importance", asyn
 
 it("applies opt-in focus and overlay groups to consumer selectors", async () => {
   const generator = await createGenerator<Theme>({ presets: [presetStandard({ preflight: "on-demand" }) as unknown as Preset<Theme>, presetOfficial()] });
-  const code = new MagicString(".control{@apply look-ring-shadow!@focus-visible;}.content{@apply {overlay-content;p:0}@sm;}");
+  const code = new MagicString(".control{@apply ring-shadow!@focus-visible;}.content{@apply {overlay-content;p:0}@sm;}");
   await transformDirectives(code, generator, {}, "fragments.css");
   const out = code.toString();
   expect(out).toContain(".control:focus-visible");
@@ -65,7 +65,7 @@ it("applies opt-in focus and overlay groups to consumer selectors", async () => 
   expect(out.indexOf("padding:0")).toBeGreaterThan(out.indexOf("padding:calc(var(--spacing) * 4)"));
   expect(out).toContain("padding:0");
   expect(out).toContain("--spacing:0.25rem");
-  expect(out).not.toMatch(/@apply|\.look-ring-shadow|\.overlay-content/u);
+  expect(out).not.toMatch(/@apply|\.ring-shadow|\.overlay-content/u);
 });
 
 it("carries on-demand preflight dependencies with applied CSS without extra utility selectors", async () => {

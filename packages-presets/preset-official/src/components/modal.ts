@@ -6,6 +6,6 @@ export const modalShortcuts: CustomShortcut[] = [
   ["modal-title", ["heading-inherit", "m:0", "font-size:5x", "line-height:5x", "font-size:4x@sm", "line-height:4x@sm", "font-weight:6x"]],
   ["modal-body", ["stack-column", "gap:3", "min-inline-size:0"]],
   ["modal-footer", ["stack-column", "flex-wrap:wrap", "ali:stretch", "gap:2", "pos:sticky", "z-index:4", "bg-color:neutral-100", "i-n:-4", "m-n:-4", "p-n:4", "i-n:-8@sm", "m-n:-8@sm", "p-n:8@sm", "flex-direction:row@sm", "juc:end@sm", "ali:center@sm"]],
-  ["modal--backdrop-motion", ["look-faded@::backdrop", "opacity:100@open@::backdrop", "look-faded@open@starting@::backdrop", "transition:[opacity_150ms_ease-out]@::backdrop", "transition:none@motion-reduce@::backdrop"]],
-  ["modal--motion", ["look-faded-down", "opacity:100@open", "translate:none@open", "look-faded-down@open@starting", "transition-overlay", "transition-duration:150@open", "transition:none@[[hidden]]"]],
+  ["modal--backdrop-motion", ["faded@::backdrop", "opacity:100@open@::backdrop", "faded@open@starting@::backdrop", "transition:[opacity_150ms_ease-out]@::backdrop", "transition:none@motion-reduce@::backdrop"]],
+  ["modal--motion", ["faded-down", "opacity:100@open", "translate:none@open", "faded-down@open@starting", "transition-overlay", "transition-duration:150@open", "transition:none@[[hidden]]"]],
 ];

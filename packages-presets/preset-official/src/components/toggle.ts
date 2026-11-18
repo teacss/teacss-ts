@@ -10,7 +10,7 @@ export const toggleShortcuts: CustomShortcut[] = [
     [
       "checkable-base",
       ...nativeFocusProxy,
-      "look-dimmed@[&:has(>input:disabled)]",
+      "dimmed@[&:has(>input:disabled)]",
       "cursor:not-allowed@[&:has(>input:disabled)]",
       "w:10.5",
       "h:6",

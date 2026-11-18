@@ -93,7 +93,7 @@ const rows = [
           <div className="d:grid gap:3 bg-color:neutral-100 p:4">
             <h3 className="m:0 prose-2x font-weight:6x">Keep the reading surface yours</h3>
             <p className="m:0 prose-2x">Patterns decorate the background. Your content, spacing, surface color and keyboard focus remain independent.</p>
-            <a className="jus:start text-color:primary-900 decoration-line:underline underline-offset:4 look-ring@focus-visible" href="#background-pattern-content-note">
+            <a className="jus:start text-color:primary-900 decoration-line:underline underline-offset:4 ring@focus-visible" href="#background-pattern-content-note">
               Follow the reading link
             </a>
             <p className="m:0 label-1x text-color:neutral-900" id="background-pattern-content-note">

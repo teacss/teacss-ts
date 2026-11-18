@@ -187,7 +187,7 @@ with every built-in primary choice and default neutral and state palettes.
 | `btn--general`, `btn--success`, `btn--warning`, `btn--failure` | role-900 | neutral-100 | transparent | role-950 | role-950, inset-shadow:1x |
 
 Hover colors change over 100ms only on hover-capable devices. Pressed feedback
-applies immediately without scaling. Focus uses `look-ring-solid`: a solid 2px `focused-900` outline.
+applies immediately without scaling. Focus uses `ring-solid`: a solid 2px `focused-900` outline.
 `btn--large` sets a 48px minimum height, 24px inline padding and `label-4x`
 for marketing. Application labels stay within 1x–3x; enlarge hit areas separately.
 Ordinary controls retain their small-screen 16px text.
@@ -218,7 +218,7 @@ The following markup shows the pending state after the delay:
 </button>
 ```
 
-Ordinary buttons can contain text directly. `look-pressed` remains an opt-in
+Ordinary buttons can contain text directly. `pressed` remains an opt-in
 scale effect. Navbar brands and pagination links use pressed color changes.
 
 ### State looks
@@ -230,21 +230,21 @@ pointer and cursor policy stay on the base.
 
 | Look | Expands to |
 | --- | --- |
-| `look-dimmed` | `opacity:64` |
-| `look-pressed` | `scale:96`, `scale:none` under reduced motion |
-| `look-faded` / `look-faded-down` | `opacity:0` / plus `translate-y:1` |
-| `look-shown` | `visibility:visible`, `opacity:100`, `pointer-events:auto` |
-| `look-offscreen-block-start` / `-block-end` | `translate-y:-100%` / `100%` |
-| `look-offscreen-inline-start` / `-inline-end` | `translate-x:-100%` / `100%`, mirrored in RTL |
-| `look-ring` / `look-ring-flat` / `look-ring-inset` | native `outline-style:auto`, 2px width, 2px / 0px / -2px offset |
-| `look-ring-solid` | solid 2px `focused-900` outline with a 2px offset; `btn`, `input`, `textarea`, `select`, `breadcrumb-link` and `pagination-link` take it on `:focus-visible` at zero specificity, so a ring on the same element replaces it; `input-shell` draws it when its direct input or textarea has keyboard focus |
-| `look-ring-shadow` / `look-ring-shadow-flat` | 2px shadow ring with a 1px / 0px gap, native outline removed, solid `Highlight` outline in forced colors |
+| `dimmed` | `opacity:64` |
+| `pressed` | `scale:96`, `scale:none` under reduced motion |
+| `faded` / `faded-down` | `opacity:0` / plus `translate-y:1` |
+| `shown` | `visibility:visible`, `opacity:100`, `pointer-events:auto` |
+| `offscreen-block-start` / `-block-end` | `translate-y:-100%` / `100%` |
+| `offscreen-inline-start` / `-inline-end` | `translate-x:-100%` / `100%`, mirrored in RTL |
+| `ring` / `ring-flat` / `ring-inset` | native `outline-style:auto`, 2px width, 2px / 0px / -2px offset |
+| `ring-solid` | solid 2px `focused-900` outline with a 2px offset; `btn`, `input`, `textarea`, `select`, `breadcrumb-link` and `pagination-link` take it on `:focus-visible` at zero specificity, so a ring on the same element replaces it; `input-shell` draws it when its direct input or textarea has keyboard focus |
+| `ring-shadow` / `ring-shadow-flat` | 2px shadow ring with a 1px / 0px gap, native outline removed, solid `Highlight` outline in forced colors |
 
 ```html
-<button class="btn look-ring@focus-visible">Native disabled and focus</button>
-<button class="btn look-dimmed@data-disabled" data-disabled>Framework state</button>
-<label class="input-shell look-ring-shadow@focus-within shadow-outline-color:focused-900">Search <input type="search"></label>
-<label class="look-ring@[&:has(>:is(input,textarea,select):focus-visible)]"><input class="sr-only" type="checkbox">Wrapper ring</label>
+<button class="btn ring@focus-visible">Native disabled and focus</button>
+<button class="btn dimmed@data-disabled" data-disabled>Framework state</button>
+<label class="input-shell ring-shadow@focus-within shadow-outline-color:focused-900">Search <input type="search"></label>
+<label class="ring@[&:has(>:is(input,textarea,select):focus-visible)]"><input class="sr-only" type="checkbox">Wrapper ring</label>
 ```
 
 Components compose the looks with their own native state, so native markup
@@ -594,7 +594,7 @@ scroll container and sticky children pin to the page. A menu or tip opened insid
 it is a native `popover` element with `dropdown-panel--popover` or
 `popover-content`, which renders in the top layer; `dropdown-content` and
 `tooltip-content` stay clipped. A focusable child at the card edge, such as
-`a.card-media`, takes `look-ring-inset@focus-visible` so the clip keeps its ring.
+`a.card-media`, takes `ring-inset@focus-visible` so the clip keeps its ring.
 A card keeps its content height, so one whose body scrolls inside a fixed-height
 grid or flex slot takes `min-h:0`.
 
@@ -636,7 +636,7 @@ pinned cell on an opaque row shows the row's fill as other cells scroll under it
 at 40% opacity, and the consumer attaches the direction looks to the state it
 exposes: `table-sort table-sort--ascending@aria-[sort=ascending]
 table-sort--descending@aria-[sort=descending]`. A selected row is color
-(`bg-color:primary-200`); an editable cell takes `look-ring-inset@focus-within`.
+(`bg-color:primary-200`); an editable cell takes `ring-inset@focus-within`.
 Table pinning follows `table > thead/tbody/tfoot > tr > cell` ownership.
 `table-row` draws borders on its direct cells; nested tables keep their own
 pinning and row separators. Base table typography still flows into content.
@@ -665,7 +665,7 @@ Directional decorations and motion resolve RTL from the element's own
 direction, including a self `dir` attribute and nested direction overrides.
 
 A wrapper shows the ring when its direct native `input`, `textarea` or
-`select` has keyboard focus: `look-ring@[&:has(>:is(input,textarea,select):focus-visible)]`.
+`select` has keyboard focus: `ring@[&:has(>:is(input,textarea,select):focus-visible)]`.
 Use it when the native control is visually hidden; `dropzone`, `swap` and
 `toggle` compose it. It does not hide the input, provide a label or forward focus
 from a nested component. A wrapping
@@ -1036,7 +1036,7 @@ direction and palette remain consumer-owned.
 
 `stat-group` columns retain their content width to prevent adjacent metrics from
 overlapping. Constrain the group to enable scrolling; supply an accessible name,
-`tabindex="0"` and `look-ring@focus-visible` for keyboard access. Colors and responsive text
+`tabindex="0"` and `ring@focus-visible` for keyboard access. Colors and responsive text
 or direction changes remain consumer-owned.
 
 Commons:
@@ -1047,7 +1047,7 @@ background-pattern bg-pattern-checkerboard bg-pattern-checkerboard-grid bg-patte
 chevron       chevron-up chevron-down chevron-left chevron-right
 content       content-wrap content-inline-bounds
 control       choice-marker control-icon checkable-base control-base field-base hit-area comfortable compact
-look          look-dimmed look-pressed look-faded look-faded-down look-shown look-offscreen-block-start look-offscreen-block-end look-offscreen-inline-start look-offscreen-inline-end look-ring look-ring-flat look-ring-inset look-ring-solid look-ring-shadow look-ring-shadow-flat
+look          dimmed pressed faded faded-down shown offscreen-block-start offscreen-block-end offscreen-inline-start offscreen-inline-end ring ring-flat ring-inset ring-solid ring-shadow ring-shadow-flat
 layout        stack-row stack-row-inline stack-column center-flex center-flex-inline center-grid fill-flex fill-absolute fill-fixed scroll-x scroll-y scroll-inline scroll-block
 media         media-cover media-contain media-fluid
 overlay       overlay-bounds overlay-content

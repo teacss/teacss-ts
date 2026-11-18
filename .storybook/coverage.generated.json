@@ -252,7 +252,7 @@
       "form": "interactive",
       "reason": "Finite examples within the existing leaf",
       "defaultArgs": {
-        "scene": "look-ring"
+        "scene": "ring"
       },
       "capabilities": {
         "controls": false,
@@ -261,15 +261,15 @@
       },
       "scenes": [
         {
-          "key": "look-ring",
+          "key": "ring",
           "defaults": {
-            "scene": "look-ring"
+            "scene": "ring"
           },
           "expected": {
-            "code": "<button className=\"look-ring@focus-visible stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">\n  Default perimeter\n</button>",
-            "preview": "<button class=\"look-ring@focus-visible stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">Default perimeter</button>",
+            "code": "<button className=\"ring@focus-visible stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">\n  Default perimeter\n</button>",
+            "preview": "<button class=\"ring@focus-visible stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">Default perimeter</button>",
             "tokens": [
-              "look-ring@focus-visible",
+              "ring@focus-visible",
               "stack-row",
               "gap:2",
               "min-h:8",
@@ -281,18 +281,18 @@
             ]
           },
           "parameters": {},
-          "label": "look ring"
+          "label": "ring"
         },
         {
-          "key": "look-ring-flat",
+          "key": "ring-flat",
           "defaults": {
-            "scene": "look-ring-flat"
+            "scene": "ring-flat"
           },
           "expected": {
-            "code": "<button className=\"look-ring-flat@focus-visible stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">\n  Flat perimeter\n</button>",
-            "preview": "<button class=\"look-ring-flat@focus-visible stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">Flat perimeter</button>",
+            "code": "<button className=\"ring-flat@focus-visible stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">\n  Flat perimeter\n</button>",
+            "preview": "<button class=\"ring-flat@focus-visible stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">Flat perimeter</button>",
             "tokens": [
-              "look-ring-flat@focus-visible",
+              "ring-flat@focus-visible",
               "stack-row",
               "gap:2",
               "min-h:8",
@@ -304,18 +304,18 @@
             ]
           },
           "parameters": {},
-          "label": "look ring flat"
+          "label": "ring flat"
         },
         {
-          "key": "look-ring-inset",
+          "key": "ring-inset",
           "defaults": {
-            "scene": "look-ring-inset"
+            "scene": "ring-inset"
           },
           "expected": {
-            "code": "<button className=\"look-ring-inset@focus-visible stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">\n  Inset perimeter\n</button>",
-            "preview": "<button class=\"look-ring-inset@focus-visible stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">Inset perimeter</button>",
+            "code": "<button className=\"ring-inset@focus-visible stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">\n  Inset perimeter\n</button>",
+            "preview": "<button class=\"ring-inset@focus-visible stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">Inset perimeter</button>",
             "tokens": [
-              "look-ring-inset@focus-visible",
+              "ring-inset@focus-visible",
               "stack-row",
               "gap:2",
               "min-h:8",
@@ -327,18 +327,18 @@
             ]
           },
           "parameters": {},
-          "label": "look ring inset"
+          "label": "ring inset"
         },
         {
-          "key": "look-ring-solid",
+          "key": "ring-solid",
           "defaults": {
-            "scene": "look-ring-solid"
+            "scene": "ring-solid"
           },
           "expected": {
-            "code": "<button className=\"look-ring-solid@focus-visible stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">\n  Themed focus\n</button>",
-            "preview": "<button class=\"look-ring-solid@focus-visible stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">Themed focus</button>",
+            "code": "<button className=\"ring-solid@focus-visible stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">\n  Themed focus\n</button>",
+            "preview": "<button class=\"ring-solid@focus-visible stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">Themed focus</button>",
             "tokens": [
-              "look-ring-solid@focus-visible",
+              "ring-solid@focus-visible",
               "stack-row",
               "gap:2",
               "min-h:8",
@@ -350,18 +350,18 @@
             ]
           },
           "parameters": {},
-          "label": "look ring solid"
+          "label": "ring solid"
         },
         {
-          "key": "look-ring-shadow",
+          "key": "ring-shadow",
           "defaults": {
-            "scene": "look-ring-shadow"
+            "scene": "ring-shadow"
           },
           "expected": {
-            "code": "<button className=\"look-ring-shadow@focus-visible shadow:1x shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100 bg-color:neutral-100 stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">\n  Shadow perimeter\n</button>",
-            "preview": "<button class=\"look-ring-shadow@focus-visible shadow:1x shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100 bg-color:neutral-100 stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">Shadow perimeter</button>",
+            "code": "<button className=\"ring-shadow@focus-visible shadow:1x shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100 bg-color:neutral-100 stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">\n  Shadow perimeter\n</button>",
+            "preview": "<button class=\"ring-shadow@focus-visible shadow:1x shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100 bg-color:neutral-100 stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">Shadow perimeter</button>",
             "tokens": [
-              "look-ring-shadow@focus-visible",
+              "ring-shadow@focus-visible",
               "shadow:1x",
               "shadow-outline-color:focused-900",
               "shadow-outline-offset-color:neutral-100",
@@ -377,18 +377,18 @@
             ]
           },
           "parameters": {},
-          "label": "look ring shadow"
+          "label": "ring shadow"
         },
         {
-          "key": "look-ring-shadow-flat",
+          "key": "ring-shadow-flat",
           "defaults": {
-            "scene": "look-ring-shadow-flat"
+            "scene": "ring-shadow-flat"
           },
           "expected": {
-            "code": "<button className=\"look-ring-shadow-flat@focus-visible shadow:1x shadow-outline-color:focused-900 stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">\n  Shadow edge\n</button>",
-            "preview": "<button class=\"look-ring-shadow-flat@focus-visible shadow:1x shadow-outline-color:focused-900 stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">Shadow edge</button>",
+            "code": "<button className=\"ring-shadow-flat@focus-visible shadow:1x shadow-outline-color:focused-900 stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">\n  Shadow edge\n</button>",
+            "preview": "<button class=\"ring-shadow-flat@focus-visible shadow:1x shadow-outline-color:focused-900 stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\" type=\"button\">Shadow edge</button>",
             "tokens": [
-              "look-ring-shadow-flat@focus-visible",
+              "ring-shadow-flat@focus-visible",
               "shadow:1x",
               "shadow-outline-color:focused-900",
               "stack-row",
@@ -402,18 +402,18 @@
             ]
           },
           "parameters": {},
-          "label": "look ring shadow flat"
+          "label": "ring shadow flat"
         },
         {
-          "key": "look-ring-shadow-within",
+          "key": "ring-shadow-within",
           "defaults": {
-            "scene": "look-ring-shadow-within"
+            "scene": "ring-shadow-within"
           },
           "expected": {
-            "code": "<label className=\"look-ring-shadow@focus-within d:flex gap:2 ali:center rd:4x border-width:1 border-color:neutral-500 shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100 bg-color:neutral-100 p-x:3 p-y:1\">\n  <span>Search</span>\n  <input className=\"min-w:0 flex:1 border-width:0 bg-color:transparent outline-style:none\" type=\"search\" />\n</label>",
-            "preview": "<label class=\"look-ring-shadow@focus-within d:flex gap:2 ali:center rd:4x border-width:1 border-color:neutral-500 shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100 bg-color:neutral-100 p-x:3 p-y:1\"><span>Search</span><input class=\"min-w:0 flex:1 border-width:0 bg-color:transparent outline-style:none\" type=\"search\"/></label>",
+            "code": "<label className=\"ring-shadow@focus-within d:flex gap:2 ali:center rd:4x border-width:1 border-color:neutral-500 shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100 bg-color:neutral-100 p-x:3 p-y:1\">\n  <span>Search</span>\n  <input className=\"min-w:0 flex:1 border-width:0 bg-color:transparent outline-style:none\" type=\"search\" />\n</label>",
+            "preview": "<label class=\"ring-shadow@focus-within d:flex gap:2 ali:center rd:4x border-width:1 border-color:neutral-500 shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100 bg-color:neutral-100 p-x:3 p-y:1\"><span>Search</span><input class=\"min-w:0 flex:1 border-width:0 bg-color:transparent outline-style:none\" type=\"search\"/></label>",
             "tokens": [
-              "look-ring-shadow@focus-within",
+              "ring-shadow@focus-within",
               "d:flex",
               "gap:2",
               "ali:center",
@@ -433,7 +433,7 @@
             ]
           },
           "parameters": {},
-          "label": "look ring shadow within"
+          "label": "ring shadow within"
         },
         {
           "key": "focus-on-a-wrapper",
@@ -441,10 +441,10 @@
             "scene": "focus-on-a-wrapper"
           },
           "expected": {
-            "code": "<label className=\"look-ring@[&:has(>:is(input,textarea,select):focus-visible)] stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\">\n  <input className=\"sr-only\" type=\"checkbox\" />\n  <span aria-hidden=\"true\" className=\"d:none d:inline@[input:checked~&]\">\n    ✓\n  </span>\n  Receive release notes\n</label>",
-            "preview": "<label class=\"look-ring@[&amp;:has(&gt;:is(input,textarea,select):focus-visible)] stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\"><input class=\"sr-only\" type=\"checkbox\"/><span aria-hidden=\"true\" class=\"d:none d:inline@[input:checked~&amp;]\">✓</span>Receive release notes</label>",
+            "code": "<label className=\"ring@[&:has(>:is(input,textarea,select):focus-visible)] stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\">\n  <input className=\"sr-only\" type=\"checkbox\" />\n  <span aria-hidden=\"true\" className=\"d:none d:inline@[input:checked~&]\">\n    ✓\n  </span>\n  Receive release notes\n</label>",
+            "preview": "<label class=\"ring@[&amp;:has(&gt;:is(input,textarea,select):focus-visible)] stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\"><input class=\"sr-only\" type=\"checkbox\"/><span aria-hidden=\"true\" class=\"d:none d:inline@[input:checked~&amp;]\">✓</span>Receive release notes</label>",
             "tokens": [
-              "look-ring@[&:has(>:is(input,textarea,select):focus-visible)]",
+              "ring@[&:has(>:is(input,textarea,select):focus-visible)]",
               "stack-row",
               "gap:2",
               "min-h:8",
@@ -842,11 +842,11 @@
             "scene": "scroll-x"
           },
           "expected": {
-            "code": "<section aria-label=\"Horizontal layout example\" className=\"scroll-x look-ring@focus-visible border-width:1 border-color:neutral-500 rd:4x p:3 max-w:100% w:[22rem]\" tabIndex={0}>\n  <div className=\"stack-row gap:2 min-w:[36rem]\">\n    First\n    Second\n    Third\n    Fourth\n  </div>\n</section>",
-            "preview": "<section aria-label=\"Horizontal layout example\" class=\"scroll-x look-ring@focus-visible border-width:1 border-color:neutral-500 rd:4x p:3 max-w:100% w:[22rem]\" tabindex=\"0\"><div class=\"stack-row gap:2 min-w:[36rem]\"><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">First</span><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">Second</span><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">Third</span><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">Fourth</span></div></section>",
+            "code": "<section aria-label=\"Horizontal layout example\" className=\"scroll-x ring@focus-visible border-width:1 border-color:neutral-500 rd:4x p:3 max-w:100% w:[22rem]\" tabIndex={0}>\n  <div className=\"stack-row gap:2 min-w:[36rem]\">\n    First\n    Second\n    Third\n    Fourth\n  </div>\n</section>",
+            "preview": "<section aria-label=\"Horizontal layout example\" class=\"scroll-x ring@focus-visible border-width:1 border-color:neutral-500 rd:4x p:3 max-w:100% w:[22rem]\" tabindex=\"0\"><div class=\"stack-row gap:2 min-w:[36rem]\"><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">First</span><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">Second</span><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">Third</span><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">Fourth</span></div></section>",
             "tokens": [
               "scroll-x",
-              "look-ring@focus-visible",
+              "ring@focus-visible",
               "border-width:1",
               "border-color:neutral-500",
               "rd:4x",
@@ -867,11 +867,11 @@
             "scene": "scroll-y"
           },
           "expected": {
-            "code": "<section aria-label=\"Vertical layout example\" className=\"scroll-y look-ring@focus-visible border-width:1 border-color:neutral-500 rd:4x p:3 max-w:100% w:[22rem] h:24\" tabIndex={0}>\n  <div className=\"stack-column gap:2 min-h:[18rem]\">\n    First\n    Second\n    Third\n    Fourth\n  </div>\n</section>",
-            "preview": "<section aria-label=\"Vertical layout example\" class=\"scroll-y look-ring@focus-visible border-width:1 border-color:neutral-500 rd:4x p:3 max-w:100% w:[22rem] h:24\" tabindex=\"0\"><div class=\"stack-column gap:2 min-h:[18rem]\"><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">First</span><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">Second</span><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">Third</span><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">Fourth</span></div></section>",
+            "code": "<section aria-label=\"Vertical layout example\" className=\"scroll-y ring@focus-visible border-width:1 border-color:neutral-500 rd:4x p:3 max-w:100% w:[22rem] h:24\" tabIndex={0}>\n  <div className=\"stack-column gap:2 min-h:[18rem]\">\n    First\n    Second\n    Third\n    Fourth\n  </div>\n</section>",
+            "preview": "<section aria-label=\"Vertical layout example\" class=\"scroll-y ring@focus-visible border-width:1 border-color:neutral-500 rd:4x p:3 max-w:100% w:[22rem] h:24\" tabindex=\"0\"><div class=\"stack-column gap:2 min-h:[18rem]\"><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">First</span><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">Second</span><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">Third</span><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">Fourth</span></div></section>",
             "tokens": [
               "scroll-y",
-              "look-ring@focus-visible",
+              "ring@focus-visible",
               "border-width:1",
               "border-color:neutral-500",
               "rd:4x",
@@ -958,7 +958,7 @@
       "form": "interactive",
       "reason": "Finite examples within the existing leaf",
       "defaultArgs": {
-        "scene": "look-dimmed-disabled"
+        "scene": "dimmed-disabled"
       },
       "capabilities": {
         "controls": false,
@@ -967,13 +967,13 @@
       },
       "scenes": [
         {
-          "key": "look-dimmed-disabled",
+          "key": "dimmed-disabled",
           "defaults": {
-            "scene": "look-dimmed-disabled"
+            "scene": "dimmed-disabled"
           },
           "expected": {
-            "code": "<button className=\"control-base min-h:9 min-h:8@sm p-x:3 border-color:neutral-900 text-color:neutral-950 look-dimmed@disabled\" disabled type=\"button\">\n  disabled\n</button>",
-            "preview": "<button class=\"control-base min-h:9 min-h:8@sm p-x:3 border-color:neutral-900 text-color:neutral-950 look-dimmed@disabled\" disabled=\"\" type=\"button\">disabled</button>",
+            "code": "<button className=\"control-base min-h:9 min-h:8@sm p-x:3 border-color:neutral-900 text-color:neutral-950 dimmed@disabled\" disabled type=\"button\">\n  disabled\n</button>",
+            "preview": "<button class=\"control-base min-h:9 min-h:8@sm p-x:3 border-color:neutral-900 text-color:neutral-950 dimmed@disabled\" disabled=\"\" type=\"button\">disabled</button>",
             "tokens": [
               "control-base",
               "min-h:9",
@@ -981,20 +981,20 @@
               "p-x:3",
               "border-color:neutral-900",
               "text-color:neutral-950",
-              "look-dimmed@disabled"
+              "dimmed@disabled"
             ]
           },
           "parameters": {},
-          "label": "look dimmed disabled"
+          "label": "dimmed disabled"
         },
         {
-          "key": "look-pressed-active",
+          "key": "pressed-active",
           "defaults": {
-            "scene": "look-pressed-active"
+            "scene": "pressed-active"
           },
           "expected": {
-            "code": "<button className=\"control-base min-h:9 min-h:8@sm p-x:3 border-color:neutral-900 text-color:neutral-950 transition-property:[scale] transition-duration:150 transition-timing:ease-out transition:none@motion-reduce look-pressed@active\" type=\"button\">\n  Press and hold\n</button>",
-            "preview": "<button class=\"control-base min-h:9 min-h:8@sm p-x:3 border-color:neutral-900 text-color:neutral-950 transition-property:[scale] transition-duration:150 transition-timing:ease-out transition:none@motion-reduce look-pressed@active\" type=\"button\">Press and hold</button>",
+            "code": "<button className=\"control-base min-h:9 min-h:8@sm p-x:3 border-color:neutral-900 text-color:neutral-950 transition-property:[scale] transition-duration:150 transition-timing:ease-out transition:none@motion-reduce pressed@active\" type=\"button\">\n  Press and hold\n</button>",
+            "preview": "<button class=\"control-base min-h:9 min-h:8@sm p-x:3 border-color:neutral-900 text-color:neutral-950 transition-property:[scale] transition-duration:150 transition-timing:ease-out transition:none@motion-reduce pressed@active\" type=\"button\">Press and hold</button>",
             "tokens": [
               "control-base",
               "min-h:9",
@@ -1006,22 +1006,22 @@
               "transition-duration:150",
               "transition-timing:ease-out",
               "transition:none@motion-reduce",
-              "look-pressed@active"
+              "pressed@active"
             ]
           },
           "parameters": {},
-          "label": "look pressed active"
+          "label": "pressed active"
         },
         {
-          "key": "look-faded",
+          "key": "faded",
           "defaults": {
-            "scene": "look-faded"
+            "scene": "faded"
           },
           "expected": {
-            "code": "<span className=\"look-faded p:2 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\">\n  look-faded (invisible)\n</span>",
-            "preview": "<span class=\"look-faded p:2 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\">look-faded (invisible)</span>",
+            "code": "<span className=\"faded p:2 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\">\n  faded (invisible)\n</span>",
+            "preview": "<span class=\"faded p:2 rd:2x border-width:1 border-color:neutral-900 text-color:neutral-950\">faded (invisible)</span>",
             "tokens": [
-              "look-faded",
+              "faded",
               "p:2",
               "rd:2x",
               "border-width:1",
@@ -1030,7 +1030,7 @@
             ]
           },
           "parameters": {},
-          "label": "look faded"
+          "label": "faded"
         },
         {
           "key": "component-state-looks",
@@ -1177,8 +1177,8 @@
             "scene": "overlay-content"
           },
           "expected": {
-            "code": "<section aria-label=\"Overlay content example\" className=\"surface-menu w:[16rem] text-color:neutral-950\">\n  <div className=\"overlay-content\">\n    <h3 className=\"label-2x font-weight:5x m:0\">Workspace details</h3>\n    <p className=\"prose-2x m:0\">\n      One padding owner works across different component trees.\n    </p>\n    <button className=\"btn look-ring@focus-visible btn--outline\" type=\"button\">\n      View workspace\n    </button>\n  </div>\n</section>",
-            "preview": "<section aria-label=\"Overlay content example\" class=\"surface-menu w:[16rem] text-color:neutral-950\"><div class=\"overlay-content\"><h3 class=\"label-2x font-weight:5x m:0\">Workspace details</h3><p class=\"prose-2x m:0\">One padding owner works across different component trees.</p><button class=\"btn look-ring@focus-visible btn--outline\" type=\"button\">View workspace</button></div></section>",
+            "code": "<section aria-label=\"Overlay content example\" className=\"surface-menu w:[16rem] text-color:neutral-950\">\n  <div className=\"overlay-content\">\n    <h3 className=\"label-2x font-weight:5x m:0\">Workspace details</h3>\n    <p className=\"prose-2x m:0\">\n      One padding owner works across different component trees.\n    </p>\n    <button className=\"btn ring@focus-visible btn--outline\" type=\"button\">\n      View workspace\n    </button>\n  </div>\n</section>",
+            "preview": "<section aria-label=\"Overlay content example\" class=\"surface-menu w:[16rem] text-color:neutral-950\"><div class=\"overlay-content\"><h3 class=\"label-2x font-weight:5x m:0\">Workspace details</h3><p class=\"prose-2x m:0\">One padding owner works across different component trees.</p><button class=\"btn ring@focus-visible btn--outline\" type=\"button\">View workspace</button></div></section>",
             "tokens": [
               "surface-menu",
               "w:[16rem]",
@@ -1189,7 +1189,7 @@
               "m:0",
               "prose-2x",
               "btn",
-              "look-ring@focus-visible",
+              "ring@focus-visible",
               "btn--outline"
             ]
           },
@@ -1350,8 +1350,8 @@
             "scene": "reset-checkbox"
           },
           "expected": {
-            "code": "import { CheckIcon } from \"lucide-react\";\n\n<div className=\"stack-column gap:2\">\n  <label className=\"stack-row gap:2 min-h:11\">\n    <span className=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\">\n      <input data-css-peer=\"\" className=\"reset-checkbox look-ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" type=\"checkbox\" />\n      <CheckIcon aria-hidden=\"true\" className=\"pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:3 h:3 text-color:neutral-100\" />\n    </span>\n    Unchecked\n  </label>\n  <label className=\"stack-row gap:2 min-h:11\">\n    <span className=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\">\n      <input data-css-peer=\"\" className=\"reset-checkbox look-ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" defaultChecked type=\"checkbox\" />\n      <CheckIcon aria-hidden=\"true\" className=\"pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:3 h:3 text-color:neutral-100\" />\n    </span>\n    Checked\n  </label>\n  <label className=\"stack-row gap:2 min-h:11\">\n    <span className=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\">\n      <input data-css-peer=\"\" className=\"reset-checkbox look-ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" disabled type=\"checkbox\" />\n      <CheckIcon aria-hidden=\"true\" className=\"pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:3 h:3 text-color:neutral-100\" />\n    </span>\n    Unavailable (disabled)\n  </label>\n</div>",
-            "preview": "<div class=\"stack-column gap:2\"><label class=\"stack-row gap:2 min-h:11\"><span class=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\"><input data-css-peer=\"\" class=\"reset-checkbox look-ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" type=\"checkbox\"/><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:3 h:3 text-color:neutral-100\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg></span>Unchecked</label><label class=\"stack-row gap:2 min-h:11\"><span class=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\"><input data-css-peer=\"\" class=\"reset-checkbox look-ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" type=\"checkbox\" checked=\"\"/><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:3 h:3 text-color:neutral-100\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg></span>Checked</label><label class=\"stack-row gap:2 min-h:11\"><span class=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\"><input data-css-peer=\"\" class=\"reset-checkbox look-ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" disabled=\"\" type=\"checkbox\"/><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:3 h:3 text-color:neutral-100\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg></span>Unavailable (disabled)</label></div>",
+            "code": "import { CheckIcon } from \"lucide-react\";\n\n<div className=\"stack-column gap:2\">\n  <label className=\"stack-row gap:2 min-h:11\">\n    <span className=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\">\n      <input data-css-peer=\"\" className=\"reset-checkbox ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" type=\"checkbox\" />\n      <CheckIcon aria-hidden=\"true\" className=\"pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:3 h:3 text-color:neutral-100\" />\n    </span>\n    Unchecked\n  </label>\n  <label className=\"stack-row gap:2 min-h:11\">\n    <span className=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\">\n      <input data-css-peer=\"\" className=\"reset-checkbox ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" defaultChecked type=\"checkbox\" />\n      <CheckIcon aria-hidden=\"true\" className=\"pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:3 h:3 text-color:neutral-100\" />\n    </span>\n    Checked\n  </label>\n  <label className=\"stack-row gap:2 min-h:11\">\n    <span className=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\">\n      <input data-css-peer=\"\" className=\"reset-checkbox ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" disabled type=\"checkbox\" />\n      <CheckIcon aria-hidden=\"true\" className=\"pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:3 h:3 text-color:neutral-100\" />\n    </span>\n    Unavailable (disabled)\n  </label>\n</div>",
+            "preview": "<div class=\"stack-column gap:2\"><label class=\"stack-row gap:2 min-h:11\"><span class=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\"><input data-css-peer=\"\" class=\"reset-checkbox ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" type=\"checkbox\"/><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:3 h:3 text-color:neutral-100\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg></span>Unchecked</label><label class=\"stack-row gap:2 min-h:11\"><span class=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\"><input data-css-peer=\"\" class=\"reset-checkbox ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" type=\"checkbox\" checked=\"\"/><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:3 h:3 text-color:neutral-100\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg></span>Checked</label><label class=\"stack-row gap:2 min-h:11\"><span class=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\"><input data-css-peer=\"\" class=\"reset-checkbox ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" disabled=\"\" type=\"checkbox\"/><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:3 h:3 text-color:neutral-100\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg></span>Unavailable (disabled)</label></div>",
             "tokens": [
               "stack-column",
               "gap:2",
@@ -1363,7 +1363,7 @@
               "h:5",
               "flex-shrink:0",
               "reset-checkbox",
-              "look-ring@focus-visible",
+              "ring@focus-visible",
               "d:block",
               "m:0",
               "border-width:1",
@@ -1396,8 +1396,8 @@
             "scene": "reset-radio"
           },
           "expected": {
-            "code": "<fieldset className=\"reset-fieldset stack-column gap:2\">\n  <legend className=\"label-2x font-weight:5x m-b:2\">Choose an option</legend>\n  <label className=\"stack-row gap:2 min-h:11\">\n    <span className=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\">\n      <input data-css-peer=\"\" className=\"reset-radio look-ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" defaultChecked name=\"reset-choice\" type=\"radio\" value=\"one\" />\n      <span aria-hidden=\"true\" className=\"pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:2 h:2 rd:50% bg-color:neutral-100\" />\n    </span>\n    First option\n  </label>\n  <label className=\"stack-row gap:2 min-h:11\">\n    <span className=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\">\n      <input data-css-peer=\"\" className=\"reset-radio look-ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" name=\"reset-choice\" type=\"radio\" value=\"two\" />\n      <span aria-hidden=\"true\" className=\"pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:2 h:2 rd:50% bg-color:neutral-100\" />\n    </span>\n    Second option\n  </label>\n  <label className=\"stack-row gap:2 min-h:11\">\n    <span className=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\">\n      <input data-css-peer=\"\" className=\"reset-radio look-ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" disabled name=\"reset-choice\" type=\"radio\" value=\"unavailable\" />\n      <span aria-hidden=\"true\" className=\"pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:2 h:2 rd:50% bg-color:neutral-100\" />\n    </span>\n    Unavailable (disabled)\n  </label>\n</fieldset>",
-            "preview": "<fieldset class=\"reset-fieldset stack-column gap:2\"><legend class=\"label-2x font-weight:5x m-b:2\">Choose an option</legend><label class=\"stack-row gap:2 min-h:11\"><span class=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\"><input data-css-peer=\"\" class=\"reset-radio look-ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" type=\"radio\" name=\"reset-choice\" checked=\"\" value=\"one\"/><span aria-hidden=\"true\" class=\"pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:2 h:2 rd:50% bg-color:neutral-100\"></span></span>First option</label><label class=\"stack-row gap:2 min-h:11\"><span class=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\"><input data-css-peer=\"\" class=\"reset-radio look-ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" type=\"radio\" name=\"reset-choice\" value=\"two\"/><span aria-hidden=\"true\" class=\"pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:2 h:2 rd:50% bg-color:neutral-100\"></span></span>Second option</label><label class=\"stack-row gap:2 min-h:11\"><span class=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\"><input data-css-peer=\"\" class=\"reset-radio look-ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" disabled=\"\" type=\"radio\" name=\"reset-choice\" value=\"unavailable\"/><span aria-hidden=\"true\" class=\"pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:2 h:2 rd:50% bg-color:neutral-100\"></span></span>Unavailable (disabled)</label></fieldset>",
+            "code": "<fieldset className=\"reset-fieldset stack-column gap:2\">\n  <legend className=\"label-2x font-weight:5x m-b:2\">Choose an option</legend>\n  <label className=\"stack-row gap:2 min-h:11\">\n    <span className=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\">\n      <input data-css-peer=\"\" className=\"reset-radio ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" defaultChecked name=\"reset-choice\" type=\"radio\" value=\"one\" />\n      <span aria-hidden=\"true\" className=\"pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:2 h:2 rd:50% bg-color:neutral-100\" />\n    </span>\n    First option\n  </label>\n  <label className=\"stack-row gap:2 min-h:11\">\n    <span className=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\">\n      <input data-css-peer=\"\" className=\"reset-radio ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" name=\"reset-choice\" type=\"radio\" value=\"two\" />\n      <span aria-hidden=\"true\" className=\"pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:2 h:2 rd:50% bg-color:neutral-100\" />\n    </span>\n    Second option\n  </label>\n  <label className=\"stack-row gap:2 min-h:11\">\n    <span className=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\">\n      <input data-css-peer=\"\" className=\"reset-radio ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" disabled name=\"reset-choice\" type=\"radio\" value=\"unavailable\" />\n      <span aria-hidden=\"true\" className=\"pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:2 h:2 rd:50% bg-color:neutral-100\" />\n    </span>\n    Unavailable (disabled)\n  </label>\n</fieldset>",
+            "preview": "<fieldset class=\"reset-fieldset stack-column gap:2\"><legend class=\"label-2x font-weight:5x m-b:2\">Choose an option</legend><label class=\"stack-row gap:2 min-h:11\"><span class=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\"><input data-css-peer=\"\" class=\"reset-radio ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" type=\"radio\" name=\"reset-choice\" checked=\"\" value=\"one\"/><span aria-hidden=\"true\" class=\"pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:2 h:2 rd:50% bg-color:neutral-100\"></span></span>First option</label><label class=\"stack-row gap:2 min-h:11\"><span class=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\"><input data-css-peer=\"\" class=\"reset-radio ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" type=\"radio\" name=\"reset-choice\" value=\"two\"/><span aria-hidden=\"true\" class=\"pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:2 h:2 rd:50% bg-color:neutral-100\"></span></span>Second option</label><label class=\"stack-row gap:2 min-h:11\"><span class=\"pos:relative d:inline-flex w:5 h:5 flex-shrink:0\"><input data-css-peer=\"\" class=\"reset-radio ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors\" disabled=\"\" type=\"radio\" name=\"reset-choice\" value=\"unavailable\"/><span aria-hidden=\"true\" class=\"pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors w:2 h:2 rd:50% bg-color:neutral-100\"></span></span>Unavailable (disabled)</label></fieldset>",
             "tokens": [
               "reset-fieldset",
               "stack-column",
@@ -1413,7 +1413,7 @@
               "h:5",
               "flex-shrink:0",
               "reset-radio",
-              "look-ring@focus-visible",
+              "ring@focus-visible",
               "d:block",
               "m:0",
               "border-width:1",
@@ -5061,8 +5061,8 @@
             "scene": "collapse-motion-collapse-marker-reset-collapse-chevron"
           },
           "expected": {
-            "code": "<details className=\"collapse-motion border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[22rem] max-w:100%\">\n  <summary className=\"collapse-marker-reset collapse-chevron look-ring@focus-visible stack-row juc:space-between gap:3 p:4 cursor:pointer\">\n    Native height animation\n  </summary>\n  <div className=\"p:4 label-1x text-color:neutral-900\">\n    <p>Use these fragments without the grid-based collapse class.</p>\n    <details className=\"collapse-motion m-t:3\">\n      <summary className=\"collapse-marker-reset collapse-chevron look-ring@focus-visible stack-row juc:space-between gap:3 cursor:pointer\">\n        Independent nested disclosure\n      </summary>\n      <p className=\"p-y:3\">\n        Only this summary responds to this details element.\n      </p>\n    </details>\n  </div>\n</details>",
-            "preview": "<details class=\"collapse-motion border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[22rem] max-w:100%\"><summary class=\"collapse-marker-reset collapse-chevron look-ring@focus-visible stack-row juc:space-between gap:3 p:4 cursor:pointer\">Native height animation</summary><div class=\"p:4 label-1x text-color:neutral-900\"><p>Use these fragments without the grid-based collapse class.</p><details class=\"collapse-motion m-t:3\"><summary class=\"collapse-marker-reset collapse-chevron look-ring@focus-visible stack-row juc:space-between gap:3 cursor:pointer\">Independent nested disclosure</summary><p class=\"p-y:3\">Only this summary responds to this details element.</p></details></div></details>",
+            "code": "<details className=\"collapse-motion border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[22rem] max-w:100%\">\n  <summary className=\"collapse-marker-reset collapse-chevron ring@focus-visible stack-row juc:space-between gap:3 p:4 cursor:pointer\">\n    Native height animation\n  </summary>\n  <div className=\"p:4 label-1x text-color:neutral-900\">\n    <p>Use these fragments without the grid-based collapse class.</p>\n    <details className=\"collapse-motion m-t:3\">\n      <summary className=\"collapse-marker-reset collapse-chevron ring@focus-visible stack-row juc:space-between gap:3 cursor:pointer\">\n        Independent nested disclosure\n      </summary>\n      <p className=\"p-y:3\">\n        Only this summary responds to this details element.\n      </p>\n    </details>\n  </div>\n</details>",
+            "preview": "<details class=\"collapse-motion border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[22rem] max-w:100%\"><summary class=\"collapse-marker-reset collapse-chevron ring@focus-visible stack-row juc:space-between gap:3 p:4 cursor:pointer\">Native height animation</summary><div class=\"p:4 label-1x text-color:neutral-900\"><p>Use these fragments without the grid-based collapse class.</p><details class=\"collapse-motion m-t:3\"><summary class=\"collapse-marker-reset collapse-chevron ring@focus-visible stack-row juc:space-between gap:3 cursor:pointer\">Independent nested disclosure</summary><p class=\"p-y:3\">Only this summary responds to this details element.</p></details></div></details>",
             "tokens": [
               "collapse-motion",
               "border-width:1",
@@ -5073,7 +5073,7 @@
               "max-w:100%",
               "collapse-marker-reset",
               "collapse-chevron",
-              "look-ring@focus-visible",
+              "ring@focus-visible",
               "stack-row",
               "juc:space-between",
               "gap:3",
@@ -5927,14 +5927,14 @@
             "scene": "pointer-events-pass-through-the-action-stack-gaps-focus-the-diagram-and-use-arro"
           },
           "expected": {
-            "code": "import { PlusIcon, PencilIcon } from \"lucide-react\";\n\n<section aria-label=\"FAB pointer interaction diagram\" className=\"scroll-x w:100% max-w:100% container-type:inline-size look-ring@focus-visible\" tabIndex={0}>\n  <div className=\"pos:relative overflow:hidden rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 p:4 w:[22rem] min-w:[22rem] h:[13rem]\">\n    <p className=\"m:0\">\n      Drag across this text, including the strip to the left of the round button. The column covers it, the gap between the actions covers it, and neither takes the pointer.\n    </p>\n    <div className=\"fab pos:absolute\">\n      <button aria-label=\"New item\" className=\"btn aspect-ratio:square p-x:0 rd:9999px btn--primary\" type=\"button\">\n        <PlusIcon />\n      </button>\n      <button className=\"btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm max-w:100cqi text-color:neutral-950\" onFocus={(event) => event.currentTarget.scrollIntoView({ block: \"nearest\", inline: \"nearest\" })} type=\"button\">\n        <PencilIcon />\n        Edit draft\n      </button>\n    </div>\n  </div>\n</section>",
-            "preview": "<section aria-label=\"FAB pointer interaction diagram\" class=\"scroll-x w:100% max-w:100% container-type:inline-size look-ring@focus-visible\" tabindex=\"0\"><div class=\"pos:relative overflow:hidden rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 p:4 w:[22rem] min-w:[22rem] h:[13rem]\"><p class=\"m:0\">Drag across this text, including the strip to the left of the round button. The column covers it, the gap between the actions covers it, and neither takes the pointer.</p><div class=\"fab pos:absolute\"><button aria-label=\"New item\" class=\"btn aspect-ratio:square p-x:0 rd:9999px btn--primary\" type=\"button\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button><button class=\"btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm max-w:100cqi text-color:neutral-950\" type=\"button\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pencil\" aria-hidden=\"true\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"></path><path d=\"m15 5 4 4\"></path></svg>Edit draft</button></div></div></section>",
+            "code": "import { PlusIcon, PencilIcon } from \"lucide-react\";\n\n<section aria-label=\"FAB pointer interaction diagram\" className=\"scroll-x w:100% max-w:100% container-type:inline-size ring@focus-visible\" tabIndex={0}>\n  <div className=\"pos:relative overflow:hidden rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 p:4 w:[22rem] min-w:[22rem] h:[13rem]\">\n    <p className=\"m:0\">\n      Drag across this text, including the strip to the left of the round button. The column covers it, the gap between the actions covers it, and neither takes the pointer.\n    </p>\n    <div className=\"fab pos:absolute\">\n      <button aria-label=\"New item\" className=\"btn aspect-ratio:square p-x:0 rd:9999px btn--primary\" type=\"button\">\n        <PlusIcon />\n      </button>\n      <button className=\"btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm max-w:100cqi text-color:neutral-950\" onFocus={(event) => event.currentTarget.scrollIntoView({ block: \"nearest\", inline: \"nearest\" })} type=\"button\">\n        <PencilIcon />\n        Edit draft\n      </button>\n    </div>\n  </div>\n</section>",
+            "preview": "<section aria-label=\"FAB pointer interaction diagram\" class=\"scroll-x w:100% max-w:100% container-type:inline-size ring@focus-visible\" tabindex=\"0\"><div class=\"pos:relative overflow:hidden rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 p:4 w:[22rem] min-w:[22rem] h:[13rem]\"><p class=\"m:0\">Drag across this text, including the strip to the left of the round button. The column covers it, the gap between the actions covers it, and neither takes the pointer.</p><div class=\"fab pos:absolute\"><button aria-label=\"New item\" class=\"btn aspect-ratio:square p-x:0 rd:9999px btn--primary\" type=\"button\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button><button class=\"btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm max-w:100cqi text-color:neutral-950\" type=\"button\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pencil\" aria-hidden=\"true\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"></path><path d=\"m15 5 4 4\"></path></svg>Edit draft</button></div></div></section>",
             "tokens": [
               "scroll-x",
               "w:100%",
               "max-w:100%",
               "container-type:inline-size",
-              "look-ring@focus-visible",
+              "ring@focus-visible",
               "pos:relative",
               "overflow:hidden",
               "rd:4x",
@@ -7043,8 +7043,8 @@
             "scene": "frame-frame-side-frame-main"
           },
           "expected": {
-            "code": "<div className=\"frame flex-wrap:wrap border-width:1 border-color:neutral-500 rd:4x overflow:hidden overflow-wrap:anywhere bg-color:neutral-100 text-color:neutral-950 w:[34rem] max-w:100%\">\n  <nav aria-label=\"Workspace sections\" className=\"frame-side max-w:100% border-e-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950 h:[13rem] w:[11rem] p:3\">\n    <ul className=\"plain-list stack-column gap:1\">\n      <li>\n        <a aria-current=\"page\" className=\"look-ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible\" href=\"#frame-inbox\">\n          Inbox\n        </a>\n      </li>\n      <li>\n        <a className=\"look-ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible\" href=\"#frame-drafts\">\n          Drafts\n        </a>\n      </li>\n      <li>\n        <a className=\"look-ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible\" href=\"#frame-archive\">\n          Archive\n        </a>\n      </li>\n    </ul>\n  </nav>\n  <section aria-labelledby=\"frame-inbox-title\" className=\"frame-main flex:[1_1_14rem] p:4 p:3@!sm\">\n    <h3 className=\"m:0 prose-2x font-weight:6x\" id=\"frame-inbox-title\">\n      Inbox\n    </h3>\n    <p className=\"prose-2x m:0 m-t:2 text-color:neutral-900\">\n      Content sits beside the side region when space allows and wraps below it in a narrow container.\n    </p>\n  </section>\n</div>",
-            "preview": "<div class=\"frame flex-wrap:wrap border-width:1 border-color:neutral-500 rd:4x overflow:hidden overflow-wrap:anywhere bg-color:neutral-100 text-color:neutral-950 w:[34rem] max-w:100%\"><nav aria-label=\"Workspace sections\" class=\"frame-side max-w:100% border-e-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950 h:[13rem] w:[11rem] p:3\"><ul class=\"plain-list stack-column gap:1\"><li><a aria-current=\"page\" class=\"look-ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible\" href=\"#frame-inbox\">Inbox</a></li><li><a class=\"look-ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible\" href=\"#frame-drafts\">Drafts</a></li><li><a class=\"look-ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible\" href=\"#frame-archive\">Archive</a></li></ul></nav><section aria-labelledby=\"frame-inbox-title\" class=\"frame-main flex:[1_1_14rem] p:4 p:3@!sm\"><h3 class=\"m:0 prose-2x font-weight:6x\" id=\"frame-inbox-title\">Inbox</h3><p class=\"prose-2x m:0 m-t:2 text-color:neutral-900\">Content sits beside the side region when space allows and wraps below it in a narrow container.</p></section></div>",
+            "code": "<div className=\"frame flex-wrap:wrap border-width:1 border-color:neutral-500 rd:4x overflow:hidden overflow-wrap:anywhere bg-color:neutral-100 text-color:neutral-950 w:[34rem] max-w:100%\">\n  <nav aria-label=\"Workspace sections\" className=\"frame-side max-w:100% border-e-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950 h:[13rem] w:[11rem] p:3\">\n    <ul className=\"plain-list stack-column gap:1\">\n      <li>\n        <a aria-current=\"page\" className=\"ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible\" href=\"#frame-inbox\">\n          Inbox\n        </a>\n      </li>\n      <li>\n        <a className=\"ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible\" href=\"#frame-drafts\">\n          Drafts\n        </a>\n      </li>\n      <li>\n        <a className=\"ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible\" href=\"#frame-archive\">\n          Archive\n        </a>\n      </li>\n    </ul>\n  </nav>\n  <section aria-labelledby=\"frame-inbox-title\" className=\"frame-main flex:[1_1_14rem] p:4 p:3@!sm\">\n    <h3 className=\"m:0 prose-2x font-weight:6x\" id=\"frame-inbox-title\">\n      Inbox\n    </h3>\n    <p className=\"prose-2x m:0 m-t:2 text-color:neutral-900\">\n      Content sits beside the side region when space allows and wraps below it in a narrow container.\n    </p>\n  </section>\n</div>",
+            "preview": "<div class=\"frame flex-wrap:wrap border-width:1 border-color:neutral-500 rd:4x overflow:hidden overflow-wrap:anywhere bg-color:neutral-100 text-color:neutral-950 w:[34rem] max-w:100%\"><nav aria-label=\"Workspace sections\" class=\"frame-side max-w:100% border-e-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950 h:[13rem] w:[11rem] p:3\"><ul class=\"plain-list stack-column gap:1\"><li><a aria-current=\"page\" class=\"ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible\" href=\"#frame-inbox\">Inbox</a></li><li><a class=\"ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible\" href=\"#frame-drafts\">Drafts</a></li><li><a class=\"ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible\" href=\"#frame-archive\">Archive</a></li></ul></nav><section aria-labelledby=\"frame-inbox-title\" class=\"frame-main flex:[1_1_14rem] p:4 p:3@!sm\"><h3 class=\"m:0 prose-2x font-weight:6x\" id=\"frame-inbox-title\">Inbox</h3><p class=\"prose-2x m:0 m-t:2 text-color:neutral-900\">Content sits beside the side region when space allows and wraps below it in a narrow container.</p></section></div>",
             "tokens": [
               "frame",
               "flex-wrap:wrap",
@@ -7066,7 +7066,7 @@
               "plain-list",
               "stack-column",
               "gap:1",
-              "look-ring@focus-visible",
+              "ring@focus-visible",
               "d:block",
               "p-y:2",
               "p-x:3",
@@ -7129,8 +7129,8 @@
             "scene": "min-inline-size-0"
           },
           "expected": {
-            "code": "<div className=\"frame flex-wrap:wrap border-width:1 border-color:neutral-500 rd:4x overflow:hidden overflow-wrap:anywhere bg-color:neutral-100 text-color:neutral-950 w:[30rem] max-w:100%\">\n  <nav aria-label=\"Report sections\" className=\"frame-side max-w:100% border-e-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950 h:[11rem] w:[8rem] p:3\">\n    <ul className=\"plain-list stack-column gap:1\">\n      <li>\n        <a className=\"look-ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible\" href=\"#frame-reports\">\n          Reports\n        </a>\n      </li>\n      <li>\n        <a className=\"look-ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible\" href=\"#frame-exports\">\n          Exports\n        </a>\n      </li>\n    </ul>\n  </nav>\n  <div className=\"frame-main flex:[1_1_14rem] p:4 p:3@!sm\">\n    <section aria-label=\"Wide report content\" className=\"scroll-x look-ring@focus-visible\" tabIndex={0}>\n      <p className=\"prose-2x m:0 white-space:nowrap text-color:neutral-900\">\n        A single unbreakable line of tabular content that is far wider than the column it sits in\n      </p>\n    </section>\n  </div>\n</div>",
-            "preview": "<div class=\"frame flex-wrap:wrap border-width:1 border-color:neutral-500 rd:4x overflow:hidden overflow-wrap:anywhere bg-color:neutral-100 text-color:neutral-950 w:[30rem] max-w:100%\"><nav aria-label=\"Report sections\" class=\"frame-side max-w:100% border-e-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950 h:[11rem] w:[8rem] p:3\"><ul class=\"plain-list stack-column gap:1\"><li><a class=\"look-ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible\" href=\"#frame-reports\">Reports</a></li><li><a class=\"look-ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible\" href=\"#frame-exports\">Exports</a></li></ul></nav><div class=\"frame-main flex:[1_1_14rem] p:4 p:3@!sm\"><section aria-label=\"Wide report content\" class=\"scroll-x look-ring@focus-visible\" tabindex=\"0\"><p class=\"prose-2x m:0 white-space:nowrap text-color:neutral-900\">A single unbreakable line of tabular content that is far wider than the column it sits in</p></section></div></div>",
+            "code": "<div className=\"frame flex-wrap:wrap border-width:1 border-color:neutral-500 rd:4x overflow:hidden overflow-wrap:anywhere bg-color:neutral-100 text-color:neutral-950 w:[30rem] max-w:100%\">\n  <nav aria-label=\"Report sections\" className=\"frame-side max-w:100% border-e-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950 h:[11rem] w:[8rem] p:3\">\n    <ul className=\"plain-list stack-column gap:1\">\n      <li>\n        <a className=\"ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible\" href=\"#frame-reports\">\n          Reports\n        </a>\n      </li>\n      <li>\n        <a className=\"ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible\" href=\"#frame-exports\">\n          Exports\n        </a>\n      </li>\n    </ul>\n  </nav>\n  <div className=\"frame-main flex:[1_1_14rem] p:4 p:3@!sm\">\n    <section aria-label=\"Wide report content\" className=\"scroll-x ring@focus-visible\" tabIndex={0}>\n      <p className=\"prose-2x m:0 white-space:nowrap text-color:neutral-900\">\n        A single unbreakable line of tabular content that is far wider than the column it sits in\n      </p>\n    </section>\n  </div>\n</div>",
+            "preview": "<div class=\"frame flex-wrap:wrap border-width:1 border-color:neutral-500 rd:4x overflow:hidden overflow-wrap:anywhere bg-color:neutral-100 text-color:neutral-950 w:[30rem] max-w:100%\"><nav aria-label=\"Report sections\" class=\"frame-side max-w:100% border-e-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950 h:[11rem] w:[8rem] p:3\"><ul class=\"plain-list stack-column gap:1\"><li><a class=\"ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible\" href=\"#frame-reports\">Reports</a></li><li><a class=\"ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible\" href=\"#frame-exports\">Exports</a></li></ul></nav><div class=\"frame-main flex:[1_1_14rem] p:4 p:3@!sm\"><section aria-label=\"Wide report content\" class=\"scroll-x ring@focus-visible\" tabindex=\"0\"><p class=\"prose-2x m:0 white-space:nowrap text-color:neutral-900\">A single unbreakable line of tabular content that is far wider than the column it sits in</p></section></div></div>",
             "tokens": [
               "frame",
               "flex-wrap:wrap",
@@ -7152,7 +7152,7 @@
               "plain-list",
               "stack-column",
               "gap:1",
-              "look-ring@focus-visible",
+              "ring@focus-visible",
               "d:block",
               "p-y:2",
               "p-x:3",
@@ -8630,8 +8630,8 @@
             "scene": "the-camera-and-display-share-one-grid-cell-focus-the-screen-and-use-arrow-keys-i"
           },
           "expected": {
-            "code": "<div className=\"mockup-phone border-color:neutral-950 bg-color:neutral-950 max-w:[14rem]\">\n  <div className=\"mockup-phone-camera bg-color:neutral-100\" />\n  <div className=\"mockup-phone-display bg-color:neutral-100 text-color:neutral-950\">\n    <section aria-label=\"Phone display content\" className=\"stack-column ali:center juc:safe-center w:100% h:100% gap:2 p:5 scroll-y look-ring-inset@focus-visible rd:inherit\" tabIndex={0}>\n      <p className=\"prose-2x m:0 font-weight:6x\">Docked view</p>\n      <p className=\"m:0 label-1x text-align:center text-color:neutral-900\">\n        The display clips to a 54px radius, concentric inside the 65px bezel.\n      </p>\n    </section>\n  </div>\n</div>",
-            "preview": "<div class=\"mockup-phone border-color:neutral-950 bg-color:neutral-950 max-w:[14rem]\"><div class=\"mockup-phone-camera bg-color:neutral-100\"></div><div class=\"mockup-phone-display bg-color:neutral-100 text-color:neutral-950\"><section aria-label=\"Phone display content\" class=\"stack-column ali:center juc:safe-center w:100% h:100% gap:2 p:5 scroll-y look-ring-inset@focus-visible rd:inherit\" tabindex=\"0\"><p class=\"prose-2x m:0 font-weight:6x\">Docked view</p><p class=\"m:0 label-1x text-align:center text-color:neutral-900\">The display clips to a 54px radius, concentric inside the 65px bezel.</p></section></div></div>",
+            "code": "<div className=\"mockup-phone border-color:neutral-950 bg-color:neutral-950 max-w:[14rem]\">\n  <div className=\"mockup-phone-camera bg-color:neutral-100\" />\n  <div className=\"mockup-phone-display bg-color:neutral-100 text-color:neutral-950\">\n    <section aria-label=\"Phone display content\" className=\"stack-column ali:center juc:safe-center w:100% h:100% gap:2 p:5 scroll-y ring-inset@focus-visible rd:inherit\" tabIndex={0}>\n      <p className=\"prose-2x m:0 font-weight:6x\">Docked view</p>\n      <p className=\"m:0 label-1x text-align:center text-color:neutral-900\">\n        The display clips to a 54px radius, concentric inside the 65px bezel.\n      </p>\n    </section>\n  </div>\n</div>",
+            "preview": "<div class=\"mockup-phone border-color:neutral-950 bg-color:neutral-950 max-w:[14rem]\"><div class=\"mockup-phone-camera bg-color:neutral-100\"></div><div class=\"mockup-phone-display bg-color:neutral-100 text-color:neutral-950\"><section aria-label=\"Phone display content\" class=\"stack-column ali:center juc:safe-center w:100% h:100% gap:2 p:5 scroll-y ring-inset@focus-visible rd:inherit\" tabindex=\"0\"><p class=\"prose-2x m:0 font-weight:6x\">Docked view</p><p class=\"m:0 label-1x text-align:center text-color:neutral-900\">The display clips to a 54px radius, concentric inside the 65px bezel.</p></section></div></div>",
             "tokens": [
               "mockup-phone",
               "border-color:neutral-950",
@@ -8649,7 +8649,7 @@
               "gap:2",
               "p:5",
               "scroll-y",
-              "look-ring-inset@focus-visible",
+              "ring-inset@focus-visible",
               "rd:inherit",
               "prose-2x",
               "m:0",
@@ -10228,11 +10228,11 @@
             "scene": "stat-group-stat-stat-title-stat-value-stat-description"
           },
           "expected": {
-            "code": "<dl aria-label=\"Page views and new users\" className=\"stat-group look-ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabIndex={0}>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">Total page views</dt>\n    <dd className=\"stat-value m:0\">89,400</dd>\n    <dd className=\"stat-description m:0 text-color:neutral-900\">\n      21% more than last month\n    </dd>\n  </div>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">New users</dt>\n    <dd className=\"stat-value m:0\">4,200</dd>\n    <dd className=\"stat-description m:0 text-color:neutral-900\">\n      Since 1 January\n    </dd>\n  </div>\n</dl>",
-            "preview": "<dl aria-label=\"Page views and new users\" class=\"stat-group look-ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabindex=\"0\"><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">Total page views</dt><dd class=\"stat-value m:0\">89,400</dd><dd class=\"stat-description m:0 text-color:neutral-900\">21% more than last month</dd></div><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">New users</dt><dd class=\"stat-value m:0\">4,200</dd><dd class=\"stat-description m:0 text-color:neutral-900\">Since 1 January</dd></div></dl>",
+            "code": "<dl aria-label=\"Page views and new users\" className=\"stat-group ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabIndex={0}>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">Total page views</dt>\n    <dd className=\"stat-value m:0\">89,400</dd>\n    <dd className=\"stat-description m:0 text-color:neutral-900\">\n      21% more than last month\n    </dd>\n  </div>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">New users</dt>\n    <dd className=\"stat-value m:0\">4,200</dd>\n    <dd className=\"stat-description m:0 text-color:neutral-900\">\n      Since 1 January\n    </dd>\n  </div>\n</dl>",
+            "preview": "<dl aria-label=\"Page views and new users\" class=\"stat-group ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabindex=\"0\"><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">Total page views</dt><dd class=\"stat-value m:0\">89,400</dd><dd class=\"stat-description m:0 text-color:neutral-900\">21% more than last month</dd></div><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">New users</dt><dd class=\"stat-value m:0\">4,200</dd><dd class=\"stat-description m:0 text-color:neutral-900\">Since 1 January</dd></div></dl>",
             "tokens": [
               "stat-group",
-              "look-ring@focus-visible",
+              "ring@focus-visible",
               "text-color:neutral-950",
               "m:0",
               "max-w:100%",
@@ -10252,11 +10252,11 @@
             "scene": "stat-description"
           },
           "expected": {
-            "code": "<dl aria-label=\"Uptime\" className=\"stat-group look-ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabIndex={0}>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">Uptime</dt>\n    <dd className=\"stat-value m:0\">99.9%</dd>\n    <dd className=\"stat-description m:0 text-color:neutral-900\">\n      Over the past 30 days\n    </dd>\n  </div>\n</dl>",
-            "preview": "<dl aria-label=\"Uptime\" class=\"stat-group look-ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabindex=\"0\"><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">Uptime</dt><dd class=\"stat-value m:0\">99.9%</dd><dd class=\"stat-description m:0 text-color:neutral-900\">Over the past 30 days</dd></div></dl>",
+            "code": "<dl aria-label=\"Uptime\" className=\"stat-group ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabIndex={0}>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">Uptime</dt>\n    <dd className=\"stat-value m:0\">99.9%</dd>\n    <dd className=\"stat-description m:0 text-color:neutral-900\">\n      Over the past 30 days\n    </dd>\n  </div>\n</dl>",
+            "preview": "<dl aria-label=\"Uptime\" class=\"stat-group ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabindex=\"0\"><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">Uptime</dt><dd class=\"stat-value m:0\">99.9%</dd><dd class=\"stat-description m:0 text-color:neutral-900\">Over the past 30 days</dd></div></dl>",
             "tokens": [
               "stat-group",
-              "look-ring@focus-visible",
+              "ring@focus-visible",
               "text-color:neutral-950",
               "m:0",
               "max-w:100%",
@@ -10276,11 +10276,11 @@
             "scene": "stat-figure"
           },
           "expected": {
-            "code": "import { TrendingUpIcon } from \"lucide-react\";\n\n<dl aria-label=\"Total likes\" className=\"stat-group look-ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabIndex={0}>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">Total likes</dt>\n    <dd className=\"stat-value m:0\">25.6K</dd>\n    <dd className=\"stat-description m:0 text-color:neutral-900\">\n      21% more than last month\n    </dd>\n    <dd aria-hidden=\"true\" className=\"stat-figure m:0 text-color:primary-900\">\n      <TrendingUpIcon className=\"w:8 h:8\" />\n    </dd>\n  </div>\n</dl>",
-            "preview": "<dl aria-label=\"Total likes\" class=\"stat-group look-ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabindex=\"0\"><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">Total likes</dt><dd class=\"stat-value m:0\">25.6K</dd><dd class=\"stat-description m:0 text-color:neutral-900\">21% more than last month</dd><dd aria-hidden=\"true\" class=\"stat-figure m:0 text-color:primary-900\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trending-up w:8 h:8\" aria-hidden=\"true\"><path d=\"M16 7h6v6\"></path><path d=\"m22 7-8.5 8.5-5-5L2 17\"></path></svg></dd></div></dl>",
+            "code": "import { TrendingUpIcon } from \"lucide-react\";\n\n<dl aria-label=\"Total likes\" className=\"stat-group ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabIndex={0}>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">Total likes</dt>\n    <dd className=\"stat-value m:0\">25.6K</dd>\n    <dd className=\"stat-description m:0 text-color:neutral-900\">\n      21% more than last month\n    </dd>\n    <dd aria-hidden=\"true\" className=\"stat-figure m:0 text-color:primary-900\">\n      <TrendingUpIcon className=\"w:8 h:8\" />\n    </dd>\n  </div>\n</dl>",
+            "preview": "<dl aria-label=\"Total likes\" class=\"stat-group ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabindex=\"0\"><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">Total likes</dt><dd class=\"stat-value m:0\">25.6K</dd><dd class=\"stat-description m:0 text-color:neutral-900\">21% more than last month</dd><dd aria-hidden=\"true\" class=\"stat-figure m:0 text-color:primary-900\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trending-up w:8 h:8\" aria-hidden=\"true\"><path d=\"M16 7h6v6\"></path><path d=\"m22 7-8.5 8.5-5-5L2 17\"></path></svg></dd></div></dl>",
             "tokens": [
               "stat-group",
-              "look-ring@focus-visible",
+              "ring@focus-visible",
               "text-color:neutral-950",
               "m:0",
               "max-w:100%",
@@ -10304,11 +10304,11 @@
             "scene": "stat-actions"
           },
           "expected": {
-            "code": "<dl aria-label=\"Account balance\" className=\"stat-group look-ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabIndex={0}>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">Account balance</dt>\n    <dd className=\"stat-value m:0\">$89,400</dd>\n    <dd className=\"stat-actions m:0\">\n      <button className=\"btn p-x:2@!sm btn--primary\" onFocus={(event) => event.currentTarget.scrollIntoView({ block: \"nearest\", inline: \"nearest\" })} type=\"button\">\n        Add funds\n      </button>\n      <button className=\"btn p-x:2@!sm border-color:neutral-500\" onFocus={(event) => event.currentTarget.scrollIntoView({ block: \"nearest\", inline: \"nearest\" })} type=\"button\">\n        Withdraw\n      </button>\n    </dd>\n  </div>\n</dl>",
-            "preview": "<dl aria-label=\"Account balance\" class=\"stat-group look-ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabindex=\"0\"><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">Account balance</dt><dd class=\"stat-value m:0\">$89,400</dd><dd class=\"stat-actions m:0\"><button class=\"btn p-x:2@!sm btn--primary\" type=\"button\">Add funds</button><button class=\"btn p-x:2@!sm border-color:neutral-500\" type=\"button\">Withdraw</button></dd></div></dl>",
+            "code": "<dl aria-label=\"Account balance\" className=\"stat-group ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabIndex={0}>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">Account balance</dt>\n    <dd className=\"stat-value m:0\">$89,400</dd>\n    <dd className=\"stat-actions m:0\">\n      <button className=\"btn p-x:2@!sm btn--primary\" onFocus={(event) => event.currentTarget.scrollIntoView({ block: \"nearest\", inline: \"nearest\" })} type=\"button\">\n        Add funds\n      </button>\n      <button className=\"btn p-x:2@!sm border-color:neutral-500\" onFocus={(event) => event.currentTarget.scrollIntoView({ block: \"nearest\", inline: \"nearest\" })} type=\"button\">\n        Withdraw\n      </button>\n    </dd>\n  </div>\n</dl>",
+            "preview": "<dl aria-label=\"Account balance\" class=\"stat-group ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabindex=\"0\"><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">Account balance</dt><dd class=\"stat-value m:0\">$89,400</dd><dd class=\"stat-actions m:0\"><button class=\"btn p-x:2@!sm btn--primary\" type=\"button\">Add funds</button><button class=\"btn p-x:2@!sm border-color:neutral-500\" type=\"button\">Withdraw</button></dd></div></dl>",
             "tokens": [
               "stat-group",
-              "look-ring@focus-visible",
+              "ring@focus-visible",
               "text-color:neutral-950",
               "m:0",
               "max-w:100%",
@@ -10332,11 +10332,11 @@
             "scene": "stat-group-stat-group-vertical"
           },
           "expected": {
-            "code": "<dl aria-label=\"Horizontal delivery metrics\" className=\"stat-group look-ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabIndex={0}>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">Sent</dt>\n    <dd className=\"stat-value m:0\">31K</dd>\n  </div>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">Opened</dt>\n    <dd className=\"stat-value m:0\">21K</dd>\n  </div>\n</dl>\n<dl aria-label=\"Vertical delivery metrics\" className=\"stat-group stat-group--vertical look-ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabIndex={0}>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">Sent</dt>\n    <dd className=\"stat-value m:0\">31K</dd>\n  </div>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">Opened</dt>\n    <dd className=\"stat-value m:0\">21K</dd>\n  </div>\n</dl>",
-            "preview": "<dl aria-label=\"Horizontal delivery metrics\" class=\"stat-group look-ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabindex=\"0\"><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">Sent</dt><dd class=\"stat-value m:0\">31K</dd></div><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">Opened</dt><dd class=\"stat-value m:0\">21K</dd></div></dl><dl aria-label=\"Vertical delivery metrics\" class=\"stat-group stat-group--vertical look-ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabindex=\"0\"><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">Sent</dt><dd class=\"stat-value m:0\">31K</dd></div><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">Opened</dt><dd class=\"stat-value m:0\">21K</dd></div></dl>",
+            "code": "<dl aria-label=\"Horizontal delivery metrics\" className=\"stat-group ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabIndex={0}>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">Sent</dt>\n    <dd className=\"stat-value m:0\">31K</dd>\n  </div>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">Opened</dt>\n    <dd className=\"stat-value m:0\">21K</dd>\n  </div>\n</dl>\n<dl aria-label=\"Vertical delivery metrics\" className=\"stat-group stat-group--vertical ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabIndex={0}>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">Sent</dt>\n    <dd className=\"stat-value m:0\">31K</dd>\n  </div>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">Opened</dt>\n    <dd className=\"stat-value m:0\">21K</dd>\n  </div>\n</dl>",
+            "preview": "<dl aria-label=\"Horizontal delivery metrics\" class=\"stat-group ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabindex=\"0\"><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">Sent</dt><dd class=\"stat-value m:0\">31K</dd></div><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">Opened</dt><dd class=\"stat-value m:0\">21K</dd></div></dl><dl aria-label=\"Vertical delivery metrics\" class=\"stat-group stat-group--vertical ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabindex=\"0\"><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">Sent</dt><dd class=\"stat-value m:0\">31K</dd></div><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">Opened</dt><dd class=\"stat-value m:0\">21K</dd></div></dl>",
             "tokens": [
               "stat-group",
-              "look-ring@focus-visible",
+              "ring@focus-visible",
               "text-color:neutral-950",
               "m:0",
               "max-w:100%",
@@ -10356,12 +10356,12 @@
             "scene": "stat-group-horizontal"
           },
           "expected": {
-            "code": "<dl aria-label=\"Downloads and stars\" className=\"stat-group stat-group--horizontal look-ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabIndex={0}>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">Downloads</dt>\n    <dd className=\"stat-value m:0\">31K</dd>\n  </div>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">Stars</dt>\n    <dd className=\"stat-value m:0\">4.2K</dd>\n  </div>\n</dl>",
-            "preview": "<dl aria-label=\"Downloads and stars\" class=\"stat-group stat-group--horizontal look-ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabindex=\"0\"><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">Downloads</dt><dd class=\"stat-value m:0\">31K</dd></div><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">Stars</dt><dd class=\"stat-value m:0\">4.2K</dd></div></dl>",
+            "code": "<dl aria-label=\"Downloads and stars\" className=\"stat-group stat-group--horizontal ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabIndex={0}>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">Downloads</dt>\n    <dd className=\"stat-value m:0\">31K</dd>\n  </div>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">Stars</dt>\n    <dd className=\"stat-value m:0\">4.2K</dd>\n  </div>\n</dl>",
+            "preview": "<dl aria-label=\"Downloads and stars\" class=\"stat-group stat-group--horizontal ring@focus-visible text-color:neutral-950 m:0 max-w:100%\" tabindex=\"0\"><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">Downloads</dt><dd class=\"stat-value m:0\">31K</dd></div><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">Stars</dt><dd class=\"stat-value m:0\">4.2K</dd></div></dl>",
             "tokens": [
               "stat-group",
               "stat-group--horizontal",
-              "look-ring@focus-visible",
+              "ring@focus-visible",
               "text-color:neutral-950",
               "m:0",
               "max-w:100%",
@@ -10380,12 +10380,12 @@
             "scene": "stat-figure-2"
           },
           "expected": {
-            "code": "import { TrendingUpIcon } from \"lucide-react\";\n\n<dl aria-label=\"Metrics with and without figures\" className=\"stat-group stat-group--vertical look-ring@focus-visible text-color:neutral-950 m:0 w:[19rem] max-w:100%\" tabIndex={0}>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">No figure</dt>\n    <dd className=\"stat-value m:0\">1,204</dd>\n    <dd className=\"stat-actions m:0\">\n      <span className=\"d:block h:1 rd:2x bg-color:neutral-500\" />\n    </dd>\n  </div>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">With figure</dt>\n    <dd className=\"stat-value m:0\">3,410</dd>\n    <dd className=\"stat-actions m:0\">\n      <span className=\"d:block h:1 rd:2x bg-color:neutral-500\" />\n    </dd>\n    <dd aria-hidden=\"true\" className=\"stat-figure m:0 text-color:primary-900\">\n      <TrendingUpIcon className=\"w:8 h:8\" />\n    </dd>\n  </div>\n</dl>",
-            "preview": "<dl aria-label=\"Metrics with and without figures\" class=\"stat-group stat-group--vertical look-ring@focus-visible text-color:neutral-950 m:0 w:[19rem] max-w:100%\" tabindex=\"0\"><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">No figure</dt><dd class=\"stat-value m:0\">1,204</dd><dd class=\"stat-actions m:0\"><span class=\"d:block h:1 rd:2x bg-color:neutral-500\"></span></dd></div><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">With figure</dt><dd class=\"stat-value m:0\">3,410</dd><dd class=\"stat-actions m:0\"><span class=\"d:block h:1 rd:2x bg-color:neutral-500\"></span></dd><dd aria-hidden=\"true\" class=\"stat-figure m:0 text-color:primary-900\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trending-up w:8 h:8\" aria-hidden=\"true\"><path d=\"M16 7h6v6\"></path><path d=\"m22 7-8.5 8.5-5-5L2 17\"></path></svg></dd></div></dl>",
+            "code": "import { TrendingUpIcon } from \"lucide-react\";\n\n<dl aria-label=\"Metrics with and without figures\" className=\"stat-group stat-group--vertical ring@focus-visible text-color:neutral-950 m:0 w:[19rem] max-w:100%\" tabIndex={0}>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">No figure</dt>\n    <dd className=\"stat-value m:0\">1,204</dd>\n    <dd className=\"stat-actions m:0\">\n      <span className=\"d:block h:1 rd:2x bg-color:neutral-500\" />\n    </dd>\n  </div>\n  <div className=\"stat\">\n    <dt className=\"stat-title m:0 text-color:neutral-900\">With figure</dt>\n    <dd className=\"stat-value m:0\">3,410</dd>\n    <dd className=\"stat-actions m:0\">\n      <span className=\"d:block h:1 rd:2x bg-color:neutral-500\" />\n    </dd>\n    <dd aria-hidden=\"true\" className=\"stat-figure m:0 text-color:primary-900\">\n      <TrendingUpIcon className=\"w:8 h:8\" />\n    </dd>\n  </div>\n</dl>",
+            "preview": "<dl aria-label=\"Metrics with and without figures\" class=\"stat-group stat-group--vertical ring@focus-visible text-color:neutral-950 m:0 w:[19rem] max-w:100%\" tabindex=\"0\"><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">No figure</dt><dd class=\"stat-value m:0\">1,204</dd><dd class=\"stat-actions m:0\"><span class=\"d:block h:1 rd:2x bg-color:neutral-500\"></span></dd></div><div class=\"stat\"><dt class=\"stat-title m:0 text-color:neutral-900\">With figure</dt><dd class=\"stat-value m:0\">3,410</dd><dd class=\"stat-actions m:0\"><span class=\"d:block h:1 rd:2x bg-color:neutral-500\"></span></dd><dd aria-hidden=\"true\" class=\"stat-figure m:0 text-color:primary-900\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trending-up w:8 h:8\" aria-hidden=\"true\"><path d=\"M16 7h6v6\"></path><path d=\"m22 7-8.5 8.5-5-5L2 17\"></path></svg></dd></div></dl>",
             "tokens": [
               "stat-group",
               "stat-group--vertical",
-              "look-ring@focus-visible",
+              "ring@focus-visible",
               "text-color:neutral-950",
               "m:0",
               "w:[19rem]",
@@ -10529,11 +10529,11 @@
             "scene": "step-group-step-step-row-step-marker-step-connector-step-title-step-content"
           },
           "expected": {
-            "code": "<ol aria-label=\"Checkout steps\" className=\"step-group look-ring@focus-visible\" tabIndex={0}>\n  <li aria-current=\"step\" className=\"step\">\n    <div className=\"step-row\">\n      <span aria-hidden=\"true\" className=\"step-connector border-color:neutral-500\" />\n      <span className=\"step-marker bg-color:primary-900 text-color:neutral-100 border-color:transparent\">\n        1\n      </span>\n      <div className=\"step-content\">\n        <strong className=\"step-title text-color:neutral-950\">\n          Register\n          <span className=\"label-1x font-weight:4x\">\n            (\n            Current\n            )\n          </span>\n        </strong>\n        <p className=\"label-1x text-color:neutral-900\">Create your account</p>\n      </div>\n    </div>\n  </li>\n  <li className=\"step\">\n    <div className=\"step-row\">\n      <span aria-hidden=\"true\" className=\"step-connector border-color:neutral-500\" />\n      <span className=\"step-marker bg-color:neutral-100 text-color:neutral-900 border-color:neutral-500\">\n        2\n      </span>\n      <div className=\"step-content\">\n        <strong className=\"step-title text-color:neutral-950\">\n          Choose plan\n        </strong>\n        <p className=\"label-1x text-color:neutral-900\">\n          Select a workspace tier\n        </p>\n      </div>\n    </div>\n  </li>\n  <li className=\"step\">\n    <div className=\"step-row\">\n      <span aria-hidden=\"true\" className=\"step-connector border-color:neutral-500\" />\n      <span className=\"step-marker bg-color:neutral-100 text-color:neutral-900 border-color:neutral-500\">\n        3\n      </span>\n      <div className=\"step-content\">\n        <strong className=\"step-title text-color:neutral-950\">\n          Purchase\n        </strong>\n        <p className=\"label-1x text-color:neutral-900\">Confirm the order</p>\n      </div>\n    </div>\n  </li>\n</ol>",
-            "preview": "<ol aria-label=\"Checkout steps\" class=\"step-group look-ring@focus-visible\" tabindex=\"0\"><li aria-current=\"step\" class=\"step\"><div class=\"step-row\"><span aria-hidden=\"true\" class=\"step-connector border-color:neutral-500\"></span><span class=\"step-marker bg-color:primary-900 text-color:neutral-100 border-color:transparent\">1</span><div class=\"step-content\"><strong class=\"step-title text-color:neutral-950\">Register <span class=\"label-1x font-weight:4x\">(Current)</span></strong><p class=\"label-1x text-color:neutral-900\">Create your account</p></div></div></li><li class=\"step\"><div class=\"step-row\"><span aria-hidden=\"true\" class=\"step-connector border-color:neutral-500\"></span><span class=\"step-marker bg-color:neutral-100 text-color:neutral-900 border-color:neutral-500\">2</span><div class=\"step-content\"><strong class=\"step-title text-color:neutral-950\">Choose plan </strong><p class=\"label-1x text-color:neutral-900\">Select a workspace tier</p></div></div></li><li class=\"step\"><div class=\"step-row\"><span aria-hidden=\"true\" class=\"step-connector border-color:neutral-500\"></span><span class=\"step-marker bg-color:neutral-100 text-color:neutral-900 border-color:neutral-500\">3</span><div class=\"step-content\"><strong class=\"step-title text-color:neutral-950\">Purchase </strong><p class=\"label-1x text-color:neutral-900\">Confirm the order</p></div></div></li></ol>",
+            "code": "<ol aria-label=\"Checkout steps\" className=\"step-group ring@focus-visible\" tabIndex={0}>\n  <li aria-current=\"step\" className=\"step\">\n    <div className=\"step-row\">\n      <span aria-hidden=\"true\" className=\"step-connector border-color:neutral-500\" />\n      <span className=\"step-marker bg-color:primary-900 text-color:neutral-100 border-color:transparent\">\n        1\n      </span>\n      <div className=\"step-content\">\n        <strong className=\"step-title text-color:neutral-950\">\n          Register\n          <span className=\"label-1x font-weight:4x\">\n            (\n            Current\n            )\n          </span>\n        </strong>\n        <p className=\"label-1x text-color:neutral-900\">Create your account</p>\n      </div>\n    </div>\n  </li>\n  <li className=\"step\">\n    <div className=\"step-row\">\n      <span aria-hidden=\"true\" className=\"step-connector border-color:neutral-500\" />\n      <span className=\"step-marker bg-color:neutral-100 text-color:neutral-900 border-color:neutral-500\">\n        2\n      </span>\n      <div className=\"step-content\">\n        <strong className=\"step-title text-color:neutral-950\">\n          Choose plan\n        </strong>\n        <p className=\"label-1x text-color:neutral-900\">\n          Select a workspace tier\n        </p>\n      </div>\n    </div>\n  </li>\n  <li className=\"step\">\n    <div className=\"step-row\">\n      <span aria-hidden=\"true\" className=\"step-connector border-color:neutral-500\" />\n      <span className=\"step-marker bg-color:neutral-100 text-color:neutral-900 border-color:neutral-500\">\n        3\n      </span>\n      <div className=\"step-content\">\n        <strong className=\"step-title text-color:neutral-950\">\n          Purchase\n        </strong>\n        <p className=\"label-1x text-color:neutral-900\">Confirm the order</p>\n      </div>\n    </div>\n  </li>\n</ol>",
+            "preview": "<ol aria-label=\"Checkout steps\" class=\"step-group ring@focus-visible\" tabindex=\"0\"><li aria-current=\"step\" class=\"step\"><div class=\"step-row\"><span aria-hidden=\"true\" class=\"step-connector border-color:neutral-500\"></span><span class=\"step-marker bg-color:primary-900 text-color:neutral-100 border-color:transparent\">1</span><div class=\"step-content\"><strong class=\"step-title text-color:neutral-950\">Register <span class=\"label-1x font-weight:4x\">(Current)</span></strong><p class=\"label-1x text-color:neutral-900\">Create your account</p></div></div></li><li class=\"step\"><div class=\"step-row\"><span aria-hidden=\"true\" class=\"step-connector border-color:neutral-500\"></span><span class=\"step-marker bg-color:neutral-100 text-color:neutral-900 border-color:neutral-500\">2</span><div class=\"step-content\"><strong class=\"step-title text-color:neutral-950\">Choose plan </strong><p class=\"label-1x text-color:neutral-900\">Select a workspace tier</p></div></div></li><li class=\"step\"><div class=\"step-row\"><span aria-hidden=\"true\" class=\"step-connector border-color:neutral-500\"></span><span class=\"step-marker bg-color:neutral-100 text-color:neutral-900 border-color:neutral-500\">3</span><div class=\"step-content\"><strong class=\"step-title text-color:neutral-950\">Purchase </strong><p class=\"label-1x text-color:neutral-900\">Confirm the order</p></div></div></li></ol>",
             "tokens": [
               "step-group",
-              "look-ring@focus-visible",
+              "ring@focus-visible",
               "step",
               "step-row",
               "step-connector",
@@ -10560,11 +10560,11 @@
             "scene": "step-connector"
           },
           "expected": {
-            "code": "<ol aria-label=\"Step connector example\" className=\"step-group look-ring@focus-visible\" tabIndex={0}>\n  <li aria-current=\"step\" className=\"step\">\n    <div className=\"step-row\">\n      <span aria-hidden=\"true\" className=\"step-connector border-color:neutral-500\" />\n      <span className=\"step-marker bg-color:primary-900 text-color:neutral-100 border-color:transparent\">\n        1\n      </span>\n      <div className=\"step-content\">\n        <strong className=\"step-title text-color:neutral-950\">\n          First\n          <span className=\"label-1x font-weight:4x\">\n            (\n            Current\n            )\n          </span>\n        </strong>\n        <p className=\"label-1x text-color:neutral-900\">\n          No connector before the first step\n        </p>\n      </div>\n    </div>\n  </li>\n  <li className=\"step\">\n    <div className=\"step-row\">\n      <span aria-hidden=\"true\" className=\"step-connector border-color:neutral-500\" />\n      <span className=\"step-marker bg-color:neutral-100 text-color:neutral-900 border-color:neutral-500\">\n        2\n      </span>\n      <div className=\"step-content\">\n        <strong className=\"step-title text-color:neutral-950\">\n          Second\n        </strong>\n        <p className=\"label-1x text-color:neutral-900\">\n          Connected to the preceding step\n        </p>\n      </div>\n    </div>\n  </li>\n</ol>",
-            "preview": "<ol aria-label=\"Step connector example\" class=\"step-group look-ring@focus-visible\" tabindex=\"0\"><li aria-current=\"step\" class=\"step\"><div class=\"step-row\"><span aria-hidden=\"true\" class=\"step-connector border-color:neutral-500\"></span><span class=\"step-marker bg-color:primary-900 text-color:neutral-100 border-color:transparent\">1</span><div class=\"step-content\"><strong class=\"step-title text-color:neutral-950\">First <span class=\"label-1x font-weight:4x\">(Current)</span></strong><p class=\"label-1x text-color:neutral-900\">No connector before the first step</p></div></div></li><li class=\"step\"><div class=\"step-row\"><span aria-hidden=\"true\" class=\"step-connector border-color:neutral-500\"></span><span class=\"step-marker bg-color:neutral-100 text-color:neutral-900 border-color:neutral-500\">2</span><div class=\"step-content\"><strong class=\"step-title text-color:neutral-950\">Second </strong><p class=\"label-1x text-color:neutral-900\">Connected to the preceding step</p></div></div></li></ol>",
+            "code": "<ol aria-label=\"Step connector example\" className=\"step-group ring@focus-visible\" tabIndex={0}>\n  <li aria-current=\"step\" className=\"step\">\n    <div className=\"step-row\">\n      <span aria-hidden=\"true\" className=\"step-connector border-color:neutral-500\" />\n      <span className=\"step-marker bg-color:primary-900 text-color:neutral-100 border-color:transparent\">\n        1\n      </span>\n      <div className=\"step-content\">\n        <strong className=\"step-title text-color:neutral-950\">\n          First\n          <span className=\"label-1x font-weight:4x\">\n            (\n            Current\n            )\n          </span>\n        </strong>\n        <p className=\"label-1x text-color:neutral-900\">\n          No connector before the first step\n        </p>\n      </div>\n    </div>\n  </li>\n  <li className=\"step\">\n    <div className=\"step-row\">\n      <span aria-hidden=\"true\" className=\"step-connector border-color:neutral-500\" />\n      <span className=\"step-marker bg-color:neutral-100 text-color:neutral-900 border-color:neutral-500\">\n        2\n      </span>\n      <div className=\"step-content\">\n        <strong className=\"step-title text-color:neutral-950\">\n          Second\n        </strong>\n        <p className=\"label-1x text-color:neutral-900\">\n          Connected to the preceding step\n        </p>\n      </div>\n    </div>\n  </li>\n</ol>",
+            "preview": "<ol aria-label=\"Step connector example\" class=\"step-group ring@focus-visible\" tabindex=\"0\"><li aria-current=\"step\" class=\"step\"><div class=\"step-row\"><span aria-hidden=\"true\" class=\"step-connector border-color:neutral-500\"></span><span class=\"step-marker bg-color:primary-900 text-color:neutral-100 border-color:transparent\">1</span><div class=\"step-content\"><strong class=\"step-title text-color:neutral-950\">First <span class=\"label-1x font-weight:4x\">(Current)</span></strong><p class=\"label-1x text-color:neutral-900\">No connector before the first step</p></div></div></li><li class=\"step\"><div class=\"step-row\"><span aria-hidden=\"true\" class=\"step-connector border-color:neutral-500\"></span><span class=\"step-marker bg-color:neutral-100 text-color:neutral-900 border-color:neutral-500\">2</span><div class=\"step-content\"><strong class=\"step-title text-color:neutral-950\">Second </strong><p class=\"label-1x text-color:neutral-900\">Connected to the preceding step</p></div></div></li></ol>",
             "tokens": [
               "step-group",
-              "look-ring@focus-visible",
+              "ring@focus-visible",
               "step",
               "step-row",
               "step-connector",
@@ -11288,8 +11288,8 @@
             "scene": "toast-list"
           },
           "expected": {
-            "code": "<div className=\"pos:relative overflow:hidden w:[13rem] h:[10rem] rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-100\">\n  <div className=\"toast pos:absolute\">\n    <ul className=\"toast-list\">\n      <li className=\"rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 label-1x p-y:1 p-x:2 toast-motion toast--shown@data-[state=open] look-faded-down@data-[state=open]@starting\" data-state=\"open\">\n        Message sent\n      </li>\n      <li className=\"rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 label-1x p-y:1 p-x:2 toast-motion toast--shown@data-[state=open] look-faded-down@data-[state=open]@starting\" data-state=\"open\">\n        New mail arrived\n      </li>\n    </ul>\n  </div>\n</div>",
-            "preview": "<div class=\"pos:relative overflow:hidden w:[13rem] h:[10rem] rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-100\"><div class=\"toast pos:absolute\"><ul class=\"toast-list\"><li class=\"rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 label-1x p-y:1 p-x:2 toast-motion toast--shown@data-[state=open] look-faded-down@data-[state=open]@starting\" data-state=\"open\">Message sent</li><li class=\"rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 label-1x p-y:1 p-x:2 toast-motion toast--shown@data-[state=open] look-faded-down@data-[state=open]@starting\" data-state=\"open\">New mail arrived</li></ul></div></div>",
+            "code": "<div className=\"pos:relative overflow:hidden w:[13rem] h:[10rem] rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-100\">\n  <div className=\"toast pos:absolute\">\n    <ul className=\"toast-list\">\n      <li className=\"rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 label-1x p-y:1 p-x:2 toast-motion toast--shown@data-[state=open] faded-down@data-[state=open]@starting\" data-state=\"open\">\n        Message sent\n      </li>\n      <li className=\"rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 label-1x p-y:1 p-x:2 toast-motion toast--shown@data-[state=open] faded-down@data-[state=open]@starting\" data-state=\"open\">\n        New mail arrived\n      </li>\n    </ul>\n  </div>\n</div>",
+            "preview": "<div class=\"pos:relative overflow:hidden w:[13rem] h:[10rem] rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-100\"><div class=\"toast pos:absolute\"><ul class=\"toast-list\"><li class=\"rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 label-1x p-y:1 p-x:2 toast-motion toast--shown@data-[state=open] faded-down@data-[state=open]@starting\" data-state=\"open\">Message sent</li><li class=\"rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 label-1x p-y:1 p-x:2 toast-motion toast--shown@data-[state=open] faded-down@data-[state=open]@starting\" data-state=\"open\">New mail arrived</li></ul></div></div>",
             "tokens": [
               "pos:relative",
               "overflow:hidden",
@@ -11309,7 +11309,7 @@
               "p-x:2",
               "toast-motion",
               "toast--shown@data-[state=open]",
-              "look-faded-down@data-[state=open]@starting"
+              "faded-down@data-[state=open]@starting"
             ]
           },
           "parameters": {},

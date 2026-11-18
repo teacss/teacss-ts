@@ -13,10 +13,10 @@ export const responsiveControlText = [`font-size:[var(${control}-font-size,var(-
 
 // Native-trigger compositions of the looks, spread into Official components.
 // They are not registered: consumers attach their own trigger to a look.
-export const nativeControlDisabled = ["look-dimmed@disabled", "pointer-events:none@disabled", "look-dimmed@aria-disabled"];
-export const nativeFieldDisabled = ["look-dimmed@disabled", "cursor:not-allowed@disabled", "look-dimmed@aria-disabled", "cursor:not-allowed@aria-disabled"];
+export const nativeControlDisabled = ["dimmed@disabled", "pointer-events:none@disabled", "dimmed@aria-disabled"];
+export const nativeFieldDisabled = ["dimmed@disabled", "cursor:not-allowed@disabled", "dimmed@aria-disabled", "cursor:not-allowed@aria-disabled"];
 // A wrapper shows the ring while its direct native input has keyboard focus.
-export const nativeFocusProxy = ["look-ring@[&:has(>:is(input,textarea,select):focus-visible)]"];
+export const nativeFocusProxy = ["ring@[&:has(>:is(input,textarea,select):focus-visible)]"];
 
 // An Icons glyph: an element with a class token starting `icon:`, at the start
 // of the attribute or after any CSS whitespace. Its own rule sets `width` and
@@ -56,7 +56,7 @@ export const controlShortcuts: CustomShortcut[] = [
       controlBlock("p-block", 1),
       "block-size:auto",
       ...controlSize("min-block-size", 9, 8),
-      "look-ring-solid@[:where(&:focus-visible)]",
+      "ring-solid@[:where(&:focus-visible)]",
       "border-color:failure-900@[&:is(:user-invalid,[aria-invalid]:where(:not([aria-invalid=false])))]",
     ],
   ],

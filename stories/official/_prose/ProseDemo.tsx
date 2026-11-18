@@ -48,7 +48,7 @@ export function ProseDemo(): ReactNode {
             <li>Keep media and code inside the reading measure.</li>
           </ul>
           {/* biome-ignore lint/a11y/noNoninteractiveTabindex lint/a11y/useSemanticElements: preserve preformatted code semantics while naming its keyboard-scrollable region. */}
-          <pre aria-label="Article markup example" className="bg-color:neutral-200 look-ring@focus-visible" role="region" tabIndex={0}>
+          <pre aria-label="Article markup example" className="bg-color:neutral-200 ring@focus-visible" role="region" tabIndex={0}>
             <code>{`<article class="article">
   <h1>Article title</h1>
   <p>Opening paragraph…</p>

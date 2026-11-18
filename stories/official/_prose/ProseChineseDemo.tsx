@@ -64,7 +64,7 @@ export function ProseChineseDemo({ variant }: { variant: "hans" | "hant" }): Rea
         </p>
         <p className={sampleNoteClassName}>The passage starts on the right. Focus it and use Left Arrow to read later columns, or Right Arrow to return.</p>
         {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the named vertical-writing passage must be keyboard-scrollable. */}
-        <section dir="rtl" aria-label={`Vertical ${script} Chinese passage`} className={`${sampleFrameClassName} overflow-x:auto look-ring@focus-visible`} tabIndex={0}>
+        <section dir="rtl" aria-label={`Vertical ${script} Chinese passage`} className={`${sampleFrameClassName} overflow-x:auto ring@focus-visible`} tabIndex={0}>
           <article dir="ltr" lang={traditional ? "zh-Hant" : "zh-Hans"} data-article-template="" data-article-chinese={variant} data-article-flow="vertical" className={verticalClasses[variant]}>
             {passage}
           </article>

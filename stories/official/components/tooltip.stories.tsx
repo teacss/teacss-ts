@@ -37,7 +37,7 @@ function HoverTooltip() {
       <button aria-describedby={open ? id : undefined} className={`btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm btn--outline`} type="button">
         Hover or focus me
       </button>
-      <span className={`tooltip-content tooltip-content--top tooltip-content--motion look-shown@data-open i-b:100% ${BUBBLE}`} data-open={open ? "" : undefined} id={id} role="tooltip">
+      <span className={`tooltip-content tooltip-content--top tooltip-content--motion shown@data-open i-b:100% ${BUBBLE}`} data-open={open ? "" : undefined} id={id} role="tooltip">
         Visible on hover and keyboard focus
       </span>
     </span>
@@ -77,7 +77,7 @@ function StaticTooltip({ hidden, id, label, labelLang, message, placement }: { h
 const rows = [
   specimenRow("live", [
     {
-      caption: "tooltip · tooltip-content · tooltip-content--top · tooltip-content--motion — One state for hover, focus and Escape; look-shown@data-open reveals it (native [open] is composed)",
+      caption: "tooltip · tooltip-content · tooltip-content--top · tooltip-content--motion — One state for hover, focus and Escape; shown@data-open reveals it (native [open] is composed)",
       node: <HoverTooltip />,
     },
   ]),

@@ -6,7 +6,7 @@ import usage from "./frame.usage.json";
 
 const SHELL = "flex-wrap:wrap border-width:1 border-color:neutral-500 rd:4x overflow:hidden overflow-wrap:anywhere bg-color:neutral-100 text-color:neutral-950";
 const FRAME = "max-w:100% border-e-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950";
-const NAV_LINK = "look-ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible";
+const NAV_LINK = "ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible";
 
 function ToggleableFrame() {
   const [open, setOpen] = useState(true);
@@ -114,7 +114,7 @@ const rows = [
           </nav>
           <div className="frame-main flex:[1_1_14rem] p:4 p:3@!sm">
             {/* biome-ignore lint/a11y/noNoninteractiveTabindex: this named overflow specimen must remain keyboard-scrollable. */}
-            <section aria-label="Wide report content" className="scroll-x look-ring@focus-visible" tabIndex={0}>
+            <section aria-label="Wide report content" className="scroll-x ring@focus-visible" tabIndex={0}>
               <p className="prose-2x m:0 white-space:nowrap text-color:neutral-900">A single unbreakable line of tabular content that is far wider than the column it sits in</p>
             </section>
           </div>

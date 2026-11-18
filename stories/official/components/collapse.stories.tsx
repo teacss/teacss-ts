@@ -31,11 +31,11 @@ const rows = [
       caption: "collapse-motion · collapse-marker-reset · collapse-chevron — native disclosure without prescribed spacing; reduced motion stays instant",
       node: (
         <details className={`collapse-motion ${SURFACE} w:[22rem] max-w:100%`}>
-          <summary className="collapse-marker-reset collapse-chevron look-ring@focus-visible stack-row juc:space-between gap:3 p:4 cursor:pointer">Native height animation</summary>
+          <summary className="collapse-marker-reset collapse-chevron ring@focus-visible stack-row juc:space-between gap:3 p:4 cursor:pointer">Native height animation</summary>
           <div className={`p:4 ${BODY}`}>
             <p>Use these fragments without the grid-based collapse class.</p>
             <details className="collapse-motion m-t:3">
-              <summary className="collapse-marker-reset collapse-chevron look-ring@focus-visible stack-row juc:space-between gap:3 cursor:pointer">Independent nested disclosure</summary>
+              <summary className="collapse-marker-reset collapse-chevron ring@focus-visible stack-row juc:space-between gap:3 cursor:pointer">Independent nested disclosure</summary>
               <p className="p-y:3">Only this summary responds to this details element.</p>
             </details>
           </div>

@@ -27,7 +27,7 @@ function LiveToast() {
       </span>
       <div className="toast" hidden={!shown}>
         <ul className="toast-list">
-          <li className="toast-motion toast--shown@data-[state=open] look-faded-down@data-[state=open]@starting" data-state={shown ? "open" : undefined}>
+          <li className="toast-motion toast--shown@data-[state=open] faded-down@data-[state=open]@starting" data-state={shown ? "open" : undefined}>
             <div className={`alert ${tone.text}`}>
               <span aria-hidden="true">{TOAST_MESSAGE}</span>
               <button className={`btn btn--outline`} onClick={dismiss} type="button">
@@ -44,7 +44,7 @@ function LiveToast() {
 const rows = [
   specimenRow("live", [
     {
-      caption: "toast · toast-list · toast-motion · toast--shown — the consumer attaches toast--shown and look-faded-down@…@starting to its own open attribute; a stable live region announces the notification",
+      caption: "toast · toast-list · toast-motion · toast--shown — the consumer attaches toast--shown and faded-down@…@starting to its own open attribute; a stable live region announces the notification",
       node: <LiveToast />,
     },
   ]),
@@ -103,10 +103,10 @@ const rows = [
         <div className={VIEWPORT}>
           <div className="toast pos:absolute">
             <ul className="toast-list">
-              <li className={`${CHIP} toast-motion toast--shown@data-[state=open] look-faded-down@data-[state=open]@starting`} data-state="open">
+              <li className={`${CHIP} toast-motion toast--shown@data-[state=open] faded-down@data-[state=open]@starting`} data-state="open">
                 Message sent
               </li>
-              <li className={`${CHIP} toast-motion toast--shown@data-[state=open] look-faded-down@data-[state=open]@starting`} data-state="open">
+              <li className={`${CHIP} toast-motion toast--shown@data-[state=open] faded-down@data-[state=open]@starting`} data-state="open">
                 New mail arrived
               </li>
             </ul>

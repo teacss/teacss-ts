@@ -42,7 +42,7 @@ test("large buttons use a 48px floor, 18px text, and 24px inline padding", async
 });
 
 test("button hover transitions never delay the focus outline", async () => {
-  const { css } = await generator.generate("btn look-ring-shadow@focus-visible", { preflights: false });
+  const { css } = await generator.generate("btn ring-shadow@focus-visible", { preflights: false });
   expect(css).not.toMatch(/transition-property:[^;]*outline-color/);
   expect(css).toContain("outline-color:Highlight");
   expect(css).toContain("outline-color:var(--color-focused-900)");

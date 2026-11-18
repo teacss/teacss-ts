@@ -6,17 +6,17 @@ import { transform } from "lightningcss";
 import { presetOfficial, shortcuts } from "../src";
 
 const baseline =
-  "look-ring@focus-visible look-ring-flat@focus-visible look-ring-inset@focus-visible look-ring@[&:has(>:is(input,textarea,select):focus-visible)] btn field-base card card-header card-title card-body popover-content popover-header popover-title popover-description popover-content--block-end dropdown-panel dropdown-panel--popover dropdown-panel--floating dropdown-content surface-popup content-wrap content-inline-bounds";
+  "ring@focus-visible ring-flat@focus-visible ring-inset@focus-visible ring@[&:has(>:is(input,textarea,select):focus-visible)] btn field-base card card-header card-title card-body popover-content popover-header popover-title popover-description popover-content--block-end dropdown-panel dropdown-panel--popover dropdown-panel--floating dropdown-content surface-popup content-wrap content-inline-bounds";
 const samples = {
   baseline,
   "atomic-content": "d:flex flex-direction:column gap:4 p:4",
   "overlay-content": "overlay-content",
   "atomic-focus": "outline-style:none@focus-visible shadow-outline-width:2@focus-visible shadow-outline-offset:1@focus-visible outline-width:2@focus-visible@forced-colors outline-style:solid@focus-visible@forced-colors outline-offset:1@focus-visible@forced-colors outline-color:[Highlight]@focus-visible@forced-colors",
-  "look-ring-shadow": "look-ring-shadow@focus-visible",
-  "look-ring-shadow-flat": "look-ring-shadow-flat@focus-visible",
-  combined: `${baseline} overlay-content look-ring-shadow@focus-visible look-ring-shadow-flat@focus-visible`,
+  "ring-shadow": "ring-shadow@focus-visible",
+  "ring-shadow-flat": "ring-shadow-flat@focus-visible",
+  combined: `${baseline} overlay-content ring-shadow@focus-visible ring-shadow-flat@focus-visible`,
 };
-const presets = (legacy = false) => [presetStandard({ preflight: "on-demand" }) as unknown as Preset<Theme>, legacy ? { ...presetOfficial(), shortcuts: shortcuts.filter(([name]) => !["look-ring-shadow", "look-ring-shadow-flat", "overlay-content"].includes(String(name))) } : presetOfficial()];
+const presets = (legacy = false) => [presetStandard({ preflight: "on-demand" }) as unknown as Preset<Theme>, legacy ? { ...presetOfficial(), shortcuts: shortcuts.filter(([name]) => !["ring-shadow", "ring-shadow-flat", "overlay-content"].includes(String(name))) } : presetOfficial()];
 const generator = await createGenerator<Theme>({ presets: presets() });
 const sizes: Record<string, unknown> = {};
 for (const [name, input] of Object.entries(samples)) {

@@ -10,19 +10,19 @@ const css = async (input: string) => (await (await generatorPromise).generate(in
 
 describe("Official state looks", () => {
   it("expands each look", async () => {
-    expect(await css("look-dimmed")).toEqual(".look-dimmed{opacity:64%;}");
-    expect(await css("look-faded")).toEqual(".look-faded{opacity:0%;}");
-    expect(await css("look-faded-down")).toContain(".look-faded-down{opacity:0%;--T-translate-y:calc(var(--spacing) * 1);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);}");
-    expect(await css("look-pressed")).toEqual(".look-pressed{scale:96%;}@media (prefers-reduced-motion: reduce){.look-pressed{scale:none;}}");
+    expect(await css("dimmed")).toEqual(".dimmed{opacity:64%;}");
+    expect(await css("faded")).toEqual(".faded{opacity:0%;}");
+    expect(await css("faded-down")).toContain(".faded-down{opacity:0%;--T-translate-y:calc(var(--spacing) * 1);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);}");
+    expect(await css("pressed")).toEqual(".pressed{scale:96%;}@media (prefers-reduced-motion: reduce){.pressed{scale:none;}}");
   });
 
   it("nests a look's guard under the consumer trigger", async () => {
-    expect(await css("look-dimmed@data-disabled")).toEqual(".look-dimmed\\@data-disabled[data-disabled]{opacity:64%;}");
-    expect(await css("look-pressed@data-pressed")).toEqual(".look-pressed\\@data-pressed[data-pressed]{scale:96%;}@media (prefers-reduced-motion: reduce){.look-pressed\\@data-pressed[data-pressed]{scale:none;}}");
+    expect(await css("dimmed@data-disabled")).toEqual(".dimmed\\@data-disabled[data-disabled]{opacity:64%;}");
+    expect(await css("pressed@data-pressed")).toEqual(".pressed\\@data-pressed[data-pressed]{scale:96%;}@media (prefers-reduced-motion: reduce){.pressed\\@data-pressed[data-pressed]{scale:none;}}");
   });
 
   it("keeps one pseudo-element chain for a stacked backdrop look", async () => {
-    const output = await css("look-faded@open@starting@::backdrop");
-    expect(output).toEqual("@starting-style{.look-faded\\@open\\@starting\\@\\:\\:backdrop[open]::backdrop{opacity:0%;}}");
+    const output = await css("faded@open@starting@::backdrop");
+    expect(output).toEqual("@starting-style{.faded\\@open\\@starting\\@\\:\\:backdrop[open]::backdrop{opacity:0%;}}");
   });
 });

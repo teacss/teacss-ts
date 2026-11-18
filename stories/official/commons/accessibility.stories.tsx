@@ -8,33 +8,33 @@ const FRAME = `stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 ${tone.outline
 const rows = [
   specimenRow("focus ring", [
     {
-      caption: "look-ring@focus-visible — Tab to inspect the native keyboard focus indicator.",
+      caption: "ring@focus-visible — Tab to inspect the native keyboard focus indicator.",
       node: (
-        <button className={`look-ring@focus-visible ${FRAME}`} type="button">
+        <button className={`ring@focus-visible ${FRAME}`} type="button">
           Default perimeter
         </button>
       ),
     },
     {
-      caption: "look-ring-flat@focus-visible — Keep the ring on the edge.",
+      caption: "ring-flat@focus-visible — Keep the ring on the edge.",
       node: (
-        <button className={`look-ring-flat@focus-visible ${FRAME}`} type="button">
+        <button className={`ring-flat@focus-visible ${FRAME}`} type="button">
           Flat perimeter
         </button>
       ),
     },
     {
-      caption: "look-ring-inset@focus-visible — Keep the ring inside a clipped container.",
+      caption: "ring-inset@focus-visible — Keep the ring inside a clipped container.",
       node: (
-        <button className={`look-ring-inset@focus-visible ${FRAME}`} type="button">
+        <button className={`ring-inset@focus-visible ${FRAME}`} type="button">
           Inset perimeter
         </button>
       ),
     },
     {
-      caption: "look-ring-solid@focus-visible — Draw a solid focused-900 outline; the focused palette follows primary unless the site binds it.",
+      caption: "ring-solid@focus-visible — Draw a solid focused-900 outline; the focused palette follows primary unless the site binds it.",
       node: (
-        <button className={`look-ring-solid@focus-visible ${FRAME}`} type="button">
+        <button className={`ring-solid@focus-visible ${FRAME}`} type="button">
           Themed focus
         </button>
       ),
@@ -42,25 +42,25 @@ const rows = [
   ]),
   specimenRow("shadow focus", [
     {
-      caption: "look-ring-shadow@focus-visible — Tab for a 2px ring and 1px gap. Set the gap color to this button's surface; forced colors use a native Highlight outline.",
+      caption: "ring-shadow@focus-visible — Tab for a 2px ring and 1px gap. Set the gap color to this button's surface; forced colors use a native Highlight outline.",
       node: (
-        <button className={`look-ring-shadow@focus-visible shadow:1x shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100 bg-color:neutral-100 ${FRAME}`} type="button">
+        <button className={`ring-shadow@focus-visible shadow:1x shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100 bg-color:neutral-100 ${FRAME}`} type="button">
           Shadow perimeter
         </button>
       ),
     },
     {
-      caption: "look-ring-shadow-flat@focus-visible — Independent edge mode without a gap. Select one focus mode per control; allow space outside its border.",
+      caption: "ring-shadow-flat@focus-visible — Independent edge mode without a gap. Select one focus mode per control; allow space outside its border.",
       node: (
-        <button className={`look-ring-shadow-flat@focus-visible shadow:1x shadow-outline-color:focused-900 ${FRAME}`} type="button">
+        <button className={`ring-shadow-flat@focus-visible shadow:1x shadow-outline-color:focused-900 ${FRAME}`} type="button">
           Shadow edge
         </button>
       ),
     },
     {
-      caption: "look-ring-shadow@focus-within — The same ring on a wrapper whenever focus is anywhere inside it, such as a field shell around its input.",
+      caption: "ring-shadow@focus-within — The same ring on a wrapper whenever focus is anywhere inside it, such as a field shell around its input.",
       node: (
-        <label className={`look-ring-shadow@focus-within d:flex gap:2 ali:center rd:4x border-width:1 border-color:neutral-500 shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100 bg-color:neutral-100 p-x:3 p-y:1`}>
+        <label className={`ring-shadow@focus-within d:flex gap:2 ali:center rd:4x border-width:1 border-color:neutral-500 shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100 bg-color:neutral-100 p-x:3 p-y:1`}>
           <span>Search</span>
           <input className="min-w:0 flex:1 border-width:0 bg-color:transparent outline-style:none" type="search" />
         </label>
@@ -69,9 +69,9 @@ const rows = [
   ]),
   specimenRow("focus on a wrapper", [
     {
-      caption: "look-ring@[&:has(>:is(input,textarea,select):focus-visible)] — the trigger sits on the hidden input, so it goes inside :has(); the wrapper shows the ring.",
+      caption: "ring@[&:has(>:is(input,textarea,select):focus-visible)] — the trigger sits on the hidden input, so it goes inside :has(); the wrapper shows the ring.",
       node: (
-        <label className={`look-ring@[&:has(>:is(input,textarea,select):focus-visible)] ${FRAME}`}>
+        <label className={`ring@[&:has(>:is(input,textarea,select):focus-visible)] ${FRAME}`}>
           <input className="sr-only" type="checkbox" />
           <span aria-hidden="true" className="d:none d:inline@[input:checked~&]">
             ✓
@@ -96,7 +96,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--accessibility", rows, ["look-ring", "look-ring-flat", "look-ring-inset", "look-ring-solid", "look-ring-shadow", "look-ring-shadow-flat", "look-ring-shadow-within", "focus-on-a-wrapper", "sr-only-sr-visible"], usage, "accessibility"),
+  ...officialStory("official-commons--accessibility", rows, ["ring", "ring-flat", "ring-inset", "ring-solid", "ring-shadow", "ring-shadow-flat", "ring-shadow-within", "focus-on-a-wrapper", "sr-only-sr-visible"], usage, "accessibility"),
 });
 
 export const Accessibility = meta.story({ name: "accessibility" });

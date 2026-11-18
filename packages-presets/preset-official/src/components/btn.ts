@@ -12,7 +12,7 @@ export const btnShortcuts: CustomShortcut[] = [
       controlInline("p-inline", 3),
       controlBlock("p-block", 1),
       "decoration-line:none",
-      "look-ring-solid@[:where(&:focus-visible)]",
+      "ring-solid@[:where(&:focus-visible)]",
       "transition-property:[color,background-color,border-color]",
       "transition-duration:100",
       "transition:none@active",

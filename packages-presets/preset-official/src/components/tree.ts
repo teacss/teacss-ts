@@ -6,7 +6,7 @@ export const treeShortcuts: CustomShortcut[] = [
   ["tree-item", ["stack-column", "gap:0", "min-inline-size:0"]],
   ["tree-row", ["stack-row", "ali:center", "gap:2", "min-inline-size:0", "min-h:6", "rd:1x", "p-x:1.5", "p-y:0.5"]],
   ["tree-disclosure", ["collapse-folds", "min-inline-size:0"]],
-  ["tree-summary", ["tree-row", "collapse-marker-reset", "look-ring@focus-visible", "cursor:pointer"]],
+  ["tree-summary", ["tree-row", "collapse-marker-reset", "ring@focus-visible", "cursor:pointer"]],
   ["tree-spacer", ["flex-shrink:0", "w:3.5"]],
   [
     "tree-chevron",
@@ -48,5 +48,5 @@ export const treeShortcuts: CustomShortcut[] = [
       '$teacss-official-tree-level:[15]@[tr[aria-level="16"]_&]',
     ],
   ],
-  ["treegrid-toggle", ["center-flex-inline", "flex-shrink:0", "size:5", "rd:1x", "cursor:pointer", "bg-color:neutral-400@hover@hover-hover", "look-ring-solid@[:where(&:focus-visible)]"]],
+  ["treegrid-toggle", ["center-flex-inline", "flex-shrink:0", "size:5", "rd:1x", "cursor:pointer", "bg-color:neutral-400@hover@hover-hover", "ring-solid@[:where(&:focus-visible)]"]],
 ];

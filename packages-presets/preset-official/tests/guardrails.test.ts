@@ -43,7 +43,7 @@ test("phone mockup content remains safely centered and keyboard scrollable", () 
   const source = readFileSync(join(STORIES, "components/mockup.stories.tsx"), "utf8");
   expect(source.includes('aria-label="Phone display content"')).toEqual(true);
   expect(source.includes("juc:safe-center")).toEqual(true);
-  expect(source.includes("scroll-y look-ring-inset@focus-visible rd:inherit")).toEqual(true);
+  expect(source.includes("scroll-y ring-inset@focus-visible rd:inherit")).toEqual(true);
 });
 
 test("Arabic specimens declare language independently of direction", () => {
@@ -351,7 +351,7 @@ describe("commons shortcut ownership", () => {
 
   test("owns repeated cross-component foundations under commons", () => {
     const expected = {
-      "checkable-base": `look-dimmed@disabled cursor:not-allowed@disabled look-dimmed@aria-disabled cursor:not-allowed@aria-disabled appearance:none box-sizing:border-box d:inline-block pos:relative vertical-align:middle flex-shrink:0 cursor:pointer`,
+      "checkable-base": `dimmed@disabled cursor:not-allowed@disabled dimmed@aria-disabled cursor:not-allowed@aria-disabled appearance:none box-sizing:border-box d:inline-block pos:relative vertical-align:middle flex-shrink:0 cursor:pointer`,
       "scroll-x": "min-w:0 overflow-x:auto overscroll-behavior-x:contain",
       "scroll-y": "min-h:0 overflow-y:auto overscroll-behavior-y:contain",
       "text-balance": "text-wrap:balance overflow-wrap:anywhere",
@@ -1200,7 +1200,7 @@ describe("catalogue correctness", () => {
     const transition = /transition:\[([^\]]+)\]/u.exec(body)?.[1] ?? "";
 
     expect(body).toContain("vis:hidden");
-    expect(body).toContain("look-shown@open");
+    expect(body).toContain("shown@open");
     expect(body).not.toContain("data-open");
     expect(transition).toContain("visibility_150ms_ease-out");
   });
@@ -1370,7 +1370,7 @@ describe("catalogue correctness", () => {
     expect(story).toContain("hidden={!shown}");
     expect(story.includes("max-w:100% white-space:normal h:auto h:auto@sm")).toEqual(true);
     expect(story.includes('aria-label="FAB pointer interaction diagram"')).toEqual(true);
-    expect(story.includes("scroll-x w:100% max-w:100% container-type:inline-size look-ring@focus-visible")).toEqual(true);
+    expect(story.includes("scroll-x w:100% max-w:100% container-type:inline-size ring@focus-visible")).toEqual(true);
     expect(story.includes("max-w:100cqi")).toEqual(true);
     expect(story.includes('scrollIntoView({ block: "nearest", inline: "nearest" })')).toEqual(true);
   });
@@ -1482,15 +1482,15 @@ describe("catalogue correctness", () => {
   test("vertical article has an explicitly named keyboard scroll region", () => {
     const story = readFileSync(join(STORIES, "_prose/ProseChineseDemo.tsx"), "utf8");
     expect(story.includes(`aria-label={\`Vertical \${script} Chinese passage\`}`)).toEqual(true);
-    expect(story.includes("overflow-x:auto look-ring@focus-visible`} tabIndex={0}")).toEqual(true);
+    expect(story.includes("overflow-x:auto ring@focus-visible`} tabIndex={0}")).toEqual(true);
     expect(story.includes('<section dir="rtl" aria-label=')).toEqual(true);
     expect(story.includes('<article dir="ltr" lang=')).toEqual(true);
   });
 
   test("horizontal step specimens expose keyboard scrolling at large text sizes", () => {
     const story = readFileSync(join(STORIES, "components/steps.stories.tsx"), "utf8");
-    expect(story.includes('aria-label="Checkout steps" className="step-group look-ring@focus-visible" tabIndex={0}')).toEqual(true);
-    expect(story.includes('aria-label="Step connector example" className="step-group look-ring@focus-visible" tabIndex={0}')).toEqual(true);
+    expect(story.includes('aria-label="Checkout steps" className="step-group ring@focus-visible" tabIndex={0}')).toEqual(true);
+    expect(story.includes('aria-label="Step connector example" className="step-group ring@focus-visible" tabIndex={0}')).toEqual(true);
   });
 
   test("chat conversation specimens expose list semantics", () => {
@@ -1536,7 +1536,7 @@ describe("catalogue correctness", () => {
     const body = shortcuts["control-base"] ?? "";
 
     expect(body).toContain("pointer-events:none@disabled");
-    expect(body).toContain("look-dimmed@aria-disabled");
+    expect(body).toContain("dimmed@aria-disabled");
     expect(body).not.toContain("pointer-events:none@aria-disabled");
   });
 
@@ -1624,7 +1624,7 @@ describe("catalogue correctness", () => {
     // Existing controls retain their focus outline. The two shadow-ring looks
     // may suppress it (forced colors restore a system outline), and input-shell
     // removes its inner control's outline because the shell draws the ring.
-    const optIn = new Set(["look-ring-shadow", "look-ring-shadow-flat"]);
+    const optIn = new Set(["ring-shadow", "ring-shadow-flat"]);
     const SUPPRESSES = /^outline(?:-style)?:none!?$/u;
 
     const offenders = Object.entries(shortcuts)
@@ -1633,7 +1633,7 @@ describe("catalogue correctness", () => {
       .filter(({ name, token }) => !(name === "input-shell" && token === "outline-style:none@[:where(&)_>_:is(input,textarea)]"));
 
     expect(offenders).toEqual([]);
-    expect(shortcuts["input-shell"]).toContain("look-ring-solid@[:where(&:has(>:is(input,textarea):focus-visible))]");
+    expect(shortcuts["input-shell"]).toContain("ring-solid@[:where(&:has(>:is(input,textarea):focus-visible))]");
     for (const name of optIn) {
       const body = shortcuts[name] ?? "";
       expect(body.split(/\s+/u).filter((token) => SUPPRESSES.test(token.split("@")[0] ?? ""))).toEqual(["outline-style:none"]);
