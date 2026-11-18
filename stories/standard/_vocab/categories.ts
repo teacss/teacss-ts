@@ -131,10 +131,10 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   sizing: [
-    { property: "width", prefixes: ["w", "min-w"], values: preferredSizingReferenceValues, globals: true },
-    { property: "width", prefixes: ["max-w"], values: maximumSizingReferenceValues, globals: true },
-    { property: "height", prefixes: ["h", "min-h"], values: preferredSizingReferenceValues, globals: true },
-    { property: "height", prefixes: ["max-h"], values: maximumSizingReferenceValues, globals: true },
+    { property: "width", prefixes: ["w", "min-w"], values: preferredSizingReferenceValues, globals: true, allowEquivalentDeclarations: true },
+    { property: "width", prefixes: ["max-w"], values: maximumSizingReferenceValues, globals: true, allowEquivalentDeclarations: true },
+    { property: "height", prefixes: ["h", "min-h"], values: preferredSizingReferenceValues, globals: true, allowEquivalentDeclarations: true },
+    { property: "height", prefixes: ["max-h"], values: maximumSizingReferenceValues, globals: true, allowEquivalentDeclarations: true },
     { property: "inline-size", prefixes: ["inline-size", "min-inline-size"], values: preferredSizingReferenceValues, globals: true },
     { property: "inline-size", prefixes: ["max-inline-size"], values: maximumSizingReferenceValues, globals: true },
     { property: "block-size", prefixes: ["block-size", "min-block-size"], values: preferredSizingReferenceValues, globals: true },

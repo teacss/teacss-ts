@@ -236,7 +236,7 @@ describe("scrollbar", () => {
 });
 
 describe("scrollbar-thumb / scrollbar-track (composable halves of scrollbar-color)", () => {
-  const COMPOSITE = "scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);";
+  const COMPOSITE = "scrollbar-color:var(--T-scrollbar-thumb, currentColor) var(--T-scrollbar-track, transparent);";
   assertRule("scrollbar-thumb:red-500", `.scrollbar-thumb\\:red-500{--T-scrollbar-thumb:var(--color-red-500);${COMPOSITE}}`);
   assertRule("scrollbar-thumb:black", `.scrollbar-thumb\\:black{--T-scrollbar-thumb:black;${COMPOSITE}}`);
   assertRule("scrollbar-thumb:current", `.scrollbar-thumb\\:current{--T-scrollbar-thumb:currentColor;${COMPOSITE}}`);

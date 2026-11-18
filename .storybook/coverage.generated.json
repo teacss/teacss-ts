@@ -25941,7 +25941,7 @@
           },
           "expected": {
             "code": "<div\n  className=\"scrollbar-thumb:ink-100\"\n  style={{\"maxWidth\":\"100%\",\"width\":320,\"height\":128,\"overflow\":\"auto\",\"border\":\"1px solid var(--color-neutral-500)\"}}\n>\n  <div\n    style={{\"minWidth\":400,\"minHeight\":280,\"padding\":16,\"background\":\"linear-gradient(var(--color-primary-200),var(--color-primary-500))\"}}\n  >\n    Scroll this sample to inspect the target’s behavior.\n  </div>\n</div>",
-            "css": "/* layer: utilities */\n.scrollbar-thumb\\:ink-100{--T-scrollbar-thumb:var(--color-ink-100);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);}",
+            "css": "/* layer: utilities */\n.scrollbar-thumb\\:ink-100{--T-scrollbar-thumb:var(--color-ink-100);scrollbar-color:var(--T-scrollbar-thumb, currentColor) var(--T-scrollbar-track, transparent);}",
             "preview": "<div class=\"scrollbar-thumb:ink-100\" data-learning-target=\"\" style=\"max-width:100%;width:320px;height:128px;overflow:auto;border:1px solid var(--color-neutral-500)\"><div style=\"min-width:400px;min-height:280px;padding:16px;background:linear-gradient(var(--color-primary-200),var(--color-primary-500))\">Scroll this sample to inspect the target’s behavior.</div></div>",
             "tokens": [
               "scrollbar-thumb:ink-100"
@@ -25991,7 +25991,7 @@
           },
           "expected": {
             "code": "<div\n  className=\"scrollbar-track:ink-100\"\n  style={{\"maxWidth\":\"100%\",\"width\":320,\"height\":128,\"overflow\":\"auto\",\"border\":\"1px solid var(--color-neutral-500)\"}}\n>\n  <div\n    style={{\"minWidth\":400,\"minHeight\":280,\"padding\":16,\"background\":\"linear-gradient(var(--color-primary-200),var(--color-primary-500))\"}}\n  >\n    Scroll this sample to inspect the target’s behavior.\n  </div>\n</div>",
-            "css": "/* layer: utilities */\n.scrollbar-track\\:ink-100{--T-scrollbar-track:var(--color-ink-100);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);}",
+            "css": "/* layer: utilities */\n.scrollbar-track\\:ink-100{--T-scrollbar-track:var(--color-ink-100);scrollbar-color:var(--T-scrollbar-thumb, currentColor) var(--T-scrollbar-track, transparent);}",
             "preview": "<div class=\"scrollbar-track:ink-100\" data-learning-target=\"\" style=\"max-width:100%;width:320px;height:128px;overflow:auto;border:1px solid var(--color-neutral-500)\"><div style=\"min-width:400px;min-height:280px;padding:16px;background:linear-gradient(var(--color-primary-200),var(--color-primary-500))\">Scroll this sample to inspect the target’s behavior.</div></div>",
             "tokens": [
               "scrollbar-track:ink-100"

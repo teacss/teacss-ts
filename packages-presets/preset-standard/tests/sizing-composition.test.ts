@@ -37,7 +37,7 @@ for (const [combined, _first, _second, firstProperty, secondProperty] of familie
     const keyword = combined.startsWith("max-") ? "none" : "auto";
     assertRule(`${combined}:[${keyword}]`, `.${escapeSelector(`${combined}:[${keyword}]`)}{${firstProperty}:${keyword};${secondProperty}:${keyword};}`);
     assertRule(`${combined}:24px!`, `.${escapeSelector(`${combined}:24px!`)}{${firstProperty}:24px !important;${secondProperty}:24px !important;}`);
-    const screen = combined.includes("dimensions") ? ["100vw", "100vh"] : ["100vi", "100vb"];
+    const screen = combined.includes("dimensions") ? ["100dvw", "100dvh"] : ["100dvi", "100dvb"];
     assertRule(`${combined}:screen`, `.${escapeSelector(`${combined}:screen`)}{${firstProperty}:${screen[0]};${secondProperty}:${screen[1]};}`);
   });
 }

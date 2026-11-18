@@ -4,7 +4,7 @@ import { splitTopLevelWhitespace } from "@teacss/rule-helpers/css-syntax";
 import { resolveStopColor } from "../helpers";
 import type { Theme } from "../types";
 
-const SCROLLBAR_COLOR_COMPOSITE = "var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent)";
+const SCROLLBAR_COLOR_COMPOSITE = "var(--T-scrollbar-thumb, currentColor) var(--T-scrollbar-track, transparent)";
 
 function scrollbarColor([, value]: RegExpMatchArray) {
   if (value === "auto" || h.global(value) != null) return { "scrollbar-color": value };

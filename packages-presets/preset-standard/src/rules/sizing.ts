@@ -25,7 +25,7 @@ function resolveSize(theme: Theme, axis: "w" | "h", value: string, kind: SizeKin
     case "min":
       return `${value}-content`;
     case "screen":
-      return axis === "w" ? "100vw" : "100vh";
+      return axis === "w" ? "100dvw" : "100dvh";
     case "stretch":
       return "stretch";
     case "contain":
@@ -90,8 +90,8 @@ export const sizing: Rule<Theme>[] = [
     ([, mm, family, value]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       const kind: SizeKind = mm === "min" ? "minimum" : mm === "max" ? "maximum" : "preferred";
       const logical = family === "size";
-      const first = logical && value === "screen" ? "100vi" : resolveSize(theme, "w", value, kind);
-      const second = logical && value === "screen" ? "100vb" : resolveSize(theme, "h", value, kind);
+      const first = logical && value === "screen" ? "100dvi" : resolveSize(theme, "w", value, kind);
+      const second = logical && value === "screen" ? "100dvb" : resolveSize(theme, "h", value, kind);
       if (first == null || second == null) return;
       const prefix = mm ? `${mm}-` : "";
       return logical
@@ -139,7 +139,7 @@ export const sizing: Rule<Theme>[] = [
     ([, mm, axis, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       const logicalAxis = axis as "inline" | "block";
       const kind: SizeKind = mm === "min" ? "minimum" : mm === "max" ? "maximum" : "preferred";
-      const v = s === "screen" ? (logicalAxis === "inline" ? "100vi" : "100vb") : resolveSize(theme, logicalAxis === "inline" ? "w" : "h", s, kind);
+      const v = s === "screen" ? (logicalAxis === "inline" ? "100dvi" : "100dvb") : resolveSize(theme, logicalAxis === "inline" ? "w" : "h", s, kind);
       if (v == null) return;
       return [[`${mm ? `${mm}-` : ""}${logicalAxis}-size`, v]];
     },

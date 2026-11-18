@@ -9,7 +9,7 @@ describe("scrollbars", () => {
   assertRule("scrollbar-gutter:[both-edges_stable]", ".scrollbar-gutter\\:\\[both-edges_stable\\]{scrollbar-gutter:both-edges stable;}");
   assertRule("scrollbar-gutter:[auto_stable_both-edges]", "");
   assertRule("scrollbar-gutter:[stable_both-edges]", ".scrollbar-gutter\\:\\[stable_both-edges\\]{scrollbar-gutter:stable both-edges;}");
-  assertRule("scrollbar-thumb:blue-500", ".scrollbar-thumb\\:blue-500{--T-scrollbar-thumb:var(--color-blue-500);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);}");
+  assertRule("scrollbar-thumb:blue-500", ".scrollbar-thumb\\:blue-500{--T-scrollbar-thumb:var(--color-blue-500);scrollbar-color:var(--T-scrollbar-thumb, currentColor) var(--T-scrollbar-track, transparent);}");
   assertRule("scrollbar-thumb:inherit/50", "");
   // Slot prefixes reject CSS-wide values; scrollbar-color: carries them.
   assertRule("scrollbar-thumb:inherit", "");
