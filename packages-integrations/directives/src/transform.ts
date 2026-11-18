@@ -1,4 +1,4 @@
-import { blankLineComments, type CssDialect, cssDialectOf } from "@teacss/config";
+import { blankLineComments, type CssDialect, cssDialectOf, stylusTokenEnd } from "@teacss/config";
 import type { MagicStringLike, StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { toArray } from "@teacss/core";
 import { hasIconFn, hasThemeFn, transformThemeString } from "@teacss/rule-helpers";
@@ -6,7 +6,7 @@ import type { FunctionNode } from "css-tree";
 import { type ApplyTarget, applyNoHostError, Enclosing, handleApply, placeStandalone } from "./apply";
 import { hasPseudoElement } from "./apply-core";
 import { generateApplyPreflights } from "./apply-preflights";
-import { type AtRuleItem, blockItems, type CallItem, type CssItem, CssSyntaxError, type DeclarationItem, MAX_CSS_NESTING, opensUrl, parseItems, type RuleItem, type Span, stringEnd, syntaxProblem, urlEnd } from "./css-items";
+import { type AtRuleItem, blockItems, type CallItem, type CssItem, CssSyntaxError, type DeclarationItem, MAX_CSS_NESTING, opensUrl, type Preprocessor, parseItems, type RuleItem, type Span, stringEnd, syntaxProblem, urlEnd } from "./css-items";
 import { findFunctionNodes, isReadableCall } from "./function-core";
 import { handleFunction } from "./functions";
 import { handleScreen } from "./screen";
@@ -78,7 +78,7 @@ function opensWith(line: string, directive: string): boolean {
 
 /** Whether a directive opens a line inside a statement, which only indentation can have put under its head. */
 function hasIndentedDirective(source: string, start: number, end: number, directives: readonly string[]): boolean {
-  return parseItems(source, start, end, true).some((item) => {
+  return parseItems(source, start, end, "stylus").some((item) => {
     const block = item.kind === "rule" || item.kind === "at-rule" ? item.block : undefined;
     const continuation = blankNestedText(source.slice(item.start, block?.[0] ?? item.end))
       .split("\n")
@@ -103,13 +103,14 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
   if (!hasApply && !hasFn && !hasScreen) return;
   if (preprocessor === "sass") throw new Error(`TeaCSS directives need braces; indented Sass is not supported, write it as SCSS${filename ? ` in ${filename}` : ""}`);
   // Read as teacss-rs parses it, which also bounds the nesting the walk recurses through.
-  const problem = syntaxProblem(source, preprocessor !== undefined);
+  const syntax: Preprocessor = preprocessor === undefined ? false : preprocessor === "styl" || preprocessor === "stylus" ? "stylus" : true;
+  const problem = syntaxProblem(source, syntax);
   if (problem) throw new Error(`${problem}${filename ? ` in ${filename}` : ""}`);
   if ((preprocessor === "styl" || preprocessor === "stylus") && hasIndentedDirective(source, 0, source.length, ["@apply", "@screen", ...applyVariable])) throw new Error(`TeaCSS directives need braces; indented Stylus is not supported, write it with braces${filename ? ` in ${filename}` : ""}`);
 
   const applyUtilities = new Map<number, StringifiedUtil[]>();
   const hoisted: string[] = [];
-  const walkState: Walk = { options, applyVariable, generator, code, source, filename, preprocessor: preprocessor !== undefined, applyUtilities, hoisted, nesting: "top-level", literalColors: false, hasApply, hasScreen, hasFn, stripped, depth: 0 };
+  const walkState: Walk = { options, applyVariable, generator, code, source, filename, preprocessor: syntax, applyUtilities, hoisted, nesting: "top-level", literalColors: false, hasApply, hasScreen, hasFn, stripped, depth: 0 };
   try {
     await walkItems(walkState, parseItems(source, 0, source.length, walkState.preprocessor, true), undefined);
   } catch (error) {
@@ -222,6 +223,7 @@ function blankNestedText(prelude: string): string {
     if (character === '"' || character === "'") end = stringEnd(prelude, index, prelude.length);
     else if (character === "[") end = groupEnd(prelude, index, "[", "]");
     else if ((character === "#" || character === "@") && prelude[index + 1] === "{") end = groupEnd(prelude, index + 1, "{", "}");
+    else if (character === "{" && stylusTokenEnd(prelude, index, prelude.length) !== undefined) end = groupEnd(prelude, index, "{", "}");
     else if (prelude.startsWith("/*", index)) {
       const close = prelude.indexOf("*/", index + 2);
       end = close === -1 ? prelude.length : close + 2;
@@ -355,7 +357,7 @@ function walkRule(walk: Walk, item: RuleItem) {
 async function walkRuleBody(walk: Walk, item: RuleItem) {
   const prelude = await walkHead(walk, item.prelude);
   if (walk.preprocessor && isLessMixinOrGuard(prelude)) return walkIncludedBody(walk, item.block);
-  if (walk.hasApply && containsApplySyntax(walk, [item.start, item.end])) return walkApplyBlock(walk, { kind: "rule", rule: item, selector: prelude, enclosing: walk.enclosing?.nested(prelude, walk.preprocessor) });
+  if (walk.hasApply && containsApplySyntax(walk, [item.start, item.end])) return walkApplyBlock(walk, { kind: "rule", rule: item, selector: prelude, enclosing: walk.enclosing?.nested(prelude, walk.preprocessor !== false) });
   await within(walk, { nesting: insideRule(walk.nesting), enclosing: walk.enclosing }, () => walkItems(walk, parseItems(walk.source, item.block[0], item.block[1], walk.preprocessor), "&"));
 }
 

@@ -125,9 +125,6 @@ export function cssDialectOf(file: string | undefined): CssDialect {
   return extension === "scss" ? "braced" : extension === "less" ? "less" : "indented";
 }
 
-// A name takes any non-ASCII character, as teacss-rs reads it.
-const CUSTOM_PROPERTY_RE = /(--[\w\u0080-\uffff-]*)\s*:/y;
-
 const isLineBreak = (char: string | undefined) => char === "\n" || char === "\r" || char === "\f";
 
 function lineEnd(css: string, start: number): number {
@@ -144,6 +141,57 @@ function opensUrlBefore(css: string, open: number): boolean {
   return open >= 3 && css.slice(open - 3, open).toLowerCase() === "url" && !isNameCharacter(css[open - 4]);
 }
 
+const isAsciiWhitespace = (char: string | undefined) => char === " " || char === "\t" || char === "\n" || char === "\f" || char === "\r";
+
+/**
+ * @internal Where the one-token brace pair opened at `open` closes, as teacss-rs reads it: its content
+ * is not empty and holds no ASCII whitespace, `{`, `}`, `:`, `;`, backslash, quote, parenthesis,
+ * `&`, `@` or `/`. `undefined` when `open` holds no such pair.
+ */
+export function stylusTokenEnd(text: string, open: number, limit: number): number | undefined {
+  if (text[open] !== "{") return undefined;
+  for (let index = open + 1; index < limit; index++) {
+    const char = text[index]!;
+    if (isAsciiWhitespace(char) || "{}:;\\\"'()&@/".includes(char)) return char === "}" && index > open + 1 ? index : undefined;
+  }
+  return undefined;
+}
+
+/**
+ * @internal Where the Stylus interpolation opened at `open` closes: a one-token brace pair, unless it is
+ * detached, with whitespace or nothing before its `{` and only spaces and tabs between its `}` and
+ * a line break, `;`, `}` or the end of the text, which makes it a block such as `b {c}`.
+ */
+export function stylusInterpolationEnd(text: string, open: number, limit: number): number | undefined {
+  const close = stylusTokenEnd(text, open, limit);
+  if (close === undefined) return undefined;
+  const detached = open === 0 || isAsciiWhitespace(text[open - 1]);
+  let next = close + 1;
+  while (next < limit && (text[next] === " " || text[next] === "\t")) next++;
+  const ends = next >= limit || "\n\r\f;}".includes(text[next]!);
+  return detached && ends ? undefined : close;
+}
+
+/** Where an interpolation in a custom property's name opened at `index` closes: Sass `#{…}`, or in an indented dialect a Stylus pair. */
+function nameInterpolationEnd(css: string, index: number, dialect: CssDialect): number | undefined {
+  if (!(css[index] === "#" && css[index + 1] === "{")) return dialect === "indented" ? stylusInterpolationEnd(css, index, css.length) : undefined;
+  let depth = 0;
+  for (let at = index + 1; at < css.length; at++) {
+    const char = css[at]!;
+    if (char === "\\") at++;
+    else if (char === '"' || char === "'") {
+      at++;
+      while (at < css.length && css[at] !== char) {
+        if (isLineBreak(css[at])) return undefined;
+        at += css[at] === "\\" ? 2 : 1;
+      }
+    } else if (char === "{") depth++;
+    else if (char === "}" && --depth === 0) return at;
+    else if (char === ";" || isLineBreak(char)) return undefined;
+  }
+  return undefined;
+}
+
 /** The apply variable teacss-rs blanks the comments of. */
 const isAtApply = (name: string) => name === "--at-apply";
 
@@ -156,11 +204,21 @@ const isAtApply = (name: string) => name === "--at-apply";
  */
 export function customPropertyValueEnd(css: string, start: number, dialect: CssDialect, blanksValue: (name: string) => boolean = isAtApply): number {
   if (dialect === "less" || css[start] !== "-" || css[start + 1] !== "-") return start;
-  CUSTOM_PROPERTY_RE.lastIndex = start;
-  const declared = CUSTOM_PROPERTY_RE.exec(css);
-  if (!declared || blanksValue(declared[1]!)) return start;
+  let nameEnd = start + 2;
+  while (nameEnd < css.length) {
+    if (isNameCharacter(css[nameEnd])) nameEnd++;
+    else {
+      const close = nameInterpolationEnd(css, nameEnd, dialect);
+      if (close === undefined) break;
+      nameEnd = close + 1;
+    }
+  }
+  if (blanksValue(css.slice(start, nameEnd))) return start;
+  let colon = nameEnd;
+  while (colon < css.length && /\s/.test(css[colon]!)) colon++;
+  if (css[colon] !== ":") return start;
   let depth = 0;
-  for (let i = CUSTOM_PROPERTY_RE.lastIndex; i < css.length; i++) {
+  for (let i = colon + 1; i < css.length; i++) {
     const char = css[i];
     if (char === "\\") i++;
     else if (char === '"' || char === "'") {
@@ -218,8 +276,14 @@ export function blankLineComments(css: string, dialect: CssDialect = "braced", b
     else if (char === "#" && css[i + 1] === "{") {
       interpolations.push(true);
       i++;
-    } else if (char === "{") interpolations.push(false);
-    else if (char === "}") closesInterpolation = interpolations.pop() === true;
+    } else if (char === "{") {
+      const close = dialect === "indented" ? stylusInterpolationEnd(css, i, css.length) : undefined;
+      if (close === undefined) interpolations.push(false);
+      else {
+        closesInterpolation = true;
+        i = close;
+      }
+    } else if (char === "}") closesInterpolation = interpolations.pop() === true;
     const lineBreak = dialect === "indented" && isLineBreak(char);
     if (!(/\s/.test(char) && !lineBreak)) declarationStart = lineBreak || ((char === "{" || char === ";" || char === "}") && !closesInterpolation);
     i++;

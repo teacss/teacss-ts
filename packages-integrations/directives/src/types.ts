@@ -1,5 +1,6 @@
 import type { MagicStringLike, SourceCodeTransformer, StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import type { Enclosing } from "./apply";
+import type { Preprocessor } from "./css-items";
 
 export interface TransformerDirectivesOptions {
   enforce?: SourceCodeTransformer["enforce"];
@@ -38,8 +39,8 @@ export interface TransformerDirectivesContext {
   options: TransformerDirectivesOptions;
   applyVariable: string[];
   filename?: string;
-  /** Sass, Less or Stylus source written with braces. */
-  preprocessor: boolean;
+  /** Sass, Less or Stylus source written with braces; `"stylus"` for Stylus. */
+  preprocessor: Preprocessor;
   /** Applied payloads owned by this stylesheet, keyed by source offset. */
   applyUtilities: Map<number, StringifiedUtil[]>;
   /** At-rules an `@apply` inside a style rule writes, each once, for the end of the stylesheet. */
