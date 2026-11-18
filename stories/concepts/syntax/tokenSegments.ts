@@ -1,4 +1,5 @@
-import { parseClassToken } from "@teacss/core";
+// The core entry pulls node:crypto, which the Storybook bundle cannot load.
+import { parseClassToken } from "../../../packages-engine/core/src/token";
 
 /**
  * Preset-aware token-level syntax highlighting.

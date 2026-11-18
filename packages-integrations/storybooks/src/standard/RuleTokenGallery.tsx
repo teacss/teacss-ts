@@ -1,5 +1,6 @@
 import { createContext, isValidElement, type ReactNode, useContext, useLayoutEffect, useRef, useState } from "react";
-import { SYNTAX_TEXT_CLASS_NAMES, SYNTAX_THEME_CLASS_NAME, type SyntaxColorRole } from "../../../../stories/concepts/syntax/syntaxColors";
+import { SYNTAX_THEME_CLASS_NAME } from "../../../../stories/concepts/syntax/syntaxColors";
+import { TokenText } from "../../../../stories/concepts/syntax/TokenText";
 import { formatCss } from "../../../../stories/standard/_vocab/formatCss";
 import { CopyButton, normalizeLearningArgs, useLearning } from "../learning";
 import { HighlightedCode } from "./CodeHighlight";
@@ -85,126 +86,6 @@ const referenceGroupGuidance: Record<string, string> = {
   "global-keywords": "These CSS-wide values inherit or reset the property through the cascade.",
 };
 
-type SyntaxSegment = {
-  text: string;
-  role: SyntaxColorRole;
-};
-
-function syntaxSegment(text: string, role: SyntaxColorRole): SyntaxSegment {
-  return { text, role };
-}
-
-function mergeSyntaxSegments(segments: SyntaxSegment[]) {
-  const merged: SyntaxSegment[] = [];
-  for (const segment of segments) {
-    const previous = merged.at(-1);
-    if (previous?.role === segment.role) previous.text += segment.text;
-    else merged.push({ ...segment });
-  }
-  return merged;
-}
-
-function readRun(text: string, start: number, stops: Set<string>) {
-  let index = start;
-  while (index < text.length && !stops.has(text[index])) index += 1;
-  return index;
-}
-
-function readName(text: string, start: number) {
-  let index = start;
-  while (index < text.length && /[\w-]/.test(text[index])) index += 1;
-  return index;
-}
-
-function valueSyntaxSegments(value: string, mode: "value" | "condition" = "value") {
-  const segments: SyntaxSegment[] = [];
-  let index = 0;
-  let bracketDepth = 0;
-
-  while (index < value.length) {
-    const char = value[index];
-    if (char === "[") {
-      bracketDepth += 1;
-      segments.push(syntaxSegment(char, "bracket"));
-      index += 1;
-      continue;
-    }
-    if (char === "]") {
-      bracketDepth = Math.max(0, bracketDepth - 1);
-      segments.push(syntaxSegment(char, "bracket"));
-      index += 1;
-      continue;
-    }
-    if (char === "_" && bracketDepth > 0) {
-      segments.push(syntaxSegment(char, "bracket"));
-      index += 1;
-      continue;
-    }
-    if (char === "$") {
-      const next = readName(value, index + 1);
-      segments.push(syntaxSegment(char, "variable"));
-      if (next > index + 1) segments.push(syntaxSegment(value.slice(index + 1, next), mode === "condition" ? "condition" : "value"));
-      index = next;
-      continue;
-    }
-    if (char === "|") {
-      segments.push(syntaxSegment(char, "important"));
-      index += 1;
-      continue;
-    }
-    if (char === "!") {
-      segments.push(syntaxSegment(char, "important"));
-      index += 1;
-      continue;
-    }
-    if (char === "@" && bracketDepth === 0) {
-      segments.push(syntaxSegment(char, "separator"));
-      index += 1;
-      if (value[index] === "!") {
-        segments.push(syntaxSegment("!", "important"));
-        index += 1;
-      }
-      const next = readRun(value, index, new Set(["@"]));
-      if (next > index) segments.push(syntaxSegment(value.slice(index, next), "condition"));
-      index = next;
-      continue;
-    }
-
-    const stops = bracketDepth > 0 ? new Set(["[", "]", "_", "$", "|", "!"]) : new Set(["[", "]", "$", "|", "!", "@"]);
-    const next = readRun(value, index, stops);
-    segments.push(syntaxSegment(value.slice(index, next), mode === "condition" ? "condition" : "value"));
-    index = next;
-  }
-
-  return mergeSyntaxSegments(segments);
-}
-
-function utilitySyntaxSegments(className: string) {
-  const colonIndex = className.indexOf(":");
-  if (colonIndex === -1) {
-    const atIndex = className.indexOf("@");
-    if (atIndex === -1) return [syntaxSegment(className, "bare")];
-    return mergeSyntaxSegments([syntaxSegment(className.slice(0, atIndex), "bare"), ...valueSyntaxSegments(className.slice(atIndex))]);
-  }
-
-  const head = className.slice(0, colonIndex);
-  const tail = className.slice(colonIndex + 1);
-  const headSegments = head.startsWith("$") ? [syntaxSegment("$", "variable"), syntaxSegment(head.slice(1), "property")] : [syntaxSegment(head, "property")];
-  return mergeSyntaxSegments([...headSegments, syntaxSegment(":", "separator"), ...valueSyntaxSegments(tail)]);
-}
-
-function SyntaxTokenText({ token }: { token: string }) {
-  return (
-    <>
-      {utilitySyntaxSegments(token).map((segment, index) => (
-        <span className={SYNTAX_TEXT_CLASS_NAMES[segment.role]} key={`${segment.role}-${index}`} data-syntax-role={segment.role}>
-          {segment.text}
-        </span>
-      ))}
-    </>
-  );
-}
-
 function textFromNode(node: ReactNode): string | null {
   if (node == null || typeof node === "boolean") return null;
   if (typeof node === "string" || typeof node === "number" || typeof node === "bigint") return String(node);
@@ -248,7 +129,7 @@ export function RuleGuidanceToken({ row, tooltipId, guidance }: { row: RuleToken
       onPointerLeave={() => setTooltipState((state) => (state === "dismissed" ? state : "idle"))}
     >
       <code>
-        <SyntaxTokenText token={row.className} />
+        <TokenText token={row.className} />
       </code>
       <span id={tooltipId} className={guidanceCardClassName} role="tooltip" data-explain={tooltipExplanation(row.css, guidance)}>
         <code>
@@ -263,7 +144,7 @@ function StaticRuleToken({ className }: { className: string }) {
   return (
     <span className={`rg-token ${referenceTokenItemClassName}`} data-token={className}>
       <code>
-        <SyntaxTokenText token={className} />
+        <TokenText token={className} />
       </code>
     </span>
   );
@@ -428,7 +309,9 @@ export function RuleReferenceSection({ groups, anchorPrefix, groupDataAttribute 
             </div>
             {outsideFilter ? <p className={referenceNoteClassName}>Selected token is outside the current filter.</p> : null}
             <p className={referenceNoteClassName}>{tooltipExplanation(selected.row.css, selected.guidance)}</p>
-            <code className="overflow-wrap:anywhere">{selected.row.className}</code>
+            <code className="overflow-wrap:anywhere">
+              <TokenText token={selected.row.className} />
+            </code>
             <div className="d:flex flex-wrap:wrap gap:2">
               <CopyButton label="Copy class" text={selected.row.className} />
               <CopyButton label="Copy declarations" text={selected.row.css} />

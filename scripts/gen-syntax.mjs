@@ -8,6 +8,7 @@ import { createGenerator } from "../packages-engine/core/src/index.ts";
 import { presetStandard } from "../packages-presets/preset-standard/src/index.ts";
 import { createSegmentClassifier } from "../stories/concepts/syntax/classifier.ts";
 import { SECTIONS } from "../stories/concepts/syntax/syntax.examples.ts";
+import { syntaxColorRole } from "../stories/concepts/syntax/syntaxColors.ts";
 import { getTokenSegments } from "../stories/concepts/syntax/tokenSegments.ts";
 
 // Preset-aware classifier.
@@ -30,29 +31,11 @@ if (unsupportedTokens.length > 0) {
   process.exit(1);
 }
 
-// Map a token segment (type + modifier) to a stable color role. The story owns
-// the palette, so re-theming never needs a regenerate.
-function role(seg) {
-  const m = seg.modifiers[0];
-  const t = seg.type;
-  if (t === "property") return "property";
-  if (t === "class") return "bare";
-  if (["keyword", "number", "enumMember", "string"].includes(t) && !m) return "value";
-  if (t === "operator" && !m) return "separator";
-  if (t === "operator" && m === "condition") return "separator";
-  if (t === "operator" && m === "important") return "important";
-  if (t === "operator" && m === "variable") return "variable";
-  if (t === "operator" && m === "combinator") return "combinator";
-  if (t === "operator" && m === "bracket") return "bracket";
-  if (t === "operator" && m === "group") return "group";
-  return "condition";
-}
-
 const out = SECTIONS.map((sec) => ({
   label: sec.label,
   tokens: sec.tokens.map((tok) => ({
     text: tok,
-    segments: getTokenSegments(tok, 0, classify).map((s) => ({ text: tok.slice(s.start, s.start + s.length), role: role(s) })),
+    segments: getTokenSegments(tok, 0, classify).map((s) => ({ text: tok.slice(s.start, s.start + s.length), role: syntaxColorRole(s) })),
   })),
 }));
 

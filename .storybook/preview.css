@@ -112,10 +112,11 @@ button.rg-token {
   cursor: pointer;
 }
 
+/* A fill would drop the light token colors below 4.5:1, so hover marks with an underline. */
 .rg-token:hover,
 .rg-token:focus-visible {
-  color: var(--color-neutral-950);
-  background: var(--color-neutral-300);
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
 }
 
 .rg-token:focus-visible {

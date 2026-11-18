@@ -3,6 +3,8 @@ import { isValidElement, type ReactNode, useId } from "react";
 import { Specimen, type SpecimenProps } from "../../packages-integrations/storybooks/src/Specimen";
 import { specimenCode } from "../../packages-integrations/storybooks/src/specimen-code";
 import { VariantGrid, type VariantGridRow } from "../../packages-integrations/storybooks/src/VariantGrid";
+import { SYNTAX_THEME_CLASS_NAME } from "../concepts/syntax/syntaxColors";
+import { TokenText } from "../concepts/syntax/TokenText";
 
 export function officialSpecimen(node: ReactNode): SpecimenProps | undefined {
   if (!isValidElement<{ children?: ReactNode }>(node)) return;
@@ -35,7 +37,7 @@ const CELL = "border-color:neutral-500 white-space:normal";
 function OfficialClasses({ usage }: { usage: OfficialUsage }) {
   const heading = useId();
   return (
-    <section aria-labelledby={heading} className="d:flex flex-direction:column gap:4 min-w:0">
+    <section aria-labelledby={heading} className={`${SYNTAX_THEME_CLASS_NAME} d:flex flex-direction:column gap:4 min-w:0`}>
       <h2 id={heading} data-doc-heading="" className="d:flex ali:center gap:4 m:0 min-w:0 heading-3x text-color:neutral-950">
         Classes
         <span aria-hidden="true" className="flex:1 border-u-width:1 border-color:neutral-500" />
@@ -57,7 +59,9 @@ function OfficialClasses({ usage }: { usage: OfficialUsage }) {
               <tr className="table-row" key={name}>
                 <th className={`${CELL} font-weight:4x`} scope="row">
                   <span className="d:flex flex-wrap:wrap ali:center gap:2 min-w:0">
-                    <code className="label-2x-mono text-color:neutral-950 overflow-wrap:anywhere min-w:0">{name}</code>
+                    <code className="label-2x-mono text-color:neutral-950 overflow-wrap:anywhere min-w:0">
+                      <TokenText token={name} />
+                    </code>
                     <CopyButton text={name} label="Copy class" />
                   </span>
                 </th>
