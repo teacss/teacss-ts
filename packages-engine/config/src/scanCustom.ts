@@ -126,7 +126,7 @@ export function cssDialectOf(file: string | undefined): CssDialect {
 }
 
 // A name takes any non-ASCII character, as teacss-rs reads it.
-const CUSTOM_PROPERTY_RE = /--[\w\u0080-\uffff-]*\s*:/y;
+const CUSTOM_PROPERTY_RE = /(--[\w\u0080-\uffff-]*)\s*:/y;
 
 const isLineBreak = (char: string | undefined) => char === "\n" || char === "\r" || char === "\f";
 
@@ -152,11 +152,13 @@ function closesInterpolation(css: string, close: number): boolean {
  * @internal Where the value of the custom property declared at `start` ends: at the `;` or `}` that closes
  * it, or in an indented dialect at a line break, outside brackets, strings and comments. `start`
  * when no custom property is declared there, and always in Less. Its value is kept as written, so a `//` there is text.
+ * `--at-apply` holds a list TeaCSS reads, so, as in teacss-rs, it is not kept and its comments go.
  */
 export function customPropertyValueEnd(css: string, start: number, dialect: CssDialect): number {
   if (dialect === "less" || css[start] !== "-" || css[start + 1] !== "-" || AT_RULE_NAME_CHAR_RE.test(css[start - 1] ?? "") || closesInterpolation(css, start - 1)) return start;
   CUSTOM_PROPERTY_RE.lastIndex = start;
-  if (!CUSTOM_PROPERTY_RE.test(css)) return start;
+  const declared = CUSTOM_PROPERTY_RE.exec(css);
+  if (!declared || declared[1] === "--at-apply") return start;
   let depth = 0;
   for (let i = CUSTOM_PROPERTY_RE.lastIndex; i < css.length; i++) {
     const char = css[i];

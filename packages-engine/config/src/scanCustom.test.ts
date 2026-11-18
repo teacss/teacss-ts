@@ -135,3 +135,9 @@ test("reads a custom property whose name has non-ASCII characters, as teacss-rs 
   expect(blankLineComments(".a { --a\u00e9b\u3000: a // b;\n}", "braced")).toBe(".a { --a\u00e9b\u3000: a // b;\n}");
   expect(blankLineComments(".a { color: a // b;\n}", "braced")).toBe(`.a { color: a ${" ".repeat(5)}\n}`);
 });
+
+test("blanks the line comments in --at-apply, whose value TeaCSS reads, as teacss-rs does", () => {
+  expect(blankLineComments(".a { --at-apply: m:2 // c;\n}", "braced")).toBe(`.a { --at-apply: m:2 ${" ".repeat(5)}\n}`);
+  expect(blankLineComments(".a { --at-applyé: m:2 // c;\n}", "braced")).toBe(".a { --at-applyé: m:2 // c;\n}");
+  expect(blankLineComments(".a { --AT-APPLY: m:2 // c;\n}", "braced")).toBe(".a { --AT-APPLY: m:2 // c;\n}");
+});
