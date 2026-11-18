@@ -1072,11 +1072,9 @@ it("resolves @apply in style rules nested inside an at-rule block", async () => 
   }
 });
 
-it("ends an unclosed string at its line, so later rules still transform", async () => {
+it("runs an unclosed string to the end of the text, as teacss-rs does", async () => {
   const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
-  const code = new MagicString('.a { content: "oops; }\n}\n.b { @apply p:4; }\n');
-  await transformDirectives(code, generator, {}, "test.css");
-  expect(code.toString()).toEqual('.a { content: "oops; }\n}\n.b { padding:calc(var(--spacing) * 4); }\n');
+  await expect(transformDirectives(new MagicString('.a { content: "oops; }\n}\n.b { @apply p:4; }\n'), generator, {}, "test.css")).rejects.toThrow("CSS block is not closed in test.css");
 });
 
 it("reads a Sass line comment inside a map and past a quote in a comment", async () => {
@@ -1146,7 +1144,7 @@ it("reports CSS blocks nested past 512 levels instead of overflowing the stack",
   await expect(transformDirectives(nested(513), generator, {}, "test.css")).rejects.toThrow("CSS blocks nest deeper than 512 levels in test.css");
   await expect(transformDirectives(nested(20000), generator, {}, "test.css")).rejects.toThrow("CSS blocks nest deeper than 512 levels in test.css");
   // Stray closing braces do not buy extra depth.
-  await expect(transformDirectives(new MagicString(`${"}".repeat(600)}${nested(600).original}`), generator, {}, "test.css")).rejects.toThrow("CSS blocks nest deeper than 512 levels in test.css");
+  await expect(transformDirectives(new MagicString(`${"}".repeat(600)}${nested(600).original}`), generator, {}, "test.css")).rejects.toThrow("unexpected closing brace in test.css");
   // A stylesheet with no directives is not parsed, and braces inside parentheses are not blocks.
   const plain = `${".a{".repeat(600)}color:red${"}".repeat(600)}`;
   const noDirectives = new MagicString(plain);
@@ -1176,12 +1174,9 @@ for (const [label, css] of [
   });
 }
 
-it("keeps a preprocessor's interpolation in an unquoted url() whole", async () => {
+it("ends an unquoted url() at its first unmatched ) even past an interpolation, as teacss-rs does", async () => {
   const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>] });
-  const code = new MagicString('.a{background:url(#{f(")")}/*.png);@apply p:4;}.b{@apply m:2;}');
-  await transformDirectives(code, generator, {}, "test.scss");
-  expect(code.toString()).not.toContain("@apply");
-  expect(code.toString()).toContain('.a{background:url(#{f(")")}/*.png);padding:calc(var(--spacing) * 4);}');
+  await expect(transformDirectives(new MagicString('.a{background:url(#{f(")")}/*.png);@apply p:4;}.b{@apply m:2;}'), generator, {}, "test.scss")).rejects.toThrow("unclosed CSS comment in test.scss");
 });
 
 it("keeps a Less mixin named url as a call with ruleset arguments", async () => {
@@ -1193,7 +1188,7 @@ it("keeps a Less mixin named url as a call with ruleset arguments", async () => 
 
 it("rejects an unquoted url() that never closes instead of shipping the @apply it swallowed", async () => {
   const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>] });
-  await expect(transformDirectives(new MagicString(".a{background:url(foo;@apply p:4;}.b{@apply m:2;}"), generator, {}, "test.css")).rejects.toThrow("[@teacss] url() is not closed in test.css");
+  await expect(transformDirectives(new MagicString(".a{background:url(foo;@apply p:4;}.b{@apply m:2;}"), generator, {}, "test.css")).rejects.toThrow("CSS block is not closed in test.css");
 });
 
 it("counts blocks past an unquoted url() holding a comment opener", async () => {
@@ -1210,10 +1205,10 @@ it("leaves the next selector alone when a stripped @custom holds theme()", async
   expect(code.toString()).not.toContain("--color-red-500");
 });
 
-it("limits nesting the way the walk reads an unclosed string", async () => {
+it("reads blocks after an unclosed string as part of it, so they do not nest", async () => {
   const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>] });
   const css = `.a{content:"\n${".b{".repeat(20000)}@apply m:2;${"}".repeat(20001)}`;
-  await expect(transformDirectives(new MagicString(css), generator, {}, "test.css")).rejects.toThrow("[@teacss] CSS blocks nest deeper than 512 levels in test.css");
+  await expect(transformDirectives(new MagicString(css), generator, {}, "test.css")).rejects.toThrow("CSS block is not closed in test.css");
 });
 
 it("does not count blocks inside a closed string that spans lines", async () => {

@@ -6,7 +6,7 @@ import type { FunctionNode } from "css-tree";
 import { type ApplyTarget, applyNoHostError, Enclosing, handleApply, placeStandalone } from "./apply";
 import { hasPseudoElement } from "./apply-core";
 import { generateApplyPreflights } from "./apply-preflights";
-import { type AtRuleItem, type CallItem, type CssItem, type DeclarationItem, opensUrl, parseItems, type RuleItem, type Span, stringEnd, unreadableStatement, urlEnd } from "./css-items";
+import { type AtRuleItem, type CallItem, type CssItem, type DeclarationItem, MAX_CSS_NESTING, opensUrl, parseItems, type RuleItem, type Span, stringEnd, syntaxProblem, urlEnd } from "./css-items";
 import { findFunctionNodes, isReadableCall } from "./function-core";
 import { handleFunction } from "./functions";
 import { handleScreen } from "./screen";
@@ -14,7 +14,7 @@ import { resolveScreenQuery } from "./screen-core";
 import { hasStrayEntryDirectives, stripStrayEntryDirectives } from "./stripEntryDirectives";
 import type { Nesting, TransformerDirectivesContext, TransformerDirectivesOptions } from "./types";
 
-type Walk = TransformerDirectivesContext & { readonly hasApply: boolean; readonly hasScreen: boolean; readonly hasFn: boolean; readonly stripped: ReadonlySet<number> };
+type Walk = TransformerDirectivesContext & { readonly hasApply: boolean; readonly hasScreen: boolean; readonly hasFn: boolean; readonly stripped: ReadonlySet<number>; depth: number };
 
 /** At-rules whose block holds descriptors, which reject `var()`. */
 function isDescriptorAtRule(name: string): boolean {
@@ -25,9 +25,6 @@ function isDescriptorAtRule(name: string): boolean {
 function preprocessorExtension(filename: string | undefined): string | undefined {
   return filename?.split("?").flatMap((part) => /\.(scss|sass|less|styl|stylus)$/.exec(part)?.[1] ?? [])[0];
 }
-
-// The walk recurses once per block level; past this depth it overflows the stack.
-const MAX_CSS_NESTING = 512;
 
 /** The closing quote of the string opened at `start`, on any line, and the line breaks before it. */
 function closedString(css: string, start: number): { close: number; lineBreaks: number[] } | undefined {
@@ -48,17 +45,12 @@ function closedString(css: string, start: number): { close: number; lineBreaks: 
  * `keepsValue` names the other custom properties whose value holds no comment. A string still open at
  * the end keeps its line breaks, so it ends at the line as CSS reads it instead
  * of taking in the rest of the file. The length is kept, so offsets still
- * address `css`. Also returns the deepest block nesting, and whether an unquoted
- * `url(` runs to the end of the text.
+ * address `css`.
  */
-function parseSource(css: string, dialect: CssDialect, keepsValue: (property: string) => boolean): { source: string; blockDepth: number; unclosedUrl: boolean } {
+function parseSource(css: string, dialect: CssDialect, keepsValue: (property: string) => boolean): string {
   const lineComments = dialect !== "css";
   let output = "";
   let copied = 0;
-  let depth = 0;
-  let blockDepth = 0;
-  let parens = 0;
-  let unclosedUrl = false;
   let declarationStart = true;
   for (let index = 0; index < css.length; index++) {
     const character = css[index];
@@ -93,15 +85,10 @@ function parseSource(css: string, dialect: CssDialect, keepsValue: (property: st
       } else index = stringEnd(css, index, css.length) - 1;
     } else if (opensUrl(css, index)) {
       const end = urlEnd(css, index, css.length, lineComments);
-      unclosedUrl = end === -1;
-      index = (unclosedUrl ? css.length : end) - 1;
-    } else if (character === "(") parens++;
-    else if (character === ")" && parens) parens--;
-    else if (parens && !lineComments) continue;
-    else if (character === "}") depth = Math.max(0, depth - 1);
-    else if (character === "{") blockDepth = Math.max(blockDepth, ++depth);
+      index = (end === -1 ? css.length : end) - 1;
+    }
   }
-  return { source: copied ? output + css.slice(copied) : css, blockDepth, unclosedUrl };
+  return copied ? output + css.slice(copied) : css;
 }
 
 function opensWith(line: string, directive: string): boolean {
@@ -119,20 +106,12 @@ function hasIndentedDirective(source: string, start: number, end: number, direct
   });
 }
 
-const CSS_SYNTAX_ERRORS = {
-  bracket: "CSS statement has no semicolon or block",
-  statement: "CSS statement has no semicolon or block",
-  close: "unexpected closing brace",
-  rule: "qualified rule requires a block",
-  name: "at-rule name is empty",
-} as const;
-
 export async function transformDirectives(code: MagicStringLike, generator: TeacssGenerator, options: TransformerDirectivesOptions, filename?: string) {
   const preprocessor = preprocessorExtension(filename);
   const applyVariable = toArray((options.applyVariable ?? ["--at-apply"]) || []);
   // An apply variable's value is a list TeaCSS reads, so its comments go.
   const keepsValue = (property: string) => !applyVariable.includes(property);
-  const { source, blockDepth, unclosedUrl } = parseSource(code.original, cssDialectOf(filename), keepsValue);
+  const source = parseSource(code.original, cssDialectOf(filename), keepsValue);
   const hasApply = source.includes("@apply") || applyVariable.some((variable) => source.includes(variable));
   const hasScreen = source.includes("@screen");
   const hasFn = hasThemeFn(source) || hasIconFn(source);
@@ -143,19 +122,14 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
 
   if (!hasApply && !hasFn && !hasScreen) return;
   if (preprocessor === "sass") throw new Error(`TeaCSS directives need braces; indented Sass is not supported, write it as SCSS${filename ? ` in ${filename}` : ""}`);
-  if (blockDepth > MAX_CSS_NESTING) throw new Error(`[@teacss] CSS blocks nest deeper than ${MAX_CSS_NESTING} levels${filename ? ` in ${filename}` : ""}`);
-  if (unclosedUrl) throw new Error(`[@teacss] url() is not closed${filename ? ` in ${filename}` : ""}`);
-  const unreadable = unreadableStatement(source, preprocessor !== undefined);
-  if (unreadable === "close") throw new Error(`${CSS_SYNTAX_ERRORS.close}${filename ? ` in ${filename}` : ""}`);
-  if (unreadable === "block") throw new Error(`CSS block is not closed${filename ? ` in ${filename}` : ""}`);
-  // A preprocessor statement may end with the file, and the preprocessor reports its own brackets.
-  if (unreadable === "bracket" && preprocessor !== undefined) return;
-  if (unreadable && preprocessor === undefined) throw new Error(`${CSS_SYNTAX_ERRORS[unreadable]}${filename ? ` in ${filename}` : ""}`);
+  // Read as teacss-rs parses it, which also bounds the nesting the walk recurses through.
+  const problem = syntaxProblem(source, preprocessor !== undefined);
+  if (problem) throw new Error(`${problem}${filename ? ` in ${filename}` : ""}`);
   if ((preprocessor === "styl" || preprocessor === "stylus") && hasIndentedDirective(source, 0, source.length, ["@apply", "@screen", ...applyVariable])) throw new Error(`TeaCSS directives need braces; indented Stylus is not supported, write it with braces${filename ? ` in ${filename}` : ""}`);
 
   const applyUtilities = new Map<number, StringifiedUtil[]>();
   const hoisted: string[] = [];
-  const walkState: Walk = { options, applyVariable, generator, code, source, filename, preprocessor: preprocessor !== undefined, applyUtilities, hoisted, nesting: "top-level", literalColors: false, hasApply, hasScreen, hasFn, stripped };
+  const walkState: Walk = { options, applyVariable, generator, code, source, filename, preprocessor: preprocessor !== undefined, applyUtilities, hoisted, nesting: "top-level", literalColors: false, hasApply, hasScreen, hasFn, stripped, depth: 0 };
   await walkItems(walkState, parseItems(source, 0, source.length, walkState.preprocessor), undefined);
 
   if (hoisted.length) code.appendLeft(code.original.length, `\n${hoisted.join("")}`);
@@ -185,6 +159,20 @@ async function within(walk: Walk, state: Pick<Walk, "nesting" | "enclosing"> & P
   }
 }
 
+/**
+ * Runs `body` one block deeper. The rs-style check bounds the nesting it sees, but the walk reads
+ * some text as blocks that it hides, such as those after a string a preprocessor leaves open.
+ */
+async function deeper(walk: Walk, body: () => Promise<void>): Promise<void> {
+  if (walk.depth > MAX_CSS_NESTING) throw new Error(`CSS blocks nest deeper than ${MAX_CSS_NESTING} levels${walk.filename ? ` in ${walk.filename}` : ""}`);
+  walk.depth++;
+  try {
+    await body();
+  } finally {
+    walk.depth--;
+  }
+}
+
 /** `host` is what an `@apply` in a nested at-rule resolves against; a directive reached here has none. */
 async function walkItems(walk: Walk, items: readonly CssItem[], host: string | undefined) {
   for (const item of items) {
@@ -200,7 +188,11 @@ async function walkItems(walk: Walk, items: readonly CssItem[], host: string | u
   }
 }
 
-async function walkCall(walk: Walk, { start, end, rulesets }: CallItem) {
+function walkCall(walk: Walk, item: CallItem) {
+  return deeper(walk, () => walkCallBody(walk, item));
+}
+
+async function walkCallBody(walk: Walk, { start, end, rulesets }: CallItem) {
   await walkHead(walk, [start, rulesets[0]?.[0] ?? end]);
   for (const ruleset of rulesets) await walkIncludedBody(walk, ruleset);
 }
@@ -344,7 +336,11 @@ async function walkPrelude(walk: Walk, item: AtRuleItem): Promise<string> {
 }
 
 /** Declarations directly in `@scope` apply to its scoping root (CSS Cascade 6 §2.5). */
-async function walkAtRule(walk: Walk, item: AtRuleItem, outerHost: string | undefined) {
+function walkAtRule(walk: Walk, item: AtRuleItem, outerHost: string | undefined) {
+  return deeper(walk, () => walkAtRuleBody(walk, item, outerHost));
+}
+
+async function walkAtRuleBody(walk: Walk, item: AtRuleItem, outerHost: string | undefined) {
   const prelude = await walkPrelude(walk, item);
   if (walk.hasScreen && item.name === "screen" && !isLessVariable(walk, item)) handleScreen(walk, item);
   const { block } = item;
@@ -367,7 +363,11 @@ async function walkBlock(walk: Walk, block: Span, host: string | undefined) {
   await walkItems(walk, parseItems(walk.source, block[0], block[1], walk.preprocessor), host);
 }
 
-async function walkRule(walk: Walk, item: RuleItem) {
+function walkRule(walk: Walk, item: RuleItem) {
+  return deeper(walk, () => walkRuleBody(walk, item));
+}
+
+async function walkRuleBody(walk: Walk, item: RuleItem) {
   const prelude = await walkHead(walk, item.prelude);
   if (walk.preprocessor && isLessMixinOrGuard(prelude)) return walkIncludedBody(walk, item.block);
   if (walk.hasApply && containsApplySyntax(walk, [item.start, item.end])) return walkApplyBlock(walk, { kind: "rule", rule: item, selector: prelude, enclosing: walk.enclosing?.nested(prelude, walk.preprocessor) });
