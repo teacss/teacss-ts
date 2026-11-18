@@ -42,6 +42,9 @@ export function parseEntryList(prelude: string): string[] {
   return items;
 }
 
+/** Palette, alias and mode names: one lowercase kebab-case word. */
+export const isLowerKebab = (name: string): boolean => /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(name);
+
 /** Recoverable diagnostics for editors; build callers reject these before loading. */
 export function diagnoseEntry(source: string, dialect: CssDialect = "css"): EntryDiagnostic[] {
   const css = dialect === "css" ? source : blankLineComments(source, dialect);
@@ -49,7 +52,7 @@ export function diagnoseEntry(source: string, dialect: CssDialect = "css"): Entr
   for (const rule of scanTopLevelAtRules(css, true, dialect)) {
     let message: string | undefined;
     const role = (ROLE_DIRECTIVES as readonly string[]).includes(rule.name);
-    if (rule.name === "custom" && rule.terminator === "block" && rule.prelude.split(/\s+/)[0] === "theme") message = "named themes were removed; use global / mode @custom values and data-css-<role> palette selectors";
+    if (rule.name === "custom" && rule.terminator === "block") message = !rule.depth && rule.prelude !== "" && !isLowerKebab(rule.prelude) ? "expected one lowercase kebab-case mode name before the block, as in @custom dark { }" : undefined;
     else if (rule.name === "custom" && rule.terminator !== "block") message = rule.depth ? "configuration directives must be top-level" : customAliasSyntax(rule);
     else if (rule.name === "presets" || role) {
       if (rule.depth) message = "configuration directives must be top-level";
@@ -57,7 +60,7 @@ export function diagnoseEntry(source: string, dialect: CssDialect = "css"): Entr
       else {
         try {
           const items = parseEntryList(rule.prelude);
-          if (role && items.some((item) => !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(item))) message = "palette names must use lowercase kebab-case";
+          if (role && items.some((item) => !isLowerKebab(item))) message = "palette names must use lowercase kebab-case";
         } catch (error) {
           message = (error as Error).message;
         }

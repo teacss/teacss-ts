@@ -997,7 +997,7 @@ it("warns about the config once at startup and again after an edit", async () =>
   const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
   const reportWarning = spyOn(consola, "warn").mockImplementation(ignoreLog);
   const reportInfo = spyOn(consola, "info").mockImplementation(ignoreLog);
-  const presetWarnings = () => reportWarning.mock.calls.filter((call) => String(call[0]).includes("declares no @presets")).length;
+  const presetWarnings = () => reportWarning.mock.calls.filter((call) => String(call[0]).includes("the entry selects no preset, so no class matches")).length;
   writeFileSync(join(root, "index.html"), '<div class="p:4"></div>\n');
   writeFileSync(entry, "@teacss;\n");
 
@@ -1024,7 +1024,7 @@ it("loads a config source dated in the future once at startup", async () => {
   const output = join(root, "tea.css");
   const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
   const reportWarning = spyOn(consola, "warn").mockImplementation(ignoreLog);
-  const presetWarnings = () => reportWarning.mock.calls.filter((call) => String(call[0]).includes("declares no @presets")).length;
+  const presetWarnings = () => reportWarning.mock.calls.filter((call) => String(call[0]).includes("the entry selects no preset, so no class matches")).length;
   writeFileSync(join(root, "index.html"), '<div class="p:4"></div>\n');
   writeFileSync(entry, "@teacss;\n");
   const future = new Date(Date.now() + 3_600_000);

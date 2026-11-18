@@ -63,7 +63,7 @@ it("discovers src/index.css too; no entry → empty config", async () => {
   const empty = tempDir();
   expect((await loadConfig(empty, empty)).sources).toEqual([]);
   expect(reportWarning.mock.calls.length).toEqual(1);
-  expect(String(reportWarning.mock.calls[0]?.[0]).includes("declares no @presets")).toEqual(true);
+  expect(String(reportWarning.mock.calls[0]?.[0]).includes("the entry selects no preset, so no class matches")).toEqual(true);
 });
 
 it("does not discover a convention file with @teacss text only inside CSS content", () => {
@@ -173,7 +173,7 @@ it("uses package.json entry when no convention entry exists", async () => {
   expect(findEntry(dir)).toBe(join(dir, "custom.css"));
   expect((await loadConfig(dir, dir)).sources).toEqual([join(dir, "custom.css")]);
   expect(reportWarning.mock.calls.length).toEqual(1);
-  expect(String(reportWarning.mock.calls[0]?.[0]).includes("declares no @presets")).toEqual(true);
+  expect(String(reportWarning.mock.calls[0]?.[0]).includes("the entry selects no preset, so no class matches")).toEqual(true);
 });
 
 it("resolves a relative config path from the provided cwd", async () => {

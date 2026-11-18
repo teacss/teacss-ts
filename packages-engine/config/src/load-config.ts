@@ -121,7 +121,7 @@ async function resolveLoadConfig<U extends UserConfig>(cwd: string, configOrPath
   // the user to declare one — config never reaches for a specific preset itself.
   if (!config.presets?.length) {
     if (defaults.presets?.length) merged.presets = defaults.presets;
-    else consola.warn(`[@teacss/config] "${entry}" declares no @presets — no utilities will be generated. Add one, e.g. \`@presets "standard";\``);
+    else consola.warn(`[@teacss/config] ${entry}: the entry selects no preset, so no class matches; add @presets "standard"; (built-in presets: standard, icons, official)`);
   }
 
   return copySourceDeclarations({ config: merged, sources: Array.from(new Set([entry, ...resolvedEntry.sources])) }, resolvedEntry);

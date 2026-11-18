@@ -1,5 +1,5 @@
 import { aliasDeclarations, type EntryColorAlias, parseCustomAlias } from "./customAlias";
-import { type ColorRole, parseEntryList, ROLE_DIRECTIVES, type RolePalettes } from "./entry-lists";
+import { type ColorRole, isLowerKebab, parseEntryList, ROLE_DIRECTIVES, type RolePalettes } from "./entry-lists";
 import { blankLineComments, type CssDialect, scanCustomBlocks, scanTopLevelAtRules, skipUnquotedUrl } from "./scanCustom";
 
 export interface EntrySource {
@@ -24,12 +24,12 @@ export interface EntryCustomBlock {
   declarations: EntryCustomDecl[];
 }
 
-/** The retired leading word theme is never interpreted as a mode. */
+/** A `@custom` block names one lowercase kebab-case mode, or none for the base values. */
 export type CustomPrelude = { kind: "base" } | { kind: "mode"; mode: string } | { kind: "invalid" };
 
 export function parseCustomPrelude(prelude: string | undefined): CustomPrelude {
   if (!prelude) return { kind: "base" };
-  return prelude.split(/\s+/)[0] === "theme" ? { kind: "invalid" } : { kind: "mode", mode: prelude };
+  return isLowerKebab(prelude) ? { kind: "mode", mode: prelude } : { kind: "invalid" };
 }
 
 export interface EntryShortcut {

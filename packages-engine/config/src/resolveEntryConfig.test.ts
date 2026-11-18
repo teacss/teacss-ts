@@ -33,8 +33,14 @@ describe("resolveEntryConfig", () => {
     expect(hasTeacss).toBe(true);
   });
 
-  test("retired theme configuration fails rather than registering an accidental mode", async () => {
-    await expect(resolveEntryConfig('@presets "standard"; @custom theme ocean { --color-brand-500: red; }', here)).rejects.toThrow("named themes were removed");
+  test("an invalid @custom mode name fails rather than registering an accidental mode", async () => {
+    for (const prelude of ["theme ocean", "foo bar", "Dark", '"dark"']) {
+      await expect(resolveEntryConfig(`@presets "standard"; @custom ${prelude} { --color-brand-500: red; }`, here)).rejects.toThrow("@custom: expected one lowercase kebab-case mode name before the block, as in @custom dark { }");
+    }
+    const theme = await resolveEntryConfig('@presets "standard"; @custom theme { --color-brand-500: red; }', here);
+    expect((theme.config.theme as { modes?: Record<string, unknown> } | undefined)?.modes).toHaveProperty("theme");
+    // A nested block is ignored whatever its name.
+    await expect(resolveEntryConfig('@presets "standard"; @media print { @custom Foo bar { --color-brand-500: red; } }', here)).resolves.toBeDefined();
     const result = await resolveEntryConfig(ENTRY, here);
     expect(result.config.autocomplete).toBeUndefined();
     expect(Object.hasOwn(result, "undeclared")).toBe(false);
