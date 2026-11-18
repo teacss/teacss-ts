@@ -2,7 +2,7 @@ import { expandClassGroups, expandVariantGroup, splitClassTokens } from "@teacss
 import { transformThemeFn } from "@teacss/rule-helpers";
 import type { CssNode } from "css-tree";
 import { type ApplyHost, anchorToParent, formatMissingApplyTokens, generateSelectors, missingApplyTokens, parseApplyHost, prepareApplyUtilities, pseudoElementHosts, renderStandaloneApplyUtility, resolveApplyTokens, splitNestedSelectors, substituteNesting, withElement } from "./apply-core";
-import { type CssItem, parseItems, type RuleItem, type Span } from "./css-items";
+import { type CssItem, CssSyntaxError, parseItems, type RuleItem, type Span, syntaxProblem } from "./css-items";
 import { themeColorVariable } from "./function-core";
 import type { Nesting, TransformerDirectivesContext } from "./types";
 
@@ -321,11 +321,20 @@ async function parseApply(ctx: TransformerDirectivesContext, target: ApplyTarget
   return { consumedRange, hasInlineUtility, standalone };
 }
 
-/** Each at-rule of `css` not hoisted yet. */
+/** Each at-rule of `css` not hoisted yet, or all of `css` as one when teacss-rs cannot read it as rules. */
 function hoist(hoisted: string[], css: string) {
-  for (const item of parseItems(css, 0, css.length, false)) {
-    const rule = css.slice(item.start, item.end);
+  for (const rule of hoistedRules(css)) {
     if (!hoisted.includes(rule)) hoisted.push(rule);
+  }
+}
+
+function hoistedRules(css: string): string[] {
+  if (syntaxProblem(css, false) !== undefined) return [css];
+  try {
+    return parseItems(css, 0, css.length, false, true).map((item) => css.slice(item.start, item.end));
+  } catch (error) {
+    if (error instanceof CssSyntaxError) return [css];
+    throw error;
   }
 }
 
