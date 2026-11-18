@@ -1,4 +1,4 @@
-import { type CssDialect, cssDialectOf, customPropertyValueEnd, declarationStartsAfter } from "@teacss/config";
+import { blankLineComments, type CssDialect, cssDialectOf } from "@teacss/config";
 import type { MagicStringLike, StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { toArray } from "@teacss/core";
 import { hasIconFn, hasThemeFn, transformThemeString } from "@teacss/rule-helpers";
@@ -6,7 +6,7 @@ import type { FunctionNode } from "css-tree";
 import { type ApplyTarget, applyNoHostError, Enclosing, handleApply, placeStandalone } from "./apply";
 import { hasPseudoElement } from "./apply-core";
 import { generateApplyPreflights } from "./apply-preflights";
-import { type AtRuleItem, type CallItem, type CssItem, type DeclarationItem, MAX_CSS_NESTING, opensUrl, parseItems, type RuleItem, type Span, stringEnd, syntaxProblem, urlEnd } from "./css-items";
+import { type AtRuleItem, blockItems, type CallItem, type CssItem, CssSyntaxError, type DeclarationItem, MAX_CSS_NESTING, opensUrl, parseItems, type RuleItem, type Span, stringEnd, syntaxProblem, urlEnd } from "./css-items";
 import { findFunctionNodes, isReadableCall } from "./function-core";
 import { handleFunction } from "./functions";
 import { handleScreen } from "./screen";
@@ -23,7 +23,7 @@ function isDescriptorAtRule(name: string): boolean {
 
 /** The preprocessor `filename` is written for, by its extension or a `lang.<extension>` query. */
 function preprocessorExtension(filename: string | undefined): string | undefined {
-  return filename?.split("?").flatMap((part) => /\.(scss|sass|less|styl|stylus)$/.exec(part)?.[1] ?? [])[0];
+  return filename?.split("?").flatMap((part) => /\.(scss|sass|less|styl|stylus)$/i.exec(part)?.[1]?.toLowerCase() ?? [])[0];
 }
 
 /** The closing quote of the string opened at `start`, on any line, and the line breaks before it. */
@@ -38,57 +38,38 @@ function closedString(css: string, start: number): { close: number; lineBreaks: 
 }
 
 /**
- * `css` with each line break inside a closed string read as a space, so a
- * quoted `@apply` list may span lines, and, for Sass, Less and Stylus, each
- * `//` comment outside strings, block comments, an unquoted `url(//cdn…)` and a
- * custom property's value other than `--at-apply`'s blanked; Sass maps and argument lists may hold one.
- * `keepsValue` names the other custom properties whose value holds no comment. A string still open at
- * the end keeps its line breaks, so it ends at the line as CSS reads it instead
- * of taking in the rest of the file. The length is kept, so offsets still
- * address `css`.
+ * `css` with each line break inside a closed string read as a space, so a quoted `@apply` list may
+ * span lines, and, for Sass, Less and Stylus, each `//` comment blanked as teacss-rs blanks it;
+ * `blanksValue` names the custom properties whose value holds no comment. A string still open at
+ * the end keeps its line breaks, so it ends at the line as CSS reads it instead of taking in the
+ * rest of the file. The length is kept, so offsets still address `css`.
  */
-function parseSource(css: string, dialect: CssDialect, keepsValue: (property: string) => boolean): string {
+function parseSource(css: string, dialect: CssDialect, blanksValue: (property: string) => boolean): string {
   const lineComments = dialect !== "css";
+  const blanked = lineComments ? blankLineComments(css, dialect, blanksValue) : css;
   let output = "";
   let copied = 0;
-  let declarationStart = true;
-  for (let index = 0; index < css.length; index++) {
-    const character = css[index];
-    if (character === "/" && css[index + 1] === "*") {
-      const close = css.indexOf("*/", index + 2);
-      index = close === -1 ? css.length : close + 1;
-      continue;
-    }
-    if (lineComments && character === "/" && css[index + 1] === "/") {
-      let end = index;
-      while (end < css.length && css[end] !== "\n" && css[end] !== "\r" && css[end] !== "\f") end++;
-      output += css.slice(copied, index) + " ".repeat(end - index);
-      copied = end;
-      index = end - 1;
-      continue;
-    }
-    if (lineComments && declarationStart && customPropertyValueEnd(css, index, dialect) > index && keepsValue(/^--[\w\u0080-\uffff-]*/.exec(css.slice(index, index + 256))![0])) {
-      index = customPropertyValueEnd(css, index, dialect) - 1;
-      declarationStart = false;
-      continue;
-    }
-    declarationStart = declarationStartsAfter(character, declarationStart, dialect);
-    if (character === "\\") index++;
+  for (let index = 0; index < blanked.length; index++) {
+    const character = blanked[index];
+    if (character === "/" && blanked[index + 1] === "*") {
+      const close = blanked.indexOf("*/", index + 2);
+      index = close === -1 ? blanked.length : close + 1;
+    } else if (character === "\\") index++;
     else if (character === '"' || character === "'") {
-      const string = closedString(css, index);
+      const string = closedString(blanked, index);
       if (string) {
         for (const lineBreak of string.lineBreaks) {
-          output += `${css.slice(copied, lineBreak)} `;
+          output += `${blanked.slice(copied, lineBreak)} `;
           copied = lineBreak + 1;
         }
         index = string.close;
-      } else index = stringEnd(css, index, css.length) - 1;
-    } else if (opensUrl(css, index)) {
-      const end = urlEnd(css, index, css.length, lineComments);
-      index = (end === -1 ? css.length : end) - 1;
+      } else index = stringEnd(blanked, index, blanked.length) - 1;
+    } else if (opensUrl(blanked, index)) {
+      const end = urlEnd(blanked, index, blanked.length, lineComments);
+      index = (end === -1 ? blanked.length : end) - 1;
     }
   }
-  return copied ? output + css.slice(copied) : css;
+  return copied ? output + blanked.slice(copied) : blanked;
 }
 
 function opensWith(line: string, directive: string): boolean {
@@ -110,8 +91,7 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
   const preprocessor = preprocessorExtension(filename);
   const applyVariable = toArray((options.applyVariable ?? ["--at-apply"]) || []);
   // An apply variable's value is a list TeaCSS reads, so its comments go.
-  const keepsValue = (property: string) => !applyVariable.includes(property);
-  const source = parseSource(code.original, cssDialectOf(filename), keepsValue);
+  const source = parseSource(code.original, cssDialectOf(filename), (property) => property === "--at-apply" || applyVariable.includes(property));
   const hasApply = source.includes("@apply") || applyVariable.some((variable) => source.includes(variable));
   const hasScreen = source.includes("@screen");
   const hasFn = hasThemeFn(source) || hasIconFn(source);
@@ -130,7 +110,12 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
   const applyUtilities = new Map<number, StringifiedUtil[]>();
   const hoisted: string[] = [];
   const walkState: Walk = { options, applyVariable, generator, code, source, filename, preprocessor: preprocessor !== undefined, applyUtilities, hoisted, nesting: "top-level", literalColors: false, hasApply, hasScreen, hasFn, stripped, depth: 0 };
-  await walkItems(walkState, parseItems(source, 0, source.length, walkState.preprocessor), undefined);
+  try {
+    await walkItems(walkState, parseItems(source, 0, source.length, walkState.preprocessor, true), undefined);
+  } catch (error) {
+    if (error instanceof CssSyntaxError) throw new Error(`${error.message}${filename ? ` in ${filename}` : ""}`);
+    throw error;
+  }
 
   if (hoisted.length) code.appendLeft(code.original.length, `\n${hoisted.join("")}`);
   // Keep dependencies with the CSS module that consumes them. Bundlers may
@@ -360,7 +345,7 @@ async function walkAtRuleBody(walk: Walk, item: AtRuleItem, outerHost: string | 
 
 async function walkBlock(walk: Walk, block: Span, host: string | undefined) {
   if (host !== undefined && walk.hasApply && containsApplySyntax(walk, block)) return walkApplyBlock(walk, { kind: "nested", block, host, enclosing: walk.enclosing });
-  await walkItems(walk, parseItems(walk.source, block[0], block[1], walk.preprocessor), host);
+  await walkItems(walk, blockItems(walk.source, block[0], block[1], walk.preprocessor), host);
 }
 
 function walkRule(walk: Walk, item: RuleItem) {

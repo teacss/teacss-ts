@@ -92,3 +92,31 @@ it("bounds the walk where it reads blocks the teacss-rs check does not see", asy
   await expect(transform(`@x "\n${".a{".repeat(600)}--at-apply: m:2;${"}".repeat(600)}`, "a.scss")).rejects.toThrow("CSS blocks nest deeper than 512 levels in a.scss");
   await expect(transform(`.b{${".url({".repeat(600)}--at-apply: m:2;${"})".repeat(600)};}`, "a.less")).rejects.toThrow("CSS blocks nest deeper than 512 levels in a.less");
 });
+
+it("reads a declaration list in every block of plain CSS, as teacss-rs does", async () => {
+  await expect(transform(".a { foo; @apply m:2; }", "a.css")).rejects.toThrow("declaration requires a property name and colon in a.css");
+  await expect(transform(".a { :x; @apply m:2; }", "a.css")).rejects.toThrow("declaration property name and value must be non-empty in a.css");
+  await expect(transform(".a { color: !important; @apply m:2; }", "a.css")).rejects.toThrow("declaration value before !important must be non-empty in a.css");
+  await expect(transform("@media (x) { .a { foo; } } .b { @apply m:2; }", "a.css")).rejects.toThrow("declaration requires a property name and colon in a.css");
+  await expect(transform(".a { @apply nope; } .b { foo; }", "a.css")).rejects.toThrow('no rule matched "nope"');
+  expect(await transform(".a { --x: !important; @; @apply m:2; }", "a.css")).toBe(".a { --x: !important; @; margin:calc(var(--spacing) * 2); }");
+  expect(await transform(".a { foo; color: !important; @apply m:2; }", "a.scss")).toBe(".a { foo; color: !important; margin:calc(var(--spacing) * 2); }");
+});
+
+it("ends a string at a line break when blanking line comments, as teacss-rs does", async () => {
+  await expect(transform('.b{a:"x\n//"}\n.z{@apply m:2;}', "a.scss")).rejects.toThrow("CSS block is not closed in a.scss");
+  expect(await transform('.a { content: "x\n// y"; @apply m:2; }', "a.less")).toBe('.a { content: "x\n// y"; @apply m:2; }');
+  expect(await transform('.a { --x: "a\n// b"; @apply m:2; }', "a.scss")).toBe('.a { --x: "a\n// b"; margin:calc(var(--spacing) * 2); }');
+  expect(await transform('.a { @apply "m:2\n p:4"; }', "a.scss")).toBe(".a { padding:calc(var(--spacing) * 4);margin:calc(var(--spacing) * 2); }");
+});
+
+it("reads the top level and at-rule blocks as rule lists first, as teacss-rs does", async () => {
+  await expect(transform("--x: {a}\n.c { @apply m:2; }", "a.css")).rejects.toThrow("declaration requires a property name and colon in a.css");
+  await expect(transform("@media x { --x: {a} .c { @apply m:2; } }", "a.css")).rejects.toThrow("declaration requires a property name and colon in a.css");
+  expect(await transform("@media x { --x: {a}; color: red; .c { @apply m:2; } }", "a.css")).toBe("@media x { --x: {a}; color: red; .c { margin:calc(var(--spacing) * 2); } }");
+  expect(await transform(".a { --x: {a}; @apply m:2; }", "a.css")).toBe(".a { --x: {a}; margin:calc(var(--spacing) * 2); }");
+});
+
+it("reads an uppercase preprocessor extension as that preprocessor, as teacss-rs does", async () => {
+  expect(await transform(".a { .m(); @apply m:2; }", "a.LESS")).toBe(".a { .m(); margin:calc(var(--spacing) * 2); }");
+});

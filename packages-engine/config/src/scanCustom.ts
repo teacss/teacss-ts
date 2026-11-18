@@ -136,36 +136,40 @@ function lineEnd(css: string, start: number): number {
   return i;
 }
 
-/** Whether the `}` at `close` ends a Sass `#{…}` or Less `@{…}` interpolation, which a name such as `#{$b}--primary` continues. An interpolation holds no `;`. */
-function closesInterpolation(css: string, close: number): boolean {
-  if (css[close] !== "}") return false;
-  let depth = 0;
-  for (let i = close; i >= 0; i--) {
-    if (css[i] === "}") depth++;
-    else if (css[i] === "{" && --depth === 0) return css[i - 1] === "#" || css[i - 1] === "@";
-    else if (css[i] === ";") return false;
-  }
-  return false;
+/** teacss-rs's name byte: an ASCII letter or digit, `-`, `_`, or any non-ASCII character. */
+const isNameCharacter = (char: string | undefined) => char !== undefined && (/[\w-]/.test(char) || char.charCodeAt(0) >= 0x80);
+
+/** Whether an unquoted `url(` opens with the `(` after `before`: `url` ends it, not as the tail of a longer name. */
+function opensUrlBefore(css: string, open: number): boolean {
+  return open >= 3 && css.slice(open - 3, open).toLowerCase() === "url" && !isNameCharacter(css[open - 4]);
 }
 
+/** The apply variable teacss-rs blanks the comments of. */
+const isAtApply = (name: string) => name === "--at-apply";
+
 /**
- * @internal Where the value of the custom property declared at `start` ends: at the `;` or `}` that closes
- * it, or in an indented dialect at a line break, outside brackets, strings and comments. `start`
- * when no custom property is declared there, and always in Less. Its value is kept as written, so a `//` there is text.
- * `--at-apply` holds a list TeaCSS reads, so, as in teacss-rs, it is not kept and its comments go.
+ * @internal Where the value of the custom property declared at `start` ends, as teacss-rs reads it:
+ * at the `;` or `}` that closes it, or in an indented dialect at a line break, outside brackets,
+ * strings and comments; a string ends at its quote or a line break. `start` when no custom
+ * property is declared there, and always in Less. Its value is kept as written, so a `//` there is
+ * text, unless `blanksValue` names the property: `--at-apply` holds a list TeaCSS reads.
  */
-export function customPropertyValueEnd(css: string, start: number, dialect: CssDialect): number {
-  if (dialect === "less" || css[start] !== "-" || css[start + 1] !== "-" || AT_RULE_NAME_CHAR_RE.test(css[start - 1] ?? "") || closesInterpolation(css, start - 1)) return start;
+export function customPropertyValueEnd(css: string, start: number, dialect: CssDialect, blanksValue: (name: string) => boolean = isAtApply): number {
+  if (dialect === "less" || css[start] !== "-" || css[start + 1] !== "-") return start;
   CUSTOM_PROPERTY_RE.lastIndex = start;
   const declared = CUSTOM_PROPERTY_RE.exec(css);
-  if (!declared || declared[1] === "--at-apply") return start;
+  if (!declared || blanksValue(declared[1]!)) return start;
   let depth = 0;
   for (let i = CUSTOM_PROPERTY_RE.lastIndex; i < css.length; i++) {
     const char = css[i];
-    if (char === "/" && css[i + 1] === "*") i = skipComment(css, i, css.length) - 1;
-    else if (char === '"' || char === "'") i = skipString(css, i, css.length) - 1;
-    else if (char === "\\") i++;
-    else if (char === "(" || char === "[" || char === "{") depth++;
+    if (char === "\\") i++;
+    else if (char === '"' || char === "'") {
+      i++;
+      while (i < css.length && css[i] !== char && !isLineBreak(css[i])) i += css[i] === "\\" ? 2 : 1;
+    } else if (char === "/" && css[i + 1] === "*") {
+      const close = css.indexOf("*/", i + 2);
+      i = close === -1 ? css.length : close + 1;
+    } else if (char === "(" || char === "[" || char === "{") depth++;
     else if ((char === ")" || char === "]" || char === "}") && depth > 0) depth--;
     else if (depth === 0 && (char === ";" || char === "}" || (dialect === "indented" && isLineBreak(char)))) return i;
   }
@@ -173,39 +177,44 @@ export function customPropertyValueEnd(css: string, start: number, dialect: CssD
 }
 
 /**
- * @internal Whether a declaration may start after `char` in a forward scan, given whether one could
- * before it: `{`, `}` and `;` end a statement, and so does a line break in an indented dialect.
- * Whitespace keeps the state and anything else clears it. Comments are not passed in.
+ * @internal `css` with each `//` comment blanked, offset for offset, as teacss-rs blanks it. A
+ * string, which ends at its quote or a line break, a block comment, an unquoted `url()` and a
+ * custom property's value hold none; `blanksValue` names the custom properties whose value does.
  */
-export function declarationStartsAfter(char: string, startsBefore: boolean, dialect: CssDialect): boolean {
-  if (char === "{" || char === "}" || char === ";" || (dialect === "indented" && isLineBreak(char))) return true;
-  return startsBefore && CSS_SPACE_RE.test(char);
-}
-
-/**
- * @internal `css` with each `//` comment blanked, offset for offset. A string, a block comment, a
- * `url()` and a custom property's value hold none.
- */
-export function blankLineComments(css: string, dialect: CssDialect = "braced"): string {
+export function blankLineComments(css: string, dialect: CssDialect = "braced", blanksValue: (name: string) => boolean = isAtApply): string {
   let blanked = "";
   let last = 0;
+  let quote: string | undefined;
+  let urlDepth = 0;
   let declarationStart = true;
-  for (let i = 0; i < css.length; i++) {
-    if (css[i] === "/" && css[i + 1] === "*") i = skipComment(css, i, css.length) - 1;
-    else if (css[i] === "/" && css[i + 1] === "/") {
+  let i = 0;
+  while (i < css.length) {
+    const char = css[i]!;
+    if (quote) {
+      if (char === "\\") i++;
+      else if (char === quote || isLineBreak(char)) quote = undefined;
+    } else if (char === "/" && css[i + 1] === "*") {
+      const close = css.indexOf("*/", i + 2);
+      i = close === -1 ? css.length : close + 2;
+      continue;
+    } else if (char === "/" && css[i + 1] === "/" && urlDepth === 0) {
       const end = lineEnd(css, i);
       blanked += css.slice(last, i) + " ".repeat(end - i);
       last = end;
-      i = end - 1;
-    } else if (declarationStart && customPropertyValueEnd(css, i, dialect) > i) {
-      i = customPropertyValueEnd(css, i, dialect) - 1;
+      i = end;
+      continue;
+    } else if (declarationStart && urlDepth === 0 && customPropertyValueEnd(css, i, dialect, blanksValue) > i) {
+      i = customPropertyValueEnd(css, i, dialect, blanksValue);
       declarationStart = false;
-    } else {
-      declarationStart = declarationStartsAfter(css[i]!, declarationStart, dialect);
-      if (css[i] === '"' || css[i] === "'") i = skipString(css, i, css.length) - 1;
-      else if (css[i] === "\\") i++;
-      else if (skipUnquotedUrl(css, i) > i) i = skipUnquotedUrl(css, i) - 1;
-    }
+      continue;
+    } else if (char === "\\") i++;
+    else if (char === '"' || char === "'") quote = char;
+    else if (char === "(" && urlDepth > 0) urlDepth++;
+    else if (char === "(" && opensUrlBefore(css, i)) urlDepth = 1;
+    else if (char === ")") urlDepth = Math.max(0, urlDepth - 1);
+    const lineBreak = dialect === "indented" && isLineBreak(char);
+    if (!(/\s/.test(char) && !lineBreak)) declarationStart = lineBreak || char === "{" || char === ";" || char === "}";
+    i++;
   }
   return last ? blanked + css.slice(last) : css;
 }

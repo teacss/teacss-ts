@@ -184,15 +184,24 @@ function withoutImportant(text: string, [start, end]: Span): Span {
   return match ? [start, start + match.index] : [start, end];
 }
 
-function parseDeclaration(text: string, start: number, end: number, interpolation: boolean): { name: string; value: Span } | undefined {
+/** The declaration in `[start, end)`, or why teacss-rs does not read one there. */
+function readDeclaration(text: string, start: number, end: number, interpolation: boolean): { name: string; value: Span } | string {
   const colon = findDeclarationColon(text, start, end, interpolation);
-  if (colon === -1) return;
+  if (colon === -1) return "declaration requires a property name and colon";
   const [nameStart, nameEnd] = trimmed(text, start, colon);
   const value = trimmed(text, colon + 1, end);
   const name = text.slice(nameStart, nameEnd);
   // A custom property's value may be empty (CSS Variables §2).
-  if (!name || (value[0] === value[1] && !name.startsWith("--"))) return;
-  return { name, value: withoutImportant(text, value) };
+  const custom = name.startsWith("--");
+  if (!name || (value[0] === value[1] && !custom)) return "declaration property name and value must be non-empty";
+  const kept = withoutImportant(text, value);
+  if (kept[0] === kept[1] && !custom) return "declaration value before !important must be non-empty";
+  return { name, value: kept };
+}
+
+function parseDeclaration(text: string, start: number, end: number, interpolation: boolean): { name: string; value: Span } | undefined {
+  const declaration = readDeclaration(text, start, end, interpolation);
+  return typeof declaration === "string" ? undefined : declaration;
 }
 
 /** The `{…}` arguments of a statement that is not a rule, which can only stand in parentheses. */
@@ -228,7 +237,8 @@ function atRuleNameEnd(text: string, start: number, limit: number): number {
 /** The deepest block nesting a stylesheet with directives may have. */
 export const MAX_CSS_NESTING = 512;
 
-class CssSyntaxError {
+/** A stylesheet teacss-rs cannot parse; the transform names the file. */
+export class CssSyntaxError {
   constructor(readonly message: string) {}
 }
 
@@ -319,8 +329,7 @@ function rustScan(text: string, start: number, limit: number, mode: { readonly b
 
 /** Whether teacss-rs reads the preprocessor statement in `[start, end)` as a declaration. */
 function isRustDeclaration(text: string, start: number, end: number): boolean {
-  const declaration = parseDeclaration(text, start, end, true);
-  return declaration !== undefined && (declaration.value[0] < declaration.value[1] || declaration.name.startsWith("--"));
+  return parseDeclaration(text, start, end, true) !== undefined;
 }
 
 /** Checks the `{…}` rulesets and interpolations of a statement in `[start, limit)` as teacss-rs's `detached_rulesets` does. */
@@ -383,7 +392,7 @@ export function syntaxProblem(text: string, preprocessor: boolean): string | und
  * `.m();`, is a call; without it such text yields no item and is left as
  * written. A block left open ends with the text.
  */
-export function parseItems(text: string, start: number, limit: number, preprocessor: boolean): CssItem[] {
+export function parseItems(text: string, start: number, limit: number, preprocessor: boolean, ruleList = false): CssItem[] {
   const items: CssItem[] = [];
   let index = start;
   while (index < limit) {
@@ -392,6 +401,7 @@ export function parseItems(text: string, start: number, limit: number, preproces
       continue;
     }
     if (/[\s;}]/.test(text[index])) {
+      if (ruleList && !preprocessor && text[index] === ";") throw new CssSyntaxError("qualified rule requires a block");
       index++;
       continue;
     }
@@ -400,7 +410,7 @@ export function parseItems(text: string, start: number, limit: number, preproces
     // `@apply` is a statement whose prelude may hold `{…}` groups: `@apply {p:4} card;`.
     const isApply = text.startsWith("@apply", itemStart) && atRuleNameEnd(text, itemStart + 1, limit) === itemStart + 6;
     let header = scanHeader(text, itemStart, limit, isApply, preprocessor);
-    if (header.type === "block" && text.startsWith("--", itemStart) && findDeclarationColon(text, itemStart, header.at, preprocessor) !== -1) {
+    if (!ruleList && header.type === "block" && text.startsWith("--", itemStart) && findDeclarationColon(text, itemStart, header.at, preprocessor) !== -1) {
       header = scanHeader(text, itemStart, limit, true, preprocessor);
     }
 
@@ -416,14 +426,31 @@ export function parseItems(text: string, start: number, limit: number, preproces
 
     if (text[itemStart] === "@" && !(preprocessor && opensInterpolation(text, itemStart))) {
       const nameEnd = atRuleNameEnd(text, itemStart + 1, delimiter);
+      if (nameEnd === itemStart + 1 && ruleList && !preprocessor) throw new CssSyntaxError("at-rule name is empty");
       if (nameEnd > itemStart + 1) items.push({ kind: "at-rule", start: itemStart, end, name: text.slice(itemStart + 1, nameEnd), prelude: trimmed(text, nameEnd, delimiter), block });
     } else if (block) {
       items.push({ kind: "rule", start: itemStart, end, prelude: trimmed(text, itemStart, delimiter), block });
+    } else if (ruleList && !preprocessor) {
+      throw new CssSyntaxError("qualified rule requires a block");
     } else {
-      const declaration = parseDeclaration(text, itemStart, delimiter, preprocessor);
-      if (declaration) items.push({ kind: "declaration", start: itemStart, end, ...declaration });
-      else if (preprocessor) items.push({ kind: "call", start: itemStart, end, rulesets: detachedRulesets(text, itemStart, delimiter) });
+      const declaration = readDeclaration(text, itemStart, delimiter, preprocessor);
+      if (typeof declaration !== "string") items.push({ kind: "declaration", start: itemStart, end, ...declaration });
+      else if (!preprocessor) throw new CssSyntaxError(declaration);
+      else items.push({ kind: "call", start: itemStart, end, rulesets: detachedRulesets(text, itemStart, delimiter) });
     }
   }
   return items;
+}
+
+/**
+ * The statements of an at-rule's block, as teacss-rs reads them: a list of rules when it is one,
+ * and otherwise a list of declarations, where `--name: {…}` is a declaration.
+ */
+export function blockItems(text: string, start: number, limit: number, preprocessor: boolean): CssItem[] {
+  try {
+    return parseItems(text, start, limit, preprocessor, true);
+  } catch (error) {
+    if (!(error instanceof CssSyntaxError)) throw error;
+    return parseItems(text, start, limit, preprocessor);
+  }
 }

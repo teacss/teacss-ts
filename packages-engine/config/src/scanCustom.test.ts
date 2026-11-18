@@ -141,3 +141,10 @@ test("blanks the line comments in --at-apply, whose value TeaCSS reads, as teacs
   expect(blankLineComments(".a { --at-applyé: m:2 // c;\n}", "braced")).toBe(".a { --at-applyé: m:2 // c;\n}");
   expect(blankLineComments(".a { --AT-APPLY: m:2 // c;\n}", "braced")).toBe(".a { --AT-APPLY: m:2 // c;\n}");
 });
+
+test("ends a string at a line break and keeps a custom property after an interpolation, as teacss-rs does", () => {
+  expect(blankLineComments('.b{a:"x\n//"}', "braced")).toBe(`.b{a:"x\n${" ".repeat(4)}`);
+  expect(blankLineComments('.a { --x: "a\n// b"; }', "braced")).toBe('.a { --x: "a\n// b"; }');
+  expect(blankLineComments(".a { #{$b}--p:hover { // c\n} }", "braced")).toBe(".a { #{$b}--p:hover { // c\n} }");
+  expect(blankLineComments(".a { --at-apply: m:2 // c\n; }", "braced", () => false)).toBe(".a { --at-apply: m:2 // c\n; }");
+});
