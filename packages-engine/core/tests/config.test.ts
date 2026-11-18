@@ -321,20 +321,9 @@ describe("mergeConfigs", () => {
     const secondTemplate = () => ["second"];
     const firstExtractor = { name: "first", extract: () => null };
     const secondExtractor = { name: "second", extract: () => null };
-    const singleton = await resolveConfig(
-      mergeConfigs([
-        { separators: "@", autocomplete: { templates: firstTemplate, extractors: firstExtractor } },
-        { separators: ":", autocomplete: { templates: secondTemplate, extractors: secondExtractor } },
-      ]),
-    );
-    const arrays = await resolveConfig(
-      mergeConfigs([
-        { separators: ["@"], autocomplete: { templates: [firstTemplate], extractors: [firstExtractor] } },
-        { separators: [":"], autocomplete: { templates: [secondTemplate], extractors: [secondExtractor] } },
-      ]),
-    );
+    const singleton = await resolveConfig(mergeConfigs([{ autocomplete: { templates: firstTemplate, extractors: firstExtractor } }, { autocomplete: { templates: secondTemplate, extractors: secondExtractor } }]));
+    const arrays = await resolveConfig(mergeConfigs([{ autocomplete: { templates: [firstTemplate], extractors: [firstExtractor] } }, { autocomplete: { templates: [secondTemplate], extractors: [secondExtractor] } }]));
 
-    expect(singleton.separators).toEqual(["@", ":"]);
     expect(singleton.autocomplete.templates).toEqual(arrays.autocomplete.templates);
     expect(singleton.autocomplete.extractors).toEqual(arrays.autocomplete.extractors);
   });

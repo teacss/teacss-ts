@@ -53,7 +53,7 @@ import type {
   VariantHandlerContext,
   VariantMatchedResult,
 } from "./types";
-import { BetterMap, CountableSet, clone, e, entriesToCss, expandVariantGroup, isCountableSet, isRawUtil, isStaticRule, isString, noop, normalizeCSSEntries, normalizeCSSValues, notNull, toArray, uniq, VirtualKey, warnOnce } from "./utils";
+import { BetterMap, CountableSet, clone, e, entriesToCss, isCountableSet, isRawUtil, isStaticRule, isString, noop, normalizeCSSEntries, normalizeCSSValues, notNull, toArray, uniq, VirtualKey, warnOnce } from "./utils";
 import { splitTopLevelDelimiter } from "./utils/css-syntax";
 import { createNanoEvents } from "./utils/events";
 import { hasFragileSelector } from "./utils/selector-fragility";
@@ -1079,7 +1079,7 @@ function isRuleSnapshotComplete<Theme extends object>(snapshots: readonly Indexe
   return true;
 }
 
-const preparedCacheConfigKeys = ["blocklist", "details", "envMode", "extractors", "layers", "mergeSelectors", "outputToCssLayers", "postprocess", "preflights", "preprocess", "safelist", "separators", "shortcuts", "shortcutsLayer", "sortLayers", "theme", "unmatched", "variants", "warn"] as const;
+const preparedCacheConfigKeys = ["blocklist", "details", "envMode", "extractors", "layers", "mergeSelectors", "outputToCssLayers", "postprocess", "preflights", "preprocess", "safelist", "shortcuts", "shortcutsLayer", "sortLayers", "theme", "unmatched", "variants", "warn"] as const;
 type PreparedCacheConfigKey = (typeof preparedCacheConfigKeys)[number];
 interface PreparedCacheFieldSnapshot<Theme extends object> {
   complete: boolean;
@@ -3455,7 +3455,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       const expansionValues = [...ownArrayValues(toArray(result))];
       stringResult = expansionValues
         .filter((value): value is string => isString(value))
-        .flatMap((value) => splitClassTokens(expandVariantGroup(expandClassGroups(value.trim()), config.separators)))
+        .flatMap((value) => splitClassTokens(expandClassGroups(value.trim())))
         .map((value) => ({ prefix: matchedPrefix, value }));
       inlineResult = expansionValues.filter((value): value is Exclude<ExpansionValue, string> => !isString(value)).map((value) => ({ handles: [], value }));
       countExpansionLeaves(budget, inlineResult.length);

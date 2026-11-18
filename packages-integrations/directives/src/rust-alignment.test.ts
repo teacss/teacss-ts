@@ -144,3 +144,9 @@ it("reads Stylus {name} interpolation and an interpolated custom property name a
   ] as const)
     expect(await transform(input, "a.scss"), input).toBe(expected);
 });
+
+it("a parenthesis after a prefix is not a group in @apply or --at-apply, as in teacss-rs", async () => {
+  for (const css of [".btn{ @apply m-(x:2 y:3); }", ".btn{ --at-apply: m-(x:2 y:3); }"]) {
+    await expect(transform(css, "test.css")).rejects.toThrow('no rule matched "m-(x:2", "y:3)" in test.css');
+  }
+});

@@ -1,4 +1,4 @@
-import { expandClassGroups, expandVariantGroup, splitClassTokens } from "@teacss/core";
+import { expandClassGroups, splitClassTokens } from "@teacss/core";
 import { transformThemeFn } from "@teacss/rule-helpers";
 import type { CssNode } from "css-tree";
 import { type ApplyHost, anchorToParent, formatMissingApplyTokens, generateSelectors, missingApplyTokens, parseApplyHost, prepareApplyUtilities, pseudoElementHosts, renderStandaloneApplyUtility, resolveApplyTokens, splitNestedSelectors, substituteNesting, withElement } from "./apply-core";
@@ -267,7 +267,7 @@ async function parseApply(ctx: TransformerDirectivesContext, target: ApplyTarget
   // Resolve `theme()` before token parsing: the utility bodies are emitted from this text.
   body = transformThemeFn(body, generator.config.theme, options.throwOnMissing ?? true, themeColorVariable(generator));
 
-  const classNames = splitClassTokens(expandVariantGroup(expandClassGroups(body)));
+  const classNames = splitClassTokens(expandClassGroups(body));
   if (!classNames.length) throw applyEmptyError(filename);
 
   // Resolve each token; track the ones that matched no rule (typo / undefined

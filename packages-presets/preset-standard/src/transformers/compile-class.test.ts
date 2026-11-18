@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { createGenerator, expandVariantGroup, type TeacssGenerator, type TeacssPluginContext } from "@teacss/core";
+import { createGenerator, type TeacssGenerator, type TeacssPluginContext } from "@teacss/core";
 import MagicString from "magic-string";
 import { presetStandard } from "../index";
 import transformerCompileClass, { type CompileClassOptions } from "./compile-class";
@@ -218,24 +218,7 @@ describe("transformerCompileClass — options", () => {
   });
 });
 
-describe("transformerCompileClass — variant groups", () => {
-  it("uses original MagicString coordinates after an unrelated prior edit", () => {
-    const source = new MagicString("xx a:(b c) yy");
-    source.remove(0, 3);
-
-    expandVariantGroup(source);
-
-    expect(source.toString()).toEqual("a:b a:c yy");
-  });
-
-  it("preserves nested bracket literals when expanding an entire MagicString source", () => {
-    const source = new MagicString('const classes = "a:(x:[func([a_b])] p:4)";');
-
-    expandVariantGroup(source);
-
-    expect(source.toString()).toEqual('const classes = "a:x:[func([a_b])] a:p:4";');
-  });
-
+describe("transformerCompileClass — bodies", () => {
   it("keeps bracket-literal whitespace in the compiled shortcut body", async () => {
     const { out, shortcuts } = await run(`<div class=':css: content:["hello world"] p:4'>`);
     const name = compiledName(out)!;
@@ -260,11 +243,12 @@ describe("transformerCompileClass — variant groups", () => {
     expect(shortcuts.find((shortcut) => shortcut[0] === name)?.[1]).toEqual("p:4@hover m:2@hover");
   });
 
-  it("does not compile legacy property-side pseudo groups", async () => {
-    const { out, shortcuts } = await run('<div class=":css: hover:(p:4 m:2)">');
+  it("a parenthesis after a prefix is not a group", async () => {
+    const { out, shortcuts } = await run('<div class=":css: p:4 m-(x:2 y:3)">');
+    const name = compiledName(out)!;
 
-    expect(out).toEqual('<div class="hover:p:4 hover:m:2">');
-    expect(shortcuts.some(([name]) => name.startsWith("css-"))).toEqual(false);
+    expect(out).toEqual(`<div class="${name} m-(x:2 y:3)">`);
+    expect(shortcuts.filter(([shortcut]) => shortcut.startsWith("css-"))).toEqual([[name, "p:4"]]);
   });
 });
 
@@ -440,12 +424,17 @@ describe("transformerCompileClass — markup attribute bodies", () => {
       ["d:flex p:{n} m:1", "p:{n}"],
       ["d:flex text-color:{tone}-500 m:1", "text-color:{tone}-500"],
       ["d:flex btn-{a ? 'x y' : 'z'}-lg m:1", "btn-{a ? 'x y' : 'z'}-lg"],
-      ["d:flex hover:(bg-color:{tone} p:2) m:1", "hover:(bg-color:{tone} p:2)"],
+      ["d:flex bg-color:rgb({r},0,0) m:1", "bg-color:rgb({r},0,0)"],
       ["\n  d:flex\n  btn-{size}\n  m:1\n", "btn-{size}"],
     ]) {
       const { out } = await run(`<div class=":css: ${body}"></div>`, undefined, { generator: await makeGen(), tokens: new Set(), id: "/p/a.svelte" });
       expect(out).toBe(`<div class="${compiledName(out)} ${kept}"></div>`);
     }
+  });
+
+  it("ends a Svelte word at whitespace inside parentheses", async () => {
+    const { out } = await run('<div class=":css: d:flex hover:(p:{x} m:2) gap:2"></div>', undefined, { generator: await makeGen(), tokens: new Set(), id: "/p/a.svelte" });
+    expect(out).toBe(`<div class="${compiledName(out)} m:2) hover:(p:{x}"></div>`);
   });
 
   it("keeps the words after an unclosed bracket static in Svelte", async () => {

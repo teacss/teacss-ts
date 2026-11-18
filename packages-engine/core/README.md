@@ -102,10 +102,8 @@ Themes deep-merge while both sides are plain objects. Use `{ $reset: true }` to
 replace a branch, or `extendTheme` for explicit composition. Preset preflights
 receive the current call's generated utilities through `context.generated`.
 
-The compatibility helpers `parseVariantGroup()` and `expandVariantGroup()`
-accept a `MagicStringLike` buffer and reject overlapping or unreadable target
-ranges before writing group edits. `makeRegexClassGroup()` is removed: expansion
-no longer follows a regular expression, so use these two helpers.
+The parenthesis group `prefix:(a b)` / `prefix-(a b)` is not expanded; write
+the native group `{a;b}@cond` or the tokens in full.
 
 Group expansion is bounded. Across passes, expanded groups may add up to four
 times the source length plus 1,048,576 UTF-16 units; a group that would exceed

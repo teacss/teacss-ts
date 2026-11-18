@@ -227,7 +227,7 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
 
   const layers = sources.reduce<Record<string, number>>((result, source) => ({ ...result, ...ownValue<Record<string, number>>(source, "layers") }), { ...DEFAULT_LAYERS });
 
-  function getMerged<T extends "rules" | "blocklist" | "variants" | "extractors" | "shortcuts" | "preflights" | "preprocess" | "postprocess" | "extendTheme" | "safelist" | "separators" | "content" | "transformers">(key: T): ToArray<Required<UserConfig<Theme>>[T]> {
+  function getMerged<T extends "rules" | "blocklist" | "variants" | "extractors" | "shortcuts" | "preflights" | "preprocess" | "postprocess" | "extendTheme" | "safelist" | "content" | "transformers">(key: T): ToArray<Required<UserConfig<Theme>>[T]> {
     return uniq(sources.flatMap((source) => toOwnArray(ownValue(source, key)))) as any;
   }
 
@@ -250,9 +250,6 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
     extractors: sortByExtensionOrder(autocompleteValues<AutoCompleteExtractor>("extractors")),
     shorthands: mergeAutocompleteShorthands(autocompletes.map((value) => ownValue<Record<string, string | string[]>>(value, "shorthands") || {})),
   };
-
-  let separators = getMerged("separators");
-  if (!separators.length) separators = [":", "-"];
 
   const contents = getMerged("content");
   const content = mergeContentOptions(contents);
@@ -286,7 +283,6 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
     shortcuts: cloneRuleEntries(resolveShortcuts(getMerged("shortcuts"))).reverse(),
     extractors: sortedExtractors,
     safelist: getMerged("safelist"),
-    separators,
     details: details ?? envMode === "dev",
     content,
     transformers: uniqueNamed(getMerged("transformers")),
@@ -376,7 +372,7 @@ function normalizeMergeCli(cli: NonNullable<UserConfig["cli"]>): NonNullable<Use
 }
 
 export function mergeConfigs<Theme extends object = object>(configs: UserConfig<Theme>[]): UserConfig<Theme> {
-  const maybeArrays = ["shortcuts", "preprocess", "postprocess", "extendTheme", "separators"];
+  const maybeArrays = ["shortcuts", "preprocess", "postprocess", "extendTheme"];
   const config = Array.from(ownArrayValues(configs), (config) =>
     Object.entries(config).reduce<UserConfig<Theme>>((acc, [key, value]) => {
       if (value === undefined) return acc;

@@ -211,15 +211,15 @@ it("does not resolve inherited items in a child preset group", async () => {
 
 it("does not merge inherited configurations exposed by an earlier field getter", () => {
   const first: UserConfig = {
-    get separators() {
+    get safelist() {
       Reflect.deleteProperty(configs, "1");
-      return [":"];
+      return ["own"];
     },
   };
-  const configs: UserConfig[] = [first, { separators: ["removed"] }];
-  Object.setPrototypeOf(configs, Object.assign([], { 1: { separators: ["inherited"] } }));
+  const configs: UserConfig[] = [first, { safelist: ["removed"] }];
+  Object.setPrototypeOf(configs, Object.assign([], { 1: { safelist: ["inherited"] } }));
 
-  expect(mergeConfigs(configs).separators).toEqual([":"]);
+  expect(mergeConfigs(configs).safelist).toEqual(["own"]);
 });
 
 it("does not resolve inherited shortcuts exposed by an earlier getter", () => {

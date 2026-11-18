@@ -1,5 +1,5 @@
 import { expect, it } from "bun:test";
-import { collapseVariantGroup, createGenerator, expandVariantGroup } from "../src/index";
+import { createGenerator } from "../src/index";
 import { boundedEditDistance, diagnoseUnmatchedToken, type SuggestionSource } from "../src/utils/unmatched-diagnostics";
 
 function withNumericSetter<T>(index: string, run: () => T): T {
@@ -12,16 +12,6 @@ function withNumericSetter<T>(index: string, run: () => T): T {
     else Reflect.deleteProperty(Array.prototype, index);
   }
 }
-
-it("preserves nested legacy group items and bracket literals through numeric setters", () => {
-  const expanded = withNumericSetter("0", () => expandVariantGroup('const classes = ["a:(x:[func([a_b])] b:(p:4 m:2))"];'));
-  expect(expanded).toEqual('const classes = ["a:x:[func([a_b])] a:b:p:4 a:b:m:2"];');
-});
-
-it("preserves later collapsed group items through numeric setters", () => {
-  const collapsed = withNumericSetter("1", () => collapseVariantGroup("a:p:4 a:m:2", ["a:"]));
-  expect(collapsed).toEqual("a:(p:4 m:2)");
-});
 
 it("preserves diagnostic ranking and suggestion output through numeric setters", () => {
   const config: SuggestionSource = {

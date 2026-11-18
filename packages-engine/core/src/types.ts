@@ -455,13 +455,6 @@ export interface ConfigBase<Theme extends object = object> {
   rules?: Rule<Theme>[];
 
   /**
-   * Variant separator
-   *
-   * @default [':', '-']
-   */
-  separators?: Arrayable<string>;
-
-  /**
    * Variants that preprocess the selectors,
    * having the ability to rewrite the CSS object.
    */
@@ -958,7 +951,6 @@ export interface ResolvedConfig<Theme extends object = object> extends Omit<Requ
     extractors: AutoCompleteExtractor[];
     shorthands: Record<string, string>;
   };
-  separators: string[];
 }
 
 export interface UnmatchedTokenDiagnostic {
