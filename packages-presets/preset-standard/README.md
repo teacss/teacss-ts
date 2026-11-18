@@ -50,7 +50,7 @@ inline and block sizes. For fixed geometry, use `dimensions:4x`,
 ordinary Standard declarations. Values must be accepted by both underlying
 single-axis rules. Variables, arbitrary values, and suffix conditions work as
 they do on those rules. `size:screen` emits `100vi` and `100vb`;
-`dimensions:screen` emits `100vw` and `100vh`.
+`dimensions:screen` emits `100dvw` and `100dvh`.
 
 `divide-inline-width:` and `divide-block-width:` draw on logical inline-end
 and block-end edges. `divide-x-width:` and `divide-y-width:` keep physical

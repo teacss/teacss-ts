@@ -7,10 +7,10 @@ describe("paired physical and logical sizing", () => {
   assertRule("dimensions:4x", ".dimensions\\:4x{width:var(--spacing-4x);height:var(--spacing-4x);}");
   assertRule("min-dimensions:auto", ".min-dimensions\\:auto{min-width:auto;min-height:auto;}");
   assertRule("max-dimensions:none", ".max-dimensions\\:none{max-width:none;max-height:none;}");
-  assertRule("size:screen", ".size\\:screen{inline-size:100vi;block-size:100vb;}");
+  assertRule("size:screen", ".size\\:screen{inline-size:100dvi;block-size:100dvb;}");
   assertRule("min-size:1c", ".min-size\\:1c{min-inline-size:var(--container-1c);min-block-size:var(--container-1c);}");
   assertRule("max-size:$a", ".max-size\\:\\$a{max-inline-size:var(--a);max-block-size:var(--a);}");
-  assertRule("dimensions:screen", ".dimensions\\:screen{width:100vw;height:100vh;}");
+  assertRule("dimensions:screen", ".dimensions\\:screen{width:100dvw;height:100dvh;}");
   assertRule("dimensions:auto", ".dimensions\\:auto{width:auto;height:auto;}");
   assertRule("dimensions:none", "");
   assertRule("max-size:auto", "");
@@ -56,7 +56,7 @@ describe("width sizing rules", () => {
   assertRule("w:[calc(--calc(1)+var(--a)*var(--calc))]", ".w\\:\\[calc\\(--calc\\(1\\)\\+var\\(--a\\)\\*var\\(--calc\\)\\)\\]{width:calc(--calc(1) + var(--a) * var(--calc));}");
   assertRule("w:px", ".w\\:px{width:1px;}");
   assertRule("w:1q", ".w\\:1q{width:1q;}");
-  assertRule("w:screen", ".w\\:screen{width:100vw;}");
+  assertRule("w:screen", ".w\\:screen{width:100dvw;}");
   assertRule("w:dvw", ".w\\:dvw{width:100dvw;}");
   assertRule("w:min", ".w\\:min{width:min-content;}");
   assertRule("w:fit", ".w\\:fit{width:fit-content;}");
@@ -121,7 +121,7 @@ describe("width clamp sizing rules", () => {
 
 describe("height sizing rules", () => {
   assertRule("h:4", ".h\\:4{height:calc(var(--spacing) * 4);}");
-  assertRule("h:screen", ".h\\:screen{height:100vh;}");
+  assertRule("h:screen", ".h\\:screen{height:100dvh;}");
   assertRule("h:dvh", ".h\\:dvh{height:100dvh;}");
   assertRule("h:none", "");
 
@@ -133,18 +133,18 @@ describe("height sizing rules", () => {
 
 describe("logical inline-size rules", () => {
   assertRule("inline-size:4", ".inline-size\\:4{inline-size:calc(var(--spacing) * 4);}");
-  assertRule("inline-size:screen", ".inline-size\\:screen{inline-size:100vi;}");
+  assertRule("inline-size:screen", ".inline-size\\:screen{inline-size:100dvi;}");
   assertRule("inline-size:$x|2px", ".inline-size\\:\\$x\\|2px{inline-size:var(--x, 2px);}");
   assertRule("inline-size:4!", ".inline-size\\:4\\!{inline-size:calc(var(--spacing) * 4) !important;}");
   assertRule("inline-size:contain", ".inline-size\\:contain{inline-size:contain;}");
   assertRule("inline-size:none", "");
 
   assertRule("min-inline-size:4", ".min-inline-size\\:4{min-inline-size:calc(var(--spacing) * 4);}");
-  assertRule("min-inline-size:screen", ".min-inline-size\\:screen{min-inline-size:100vi;}");
+  assertRule("min-inline-size:screen", ".min-inline-size\\:screen{min-inline-size:100dvi;}");
   assertRule("min-inline-size:none", "");
   assertRule("min-inline-size:a", "");
   assertRule("max-inline-size:9c", ".max-inline-size\\:9c{max-inline-size:var(--container-9c);}");
-  assertRule("max-inline-size:screen", ".max-inline-size\\:screen{max-inline-size:100vi;}");
+  assertRule("max-inline-size:screen", ".max-inline-size\\:screen{max-inline-size:100dvi;}");
   assertRule("max-inline-size:none", ".max-inline-size\\:none{max-inline-size:none;}");
   assertRule("max-inline-size:auto", "");
 
@@ -156,16 +156,16 @@ describe("logical inline-size rules", () => {
 
 describe("logical block-size rules", () => {
   assertRule("block-size:4", ".block-size\\:4{block-size:calc(var(--spacing) * 4);}");
-  assertRule("block-size:screen", ".block-size\\:screen{block-size:100vb;}");
+  assertRule("block-size:screen", ".block-size\\:screen{block-size:100dvb;}");
   assertRule("block-size:dvh", ".block-size\\:dvh{block-size:100dvh;}");
   assertRule("block-size:none", "");
 
   assertRule("min-block-size:4", ".min-block-size\\:4{min-block-size:calc(var(--spacing) * 4);}");
-  assertRule("min-block-size:screen", ".min-block-size\\:screen{min-block-size:100vb;}");
+  assertRule("min-block-size:screen", ".min-block-size\\:screen{min-block-size:100dvb;}");
   assertRule("min-block-size:none", "");
   assertRule("max-block-size:full", "");
   assertRule("max-block-size:100%", ".max-block-size\\:100\\%{max-block-size:100%;}");
-  assertRule("max-block-size:screen", ".max-block-size\\:screen{max-block-size:100vb;}");
+  assertRule("max-block-size:screen", ".max-block-size\\:screen{max-block-size:100dvb;}");
   assertRule("max-block-size:none", ".max-block-size\\:none{max-block-size:none;}");
   assertRule("max-block-size:auto", "");
   assertRule("max-block-size:contain", ".max-block-size\\:contain{max-block-size:contain;}");
