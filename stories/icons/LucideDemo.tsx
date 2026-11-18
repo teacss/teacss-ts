@@ -1,10 +1,9 @@
 import { icons } from "@iconify-json/lucide";
 import { IconCatalog } from "./IconCatalog";
 
-export function LucideDemo({ args }: { args?: Record<string, unknown> } = {}) {
+export function LucideDemo() {
   return (
     <IconCatalog
-      args={args}
       collection={icons}
       prefix="icon:lucide"
       title="lucide"

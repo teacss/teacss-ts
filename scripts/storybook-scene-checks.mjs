@@ -12,44 +12,12 @@ async function observeUntil(read, expected, label, timeout) {
   assert.deepEqual(actual, expected, label);
 }
 
-function codeText(element) {
-  return [...element.querySelectorAll("pre > span > span:last-child")]
-    .map((line) => line.textContent.replace(/\n$/, ""))
-    .join("\n")
-    .replace(/\r\n/g, "\n");
-}
-
 export async function verifyLearningScenes(page, row, { timeout = 20000 } = {}) {
   if (row.form === "guide") {
     assert.equal(row.scenes.length, 0, `${row.id} guide scenes`);
     return [];
   }
   assert.ok(row.scenes.length, `${row.id} has declared scenes`);
-  if (row.section === "icons") {
-    assert.equal(row.scenes.length, 1, `${row.id} needs a scene selector before adding icon scenes`);
-    const scene = row.scenes[0];
-    const catalog = page.locator("[data-icon-catalog]");
-    const details = catalog.locator("#selected-icon");
-    await details.locator("[data-icon-preview]").waitFor({ state: "visible", timeout });
-    const observed = await observeUntil(
-      async () => ({
-        scene: await catalog.getAttribute("data-learning-scene"),
-        args: JSON.parse(await catalog.getAttribute("data-learning-args")),
-        icon: await details.locator("[data-icon-preview]").getAttribute("data-icon-preview"),
-        tokens: await details.locator("[data-icon-class]").allTextContents(),
-        code: await details.evaluate(codeText),
-      }),
-      { scene: scene.key, args: scene.defaults, icon: scene.defaults.icon, tokens: scene.expected.tokens, code: scene.expected.code },
-      `${row.id} loaded icon`,
-      timeout,
-    );
-    const style = details.locator("style[data-icon-preview-css]");
-    assert.equal(await style.getAttribute("data-icon-preview-css"), observed.tokens[0]);
-    const rule = await style.textContent();
-    assert.equal(rule, scene.expected.css, `${row.id} loaded icon rule`);
-    assert.equal(await details.locator("[data-icon-preview]").evaluate((element, token) => element.classList.contains(token), observed.tokens[0]), true, `${row.id} preview icon class`);
-    return [observed.scene];
-  }
   const workbench = page.locator("[data-learning-workbench]");
   await workbench.waitFor({ state: "visible", timeout });
   assert.equal(await workbench.count(), 1, `${row.id} workbench`);

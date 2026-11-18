@@ -6,7 +6,24 @@ import { launchOptions } from "./lib/browser-launch.mjs";
 import { storybookSourceHash } from "./storybook-evidence.mjs";
 
 const base = new URL(process.argv[2] ?? "http://localhost:3110/");
-const manifest = JSON.parse(readFileSync("stories/icons/rules.generated/manifest.generated.json", "utf8"));
+const iconCounts = JSON.parse(
+  execFileSync(
+    "bun",
+    [
+      "-e",
+      `
+import { icons as logo } from "@iconify-json/bxl";
+import { icons as carbon } from "@iconify-json/carbon";
+import { icons as crypto } from "@iconify-json/cryptocurrency-color";
+import { icons as flagpack } from "@iconify-json/flagpack";
+import { icons as lucide } from "@iconify-json/lucide";
+import { collectionEntries } from "./stories/icons/iconEntries.ts";
+console.log(JSON.stringify(Object.fromEntries(Object.entries({ lucide, carbon, logo, flagpack, crypto }).map(([name, data]) => [name, collectionEntries(data).length]))));
+`,
+    ],
+    { encoding: "utf8" },
+  ),
+);
 const output = process.argv[3] ?? `.cache/browser-checks/sections-${base.port === "3111" ? "static" : "dev"}.json`;
 const report = { sourceHash: storybookSourceHash(), url: base.href, time: new Date().toISOString(), passed: false, engines: [], failures: [] };
 mkdirSync(".cache/browser-checks", { recursive: true });
@@ -24,7 +41,7 @@ import { presetOfficial } from "@teacss/preset-official";
 import { presetIcons } from "@teacss/preset-icons";
 import { learningCode } from "@teacss/storybooks/learning";
 import { Btn } from "./stories/official/components/btn.stories.tsx";
-import { iconUsageCode } from "./stories/icons/iconLearning.tsx";
+const iconUsageCode = (collection, name) => '<span className="icon:' + collection + '-' + name + ' font-size:[32px]" role="img" aria-label="' + name + '" />';
 const definition = Btn.meta.input.parameters.learning;
 const code = ["disabled", "aria-disabled"].map(scene => learningCode(definition, {scene})).join("\\n") + "\\n" + iconUsageCode("lucide", "house") + "\\n" + iconUsageCode("crypto", "btc");
 const entry = ".cache/browser-checks/sections-consumer.tsx";
@@ -70,6 +87,8 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
   await context.addInitScript(() => {
     window.__copied = [];
     window.__clipboardMode = "success";
+    const pending = [];
+    window.__finishClipboard = () => pending.shift()?.();
     Object.defineProperty(navigator, "clipboard", {
       configurable: true,
       value: {
@@ -77,10 +96,10 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
           if (window.__clipboardMode === "failed") return Promise.reject(new Error("Clipboard denied by test"));
           if (window.__clipboardMode === "pending")
             return new Promise((resolve) => {
-              window.__finishClipboard = () => {
+              pending.push(() => {
                 window.__copied.push(text);
                 resolve();
-              };
+              });
             });
           window.__copied.push(text);
           return Promise.resolve();
@@ -113,18 +132,6 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
         "appearance global applied",
       );
   };
-  const selectIcon = async (icon) => {
-    await page.getByRole("searchbox").fill(icon);
-    const button = page.locator(`[data-icon-cell="${icon}"]`);
-    await button.focus();
-    await page.keyboard.press("Enter");
-    await poll(
-      () => page.locator("[data-icon-class]").textContent(),
-      (value) => value.endsWith(`-${icon}`),
-      `select ${icon}`,
-    );
-  };
-  const waitIcon = (icon) => page.locator(`[data-icon-preview="${icon}"]`).waitFor();
 
   await run("Palette real clipboard feedback", async () => {
     await open("concepts-palette--palette");
@@ -219,99 +226,59 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
     }
   });
 
-  await run("Icons: complete catalogs and actual generated modes", async () => {
+  await run("Icons: complete catalogs, no selected-icon panel", async () => {
     const ids = { lucide: "lucide", carbon: "carbon", logo: "logo", flagpack: "flagpack", crypto: "cryptocurrency" };
-    for (const [collection, entry] of Object.entries(manifest.collections)) {
+    for (const [collection, count] of Object.entries(iconCounts)) {
       const start = Date.now();
       await open(`icons-${collection}--${ids[collection]}`);
-      await waitIcon(entry.defaultIcon);
-      result.timings.push({ collection, phase: "first-page-and-rule", ms: Date.now() - start });
-      check(`${collection}: complete visible names and aliases`, (await page.locator("[data-icon-cell]").count()) === entry.count);
-      const style = await page.locator("[data-icon-preview]").evaluate((node) => {
-        const css = getComputedStyle(node);
-        return { mask: css.maskImage || css.webkitMaskImage, background: css.backgroundImage, width: Number.parseFloat(css.width), height: Number.parseFloat(css.height) };
-      });
-      check(`${collection}: real generated ${["flagpack", "crypto"].includes(collection) ? "image" : "mask"}`, (["flagpack", "crypto"].includes(collection) ? style.background : style.mask).includes("data:image/svg+xml"), style);
-      check(`${collection}: nonzero preview geometry`, style.width > 0 && style.height > 0, style);
-      if (collection === "flagpack") check("Flagpack keeps its non-square ratio", style.width > style.height, style);
+      await page.locator("[data-icon-cell]").first().waitFor();
+      result.timings.push({ collection, phase: "first-page", ms: Date.now() - start });
+      check(`${collection}: complete visible names and aliases`, (await page.locator("[data-icon-cell]").count()) === count);
+      check(`${collection}: no selected-icon panel`, (await page.locator("#selected-icon").count()) === 0);
     }
-    await open("icons-lucide--lucide", { scene: "icon", icon: "alarm-check" });
-    await waitIcon("alarm-check");
-    check(
-      "Alias URL, class, generated selector and explanation agree",
-      (await page.locator("[data-icon-class]").textContent()) === "icon:lucide-alarm-check" && (await page.locator("#selected-icon").textContent()).includes("Alias of alarm-clock-check") && (await page.locator("style[data-icon-preview-css]").textContent()).includes(".icon\\:lucide-alarm-check"),
-    );
+    await open("icons-lucide--lucide");
+    check("Alias tile names its target", (await page.locator('[data-icon-cell="alarm-check"]').getAttribute("title")) === "icon:lucide-alarm-check — alias of alarm-clock-check");
+    check("Tile accessible name is Copy <name>", (await page.getByRole("button", { name: "Copy house", exact: true }).count()) === 1);
     await page.getByRole("searchbox").fill("definitely-no-such-icon");
-    check("Empty search retains selected icon", (await page.getByRole("button", { name: "Show all icons" }).isVisible()) && (await page.locator('[data-icon-preview="alarm-check"]').count()) === 1);
+    check("Empty search offers Show all", await page.getByRole("button", { name: "Show all icons" }).isVisible());
     await page.getByRole("button", { name: "Show all icons" }).click();
     check("Clear returns keyboard focus to search", await page.getByRole("searchbox").evaluate((node) => node === document.activeElement));
-    await selectIcon("house");
-    await waitIcon("house");
-    check("Selecting a glyph does not copy it", await page.evaluate(() => window.__copied.length === 0));
+    check("Searching does not copy", await page.evaluate(() => window.__copied.length === 0));
   });
 
-  await run("Icons clipboard failure and stale promise", async () => {
+  await run("Icons click copies the class, failure and stale result", async () => {
     await open("icons-lucide--lucide");
-    await waitIcon("house");
+    const tile = (name) => page.locator(`[data-icon-cell="${name}"]`);
+    const status = () => page.locator('p.sr-only[role="status"]').textContent();
+    await tile("house").click();
+    await poll(status, (value) => value === "Copied: icon:lucide-house", "copied status");
+    check("Click copies the class", await page.evaluate(() => window.__copied.at(-1) === "icon:lucide-house"));
+    check("Copied tile says Copied", (await tile("house").textContent()) === "Copied");
+    await poll(
+      () => tile("house").textContent(),
+      (value) => value === "Copy house",
+      "tile label returns after 1.5s",
+    );
     await page.evaluate(() => {
       window.__clipboardMode = "failed";
     });
-    await page.getByRole("button", { name: "Copy class", exact: true }).click();
-    await page.getByText("Copy failed. Select the displayed text to copy manually.", { exact: true }).waitFor();
-    check("Clipboard denial keeps selectable class", (await page.locator("[data-icon-class]").textContent()) === "icon:lucide-house");
+    await tile("sun").click();
+    await poll(status, (value) => value === "Copy failed: icon:lucide-sun", "failed status");
+    check("Failed tile says Copy failed", (await tile("sun").textContent()) === "Copy failed");
     await page.evaluate(() => {
       window.__clipboardMode = "pending";
     });
-    await page.getByRole("button", { name: "Copy class", exact: true }).click();
-    check("Pending clipboard does not claim success", await page.getByText("Copying…", { exact: true }).isVisible());
-    await selectIcon("sun");
-    await waitIcon("sun");
+    await tile("house").click();
+    await tile("moon").click();
     await page.evaluate(() => window.__finishClipboard());
-    check("Old clipboard completion cannot label the new selection copied", (await page.getByText("Copied", { exact: true }).count()) === 0);
-  });
-
-  await run("Icons chunk failure, retry and stale load", async () => {
-    await open("icons-lucide--lucide");
-    await waitIcon("house");
-    const failingName = Object.keys(manifest.collections.lucide.entries).find((icon) => manifest.collections.lucide.entries[icon].chunk === "lucide-000");
-    const routePattern = /(?:chunks\/lucide-000\.json|assets\/lucide-000-[^/]+\.(?:js|json))(?:\?|$)/u;
-    await page.route(routePattern, (route) => route.abort("failed"));
-    await selectIcon(failingName);
-    await page.getByRole("button", { name: "Retry preview", exact: true }).waitFor();
-    check("Failed load shows no stale icon", (await page.locator("[data-icon-preview]").count()) === 0);
-    await page.getByRole("button", { name: "Retry preview", exact: true }).focus();
-    await page.unroute(routePattern);
-    await page.keyboard.press("Enter");
-    await waitIcon(failingName);
-    check("Retry succeeds and retains a stable focus target", await page.locator("#selected-icon").evaluate((node) => node === document.activeElement));
-    let release;
-    let handled;
-    const routeHandled = new Promise((resolve) => {
-      handled = resolve;
-    });
-    const delayed = new Promise((resolve) => {
-      release = resolve;
-    });
-    const delayedName = Object.keys(manifest.collections.lucide.entries).find((icon) => manifest.collections.lucide.entries[icon].chunk === "lucide-001");
-    const delayedPattern = /(?:chunks\/lucide-001\.json|assets\/lucide-001-[^/]+\.(?:js|json))(?:\?|$)/u;
-    await page.route(delayedPattern, async (route) => {
-      await delayed;
-      try {
-        await route.continue();
-      } finally {
-        handled();
-      }
-    });
-    await selectIcon(delayedName);
-    await selectIcon("house");
-    await waitIcon("house");
-    release();
-    await routeHandled;
-    await page.unroute(delayedPattern);
-    await new Promise((resolve) => setTimeout(resolve, 250));
-    check("Late rule cannot replace the latest selection", (await page.locator("[data-icon-preview]").getAttribute("data-icon-preview")) === "house" && (await page.locator("style[data-icon-preview-css]").count()) === 1);
-    await open("concepts-installation--installation");
-    check("Leaving Icons cleans up its injected style", (await page.locator("style[data-icon-preview-css]").count()) === 0);
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    check("An earlier click's result cannot label the later tile", (await tile("moon").textContent()) === "Copy moon" && (await tile("house").textContent()) === "Copy house");
+    await page.evaluate(() => window.__finishClipboard());
+    await poll(
+      () => tile("moon").textContent(),
+      (value) => value === "Copied",
+      "later tile copied after its own write",
+    );
   });
 
   await run("Narrow viewport and RTL", async () => {

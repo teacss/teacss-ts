@@ -8,7 +8,7 @@ const browser = await chromium.launch();
 const report = {
   version: browser.version(),
   viewport: { width: 1280, height: 800 },
-  method: "Three fresh browser contexts per build, local dev servers, sequential navigation; first CSS-applied padding sample; longest font-family reference; icon first preview and second selection. Mixed cached OS/network, no speedup claim.",
+  method: "Three fresh browser contexts per build, local dev servers, sequential navigation; first CSS-applied padding sample; longest font-family reference; first icon tile. Mixed cached OS/network, no speedup claim.",
   samples: [],
 };
 try {
@@ -39,19 +39,9 @@ try {
       url.searchParams.set("id", "icons-lucide--lucide");
       start = performance.now();
       await page.goto(url.href);
-      await page
-        .locator(label === "after" ? "[data-icon-preview]" : "[data-icon-cell]")
-        .first()
-        .waitFor();
+      await page.locator("[data-icon-cell]").first().waitFor();
       const iconFirst = performance.now() - start;
-      let switchTime = null;
-      if (label === "after") {
-        start = performance.now();
-        await page.locator('[data-icon-cell="alarm-clock"]').click();
-        await page.locator('[data-icon-preview="alarm-clock"]').waitFor();
-        switchTime = performance.now() - start;
-      }
-      report.samples.push({ label, run, firstPaddingMs: first, fontReferenceMs: reference, iconFirstMs: iconFirst, iconSwitchMs: switchTime });
+      report.samples.push({ label, run, firstPaddingMs: first, fontReferenceMs: reference, iconFirstMs: iconFirst });
       await context.close();
     }
 } finally {

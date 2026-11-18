@@ -1,6 +1,4 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import type { LearningArgs } from "@teacss/storybooks/learning";
-import { iconStoryParameters } from "./iconLearning";
 import { LucideDemo } from "./LucideDemo";
 
 const meta = {
@@ -8,10 +6,10 @@ const meta = {
 } satisfies Meta;
 
 export default meta;
-type Story = StoryObj<LearningArgs>;
+type Story = StoryObj;
 
 export const Lucide: Story = {
   name: "lucide",
-  ...iconStoryParameters("lucide"),
-  render: (args) => <LucideDemo args={args} />,
+  parameters: { teacssLearning: { controls: false, code: false, interactions: false }, controls: { disable: true }, docs: { codePanel: false } },
+  render: () => <LucideDemo />,
 };

@@ -220,11 +220,7 @@ export async function checkDensePresentation(page, base) {
     await open("icons-lucide--lucide", "light", width);
     const search = page.getByRole("searchbox");
     await search.fill("arrow");
-    const cell = page.locator("[data-icon-cell]").first();
-    const selected = await cell.getAttribute("data-icon-cell");
-    await cell.click();
-    await page.locator(`[data-icon-preview="${selected}"]`).waitFor();
-    for (const name of ["Copy class", "Share example"]) {
+    for (const name of ["Clear search"]) {
       const geometry = await page.getByRole("button", { name, exact: true }).evaluate((element) => ({ height: element.getBoundingClientRect().height, radius: getComputedStyle(element).borderRadius }));
       assert.equal(geometry.height, width < 768 ? 36 : 32);
       assert.equal(geometry.radius, "4px");

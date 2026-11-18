@@ -10,7 +10,6 @@ import { storybookSourceHash } from "./storybook-evidence.mjs";
 const baseline = JSON.parse(readFileSync(".storybook/navigation-baseline.json", "utf8"));
 const accepted = existsSync(".storybook/acceptance.json") ? JSON.parse(readFileSync(".storybook/acceptance.json", "utf8")) : undefined;
 const verifiedIds = new Set(accepted?.sourceHash === storybookSourceHash() && accepted?.passed ? accepted.pages : []);
-const iconManifest = JSON.parse(readFileSync("stories/icons/rules.generated/manifest.generated.json", "utf8"));
 const rows = [];
 for (const file of [...new Bun.Glob("stories/**/*.stories.tsx").scanSync(".")].sort()) {
   const module = await import(pathToFileURL(resolve(file)).href);
@@ -28,19 +27,12 @@ for (const file of [...new Bun.Glob("stories/**/*.stories.tsx").scanSync(".")].s
     const scenes = Object.entries(resolved?.scenes ?? {}).map(([key, scene]) => {
       const args = defaultLearningArgs(resolved, key);
       const code = learningCode(resolved, args);
-      let css = resolved.rules ? learningCss(resolved, args) : undefined;
-      if (id.startsWith("icons-")) {
-        const collection = meta.title.split("/")[1];
-        const entry = iconManifest.collections[collection].entries[args.icon];
-        const chunk = JSON.parse(readFileSync(resolve("stories/icons/rules.generated", iconManifest.chunks[entry.chunk].path), "utf8"));
-        css = chunk[entry.token];
-        if (!css) throw new Error(`Missing icon rule: ${id}/${args.icon}`);
-      }
-      if (!id.startsWith("icons-") && (!code || css?.includes("Rule unavailable"))) throw new Error(`Missing consumer code or rule: ${id}/${key}`);
+      const css = resolved.rules ? learningCss(resolved, args) : undefined;
+      if (!code || css?.includes("Rule unavailable")) throw new Error(`Missing consumer code or rule: ${id}/${key}`);
       return {
         key,
         defaults: args,
-        expected: { code, ...(css === undefined ? {} : { css }), ...(id.startsWith("icons-") ? {} : { preview: renderStoryNode(scene.render(args, resolved)) }), tokens: [...scene.tokens(args)] },
+        expected: { code, ...(css === undefined ? {} : { css }), preview: renderStoryNode(scene.render(args, resolved)), tokens: [...scene.tokens(args)] },
         parameters: Object.fromEntries(Object.entries(scene.parameters ?? {}).map(([key, descriptor]) => [key, { label: descriptor.label, options: descriptor.options }])),
         label: scene.label,
       };

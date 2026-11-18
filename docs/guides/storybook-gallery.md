@@ -110,7 +110,6 @@ Related generators:
   `stories/concepts/syntax/segments.generated.json`.
 - `bun run gen:w3c-css` updates local W3C/CSSWG links.
 - `bun run gen:learning` generates finite Standard/Classes candidates with Core and Standard, plus category-scoped real CSS.
-- `bun run gen:storybook-icons` builds five local icon collections into bounded JSON assets for the selected-icon preview. Failed fetches can retry; no generator runs in the browser.
 - `bun run gen:storybook-coverage` records every original leaf and explicit scene. Its ID set must match the fixed navigation baseline.
 - `bun run check:generated` checks all these resources plus vocabulary, syntax, merge data, and published Skill references.
 
@@ -265,7 +264,7 @@ compiled files, caches, tests, and documentation are excluded. Regenerate covera
 after source changes; previous acceptance cannot mark changed source as verified.
 The scene verifier's regression tests use Playwright Chromium and reject missing
 selectors, ineffective changes, stale outputs or sample content, empty previews,
-and incorrect icon rules or classes.
+and mismatched isolated or animation status content.
 
 A missing engine, page, scene, or passing interaction prevents acceptance.
 `--deep-only` and `--engines` runs are useful for diagnosis but do not replace the

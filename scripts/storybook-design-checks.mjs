@@ -376,11 +376,10 @@ export async function checkReviewRegressions(page, base) {
       assert.match(await page.locator("main").innerText(), /primary-900/, "The approved primary action step is documented");
     });
     await open("icons-lucide--lucide", theme);
-    await check(`${theme} icon usage code`, async () => {
-      const details = page.getByRole("region", { name: "Selected icon", exact: true });
-      await details.getByRole("region", { name: "Code listing", exact: true }).waitFor();
-      assert.match(await details.getByRole("region", { name: "Code listing", exact: true }).innerText(), /className=/);
-      assert.equal(await details.getByText("Generated CSS", { exact: true }).count(), 0, "The selected icon shows its usage, not its generated CSS");
+    await check(`${theme} icon page is search and grid`, async () => {
+      await page.locator("[data-icon-cell]").first().waitFor();
+      assert.equal(await page.getByRole("region", { name: "Selected icon", exact: true }).count(), 0, "Clicking a tile copies its class; no selected-icon panel");
+      assert.equal(await page.getByText("Click an icon to copy its class.", { exact: true }).count(), 1);
     });
     await open("standard-bases--theme", theme);
     await check(`${theme} theme primary action example`, async () => {

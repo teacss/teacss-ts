@@ -318,14 +318,18 @@ for (const engine of requestedEngines) {
       await page.getByRole("button", { name: "Close details", exact: true }).click();
       assert.equal(await search.evaluate((el) => el === document.activeElement), true);
     });
-    await check("icon current rule and rejected clipboard feedback", async () => {
+    await check("icon tile rejected clipboard feedback", async () => {
       await page.goto(previewUrl("icons-lucide--lucide"));
-      await page.locator("[data-icon-preview]").waitFor();
+      const tile = page.locator('[data-icon-cell="house"]');
+      await tile.waitFor();
       await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: () => Promise.reject(new Error("denied")) } }));
-      await page.getByRole("button", { name: "Copy class", exact: true }).click();
-      await page.getByText("Copy failed. Select the displayed text to copy manually.", { exact: true }).waitFor();
-      const style = await page.locator("[data-icon-preview-css]").textContent();
-      assert.ok(style.includes("mask") || style.includes("background-image"));
+      await tile.click();
+      await poll(
+        () => page.locator('p.sr-only[role="status"]').textContent(),
+        (value) => value === "Copy failed: icon:lucide-house",
+        "icon copy failure status",
+      );
+      assert.equal(await tile.innerText(), "Copy failed");
     });
     await context.close();
   } finally {
