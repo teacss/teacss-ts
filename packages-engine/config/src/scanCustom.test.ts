@@ -145,6 +145,21 @@ test("blanks the line comments in --at-apply, whose value TeaCSS reads, as teacs
 test("ends a string at a line break and keeps a custom property after an interpolation, as teacss-rs does", () => {
   expect(blankLineComments('.b{a:"x\n//"}', "braced")).toBe(`.b{a:"x\n${" ".repeat(4)}`);
   expect(blankLineComments('.a { --x: "a\n// b"; }', "braced")).toBe('.a { --x: "a\n// b"; }');
-  expect(blankLineComments(".a { #{$b}--p:hover { // c\n} }", "braced")).toBe(".a { #{$b}--p:hover { // c\n} }");
   expect(blankLineComments(".a { --at-apply: m:2 // c\n; }", "braced", () => false)).toBe(".a { --at-apply: m:2 // c\n; }");
+});
+
+test("a brace that closes a Sass interpolation does not start a declaration, as teacss-rs does", () => {
+  const blank = (css: string, comment: string) => css.replace(comment, " ".repeat(comment.length));
+  const btn = ".btn { $b: &; #{$b}--primary:hover { // hover\n @apply m:2; } }";
+  expect(blankLineComments(btn, "braced")).toBe(blank(btn, "// hover"));
+  const bem = ".a-#{$k}--b { color: red; // c\n}";
+  expect(blankLineComments(bem, "braced")).toBe(blank(bem, "// c"));
+  const kept = "a { #{$p}: 1; --x: a//b; }\n--y: c//d;";
+  expect(blankLineComments(kept, "braced")).toBe(kept);
+  const escaped = ".a\\#{ --x: a//b; } // c";
+  expect(blankLineComments(escaped, "braced")).toBe(blank(escaped, "// c"));
+  const value = "a { --x: #{$v}//b; } // c";
+  expect(blankLineComments(value, "braced")).toBe(`a { --x: #{$v}//b; } ${" ".repeat(4)}`);
+  const indented = "a\n  #{$b}--c:hover // d\n    --x: e//f";
+  expect(blankLineComments(indented, "indented")).toBe(blank(indented, "// d"));
 });

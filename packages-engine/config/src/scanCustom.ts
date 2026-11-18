@@ -180,6 +180,7 @@ export function customPropertyValueEnd(css: string, start: number, dialect: CssD
  * @internal `css` with each `//` comment blanked, offset for offset, as teacss-rs blanks it. A
  * string, which ends at its quote or a line break, a block comment, an unquoted `url()` and a
  * custom property's value hold none; `blanksValue` names the custom properties whose value does.
+ * The `}` that closes a Sass `#{…}` starts no declaration, so `#{$b}--primary:hover` is a selector.
  */
 export function blankLineComments(css: string, dialect: CssDialect = "braced", blanksValue: (name: string) => boolean = isAtApply): string {
   let blanked = "";
@@ -187,9 +188,11 @@ export function blankLineComments(css: string, dialect: CssDialect = "braced", b
   let quote: string | undefined;
   let urlDepth = 0;
   let declarationStart = true;
+  const interpolations: boolean[] = [];
   let i = 0;
   while (i < css.length) {
     const char = css[i]!;
+    let closesInterpolation = false;
     if (quote) {
       if (char === "\\") i++;
       else if (char === quote || isLineBreak(char)) quote = undefined;
@@ -212,8 +215,13 @@ export function blankLineComments(css: string, dialect: CssDialect = "braced", b
     else if (char === "(" && urlDepth > 0) urlDepth++;
     else if (char === "(" && opensUrlBefore(css, i)) urlDepth = 1;
     else if (char === ")") urlDepth = Math.max(0, urlDepth - 1);
+    else if (char === "#" && css[i + 1] === "{") {
+      interpolations.push(true);
+      i++;
+    } else if (char === "{") interpolations.push(false);
+    else if (char === "}") closesInterpolation = interpolations.pop() === true;
     const lineBreak = dialect === "indented" && isLineBreak(char);
-    if (!(/\s/.test(char) && !lineBreak)) declarationStart = lineBreak || char === "{" || char === ";" || char === "}";
+    if (!(/\s/.test(char) && !lineBreak)) declarationStart = lineBreak || ((char === "{" || char === ";" || char === "}") && !closesInterpolation);
     i++;
   }
   return last ? blanked + css.slice(last) : css;

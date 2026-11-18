@@ -331,11 +331,9 @@ expectOutputs("a selector or argument that holds --name: is no custom property, 
   ["a.scss", ".btn {\n  &--primary:hover {\n    // hover state\n    @apply p:4;\n  }\n}\n", `.btn {\n  &--primary:hover {\n    // hover state\n    ${P}\n  }\n}\n`],
   ["a.less", ".btn {\n  &--primary:hover { color: red; } // don't touch\n  @apply p:4;\n}\n", `.btn {\n  &--primary:hover { color: red; } // don't touch\n  ${P}\n}\n`],
   ["a.scss", "@container style(--x: y) { // note\n  .a { @apply p:4; }\n}", `@container style(--x: y) { // note\n  .a { ${P} }\n}`],
+  ["a.scss", ".btn {\n  $b: &;\n  #{$b}--primary:hover {\n    // hover state\n    @apply m:2;\n  }\n}\n", `.btn {\n  $b: &;\n  #{$b}--primary:hover {\n    // hover state\n    ${M}\n  }\n}\n`],
   ["a.less", ".btn {\n  @{b}--primary:hover {\n    // hover state\n    @apply m:2;\n  }\n}\n", `.btn {\n  @{b}--primary:hover {\n    // hover state\n    ${M}\n  }\n}\n`],
 ]);
-
-// teacss-rs reads `--primary:` after an interpolation's `}` as a custom property, whose value runs to the block's `}`.
-expectOutputs("a custom property after a Sass interpolation keeps its value, as teacss-rs reads it", [["a.scss", ".btn {\n  $b: &;\n  #{$b}--primary:hover {\n    // hover state\n    @apply m:2;\n  }\n}\n", ".btn {\n  $b: &;\n  #{$b}--primary:hover {\n    // hover state\n    @apply m:2;\n  }\n}\n"]]);
 
 expectOutputs("a stray Stylus directive without a semicolon is stripped up to its line break", [["a.styl", '$gap = 4px\n@source "./src"\n.a\n  color: red;\n.b\n  color blue\n', "$gap = 4px\n\n.a\n  color: red;\n.b\n  color blue\n"]]);
 
