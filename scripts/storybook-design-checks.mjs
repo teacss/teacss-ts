@@ -97,7 +97,7 @@ export async function checkDocumentationDesign(page, base) {
       });
     }
     await open("concepts-installation--installation", theme);
-    const choice = page.getByRole("region", { name: "Development tool and Vite", exact: true });
+    const choice = page.getByRole("region", { name: "Vite adapter", exact: true });
     for (const surface of ["hairline", "layered"]) {
       await page.evaluate((surface) => {
         document.documentElement.dataset.cssSurface = surface;
