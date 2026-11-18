@@ -10,7 +10,7 @@ const here = import.meta.dir;
 const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
 
 const ENTRY = `
-@presets "@teacss/preset-standard";
+@presets "standard";
 @source "./src/**/*.{ts,tsx}";
 @source "!./src/**/*.stories.tsx";
 @custom {
@@ -52,7 +52,7 @@ describe("resolveEntryConfig", () => {
     const { createGenerator } = await import("@teacss/core");
     const { config } = await resolveEntryConfig(
       `
-@presets "@teacss/preset-standard";
+@presets "standard";
 @custom { --inset-shadow-soft: inset 0 2px 4px #0003; }
 @teacss;
 `,
@@ -68,7 +68,7 @@ describe("resolveEntryConfig", () => {
     const { createGenerator } = await import("@teacss/core");
     const { config } = await resolveEntryConfig(
       `
-@presets "@teacss/preset-standard";
+@presets "standard";
 @shortcut popup-surface "p:1 bg-color:gray-200@hover";
 @teacss;
 `,
@@ -91,7 +91,7 @@ describe("resolveEntryConfig", () => {
   test("@safelist splits quoted token lists and expands group syntax", async () => {
     const { config } = await resolveEntryConfig(
       `
-@presets "@teacss/preset-standard";
+@presets "standard";
 @safelist "bg-color:red-500 p:4@hover";
 @safelist "{m:2;text-color:white}@md";
 @teacss;
@@ -105,7 +105,7 @@ describe("resolveEntryConfig", () => {
     const { createGenerator } = await import("@teacss/core");
     const { config } = await resolveEntryConfig(
       `
-@presets "@teacss/preset-standard";
+@presets "standard";
 @safelist "--color-office-* --color-red-900 p:4";
 @custom { --color-office-500: #0f766e; --color-office-900: #134e4a; }
 @teacss;
@@ -128,7 +128,7 @@ describe("resolveEntryConfig", () => {
   });
 
   test("an entry without @safelist leaves the safelist undeclared", async () => {
-    const { config } = await resolveEntryConfig(`@presets "@teacss/preset-standard";\n@teacss;`, here);
+    const { config } = await resolveEntryConfig(`@presets "standard";\n@teacss;`, here);
     expect(config.safelist).toEqual(undefined);
   });
 
@@ -136,7 +136,7 @@ describe("resolveEntryConfig", () => {
     const { createGenerator } = await import("@teacss/core");
     const { config } = await resolveEntryConfig(
       `
-@presets "@teacss/preset-standard";
+@presets "standard";
 @safelist "{bg-color:brand-500;p:4}@hover";
 @custom { --color-brand-500: #0f766e; }
 @teacss;
@@ -152,7 +152,7 @@ describe("resolveEntryConfig", () => {
   });
 
   test("an entry without @source leaves content undeclared so default-glob discovery applies", async () => {
-    const { config } = await resolveEntryConfig(`@presets "@teacss/preset-standard";\n@teacss;`, here);
+    const { config } = await resolveEntryConfig(`@presets "standard";\n@teacss;`, here);
     expect(config.content).toEqual(undefined);
   });
 
@@ -222,11 +222,11 @@ describe("resolveEntryConfig", () => {
   });
 
   test("a Sass entry's // comments and a Stylus entry's line breaks keep its directives", async () => {
-    const scss = await resolveEntryConfig('// presets\n@presets "@teacss/preset-standard";\n// shortcuts\n@shortcut btn "p:4";\n@teacss;', here, join(here, "entry.scss"));
+    const scss = await resolveEntryConfig('// presets\n@presets "standard";\n// shortcuts\n@shortcut btn "p:4";\n@teacss;', here, join(here, "entry.scss"));
     expect(scss.config.presets?.length).toBe(1);
     expect(scss.config.shortcuts).toEqual({ btn: "p:4" });
     expect(scss.hasTeacss).toBe(true);
-    const styl = await resolveEntryConfig('$gap = 4px\n@presets "@teacss/preset-standard";\nbrand = #f00\n@shortcut btn "p:4";\n@teacss;', here, join(here, "entry.styl"));
+    const styl = await resolveEntryConfig('$gap = 4px\n@presets "standard";\nbrand = #f00\n@shortcut btn "p:4";\n@teacss;', here, join(here, "entry.styl"));
     expect(styl.config.presets?.length).toBe(1);
     expect(styl.config.shortcuts).toEqual({ btn: "p:4" });
   });
@@ -455,7 +455,7 @@ describe("resolveEntryConfig", () => {
     try {
       writeFileSync(join(directory, "surface.css"), `@shortcut popup-surface "p:1 bg-color:gray-200@hover";\n`);
       // Keep the absolute glob below the preset-resolution base to bound filesystem traversal.
-      const { config, sources } = await resolveEntryConfig(`@presets "@teacss/preset-standard";\n@source "${directory}/*.css";\n@teacss;`, here);
+      const { config, sources } = await resolveEntryConfig(`@presets "standard";\n@source "${directory}/*.css";\n@teacss;`, here);
       const gen = await createGenerator(config);
       const css = String((await gen.generate(["popup-surface"], { preflights: false, minify: true })).css);
 

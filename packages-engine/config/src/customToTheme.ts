@@ -40,7 +40,7 @@ export interface Namespace {
 export function scaleThemeKeys(theme: Record<string, unknown>): string[] {
   return Object.keys(theme).filter((key) => {
     // Structural records are not custom-property scales.
-    if (key === "modes" || key === "defaultMode" || key === "rolePalettes") return false;
+    if (key === "modes" || key === "defaultMode") return false;
     const value = theme[key];
     if (value == null || typeof value !== "object") return false;
     if (key === "colors") return true;

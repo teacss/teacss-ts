@@ -8,7 +8,7 @@ const dirs: string[] = [];
 const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
 
 function tempDir() {
-  // Inside the repo tree so the entry's `@presets "@teacss/preset-standard"`
+  // Inside the repo tree so the entry's `@presets "standard"`
   // resolves via the hoisted node_modules (an os tmpdir has no @teacss packages).
   const base = join(import.meta.dir, ".tmp");
   mkdirSync(base, { recursive: true });
@@ -30,7 +30,7 @@ it("exposes frozen entry discovery files in resolution order", () => {
 it("resolves config from the index.css entry and merges defaults", async () => {
   const dir = tempDir();
   // @presets provides the theme namespaces; @custom registers a palette step.
-  writeFileSync(join(dir, "index.css"), '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc }\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "standard";\n@custom { --color-brand-500: #abcabc }\n@teacss;\n');
 
   const result = await loadConfig(dir, dir, { details: true } as any);
   const config = result.config as any;
@@ -178,7 +178,7 @@ it("uses package.json entry when no convention entry exists", async () => {
 
 it("resolves a relative config path from the provided cwd", async () => {
   const dir = tempDir();
-  writeFileSync(join(dir, "custom.css"), '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #abcdef }\n@teacss;\n');
+  writeFileSync(join(dir, "custom.css"), '@presets "standard";\n@custom { --color-brand-500: #abcdef }\n@teacss;\n');
 
   const result = await loadConfig(dir, "custom.css");
 
@@ -257,7 +257,7 @@ it("does not discover CSS files outside the entry conventions", () => {
 it("recovery loader returns the last good config when resolution throws", async () => {
   const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
   const dir = tempDir();
-  writeFileSync(join(dir, "index.css"), '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc }\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "standard";\n@custom { --color-brand-500: #abcabc }\n@teacss;\n');
 
   const load = createRecoveryConfigLoader();
   const good = await load(dir, dir);
@@ -277,7 +277,7 @@ it("recovery loader reports an unchanged failed state only once", async () => {
   const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
   const dir = tempDir();
   const entry = join(dir, "index.css");
-  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(entry, '@presets "standard";\n@teacss;\n');
 
   try {
     const load = createRecoveryConfigLoader();
@@ -297,7 +297,7 @@ it("recovery loader reports changed input even when the error text is unchanged"
   const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
   const dir = tempDir();
   const entry = join(dir, "index.css");
-  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(entry, '@presets "standard";\n@teacss;\n');
 
   try {
     const load = createRecoveryConfigLoader();
@@ -324,7 +324,7 @@ it("recovery loader reports the same failed state again after a successful load"
   const dir = tempDir();
   const entry = join(dir, "index.css");
   const preset = join(dir, "recoverable-preset.mjs");
-  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(entry, '@presets "standard";\n@teacss;\n');
 
   try {
     const load = createRecoveryConfigLoader();
@@ -410,7 +410,7 @@ it("recovery loader watches extension candidates for a missing extensionless pre
 
 it("recovery loader never returns config from a different root", async () => {
   const goodDir = tempDir();
-  writeFileSync(join(goodDir, "index.css"), '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc }\n@teacss;\n');
+  writeFileSync(join(goodDir, "index.css"), '@presets "standard";\n@custom { --color-brand-500: #abcabc }\n@teacss;\n');
 
   const brokenDir = tempDir();
   writeFileSync(join(brokenDir, "index.css"), '@presets "./missing-preset.ts";\n@teacss;\n');

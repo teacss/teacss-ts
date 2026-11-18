@@ -207,6 +207,16 @@ it("refreshes every environment's copy of the virtual stylesheet when a client i
   httpServer.emit("close");
 });
 
+it("resolves only virtual:teacss.css, not the bare teacss.css", async () => {
+  const main = pluginTeacss({ presets: [presetStandard()] })[0] as any;
+  await main.configResolved({ css: { transformer: "postcss" }, command: "serve", root: root });
+
+  expect(await main.resolveId("virtual:teacss.css")).toBe("/__tea.css");
+  expect(await main.resolveId("/virtual:teacss.css")).toBe("/__tea.css");
+  expect(await main.resolveId("teacss.css")).toBeNull();
+  expect(await main.resolveId("/teacss.css")).toBeNull();
+});
+
 it("scans source and serves generated CSS from the virtual entry", async () => {
   const plugins = pluginTeacss({ presets: [presetStandard()] });
   const main = plugins[0] as any;
@@ -557,7 +567,7 @@ it("does not restore an in-flight module after it is deleted", async () => {
 it("registers the CSS entry, package preset, and entry-discovery topology as watched files", async () => {
   const configRoot = configTempDir("config-watch-");
   const entry = join(configRoot, "index.css");
-  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(entry, '@presets "standard";\n@teacss;\n');
   const main = pluginTeacss()[0] as any;
   const watched: string[] = [];
 
@@ -725,7 +735,7 @@ it("keeps the last CSS snapshot when a configuration reload fails", async () => 
   const entry = join(configRoot, "index.css");
   const id = join(configRoot, "app.tsx");
   let failReplay = false;
-  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(entry, '@presets "standard";\n@teacss;\n');
   const main = pluginTeacss(undefined, {
     transformers: [
       {
@@ -744,7 +754,7 @@ it("keeps the last CSS snapshot when a configuration reload fails", async () => 
   expect((await main.load(resolved)).includes(".p\\:4")).toEqual(true);
 
   failReplay = true;
-  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+  writeFileSync(entry, '@presets "standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
   await expect(main.watchChange.call({ addWatchFile() {} }, entry, { event: "update" })).rejects.toThrow("broken configuration replay");
 
   const css = await main.load(resolved);
@@ -859,7 +869,7 @@ it("recovers when a previously missing local preset is created", async () => {
 
 it("keeps CSS entry discovery when only Vite options are passed", async () => {
   const configRoot = configTempDir("config-vite-options-");
-  writeFileSync(join(configRoot, "index.css"), '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc; }\n@teacss;\n');
+  writeFileSync(join(configRoot, "index.css"), '@presets "standard";\n@custom { --color-brand-500: #abcabc; }\n@teacss;\n');
   const plugins = pluginTeacss({ lightningcss: false, mode: "global" });
   const main = plugins[0] as any;
   const api = (plugins[1] as any).api;
@@ -874,7 +884,7 @@ it("reloads when a higher-priority CSS entry is added", async () => {
   const fallbackEntry = join(configRoot, "src", "index.css");
   const primaryEntry = join(configRoot, "index.css");
   mkdirSync(join(configRoot, "src"), { recursive: true });
-  writeFileSync(fallbackEntry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
+  writeFileSync(fallbackEntry, '@presets "standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
   const main = pluginTeacss()[0] as any;
   const id = join(configRoot, "app.tsx");
 
@@ -883,7 +893,7 @@ it("reloads when a higher-priority CSS entry is added", async () => {
   await main.transform('<div class="bg-color:brand-500"></div>', id);
   expect((await main.load(resolved)).includes("#111111")).toEqual(true);
 
-  writeFileSync(primaryEntry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+  writeFileSync(primaryEntry, '@presets "standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
   await main.watchChange.call({ addWatchFile() {} }, primaryEntry, { event: "create" });
 
   const css = await main.load(resolved);
@@ -894,7 +904,7 @@ it("reloads when a higher-priority CSS entry is added", async () => {
 it("reloads the CSS configuration entry when it changes", async () => {
   const configRoot = configTempDir("config-reload-");
   const entry = join(configRoot, "index.css");
-  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
+  writeFileSync(entry, '@presets "standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
   const main = pluginTeacss()[0] as any;
   const id = join(configRoot, "app.tsx");
 
@@ -904,7 +914,7 @@ it("reloads the CSS configuration entry when it changes", async () => {
   await main.transform('<div class="bg-color:brand-500"></div>', id);
   expect((await main.load(resolved)).includes("#111111")).toEqual(true);
 
-  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+  writeFileSync(entry, '@presets "standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
   await main.watchChange.call({ addWatchFile() {} }, entry, { event: "update" });
 
   const css = await main.load(resolved);
@@ -916,7 +926,7 @@ it("replays source transformers after the CSS configuration reloads", async () =
   const configRoot = configTempDir("config-transform-replay-");
   const entry = join(configRoot, "index.css");
   const id = join(configRoot, "app.tsx");
-  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
+  writeFileSync(entry, '@presets "standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
   const plugins = pluginTeacss();
   const main = plugins[0] as any;
 
@@ -925,7 +935,7 @@ it("replays source transformers after the CSS configuration reloads", async () =
   await main.transform('<div class=":css-card: d:flex"></div>', id);
   expect((await main.load(resolved)).includes("display:flex")).toEqual(true);
 
-  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+  writeFileSync(entry, '@presets "standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
   await main.watchChange.call({ addWatchFile() {} }, entry, { event: "update" });
 
   const css = await main.load(resolved);
@@ -1151,7 +1161,7 @@ it("invalidates Vite modules when configuration replay changes transformed code"
   const configRoot = configTempDir("config-transform-output-");
   const entry = join(configRoot, "index.css");
   const id = join(configRoot, "app.tsx");
-  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(entry, '@presets "standard";\n@teacss;\n');
   let revision = 0;
   const plugins = pluginTeacss(undefined, {
     transformers: [
@@ -1190,7 +1200,7 @@ it("invalidates Vite modules when configuration replay changes transformed code"
   expect(initial.code.includes("config-revision:0")).toEqual(true);
 
   revision = 1;
-  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+  writeFileSync(entry, '@presets "standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
   await main.watchChange.call({ addWatchFile() {} }, entry, { event: "update" });
 
   expect(invalidated).toEqual([moduleNode]);
@@ -1201,7 +1211,7 @@ it("finishes in-flight transforms before configuration replay", async () => {
   const configRoot = configTempDir("config-transform-pending-");
   const entry = join(configRoot, "index.css");
   const id = join(configRoot, "app.tsx");
-  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(entry, '@presets "standard";\n@teacss;\n');
   let markStarted!: () => void;
   let release!: () => void;
   const started = new Promise<void>((resolve) => {
@@ -1237,7 +1247,7 @@ it("finishes in-flight transforms before configuration replay", async () => {
   const transform = main.transform('<div class="p:4"></div>', id);
   await started;
 
-  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+  writeFileSync(entry, '@presets "standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
   const reload = main.watchChange.call({ addWatchFile() {} }, entry, { event: "update" });
   await Promise.resolve();
   release();

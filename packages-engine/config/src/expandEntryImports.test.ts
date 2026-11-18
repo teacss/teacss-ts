@@ -134,7 +134,7 @@ describe("resolveEntryConfig — @import following", () => {
   test("keeps a bare @presets specifier a package name", async () => {
     const dir = fixtureDir("teacss-import-preset-bare-");
     mkdirSync(join(dir, "styles"));
-    writeFileSync(join(dir, "styles", "presets.css"), '@presets "@teacss/preset-standard";\n');
+    writeFileSync(join(dir, "styles", "presets.css"), '@presets "standard";\n');
     const { config } = await resolveEntryConfig(`@import "./styles/presets.css";\n@teacss;`, dir);
 
     expect(config.presets?.length).toBe(1);
@@ -155,7 +155,7 @@ describe("resolveEntryConfig — @import following", () => {
   test("registers @custom and @safelist from imported files", async () => {
     const dir = fixtureDir("teacss-import-custom-");
     writeFileSync(join(dir, "theme.css"), '@custom { --color-brand-500: #0f766e; }\n@safelist "p:8@hover";\n');
-    const { config } = await resolveEntryConfig(`@presets "@teacss/preset-standard";\n@import "./theme.css";\n@teacss;`, dir);
+    const { config } = await resolveEntryConfig(`@presets "standard";\n@import "./theme.css";\n@teacss;`, dir);
 
     expect((config.theme as any).colors.brand["500"]).toBe("#0f766e");
     expect(config.safelist).toEqual(["p:8@hover"]);
@@ -173,7 +173,7 @@ describe("resolveEntryConfig — @import following", () => {
     const { createGenerator } = await import("@teacss/core");
     const dir = fixtureDir("teacss-import-e2e-");
     writeFileSync(join(dir, "shortcuts.css"), '@shortcut card-surface "p:4 rd:2x";\n');
-    const { config } = await resolveEntryConfig(`@presets "@teacss/preset-standard";\n@import "./shortcuts.css";\n@teacss;`, dir);
+    const { config } = await resolveEntryConfig(`@presets "standard";\n@import "./shortcuts.css";\n@teacss;`, dir);
     const generator = await createGenerator(config);
     const result = await generator.generate("card-surface", { preflights: false, minify: true });
 

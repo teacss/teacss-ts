@@ -116,10 +116,9 @@ test("import aliases retain original offsets, unsaved text and source boundaries
   }
 });
 
-test("focused lists are removed with the exact migration diagnostic", async () => {
-  const message = '@focused: removed; the site binds focus once with @custom focused "<family>";';
-  expect(diagnoseEntry('@focused "lime";')[0]?.message).toBe(message);
-  await expect(resolve('@focused "lime";')).rejects.toThrow(message);
+test("an @focused list is an unknown at-rule, ignored without a diagnostic", async () => {
+  expect(diagnoseEntry('@focused "lime";')).toEqual([]);
+  await expect(resolve('@focused "lime";')).resolves.toBeDefined();
 });
 
 test("import depth limit retains alias identity and original error ranges", async () => {

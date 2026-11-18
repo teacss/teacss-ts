@@ -7,7 +7,7 @@ describe("spliceEntry", () => {
   });
 
   test("@presets / @source / @shortcut / @custom are stripped; @recipe is left as ordinary unsupported CSS", () => {
-    const out = spliceEntry(`@presets "@teacss/preset-standard";\n@source "./src/**";\n@shortcut popup-surface "p:1 rd:2x";\n@custom { --c: #fff; }\n@custom dark { --c: #111; }\n@recipe btn { @apply p:4; }\n@teacss;`, `LAYERS`);
+    const out = spliceEntry(`@presets "standard";\n@source "./src/**";\n@shortcut popup-surface "p:1 rd:2x";\n@custom { --c: #fff; }\n@custom dark { --c: #111; }\n@recipe btn { @apply p:4; }\n@teacss;`, `LAYERS`);
     expect(out).not.toContain("@presets");
     expect(out).not.toContain("@source");
     expect(out).not.toContain("@custom");
@@ -44,7 +44,7 @@ describe("spliceEntry", () => {
   });
 
   test("@teacss inside a quoted @presets package name is not replaced", () => {
-    const out = spliceEntry(`@presets "@teacss/preset-standard";\n@teacss;`, `LAYERS`);
+    const out = spliceEntry(`@presets "standard";\n@teacss;`, `LAYERS`);
     expect(out).toBe(`\nLAYERS`);
   });
 
@@ -111,7 +111,7 @@ LAYERS`);
   test("full entry → hoisted import + layers, directives gone", () => {
     const out = spliceEntry(
       `@import "./reset.css";
-@presets "@teacss/preset-standard";
+@presets "standard";
 @source "./src/**/*.{ts,tsx}";
 @custom {
   --color-brand-500: #3b82f6;

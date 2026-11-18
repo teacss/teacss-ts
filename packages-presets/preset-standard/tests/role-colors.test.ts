@@ -98,18 +98,10 @@ test("on-demand selection follows default and configured dependencies without co
   expect(css).not.toContain("data-css-theme");
 });
 
-test("invalid role sources and retired themes fail before generation", async () => {
-  for (const patch of [
-    { rolePalettes: { primary: ["missing"] } },
-    { rolePalettes: { primary: ["neutral"] } },
-    { rolePalettes: { primary: ["focused"] } },
-    { rolePalettes: { focused: ["missing"] } },
-    { rolePalettes: { info: ["blue"] } },
-    { themes: {} },
-    { modes: { dark: { rolePalettes: { primary: ["red"] } } } },
-    { rolePalettes: { primary: ["red"] }, modes: { dark: { colors: { red: { "900": "var(--color-primary-900)" } } } } },
-  ]) {
-    await expect(createGenerator({ presets: [presetStandard()], theme: patch })).rejects.toThrow();
+test("the theme keys themes and rolePalettes are not options and select no palette", async () => {
+  for (const patch of [{ themes: {} }, { rolePalettes: { primary: ["red"] } }, { modes: { dark: { rolePalettes: { primary: ["red"] } } } }]) {
+    const generator = await createGenerator({ presets: [presetStandard({ preflight: false })], theme: patch });
+    expect((await generator.generate('<i class="bg-color:primary-900" data-css-primary="red">')).css).not.toContain("data-css-primary");
   }
 });
 

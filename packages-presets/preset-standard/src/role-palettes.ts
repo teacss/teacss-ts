@@ -30,9 +30,6 @@ export function configuredRolePalettes(config: CandidateConfig): [ColorRole, str
 /** Validate the final graph after hooks and again before prepared commits. */
 export function validateRolePalettes(config: CandidateConfig, options: PresetStandardOptions = {}): void {
   const { theme } = config;
-  for (const definition of [theme, ...Object.values(getOwn(theme, "modes") ?? {})]) {
-    if (definition && Object.hasOwn(definition, "rolePalettes")) throw new TypeError('theme.rolePalettes was removed; declare candidates with CSS lists such as @primary "red,blue";');
-  }
   const candidates = configuredRolePalettes(config);
   if (!candidates.length) return;
   for (const [role, palette] of candidates) {

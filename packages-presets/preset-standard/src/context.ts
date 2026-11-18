@@ -26,7 +26,6 @@ export function validateContextNames(theme: Theme): void {
   const defaultMode = getOwn(theme, "defaultMode");
   if (defaultMode !== undefined) check(defaultMode);
   for (const mode of Object.keys(getOwn(theme, "modes") ?? {})) check(mode);
-  if (Object.hasOwn(theme, "themes")) throw new TypeError("Theme.themes was removed; use CSS role candidate lists and data-css-<role> on html");
 }
 
 const attr = (name: ColorRole | "appearance", value: string) => `[data-css-${name}=${cssContextString(value)}]`;

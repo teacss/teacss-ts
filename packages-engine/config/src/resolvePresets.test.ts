@@ -44,7 +44,7 @@ const bareNoJitiChain = (async () => {
     writeFileSync(loaderFile, 'export async function resolve(specifier, context, nextResolve) {\n  if (specifier === "jiti") throw new Error("runtime Jiti import blocked");\n  return nextResolve(specifier, context);\n}\n');
     const script = `
       import { resolvePresets } from ${JSON.stringify(moduleUrl)};
-      const [preset] = await resolvePresets(["@teacss/preset-standard"], ${JSON.stringify(here)});
+      const [preset] = await resolvePresets(["standard"], ${JSON.stringify(here)});
       if (preset.name !== "@teacss/preset-standard") process.exit(1);
     `;
     return await runNodeChild(["--experimental-strip-types", "--experimental-loader", pathToFileURL(loaderFile).href, "--input-type=module", "--eval", script]);
@@ -303,10 +303,13 @@ describe("resolvePresets", () => {
     }
   });
 
-  test("resolves the official preset by package name and rejects retired aliases", async () => {
-    const [direct] = await resolvePresets(["@teacss/preset-official"], here);
+  test("names the built-in presets by their short names only", async () => {
+    const [official] = await resolvePresets(["official"], here);
 
-    expect(direct.name).toEqual("@teacss/preset-official");
+    expect(official.name).toEqual("@teacss/preset-official");
+    for (const name of ["@teacss/preset-standard", "@teacss/preset-icons", "@teacss/preset-official"]) {
+      await expect(resolvePresets([name], here)).rejects.toThrow(`@presets "${name}" is not a built-in preset name; use "standard", "icons" or "official"`);
+    }
     await expect(resolvePresets(["articles"], here)).rejects.toThrow();
     await expect(resolvePresets(["shortcuts"], here)).rejects.toThrow();
     await expect(resolvePresets(["shortcut"], here)).rejects.toThrow();

@@ -19,7 +19,7 @@ import { createDeclarationWatcher } from "./source-watcher";
 import type { TeacssVitePluginAPI, TeacssVitePluginConfig } from "./types";
 
 /** The ids users may import to inject the generated stylesheet. */
-const ENTRY_IDS = new Set(["virtual:teacss.css", "teacss.css"]);
+const ENTRY_IDS = new Set(["virtual:teacss.css"]);
 
 /**
  * A build-time marker the finalized generated CSS replaces in `generateBundle`. A rule, because
