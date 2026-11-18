@@ -28,43 +28,6 @@ export const EXACT_AUDIT_ALLOWANCES = [
       "10.2.6": ["minimatch@10.2.6 > glob@13.0.6 > @joshwooding/vite-plugin-react-docgen-typescript@0.7.0 > @storybook/react-vite@10.6.2 > dev @teacss/workspace"],
     },
   },
-  {
-    // No patched release (<=4.0.7, 4.0.7 is latest). The ReDoS needs an attacker-supplied glob; @teacss/config, @teacss/runtime and the dev tools only compile patterns the project itself authors (@source, content.pipeline, CLI globs, defaults).
-    advisoryId: "GHSA-fc5q-39xc-vjpf",
-    packageName: "picomatch",
-    pathsByVersion: {
-      "4.0.7": [
-        "picomatch@4.0.7 > @parcel/watcher@2.6.0 > optional sass@1.105.2 > dev @teacss/workspace",
-        "picomatch@4.0.7 > @parcel/watcher@2.6.0 > optional sass@1.105.2 > optional peer vite@8.3.4 > dev @example/react-vite@workspace",
-        "picomatch@4.0.7 > @parcel/watcher@2.6.0 > optional sass@1.105.2 > optional peer vite@8.3.4 > dev @teacss/vite-ts@workspace > dev @example/react-vite@workspace",
-        "picomatch@4.0.7 > @parcel/watcher@2.6.0 > optional sass@1.105.2 > optional peer vite@8.3.4 > dev @teacss/workspace",
-        "picomatch@4.0.7 > @parcel/watcher@2.6.0 > optional sass@1.105.2 > optional peer vite@8.3.4 > peer @joshwooding/vite-plugin-react-docgen-typescript@0.7.0 > @storybook/react-vite@10.6.2 > dev @teacss/workspace",
-        "picomatch@4.0.7 > @parcel/watcher@2.6.0 > optional sass@1.105.2 > optional peer vite@8.3.4 > peer @storybook/builder-vite@10.6.2 > @storybook/react-vite@10.6.2 > dev @teacss/workspace",
-        "picomatch@4.0.7 > @parcel/watcher@2.6.0 > optional sass@1.105.2 > optional peer vite@8.3.4 > peer @storybook/react-vite@10.6.2 > dev @teacss/workspace",
-        "picomatch@4.0.7 > @parcel/watcher@2.6.0 > optional sass@1.105.2 > optional peer vite@8.3.4 > peer @teacss/vite-ts@workspace > dev @example/react-vite@workspace",
-        "picomatch@4.0.7 > @rollup/pluginutils@5.4.0 > @storybook/react-vite@10.6.2 > dev @teacss/workspace",
-        "picomatch@4.0.7 > @teacss/config@workspace > @teacss/cli@workspace > dev @example/cli-standalone@workspace",
-        "picomatch@4.0.7 > @teacss/config@workspace > @teacss/directives@workspace > @teacss/cli@workspace > dev @example/cli-standalone@workspace",
-        "picomatch@4.0.7 > @teacss/config@workspace > @teacss/directives@workspace > @teacss/vite-ts@workspace > dev @example/react-vite@workspace",
-        "picomatch@4.0.7 > @teacss/config@workspace > @teacss/runtime@workspace > @teacss/cli@workspace > dev @example/cli-standalone@workspace",
-        "picomatch@4.0.7 > @teacss/config@workspace > @teacss/runtime@workspace > @teacss/directives@workspace > *deduped",
-        "picomatch@4.0.7 > @teacss/config@workspace > @teacss/runtime@workspace > @teacss/vite-ts@workspace > dev @example/react-vite@workspace",
-        "picomatch@4.0.7 > @teacss/config@workspace > @teacss/vite-ts@workspace > dev @example/react-vite@workspace",
-        "picomatch@4.0.7 > optional peer fdir@6.5.0 > tinyglobby@0.2.17 > *deduped",
-        "picomatch@4.0.7 > tinyglobby@0.2.17 > @nx/js@23.2.1 > dev @teacss/workspace",
-        "picomatch@4.0.7 > tinyglobby@0.2.17 > @teacss/cli@workspace > dev @example/cli-standalone@workspace",
-        "picomatch@4.0.7 > tinyglobby@0.2.17 > @teacss/config@workspace > *deduped",
-        "picomatch@4.0.7 > tinyglobby@0.2.17 > sort-package-json@4.0.0 > dev @teacss/workspace",
-        "picomatch@4.0.7 > tinyglobby@0.2.17 > tsdown@0.23.0 > dev @teacss/workspace",
-        "picomatch@4.0.7 > tinyglobby@0.2.17 > vite@8.3.4 > *deduped",
-        "picomatch@4.0.7 > tsdown@0.23.0 > dev @teacss/workspace",
-        "picomatch@4.0.7 > unplugin-utils@0.3.2 > @teacss/runtime@workspace > *deduped",
-        "picomatch@4.0.7 > unplugin@2.3.11 > @storybook/addon-docs@10.6.2 > dev @teacss/workspace",
-        "picomatch@4.0.7 > vite@8.3.4 > *deduped",
-      ],
-      "4.0.4": ["picomatch@4.0.4 > @nx/js@23.2.1 > dev @teacss/workspace", "picomatch@4.0.4 > @nx/workspace@23.2.1 > @nx/js@23.2.1 > dev @teacss/workspace"],
-    },
-  },
 ];
 
 function dependencyLabel(line, markerIndex) {
