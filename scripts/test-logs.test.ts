@@ -9,7 +9,7 @@ it("accepts the injected causes and no-@presets warnings, then restores consola"
   const logs = captureLogs();
   consola.error(CONFIG_ERROR, new Error("failed C"));
   consola.error(null);
-  consola.warn('[@teacss/config] "/tmp/index.css" declares no @presets — no utilities will be generated.');
+  consola.warn('[@teacss/config] /tmp/index.css: the entry selects no preset, so no class matches; add @presets "standard"; (built-in presets: standard, icons, official)');
   logs.check("failed C", null);
   expect(consola.error).toBe(original);
 });

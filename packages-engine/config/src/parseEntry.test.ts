@@ -87,15 +87,11 @@ describe("parseEntry — @custom", () => {
     expect(parseEntry(`@custom theme ocean dark { --color-brand-500: blue; }`).custom).toEqual([]);
     expect(parseEntry(`@custom theme-dark { --color-brand-500: blue; }`).custom[0].mode).toBe("theme-dark");
   });
-  test("reserved and malformed theme preludes drop the block", () => {
-    expect(parseEntry(`@custom theme dark { --color-brand-500: #fff; }`).custom).toEqual([]);
-    expect(parseEntry(`@custom theme light { --color-brand-500: #fff; }`).custom).toEqual([]);
-    expect(parseEntry(`@custom theme { --color-brand-500: #fff; }`).custom).toEqual([]);
-    expect(parseEntry(`@custom theme Ocean { --color-brand-500: #fff; }`).custom).toEqual([]);
-    expect(parseEntry(`@custom theme ocean light { --color-brand-500: #fff; }`).custom).toEqual([]);
-    expect(parseEntry(`@custom theme ocean dark extra { --color-brand-500: #fff; }`).custom).toEqual([]);
+  test("a mode name is one lowercase kebab-case word; theme is an ordinary mode", () => {
+    expect(parseEntry(`@custom theme { --color-brand-500: #fff; }`).custom[0].mode).toBe("theme");
+    for (const prelude of ["theme dark", "theme ocean light", "foo bar", "Dark", '"dark"', "dark-"]) expect(parseEntry(`@custom ${prelude} { --color-brand-500: #fff; }`).custom).toEqual([]);
   });
-  test("base and mode blocks survive editor recovery after a retired theme block", () => {
+  test("base and mode blocks survive editor recovery after an invalid mode name", () => {
     const out = parseEntry(`@custom { --c: #fff; }\n@custom dark { --c: #111; }\n@custom theme ocean { --c: #0ea5e9; }`);
     expect(out.custom).toEqual([
       { mode: undefined, declarations: [{ property: "--c", value: "#fff" }] },

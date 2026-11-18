@@ -72,7 +72,8 @@ test("syntax, identity and target errors reject at the offending statement", asy
   ])
     await expect(resolve(css)).rejects.toThrow(message);
   expect(diagnoseEntry('@custom theme "indigo";')).toEqual([]);
-  expect(diagnoseEntry("@custom theme old {}")[0].message).toContain("named themes were removed");
+  expect(diagnoseEntry("@custom theme old {}")[0].message).toBe("@custom: expected one lowercase kebab-case mode name before the block, as in @custom dark { }");
+  expect(diagnoseEntry("@custom theme {}")).toEqual([]);
 });
 
 test("role rebindings allow repeats and focused follows rebound primary; candidates overlay defaults", async () => {

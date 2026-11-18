@@ -77,16 +77,10 @@ describe("diagnoseCustom", () => {
   });
 });
 
-describe("diagnoseCustom — retired themes", () => {
-  test("all theme preludes report a migration diagnostic at the header", () => {
-    for (const prelude of ["theme", "theme ocean", "theme ocean dark", "theme ocean light", "theme dark", "theme Ocean", "theme ocean dark extra"]) {
-      const css = `@custom ${prelude} { --color-brand-500: red; --bogus: 1; }`;
-      const out = diagnoseCustom(css, KEYS);
-      expect(out).toHaveLength(1);
-      expect(out[0].reason).toBe("removed-theme");
-      expect(css.slice(out[0].start, out[0].end)).toBe(`@custom ${prelude} `);
-      expect(out[0].message).toContain("removed");
-    }
+describe("diagnoseCustom — mode names", () => {
+  test("a block with an invalid mode name has no declaration diagnostics; diagnoseEntry reports the name", () => {
+    for (const prelude of ["theme ocean", "foo bar", "Dark", '"dark"']) expect(diagnoseCustom(`@custom ${prelude} { --color-brand-500: red; --bogus: 1; }`, KEYS)).toEqual([]);
+    expect(diagnoseCustom("@custom theme { --color-brand-500: red; }", KEYS)).toEqual([]);
     expect(diagnoseCustom("@custom theme-dark { --color-brand-500: red; }", KEYS)).toEqual([]);
   });
 

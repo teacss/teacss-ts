@@ -9,7 +9,7 @@ export interface CustomDiagnostic {
   /** Offset range of the property name (or the at-rule header) in the source (for mapping to an editor range). */
   start: number;
   end: number;
-  reason: "unknown-prefix" | "illegal-color-step" | "mode-non-color" | "removed-theme";
+  reason: "unknown-prefix" | "illegal-color-step" | "mode-non-color";
   message: string;
 }
 
@@ -23,8 +23,6 @@ function messageFor(property: string, reason: CustomDiagnostic["reason"]): strin
       return `@custom var "${property}" has an illegal color step — palette steps are ${PALETTE_STEPS}.`;
     case "mode-non-color":
       return `@custom var "${property}" is ignored in a mode block (not registered and not emitted); mode blocks change colors only.`;
-    case "removed-theme":
-      return `@custom ${property}: named themes were removed; use global / mode values and data-css-<role> palette selectors.`;
   }
 }
 
@@ -36,10 +34,8 @@ export function diagnoseCustom(css: string, themeKeys: string[]): CustomDiagnost
 
   for (const block of blocks) {
     const prelude = parseCustomPrelude(block.mode);
-    if (prelude.kind === "invalid") {
-      out.push({ property: block.mode!, start: block.start, end: block.open, reason: "removed-theme", message: messageFor(block.mode!, "removed-theme") });
-      continue;
-    }
+    // diagnoseEntry reports an invalid mode name.
+    if (prelude.kind === "invalid") continue;
 
     for (const decl of block.declarations) {
       const { property, start, end } = decl;
