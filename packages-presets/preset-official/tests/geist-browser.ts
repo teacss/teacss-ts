@@ -23,7 +23,7 @@ const markup = `
 <div id="stat" class="stat-value">123,456</div><span id="crossfade" class="icon-crossfade" aria-hidden="true"></span>
 <div style="visibility:hidden;pointer-events:none">${sheetSides.map((side) => `<div id="sheet-${side}" class="sheet sheet--${side}">Sheet</div>`).join("")}</div>
 <button id="dock-control" class="dock-item" type="button">Home</button>
-<div id="fade" class="look-faded-down"></div><dialog id="modal" class="modal modal--motion" open>Dialog</dialog>
+<div id="fade" class="faded-down"></div><dialog id="modal" class="modal modal--motion" open>Dialog</dialog>
 <div id="role" class="prose-3x-mono"><strong>Strong</strong></div><div id="override" class="heading-4x font-size:5x line-height:6x font-weight:4x">Override</div>
 `;
 const { config } = await resolveEntryConfig(`@presets "standard"; @primary "${BUILTIN_ROLE_PALETTES.join(",")}";`, import.meta.dir);

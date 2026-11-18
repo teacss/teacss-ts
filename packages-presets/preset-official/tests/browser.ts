@@ -50,8 +50,8 @@ const markup = `
 </section>
 <section>
   <label id="dropzone" class="dropzone"><input id="dropzone-input" type="file" class="dropzone-input">Upload document</label>
-  <label id="proxy-outer" class="look-ring@[&:has(>:is(input,textarea,select):focus-visible)]">Outer
-    <span id="proxy-inner" class="look-ring@[&:has(>:is(input,textarea,select):focus-visible)]"><input id="proxy-input" type="checkbox" class="sr-only">Nested input</span>
+  <label id="proxy-outer" class="ring@[&:has(>:is(input,textarea,select):focus-visible)]">Outer
+    <span id="proxy-inner" class="ring@[&:has(>:is(input,textarea,select):focus-visible)]"><input id="proxy-input" type="checkbox" class="sr-only">Nested input</span>
   </label>
   <label id="floating-empty" class="floating-label"><span>Workspace</span><input class="input" placeholder="acme-inc"></label>
   <label id="floating-disabled" class="floating-label"><span>Disabled workspace</span><input class="input" placeholder="acme-inc" disabled></label>

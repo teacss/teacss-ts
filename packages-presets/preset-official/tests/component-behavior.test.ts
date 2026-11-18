@@ -60,7 +60,7 @@ describe("component selector behavior", () => {
   it("gives the button a solid keyboard outline at zero specificity while preserving the native ring utility", async () => {
     expect((await declarations("btn", "outline-style")).at(-1)).toBe(":where(.btn:focus-visible){outline-style:solid}");
     expect(await declarations("btn", "outline-color")).toContain(":where(.btn:focus-visible){outline-color:var(--color-focused-900)}");
-    expect(await declarations("look-ring", "outline-style")).toEqual([".look-ring{outline-style:auto}"]);
+    expect(await declarations("ring", "outline-style")).toEqual([".ring{outline-style:auto}"]);
   });
 
   it("colors a direct or once-grouped alert title, not a nested alert's", async () => {
@@ -77,7 +77,7 @@ describe("component selector behavior", () => {
   });
 
   it("gives fields, selects and links a solid ring at zero specificity", async () => {
-    expect(await declarations("look-ring-solid", "outline-color")).toEqual([".look-ring-solid{outline-color:var(--color-focused-900)}"]);
+    expect(await declarations("ring-solid", "outline-color")).toEqual([".ring-solid{outline-color:var(--color-focused-900)}"]);
     for (const name of ["input", "textarea", "select", "breadcrumb-link", "pagination-link"]) {
       expect(await declarations(name, "outline-style")).toContain(`:where(.${name}:focus-visible){outline-style:solid}`);
       expect(await declarations(name, "outline-color")).toContain(`:where(.${name}:focus-visible){outline-color:var(--color-focused-900)}`);

@@ -16,7 +16,7 @@ function DataDisabledDemo() {
   const [disabled, setDisabled] = useState(true);
   return (
     <span className="stack-row flex-wrap:wrap gap:2">
-      <button className={`${CONTROL} look-dimmed@data-disabled`} data-disabled={disabled ? "" : undefined} type="button">
+      <button className={`${CONTROL} dimmed@data-disabled`} data-disabled={disabled ? "" : undefined} type="button">
         data-disabled
       </button>
       <button className={`${CONTROL}`} onClick={() => setDisabled(!disabled)} type="button">
@@ -33,8 +33,8 @@ function FadeDemo() {
       <button className={CONTROL} onClick={() => setShown(!shown)} type="button">
         {shown ? "Hide" : "Show"}
       </button>
-      <span className={`p:2 rd:2x border-width:1 ${tone.outline} transition-opacity look-faded-down@data-hidden`} data-hidden={shown ? undefined : ""}>
-        look-faded-down@data-hidden
+      <span className={`p:2 rd:2x border-width:1 ${tone.outline} transition-opacity faded-down@data-hidden`} data-hidden={shown ? undefined : ""}>
+        faded-down@data-hidden
       </span>
     </span>
   );
@@ -50,7 +50,7 @@ function DrawerDemo() {
         {closed ? "Open drawer" : "Close drawer"}
       </button>
       <span className="pos:relative d:block w:[16rem] h:20 overflow:hidden rd:2x border-width:1 border-color:neutral-500">
-        <span className={`pos:absolute i-t:0 i-e:0 h:100% w:1/2 p:2 bg-color:neutral-200 transition-overlay look-offscreen-inline-end@data-closed look-faded@data-closed`} data-closed={closed ? "" : undefined}>
+        <span className={`pos:absolute i-t:0 i-e:0 h:100% w:1/2 p:2 bg-color:neutral-200 transition-overlay offscreen-inline-end@data-closed faded@data-closed`} data-closed={closed ? "" : undefined}>
           Drawer
         </span>
       </span>
@@ -59,44 +59,44 @@ function DrawerDemo() {
 }
 
 const rows = [
-  specimenRow("look-dimmed", [
+  specimenRow("dimmed", [
     {
-      caption: "look-dimmed@disabled — the native trigger; control-base composes it with pointer-events:none@disabled",
+      caption: "dimmed@disabled — the native trigger; control-base composes it with pointer-events:none@disabled",
       node: (
-        <button className={`${CONTROL} look-dimmed@disabled`} disabled type="button">
+        <button className={`${CONTROL} dimmed@disabled`} disabled type="button">
           disabled
         </button>
       ),
     },
     {
-      caption: "look-dimmed@data-disabled — the same look on a framework data attribute",
+      caption: "dimmed@data-disabled — the same look on a framework data attribute",
       node: <DataDisabledDemo />,
     },
   ]),
-  specimenRow("look-pressed", [
+  specimenRow("pressed", [
     {
-      caption: "look-pressed@active — scale:96 while pressed; the transition stays on the base so release animates, and reduced motion keeps scale:none",
+      caption: "pressed@active — scale:96 while pressed; the transition stays on the base so release animates, and reduced motion keeps scale:none",
       node: (
-        <button className={`${CONTROL} ${PRESS} look-pressed@active`} type="button">
+        <button className={`${CONTROL} ${PRESS} pressed@active`} type="button">
           Press and hold
         </button>
       ),
     },
   ]),
-  specimenRow("look-faded · look-faded-down", [
+  specimenRow("faded · faded-down", [
     {
-      caption: "look-faded — opacity:0; look-faded-down adds translate-y:2. Modal, sheet, toast and tooltip motion compose them as their start and end states",
+      caption: "faded — opacity:0; faded-down adds translate-y:2. Modal, sheet, toast and tooltip motion compose them as their start and end states",
       node: <FadeDemo />,
     },
     {
       captionKind: "code",
-      caption: "look-faded",
-      node: <span className={`look-faded p:2 rd:2x border-width:1 ${tone.outline}`}>look-faded (invisible)</span>,
+      caption: "faded",
+      node: <span className={`faded p:2 rd:2x border-width:1 ${tone.outline}`}>faded (invisible)</span>,
     },
   ]),
   specimenRow("overlay looks", [
     {
-      caption: "transition-overlay · look-offscreen-inline-end · look-faded on a framework attribute; look-offscreen-block-start, look-offscreen-block-end and look-offscreen-inline-start cover the other edges, inline looks mirror in RTL, and look-shown reveals a hidden popup",
+      caption: "transition-overlay · offscreen-inline-end · faded on a framework attribute; offscreen-block-start, offscreen-block-end and offscreen-inline-start cover the other edges, inline looks mirror in RTL, and shown reveals a hidden popup",
       node: <DrawerDemo />,
     },
   ]),
@@ -125,7 +125,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--look", rows, ["look-dimmed-disabled", null, "look-pressed-active", null, "look-faded", null, "component-state-looks", "breadcrumb-link-current"], usage, "look"),
+  ...officialStory("official-commons--look", rows, ["dimmed-disabled", null, "pressed-active", null, "faded", null, "component-state-looks", "breadcrumb-link-current"], usage, "look"),
 });
 
 export const Look = meta.story({ name: "look" });

@@ -7,5 +7,5 @@ export const tooltipShortcuts: CustomShortcut[] = [
   ["tooltip-content--bottom", ["i-t:[calc(100%_+_0.5rem)]", "i-b:auto", "i-s:50%", "i-e:auto", "translate-x:-50%", "translate-y:[0]", "translate-x:50%@[:where(:dir(rtl))]"]],
   ["tooltip-content--inline-start", ["i-e:[calc(100%_+_0.5rem)]", "i-s:auto", "i-t:50%", "i-b:auto", "translate-y:-50%", "translate-x:[0]"]],
   ["tooltip-content--inline-end", ["i-s:[calc(100%_+_0.5rem)]", "i-e:auto", "i-t:50%", "i-b:auto", "translate-y:-50%", "translate-x:[0]"]],
-  ["tooltip-content--motion", ["vis:hidden", "look-faded", "pointer-events:none", "look-shown@open", "transition:[opacity_150ms_ease-out,visibility_150ms_ease-out]", "transition:none@motion-reduce"]],
+  ["tooltip-content--motion", ["vis:hidden", "faded", "pointer-events:none", "shown@open", "transition:[opacity_150ms_ease-out,visibility_150ms_ease-out]", "transition:none@motion-reduce"]],
 ];

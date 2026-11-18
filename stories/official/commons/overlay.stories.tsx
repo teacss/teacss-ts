@@ -11,7 +11,7 @@ function NativeContent() {
   const returnFocus = useRef(false);
   return (
     <div className="popover">
-      <button className={`btn look-ring@focus-visible btn--outline`} popoverTarget={id} ref={trigger} type="button">
+      <button className={`btn ring@focus-visible btn--outline`} popoverTarget={id} ref={trigger} type="button">
         Open native content
       </button>
       <div
@@ -37,7 +37,7 @@ function NativeContent() {
           <h3 className="popover-title">Workspace details</h3>
           <p className="popover-description">The inner content owns padding and gap. The native outer element owns visibility and placement.</p>
           <button
-            className={`btn look-ring@focus-visible btn--outline`}
+            className={`btn ring@focus-visible btn--outline`}
             popoverTarget={id}
             popoverTargetAction="hide"
             onClick={() => {
@@ -68,7 +68,7 @@ const rows = [
           <div className="overlay-content">
             <h3 className="label-2x font-weight:5x m:0">Workspace details</h3>
             <p className="prose-2x m:0">One padding owner works across different component trees.</p>
-            <button className={`btn look-ring@focus-visible btn--outline`} type="button">
+            <button className={`btn ring@focus-visible btn--outline`} type="button">
               View workspace
             </button>
           </div>

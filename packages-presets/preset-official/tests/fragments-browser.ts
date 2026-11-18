@@ -16,7 +16,7 @@ const focusOverrides = [false, true]
     [false, true].flatMap((utilityImportant) =>
       [false, true].map((reverse) => {
         const classes = [
-          `look-ring-shadow${shortcutImportant ? "!" : ""}@focus-visible`,
+          `ring-shadow${shortcutImportant ? "!" : ""}@focus-visible`,
           ...["shadow-outline-width:3", "shadow-outline-offset:2", "shadow-outline-color:[#008000]"].map((leaf) => `${leaf}${utilityImportant ? "!" : ""}@focus-visible`),
           ...["outline-width:3", "outline-offset:2"].map((leaf) => `${leaf}${utilityImportant ? "!" : ""}@focus-visible@forced-colors`),
         ];
@@ -29,7 +29,7 @@ const focusOverrides = [false, true]
 
 const markup = `<main class="stack-column gap:4 p:4">
   <h1>Reusable fragments</h1>
-  <div class="stack-row gap:4"><button id="focus" class="look-ring@focus-visible">Focus</button><button id="flat" class="look-ring-flat@focus-visible">Flat</button><button id="inset" class="look-ring-inset@focus-visible">Inset</button></div>
+  <div class="stack-row gap:4"><button id="focus" class="ring@focus-visible">Focus</button><button id="flat" class="ring-flat@focus-visible">Flat</button><button id="inset" class="ring-inset@focus-visible">Inset</button></div>
   <details id="outer" class="collapse-motion" open>
     <summary id="outer-summary" class="collapse-marker-reset collapse-chevron stack-row juc:space-between">Outer disclosure</summary>
     <div class="p:3"><details id="inner" class="collapse-motion"><summary id="inner-summary" class="collapse-marker-reset collapse-chevron stack-row juc:space-between">Inner disclosure</summary><p id="inner-body">Inner content</p></details></div>
@@ -40,24 +40,24 @@ const markup = `<main class="stack-column gap:4 p:4">
   <div id="legacy" class="input-shell"><span class="input-affix">@</span><input aria-label="Legacy field"></div>
   <section id="shadow-examples" style="display:flex;flex-direction:column;gap:16px;padding:8px">
     <h2>Opt-in shadow focus</h2>
-    <button id="shadow" class="btn look-ring-shadow@focus-visible shadow:1x inset-shadow:1x shadow-outline-color:[#185abc] shadow-outline-offset-color:[#fff]">Spaced ring</button>
-    <button id="shadow-flat" class="btn look-ring-shadow-flat@focus-visible shadow:1x shadow-outline-color:[#185abc]">Flat ring</button>
-    <div style="background:#171717;padding:8px"><button id="shadow-dark" style="background:#171717;color:white" class="btn look-ring-shadow@focus-visible shadow:1x shadow-outline-color:[#9ecbff] shadow-outline-offset-color:[#171717]">Dark surface</button></div>
-    <input id="shadow-input" aria-label="Shadow input" class="look-ring-shadow@focus-visible shadow:1x shadow-outline-color:[#185abc] shadow-outline-offset-color:[#fff]">
-    <input id="shadow-flat-input" aria-label="Flat shadow input" class="look-ring-shadow-flat@focus-visible shadow-outline-color:[#185abc]">
-    <div id="shadow-parent" tabindex="0" class="look-ring-shadow@focus-visible shadow:1x shadow-outline-color:[#185abc]"><input id="shadow-child" aria-label="Nested shadow input" class="look-ring-shadow-flat@focus-visible shadow-outline-color:[#185abc]"></div>
-    <button id="shadow-sibling" class="look-ring-shadow@focus-visible">Sibling</button>
-    <button id="shadow-disabled" disabled class="look-ring-shadow@focus-visible">Native disabled</button>
-    <button id="shadow-aria-disabled" aria-disabled="true" class="look-ring-shadow@focus-visible">ARIA disabled remains focusable</button>
-    <button id="shadow-override" class="look-ring-shadow@focus-visible shadow-outline-width:3@focus-visible shadow-outline-offset:2@focus-visible outline-width:3@focus-visible@forced-colors outline-offset:2@focus-visible@forced-colors">Explicit geometry</button>
-    <button id="shadow-reset" class="look-ring-shadow@focus-visible box-shadow:[none]@focus-visible@forced-colors">System outline survives box-shadow reset</button>
-    <div style="overflow:hidden;padding:0"><button id="shadow-clipped" class="look-ring-shadow-flat@focus-visible">Clipping remains consumer-owned</button></div>
+    <button id="shadow" class="btn ring-shadow@focus-visible shadow:1x inset-shadow:1x shadow-outline-color:[#185abc] shadow-outline-offset-color:[#fff]">Spaced ring</button>
+    <button id="shadow-flat" class="btn ring-shadow-flat@focus-visible shadow:1x shadow-outline-color:[#185abc]">Flat ring</button>
+    <div style="background:#171717;padding:8px"><button id="shadow-dark" style="background:#171717;color:white" class="btn ring-shadow@focus-visible shadow:1x shadow-outline-color:[#9ecbff] shadow-outline-offset-color:[#171717]">Dark surface</button></div>
+    <input id="shadow-input" aria-label="Shadow input" class="ring-shadow@focus-visible shadow:1x shadow-outline-color:[#185abc] shadow-outline-offset-color:[#fff]">
+    <input id="shadow-flat-input" aria-label="Flat shadow input" class="ring-shadow-flat@focus-visible shadow-outline-color:[#185abc]">
+    <div id="shadow-parent" tabindex="0" class="ring-shadow@focus-visible shadow:1x shadow-outline-color:[#185abc]"><input id="shadow-child" aria-label="Nested shadow input" class="ring-shadow-flat@focus-visible shadow-outline-color:[#185abc]"></div>
+    <button id="shadow-sibling" class="ring-shadow@focus-visible">Sibling</button>
+    <button id="shadow-disabled" disabled class="ring-shadow@focus-visible">Native disabled</button>
+    <button id="shadow-aria-disabled" aria-disabled="true" class="ring-shadow@focus-visible">ARIA disabled remains focusable</button>
+    <button id="shadow-override" class="ring-shadow@focus-visible shadow-outline-width:3@focus-visible shadow-outline-offset:2@focus-visible outline-width:3@focus-visible@forced-colors outline-offset:2@focus-visible@forced-colors">Explicit geometry</button>
+    <button id="shadow-reset" class="ring-shadow@focus-visible box-shadow:[none]@focus-visible@forced-colors">System outline survives box-shadow reset</button>
+    <div style="overflow:hidden;padding:0"><button id="shadow-clipped" class="ring-shadow-flat@focus-visible">Clipping remains consumer-owned</button></div>
     ${focusOverrides}
-    <label id="proxy" class="look-ring@[&:has(>:is(input,textarea,select):focus-visible)]"><input id="proxy-input" class="sr-only" type="checkbox">Existing proxy</label>
+    <label id="proxy" class="ring@[&:has(>:is(input,textarea,select):focus-visible)]"><input id="proxy-input" class="sr-only" type="checkbox">Existing proxy</label>
   </section>
   <section id="integration" class="stack-column gap:4">
-    <article data-framework="astro" class="surface-panel p:4" style="background:#fff;color:#171717"><h2>Local Astro card</h2><button class="btn look-ring-shadow-flat@focus-visible" style="background:#185abc;color:white">Astro button</button><div class="progress"><div class="progress-indicator" style="inline-size:40%"></div></div></article>
-    <div data-framework="react" class="surface-panel p:4" style="background:#171717;color:white"><strong>Local React card</strong><div><button class="btn look-ring-shadow-flat@focus-visible" style="background:#9ecbff;color:#171717">React button</button></div><div class="progress"><span class="progress-indicator" style="inline-size:40%"></span></div></div>
+    <article data-framework="astro" class="surface-panel p:4" style="background:#fff;color:#171717"><h2>Local Astro card</h2><button class="btn ring-shadow-flat@focus-visible" style="background:#185abc;color:white">Astro button</button><div class="progress"><div class="progress-indicator" style="inline-size:40%"></div></div></article>
+    <div data-framework="react" class="surface-panel p:4" style="background:#171717;color:white"><strong>Local React card</strong><div><button class="btn ring-shadow-flat@focus-visible" style="background:#9ecbff;color:#171717">React button</button></div><div class="progress"><span class="progress-indicator" style="inline-size:40%"></span></div></div>
   </section>
   <pre id="results"></pre>
 </main>`;

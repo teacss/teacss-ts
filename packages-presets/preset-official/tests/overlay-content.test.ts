@@ -19,7 +19,7 @@ function declarations(css: string) {
 }
 
 const expected = { display: "flex", "flex-direction": "column", gap: "calc(var(--spacing)*4)", padding: "calc(var(--spacing)*4)" };
-const oldNames = "look-ring@focus-visible look-ring@[&:has(>:is(input,textarea,select):focus-visible)] btn field-base popover-content popover-content--block-end dropdown-panel dropdown-panel--popover dropdown-panel--floating dropdown-content";
+const oldNames = "ring@focus-visible ring@[&:has(>:is(input,textarea,select):focus-visible)] btn field-base popover-content popover-content--block-end dropdown-panel dropdown-panel--popover dropdown-panel--floating dropdown-content";
 
 describe("overlay content contract", () => {
   test("emits only four content declarations, without surface, position or lifecycle", async () => {
@@ -39,7 +39,7 @@ describe("overlay content contract", () => {
         const official = presetOfficial();
         const create = (preset: Preset<Theme>) => createGenerator<Theme>({ presets: [presetStandard({ preflight }) as unknown as Preset<Theme>, preset], outputToCssLayers, shortcuts: [["consumer-content", ["overlay-content"]]] });
         const actual = await create(official);
-        const baseline = await create({ ...official, shortcuts: shortcuts.filter(([name]) => !["overlay-content", "look-ring-shadow", "look-ring-shadow-flat"].includes(String(name))) });
+        const baseline = await create({ ...official, shortcuts: shortcuts.filter(([name]) => !["overlay-content", "ring-shadow", "ring-shadow-flat"].includes(String(name))) });
         expect((await actual.generate(oldNames)).css).toBe((await baseline.generate(oldNames)).css);
         for (const name of ["overlay-content", "consumer-content"]) {
           const { css } = await actual.generate(`${name}!@sm@hover`, { preflights: false });

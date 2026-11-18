@@ -25,29 +25,29 @@ async function declarations(input: string, property: string) {
 
 describe("reusable accessibility fragments", () => {
   it("keeps a native visible focus ring without imposing a palette or a trigger", async () => {
-    expect(await declarations("look-ring", "outline-style")).toEqual([".look-ring{outline-style:auto}"]);
-    expect(await declarations("look-ring", "outline-width")).toEqual([".look-ring{outline-width:2px}"]);
-    expect(await declarations("look-ring", "outline-offset")).toEqual([".look-ring{outline-offset:2px}"]);
-    expect(await declarations("look-ring", "outline-color")).toEqual([]);
+    expect(await declarations("ring", "outline-style")).toEqual([".ring{outline-style:auto}"]);
+    expect(await declarations("ring", "outline-width")).toEqual([".ring{outline-width:2px}"]);
+    expect(await declarations("ring", "outline-offset")).toEqual([".ring{outline-offset:2px}"]);
+    expect(await declarations("ring", "outline-color")).toEqual([]);
   });
 
   it("changes only the perimeter offset between ring looks", async () => {
-    expect(await declarations("look-ring-flat", "outline-offset")).toEqual([".look-ring-flat{outline-offset:0px}"]);
-    expect(await declarations("look-ring-inset", "outline-offset")).toEqual([".look-ring-inset{outline-offset:-2px}"]);
-    expect(await declarations("look-ring-inset", "outline-width")).toEqual([".look-ring-inset{outline-width:2px}"]);
+    expect(await declarations("ring-flat", "outline-offset")).toEqual([".ring-flat{outline-offset:0px}"]);
+    expect(await declarations("ring-inset", "outline-offset")).toEqual([".ring-inset{outline-offset:-2px}"]);
+    expect(await declarations("ring-inset", "outline-width")).toEqual([".ring-inset{outline-width:2px}"]);
   });
 
   it("draws the ring only under the consumer's trigger", async () => {
     const generator = await generatorPromise;
-    const { css } = await generator.generate("look-ring@focus-visible look-ring-shadow@focus-within", { preflights: false, minify: true });
-    for (const declaration of ["outline-style:auto", "outline-width:2px", "outline-offset:2px"]) expect(css).toContain(`.look-ring\\@focus-visible:focus-visible{${declaration};}`);
-    expect(css).toContain(".look-ring-shadow\\@focus-within:focus-within{outline-style:none;}");
-    expect(css).toMatch(/@media \(forced-colors: active\)\{\.look-ring-shadow\\@focus-within:focus-within\{[^}]*outline-color:Highlight/u);
+    const { css } = await generator.generate("ring@focus-visible ring-shadow@focus-within", { preflights: false, minify: true });
+    for (const declaration of ["outline-style:auto", "outline-width:2px", "outline-offset:2px"]) expect(css).toContain(`.ring\\@focus-visible:focus-visible{${declaration};}`);
+    expect(css).toContain(".ring-shadow\\@focus-within:focus-within{outline-style:none;}");
+    expect(css).toMatch(/@media \(forced-colors: active\)\{\.ring-shadow\\@focus-within:focus-within\{[^}]*outline-color:Highlight/u);
   });
 
   for (const [name, offset] of [
-    ["look-ring-shadow", "1px"],
-    ["look-ring-shadow-flat", "0px"],
+    ["ring-shadow", "1px"],
+    ["ring-shadow-flat", "0px"],
   ] as const) {
     it(`${name} replaces the outline with a shadow ring and restores a system outline`, async () => {
       const generator = await generatorPromise;
@@ -75,9 +75,9 @@ describe("reusable accessibility fragments", () => {
     for (const outputToCssLayers of [false, true]) {
       it(`keeps focus conditions and noninherited slots through compression (${preflight}/${outputToCssLayers})`, async () => {
         const generator = await createGenerator<Theme>({ presets: [presetStandard({ preflight }) as unknown as Preset<Theme>, presetOfficial()], outputToCssLayers });
-        const group = "{look-ring-shadow@focus-visible;shadow:1x;inset-shadow:1x}@sm";
+        const group = "{ring-shadow@focus-visible;shadow:1x;inset-shadow:1x}@sm";
         const { css, matched } = await generator.generate(group);
-        expect(matched.has("look-ring-shadow@focus-visible@sm")).toBe(true);
+        expect(matched.has("ring-shadow@focus-visible@sm")).toBe(true);
         for (const optimized of [css, transform({ filename: "focus.css", code: Buffer.from(css), minify: true }).code.toString()]) {
           const declarations: string[] = [];
           walk(parse(optimized), {
@@ -90,14 +90,14 @@ describe("reusable accessibility fragments", () => {
           expect(declarations.some((value) => value === "outline-style:solid" || /^outline:2px solid highlight$/iu.test(value))).toBe(true);
           expect(declarations.some((value) => value === "outline-color:Highlight" || /^outline:2px solid highlight$/iu.test(value))).toBe(true);
           expect(declarations.filter((value) => value === "inherits:false")).toHaveLength(8);
-          expect(optimized).not.toContain(".look-ring-shadow-flat");
+          expect(optimized).not.toContain(".ring-shadow-flat");
         }
       });
     }
   }
 
   it("preserves the ring composer under outer conditions, importance and consumer wrappers", async () => {
-    const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>, presetOfficial()], shortcuts: [["consumer-focus", ["look-ring-shadow@focus-visible"]]] });
+    const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>, presetOfficial()], shortcuts: [["consumer-focus", ["ring-shadow@focus-visible"]]] });
     const { css } = await generator.generate("consumer-focus!@sm@hover shadow:1x inset-shadow:1x", { preflights: false });
     expect(css).toContain("@media (min-width: 768px)");
     expect(css).toContain("@media (forced-colors: active)");
@@ -107,7 +107,7 @@ describe("reusable accessibility fragments", () => {
     expect(css).toMatch(/outline-color:Highlight\s*!important/u);
     for (const slot of ["--T-inset-shadow", "--T-inset-shadow-outline-shadow", "--T-shadow-outline-shadow", "--T-shadow"]) expect(css).toContain(`var(${slot},`);
     const standard = await createGenerator({ presets: [presetStandard()] });
-    expect((await standard.generate("look-ring-shadow look-ring-shadow-flat", { preflights: false })).matched).toEqual(new Set());
+    expect((await standard.generate("ring-shadow ring-shadow-flat", { preflights: false })).matched).toEqual(new Set());
   });
 });
 

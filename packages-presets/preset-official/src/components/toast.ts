@@ -26,5 +26,5 @@ export const toastShortcuts: CustomShortcut[] = [
   // Toasts have no native open state: the consumer attaches toast--shown and the
   // start/end looks to its own trigger (`toast--shown@data-open`).
   ["toast--shown", ["vis:visible", "opacity:100", "translate:none", "pointer-events:auto"]],
-  ["toast-motion", ["vis:hidden", "look-faded-down", "pointer-events:none", "transition:[opacity_150ms_ease-out,translate_150ms_ease-out,visibility_150ms_ease-out]", "transition:none@motion-reduce"]],
+  ["toast-motion", ["vis:hidden", "faded-down", "pointer-events:none", "transition:[opacity_150ms_ease-out,translate_150ms_ease-out,visibility_150ms_ease-out]", "transition:none@motion-reduce"]],
 ];

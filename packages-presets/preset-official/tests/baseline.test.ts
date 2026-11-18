@@ -8,6 +8,11 @@ import baseline from "./fixtures/shortcut-baseline.json";
 // A refactor keeps a name byte-identical; a change must be named below with the
 // spec section that makes it intentional.
 const removed = new Set<string>([
+  // teacss-rs #863: the state looks drop their look- prefix.
+  "look-dimmed",
+  "look-pressed",
+  "look-faded",
+  "look-faded-down",
   // v08 §2.4: focus rings become looks.
   "focus-ring",
   "focus-ring--flat",
@@ -153,7 +158,6 @@ const changed = new Set<string>([
   "join-text",
   "list",
   "listbox-empty",
-  "look-faded-down",
   "menu",
   "menu-label",
   "menu-shortcut",
@@ -218,6 +222,11 @@ const changed = new Set<string>([
   "surface-panel",
 ]);
 const added: string[] = [
+  // teacss-rs #863: the state looks drop their look- prefix.
+  "dimmed",
+  "pressed",
+  "faded",
+  "faded-down",
   // teacss-rs #831: enterprise recipes.
   "alert--general",
   "alert--success",
@@ -237,12 +246,12 @@ const added: string[] = [
   "table-cell--pinned",
   "toolbar--wrap",
   // v08 §2.1
-  "look-ring",
-  "look-ring-flat",
-  "look-ring-inset",
-  "look-ring-solid",
-  "look-ring-shadow",
-  "look-ring-shadow-flat",
+  "ring",
+  "ring-flat",
+  "ring-inset",
+  "ring-solid",
+  "ring-shadow",
+  "ring-shadow-flat",
   // v08 §2.2, in registry order
   "checkbox--checked",
   "checkbox--mixed",
@@ -253,11 +262,11 @@ const added: string[] = [
   "radio--checked",
   "toggle--checked",
   // v08 §2.1, §3, in registry order
-  "look-shown",
-  "look-offscreen-block-start",
-  "look-offscreen-block-end",
-  "look-offscreen-inline-start",
-  "look-offscreen-inline-end",
+  "shown",
+  "offscreen-block-start",
+  "offscreen-block-end",
+  "offscreen-inline-start",
+  "offscreen-inline-end",
   "transition-overlay",
   "toast--shown",
   // v08 §5

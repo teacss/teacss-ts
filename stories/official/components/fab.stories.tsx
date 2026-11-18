@@ -92,7 +92,7 @@ const rows = [
       caption: "pointer events pass through the action stack gaps; focus the diagram and use arrow keys to inspect it on narrow screens",
       node: (
         // biome-ignore lint/a11y/noNoninteractiveTabindex: the labelled positioning diagram needs native keyboard scrolling.
-        <section aria-label="FAB pointer interaction diagram" className="scroll-x w:100% max-w:100% container-type:inline-size look-ring@focus-visible" tabIndex={0}>
+        <section aria-label="FAB pointer interaction diagram" className="scroll-x w:100% max-w:100% container-type:inline-size ring@focus-visible" tabIndex={0}>
           <div className={`${FRAME} w:[22rem] min-w:[22rem] h:[13rem]`}>
             <p className="m:0">Drag across this text, including the strip to the left of the round button. The column covers it, the gap between the actions covers it, and neither takes the pointer.</p>
             <div className="fab pos:absolute">

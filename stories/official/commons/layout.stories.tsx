@@ -56,7 +56,7 @@ const rows = [
       caption: "scroll-x — focus the region and use Left/Right to scroll; overscroll stays contained",
       node: (
         // biome-ignore lint/a11y/noNoninteractiveTabindex: this labelled region demonstrates keyboard scrolling.
-        <section aria-label="Horizontal layout example" className={`scroll-x look-ring@focus-visible ${FRAME} w:[22rem]`} tabIndex={0}>
+        <section aria-label="Horizontal layout example" className={`scroll-x ring@focus-visible ${FRAME} w:[22rem]`} tabIndex={0}>
           <div className="stack-row gap:2 min-w:[36rem]">
             <Tile>First</Tile>
             <Tile>Second</Tile>
@@ -72,7 +72,7 @@ const rows = [
       caption: "scroll-y — focus the region and use Up/Down to scroll; overscroll stays contained",
       node: (
         // biome-ignore lint/a11y/noNoninteractiveTabindex: this labelled region demonstrates keyboard scrolling.
-        <section aria-label="Vertical layout example" className={`scroll-y look-ring@focus-visible ${FRAME} w:[22rem] h:24`} tabIndex={0}>
+        <section aria-label="Vertical layout example" className={`scroll-y ring@focus-visible ${FRAME} w:[22rem] h:24`} tabIndex={0}>
           <div className="stack-column gap:2 min-h:[18rem]">
             <Tile>First</Tile>
             <Tile>Second</Tile>

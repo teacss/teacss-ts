@@ -71,7 +71,7 @@ describe("background pattern gallery", () => {
     expect(markup).toContain("bg-pattern-diagonal@md bg-size:auto@md");
     expect(markup).toContain("bg-image:none@md bg-size:auto@md");
     expect(markup).toContain('href="#background-pattern-content-note"');
-    expect(markup).toContain("look-ring@focus-visible");
+    expect(markup).toContain("ring@focus-visible");
 
     const generator = await createGenerator<Theme>({ presets: [presetStandard({ preflight: false }) as unknown as Preset<Theme>, presetOfficial()] });
     const tokens = new Set([...markup.matchAll(/className="([^"]+)"/gu)].flatMap((match) => match[1]?.split(" ") ?? []));

@@ -22,7 +22,7 @@ export const paginationShortcuts: CustomShortcut[] = [
       "decoration-line:none",
       "white-space:nowrap",
       "cursor:pointer",
-      "look-ring-solid@[:where(&:focus-visible)]",
+      "ring-solid@[:where(&:focus-visible)]",
     ],
   ],
   ["pagination-ellipsis", ["center-flex-inline", "h:9", "min-w:9", "h:8@sm", "min-w:8@sm", "p-x:2.5"]],
