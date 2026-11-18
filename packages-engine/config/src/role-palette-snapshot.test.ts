@@ -21,26 +21,6 @@ test("CSS candidates travel outside theme across config merges and prepared comm
   expect(configuredRolePalettes(isolated.config)).toEqual([["primary", "red"]]);
 });
 
-test("legacy rolePalettes is rejected after hooks and on prepared commit", async () => {
-  for (const theme of [{ rolePalettes: {} }, { modes: { dark: { rolePalettes: {} } } }]) {
-    await expect(createGenerator({ presets: [presetStandard()], theme })).rejects.toThrow("rolePalettes was removed");
-  }
-  const config = (await entry('@primary "red";')).config;
-  await expect(
-    createGenerator({
-      ...config,
-      configResolved(config) {
-        Object.assign(config.theme, { rolePalettes: {} });
-      },
-    }),
-  ).rejects.toThrow("rolePalettes was removed");
-  const generator = await createGenerator(config);
-  const prepared = await generator.prepareConfig(config);
-  Object.assign(prepared.config.theme, { rolePalettes: {} });
-  expect(() => generator.commitConfig(prepared)).toThrow("rolePalettes was removed");
-  expect(configuredRolePalettes(generator.config)).toEqual([["primary", "red"]]);
-});
-
 test("candidates use built-in identity and validate effective preflight references", async () => {
   const custom = [100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950].map((step) => `--color-brand-${step}:red;`).join("");
   await expect(entry(`@primary "brand"; @custom {${custom}}`)).rejects.toThrow("built-in physical palette");

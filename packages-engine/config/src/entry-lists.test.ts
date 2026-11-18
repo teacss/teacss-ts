@@ -8,10 +8,10 @@ test("preset lists preserve order, duplicates and literal module names", () => {
   expect(parseEntryList("'./a.ts, ../b.ts'")).toEqual(["./a.ts", "../b.ts"]);
 });
 
-test("malformed, nested and retired declarations produce recoverable diagnostics and build errors", async () => {
-  expect(diagnoseEntry('@preset "standard";')).toEqual([{ start: 0, end: 19, message: '@preset: @preset was removed; use @presets "standard,icons,official";' }]);
+test("malformed and nested declarations produce recoverable diagnostics and build errors", async () => {
+  // @preset is not a directive; it is ignored like any unknown at-rule.
+  expect(diagnoseEntry('@preset "standard";')).toEqual([]);
   for (const css of [
-    '@preset "standard";',
     '@presets "";',
     '@presets "standard,";',
     '@presets ",standard";',

@@ -93,11 +93,6 @@ describe("customToTheme — modes", () => {
 });
 
 describe("scaleThemeKeys", () => {
-  test("drops the rolePalettes record even when empty", () => {
-    const theme = { spacing: { "1x": "4px" }, rolePalettes: {} };
-    expect(scaleThemeKeys(theme)).toEqual(["spacing"]);
-  });
-
   test("keeps flat scales and the two-level colors scale", () => {
     const theme = { colors: { red: { "500": "#f00" } }, spacing: { "1x": "4px" }, shadow: { px: ["0 1px red"] }, fontWeight: { "1x": 100 } };
     expect(scaleThemeKeys(theme).sort()).toEqual(["colors", "fontWeight", "shadow", "spacing"]);

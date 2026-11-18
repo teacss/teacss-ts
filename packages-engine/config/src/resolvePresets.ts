@@ -87,8 +87,10 @@ const OFFICIAL_PRESET_PACKAGES: Readonly<Record<string, string>> = {
 function resolveSpecifier(specifier: string, base: string): string {
   if (specifier.startsWith(".") || isAbsolute(specifier)) return resolve(base, specifier);
   const requireFromBase = createRequire(resolve(base, "_"));
-  const officialPackage = Object.hasOwn(OFFICIAL_PRESET_PACKAGES, specifier) ? OFFICIAL_PRESET_PACKAGES[specifier] : undefined;
-  return requireFromBase.resolve(officialPackage ?? specifier);
+  if (Object.hasOwn(OFFICIAL_PRESET_PACKAGES, specifier)) return requireFromBase.resolve(OFFICIAL_PRESET_PACKAGES[specifier]!);
+  // The built-in presets go by their short names only.
+  if (Object.values(OFFICIAL_PRESET_PACKAGES).includes(specifier)) throw new Error(`@presets "${specifier}" is not a built-in preset name; use "standard", "icons" or "official"`);
+  return requireFromBase.resolve(specifier);
 }
 
 function isLocalSpecifier(spec: string): boolean {
@@ -587,9 +589,9 @@ export async function resolvePresetGraph<Theme extends object = object>(specifie
 
 /**
  * Resolve `@presets` specifiers into preset objects for `createGenerator`.
- * Relative paths resolve against the CSS entry directory; bare names use Node
- * resolution after mapping the exact built-in name `standard` to
- * `@teacss/preset-standard`. Local preset modules are evaluated without a
+ * Relative paths resolve against the CSS entry directory; `standard`, `icons` and
+ * `official` map to their packages, which cannot be named directly; other bare
+ * names use Node resolution. Local preset modules are evaluated without a
  * persistent runtime module cache so edits to either the entry or its bounded
  * local dependency graph take effect on the next resolution. There is no
  * implicit default preset.

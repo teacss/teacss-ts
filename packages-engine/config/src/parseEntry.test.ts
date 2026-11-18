@@ -3,14 +3,14 @@ import { parseEntry } from "./parseEntry";
 
 describe("parseEntry — @presets", () => {
   test("single specifier", () => {
-    expect(parseEntry(`@presets "@teacss/preset-standard";`).presets).toEqual(["@teacss/preset-standard"]);
+    expect(parseEntry(`@presets "standard";`).presets).toEqual(["standard"]);
   });
   test("multiple, in source order", () => {
-    const out = parseEntry(`@presets "@teacss/preset-standard";\n@presets "./my-preset.ts";`);
-    expect(out.presets).toEqual(["@teacss/preset-standard", "./my-preset.ts"]);
+    const out = parseEntry(`@presets "standard";\n@presets "./my-preset.ts";`);
+    expect(out.presets).toEqual(["standard", "./my-preset.ts"]);
   });
   test("single quotes work too", () => {
-    expect(parseEntry(`@presets '@teacss/preset-standard';`).presets).toEqual(["@teacss/preset-standard"]);
+    expect(parseEntry(`@presets 'standard';`).presets).toEqual(["standard"]);
   });
   test("preserves escaped quoted text and rejects trailing prelude content", () => {
     const out = parseEntry(String.raw`@presets "quoted\"preset"; @presets "ignored" layer;`);
@@ -186,7 +186,7 @@ describe("parseEntry — full entry", () => {
   test("the spec's index.css example", () => {
     const out = parseEntry(`
 @import "./reset.css";
-@presets "@teacss/preset-standard";
+@presets "standard";
 @source "./src/**/*.{ts,tsx,html}";
 @source "!./src/**/*.stories.tsx";
 
@@ -198,7 +198,7 @@ describe("parseEntry — full entry", () => {
 
 @teacss;
 `);
-    expect(out.presets).toEqual(["@teacss/preset-standard"]);
+    expect(out.presets).toEqual(["standard"]);
     expect(out.sources).toEqual([
       { glob: "./src/**/*.{ts,tsx,html}", exclude: false },
       { glob: "./src/**/*.stories.tsx", exclude: true },

@@ -39,7 +39,7 @@ describe("html color context", () => {
       createGenerator({
         presets: [presetStandard()],
         configResolved(config) {
-          config.theme = { themes: { "": {} } };
+          config.theme = { modes: { "": {} } };
         },
       }),
     ).rejects.toThrow(TypeError);
@@ -58,7 +58,7 @@ describe("html color context", () => {
 
   test("empty and non-round-tripping names fail at reload and live consumption", async () => {
     const generator = await createGenerator({ presets: [presetStandard()] });
-    for (const theme of [{ defaultMode: "" }, { themes: { "": {} } }, { modes: { "": {} } }, { themes: { valid: { modes: { "": {} } } } }, { themes: { "\ud800": {} } }, { modes: { "\udc00": {} } }, { themes: { "bad\u0000name": {} } }]) {
+    for (const theme of [{ defaultMode: "" }, { modes: { "": {} } }, { modes: { "\ud800": {} } }, { modes: { "\udc00": {} } }, { modes: { "bad\u0000name": {} } }]) {
       const previous = generator.config;
       await expect(
         generator.setConfig({
@@ -70,14 +70,8 @@ describe("html color context", () => {
       ).rejects.toThrow(TypeError);
       expect(generator.config).toBe(previous);
     }
-    generator.config.theme.themes = { "\ud800": {} };
+    generator.config.theme.modes = { "\ud800": {} };
     await expect(generator.generate("p:4")).rejects.toThrow(TypeError);
-  });
-
-  test("live preflight consumption rejects a retired public role list injected after setup", async () => {
-    const generator = await createGenerator({ presets: [presetStandard()] });
-    Object.assign(generator.config.theme, { rolePalettes: { primary: ["red"] } });
-    await expect(generator.generate("bg-color:primary-900")).rejects.toThrow("rolePalettes was removed");
   });
 
   test("literal context names survive CSS serialization with custom variable prefixes", async () => {

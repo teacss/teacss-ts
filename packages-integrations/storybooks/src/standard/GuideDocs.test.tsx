@@ -29,7 +29,7 @@ describe("beginner guide pages", () => {
     expect(html.includes('class="guide-')).toEqual(false);
     expect(html.includes("Started / installation")).toEqual(true);
     expect(cssEntryExample.includes('@presets "standard"')).toEqual(true);
-    expect(cssEntryExample.includes('@presets "@teacss/preset-standard"')).toEqual(false);
+    expect(cssEntryExample.includes("@teacss/preset-")).toEqual(false);
     expect(cssEntryExample.includes("./src/**/*.{ts,tsx,html}")).toEqual(true);
     expect(firstStepClassName.includes("border-u-width:0")).toEqual(true);
     expect(firstStepClassName.includes("border-u-width:1")).toEqual(false);
