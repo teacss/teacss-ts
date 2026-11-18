@@ -4,7 +4,7 @@ import type { FocusEvent } from "react";
 import { useId, useRef, useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-fab.json";
+import usage from "./fab.usage.json";
 
 const FRAME = "pos:relative overflow:hidden rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 p:4";
 const ACTION = "btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm";
@@ -117,7 +117,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--fab", rows, [null, "fab-pos-absolute", "fab-hidden", "pointer-events-pass-through-the-action-stack-gaps-focus-the-diagram-and-use-arro"], learningRules, "fab"),
+  ...officialStory("official-components--fab", rows, [null, "fab-pos-absolute", "fab-hidden", "pointer-events-pass-through-the-action-stack-gaps-focus-the-diagram-and-use-arro"], usage, "fab"),
 });
 
 export const Fab = meta.story({ name: "fab" });

@@ -39,7 +39,6 @@ export async function checkComponentBoundaries(page, base) {
       const workbench = page.locator("[data-learning-workbench]");
       const panel = workbench.locator("[data-code-presentation]");
       const usage = workbench.getByRole("tab", { name: "Usage code", exact: true });
-      const css = workbench.getByRole("tab", { name: "Generated CSS", exact: true });
       const disclosure = workbench.locator("[data-code-disclosure]");
       for (const surface of ["hairline", "layered"]) {
         await page.evaluate((surface) => {
@@ -50,19 +49,15 @@ export async function checkComponentBoundaries(page, base) {
             node.dir = dir;
           }, dir);
           const label = `${theme}/${width}/${surface}/${dir}`;
-          await check(`${label} code selection has stable control edges`, async () => {
+          await check(`${label} Official code shows usage only`, async () => {
             const before = await usage.evaluate((node) => {
               const s = getComputedStyle(node);
-              return { height: node.getBoundingClientRect().height, shadow: s.boxShadow, radius: s.borderTopLeftRadius, weight: s.fontWeight };
+              return { shadow: s.boxShadow, radius: s.borderTopLeftRadius };
             });
             assert.equal(before.shadow, "none", "Rounded selection must not also draw a bottom inset line");
             assert.equal(before.radius, "4px");
-            await usage.press(dir === "rtl" ? "ArrowLeft" : "ArrowRight");
-            assert.equal(await css.getAttribute("aria-selected"), "true");
-            assert.equal(await css.evaluate((node) => node === document.activeElement), true);
-            assert.equal(await usage.evaluate((node) => node.getBoundingClientRect().height), before.height);
-            assert.ok(Number(before.weight) > Number(await usage.evaluate((node) => getComputedStyle(node).fontWeight)), "Selection remains identifiable without hue");
-            await css.press("Home");
+            assert.equal(await workbench.getByRole("tab").count(), 1, "Official pages show no generated CSS");
+            assert.equal(await usage.getAttribute("aria-selected"), "true");
           });
           for (const expanded of [false, true]) {
             if ((await disclosure.getAttribute("aria-expanded")) !== String(expanded)) await disclosure.click();
@@ -112,8 +107,31 @@ export async function checkComponentBoundaries(page, base) {
       });
     }
   }
+  for (const theme of ["light", "dark"]) {
+    await open("standard-spacing--padding", theme, 1280);
+    const workbench = page.locator("[data-learning-workbench]");
+    const usage = workbench.getByRole("tab", { name: "Usage code", exact: true });
+    const css = workbench.getByRole("tab", { name: "Generated CSS", exact: true });
+    for (const dir of ["ltr", "rtl"]) {
+      await workbench.evaluate((node, dir) => {
+        node.dir = dir;
+      }, dir);
+      await check(`${theme}/${dir} code selection has stable control edges`, async () => {
+        const before = await usage.evaluate((node) => {
+          const s = getComputedStyle(node);
+          return { height: node.getBoundingClientRect().height, weight: s.fontWeight };
+        });
+        await usage.press(dir === "rtl" ? "ArrowLeft" : "ArrowRight");
+        assert.equal(await css.getAttribute("aria-selected"), "true");
+        assert.equal(await css.evaluate((node) => node === document.activeElement), true);
+        assert.equal(await usage.evaluate((node) => node.getBoundingClientRect().height), before.height);
+        assert.ok(Number(before.weight) > Number(await usage.evaluate((node) => getComputedStyle(node).fontWeight)), "Selection remains identifiable without hue");
+        await css.press("Home");
+      });
+    }
+  }
   await page.emulateMedia({ forcedColors: "active" });
-  await open("official-components--breadcrumb", "light", 1280);
+  await open("standard-spacing--padding", "light", 1280);
   const forcedColors = await page.evaluate(() => matchMedia("(forced-colors: active)").matches);
   if (forcedColors)
     await check("forced-colors preserves code selection and keyboard focus", async () => {

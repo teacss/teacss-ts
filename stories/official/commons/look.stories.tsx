@@ -2,7 +2,7 @@ import { specimenRow, tone } from "@teacss/storybooks";
 import { useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/commons-look.json";
+import usage from "./look.usage.json";
 
 /**
  * A look is how an element appears in one state, with no trigger. Append the
@@ -125,7 +125,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--look", rows, ["look-dimmed-disabled", null, "look-pressed-active", null, "look-faded", null, "component-state-looks", "breadcrumb-link-current"], learningRules, "look"),
+  ...officialStory("official-commons--look", rows, ["look-dimmed-disabled", null, "look-pressed-active", null, "look-faded", null, "component-state-looks", "breadcrumb-link-current"], usage, "look"),
 });
 
 export const Look = meta.story({ name: "look" });

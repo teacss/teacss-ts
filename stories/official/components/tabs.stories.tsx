@@ -2,7 +2,7 @@ import { blockActivation, specimenRow, tone } from "@teacss/storybooks";
 import { type KeyboardEvent as ReactKeyboardEvent, useId, useRef, useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-tabs.json";
+import usage from "./tabs.usage.json";
 
 const ACTIVE = "text-color:neutral-950 bg-color:neutral-300 font-weight:6x border-color:transparent border-color:currentColor@forced-colors";
 const PANEL = "border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 m-t:3 overflow-wrap:anywhere p:2@!sm";
@@ -142,7 +142,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--tabs", rows, [null, null, "disabled-aria-disabled", "compact"], learningRules, "tabs"),
+  ...officialStory("official-components--tabs", rows, [null, null, "disabled-aria-disabled", "compact"], usage, "tabs"),
 });
 
 export const Tabs = meta.story({ name: "tabs" });

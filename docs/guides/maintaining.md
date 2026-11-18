@@ -517,7 +517,7 @@ anchors target the preview itself so they cannot replace the manager page.
 
 Concepts has a four-section library entrance and readable guides. Standard leads with a finite activity, synchronized Args, native Controls/Code,
 usage/generated CSS and real computed effects, then keeps its full examples/reference. Official gets its visible page title from the
-story context and keeps variants paired with consumer markup. Icons uses its own
+story context, says when to use each class and keeps variants paired with consumer markup. Icons uses its own
 search/count/grid template, with explicit empty and clipboard-failure states.
 Do not expose Official's internal `rows` as a public Controls interface.
 The workbench uses a 240px adjacent inspector at container widths of at least

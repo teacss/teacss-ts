@@ -1,8 +1,7 @@
-// Build-time only: generate actual rules from locked local icon collections and
-// authored Official scenes. The browser loader fetches local JSON chunks, never Core.
+// Build-time only: generate actual rules from locked local icon collections.
+// The browser loader fetches local JSON chunks, never Core.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { dirname } from "node:path";
 import { icons as logo } from "@iconify-json/bxl";
 import { icons as carbon } from "@iconify-json/carbon";
 import { icons as crypto } from "@iconify-json/cryptocurrency-color";
@@ -10,13 +9,10 @@ import { icons as flagpack } from "@iconify-json/flagpack";
 import { icons as lucide } from "@iconify-json/lucide";
 import { createGenerator } from "@teacss/core";
 import { presetIcons } from "@teacss/preset-icons";
-import { presetOfficial } from "@teacss/preset-official";
-import { presetStandard } from "@teacss/preset-standard";
 import { collectionEntries } from "../stories/icons/iconEntries.ts";
 
 const check = process.argv.includes("--check");
 const ICONS_DIR = "stories/icons/rules.generated";
-const OFFICIAL_DIR = "stories/official/rules.generated";
 const CHUNK_SIZE = 64;
 const collections = { lucide, carbon, logo, flagpack, crypto };
 const defaults = { lucide: "house", carbon: "sun", logo: "github", flagpack: "nl", crypto: "btc" };
@@ -102,43 +98,6 @@ export async function loadIconRule(collection: string, name: string): Promise<st
 `,
 );
 
-// Existing generated values do not affect scene token extraction. Generation
-// seeds missing imports so a clean checkout can recreate all rule files; check
-// mode rejects missing files before importing and never writes to disk.
-const officialGenerator = await createGenerator({ presets: [presetStandard(), presetOfficial()] });
-const officialCache = new Map();
-const storyFiles = [...new Bun.Glob("stories/official/**/*.stories.tsx").scanSync(".")].sort();
-let scenes = 0;
-for (const file of storyFiles) {
-  const relative = file.replace("stories/official/", "").replace(".stories.tsx", "").replaceAll("/", "-");
-  const outputPath = `${OFFICIAL_DIR}/${relative}.json`;
-  if (!existsSync(outputPath)) {
-    if (check) throw new Error(`Missing or stale Storybook rule artifact: ${outputPath}`);
-    mkdirSync(dirname(outputPath), { recursive: true });
-    writeFileSync(outputPath, "{}\n");
-  }
-  const module = await import(pathToFileURL(resolve(file)).href);
-  const tokens = new Set();
-  for (const story of Object.values(module)) {
-    if (story?._tag !== "Story") continue;
-    const definition = story.meta.input.parameters?.learning;
-    for (const [scene, descriptor] of Object.entries(definition?.scenes ?? {})) {
-      scenes++;
-      for (const token of descriptor.tokens({ scene, ...descriptor.defaults })) tokens.add(token);
-    }
-  }
-  const rules = {};
-  for (const token of [...tokens].sort()) {
-    if (!officialCache.has(token)) {
-      const { css } = await officialGenerator.generate(token, { preflights: false });
-      if (!css) throw new Error(`Official candidate emits no CSS: ${token} (${file})`);
-      officialCache.set(token, css);
-    }
-    rules[token] = officialCache.get(token);
-  }
-  outputs.set(outputPath, json(rules));
-}
-
 function existingFiles(directory) {
   if (!existsSync(directory)) return [];
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -146,7 +105,7 @@ function existingFiles(directory) {
     return entry.isDirectory() ? existingFiles(path) : [path];
   });
 }
-const stale = [...existingFiles(ICONS_DIR), ...existingFiles(OFFICIAL_DIR)].filter((path) => !outputs.has(path));
+const stale = existingFiles(ICONS_DIR).filter((path) => !outputs.has(path));
 if (check && stale.length) throw new Error(`Obsolete Storybook rule artifacts: ${stale.join(", ")}`);
 for (const [path, contents] of outputs) {
   if (check) {
@@ -161,4 +120,3 @@ const iconCount = Object.values(manifest.collections).reduce((total, collection)
 const chunkBytes = Object.values(manifest.chunks).reduce((total, chunk) => total + chunk.bytes, 0);
 const largest = Math.max(...Object.values(manifest.chunks).map((chunk) => chunk.bytes));
 console.log(`Storybook icon rules: ${iconCount} names, ${Object.keys(manifest.chunks).length} chunks, ${chunkBytes} bytes; largest chunk ${largest} bytes.`);
-console.log(`Storybook Official rules: ${storyFiles.length} pages, ${scenes} scenes, ${officialCache.size} unique candidates.`);

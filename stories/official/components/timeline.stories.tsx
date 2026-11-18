@@ -2,7 +2,7 @@ import { specimenRow, tone } from "@teacss/storybooks";
 import { CircleCheckIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-timeline.json";
+import usage from "./timeline.usage.json";
 
 const RULE = "bg-color:neutral-500";
 const MUTED = "label-1x text-color:neutral-900";
@@ -114,7 +114,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--timeline", rows, ["timeline-timeline-item-timeline-start-timeline-middle-timeline-end", "timeline-vertical", "timeline-box"], learningRules, "timeline"),
+  ...officialStory("official-components--timeline", rows, ["timeline-timeline-item-timeline-start-timeline-middle-timeline-end", "timeline-vertical", "timeline-box"], usage, "timeline"),
 });
 
 export const Timeline = meta.story({ name: "timeline" });

@@ -1,0 +1,5 @@
+{
+  "progress": "A progress bar, on a native progress element or a div track.",
+  "progress-indicator": "The filled part of a div track; set its width.",
+  "progress-indicator--indeterminate": "A fill for work that cannot be measured."
+}

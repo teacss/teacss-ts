@@ -1,0 +1,9 @@
+{
+  "tooltip": "The wrapper around a trigger and its tip.",
+  "tooltip-content": "The tip: a short text label.",
+  "tooltip-content--top": "Place the tip above the trigger.",
+  "tooltip-content--bottom": "Place the tip below the trigger.",
+  "tooltip-content--inline-start": "Place the tip before the trigger; mirrors in RTL.",
+  "tooltip-content--inline-end": "Place the tip after the trigger; mirrors in RTL.",
+  "tooltip-content--motion": "A tip that fades in and out."
+}

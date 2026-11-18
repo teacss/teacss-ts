@@ -1,0 +1,14 @@
+{
+  "bg-pattern-checkerboard": "A checkerboard of 32px squares, for transparency previews and placeholders.",
+  "bg-pattern-checkerboard-grid": "A checkerboard with centre lines, for a canvas or measuring backdrop.",
+  "bg-pattern-crosshatch-art": "Four crossing hatches, for a dense decorative fill.",
+  "bg-pattern-diagonal-stripes": "Even 2px diagonal stripes, for disabled or reserved areas.",
+  "bg-pattern-dense-hatch": "A fine 135deg hatch, for a heavily textured fill.",
+  "bg-pattern-diagonal": "Thin 45deg lines 12px apart, for a light decorative fill.",
+  "bg-pattern-dot-grid": "A 16px dot grid, for a canvas or empty area.",
+  "bg-pattern-fine-grain": "A tight two-tone grain, for subtle texture on a large surface.",
+  "bg-pattern-graph-paper": "A 20px square grid, for diagrams and marketing sections.",
+  "bg-pattern-line-grid": "Horizontal rules every 24px, for a ruled-paper look.",
+  "bg-pattern-sparse-grain": "A loose two-tone grain, for barely visible texture.",
+  "bg-pattern-reverse-diagonal": "Thin -45deg lines 12px apart; the mirror of bg-pattern-diagonal."
+}

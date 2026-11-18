@@ -476,7 +476,9 @@ describe("catalogue documentation", () => {
       .filter((entry) => entry.isFile() && /^(?:control|layout|type|typography)\./u.test(entry.name))
       .map((entry) => entry.name);
     const commonFiles = readdirSync(join(SRC, "commons")).sort();
-    const commonStoryFiles = readdirSync(join(STORIES, "commons")).sort();
+    const commonStoryFiles = readdirSync(join(STORIES, "commons"))
+      .filter((file) => file.endsWith(".stories.tsx"))
+      .sort();
     const commonTitles = commonStoryFiles.map((file) => /title:\s*"([^"]+)"/u.exec(readFileSync(join(STORIES, "commons", file), "utf8"))?.[1]).sort();
 
     expect(rootFoundations).toEqual([]);

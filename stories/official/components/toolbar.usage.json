@@ -1,0 +1,7 @@
+{
+  "toolbar": "A bar of commands for the content next to it.",
+  "toolbar-group": "Commands that belong together.",
+  "toolbar--wrap": "Wrap onto more lines instead of scrolling.",
+  "toolbar--vertical": "Stack the groups.",
+  "toolbar-separator": "A line between groups."
+}

@@ -1,0 +1,11 @@
+{
+  "site": "The page shell that keeps the footer at the bottom of short pages.",
+  "site-main": "The main element; it grows to fill the page.",
+  "site-section": "A full-width band with gutter lines, for marketing and documentation home pages.",
+  "site-content": "The centred column inside a section; pad its children, not it.",
+  "site-intro": "A centred heading block at the top of a section.",
+  "site-grid": "A gapless grid whose cells share one-pixel lines.",
+  "site-cell": "One cell of the grid.",
+  "site-rule": "An empty band with a bottom line, between sections.",
+  "site-cross": "A small cross drawn on a grid intersection."
+}

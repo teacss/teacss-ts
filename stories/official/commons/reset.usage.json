@@ -1,0 +1,11 @@
+{
+  "reset-fieldset": "A fieldset used only for grouping: no border, padding or margin.",
+  "reset-heading": "A heading that should look like the text around it.",
+  "reset-list": "A list without markers; padding and margin stay.",
+  "reset-button": "A button styled from scratch: no native appearance, inherits font family, size and color.",
+  "reset-select": "A select styled from scratch.",
+  "reset-textarea": "A textarea styled from scratch.",
+  "reset-input": "A text input styled from scratch.",
+  "reset-checkbox": "A checkbox drawn from scratch; add your own checked and focus feedback.",
+  "reset-radio": "A radio drawn from scratch; add your own checked and focus feedback."
+}

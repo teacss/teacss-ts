@@ -1,0 +1,7 @@
+{
+  "navbar": "The top bar of a site or application.",
+  "navbar-brand": "The logo and product name link.",
+  "navbar-start": "Content aligned to the start.",
+  "navbar-center": "Content in the middle.",
+  "navbar-end": "Content aligned to the end."
+}

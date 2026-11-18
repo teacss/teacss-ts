@@ -2,7 +2,7 @@ import { specimenRow, tone } from "@teacss/storybooks";
 import { useRef, useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-popover.json";
+import usage from "./popover.usage.json";
 
 const SURFACE = "border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 shadow:$shadow-lg";
 const PLACEMENTS = [
@@ -92,7 +92,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--popover", rows, [null], learningRules, "popover"),
+  ...officialStory("official-components--popover", rows, [null], usage, "popover"),
 });
 
 export const Popover = meta.story({ name: "popover" });

@@ -142,7 +142,7 @@ for (const mode of ["working", "wrong-rule", "missing-class"]) {
     const scene = { key: "icon", defaults: { scene: "icon", icon: "one" }, expected: { code: '<span className="icon:fixture-one" />', css: '.icon\\:fixture-one{background:url("data:image/svg+xml,one")}', tokens: ["icon:fixture-one"] } };
     try {
       await page.setContent(
-        '<div data-icon-catalog="icon:fixture"><section id="selected-icon"><style data-icon-preview-css="icon:fixture-one"></style><span data-icon-preview="one" style="display:block;width:20px;height:20px"></span><code data-icon-class>icon:fixture-one</code><button>Usage code</button><button>Generated CSS</button><pre><span><span>1</span><span></span></span></pre></section></div>',
+        '<div data-icon-catalog="icon:fixture"><section id="selected-icon"><style data-icon-preview-css="icon:fixture-one"></style><span data-icon-preview="one" style="display:block;width:20px;height:20px"></span><code data-icon-class>icon:fixture-one</code><pre><span><span>1</span><span></span></span></pre></section></div>',
       );
       await page.evaluate(
         ({ scene, mode }) => {
@@ -154,13 +154,6 @@ for (const mode of ["working", "wrong-rule", "missing-class"]) {
           document.querySelector("[data-icon-preview]").className = mode === "missing-class" ? "icon:fixture-two" : scene.expected.tokens[0];
           const code = document.querySelector("pre > span > span:last-child");
           code.textContent = `${scene.expected.code}\n`;
-          const buttons = document.querySelectorAll("button");
-          buttons[0].onclick = () => {
-            code.textContent = `${scene.expected.code}\n`;
-          };
-          buttons[1].onclick = () => {
-            code.textContent = `${rule}\n`;
-          };
         },
         { scene, mode },
       );

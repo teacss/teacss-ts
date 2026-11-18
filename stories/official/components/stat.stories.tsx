@@ -3,7 +3,7 @@ import { TrendingUpIcon } from "lucide-react";
 import type { FocusEvent } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-stat.json";
+import usage from "./stat.usage.json";
 
 const BAR = "d:block h:1 rd:2x bg-color:neutral-500";
 const rows = [
@@ -152,7 +152,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--stat", rows, ["stat-group-stat-stat-title-stat-value-stat-description", "stat-description", "stat-figure", "stat-actions", "stat-group-stat-group-vertical", "stat-group-horizontal", "stat-figure-2"], learningRules, "stat"),
+  ...officialStory("official-components--stat", rows, ["stat-group-stat-stat-title-stat-value-stat-description", "stat-description", "stat-figure", "stat-actions", "stat-group-stat-group-vertical", "stat-group-horizontal", "stat-figure-2"], usage, "stat"),
 });
 
 export const Stat = meta.story({ name: "stat" });

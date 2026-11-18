@@ -1,0 +1,7 @@
+{
+  "breadcrumb": "The nav that holds the trail.",
+  "breadcrumb-list": "The ordered list of levels; it wraps.",
+  "breadcrumb-item": "One level; it draws the separator before the next one.",
+  "breadcrumb-link": "A link to an ancestor page.",
+  "breadcrumb-current": "The current page when it is plain text, not a link."
+}

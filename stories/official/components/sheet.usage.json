@@ -1,0 +1,13 @@
+{
+  "sheet": "A dialog attached to an edge of the screen; add one edge modifier.",
+  "sheet-motion": "The open transition on its own, for a panel that is not a sheet.",
+  "sheet--safe-area": "Keep the content clear of notches and rounded corners.",
+  "sheet--block-start": "Attach to the top in horizontal writing; follows the writing mode.",
+  "sheet--inline-end": "Attach to the end side; mirrors in RTL.",
+  "sheet--block-end": "Attach to the bottom in horizontal writing; follows the writing mode.",
+  "sheet--inline-start": "Attach to the start side; mirrors in RTL.",
+  "sheet--top": "Attach to the physical top.",
+  "sheet--right": "Attach to the physical right; never mirrors.",
+  "sheet--bottom": "Attach to the physical bottom.",
+  "sheet--left": "Attach to the physical left; never mirrors."
+}

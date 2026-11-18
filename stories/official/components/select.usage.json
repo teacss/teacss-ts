@@ -1,0 +1,4 @@
+{
+  "select": "A native select sized like other controls.",
+  "select--customizable": "Opt into the styleable picker where the browser supports it."
+}

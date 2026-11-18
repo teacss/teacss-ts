@@ -1,0 +1,6 @@
+{
+  "listbox": "The scrolling list of options in a select, combobox or command menu.",
+  "listbox-option": "One option.",
+  "listbox-group": "A group of options under a label.",
+  "listbox-empty": "The message when no option matches."
+}

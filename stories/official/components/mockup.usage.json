@@ -1,0 +1,11 @@
+{
+  "mockup-code": "A code or terminal block.",
+  "mockup-code-header": "The title row that stays put while the code scrolls.",
+  "mockup-code-title": "The file name or caption.",
+  "mockup-code-language": "The language tag.",
+  "mockup-code-actions": "The buttons in the header, such as Copy.",
+  "mockup-code-body": "The scrolling area that holds the pre lines.",
+  "mockup-phone": "A phone frame around a screenshot.",
+  "mockup-phone-camera": "The camera cutout.",
+  "mockup-phone-display": "The screen that holds the image."
+}

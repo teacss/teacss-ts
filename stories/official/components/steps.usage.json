@@ -1,0 +1,10 @@
+{
+  "step-group": "The ordered list of steps in a process.",
+  "step-group--vertical": "Lay the steps out top to bottom.",
+  "step": "One step.",
+  "step-row": "The wrapper inside a step that aligns the marker, connector and content.",
+  "step-title": "The step's name.",
+  "step-content": "The text under the marker: the step-title and any description.",
+  "step-marker": "The numbered circle.",
+  "step-connector": "The line to the previous step."
+}

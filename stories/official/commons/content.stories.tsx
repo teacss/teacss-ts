@@ -1,7 +1,7 @@
 import { specimenRow } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/commons-content.json";
+import usage from "./content.usage.json";
 
 const rows = [
   specimenRow("content-wrap", [
@@ -28,6 +28,6 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--content", rows, ["content-wrap", "content-inline-bounds"], learningRules, "content"),
+  ...officialStory("official-commons--content", rows, ["content-wrap", "content-inline-bounds"], usage, "content"),
 });
 export const Content = meta.story({ name: "content" });

@@ -1,7 +1,7 @@
 import { specimenRow, tone } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/commons-skeleton.json";
+import usage from "./skeleton.usage.json";
 
 const BOX = `skeleton min-h:8 p-x:3 bg-color:neutral-150 outline-width:1@forced-colors outline-style:solid@forced-colors ${tone.outline}`;
 
@@ -27,7 +27,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--skeleton", rows, ["skeleton", "skeleton-rd-4x"], learningRules, "skeleton"),
+  ...officialStory("official-commons--skeleton", rows, ["skeleton", "skeleton-rd-4x"], usage, "skeleton"),
 });
 
 export const Skeleton = meta.story({ name: "skeleton" });

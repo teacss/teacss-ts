@@ -3,7 +3,7 @@ import { CloudUploadIcon } from "lucide-react";
 import { useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-file-input.json";
+import usage from "./file-input.usage.json";
 
 const BUTTON = "bg-color:neutral-150@[&::file-selector-button] text-color:neutral-950@[&::file-selector-button] border-color:neutral-500@[&::file-selector-button]";
 
@@ -97,7 +97,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--file-input", rows, ["file-input", null, "disabled-nested-input", "painted-and-unpainted-native-selector-buttons", "consumer-provided-selector-divider-colour", "dir-rtl", "disabled-aria-disabled"], learningRules, "file-input"),
+  ...officialStory("official-components--file-input", rows, ["file-input", null, "disabled-nested-input", "painted-and-unpainted-native-selector-buttons", "consumer-provided-selector-divider-colour", "dir-rtl", "disabled-aria-disabled"], usage, "file-input"),
 });
 
 export const FileInput = meta.story({ name: "file-input" });

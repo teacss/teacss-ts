@@ -3,7 +3,7 @@ import { CheckIcon, SettingsIcon } from "lucide-react";
 import { useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/commons-control.json";
+import usage from "./control.usage.json";
 
 /**
  * The control tier is not button-specific: it is a shape, a hit target, an
@@ -148,7 +148,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--control", rows, [null, "control-base", "the-escape-hatch", "native-disabled-removes-the-pointer-target-aria-disabled-only-dims-so-consumers", "the-form-control-contract", null, "field-base-select", "hit-area-comfortable"], learningRules, "control"),
+  ...officialStory("official-commons--control", rows, [null, "control-base", "the-escape-hatch", "native-disabled-removes-the-pointer-target-aria-disabled-only-dims-so-consumers", "the-form-control-contract", null, "field-base-select", "hit-area-comfortable"], usage, "control"),
 });
 
 export const Control = meta.story({ name: "control" });

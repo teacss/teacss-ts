@@ -2,7 +2,7 @@ import { specimenRow, tone } from "@teacss/storybooks";
 import { useId } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-meter.json";
+import usage from "./meter.usage.json";
 
 function MeterDemo() {
   const labelId = useId();
@@ -34,7 +34,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--meter", rows, [null], learningRules, "meter"),
+  ...officialStory("official-components--meter", rows, [null], usage, "meter"),
 });
 
 export const Meter = meta.story({ name: "meter" });

@@ -2,7 +2,7 @@ import { specimenRow, tone } from "@teacss/storybooks";
 import { Fragment } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-otp.json";
+import usage from "./otp.usage.json";
 
 const DIGITS = ["4", "2", "0", "7", "1", "3"] as const;
 const GROUP = "m:0 p:0 border-width:0 min-w:0 max-w:100%";
@@ -113,7 +113,7 @@ const meta = preview.meta({
       "one-time-codes-stay-left-to-right-inside-a-right-to-left-context",
       "tabular-figures-keep-changing-digits-on-a-stable-width",
     ],
-    learningRules,
+    usage,
     "otp",
   ),
 });

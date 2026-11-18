@@ -2,7 +2,7 @@ import { specimenRow, tone } from "@teacss/storybooks";
 import { ChevronRightIcon, FileIcon, FolderIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-tree.json";
+import usage from "./tree.usage.json";
 
 const rows = [
   specimenRow("tree", [
@@ -93,6 +93,6 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--tree", rows, ["tree", "rtl"], learningRules, "tree"),
+  ...officialStory("official-components--tree", rows, ["tree", "rtl"], usage, "tree"),
 });
 export const Tree = meta.story({ name: "tree" });

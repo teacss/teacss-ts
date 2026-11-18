@@ -52,7 +52,6 @@ function IconDetails({ collection, entry }: { collection: string; entry: IconEnt
   const [rule, setRule] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const [tab, setTab] = useState("usage");
   useEffect(() => {
     let current = true;
     setRule(null);
@@ -109,15 +108,7 @@ function IconDetails({ collection, entry }: { collection: string; entry: IconEnt
           </button>
         </div>
       ) : null}
-      <div className="d:flex flex-wrap:wrap gap:2">
-        <button type="button" className={controlClassName} aria-pressed={tab === "usage"} onClick={() => setTab("usage")}>
-          {tab === "usage" ? <span aria-hidden="true">✓ </span> : null}Usage code
-        </button>
-        <button type="button" className={controlClassName} aria-pressed={tab === "css"} onClick={() => setTab("css")}>
-          {tab === "css" ? <span aria-hidden="true">✓ </span> : null}Generated CSS
-        </button>
-      </div>
-      {tab === "usage" ? <CodePanel code={iconUsageCode(collection, entry.name)} defaultOpen /> : rule ? <CodePanel code={rule} defaultOpen /> : <p className={summaryClassName}>{failed ? "Generated CSS is unavailable until the preview loads." : "Loading generated CSS…"}</p>}
+      <CodePanel code={iconUsageCode(collection, entry.name)} defaultOpen />
     </section>
   );
 }
@@ -170,7 +161,7 @@ function CatalogContents({ collection, prefix, title, intro }: CatalogProps) {
             </details>
           ) : null}
           <div className="d:flex flex-wrap:wrap ali:center juc:space-between gap:2x">
-            <p className={summaryClassName}>Select an icon to inspect its class, effect and usage code.</p>
+            <p className={summaryClassName}>Pick an icon to copy its class.</p>
             <p className="m:0 label-1x font-variant-numeric:tabular-nums text-color:neutral-950" aria-live="polite" aria-atomic="true">
               {visible.length === entries.length ? `${entries.length} icons` : `${visible.length} of ${entries.length} icons`}
             </p>

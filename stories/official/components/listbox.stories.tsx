@@ -2,7 +2,7 @@ import { specimenRow, tone } from "@teacss/storybooks";
 import { type KeyboardEvent as ReactKeyboardEvent, useRef, useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-listbox.json";
+import usage from "./listbox.usage.json";
 
 const OPTIONS = ["Production", "Preview", "Development"] as const;
 const PANEL = "dropdown-panel border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem] max-h:32";
@@ -54,7 +54,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--listbox", rows, [null], learningRules, "listbox"),
+  ...officialStory("official-components--listbox", rows, [null], usage, "listbox"),
 });
 
 export const Listbox = meta.story({ name: "listbox" });

@@ -2,7 +2,7 @@ import { specimenRow } from "@teacss/storybooks";
 import { useId, useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-collapse.json";
+import usage from "./collapse.usage.json";
 
 /** Collapse composes native open; component-managed state attaches the open looks to its own trigger. */
 const SURFACE = "border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
@@ -129,7 +129,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--collapse", rows, ["collapse-motion-collapse-marker-reset-collapse-chevron", "collapse-collapse-title-collapse-content", null, "collapse-folds", "collapse-title-collapse-icon", "collapse-content", "collapse-rd-0"], learningRules, "collapse"),
+  ...officialStory("official-components--collapse", rows, ["collapse-motion-collapse-marker-reset-collapse-chevron", "collapse-collapse-title-collapse-content", null, "collapse-folds", "collapse-title-collapse-icon", "collapse-content", "collapse-rd-0"], usage, "collapse"),
 });
 
 export const Collapse = meta.story({ name: "collapse" });

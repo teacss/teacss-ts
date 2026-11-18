@@ -31,7 +31,6 @@ export async function verifyLearningScenes(page, row, { timeout = 20000 } = {}) 
     const catalog = page.locator("[data-icon-catalog]");
     const details = catalog.locator("#selected-icon");
     await details.locator("[data-icon-preview]").waitFor({ state: "visible", timeout });
-    await details.getByRole("button", { name: "Usage code", exact: true }).click();
     const observed = await observeUntil(
       async () => ({
         scene: await catalog.getAttribute("data-learning-scene"),
@@ -49,8 +48,6 @@ export async function verifyLearningScenes(page, row, { timeout = 20000 } = {}) 
     const rule = await style.textContent();
     assert.equal(rule, scene.expected.css, `${row.id} loaded icon rule`);
     assert.equal(await details.locator("[data-icon-preview]").evaluate((element, token) => element.classList.contains(token), observed.tokens[0]), true, `${row.id} preview icon class`);
-    await details.getByRole("button", { name: "Generated CSS", exact: true }).click();
-    await observeUntil(() => details.evaluate(codeText), scene.expected.css.replace(/\r\n/g, "\n"), `${row.id} current icon CSS`, timeout);
     return [observed.scene];
   }
   const workbench = page.locator("[data-learning-workbench]");
@@ -204,7 +201,7 @@ export async function verifyLearningScenes(page, row, { timeout = 20000 } = {}) 
         isolatedMismatch: null,
         previewMismatch: null,
         code: scene.expected.code.replace(/\r\n/g, "\n"),
-        css: scene.expected.css.replace(/\r\n/g, "\n"),
+        css: scene.expected.css?.replace(/\r\n/g, "\n"),
         tokens: scene.expected.tokens,
       },
       `${row.id}/${scene.key} rendered scene`,

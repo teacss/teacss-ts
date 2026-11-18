@@ -1,0 +1,7 @@
+{
+  "avatar": "A round picture or initials for a person or team.",
+  "avatar-image": "The picture inside an avatar; hide it with hidden while loading or after an error.",
+  "avatar-fallback": "Initials or an icon shown when there is no picture.",
+  "avatar-group": "Overlapping avatars in a row.",
+  "avatar-group--ring": "Separate grouped avatars with a 2px ring instead of a border; supply the ring color."
+}

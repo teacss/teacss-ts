@@ -1,7 +1,7 @@
 import { Canvas, specimenRow, tone } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-indicator.json";
+import usage from "./indicator.usage.json";
 
 /** Indicator placement composes one logical inline axis with one block axis. */
 const SURFACE = "d:grid pli:center max-w:100% overflow-wrap:anywhere text-align:center rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950";
@@ -139,7 +139,7 @@ const meta = preview.meta({
     "official-components--indicator",
     rows,
     ["indicator-indicator-item", "block-and-inline-modifiers-compose-into-nine-positions-focus-the-diagram-and-use", "inline-placement-changes-at-the-md-breakpoint", "block-placement-changes-at-the-md-breakpoint", "dir-rtl", "plain-utilities-can-override-low-specificity-placement"],
-    learningRules,
+    usage,
     "indicator",
   ),
 });

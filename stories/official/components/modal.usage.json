@@ -1,0 +1,9 @@
+{
+  "modal": "A centred dialog that takes over the task, on a native dialog element.",
+  "modal-header": "The title and description.",
+  "modal-title": "The dialog's heading.",
+  "modal-body": "The dialog's content.",
+  "modal-footer": "The actions; it sticks to the bottom while the body scrolls.",
+  "modal--backdrop-motion": "Fade the backdrop with the dialog.",
+  "modal--motion": "Fade and slide the dialog as it opens and closes."
+}

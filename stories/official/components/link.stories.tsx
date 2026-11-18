@@ -1,7 +1,7 @@
 import { specimenRow } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-link.json";
+import usage from "./link.usage.json";
 
 const rows = [
   specimenRow("link", [
@@ -41,7 +41,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--link", rows, ["link", "in-a-table-cell"], learningRules, "link"),
+  ...officialStory("official-components--link", rows, ["link", "in-a-table-cell"], usage, "link"),
 });
 
 export const Link = meta.story({ name: "link" });

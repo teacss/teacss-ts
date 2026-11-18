@@ -13,7 +13,7 @@ export interface VariantGridProps {
   rows: VariantGridRow[];
   /** Accessible page title for the isolated story canvas. */
   title?: string;
-  /** One active example, supplied by the story's private learning adapter. */
+  /** Content above the specimens, supplied by the story's private learning adapter: the class table and one active example. */
   workbench?: ReactNode;
 }
 

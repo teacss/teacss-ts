@@ -2,7 +2,7 @@ import { blockActivation, specimenHandler, specimenRow, tone } from "@teacss/sto
 import type { KeyboardEvent } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-range.json";
+import usage from "./range.usage.json";
 
 const ACCENT = "accent-color:primary-900";
 const TICK = "text-color:neutral-900 font-size:1x line-height:1x";
@@ -88,7 +88,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--range", rows, ["range", "constant-target", "accent-color", "range-vertical", "min-max-step", "disabled-aria-disabled"], learningRules, "range"),
+  ...officialStory("official-components--range", rows, ["range", "constant-target", "accent-color", "range-vertical", "min-max-step", "disabled-aria-disabled"], usage, "range"),
 });
 
 export const Range = meta.story({ name: "range" });

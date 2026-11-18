@@ -110,7 +110,7 @@ Related generators:
   `stories/concepts/syntax/segments.generated.json`.
 - `bun run gen:w3c-css` updates local W3C/CSSWG links.
 - `bun run gen:learning` generates finite Standard/Classes candidates with Core and Standard, plus category-scoped real CSS.
-- `bun run gen:storybook-icons` builds five local icon collections into bounded JSON assets and per-page Official scene CSS. Failed fetches can retry; no generator runs in the browser.
+- `bun run gen:storybook-icons` builds five local icon collections into bounded JSON assets for the selected-icon preview. Failed fetches can retry; no generator runs in the browser.
 - `bun run gen:storybook-coverage` records every original leaf and explicit scene. Its ID set must match the fixed navigation baseline.
 - `bun run check:generated` checks all these resources plus vocabulary, syntax, merge data, and published Skill references.
 
@@ -145,6 +145,11 @@ statuses, and the snapshot date before running the coverage test.
 ### Official pattern comparisons and navigation
 
 Official pages use the shared CSF factory, `VariantGrid` and `specimenRow`.
+Each page has a hand-written `<page>.usage.json` beside its story: one sentence
+per class of the page, ending in a full stop, that says when to use the class.
+The page lists these in a **Classes** table above Try it; it shows usage code
+but no generated CSS. `officialLearning.test.tsx` rejects a missing sentence,
+a class outside the page and a usage file with no page.
 The background-pattern page at `official-commons--background-pattern` compares
 three grids/checkerboards, six line patterns and three dot/grain patterns.
 Set `{ stacked: false }` explicitly for comparison rows; the helper otherwise

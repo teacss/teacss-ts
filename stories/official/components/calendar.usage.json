@@ -1,0 +1,8 @@
+{
+  "calendar": "The frame of a month picker.",
+  "calendar-header": "The row with the month name and the previous and next buttons.",
+  "calendar-grid": "The table of days; do not combine it with table.",
+  "calendar-weekday": "A weekday column header.",
+  "calendar-cell": "A table cell that holds one day.",
+  "calendar-day": "The button for one day; selection colors are yours."
+}

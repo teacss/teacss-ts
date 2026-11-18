@@ -1,0 +1,9 @@
+{
+  "alert": "A callout that stays in the page: an optional icon, a title, a description and an optional action.",
+  "alert-title": "The alert's heading, with room for an icon.",
+  "alert-description": "The body text under the title.",
+  "alert--general": "Neutral information: colors the border, title and icon in the general state.",
+  "alert--success": "A confirmed outcome.",
+  "alert--warning": "Something that needs attention before continuing.",
+  "alert--failure": "An error or a destructive consequence."
+}

@@ -1,0 +1,10 @@
+{
+  "icon-crossfade": "Two stacked icons that swap by fading, such as copy and check.",
+  "transition-none": "Turn transitions off, usually under a condition.",
+  "transition-all": "Animate every property; prefer a specific helper when you know which one changes.",
+  "transition-colors": "Animate color, background and border color changes, as on hover.",
+  "transition-opacity": "Animate opacity changes.",
+  "transition-shadow": "Animate shadow changes.",
+  "transition-overlay": "Fade and slide an overlay that enters and leaves the top layer.",
+  "transition-transform": "Animate translate, scale and rotate changes."
+}

@@ -2,7 +2,7 @@ import { specimenRow } from "@teacss/storybooks";
 import { useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/commons-surface.json";
+import usage from "./surface.usage.json";
 
 const materials = ["material-surface", "material-sunken", "material-tooltip", "material-menu", "material-dialog", "material-fullscreen"];
 
@@ -45,6 +45,6 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--surface", rows, [null, ...materials], learningRules, "surface"),
+  ...officialStory("official-commons--surface", rows, [null, ...materials], usage, "surface"),
 });
 export const Surface = meta.story({ name: "surface" });

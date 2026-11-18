@@ -1,7 +1,7 @@
 import { specimenRow, tone } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/commons-accessibility.json";
+import usage from "./accessibility.usage.json";
 
 const FRAME = `stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 ${tone.outline}`;
 
@@ -96,7 +96,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--accessibility", rows, ["look-ring", "look-ring-flat", "look-ring-inset", "look-ring-solid", "look-ring-shadow", "look-ring-shadow-flat", "look-ring-shadow-within", "focus-on-a-wrapper", "sr-only-sr-visible"], learningRules, "accessibility"),
+  ...officialStory("official-commons--accessibility", rows, ["look-ring", "look-ring-flat", "look-ring-inset", "look-ring-solid", "look-ring-shadow", "look-ring-shadow-flat", "look-ring-shadow-within", "focus-on-a-wrapper", "sr-only-sr-visible"], usage, "accessibility"),
 });
 
 export const Accessibility = meta.story({ name: "accessibility" });

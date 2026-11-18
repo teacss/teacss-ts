@@ -3,7 +3,7 @@ import { CheckIcon, MinusIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-checkbox.json";
+import usage from "./checkbox.usage.json";
 
 const TICK = "text-color:primary-900 bg-color:currentColor@::after bg-color:Canvas@forced-colors@[&:not(input)] border-color:CanvasText@forced-colors@[&:not(input)] bg-color:CanvasText@forced-colors@[&:not(input)]@::after";
 
@@ -119,7 +119,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--checkbox", rows, ["checkbox-bg-color-currentcolor-after", "checkbox-control-checkbox-indicator-checkbox-indicator-mixed", null, "unchecked-checked-disabled-aria-disabled", null, "field-row-checkbox"], learningRules, "checkbox"),
+  ...officialStory("official-components--checkbox", rows, ["checkbox-bg-color-currentcolor-after", "checkbox-control-checkbox-indicator-checkbox-indicator-mixed", null, "unchecked-checked-disabled-aria-disabled", null, "field-row-checkbox"], usage, "checkbox"),
 });
 
 export const Checkbox = meta.story({ name: "checkbox" });

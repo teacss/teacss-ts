@@ -3,7 +3,7 @@ import { InboxIcon } from "lucide-react";
 import { type KeyboardEvent as ReactKeyboardEvent, useRef, useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-menu.json";
+import usage from "./menu.usage.json";
 
 const PANEL = "material-surface p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
 const ROW = "white-space:normal flex-wrap:wrap@!sm text-color:neutral-950";
@@ -217,7 +217,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--menu", rows, ["menu-menu-item-menu-action", "menu-horizontal", "menu-label-menu-separator", "menu-submenu", "menu-shortcut", null, "disabled-aria-disabled"], learningRules, "menu"),
+  ...officialStory("official-components--menu", rows, ["menu-menu-item-menu-action", "menu-horizontal", "menu-label-menu-separator", "menu-submenu", "menu-shortcut", null, "disabled-aria-disabled"], usage, "menu"),
 });
 
 export const Menu = meta.story({ name: "menu" });

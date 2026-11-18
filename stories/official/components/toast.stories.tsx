@@ -2,7 +2,7 @@ import { specimenRow, tone } from "@teacss/storybooks";
 import { useRef, useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-toast.json";
+import usage from "./toast.usage.json";
 
 const VIEWPORT = "pos:relative overflow:hidden w:[13rem] h:[10rem] rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-100";
 const CHIP = "rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 label-1x p-y:1 p-x:2";
@@ -119,7 +119,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--toast", rows, [null, "toast-top-toast-middle-toast-bottom", "align-items-start-align-items-center-default-end", "toast-list"], learningRules, "toast"),
+  ...officialStory("official-components--toast", rows, [null, "toast-top-toast-middle-toast-bottom", "align-items-start-align-items-center-default-end", "toast-list"], usage, "toast"),
 });
 
 export const Toast = meta.story({ name: "toast" });

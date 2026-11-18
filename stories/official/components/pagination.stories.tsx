@@ -1,7 +1,7 @@
 import { specimenRow, tone } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-pagination.json";
+import usage from "./pagination.usage.json";
 
 const LINK = "pagination-link";
 const PAGE = `${LINK} ${tone.text} border-color:transparent bg-color:transparent`;
@@ -76,7 +76,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--pagination", rows, ["pagination-pagination-list-pagination-item-pagination-link-pagination-ellipsis-p", "compact"], learningRules, "pagination"),
+  ...officialStory("official-components--pagination", rows, ["pagination-pagination-list-pagination-item-pagination-link-pagination-ellipsis-p", "compact"], usage, "pagination"),
 });
 
 export const Pagination = meta.story({ name: "pagination" });

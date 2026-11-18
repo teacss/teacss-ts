@@ -1,7 +1,7 @@
 import { specimenRow, tone } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-footer.json";
+import usage from "./footer.usage.json";
 
 /** Direct-child grid rules exclude non-rendered script, style, and template nodes. */
 const BAND = "border-width:1 border-color:neutral-500 rd:4x bg-color:neutral-100 text-color:neutral-950 p:6 p:3@!sm overflow-wrap:anywhere";
@@ -140,7 +140,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--footer", rows, ["footer", "grid-auto-flow-column", "footer-center", "style-elements-remain-hidden-between-rendered-footer-groups"], learningRules, "footer"),
+  ...officialStory("official-components--footer", rows, ["footer", "grid-auto-flow-column", "footer-center", "style-elements-remain-hidden-between-rendered-footer-groups"], usage, "footer"),
 });
 
 export const Footer = meta.story({ name: "footer" });

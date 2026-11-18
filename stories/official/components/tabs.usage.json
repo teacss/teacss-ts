@@ -1,0 +1,7 @@
+{
+  "tab-group": "The wrapper around a tab list and its panels.",
+  "tab-list": "The row of tabs; it scrolls when it overflows.",
+  "tab-list--vertical": "Stack the tabs.",
+  "tab": "One tab.",
+  "tab-content": "The panel of the selected tab."
+}

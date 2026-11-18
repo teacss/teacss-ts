@@ -1,0 +1,8 @@
+{
+  "checkbox": "A native checkbox input with a drawn mark; supply the colors.",
+  "checkbox--checked": "Show the check mark; apply under your checked condition.",
+  "checkbox--mixed": "Show the dash of a partly selected group; apply under your indeterminate condition.",
+  "checkbox-control": "The wrapper when the marks are separate elements laid over the input.",
+  "checkbox-indicator": "A custom check icon over the input; reveal it with @peer-checked.",
+  "checkbox-indicator-mixed": "A custom dash icon over the input; reveal it with @peer-indeterminate."
+}

@@ -1,0 +1,7 @@
+{
+  "file-input": "A native file input sized like other controls.",
+  "dropzone": "An area that accepts dropped files and opens the file picker on click.",
+  "dropzone-input": "The invisible file input that covers the zone.",
+  "dropzone-content": "The prompt: an icon and instructions.",
+  "dropzone-selection": "The names of the chosen files."
+}

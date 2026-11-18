@@ -2,7 +2,7 @@ import { specimenRow, tone } from "@teacss/storybooks";
 import { InboxIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-empty.json";
+import usage from "./empty.usage.json";
 
 const rows = [
   specimenRow("empty", [
@@ -30,7 +30,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--empty", rows, ["empty-empty-header-empty-media-empty-title-empty-description-empty-content"], learningRules, "empty"),
+  ...officialStory("official-components--empty", rows, ["empty-empty-header-empty-media-empty-title-empty-description-empty-content"], usage, "empty"),
 });
 
 export const Empty = meta.story({ name: "empty" });

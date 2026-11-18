@@ -1,0 +1,19 @@
+{
+  "popover": "The wrapper around a trigger and its popover; it adds no box of its own.",
+  "popover-content": "The native popover panel: hidden until open, on the menu material.",
+  "popover-header": "Groups the title and description at the top of the panel.",
+  "popover-title": "The panel's heading.",
+  "popover-description": "Supporting text under the title.",
+  "popover-content--block-start": "Place the panel above the anchor, centred; it flips when there is no room.",
+  "popover-content--block-start-inline-start": "Place the panel above the anchor with its start edges aligned.",
+  "popover-content--block-start-inline-end": "Place the panel above the anchor with its end edges aligned.",
+  "popover-content--inline-end": "Place the panel after the anchor on the inline axis, centred; it flips when there is no room.",
+  "popover-content--inline-end-block-start": "Place the panel after the anchor on the inline axis with its top edges aligned.",
+  "popover-content--inline-end-block-end": "Place the panel after the anchor on the inline axis with its bottom edges aligned.",
+  "popover-content--block-end": "Place the panel below the anchor, centred; it flips when there is no room.",
+  "popover-content--block-end-inline-start": "Place the panel below the anchor with its start edges aligned.",
+  "popover-content--block-end-inline-end": "Place the panel below the anchor with its end edges aligned.",
+  "popover-content--inline-start": "Place the panel before the anchor on the inline axis, centred; it flips when there is no room.",
+  "popover-content--inline-start-block-start": "Place the panel before the anchor on the inline axis with its top edges aligned.",
+  "popover-content--inline-start-block-end": "Place the panel before the anchor on the inline axis with its bottom edges aligned."
+}

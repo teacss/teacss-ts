@@ -2,7 +2,7 @@ import { specimenRow } from "@teacss/storybooks";
 import { useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-toolbar.json";
+import usage from "./toolbar.usage.json";
 
 const CONTROL = `btn btn--outline bg-color:neutral-150@aria-pressed decoration-line:underline@aria-pressed p-x:1@max-sm`;
 
@@ -74,7 +74,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--toolbar", rows, [null, null, null, null, null], learningRules, "toolbar"),
+  ...officialStory("official-components--toolbar", rows, [null, null, null, null, null], usage, "toolbar"),
 });
 
 export const Toolbar = meta.story({ name: "toolbar" });

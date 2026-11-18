@@ -1,7 +1,7 @@
 import { specimenRow } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-hero.json";
+import usage from "./hero.usage.json";
 
 /** Hero siblings share one grid cell; content remains in normal flow. */
 const BAND = "border-width:1 border-color:neutral-500 rd:4x overflow:hidden bg-color:neutral-150 text-color:neutral-950";
@@ -75,7 +75,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--hero", rows, ["hero-hero-content-hero-actions", "background-tint-and-content-share-one-grid-cell", "hero-content-direction-remains-consumer-owned"], learningRules, "hero"),
+  ...officialStory("official-components--hero", rows, ["hero-hero-content-hero-actions", "background-tint-and-content-share-one-grid-cell", "hero-content-direction-remains-consumer-owned"], usage, "hero"),
 });
 
 export const Hero = meta.story({ name: "hero" });

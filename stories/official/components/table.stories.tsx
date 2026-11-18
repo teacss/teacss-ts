@@ -1,7 +1,7 @@
 import { specimenRow, tone } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-table.json";
+import usage from "./table.usage.json";
 
 const FRAME = "border-width:1 border-color:neutral-500 rd:4x bg-color:neutral-100 text-color:neutral-950";
 const SEPARATOR = "border-color:neutral-500";
@@ -241,7 +241,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--table", rows, ["table-scroll-table-table-row-table-body-table-footer-table-caption-table-numeric", "compact-table-sort", "table-pin-rows", "table-pin-cols", "treegrid-label-treegrid-toggle"], learningRules, "table"),
+  ...officialStory("official-components--table", rows, ["table-scroll-table-table-row-table-body-table-footer-table-caption-table-numeric", "compact-table-sort", "table-pin-rows", "table-pin-cols", "treegrid-label-treegrid-toggle"], usage, "table"),
 });
 
 export const Table = meta.story({ name: "table" });

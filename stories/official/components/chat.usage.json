@@ -1,0 +1,9 @@
+{
+  "chat": "One message row in a conversation.",
+  "chat--start": "A message from the other person, at the start side.",
+  "chat--end": "Your own message, at the end side.",
+  "chat-media": "The sender's avatar beside the bubble.",
+  "chat-header": "The name and time above the bubble.",
+  "chat-footer": "The delivery status under the bubble.",
+  "chat-bubble": "The message itself."
+}

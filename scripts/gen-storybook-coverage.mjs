@@ -28,7 +28,7 @@ for (const file of [...new Bun.Glob("stories/**/*.stories.tsx").scanSync(".")].s
     const scenes = Object.entries(resolved?.scenes ?? {}).map(([key, scene]) => {
       const args = defaultLearningArgs(resolved, key);
       const code = learningCode(resolved, args);
-      let css = learningCss(resolved, args);
+      let css = resolved.rules ? learningCss(resolved, args) : undefined;
       if (id.startsWith("icons-")) {
         const collection = meta.title.split("/")[1];
         const entry = iconManifest.collections[collection].entries[args.icon];
@@ -36,11 +36,11 @@ for (const file of [...new Bun.Glob("stories/**/*.stories.tsx").scanSync(".")].s
         css = chunk[entry.token];
         if (!css) throw new Error(`Missing icon rule: ${id}/${args.icon}`);
       }
-      if (!id.startsWith("icons-") && (!code || css.includes("Rule unavailable"))) throw new Error(`Missing consumer code or rule: ${id}/${key}`);
+      if (!id.startsWith("icons-") && (!code || css?.includes("Rule unavailable"))) throw new Error(`Missing consumer code or rule: ${id}/${key}`);
       return {
         key,
         defaults: args,
-        expected: { code, css, ...(id.startsWith("icons-") ? {} : { preview: renderStoryNode(scene.render(args, resolved)) }), tokens: [...scene.tokens(args)] },
+        expected: { code, ...(css === undefined ? {} : { css }), ...(id.startsWith("icons-") ? {} : { preview: renderStoryNode(scene.render(args, resolved)) }), tokens: [...scene.tokens(args)] },
         parameters: Object.fromEntries(Object.entries(scene.parameters ?? {}).map(([key, descriptor]) => [key, { label: descriptor.label, options: descriptor.options }])),
         label: scene.label,
       };

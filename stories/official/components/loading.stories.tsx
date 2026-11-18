@@ -2,7 +2,7 @@ import { specimenRow, tone } from "@teacss/storybooks";
 import { LoaderCircleIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
-import learningRules from "../rules.generated/components-loading.json";
+import usage from "./loading.usage.json";
 
 const rows = [
   specimenRow("loading", [
@@ -80,7 +80,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--loading", rows, ["loading-shell-loading", "muted-tone", "btn-loading", "inline-loading-aligns-with-surrounding-text", "loading-w-12", "loading-delayed"], learningRules, "loading"),
+  ...officialStory("official-components--loading", rows, ["loading-shell-loading", "muted-tone", "btn-loading", "inline-loading-aligns-with-surrounding-text", "loading-w-12", "loading-delayed"], usage, "loading"),
 });
 
 export const Loading = meta.story({ name: "loading" });
