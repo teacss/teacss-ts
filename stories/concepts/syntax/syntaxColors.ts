@@ -1,5 +1,40 @@
 // @teacss-include: this TypeScript helper owns the literal token color utilities.
+import { getTokenSegments, type TokenSegment } from "./tokenSegments";
+
 export type SyntaxColorRole = "property" | "value" | "bare" | "condition" | "separator" | "combinator" | "important" | "variable" | "bracket" | "group";
+
+// The editor colors a segment by its semantic token type and first role
+// modifier (teacss-rs packages/vscode/src/palette.ts). Several types share one
+// color, so the role names the color, not the token type.
+export function syntaxColorRole({ type, modifiers }: Pick<TokenSegment, "type" | "modifiers">): SyntaxColorRole {
+  const modifier = modifiers[0];
+  if (type === "property") return "property";
+  if (type === "class") return "bare";
+  if (type === "operator") {
+    if (!modifier || modifier === "condition") return "separator";
+    if (modifier === "important" || modifier === "variable" || modifier === "combinator" || modifier === "bracket" || modifier === "group") return modifier;
+  }
+  if (type === "keyword" || type === "number" || type === "enumMember" || type === "string") return modifier ? "condition" : "value";
+  return "condition";
+}
+
+/** Split a class token into colored runs that together spell the whole token. */
+export function syntaxColorRuns(token: string): { text: string; role?: SyntaxColorRole }[] {
+  const runs: { text: string; role?: SyntaxColorRole }[] = [];
+  let at = 0;
+  for (const segment of getTokenSegments(token, 0)) {
+    if (segment.start < at) continue;
+    if (segment.start > at) runs.push({ text: token.slice(at, segment.start) });
+    const role = syntaxColorRole(segment);
+    const previous = runs.at(-1);
+    const text = token.slice(segment.start, segment.start + segment.length);
+    if (previous?.role === role) previous.text += text;
+    else runs.push({ text, role });
+    at = segment.start + segment.length;
+  }
+  if (at < token.length) runs.push({ text: token.slice(at) });
+  return runs;
+}
 
 // Editor syntax colors are independent of the gallery primary/neutral roles.
 export const SYNTAX_DARK_COLORS: Record<SyntaxColorRole, string> = {
