@@ -121,11 +121,25 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("hoverable", [
+    {
+      caption: "hoverable — the neutral-300 hover fill of a row that is not a button; it carries its own hover condition and leaves a disabled item alone",
+      node: (
+        <span className="stack-column w:48 surface-panel p:1">
+          <span className="hoverable p-x:2 p-y:1 rd:2x">Rename</span>
+          <span className="hoverable p-x:2 p-y:1 rd:2x">Duplicate</span>
+          <span aria-disabled="true" className="hoverable dimmed p-x:2 p-y:1 rd:2x">
+            Delete
+          </span>
+        </span>
+      ),
+    },
+  ]),
 ];
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--look", rows, ["dimmed-disabled", null, "pressed-active", null, "faded", null, "component-state-looks", "breadcrumb-link-current"], usage, "look"),
+  ...officialStory("official-commons--look", rows, ["dimmed-disabled", null, "pressed-active", null, "faded", null, "component-state-looks", "breadcrumb-link-current", "hoverable"], usage, "look"),
 });
 
 export const Look = meta.story({ name: "look" });

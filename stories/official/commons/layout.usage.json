@@ -1,6 +1,7 @@
 {
   "stack-row": "Children in a row, vertically centred.",
   "stack-row-inline": "The same row as stack-row, on an element that sits inline with text.",
+  "stack-wrap": "A row whose children wrap onto further lines: toolbars, tag groups and button groups.",
   "stack-column": "Children in a column.",
   "center-flex": "Centre children on both axes with flex.",
   "center-flex-inline": "Centre children on both axes, on an element that sits inline with text.",

@@ -636,16 +636,13 @@
             "scene": "control-base"
           },
           "expected": {
-            "code": "<a className=\"control-base max-w:100% white-space:normal overflow-wrap:anywhere h:auto min-h:9 min-h:8@sm p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\" href=\"#control\">\n  An anchor\n</a>\n<span className=\"control-base max-w:100% white-space:normal overflow-wrap:anywhere h:auto min-h:9 min-h:8@sm p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\" role=\"presentation\">\n  A span\n</span>",
-            "preview": "<a class=\"control-base max-w:100% white-space:normal overflow-wrap:anywhere h:auto min-h:9 min-h:8@sm p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\" href=\"#control\">An anchor</a><span class=\"control-base max-w:100% white-space:normal overflow-wrap:anywhere h:auto min-h:9 min-h:8@sm p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\" role=\"presentation\">A span</span>",
+            "code": "<a className=\"control-base control-wrap max-w:100% overflow-wrap:anywhere p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\" href=\"#control\">\n  An anchor\n</a>\n<span className=\"control-base control-wrap max-w:100% overflow-wrap:anywhere p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\" role=\"presentation\">\n  A span\n</span>",
+            "preview": "<a class=\"control-base control-wrap max-w:100% overflow-wrap:anywhere p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\" href=\"#control\">An anchor</a><span class=\"control-base control-wrap max-w:100% overflow-wrap:anywhere p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\" role=\"presentation\">A span</span>",
             "tokens": [
               "control-base",
+              "control-wrap",
               "max-w:100%",
-              "white-space:normal",
               "overflow-wrap:anywhere",
-              "h:auto",
-              "min-h:9",
-              "min-h:8@sm",
               "p-x:3",
               "p-x:1@!sm",
               "border-color:neutral-900",
@@ -661,19 +658,16 @@
             "scene": "the-escape-hatch"
           },
           "expected": {
-            "code": "import { SettingsIcon } from \"lucide-react\";\n\n<div className=\"stack-row flex-wrap:wrap max-w:100% gap:4\">\n  <span className=\"control-base max-w:100% white-space:normal overflow-wrap:anywhere h:auto min-h:9 min-h:8@sm p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\">\n    <SettingsIcon />\n    <span className=\"text-color:neutral-900 font-family:mono font-size:1x line-height:1x\">\n      default\n    </span>\n  </span>\n  <span className=\"control-base max-w:100% white-space:normal overflow-wrap:anywhere h:auto min-h:9 min-h:8@sm p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\">\n    <SettingsIcon className=\"w:6 h:6\" />\n    <span className=\"text-color:neutral-900 font-family:mono font-size:1x line-height:1x\">\n      w:6 h:6\n    </span>\n  </span>\n</div>",
-            "preview": "<div class=\"stack-row flex-wrap:wrap max-w:100% gap:4\"><span class=\"control-base max-w:100% white-space:normal overflow-wrap:anywhere h:auto min-h:9 min-h:8@sm p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-settings\" aria-hidden=\"true\"><path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg><span class=\"text-color:neutral-900 font-family:mono font-size:1x line-height:1x\">default</span></span><span class=\"control-base max-w:100% white-space:normal overflow-wrap:anywhere h:auto min-h:9 min-h:8@sm p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-settings w:6 h:6\" aria-hidden=\"true\"><path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg><span class=\"text-color:neutral-900 font-family:mono font-size:1x line-height:1x\">w:6 h:6</span></span></div>",
+            "code": "import { SettingsIcon } from \"lucide-react\";\n\n<div className=\"stack-row flex-wrap:wrap max-w:100% gap:4\">\n  <span className=\"control-base control-wrap max-w:100% overflow-wrap:anywhere p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\">\n    <SettingsIcon />\n    <span className=\"text-color:neutral-900 font-family:mono font-size:1x line-height:1x\">\n      default\n    </span>\n  </span>\n  <span className=\"control-base control-wrap max-w:100% overflow-wrap:anywhere p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\">\n    <SettingsIcon className=\"w:6 h:6\" />\n    <span className=\"text-color:neutral-900 font-family:mono font-size:1x line-height:1x\">\n      w:6 h:6\n    </span>\n  </span>\n</div>",
+            "preview": "<div class=\"stack-row flex-wrap:wrap max-w:100% gap:4\"><span class=\"control-base control-wrap max-w:100% overflow-wrap:anywhere p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-settings\" aria-hidden=\"true\"><path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg><span class=\"text-color:neutral-900 font-family:mono font-size:1x line-height:1x\">default</span></span><span class=\"control-base control-wrap max-w:100% overflow-wrap:anywhere p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-settings w:6 h:6\" aria-hidden=\"true\"><path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg><span class=\"text-color:neutral-900 font-family:mono font-size:1x line-height:1x\">w:6 h:6</span></span></div>",
             "tokens": [
               "stack-row",
               "flex-wrap:wrap",
               "max-w:100%",
               "gap:4",
               "control-base",
-              "white-space:normal",
+              "control-wrap",
               "overflow-wrap:anywhere",
-              "h:auto",
-              "min-h:9",
-              "min-h:8@sm",
               "p-x:3",
               "p-x:1@!sm",
               "border-color:neutral-900",
@@ -695,16 +689,13 @@
             "scene": "native-disabled-removes-the-pointer-target-aria-disabled-only-dims-so-consumers"
           },
           "expected": {
-            "code": "<button className=\"control-base max-w:100% white-space:normal overflow-wrap:anywhere h:auto min-h:9 min-h:8@sm p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\" disabled type=\"button\">\n  disabled\n</button>\n<span aria-disabled=\"true\" className=\"control-base max-w:100% white-space:normal overflow-wrap:anywhere h:auto min-h:9 min-h:8@sm p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\">\n  aria-disabled\n</span>",
-            "preview": "<button class=\"control-base max-w:100% white-space:normal overflow-wrap:anywhere h:auto min-h:9 min-h:8@sm p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\" disabled=\"\" type=\"button\">disabled</button><span aria-disabled=\"true\" class=\"control-base max-w:100% white-space:normal overflow-wrap:anywhere h:auto min-h:9 min-h:8@sm p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\">aria-disabled</span>",
+            "code": "<button className=\"control-base control-wrap max-w:100% overflow-wrap:anywhere p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\" disabled type=\"button\">\n  disabled\n</button>\n<span aria-disabled=\"true\" className=\"control-base control-wrap max-w:100% overflow-wrap:anywhere p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\">\n  aria-disabled\n</span>",
+            "preview": "<button class=\"control-base control-wrap max-w:100% overflow-wrap:anywhere p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\" disabled=\"\" type=\"button\">disabled</button><span aria-disabled=\"true\" class=\"control-base control-wrap max-w:100% overflow-wrap:anywhere p-x:3 p-x:1@!sm border-color:neutral-900 text-color:neutral-950\">aria-disabled</span>",
             "tokens": [
               "control-base",
+              "control-wrap",
               "max-w:100%",
-              "white-space:normal",
               "overflow-wrap:anywhere",
-              "h:auto",
-              "min-h:9",
-              "min-h:8@sm",
               "p-x:3",
               "p-x:1@!sm",
               "border-color:neutral-900",
@@ -783,6 +774,24 @@
           },
           "parameters": {},
           "label": "hit area comfortable"
+        },
+        {
+          "key": "control-wrap",
+          "defaults": {
+            "scene": "control-wrap"
+          },
+          "expected": {
+            "code": "<button className=\"btn btn--outline control-wrap w:40\" type=\"button\">\n  Export the quarterly report as a spreadsheet\n</button>",
+            "preview": "<button class=\"btn btn--outline control-wrap w:40\" type=\"button\">Export the quarterly report as a spreadsheet</button>",
+            "tokens": [
+              "btn",
+              "btn--outline",
+              "control-wrap",
+              "w:40"
+            ]
+          },
+          "parameters": {},
+          "label": "control wrap"
         }
       ],
       "retainedContent": "Original examples and full reference remain in the same leaf",
@@ -942,6 +951,28 @@
           },
           "parameters": {},
           "label": "scroll inline and scroll block follow the element s writing mode"
+        },
+        {
+          "key": "stack-wrap",
+          "defaults": {
+            "scene": "stack-wrap"
+          },
+          "expected": {
+            "code": "<div className=\"stack-wrap gap:2 w:48 border-width:1 border-color:neutral-500 rd:4x p:3 max-w:100%\">\n  Draft\n  In review\n  Approved\n  Archived\n  Blocked\n</div>",
+            "preview": "<div class=\"stack-wrap gap:2 w:48 border-width:1 border-color:neutral-500 rd:4x p:3 max-w:100%\"><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">Draft</span><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">In review</span><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">Approved</span><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">Archived</span><span class=\"d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">Blocked</span></div>",
+            "tokens": [
+              "stack-wrap",
+              "gap:2",
+              "w:48",
+              "border-width:1",
+              "border-color:neutral-500",
+              "rd:4x",
+              "p:3",
+              "max-w:100%"
+            ]
+          },
+          "parameters": {},
+          "label": "stack wrap"
         }
       ],
       "retainedContent": "Original examples and full reference remain in the same leaf",
@@ -1074,6 +1105,29 @@
           },
           "parameters": {},
           "label": "breadcrumb link current"
+        },
+        {
+          "key": "hoverable",
+          "defaults": {
+            "scene": "hoverable"
+          },
+          "expected": {
+            "code": "<span className=\"stack-column w:48 surface-panel p:1\">\n  <span className=\"hoverable p-x:2 p-y:1 rd:2x\">Rename</span>\n  <span className=\"hoverable p-x:2 p-y:1 rd:2x\">Duplicate</span>\n  <span aria-disabled=\"true\" className=\"hoverable dimmed p-x:2 p-y:1 rd:2x\">\n    Delete\n  </span>\n</span>",
+            "preview": "<span class=\"stack-column w:48 surface-panel p:1\"><span class=\"hoverable p-x:2 p-y:1 rd:2x\">Rename</span><span class=\"hoverable p-x:2 p-y:1 rd:2x\">Duplicate</span><span aria-disabled=\"true\" class=\"hoverable dimmed p-x:2 p-y:1 rd:2x\">Delete</span></span>",
+            "tokens": [
+              "stack-column",
+              "w:48",
+              "surface-panel",
+              "p:1",
+              "hoverable",
+              "p-x:2",
+              "p-y:1",
+              "rd:2x",
+              "dimmed"
+            ]
+          },
+          "parameters": {},
+          "label": "hoverable"
         }
       ],
       "retainedContent": "Original examples and full reference remain in the same leaf",
@@ -1654,6 +1708,26 @@
           },
           "parameters": {},
           "label": "surface fullscreen"
+        },
+        {
+          "key": "outlined",
+          "defaults": {
+            "scene": "outlined"
+          },
+          "expected": {
+            "code": "<div className=\"p:6 bg-color:neutral-100\">\n  <div className=\"outlined rd:2x p:5 text-color:neutral-950\">outlined</div>\n</div>",
+            "preview": "<div class=\"p:6 bg-color:neutral-100\"><div class=\"outlined rd:2x p:5 text-color:neutral-950\">outlined</div></div>",
+            "tokens": [
+              "p:6",
+              "bg-color:neutral-100",
+              "outlined",
+              "rd:2x",
+              "p:5",
+              "text-color:neutral-950"
+            ]
+          },
+          "parameters": {},
+          "label": "outlined"
         }
       ],
       "retainedContent": "Original examples and full reference remain in the same leaf",

@@ -219,9 +219,19 @@ const changed = new Set<string>([
   "list-media--icon",
   "menu-indicator",
   // teacss-rs #858: the old surface-panel name returns as the hairline panel surface.
-  "surface-panel",
+  "surface-panel", // teacss-rs #865: an empty span centers its chevron on the line.
+  "chevron-up",
+  "chevron-down",
+  "chevron-left",
+  "chevron-right",
+  "collapse-chevron",
 ]);
 const added: string[] = [
+  // teacss-rs #864: four commons for everyday markup.
+  "control-wrap",
+  "hoverable",
+  "outlined",
+  "stack-wrap",
   // teacss-rs #863: the state looks drop their look- prefix.
   "dimmed",
   "pressed",
