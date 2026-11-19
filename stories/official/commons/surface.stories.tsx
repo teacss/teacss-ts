@@ -18,10 +18,20 @@ const rows = [
       },
     ]),
   ),
+  specimenRow("outlined", [
+    {
+      caption: "outlined — the hairline border of surface-panel alone, with no fill or radius: frames, tiles and divided regions",
+      node: (
+        <div className="p:6 bg-color:neutral-100">
+          <div className="outlined rd:2x p:5 text-color:neutral-950">outlined</div>
+        </div>
+      ),
+    },
+  ]),
 ];
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--surface", rows, [...surfaces], usage, "surface"),
+  ...officialStory("official-commons--surface", rows, [...surfaces, "outlined"], usage, "surface"),
 });
 export const Surface = meta.story({ name: "surface" });

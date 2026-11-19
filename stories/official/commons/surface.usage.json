@@ -4,5 +4,6 @@
   "surface-tooltip": "A tooltip surface.",
   "surface-menu": "Dropdowns, popovers and pickers.",
   "surface-dialog": "Dialogs and sheets.",
-  "surface-fullscreen": "A surface that takes over the whole screen."
+  "surface-fullscreen": "A surface that takes over the whole screen.",
+  "outlined": "The border of surface-panel alone, with no fill or radius: frames, tiles and divided regions."
 }

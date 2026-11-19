@@ -108,6 +108,18 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("stack-wrap", [
+    {
+      caption: "stack-wrap is stack-row whose children wrap onto further lines: toolbars, tag groups and button groups.",
+      node: (
+        <div className={`stack-wrap gap:2 w:48 ${FRAME}`}>
+          {["Draft", "In review", "Approved", "Archived", "Blocked"].map((label) => (
+            <Tile key={label}>{label}</Tile>
+          ))}
+        </div>
+      ),
+    },
+  ]),
 ];
 
 const meta = preview.meta({
@@ -115,7 +127,7 @@ const meta = preview.meta({
   ...officialStory(
     "official-commons--layout",
     rows,
-    ["stack-row-stack-row-inline-stack-column-center-flex-center-flex-inline", "scroll-x", "scroll-y", "center-grid-fill-flex-fill-absolute-and-fill-fixed-express-distinct-layout-mecha", "scroll-inline-and-scroll-block-follow-the-element-s-writing-mode"],
+    ["stack-row-stack-row-inline-stack-column-center-flex-center-flex-inline", "scroll-x", "scroll-y", "center-grid-fill-flex-fill-absolute-and-fill-fixed-express-distinct-layout-mecha", "scroll-inline-and-scroll-block-follow-the-element-s-writing-mode", "stack-wrap"],
     usage,
     "layout",
   ),

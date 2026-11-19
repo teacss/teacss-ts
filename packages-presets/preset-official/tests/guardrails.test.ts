@@ -547,7 +547,7 @@ describe("catalogue correctness", () => {
 
   test("control specimens reflow without relying on colour alone for checked state", () => {
     const story = readFileSync(join(STORIES, "commons/control.stories.tsx"), "utf8");
-    expect(story.includes("max-w:100% white-space:normal overflow-wrap:anywhere h:auto")).toEqual(true);
+    expect(story.includes("control-base control-wrap max-w:100% overflow-wrap:anywhere")).toEqual(true);
     expect(story.includes("reset-fieldset stack-row flex-wrap:wrap max-w:100% gap:2")).toEqual(true);
     expect(story.includes("p-x:3 p-x:1@!sm")).toEqual(true);
     expect(story.includes('checked ? "Checked" : "Unchecked"')).toEqual(true);

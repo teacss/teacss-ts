@@ -11,7 +11,7 @@ import usage from "./control.usage.json";
  * specimens apply it to anchors, spans and selects to show that.
  */
 const TAG = "text-color:neutral-900 font-family:mono font-size:1x line-height:1x";
-const CONTROL = "control-base max-w:100% white-space:normal overflow-wrap:anywhere h:auto min-h:9 min-h:8@sm p-x:3 p-x:1@!sm";
+const CONTROL = "control-base control-wrap max-w:100% overflow-wrap:anywhere p-x:3 p-x:1@!sm";
 function CheckableDemo() {
   const [checked, setChecked] = useState(true);
   return (
@@ -144,11 +144,21 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("control-wrap", [
+    {
+      caption: "control-wrap — a button, tab, menu action or pagination link whose label wraps onto several lines; the control keeps its minimum height",
+      node: (
+        <button className="btn btn--outline control-wrap w:40" type="button">
+          Export the quarterly report as a spreadsheet
+        </button>
+      ),
+    },
+  ]),
 ];
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--control", rows, [null, "control-base", "the-escape-hatch", "native-disabled-removes-the-pointer-target-aria-disabled-only-dims-so-consumers", "the-form-control-contract", null, "field-base-select", "hit-area-comfortable"], usage, "control"),
+  ...officialStory("official-commons--control", rows, [null, "control-base", "the-escape-hatch", "native-disabled-removes-the-pointer-target-aria-disabled-only-dims-so-consumers", "the-form-control-contract", null, "field-base-select", "hit-area-comfortable", "control-wrap"], usage, "control"),
 });
 
 export const Control = meta.story({ name: "control" });

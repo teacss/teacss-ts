@@ -41,7 +41,9 @@ export const controlShortcuts: CustomShortcut[] = [
     ],
   ],
   ["checkable-base", [...nativeFieldDisabled, "appearance:none", "box-sizing:border-box", "d:inline-block", "pos:relative", "vertical-align:middle", "flex-shrink:0", "cursor:pointer"]],
-  ["control-base", ["center-flex-inline", "control-icon", ...nativeControlDisabled, ...responsiveControlText, "flex-shrink:0", controlGap(2), "white-space:nowrap", "rd:2x", "border-width:1", "font-weight:5x", "cursor:pointer"]],
+  ["control-base", ["center-flex-inline", "control-icon", ...nativeControlDisabled, ...responsiveControlText, "flex-shrink:0", controlGap(2), "white-space:nowrap@[:where(&)]", "rd:2x", "border-width:1", "font-weight:5x", "cursor:pointer"]],
+  // A control whose label may wrap: the fixed height is released, the control's minimum height is kept.
+  ["control-wrap", ["block-size:auto", "block-size:auto@sm", "min-block-size:[var(--teacss-official-control-size,calc(var(--spacing)*9))]@[:where(&)]", "min-block-size:[var(--teacss-official-control-size,calc(var(--spacing)*8))]@[:where(&)]@sm", "white-space:normal"]],
   [
     "field-base",
     [

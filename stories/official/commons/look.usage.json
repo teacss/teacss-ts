@@ -13,5 +13,6 @@
   "ring-inset": "A focus ring drawn inside the edge, for an element whose container clips.",
   "ring-solid": "A solid 2px ring in the focus color, for links and controls that need a fixed color.",
   "ring-shadow": "A shadow focus ring with a 1px gap, for a shell that keeps focus within.",
-  "ring-shadow-flat": "A shadow focus ring with no gap."
+  "ring-shadow-flat": "A shadow focus ring with no gap.",
+  "hoverable": "The neutral hover fill of a row or item that is not a button; it carries its own hover condition and leaves disabled items alone."
 }

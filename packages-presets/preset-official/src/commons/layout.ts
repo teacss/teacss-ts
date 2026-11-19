@@ -3,6 +3,7 @@ import type { CustomShortcut } from "../types";
 export const layoutShortcuts: CustomShortcut[] = [
   ["stack-row", ["d:flex", "flex-direction:row", "ali:center"]],
   ["stack-row-inline", ["d:inline-flex", "flex-direction:row", "ali:center"]],
+  ["stack-wrap", ["stack-row", "flex-wrap:wrap"]],
   ["stack-column", ["d:flex", "flex-direction:column"]],
   ["center-flex", ["d:flex", "ali:center", "juc:center"]],
   ["center-flex-inline", ["d:inline-flex", "ali:center", "juc:center"]],

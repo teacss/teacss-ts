@@ -20,7 +20,7 @@ export const paginationShortcuts: CustomShortcut[] = [
       "border-width:1",
       "font-variant-numeric:tabular-nums",
       "decoration-line:none",
-      "white-space:nowrap",
+      "white-space:nowrap@[:where(&)]",
       "cursor:pointer",
       "ring-solid@[:where(&:focus-visible)]",
     ],
