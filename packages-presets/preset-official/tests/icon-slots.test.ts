@@ -41,7 +41,7 @@ test("every svg slot also takes Icons glyphs, sized through font-size", async ()
   for (const [name] of shortcuts) {
     if (typeof name !== "string" || name === "card-media" || name.startsWith("article")) continue;
     const entries = await rules(name);
-    for (const { scope, selector, declarations } of entries.filter((entry) => entry.selector.includes("svg"))) {
+    for (const { scope, selector, declarations } of entries.filter((entry) => entry.selector.replaceAll(":has(>svg)", "").includes("svg"))) {
       slots++;
       const width = declarations.get("width");
       if (width === undefined) {

@@ -225,6 +225,8 @@ const changed = new Set<string>([
   "chevron-left",
   "chevron-right",
   "collapse-chevron",
+  // teacss-rs #866: a span-wrapped spinner centers in running text.
+  "loading",
 ]);
 const added: string[] = [
   // teacss-rs #864: four commons for everyday markup.
