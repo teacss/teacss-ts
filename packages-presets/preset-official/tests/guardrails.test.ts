@@ -840,7 +840,9 @@ describe("catalogue correctness", () => {
   test("navigation menus expose current pages and valid decorative separators", () => {
     const story = readFileSync(join(STORIES, "components/menu.stories.tsx"), "utf8");
 
-    expect(story).toContain('const SELECTED = "white-space:normal flex-wrap:wrap@!sm bg-color:neutral-200 text-color:primary-900 font-weight:5x";');
+    // teacss-rs#868: menu-action carries the current page itself.
+    expect(story).toContain('const SELECTED = "white-space:normal flex-wrap:wrap@!sm";');
+    expect(shortcuts["menu-action"]).toContain("bg-color:primary-200@aria-[current=page]");
     expect(story).toMatch(/<a aria-current="page"[^>]*href="#menu-drafts"/u);
     expect(story).toMatch(/<a aria-current="page"[^>]*href="#menu-overview"/u);
     expect(story).not.toMatch(/<ul[^>]*>[\s\S]*?<hr className=\{`menu-separator/u);
@@ -1572,7 +1574,9 @@ describe("catalogue correctness", () => {
     const allowed = /:(?:(?:primary|neutral|focused|success|warning|failure|general)-[0-9]{3}|transparent|current|inherit|Canvas|CanvasText|GrayText|Highlight|\[(?:Highlight|ButtonBorder)\])!?(?:@|$)/u;
     const offenders = Object.entries(shortcuts)
       .flatMap(([name, body]) => body.split(/\s+/u).map((token) => ({ name, token })))
-      .filter(({ token }) => COLOUR.test(token) && !allowed.test(token));
+      .filter(({ token }) => COLOUR.test(token) && !allowed.test(token))
+      // teacss-rs#868: the backdrop scrim is a fixed translucent black in both modes.
+      .filter(({ name, token }) => !(name === "scrim" && token === "bg-color:black/60"));
     expect(offenders).toEqual([]);
   });
 

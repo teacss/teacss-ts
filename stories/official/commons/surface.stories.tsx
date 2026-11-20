@@ -28,10 +28,23 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("scrim", [
+    {
+      caption: "scrim — the translucent black behind a dialog; modal and sheet put it on their ::backdrop",
+      node: (
+        <div className="pos:relative d:grid w:[24rem] max-w:100% h:40 rd:4x overflow:hidden outlined">
+          <p className="prose-2x m:0 p:4">Page content stays in place behind the scrim.</p>
+          <div className="scrim fill-absolute center-flex p:4">
+            <div className="surface-dialog p:4 text-color:neutral-950">Dialog above the scrim</div>
+          </div>
+        </div>
+      ),
+    },
+  ]),
 ];
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--surface", rows, [...surfaces, "outlined"], usage, "surface"),
+  ...officialStory("official-commons--surface", rows, [...surfaces, "outlined", "scrim"], usage, "surface"),
 });
 export const Surface = meta.story({ name: "surface" });

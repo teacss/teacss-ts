@@ -6,7 +6,7 @@ import usage from "./listbox.usage.json";
 
 const OPTIONS = ["Production", "Preview", "Development"] as const;
 const PANEL = "dropdown-panel border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem] max-h:32";
-const SELECTED = "bg-color:primary-200 text-color:neutral-950 font-weight:5x";
+const SELECTED = "text-color:neutral-950";
 
 function ListboxDemo() {
   const [activeIndex, setActiveIndex] = useState(0);

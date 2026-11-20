@@ -1728,6 +1728,36 @@
           },
           "parameters": {},
           "label": "outlined"
+        },
+        {
+          "key": "scrim",
+          "defaults": {
+            "scene": "scrim"
+          },
+          "expected": {
+            "code": "<div className=\"pos:relative d:grid w:[24rem] max-w:100% h:40 rd:4x overflow:hidden outlined\">\n  <p className=\"prose-2x m:0 p:4\">\n    Page content stays in place behind the scrim.\n  </p>\n  <div className=\"scrim fill-absolute center-flex p:4\">\n    <div className=\"surface-dialog p:4 text-color:neutral-950\">\n      Dialog above the scrim\n    </div>\n  </div>\n</div>",
+            "preview": "<div class=\"pos:relative d:grid w:[24rem] max-w:100% h:40 rd:4x overflow:hidden outlined\"><p class=\"prose-2x m:0 p:4\">Page content stays in place behind the scrim.</p><div class=\"scrim fill-absolute center-flex p:4\"><div class=\"surface-dialog p:4 text-color:neutral-950\">Dialog above the scrim</div></div></div>",
+            "tokens": [
+              "pos:relative",
+              "d:grid",
+              "w:[24rem]",
+              "max-w:100%",
+              "h:40",
+              "rd:4x",
+              "overflow:hidden",
+              "outlined",
+              "prose-2x",
+              "m:0",
+              "p:4",
+              "scrim",
+              "fill-absolute",
+              "center-flex",
+              "surface-dialog",
+              "text-color:neutral-950"
+            ]
+          },
+          "parameters": {},
+          "label": "scrim"
         }
       ],
       "retainedContent": "Original examples and full reference remain in the same leaf",
@@ -5575,8 +5605,8 @@
             "scene": "dock-item-dock-label"
           },
           "expected": {
-            "code": "import { HouseIcon, InboxIcon, SettingsIcon } from \"lucide-react\";\n\n<nav aria-label=\"Dock anatomy\" className=\"dock text-color:neutral-950 pos:static w:[24rem] max-w:100% border-width:1 rd:4x\">\n  <a aria-current=\"page\" className=\"dock-item font-weight:5x@aria-[current=page] text-color:primary-900\" href=\"#dock-home\">\n    <HouseIcon />\n    <span className=\"dock-label\">Home</span>\n  </a>\n  <a className=\"dock-item text-color:neutral-900\" href=\"#dock-inbox\">\n    <InboxIcon />\n    <span className=\"dock-label\">Inbox</span>\n  </a>\n  <a className=\"dock-item text-color:neutral-900\" href=\"#dock-settings\">\n    <SettingsIcon />\n    <span className=\"dock-label\">Settings</span>\n  </a>\n</nav>",
-            "preview": "<nav aria-label=\"Dock anatomy\" class=\"dock text-color:neutral-950 pos:static w:[24rem] max-w:100% border-width:1 rd:4x\"><a aria-current=\"page\" class=\"dock-item font-weight:5x@aria-[current=page] text-color:primary-900\" href=\"#dock-home\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-house\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"></path><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"></path></svg><span class=\"dock-label\">Home</span></a><a class=\"dock-item text-color:neutral-900\" href=\"#dock-inbox\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-inbox\" aria-hidden=\"true\"><polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"></polyline><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"></path></svg><span class=\"dock-label\">Inbox</span></a><a class=\"dock-item text-color:neutral-900\" href=\"#dock-settings\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-settings\" aria-hidden=\"true\"><path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg><span class=\"dock-label\">Settings</span></a></nav>",
+            "code": "import { HouseIcon, InboxIcon, SettingsIcon } from \"lucide-react\";\n\n<nav aria-label=\"Dock anatomy\" className=\"dock text-color:neutral-950 pos:static w:[24rem] max-w:100% border-width:1 rd:4x\">\n  <a aria-current=\"page\" className=\"dock-item\" href=\"#dock-home\">\n    <HouseIcon />\n    <span className=\"dock-label\">Home</span>\n  </a>\n  <a className=\"dock-item text-color:neutral-900\" href=\"#dock-inbox\">\n    <InboxIcon />\n    <span className=\"dock-label\">Inbox</span>\n  </a>\n  <a className=\"dock-item text-color:neutral-900\" href=\"#dock-settings\">\n    <SettingsIcon />\n    <span className=\"dock-label\">Settings</span>\n  </a>\n</nav>",
+            "preview": "<nav aria-label=\"Dock anatomy\" class=\"dock text-color:neutral-950 pos:static w:[24rem] max-w:100% border-width:1 rd:4x\"><a aria-current=\"page\" class=\"dock-item\" href=\"#dock-home\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-house\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"></path><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"></path></svg><span class=\"dock-label\">Home</span></a><a class=\"dock-item text-color:neutral-900\" href=\"#dock-inbox\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-inbox\" aria-hidden=\"true\"><polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"></polyline><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"></path></svg><span class=\"dock-label\">Inbox</span></a><a class=\"dock-item text-color:neutral-900\" href=\"#dock-settings\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-settings\" aria-hidden=\"true\"><path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg><span class=\"dock-label\">Settings</span></a></nav>",
             "tokens": [
               "dock",
               "text-color:neutral-950",
@@ -5586,8 +5616,6 @@
               "border-width:1",
               "rd:4x",
               "dock-item",
-              "font-weight:5x@aria-[current=page]",
-              "text-color:primary-900",
               "dock-label",
               "text-color:neutral-900"
             ]
@@ -6799,8 +6827,8 @@
             "scene": "filter-filter-reset"
           },
           "expected": {
-            "code": "<fieldset className=\"m:0 p:0 border-width:0 min-inline-size:0\">\n  <legend className=\"sr-only\">Framework radio filter</legend>\n  <div className=\"filter\">\n    <input aria-label=\"Clear the filter\" className=\"filter-reset btn aspect-ratio:square p-x:0 appearance:none content:['×']@::after btn--outline\" name=\"filter-frameworks\" type=\"radio\" />\n    <input aria-label=\"Svelte\" className=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" name=\"filter-frameworks\" type=\"radio\" />\n    <input aria-label=\"Vue\" className=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" name=\"filter-frameworks\" type=\"radio\" />\n    <input aria-label=\"React\" className=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" name=\"filter-frameworks\" type=\"radio\" />\n    <input aria-label=\"Solid\" className=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" name=\"filter-frameworks\" type=\"radio\" />\n  </div>\n</fieldset>",
-            "preview": "<fieldset class=\"m:0 p:0 border-width:0 min-inline-size:0\"><legend class=\"sr-only\">Framework radio filter</legend><div class=\"filter\"><input aria-label=\"Clear the filter\" class=\"filter-reset btn aspect-ratio:square p-x:0 appearance:none content:[&#x27;×&#x27;]@::after btn--outline\" type=\"radio\" name=\"filter-frameworks\"/><input aria-label=\"Svelte\" class=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" type=\"radio\" name=\"filter-frameworks\"/><input aria-label=\"Vue\" class=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" type=\"radio\" name=\"filter-frameworks\"/><input aria-label=\"React\" class=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" type=\"radio\" name=\"filter-frameworks\"/><input aria-label=\"Solid\" class=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" type=\"radio\" name=\"filter-frameworks\"/></div></fieldset>",
+            "code": "<fieldset className=\"m:0 p:0 border-width:0 min-inline-size:0\">\n  <legend className=\"sr-only\">Framework radio filter</legend>\n  <div className=\"filter\">\n    <input aria-label=\"Clear the filter\" className=\"filter-reset btn aspect-ratio:square p-x:0 appearance:none content:['×']@::after btn--outline\" name=\"filter-frameworks\" type=\"radio\" />\n    <input aria-label=\"Svelte\" className=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" name=\"filter-frameworks\" type=\"radio\" />\n    <input aria-label=\"Vue\" className=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" name=\"filter-frameworks\" type=\"radio\" />\n    <input aria-label=\"React\" className=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" name=\"filter-frameworks\" type=\"radio\" />\n    <input aria-label=\"Solid\" className=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" name=\"filter-frameworks\" type=\"radio\" />\n  </div>\n</fieldset>",
+            "preview": "<fieldset class=\"m:0 p:0 border-width:0 min-inline-size:0\"><legend class=\"sr-only\">Framework radio filter</legend><div class=\"filter\"><input aria-label=\"Clear the filter\" class=\"filter-reset btn aspect-ratio:square p-x:0 appearance:none content:[&#x27;×&#x27;]@::after btn--outline\" type=\"radio\" name=\"filter-frameworks\"/><input aria-label=\"Svelte\" class=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" type=\"radio\" name=\"filter-frameworks\"/><input aria-label=\"Vue\" class=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" type=\"radio\" name=\"filter-frameworks\"/><input aria-label=\"React\" class=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" type=\"radio\" name=\"filter-frameworks\"/><input aria-label=\"Solid\" class=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" type=\"radio\" name=\"filter-frameworks\"/></div></fieldset>",
             "tokens": [
               "m:0",
               "p:0",
@@ -6815,11 +6843,7 @@
               "appearance:none",
               "content:['×']@::after",
               "btn--outline",
-              "content:[attr(aria-label)]@::after",
-              "decoration-line:underline@checked@::after",
-              "bg-color:primary-200@checked",
-              "border-color:transparent@checked",
-              "text-color:primary-950@checked"
+              "content:[attr(aria-label)]@::after"
             ]
           },
           "parameters": {},
@@ -6831,8 +6855,8 @@
             "scene": "focus-guard"
           },
           "expected": {
-            "code": "<div className=\"stack-column gap:2\">\n  <fieldset className=\"m:0 p:0 border-width:0 min-inline-size:0\">\n    <legend className=\"sr-only\">Sort order</legend>\n    <div className=\"filter\">\n      <input aria-label=\"Clear the sort\" className=\"filter-reset btn aspect-ratio:square p-x:0 appearance:none content:['×']@::after btn--outline\" name=\"filter-sort\" type=\"radio\" />\n      <input aria-label=\"Newest\" className=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" defaultChecked name=\"filter-sort\" type=\"radio\" />\n      <input aria-label=\"Oldest\" className=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" name=\"filter-sort\" type=\"radio\" />\n      <input aria-label=\"Most starred\" className=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" name=\"filter-sort\" type=\"radio\" />\n    </div>\n  </fieldset>\n  <p className=\"m:0 label-1x text-color:neutral-900\">\n    Starts collapsed on “Newest”. Tab into it and the rest reappear.\n  </p>\n</div>",
-            "preview": "<div class=\"stack-column gap:2\"><fieldset class=\"m:0 p:0 border-width:0 min-inline-size:0\"><legend class=\"sr-only\">Sort order</legend><div class=\"filter\"><input aria-label=\"Clear the sort\" class=\"filter-reset btn aspect-ratio:square p-x:0 appearance:none content:[&#x27;×&#x27;]@::after btn--outline\" type=\"radio\" name=\"filter-sort\"/><input aria-label=\"Newest\" class=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" type=\"radio\" name=\"filter-sort\" checked=\"\"/><input aria-label=\"Oldest\" class=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" type=\"radio\" name=\"filter-sort\"/><input aria-label=\"Most starred\" class=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" type=\"radio\" name=\"filter-sort\"/></div></fieldset><p class=\"m:0 label-1x text-color:neutral-900\">Starts collapsed on “Newest”. Tab into it and the rest reappear.</p></div>",
+            "code": "<div className=\"stack-column gap:2\">\n  <fieldset className=\"m:0 p:0 border-width:0 min-inline-size:0\">\n    <legend className=\"sr-only\">Sort order</legend>\n    <div className=\"filter\">\n      <input aria-label=\"Clear the sort\" className=\"filter-reset btn aspect-ratio:square p-x:0 appearance:none content:['×']@::after btn--outline\" name=\"filter-sort\" type=\"radio\" />\n      <input aria-label=\"Newest\" className=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" defaultChecked name=\"filter-sort\" type=\"radio\" />\n      <input aria-label=\"Oldest\" className=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" name=\"filter-sort\" type=\"radio\" />\n      <input aria-label=\"Most starred\" className=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" name=\"filter-sort\" type=\"radio\" />\n    </div>\n  </fieldset>\n  <p className=\"m:0 label-1x text-color:neutral-900\">\n    Starts collapsed on “Newest”. Tab into it and the rest reappear.\n  </p>\n</div>",
+            "preview": "<div class=\"stack-column gap:2\"><fieldset class=\"m:0 p:0 border-width:0 min-inline-size:0\"><legend class=\"sr-only\">Sort order</legend><div class=\"filter\"><input aria-label=\"Clear the sort\" class=\"filter-reset btn aspect-ratio:square p-x:0 appearance:none content:[&#x27;×&#x27;]@::after btn--outline\" type=\"radio\" name=\"filter-sort\"/><input aria-label=\"Newest\" class=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" type=\"radio\" name=\"filter-sort\" checked=\"\"/><input aria-label=\"Oldest\" class=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" type=\"radio\" name=\"filter-sort\"/><input aria-label=\"Most starred\" class=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" type=\"radio\" name=\"filter-sort\"/></div></fieldset><p class=\"m:0 label-1x text-color:neutral-900\">Starts collapsed on “Newest”. Tab into it and the rest reappear.</p></div>",
             "tokens": [
               "stack-column",
               "gap:2",
@@ -6850,10 +6874,6 @@
               "content:['×']@::after",
               "btn--outline",
               "content:[attr(aria-label)]@::after",
-              "decoration-line:underline@checked@::after",
-              "bg-color:primary-200@checked",
-              "border-color:transparent@checked",
-              "text-color:primary-950@checked",
               "label-1x",
               "text-color:neutral-900"
             ]
@@ -6867,8 +6887,8 @@
             "scene": "form-filter-input-type-reset"
           },
           "expected": {
-            "code": "<form>\n  <fieldset className=\"m:0 p:0 border-width:0 min-inline-size:0\">\n    <legend className=\"sr-only\">Framework form filter</legend>\n    <div className=\"filter\">\n      <input aria-label=\"Clear the filter\" className=\"btn aspect-ratio:square p-x:0 btn--outline\" type=\"reset\" value=\"×\" />\n      <input aria-label=\"Svelte\" className=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" name=\"filter-form\" type=\"radio\" />\n      <input aria-label=\"Vue\" className=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" name=\"filter-form\" type=\"radio\" />\n      <input aria-label=\"React\" className=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" name=\"filter-form\" type=\"radio\" />\n    </div>\n  </fieldset>\n</form>",
-            "preview": "<form><fieldset class=\"m:0 p:0 border-width:0 min-inline-size:0\"><legend class=\"sr-only\">Framework form filter</legend><div class=\"filter\"><input aria-label=\"Clear the filter\" class=\"btn aspect-ratio:square p-x:0 btn--outline\" type=\"reset\" value=\"×\"/><input aria-label=\"Svelte\" class=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" type=\"radio\" name=\"filter-form\"/><input aria-label=\"Vue\" class=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" type=\"radio\" name=\"filter-form\"/><input aria-label=\"React\" class=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" type=\"radio\" name=\"filter-form\"/></div></fieldset></form>",
+            "code": "<form>\n  <fieldset className=\"m:0 p:0 border-width:0 min-inline-size:0\">\n    <legend className=\"sr-only\">Framework form filter</legend>\n    <div className=\"filter\">\n      <input aria-label=\"Clear the filter\" className=\"btn aspect-ratio:square p-x:0 btn--outline\" type=\"reset\" value=\"×\" />\n      <input aria-label=\"Svelte\" className=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" name=\"filter-form\" type=\"radio\" />\n      <input aria-label=\"Vue\" className=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" name=\"filter-form\" type=\"radio\" />\n      <input aria-label=\"React\" className=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" name=\"filter-form\" type=\"radio\" />\n    </div>\n  </fieldset>\n</form>",
+            "preview": "<form><fieldset class=\"m:0 p:0 border-width:0 min-inline-size:0\"><legend class=\"sr-only\">Framework form filter</legend><div class=\"filter\"><input aria-label=\"Clear the filter\" class=\"btn aspect-ratio:square p-x:0 btn--outline\" type=\"reset\" value=\"×\"/><input aria-label=\"Svelte\" class=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" type=\"radio\" name=\"filter-form\"/><input aria-label=\"Vue\" class=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" type=\"radio\" name=\"filter-form\"/><input aria-label=\"React\" class=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" type=\"radio\" name=\"filter-form\"/></div></fieldset></form>",
             "tokens": [
               "m:0",
               "p:0",
@@ -6881,11 +6901,7 @@
               "p-x:0",
               "btn--outline",
               "appearance:none",
-              "content:[attr(aria-label)]@::after",
-              "decoration-line:underline@checked@::after",
-              "bg-color:primary-200@checked",
-              "border-color:transparent@checked",
-              "text-color:primary-950@checked"
+              "content:[attr(aria-label)]@::after"
             ]
           },
           "parameters": {},
@@ -6897,8 +6913,8 @@
             "scene": "checkbox-filter"
           },
           "expected": {
-            "code": "<form>\n  <fieldset className=\"m:0 p:0 border-width:0 min-inline-size:0\">\n    <legend className=\"sr-only\">Framework multi-select</legend>\n    <div className=\"filter\">\n      <input aria-label=\"Svelte\" className=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" name=\"filter-multi\" type=\"checkbox\" />\n      <input aria-label=\"Vue\" className=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" defaultChecked name=\"filter-multi\" type=\"checkbox\" />\n      <input aria-label=\"React\" className=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" defaultChecked name=\"filter-multi\" type=\"checkbox\" />\n      <input aria-label=\"Clear the filter\" className=\"btn aspect-ratio:square p-x:0 btn--outline\" type=\"reset\" value=\"×\" />\n    </div>\n  </fieldset>\n</form>",
-            "preview": "<form><fieldset class=\"m:0 p:0 border-width:0 min-inline-size:0\"><legend class=\"sr-only\">Framework multi-select</legend><div class=\"filter\"><input aria-label=\"Svelte\" class=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" type=\"checkbox\" name=\"filter-multi\"/><input aria-label=\"Vue\" class=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" type=\"checkbox\" name=\"filter-multi\" checked=\"\"/><input aria-label=\"React\" class=\"btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked\" type=\"checkbox\" name=\"filter-multi\" checked=\"\"/><input aria-label=\"Clear the filter\" class=\"btn aspect-ratio:square p-x:0 btn--outline\" type=\"reset\" value=\"×\"/></div></fieldset></form>",
+            "code": "<form>\n  <fieldset className=\"m:0 p:0 border-width:0 min-inline-size:0\">\n    <legend className=\"sr-only\">Framework multi-select</legend>\n    <div className=\"filter\">\n      <input aria-label=\"Svelte\" className=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" name=\"filter-multi\" type=\"checkbox\" />\n      <input aria-label=\"Vue\" className=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" defaultChecked name=\"filter-multi\" type=\"checkbox\" />\n      <input aria-label=\"React\" className=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" defaultChecked name=\"filter-multi\" type=\"checkbox\" />\n      <input aria-label=\"Clear the filter\" className=\"btn aspect-ratio:square p-x:0 btn--outline\" type=\"reset\" value=\"×\" />\n    </div>\n  </fieldset>\n</form>",
+            "preview": "<form><fieldset class=\"m:0 p:0 border-width:0 min-inline-size:0\"><legend class=\"sr-only\">Framework multi-select</legend><div class=\"filter\"><input aria-label=\"Svelte\" class=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" type=\"checkbox\" name=\"filter-multi\"/><input aria-label=\"Vue\" class=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" type=\"checkbox\" name=\"filter-multi\" checked=\"\"/><input aria-label=\"React\" class=\"btn appearance:none content:[attr(aria-label)]@::after btn--outline\" type=\"checkbox\" name=\"filter-multi\" checked=\"\"/><input aria-label=\"Clear the filter\" class=\"btn aspect-ratio:square p-x:0 btn--outline\" type=\"reset\" value=\"×\"/></div></fieldset></form>",
             "tokens": [
               "m:0",
               "p:0",
@@ -6909,11 +6925,7 @@
               "btn",
               "appearance:none",
               "content:[attr(aria-label)]@::after",
-              "decoration-line:underline@checked@::after",
               "btn--outline",
-              "bg-color:primary-200@checked",
-              "border-color:transparent@checked",
-              "text-color:primary-950@checked",
               "aspect-ratio:square",
               "p-x:0"
             ]
@@ -8402,8 +8414,8 @@
             "scene": "menu-menu-item-menu-action"
           },
           "expected": {
-            "code": "import { InboxIcon } from \"lucide-react\";\n\n<ul className=\"menu surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem]\">\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-inbox\">\n      <InboxIcon />\n      Inbox\n    </a>\n  </li>\n  <li className=\"menu-item\">\n    <a aria-current=\"page\" className=\"menu-action white-space:normal flex-wrap:wrap@!sm bg-color:neutral-200 text-color:primary-900 font-weight:5x\" href=\"#menu-drafts\">\n      Drafts\n    </a>\n  </li>\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-archive\">\n      Archive\n    </a>\n  </li>\n</ul>",
-            "preview": "<ul class=\"menu surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem]\"><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-inbox\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-inbox\" aria-hidden=\"true\"><polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"></polyline><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"></path></svg>Inbox</a></li><li class=\"menu-item\"><a aria-current=\"page\" class=\"menu-action white-space:normal flex-wrap:wrap@!sm bg-color:neutral-200 text-color:primary-900 font-weight:5x\" href=\"#menu-drafts\">Drafts</a></li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-archive\">Archive</a></li></ul>",
+            "code": "import { InboxIcon } from \"lucide-react\";\n\n<ul className=\"menu surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem]\">\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-inbox\">\n      <InboxIcon />\n      Inbox\n    </a>\n  </li>\n  <li className=\"menu-item\">\n    <a aria-current=\"page\" className=\"menu-action white-space:normal flex-wrap:wrap@!sm\" href=\"#menu-drafts\">\n      Drafts\n    </a>\n  </li>\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-archive\">\n      Archive\n    </a>\n  </li>\n</ul>",
+            "preview": "<ul class=\"menu surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem]\"><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-inbox\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-inbox\" aria-hidden=\"true\"><polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"></polyline><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"></path></svg>Inbox</a></li><li class=\"menu-item\"><a aria-current=\"page\" class=\"menu-action white-space:normal flex-wrap:wrap@!sm\" href=\"#menu-drafts\">Drafts</a></li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-archive\">Archive</a></li></ul>",
             "tokens": [
               "menu",
               "surface-panel",
@@ -8417,10 +8429,7 @@
               "menu-item",
               "menu-action",
               "white-space:normal",
-              "flex-wrap:wrap@!sm",
-              "bg-color:neutral-200",
-              "text-color:primary-900",
-              "font-weight:5x"
+              "flex-wrap:wrap@!sm"
             ]
           },
           "parameters": {},
@@ -8432,8 +8441,8 @@
             "scene": "menu-horizontal"
           },
           "expected": {
-            "code": "<ul className=\"menu menu--horizontal surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950\">\n  <li className=\"menu-item\">\n    <a aria-current=\"page\" className=\"menu-action white-space:normal flex-wrap:wrap@!sm bg-color:neutral-200 text-color:primary-900 font-weight:5x\" href=\"#menu-overview\">\n      Overview\n    </a>\n  </li>\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-activity\">\n      Activity\n    </a>\n  </li>\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-settings\">\n      Settings\n    </a>\n  </li>\n</ul>",
-            "preview": "<ul class=\"menu menu--horizontal surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950\"><li class=\"menu-item\"><a aria-current=\"page\" class=\"menu-action white-space:normal flex-wrap:wrap@!sm bg-color:neutral-200 text-color:primary-900 font-weight:5x\" href=\"#menu-overview\">Overview</a></li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-activity\">Activity</a></li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-settings\">Settings</a></li></ul>",
+            "code": "<ul className=\"menu menu--horizontal surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950\">\n  <li className=\"menu-item\">\n    <a aria-current=\"page\" className=\"menu-action white-space:normal flex-wrap:wrap@!sm\" href=\"#menu-overview\">\n      Overview\n    </a>\n  </li>\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-activity\">\n      Activity\n    </a>\n  </li>\n  <li className=\"menu-item\">\n    <a className=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-settings\">\n      Settings\n    </a>\n  </li>\n</ul>",
+            "preview": "<ul class=\"menu menu--horizontal surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950\"><li class=\"menu-item\"><a aria-current=\"page\" class=\"menu-action white-space:normal flex-wrap:wrap@!sm\" href=\"#menu-overview\">Overview</a></li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-activity\">Activity</a></li><li class=\"menu-item\"><a class=\"menu-action white-space:normal flex-wrap:wrap@!sm text-color:neutral-950\" href=\"#menu-settings\">Settings</a></li></ul>",
             "tokens": [
               "menu",
               "menu--horizontal",
@@ -8447,10 +8456,7 @@
               "menu-item",
               "menu-action",
               "white-space:normal",
-              "flex-wrap:wrap@!sm",
-              "bg-color:neutral-200",
-              "text-color:primary-900",
-              "font-weight:5x"
+              "flex-wrap:wrap@!sm"
             ]
           },
           "parameters": {},
@@ -9254,8 +9260,8 @@
             "scene": "pagination-pagination-list-pagination-item-pagination-link-pagination-ellipsis-p"
           },
           "expected": {
-            "code": "<nav aria-label=\"Search result pages\" className=\"pagination\">\n  <ul className=\"pagination-list\">\n    <li className=\"pagination-item\">\n      <button className=\"pagination-link text-color:neutral-950 border-color:transparent bg-color:transparent\" disabled type=\"button\">\n        Previous\n      </button>\n    </li>\n    <li className=\"pagination-item\">\n      <a aria-current=\"page\" className=\"pagination-link border-color:transparent bg-color:primary-200 text-color:primary-950 decoration-line:underline@aria-[current=page]\" href=\"#pagination-page-1\">\n        1\n      </a>\n    </li>\n    <li className=\"pagination-item\">\n      <a className=\"pagination-link text-color:neutral-950 border-color:transparent bg-color:transparent\" href=\"#pagination-page-2\">\n        2\n      </a>\n    </li>\n    <li className=\"pagination-item\">\n      <span className=\"pagination-ellipsis text-color:neutral-900\">\n        <span aria-hidden=\"true\">…</span>\n        <span className=\"pagination-ellipsis-label\">More pages</span>\n      </span>\n    </li>\n    <li className=\"pagination-item\">\n      <a className=\"pagination-link text-color:neutral-950 border-color:transparent bg-color:transparent\" href=\"#pagination-page-8\">\n        8\n      </a>\n    </li>\n    <li className=\"pagination-item\">\n      <a className=\"pagination-link text-color:neutral-950 border-color:transparent bg-color:transparent\" href=\"#pagination-next\" rel=\"next\">\n        Next\n      </a>\n    </li>\n  </ul>\n</nav>",
-            "preview": "<nav aria-label=\"Search result pages\" class=\"pagination\"><ul class=\"pagination-list\"><li class=\"pagination-item\"><button class=\"pagination-link text-color:neutral-950 border-color:transparent bg-color:transparent\" disabled=\"\" type=\"button\">Previous</button></li><li class=\"pagination-item\"><a aria-current=\"page\" class=\"pagination-link border-color:transparent bg-color:primary-200 text-color:primary-950 decoration-line:underline@aria-[current=page]\" href=\"#pagination-page-1\">1</a></li><li class=\"pagination-item\"><a class=\"pagination-link text-color:neutral-950 border-color:transparent bg-color:transparent\" href=\"#pagination-page-2\">2</a></li><li class=\"pagination-item\"><span class=\"pagination-ellipsis text-color:neutral-900\"><span aria-hidden=\"true\">…</span><span class=\"pagination-ellipsis-label\">More pages</span></span></li><li class=\"pagination-item\"><a class=\"pagination-link text-color:neutral-950 border-color:transparent bg-color:transparent\" href=\"#pagination-page-8\">8</a></li><li class=\"pagination-item\"><a class=\"pagination-link text-color:neutral-950 border-color:transparent bg-color:transparent\" href=\"#pagination-next\" rel=\"next\">Next</a></li></ul></nav>",
+            "code": "<nav aria-label=\"Search result pages\" className=\"pagination\">\n  <ul className=\"pagination-list\">\n    <li className=\"pagination-item\">\n      <button className=\"pagination-link text-color:neutral-950 border-color:transparent bg-color:transparent\" disabled type=\"button\">\n        Previous\n      </button>\n    </li>\n    <li className=\"pagination-item\">\n      <a aria-current=\"page\" className=\"pagination-link\" href=\"#pagination-page-1\">\n        1\n      </a>\n    </li>\n    <li className=\"pagination-item\">\n      <a className=\"pagination-link text-color:neutral-950 border-color:transparent bg-color:transparent\" href=\"#pagination-page-2\">\n        2\n      </a>\n    </li>\n    <li className=\"pagination-item\">\n      <span className=\"pagination-ellipsis text-color:neutral-900\">\n        <span aria-hidden=\"true\">…</span>\n        <span className=\"pagination-ellipsis-label\">More pages</span>\n      </span>\n    </li>\n    <li className=\"pagination-item\">\n      <a className=\"pagination-link text-color:neutral-950 border-color:transparent bg-color:transparent\" href=\"#pagination-page-8\">\n        8\n      </a>\n    </li>\n    <li className=\"pagination-item\">\n      <a className=\"pagination-link text-color:neutral-950 border-color:transparent bg-color:transparent\" href=\"#pagination-next\" rel=\"next\">\n        Next\n      </a>\n    </li>\n  </ul>\n</nav>",
+            "preview": "<nav aria-label=\"Search result pages\" class=\"pagination\"><ul class=\"pagination-list\"><li class=\"pagination-item\"><button class=\"pagination-link text-color:neutral-950 border-color:transparent bg-color:transparent\" disabled=\"\" type=\"button\">Previous</button></li><li class=\"pagination-item\"><a aria-current=\"page\" class=\"pagination-link\" href=\"#pagination-page-1\">1</a></li><li class=\"pagination-item\"><a class=\"pagination-link text-color:neutral-950 border-color:transparent bg-color:transparent\" href=\"#pagination-page-2\">2</a></li><li class=\"pagination-item\"><span class=\"pagination-ellipsis text-color:neutral-900\"><span aria-hidden=\"true\">…</span><span class=\"pagination-ellipsis-label\">More pages</span></span></li><li class=\"pagination-item\"><a class=\"pagination-link text-color:neutral-950 border-color:transparent bg-color:transparent\" href=\"#pagination-page-8\">8</a></li><li class=\"pagination-item\"><a class=\"pagination-link text-color:neutral-950 border-color:transparent bg-color:transparent\" href=\"#pagination-next\" rel=\"next\">Next</a></li></ul></nav>",
             "tokens": [
               "pagination",
               "pagination-list",
@@ -9264,9 +9270,6 @@
               "text-color:neutral-950",
               "border-color:transparent",
               "bg-color:transparent",
-              "bg-color:primary-200",
-              "text-color:primary-950",
-              "decoration-line:underline@aria-[current=page]",
               "pagination-ellipsis",
               "text-color:neutral-900",
               "pagination-ellipsis-label"
@@ -9281,19 +9284,16 @@
             "scene": "compact"
           },
           "expected": {
-            "code": "<nav aria-label=\"Compact result pages\" className=\"pagination\">\n  <ul className=\"pagination-list\">\n    <li className=\"pagination-item\">\n      <a aria-current=\"page\" className=\"pagination-link border-color:transparent bg-color:primary-200 text-color:primary-950 decoration-line:underline@aria-[current=page] compact\" href=\"#pagination-compact-1\">\n        1\n      </a>\n    </li>\n    <li className=\"pagination-item\">\n      <a className=\"pagination-link text-color:neutral-950 border-color:transparent bg-color:transparent compact\" href=\"#pagination-compact-2\">\n        2\n      </a>\n    </li>\n  </ul>\n</nav>",
-            "preview": "<nav aria-label=\"Compact result pages\" class=\"pagination\"><ul class=\"pagination-list\"><li class=\"pagination-item\"><a aria-current=\"page\" class=\"pagination-link border-color:transparent bg-color:primary-200 text-color:primary-950 decoration-line:underline@aria-[current=page] compact\" href=\"#pagination-compact-1\">1</a></li><li class=\"pagination-item\"><a class=\"pagination-link text-color:neutral-950 border-color:transparent bg-color:transparent compact\" href=\"#pagination-compact-2\">2</a></li></ul></nav>",
+            "code": "<nav aria-label=\"Compact result pages\" className=\"pagination\">\n  <ul className=\"pagination-list\">\n    <li className=\"pagination-item\">\n      <a aria-current=\"page\" className=\"pagination-link compact\" href=\"#pagination-compact-1\">\n        1\n      </a>\n    </li>\n    <li className=\"pagination-item\">\n      <a className=\"pagination-link text-color:neutral-950 border-color:transparent bg-color:transparent compact\" href=\"#pagination-compact-2\">\n        2\n      </a>\n    </li>\n  </ul>\n</nav>",
+            "preview": "<nav aria-label=\"Compact result pages\" class=\"pagination\"><ul class=\"pagination-list\"><li class=\"pagination-item\"><a aria-current=\"page\" class=\"pagination-link compact\" href=\"#pagination-compact-1\">1</a></li><li class=\"pagination-item\"><a class=\"pagination-link text-color:neutral-950 border-color:transparent bg-color:transparent compact\" href=\"#pagination-compact-2\">2</a></li></ul></nav>",
             "tokens": [
               "pagination",
               "pagination-list",
               "pagination-item",
               "pagination-link",
-              "border-color:transparent",
-              "bg-color:primary-200",
-              "text-color:primary-950",
-              "decoration-line:underline@aria-[current=page]",
               "compact",
               "text-color:neutral-950",
+              "border-color:transparent",
               "bg-color:transparent"
             ]
           },
@@ -11084,8 +11084,8 @@
             "scene": "disabled-aria-disabled"
           },
           "expected": {
-            "code": "<div className=\"tab-group\">\n  <div aria-label=\"Availability\" className=\"tab-list flex-wrap:wrap\" role=\"tablist\">\n    <button aria-controls=\"tabs-state-active-panel\" aria-selected=\"true\" className=\"tab max-w:100% white-space:normal overflow-wrap:anywhere text-color:neutral-950 bg-color:neutral-300 font-weight:6x border-color:transparent border-color:currentColor@forced-colors\" id=\"tabs-state-active-tab\" role=\"tab\" type=\"button\">\n      Active\n    </button>\n    <button aria-controls=\"tabs-state-native-panel\" aria-selected=\"false\" className=\"tab max-w:100% white-space:normal overflow-wrap:anywhere text-color:neutral-900\" disabled id=\"tabs-state-native-tab\" role=\"tab\" tabIndex={-1} type=\"button\">\n      Disabled\n    </button>\n    <button aria-controls=\"tabs-state-aria-panel\" aria-disabled=\"true\" aria-selected=\"false\" className=\"tab max-w:100% white-space:normal overflow-wrap:anywhere text-color:neutral-900\" id=\"tabs-state-aria-tab\" onClick={(event) => event.preventDefault()} role=\"tab\" tabIndex={-1} type=\"button\">\n      Aria-disabled\n    </button>\n  </div>\n  <div aria-labelledby=\"tabs-state-active-tab\" className=\"tab-content border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 m-t:3 overflow-wrap:anywhere p:2@!sm\" id=\"tabs-state-active-panel\" role=\"tabpanel\" tabIndex={0}>\n    Active panel\n  </div>\n  <div aria-labelledby=\"tabs-state-native-tab\" hidden id=\"tabs-state-native-panel\" role=\"tabpanel\">\n    Disabled panel\n  </div>\n  <div aria-labelledby=\"tabs-state-aria-tab\" hidden id=\"tabs-state-aria-panel\" role=\"tabpanel\">\n    Aria-disabled panel\n  </div>\n</div>",
-            "preview": "<div class=\"tab-group\"><div aria-label=\"Availability\" class=\"tab-list flex-wrap:wrap\" role=\"tablist\"><button aria-controls=\"tabs-state-active-panel\" aria-selected=\"true\" class=\"tab max-w:100% white-space:normal overflow-wrap:anywhere text-color:neutral-950 bg-color:neutral-300 font-weight:6x border-color:transparent border-color:currentColor@forced-colors\" id=\"tabs-state-active-tab\" role=\"tab\" type=\"button\">Active</button><button aria-controls=\"tabs-state-native-panel\" aria-selected=\"false\" class=\"tab max-w:100% white-space:normal overflow-wrap:anywhere text-color:neutral-900\" disabled=\"\" id=\"tabs-state-native-tab\" role=\"tab\" tabindex=\"-1\" type=\"button\">Disabled</button><button aria-controls=\"tabs-state-aria-panel\" aria-disabled=\"true\" aria-selected=\"false\" class=\"tab max-w:100% white-space:normal overflow-wrap:anywhere text-color:neutral-900\" id=\"tabs-state-aria-tab\" role=\"tab\" tabindex=\"-1\" type=\"button\">Aria-disabled</button></div><div aria-labelledby=\"tabs-state-active-tab\" class=\"tab-content border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 m-t:3 overflow-wrap:anywhere p:2@!sm\" id=\"tabs-state-active-panel\" role=\"tabpanel\" tabindex=\"0\">Active panel</div><div aria-labelledby=\"tabs-state-native-tab\" hidden=\"\" id=\"tabs-state-native-panel\" role=\"tabpanel\">Disabled panel</div><div aria-labelledby=\"tabs-state-aria-tab\" hidden=\"\" id=\"tabs-state-aria-panel\" role=\"tabpanel\">Aria-disabled panel</div></div>",
+            "code": "<div className=\"tab-group\">\n  <div aria-label=\"Availability\" className=\"tab-list flex-wrap:wrap\" role=\"tablist\">\n    <button aria-controls=\"tabs-state-active-panel\" aria-selected=\"true\" className=\"tab max-w:100% white-space:normal overflow-wrap:anywhere text-color:neutral-950\" id=\"tabs-state-active-tab\" role=\"tab\" type=\"button\">\n      Active\n    </button>\n    <button aria-controls=\"tabs-state-native-panel\" aria-selected=\"false\" className=\"tab max-w:100% white-space:normal overflow-wrap:anywhere text-color:neutral-900\" disabled id=\"tabs-state-native-tab\" role=\"tab\" tabIndex={-1} type=\"button\">\n      Disabled\n    </button>\n    <button aria-controls=\"tabs-state-aria-panel\" aria-disabled=\"true\" aria-selected=\"false\" className=\"tab max-w:100% white-space:normal overflow-wrap:anywhere text-color:neutral-900\" id=\"tabs-state-aria-tab\" onClick={(event) => event.preventDefault()} role=\"tab\" tabIndex={-1} type=\"button\">\n      Aria-disabled\n    </button>\n  </div>\n  <div aria-labelledby=\"tabs-state-active-tab\" className=\"tab-content border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 m-t:3 overflow-wrap:anywhere p:2@!sm\" id=\"tabs-state-active-panel\" role=\"tabpanel\" tabIndex={0}>\n    Active panel\n  </div>\n  <div aria-labelledby=\"tabs-state-native-tab\" hidden id=\"tabs-state-native-panel\" role=\"tabpanel\">\n    Disabled panel\n  </div>\n  <div aria-labelledby=\"tabs-state-aria-tab\" hidden id=\"tabs-state-aria-panel\" role=\"tabpanel\">\n    Aria-disabled panel\n  </div>\n</div>",
+            "preview": "<div class=\"tab-group\"><div aria-label=\"Availability\" class=\"tab-list flex-wrap:wrap\" role=\"tablist\"><button aria-controls=\"tabs-state-active-panel\" aria-selected=\"true\" class=\"tab max-w:100% white-space:normal overflow-wrap:anywhere text-color:neutral-950\" id=\"tabs-state-active-tab\" role=\"tab\" type=\"button\">Active</button><button aria-controls=\"tabs-state-native-panel\" aria-selected=\"false\" class=\"tab max-w:100% white-space:normal overflow-wrap:anywhere text-color:neutral-900\" disabled=\"\" id=\"tabs-state-native-tab\" role=\"tab\" tabindex=\"-1\" type=\"button\">Disabled</button><button aria-controls=\"tabs-state-aria-panel\" aria-disabled=\"true\" aria-selected=\"false\" class=\"tab max-w:100% white-space:normal overflow-wrap:anywhere text-color:neutral-900\" id=\"tabs-state-aria-tab\" role=\"tab\" tabindex=\"-1\" type=\"button\">Aria-disabled</button></div><div aria-labelledby=\"tabs-state-active-tab\" class=\"tab-content border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 m-t:3 overflow-wrap:anywhere p:2@!sm\" id=\"tabs-state-active-panel\" role=\"tabpanel\" tabindex=\"0\">Active panel</div><div aria-labelledby=\"tabs-state-native-tab\" hidden=\"\" id=\"tabs-state-native-panel\" role=\"tabpanel\">Disabled panel</div><div aria-labelledby=\"tabs-state-aria-tab\" hidden=\"\" id=\"tabs-state-aria-panel\" role=\"tabpanel\">Aria-disabled panel</div></div>",
             "tokens": [
               "tab-group",
               "tab-list",
@@ -11095,10 +11095,6 @@
               "white-space:normal",
               "overflow-wrap:anywhere",
               "text-color:neutral-950",
-              "bg-color:neutral-300",
-              "font-weight:6x",
-              "border-color:transparent",
-              "border-color:currentColor@forced-colors",
               "text-color:neutral-900",
               "tab-content",
               "border-width:1",
@@ -11117,17 +11113,13 @@
             "scene": "compact"
           },
           "expected": {
-            "code": "<div aria-label=\"Compact view\" className=\"tab-list\" role=\"tablist\">\n  <button aria-selected=\"true\" className=\"tab compact text-color:neutral-950 bg-color:neutral-300 font-weight:6x border-color:transparent border-color:currentColor@forced-colors\" role=\"tab\" type=\"button\">\n    Table\n  </button>\n  <button aria-selected=\"false\" className=\"tab compact text-color:neutral-900\" role=\"tab\" tabIndex={-1} type=\"button\">\n    Chart\n  </button>\n</div>",
-            "preview": "<div aria-label=\"Compact view\" class=\"tab-list\" role=\"tablist\"><button aria-selected=\"true\" class=\"tab compact text-color:neutral-950 bg-color:neutral-300 font-weight:6x border-color:transparent border-color:currentColor@forced-colors\" role=\"tab\" type=\"button\">Table</button><button aria-selected=\"false\" class=\"tab compact text-color:neutral-900\" role=\"tab\" tabindex=\"-1\" type=\"button\">Chart</button></div>",
+            "code": "<div aria-label=\"Compact view\" className=\"tab-list\" role=\"tablist\">\n  <button aria-selected=\"true\" className=\"tab compact text-color:neutral-950\" role=\"tab\" type=\"button\">\n    Table\n  </button>\n  <button aria-selected=\"false\" className=\"tab compact text-color:neutral-900\" role=\"tab\" tabIndex={-1} type=\"button\">\n    Chart\n  </button>\n</div>",
+            "preview": "<div aria-label=\"Compact view\" class=\"tab-list\" role=\"tablist\"><button aria-selected=\"true\" class=\"tab compact text-color:neutral-950\" role=\"tab\" type=\"button\">Table</button><button aria-selected=\"false\" class=\"tab compact text-color:neutral-900\" role=\"tab\" tabindex=\"-1\" type=\"button\">Chart</button></div>",
             "tokens": [
               "tab-list",
               "tab",
               "compact",
               "text-color:neutral-950",
-              "bg-color:neutral-300",
-              "font-weight:6x",
-              "border-color:transparent",
-              "border-color:currentColor@forced-colors",
               "text-color:neutral-900"
             ]
           },

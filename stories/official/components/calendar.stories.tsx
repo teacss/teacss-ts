@@ -5,7 +5,7 @@ import { officialStory } from "../officialLearning";
 import usage from "./calendar.usage.json";
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const DAY = "calendar-day scroll-m:1 border-color:transparent border-color:current@aria-pressed decoration-line:underline@aria-pressed@forced-colors bg-color:neutral-150@hover text-color:neutral-950";
+const DAY = "calendar-day scroll-m:1 text-color:neutral-950";
 
 function CalendarDemo({ rtl = false }: { rtl?: boolean }) {
   const [month, setMonth] = useState(8);

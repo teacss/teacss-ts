@@ -78,8 +78,7 @@ export const selectShortcuts: CustomShortcut[] = [
       `overflow:hidden${customizable}@[&_>_button_>_selectedcontent]`,
       `text-overflow:ellipsis${customizable}@[&_>_button_>_selectedcontent]`,
       `white-space:nowrap${customizable}@[&_>_button_>_selectedcontent]`,
-      `border-width:1${customizable}@::picker(select)`,
-      `rd:4x${customizable}@::picker(select)`,
+      `surface-menu${customizable}@::picker(select)`,
       `p:1${customizable}@::picker(select)`,
       // Percentages follow the native picker's chosen anchor-positioning area.
       `max-h:[min(20rem,calc(100%_-_1rem))]${customizable}@::picker(select)`,

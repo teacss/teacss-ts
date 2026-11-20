@@ -4,5 +4,5 @@
   "calendar-grid": "The table of days; do not combine it with table.",
   "calendar-weekday": "A weekday column header.",
   "calendar-cell": "A table cell that holds one day.",
-  "calendar-day": "The button for one day; selection colors are yours."
+  "calendar-day": "The button for one day; aria-pressed=\"true\" fills and outlines it."
 }

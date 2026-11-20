@@ -1,5 +1,5 @@
 {
-  "filter-choice--collapsed": "Collapse a chip yourself, when you drive the filter with your own state.",
-  "filter": "A row of chips where one choice hides the others until it is cleared.",
-  "filter-reset": "The clear chip; it appears once something is selected."
+  "filter": "A row of chips where one choice hides the others until it is cleared; the chosen chip is filled and underlined.",
+  "filter-reset": "The clear chip; it appears once something is selected.",
+  "filter-choice--collapsed": "Collapse a chip yourself, when you drive the filter with your own state."
 }

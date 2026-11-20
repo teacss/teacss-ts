@@ -19,12 +19,12 @@ const articleStyles: readonly ArticleStyle[] = [
       "text-wrap": "balance",
     },
   },
-  { order: 11, target: "h1", declarations: { "font-size": "2em" } },
-  { order: 12, target: "h2", declarations: { "font-size": "1.5em" } },
+  { order: 11, target: "h1", declarations: { "font-size": "1.75em", "line-height": "1.25", "letter-spacing": "-0.01em" } },
+  { order: 12, target: "h2", declarations: { "font-size": "1.5em", "line-height": "1.25", "letter-spacing": "-0.01em" } },
   { order: 13, target: "h3", declarations: { "font-size": "1.25em" } },
   { order: 14, target: "h4", declarations: { "font-size": "1.125em" } },
   { order: 15, target: "h5", declarations: { "font-size": "1em" } },
-  { order: 16, target: "h6", declarations: { "font-size": "0.875em" } },
+  { order: 16, target: "h6", declarations: { "font-size": "1em" } },
   {
     order: 20,
     target: "p",
@@ -234,6 +234,7 @@ const chineseStyles: readonly ArticleStyle[] = [
       "text-autospace": "normal",
       "text-spacing-trim": "space-first",
       "line-break": "strict",
+      "letter-spacing": "normal",
     },
   },
   {

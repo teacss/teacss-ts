@@ -1,6 +1,6 @@
 {
   "listbox": "The scrolling list of options in a select, combobox or command menu.",
-  "listbox-option": "One option.",
+  "listbox-option": "One option; aria-selected=\"true\" fills it and shows its direct choice-marker.",
   "listbox-group": "A group of options under a label.",
   "listbox-empty": "The message when no option matches."
 }

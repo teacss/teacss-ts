@@ -3,13 +3,21 @@ import type { CustomShortcut } from "../types";
 
 export const tabsShortcuts: CustomShortcut[] = [
   ["tab-group", ["d:grid", "grid-columns:[minmax(0,1fr)]", "min-inline-size:0", "gap:2"]],
-  ["tab-list", ["stack-row-inline", "max-w:100%", "w:fit", "juc:start", "gap:0.5", "rd:3x", "p:1", "scroll-p:1", "overflow-x:auto", "scrollbar-width:thin", "flex-wrap:wrap@print", "overflow:visible@print"]],
+  ["tab-list", ["stack-row-inline", "max-w:100%", "w:fit", "juc:start", "gap:0.5", "surface-sunken", "rd:4x", "p:1", "scroll-p:1", "overflow-x:auto", "scrollbar-width:thin", "flex-wrap:wrap@print", "overflow:visible@print"]],
   ["tab-list--vertical", ["flex-direction:column@[.tab-list&]", "ali:stretch@[.tab-list&]", "overflow-x:visible@[.tab-list&]"]],
   [
     "tab",
     [
       "control-icon",
+      "hoverable",
       ...nativeControlDisabled,
+      "bg-color:neutral-100@aria-selected",
+      "bg-color:neutral-100@aria-selected@hover@hover-hover",
+      "text-color:neutral-950@aria-selected",
+      "font-weight:6x@aria-selected",
+      "shadow:2x@aria-selected",
+      "decoration-line:underline@aria-selected@forced-colors",
+      "decoration-thickness:2px@aria-selected@forced-colors",
       ...responsiveControlText,
       "font-weight:5x",
       "center-flex-inline",
@@ -20,6 +28,7 @@ export const tabsShortcuts: CustomShortcut[] = [
       "gap:1.5",
       "rd:2x",
       "border-width:1",
+      "border-color:transparent",
       controlInline("p-x", 2.5),
       controlBlock("p-y", 1),
       "text-align:center",

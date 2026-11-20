@@ -1,7 +1,7 @@
 import type { CustomShortcut } from "../types";
 
 export const sheetShortcuts: CustomShortcut[] = [
-  ["sheet", ["stack-column", "d:none@[dialog&:not([open])]", "pos:fixed", "m:0", "max-w:none", "max-h:none", "gap:8", "scroll-y", "surface-dialog", "p:8", "sheet-motion"]],
+  ["sheet", ["stack-column", "d:none@[dialog&:not([open])]", "pos:fixed", "m:0", "max-w:none", "max-h:none", "gap:8", "scroll-y", "surface-dialog", "p:8", "scrim@::backdrop", "sheet-motion"]],
   ["sheet-motion", ["faded", "opacity:100@open", "faded@open@starting", "transition:[opacity_150ms_ease-out,translate_150ms_ease-out,margin_150ms_ease-out,display_150ms_allow-discrete,overlay_150ms_allow-discrete]", "transition:none@motion-reduce", "transition:none@[[hidden]]"]],
   ["sheet--safe-area", ["p-t:[max(2rem,env(safe-area-inset-top))]@[.sheet&]", "p-r:[max(2rem,env(safe-area-inset-right))]@[.sheet&]", "p-b:[max(2rem,env(safe-area-inset-bottom))]@[.sheet&]", "p-l:[max(2rem,env(safe-area-inset-left))]@[.sheet&]"]],
   ["sheet--block-start", ["i-u:0", "i-e:0", "i-n:auto", "i-s:0", "inline-size:100%", "block-size:auto", "max-block-size:85dvb", "rd:0", "border-u-width:0", "border-e-width:0", "border-n-width:1", "border-s-width:0", "m-u:-1", "m-u:0@open", "m-u:-1@open@starting", "p-u:[max(2rem,env(safe-area-inset-top))]"]],

@@ -1,7 +1,7 @@
 {
-  "toolbar": "A bar of commands for the content next to it.",
+  "toolbar": "A bar of commands for the content next to it; a button with aria-pressed=\"true\" inside it is filled and underlined.",
   "toolbar-group": "Commands that belong together.",
-  "toolbar--wrap": "Wrap onto more lines instead of scrolling.",
+  "toolbar-separator": "A line between groups.",
   "toolbar--vertical": "Stack the groups.",
-  "toolbar-separator": "A line between groups."
+  "toolbar--wrap": "Wrap onto more lines instead of scrolling."
 }

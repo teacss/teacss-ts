@@ -5,7 +5,7 @@ export const cardShortcuts: CustomShortcut[] = [
   ["card-header", ["d:grid", "grid-columns:[minmax(0,1fr)_auto]", "gap:1.5", "p-x:6", "p-t:6"]],
   ["card-body", ["stack-column", "gap:2", "p:6", "min-inline-size:0"]],
   ["card-footer", ["stack-row", "flex-wrap:wrap", "gap:2", "p-x:6", "p-b:6"]],
-  ["card-title", ["heading-inherit", "m:0", "grid-column-start:1", "font-size:4x", "line-height:4x", "font-weight:6x", "overflow-wrap:anywhere"]],
+  ["card-title", ["heading-inherit", "m:0", "grid-column-start:1", "heading-4x", "overflow-wrap:anywhere"]],
   ["card-description", ["m:0", "grid-column-start:1", "overflow-wrap:anywhere"]],
   ["card-action", ["grid-column-start:2", "grid-row-start:1", "grid-row-end:[span_2]", "als:start", "jus:end"]],
   [

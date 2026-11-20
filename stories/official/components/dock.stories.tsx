@@ -33,7 +33,7 @@ function DockedDemo() {
         <p className="prose-2x m:0 p:4 m:0">Page content scrolls with space reserved for the bar; the bar stays at the bottom edge.</p>
       </section>
       <nav aria-label="Primary" className={`dock ${tone.text} border-t-width:1`} ref={dockRef}>
-        <a aria-current="page" className={`dock-item font-weight:5x@aria-[current=page] ${tone.accent}`} href="#dock-home">
+        <a aria-current="page" className="dock-item" href="#dock-home">
           <HouseIcon />
           <span className="dock-label">Home</span>
         </a>
@@ -59,10 +59,10 @@ const rows = [
   ]),
   specimenRow("dock-item · dock-label", [
     {
-      caption: "dock-item · dock-label — equal-width links; font-weight:5x@aria-[current=page] marks the current page",
+      caption: "dock-item · dock-label — equal-width links; the current page takes a primary fill and an underline from the recipe",
       node: (
         <nav aria-label="Dock anatomy" className={`dock ${tone.text} ${FLATTENED}`}>
-          <a aria-current="page" className={`dock-item font-weight:5x@aria-[current=page] ${tone.accent}`} href="#dock-home">
+          <a aria-current="page" className="dock-item" href="#dock-home">
             <HouseIcon />
             <span className="dock-label">Home</span>
           </a>

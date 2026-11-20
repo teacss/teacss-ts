@@ -9,4 +9,5 @@ export const surfaceShortcuts: CustomShortcut[] = [
   ["surface-fullscreen", ["bg-color:neutral-100", "border-width:1", "border-color:transparent", "border-color:neutral-500@dark", "shadow:6x", "rd:6x"]],
   // The hairline border of surface-panel, without its fill or radius.
   ["outlined", ["border-width:1", "border-color:neutral-500"]],
+  ["scrim", ["bg-color:black/60"]],
 ];

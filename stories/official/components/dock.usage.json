@@ -1,5 +1,5 @@
 {
   "dock": "A bar of destinations fixed to the bottom of a mobile screen.",
-  "dock-item": "One destination: an icon over a label.",
+  "dock-item": "One destination: an icon over a label; aria-current=\"page\" fills and underlines it.",
   "dock-label": "The text under the icon."
 }

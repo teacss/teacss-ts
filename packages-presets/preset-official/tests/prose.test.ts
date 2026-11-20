@@ -18,7 +18,7 @@ it("covers semantic article descendants at zero specificity", async () => {
   expect(css.includes(`:where(.article :is(h1, h2, h3, h4, h5, h6))${exclusion}{margin-block:1.5em 0.5em;font-weight:700;line-height:1.4;text-wrap:balance;}`)).toEqual(true);
   expect(css.includes(`:where(.article h4)${exclusion}{font-size:1.125em;}`)).toEqual(true);
   expect(css.includes(`:where(.article h5)${exclusion}{font-size:1em;}`)).toEqual(true);
-  expect(css.includes(`:where(.article h6)${exclusion}{font-size:0.875em;}`)).toEqual(true);
+  expect(css.includes(`:where(.article h6)${exclusion}{font-size:1em;}`)).toEqual(true);
   expect(css.includes(`:where(.article dl)${exclusion}{margin-block:1em;line-height:1.75;}`)).toEqual(true);
   expect(css.includes(`:where(.article dt)${exclusion}{margin-block-start:1em;font-weight:700;}`)).toEqual(true);
   expect(css.includes(`:where(.article dd)${exclusion}{margin-inline-start:2em;}`)).toEqual(true);
@@ -61,7 +61,7 @@ it("provides standalone simplified and traditional article including the full ba
   expect(hans.css.includes("font-variant-east-asian:simplified;max-inline-size:36em;")).toEqual(true);
   expect(hant.css.includes("font-variant-east-asian:traditional;max-inline-size:36em;")).toEqual(true);
   expect(hans.css.indexOf("line-height:1.8;") > hans.css.lastIndexOf("line-height:1.75;")).toEqual(true);
-  expect(hant.css.includes("line-height:1.25;")).toEqual(false);
+  expect(hant.css.includes("text-autospace:normal;text-spacing-trim:space-first;line-break:strict;letter-spacing:normal;")).toEqual(true);
   expect(hans.css.includes("text-autospace:normal;text-spacing-trim:space-first;")).toEqual(true);
   expect(hans.css.includes("line-break:strict;word-break:normal;overflow-wrap:anywhere;")).toEqual(true);
   expect(hant.css.includes("line-break:strict;word-break:normal;overflow-wrap:anywhere;")).toEqual(true);
