@@ -132,6 +132,8 @@ with 700 for `strong`. Mono variants use Geist Mono at the same size;
 its measured x height matches Geist Sans. Roles have no implicit breakpoints.
 Controls keep 16px below `sm` and 14px from `sm` in their own definitions.
 Choose colors, wrapping and HTML heading levels separately.
+`text-truncate` needs a `title` plus a keyboard and touch route to the full
+text; otherwise let the text wrap.
 
 ```html
 <h2 class="heading-4x heading-6x@md">Project overview</h2>

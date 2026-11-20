@@ -6,7 +6,7 @@ import usage from "./radio.usage.json";
 
 const DOT = "text-color:primary-900 bg-color:currentColor@::before bg-color:Canvas@forced-colors@[&:not(input)] border-color:CanvasText@forced-colors@[&:not(input)] bg-color:CanvasText@forced-colors@[&:not(input)]@::before";
 const TICK = "text-color:primary-900 bg-color:currentColor@::after";
-const ARIA_OPTIONS = ["ARIA option one", "ARIA option two"] as const;
+const ARIA_OPTIONS = ["Stable", "Beta"] as const;
 
 function AriaRadios() {
   const [selected, setSelected] = useState(0);
@@ -29,10 +29,16 @@ function AriaRadios() {
   };
 
   return (
-    <span aria-label="ARIA radio state" className="stack-row-inline gap:2" onKeyDown={onKeyDown} ref={group} role="radiogroup">
+    <span aria-labelledby="radio-channel-label" className={`stack-row-inline gap:4 flex-wrap:wrap ${tone.text}`} onKeyDown={onKeyDown} ref={group} role="radiogroup">
+      <span className="field-label" id="radio-channel-label">
+        Release channel
+      </span>
       {ARIA_OPTIONS.map((label, index) => (
-        // biome-ignore lint/a11y/useSemanticElements: this specimen demonstrates the ARIA state consumed by custom-control libraries with full radio keyboard behavior.
-        <button aria-checked={selected === index} aria-label={label} className={`radio ${tone.inputBare} ${DOT}`} key={label} onClick={() => select(index)} role="radio" tabIndex={selected === index ? 0 : -1} type="button" />
+        <span className="field-row" key={label}>
+          {/* biome-ignore lint/a11y/useSemanticElements: this specimen demonstrates the ARIA state consumed by custom-control libraries with full radio keyboard behavior. */}
+          <button aria-checked={selected === index} aria-labelledby={`radio-channel-${label.toLowerCase()}`} className={`radio ${tone.inputBare} ${DOT}`} onClick={() => select(index)} role="radio" tabIndex={selected === index ? 0 : -1} type="button" />
+          <span id={`radio-channel-${label.toLowerCase()}`}>{label}</span>
+        </span>
       ))}
     </span>
   );
@@ -42,7 +48,12 @@ const rows = [
   specimenRow("radio", [
     {
       caption: "radio · bg-color:currentColor@::before — A native radio with a consumer-owned dot colour",
-      node: <input aria-label="Checked" className={`radio ${tone.inputBare} ${DOT}`} defaultChecked name="radio-example" type="radio" />,
+      node: (
+        <label className={`field-row ${tone.text}`}>
+          <input className={`radio ${tone.inputBare} ${DOT}`} defaultChecked name="radio-example" type="radio" />
+          Pay monthly
+        </label>
+      ),
     },
   ]),
   specimenRow("next to a checkbox", [
@@ -50,8 +61,14 @@ const rows = [
       caption: "radio · checkbox — Shared border geometry with distinct marks.",
       node: (
         <>
-          <input aria-label="Radio, checked" className={`radio ${tone.inputBare} ${DOT}`} defaultChecked name="radio-compare" type="radio" />
-          <input aria-label="Checkbox, checked" className={`checkbox ${tone.inputBare} ${TICK}`} defaultChecked type="checkbox" />
+          <label className={`field-row ${tone.text}`}>
+            <input className={`radio ${tone.inputBare} ${DOT}`} defaultChecked name="radio-compare" type="radio" />
+            Standard shipping
+          </label>
+          <label className={`field-row ${tone.text}`}>
+            <input className={`checkbox ${tone.inputBare} ${TICK}`} defaultChecked type="checkbox" />
+            Gift wrap
+          </label>
         </>
       ),
     },
@@ -62,9 +79,23 @@ const rows = [
       caption: "native state — Selection and availability come from native attributes.",
       node: (
         <>
-          <input aria-label="Unchecked" className={`radio ${tone.inputBare} ${DOT}`} name="radio-state" type="radio" />
-          <input aria-label="Checked" className={`radio ${tone.inputBare} ${DOT}`} defaultChecked name="radio-state" type="radio" />
-          <input aria-label="Disabled" className={`radio ${tone.inputBare} ${DOT}`} defaultChecked disabled name="radio-disabled" type="radio" />
+          <label className={`field-row ${tone.text}`}>
+            <input className={`radio ${tone.inputBare} ${DOT}`} name="radio-state" type="radio" />
+            Daily
+          </label>
+          <label className={`field-row ${tone.text}`}>
+            <input className={`radio ${tone.inputBare} ${DOT}`} defaultChecked name="radio-state" type="radio" />
+            Weekly
+          </label>
+          <div className="stack-column gap:1">
+            <label className={`field-row ${tone.text}`}>
+              <input aria-describedby="radio-annual-reason" className={`radio ${tone.inputBare} ${DOT}`} defaultChecked disabled name="radio-disabled" type="radio" />
+              Annual contract
+            </label>
+            <p className={`prose-2x m:0 ${tone.muted}`} id="radio-annual-reason">
+              Your contract is set by your account manager.
+            </p>
+          </div>
         </>
       ),
     },

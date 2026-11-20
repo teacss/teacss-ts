@@ -9,8 +9,9 @@ const rows = [
     {
       caption: "loading-shell · loading — status semantics stay outside the rotating glyph",
       node: (
-        <span aria-label="Loading" className="loading-shell" role="status">
+        <span className="loading-shell" role="status">
           <LoaderCircleIcon aria-hidden="true" className={`loading ${tone.accent}`} />
+          <span className="sr-only">Loading the report</span>
         </span>
       ),
     },
@@ -18,23 +19,24 @@ const rows = [
       captionKind: "text",
       caption: "muted tone — appearance remains consumer-owned",
       node: (
-        <span aria-label="Loading" className="loading-shell" role="status">
+        <span className="loading-shell" role="status">
           <span aria-hidden="true" className={`loading ${tone.muted}`}>
             <LoaderCircleIcon className="d:block w:100% h:100%" />
           </span>
+          <span className="sr-only">Loading comments</span>
         </span>
       ),
     },
   ]),
   specimenRow("in a control", [
     {
-      caption: "btn · loading — a decorative spinner beside the persistent action label",
+      caption: "btn · loading — aria-busy keeps the label, width and focus; btn-spinner--inline sits beside it",
       node: (
-        <button className={`btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm btn--outline`} disabled type="button">
-          <span aria-hidden="true" className="loading">
-            <LoaderCircleIcon className="d:block w:100% h:100%" />
-          </span>
-          Saving changes
+        <button aria-busy="true" aria-disabled="true" className="btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm btn--outline" type="button">
+          <span>Save changes</span>
+          <svg aria-hidden="true" className="loading btn-spinner btn-spinner--inline" viewBox="0 0 16 16">
+            <path d="M8 1a7 7 0 0 1 7 7" fill="none" stroke="currentColor" />
+          </svg>
         </button>
       ),
     },
@@ -55,10 +57,11 @@ const rows = [
     {
       caption: "loading w:12 — consumer-owned size override",
       node: (
-        <span aria-label="Loading" className="loading-shell" role="status">
+        <span className="loading-shell" role="status">
           <span aria-hidden="true" className={`loading ${tone.accent} w:12`}>
             <LoaderCircleIcon className="d:block w:100% h:100%" />
           </span>
+          <span className="sr-only">Loading the dashboard</span>
         </span>
       ),
     },

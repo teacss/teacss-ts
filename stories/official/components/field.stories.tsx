@@ -61,6 +61,22 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("required", [
+    {
+      caption: "required — a visible Required after the label; the native required attribute carries the state",
+      node: (
+        <div className="field w:[20rem] max-w:100%">
+          <label className={`field-label ${tone.text}`} htmlFor="field-required-name">
+            Legal name{" "}
+            <span aria-hidden="true" className={`font-weight:4x ${tone.muted}`}>
+              Required
+            </span>
+          </label>
+          <input autoComplete="organization" className={`input ${tone.input}`} id="field-required-name" name="legalName" required />
+        </div>
+      ),
+    },
+  ]),
   specimenRow("textarea", [
     {
       caption: "textarea — multiline field with vertical resize",
@@ -69,7 +85,7 @@ const rows = [
           <label className={`field-label ${tone.text}`} htmlFor="field-notes">
             Notes
           </label>
-          <textarea className={`textarea ${tone.input}`} id="field-notes" placeholder="Anything we should know?" rows={4} />
+          <textarea className={`textarea ${tone.input}`} id="field-notes" placeholder="Gate code 4412. Leave parcels at reception." rows={4} />
         </div>
       ),
     },
@@ -93,7 +109,10 @@ const rows = [
           <label className={`field-label ${tone.text}`} htmlFor="field-locked">
             Workspace
           </label>
-          <input className={`input ${tone.input}`} disabled id="field-locked" defaultValue="acme-inc" />
+          <input aria-describedby="field-locked-hint" className={`input ${tone.input}`} disabled id="field-locked" defaultValue="acme-inc" />
+          <p className={`field-hint ${tone.muted}`} id="field-locked-hint">
+            A workspace keeps its name after it is created.
+          </p>
         </div>
       ),
     },
@@ -106,7 +125,7 @@ const rows = [
           </label>
           <input aria-describedby="field-bad-error" aria-invalid="true" autoComplete="email" className={`input ${tone.input} border-color:failure-900`} defaultValue="not-an-email" id="field-bad" name="email" spellCheck={false} type="email" />
           <p className={`field-hint ${ERROR}`} id="field-bad-error">
-            Enter a valid email address.
+            Enter an email address like name@example.com.
           </p>
         </div>
       ),
@@ -147,7 +166,12 @@ const rows = [
             <label className={`field-label ${tone.text}`} htmlFor="inline-rent">
               Monthly rent
             </label>
-            <input className={`input table-numeric ${tone.input}`} defaultValue="48,000" id="inline-rent" inputMode="decimal" />
+            <div className={`input-shell input-shell--grid ${tone.input}`}>
+              <input aria-describedby="inline-rent-unit" className="table-numeric" defaultValue="48,000" id="inline-rent" inputMode="decimal" />
+              <span className={`input-affix input-affix--inline-end ${tone.muted}`} id="inline-rent-unit">
+                USD
+              </span>
+            </div>
           </div>
           <label className={`field-row ${tone.text}`}>
             <input defaultChecked type="checkbox" />
@@ -167,7 +191,7 @@ const rows = [
               Email
             </label>
             <input autoComplete="email" className={`input ${tone.input}`} defaultValue="you@example.com" id="field-ok" name="email" spellCheck={false} type="email" />
-            <p className={`field-error ${ERROR}`}>Enter a valid email address.</p>
+            <p className={`field-error ${ERROR}`}>Enter an email address like name@example.com.</p>
             <p className={`field-hint ${tone.muted}`}>This hint never moves.</p>
           </div>
           <div className="field">
@@ -176,7 +200,7 @@ const rows = [
             </label>
             <input aria-describedby="field-invalid-error field-invalid-hint" aria-invalid="true" autoComplete="email" className={`input ${tone.input} border-color:failure-900`} defaultValue="not-an-email" id="field-invalid" name="email" spellCheck={false} type="email" />
             <p className={`field-error ${ERROR}`} id="field-invalid-error">
-              Enter a valid email address.
+              Enter an email address like name@example.com.
             </p>
             <p className={`field-hint ${tone.muted}`} id="field-invalid-hint">
               This hint never moves.
@@ -305,13 +329,25 @@ const rows = [
     {
       caption: "compact — 24px fields for filter rows and table cells; the shell's affix follows the same padding",
       node: (
-        <span className="d:grid gap:2 w:[16rem] max-w:100%">
-          <input aria-label="Compact city filter" className={`input compact ${tone.input}`} placeholder="City" />
-          <span className={`input-shell compact ${tone.input}`}>
-            <span className={tone.muted}>m²</span>
-            <input aria-label="Compact minimum area" placeholder="Minimum area" />
-          </span>
-        </span>
+        <div className="compact d:grid gap:2 w:[16rem] max-w:100%">
+          <div className="field">
+            <label className={`field-label ${tone.text}`} htmlFor="field-compact-city">
+              City
+            </label>
+            <input className={`input compact ${tone.input}`} id="field-compact-city" placeholder="Berlin" />
+          </div>
+          <div className="field">
+            <label className={`field-label ${tone.text}`} htmlFor="field-compact-area">
+              Minimum area
+            </label>
+            <div className={`input-shell compact ${tone.input}`}>
+              <input aria-describedby="field-compact-area-unit" id="field-compact-area" inputMode="decimal" placeholder="50" />
+              <span className={tone.muted} id="field-compact-area-unit">
+                m²
+              </span>
+            </div>
+          </div>
+        </div>
       ),
     },
   ]),
@@ -327,6 +363,7 @@ const meta = preview.meta({
       "input-affix-block-start-input-affix-block-end",
       "input-shell-grid-dir-rtl",
       "field-field-label-input-field-hint",
+      "required",
       "textarea",
       "textarea-field-sizing-content",
       "disabled",

@@ -67,8 +67,10 @@ const rows = [
       caption: "in a squeezed row — the label truncates, the badge does not",
       node: (
         <div className="stack-row gap:2 w:[15rem] max-w:100% border-width:1 border-color:neutral-500 rd:4x p:3">
-          <span className="label-1x min-w:0 text-truncate">A deployment name long enough to run out of room</span>
-          <span className={`badge ${SOFT}`}>In review</span>
+          <a className="label-1x min-w:0 text-truncate" href="#deployment-4821" title="A deployment name long enough to run out of room">
+            A deployment name long enough to run out of room
+          </a>
+          <span className="badge bg-color:general-200 text-color:general-950 border-color:transparent">In review</span>
         </div>
       ),
     },

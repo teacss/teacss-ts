@@ -15,7 +15,7 @@ const rows = [
           <div className="stat">
             <dt className={`stat-title m:0 ${tone.muted}`}>Total page views</dt>
             <dd className="stat-value m:0">89,400</dd>
-            <dd className={`stat-description m:0 ${tone.muted}`}>21% more than last month</dd>
+            <dd className={`stat-description m:0 ${tone.muted}`}>+21% vs. October</dd>
           </div>
           <div className="stat">
             <dt className={`stat-title m:0 ${tone.muted}`}>New users</dt>
@@ -45,8 +45,8 @@ const rows = [
         <dl aria-label="Total likes" className={`stat-group ring@focus-visible ${tone.text} m:0 max-w:100%`} tabIndex={0}>
           <div className="stat">
             <dt className={`stat-title m:0 ${tone.muted}`}>Total likes</dt>
-            <dd className="stat-value m:0">25.6K</dd>
-            <dd className={`stat-description m:0 ${tone.muted}`}>21% more than last month</dd>
+            <dd className="stat-value m:0">25,612</dd>
+            <dd className={`stat-description m:0 ${tone.muted}`}>+21% vs. October</dd>
             <dd aria-hidden="true" className={`stat-figure m:0 ${tone.accent}`}>
               <TrendingUpIcon className="w:8 h:8" />
             </dd>
@@ -60,7 +60,7 @@ const rows = [
         <dl aria-label="Account balance" className={`stat-group ring@focus-visible ${tone.text} m:0 max-w:100%`} tabIndex={0}>
           <div className="stat">
             <dt className={`stat-title m:0 ${tone.muted}`}>Account balance</dt>
-            <dd className="stat-value m:0">$89,400</dd>
+            <dd className="stat-value m:0">USD 89,400</dd>
             <dd className="stat-actions m:0">
               <button className="btn p-x:2@!sm btn--primary" onFocus={specimenHandler((event: FocusEvent<HTMLButtonElement>) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" }), '(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })')} type="button">
                 Add funds
@@ -86,21 +86,21 @@ const rows = [
           <dl aria-label="Horizontal delivery metrics" className={`stat-group ring@focus-visible ${tone.text} m:0 max-w:100%`} tabIndex={0}>
             <div className="stat">
               <dt className={`stat-title m:0 ${tone.muted}`}>Sent</dt>
-              <dd className="stat-value m:0">31K</dd>
+              <dd className="stat-value m:0">30,875</dd>
             </div>
             <div className="stat">
               <dt className={`stat-title m:0 ${tone.muted}`}>Opened</dt>
-              <dd className="stat-value m:0">21K</dd>
+              <dd className="stat-value m:0">21,377</dd>
             </div>
           </dl>
           <dl aria-label="Vertical delivery metrics" className={`stat-group stat-group--vertical ring@focus-visible ${tone.text} m:0 max-w:100%`} tabIndex={0}>
             <div className="stat">
               <dt className={`stat-title m:0 ${tone.muted}`}>Sent</dt>
-              <dd className="stat-value m:0">31K</dd>
+              <dd className="stat-value m:0">30,875</dd>
             </div>
             <div className="stat">
               <dt className={`stat-title m:0 ${tone.muted}`}>Opened</dt>
-              <dd className="stat-value m:0">21K</dd>
+              <dd className="stat-value m:0">21,377</dd>
             </div>
           </dl>
         </>
@@ -112,11 +112,11 @@ const rows = [
         <dl aria-label="Downloads and stars" className={`stat-group stat-group--horizontal ring@focus-visible ${tone.text} m:0 max-w:100%`} tabIndex={0}>
           <div className="stat">
             <dt className={`stat-title m:0 ${tone.muted}`}>Downloads</dt>
-            <dd className="stat-value m:0">31K</dd>
+            <dd className="stat-value m:0">31,042</dd>
           </div>
           <div className="stat">
             <dt className={`stat-title m:0 ${tone.muted}`}>Stars</dt>
-            <dd className="stat-value m:0">4.2K</dd>
+            <dd className="stat-value m:0">4,218</dd>
           </div>
         </dl>
       ),
@@ -128,14 +128,14 @@ const rows = [
       node: (
         <dl aria-label="Metrics with and without figures" className={`stat-group stat-group--vertical ring@focus-visible ${tone.text} m:0 w:[19rem] max-w:100%`} tabIndex={0}>
           <div className="stat">
-            <dt className={`stat-title m:0 ${tone.muted}`}>No figure</dt>
+            <dt className={`stat-title m:0 ${tone.muted}`}>Open tickets</dt>
             <dd className="stat-value m:0">1,204</dd>
             <dd className="stat-actions m:0">
               <span className={BAR} />
             </dd>
           </div>
           <div className="stat">
-            <dt className={`stat-title m:0 ${tone.muted}`}>With figure</dt>
+            <dt className={`stat-title m:0 ${tone.muted}`}>Closed tickets</dt>
             <dd className="stat-value m:0">3,410</dd>
             <dd className="stat-actions m:0">
               <span className={BAR} />

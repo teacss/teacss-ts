@@ -59,7 +59,7 @@ const rows = [
     {
       caption: "fab pos:absolute — reparented into a positioned frame",
       node: (
-        <div className={`${FRAME} w:[18rem] h:[13rem]`}>
+        <div className={`${FRAME} w:[18rem] max-w:100% h:[13rem]`}>
           <div className="fab pos:absolute">
             <button aria-label="New item" className={`btn aspect-ratio:square p-x:0 rd:9999px btn--primary`} type="button">
               <PlusIcon />
@@ -76,7 +76,7 @@ const rows = [
     {
       caption: "fab hidden — the native hidden state paints no overlay",
       node: (
-        <div className={`${FRAME} w:[18rem] min-h:[8rem]`}>
+        <div className={`${FRAME} w:[18rem] max-w:100% min-h:[8rem]`}>
           <div className="fab pos:absolute" hidden>
             <button aria-label="Hidden example action" className={`btn aspect-ratio:square p-x:0 rd:9999px btn--primary`} type="button">
               <PlusIcon />

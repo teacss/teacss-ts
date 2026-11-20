@@ -18,18 +18,28 @@ function Indeterminate({ className, ...inputProps }: { className: string; "data-
   return <input aria-label="Some rows selected" className={className} ref={ref} type="checkbox" {...inputProps} />;
 }
 
-function AriaCheckbox({ initial, label }: { initial: boolean | "mixed"; label: string }) {
+function AriaCheckbox({ id, initial, label }: { id: string; initial: boolean | "mixed"; label: string }) {
   const [checked, setChecked] = useState<boolean | "mixed">(initial);
 
-  // biome-ignore lint/a11y/useSemanticElements: this specimen demonstrates the ARIA state consumed by custom-control libraries while preserving native button activation.
-  return <button aria-checked={checked} aria-label={label} className={`checkbox ${tone.inputBare} ${TICK}`} onClick={() => setChecked((value) => (value === "mixed" ? true : !value))} role="checkbox" type="button" />;
+  return (
+    <span className={`field-row ${tone.text}`}>
+      {/* biome-ignore lint/a11y/useSemanticElements: this specimen demonstrates the ARIA state consumed by custom-control libraries while preserving native button activation. */}
+      <button aria-checked={checked} aria-labelledby={id} className={`checkbox ${tone.inputBare} ${TICK}`} onClick={() => setChecked((value) => (value === "mixed" ? true : !value))} role="checkbox" type="button" />
+      <span id={id}>{label}</span>
+    </span>
+  );
 }
 
 const rows = [
   specimenRow("checkbox", [
     {
       caption: "checkbox · bg-color:currentColor@::after — A native checkbox with a consumer-owned mark colour",
-      node: <input aria-label="Checked" className={`checkbox ${tone.inputBare} ${TICK}`} defaultChecked type="checkbox" />,
+      node: (
+        <label className={`field-row ${tone.text}`}>
+          <input className={`checkbox ${tone.inputBare} ${TICK}`} defaultChecked type="checkbox" />
+          Email me a weekly summary
+        </label>
+      ),
     },
   ]),
   specimenRow("checkbox-control", [
@@ -37,16 +47,22 @@ const rows = [
       caption: "checkbox-control · checkbox-indicator · checkbox-indicator-mixed — sibling SVG marks hidden by default; the peer input reveals them with opacity:100@peer-checked and opacity:100@peer-indeterminate",
       node: (
         <>
-          <span className="checkbox-control">
-            <input aria-label="Overlay unchecked" className={`checkbox ${tone.inputBare}`} data-css-peer="" type="checkbox" />
-            <CheckIcon aria-hidden="true" className="checkbox-indicator opacity:100@peer-checked d:none@peer-indeterminate text-color:primary-900" />
-            <MinusIcon aria-hidden="true" className="checkbox-indicator-mixed opacity:100@peer-indeterminate text-color:primary-900" />
-          </span>
-          <span className="checkbox-control">
-            <input aria-label="Overlay checked" className={`checkbox ${tone.inputBare}`} data-css-peer="" defaultChecked type="checkbox" />
-            <CheckIcon aria-hidden="true" className="checkbox-indicator opacity:100@peer-checked d:none@peer-indeterminate text-color:primary-900" />
-            <MinusIcon aria-hidden="true" className="checkbox-indicator-mixed opacity:100@peer-indeterminate text-color:primary-900" />
-          </span>
+          <label className={`field-row ${tone.text}`}>
+            <span className="checkbox-control">
+              <input className={`checkbox ${tone.inputBare}`} data-css-peer="" type="checkbox" />
+              <CheckIcon aria-hidden="true" className="checkbox-indicator opacity:100@peer-checked d:none@peer-indeterminate text-color:primary-900" />
+              <MinusIcon aria-hidden="true" className="checkbox-indicator-mixed opacity:100@peer-indeterminate text-color:primary-900" />
+            </span>
+            Archive after export
+          </label>
+          <label className={`field-row ${tone.text}`}>
+            <span className="checkbox-control">
+              <input className={`checkbox ${tone.inputBare}`} data-css-peer="" defaultChecked type="checkbox" />
+              <CheckIcon aria-hidden="true" className="checkbox-indicator opacity:100@peer-checked d:none@peer-indeterminate text-color:primary-900" />
+              <MinusIcon aria-hidden="true" className="checkbox-indicator-mixed opacity:100@peer-indeterminate text-color:primary-900" />
+            </span>
+            Notify the owner
+          </label>
         </>
       ),
     },
@@ -75,10 +91,32 @@ const rows = [
       caption: "unchecked · checked · disabled · aria-disabled — Native control states",
       node: (
         <>
-          <input aria-label="Unchecked" className={`checkbox ${tone.inputBare} ${TICK}`} type="checkbox" />
-          <input aria-label="Checked" className={`checkbox ${tone.inputBare} ${TICK}`} defaultChecked type="checkbox" />
-          <input aria-label="Disabled" className={`checkbox ${tone.inputBare} ${TICK}`} defaultChecked disabled type="checkbox" />
-          <input aria-disabled="true" aria-label="Aria-disabled" className={`checkbox ${tone.inputBare} ${TICK}`} defaultChecked onClick={blockActivation} type="checkbox" />
+          <label className={`field-row ${tone.text}`}>
+            <input className={`checkbox ${tone.inputBare} ${TICK}`} type="checkbox" />
+            Comments
+          </label>
+          <label className={`field-row ${tone.text}`}>
+            <input className={`checkbox ${tone.inputBare} ${TICK}`} defaultChecked type="checkbox" />
+            Mentions
+          </label>
+          <div className="stack-column gap:1">
+            <label className={`field-row ${tone.text}`}>
+              <input aria-describedby="checkbox-billing-reason" className={`checkbox ${tone.inputBare} ${TICK}`} defaultChecked disabled type="checkbox" />
+              Billing alerts
+            </label>
+            <p className={`prose-2x m:0 ${tone.muted}`} id="checkbox-billing-reason">
+              Only billing admins can change billing alerts.
+            </p>
+          </div>
+          <div className="stack-column gap:1">
+            <label className={`field-row ${tone.text}`}>
+              <input aria-describedby="checkbox-security-reason" aria-disabled="true" className={`checkbox ${tone.inputBare} ${TICK}`} defaultChecked onClick={blockActivation} type="checkbox" />
+              Security alerts
+            </label>
+            <p className={`prose-2x m:0 ${tone.muted}`} id="checkbox-security-reason">
+              Security alerts stay on for every workspace owner.
+            </p>
+          </div>
         </>
       ),
     },
@@ -90,8 +128,8 @@ const rows = [
         caption: "aria-checked=true · aria-checked=mixed — Stateful button controls with native activation",
         node: (
           <>
-            <AriaCheckbox initial label="ARIA checkbox" />
-            <AriaCheckbox initial="mixed" label="ARIA mixed checkbox" />
+            <AriaCheckbox id="checkbox-aria-paid" initial label="Paid invoices" />
+            <AriaCheckbox id="checkbox-aria-all" initial="mixed" label="All invoices" />
           </>
         ),
       },

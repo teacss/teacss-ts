@@ -5,7 +5,7 @@ import { officialStory } from "../officialLearning";
 import usage from "./listbox.usage.json";
 
 const OPTIONS = ["Production", "Preview", "Development"] as const;
-const PANEL = "dropdown-panel border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem] max-h:32";
+const PANEL = "dropdown-panel text-color:neutral-950 w:[14rem] max-w:100% max-h:32";
 const SELECTED = "text-color:neutral-950";
 
 function ListboxDemo() {
@@ -37,7 +37,7 @@ function ListboxDemo() {
         ))}
       </div>
       <div className={`listbox-empty ${tone.muted}`} hidden role="presentation">
-        No results
+        No environment matches “stg”. Clear the search to see all 3.
       </div>
     </div>
   );

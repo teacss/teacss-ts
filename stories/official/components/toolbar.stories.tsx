@@ -4,7 +4,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import usage from "./toolbar.usage.json";
 
-const CONTROL = "btn btn--outline p-x:1@max-sm";
+const CONTROL = "btn btn--minimal p-x:1@max-sm";
 
 function Formatting({ title, vertical = false, rtl = false, narrow = false }: { title: string; vertical?: boolean; rtl?: boolean; narrow?: boolean }) {
   const [bold, setBold] = useState(false);

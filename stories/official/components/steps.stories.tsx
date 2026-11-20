@@ -16,7 +16,7 @@ function renderStepItem({ body, current, currentLabel = "Current", index, label 
           <strong className="step-title text-color:neutral-950">
             {label} {current && <span className="label-1x font-weight:4x">({currentLabel})</span>}
           </strong>
-          <p className="label-1x text-color:neutral-900">{body}</p>
+          <p className="prose-1x text-color:neutral-900">{body}</p>
         </div>
       </div>
     </li>

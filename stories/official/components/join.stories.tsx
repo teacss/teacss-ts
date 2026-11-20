@@ -54,7 +54,7 @@ const rows = [
             Search projects
           </label>
           <div className={`${GROUP} w:100%`}>
-            <input className={`input ${tone.input} flex:1 w:100%@container-max-[14rem] flex:auto@container-max-[14rem]`} id="join-project-search" placeholder="Repository name" type="search" />
+            <input className={`input ${tone.input} flex:1 w:100%@container-max-[14rem] flex:auto@container-max-[14rem]`} id="join-project-search" placeholder="teacss-rs" type="search" />
             <button className={`${ACTION} btn--primary`} type="button">
               Search
             </button>

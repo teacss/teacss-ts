@@ -101,11 +101,16 @@ const rows = [
     {
       caption: "swap--rotate — Rotates between faces and removes rotation for reduced motion",
       node: (
-        <label className={`swap swap--rotate ${SURFACE}`}>
-          <input aria-label="Menu open" type="checkbox" />
-          <MenuIcon aria-hidden="true" className="swap-off w:6 h:6" />
-          <XIcon aria-hidden="true" className="swap-on w:6 h:6" />
-        </label>
+        <>
+          <button aria-expanded="false" aria-label="Menu" className={`swap swap--rotate swap--active@aria-expanded ring@focus-visible ${SURFACE}`} type="button">
+            <MenuIcon aria-hidden="true" className="swap-off w:6 h:6" />
+            <XIcon aria-hidden="true" className="swap-on w:6 h:6" />
+          </button>
+          <button aria-expanded="true" aria-label="Menu" className={`swap swap--rotate swap--active@aria-expanded ring@focus-visible ${SURFACE}`} type="button">
+            <MenuIcon aria-hidden="true" className="swap-off w:6 h:6" />
+            <XIcon aria-hidden="true" className="swap-on w:6 h:6" />
+          </button>
+        </>
       ),
     },
   ]),
@@ -113,11 +118,16 @@ const rows = [
     {
       caption: "swap--scale — Scales between faces and removes scaling for reduced motion",
       node: (
-        <label className={`swap swap--scale ${SURFACE}`}>
-          <input aria-label="Compact menu open" type="checkbox" />
-          <MenuIcon aria-hidden="true" className="swap-off w:6 h:6" />
-          <XIcon aria-hidden="true" className="swap-on w:6 h:6" />
-        </label>
+        <>
+          <button aria-expanded="false" aria-label="Menu" className={`swap swap--scale swap--active@aria-expanded ring@focus-visible ${SURFACE}`} type="button">
+            <MenuIcon aria-hidden="true" className="swap-off w:6 h:6" />
+            <XIcon aria-hidden="true" className="swap-on w:6 h:6" />
+          </button>
+          <button aria-expanded="true" aria-label="Menu" className={`swap swap--scale swap--active@aria-expanded ring@focus-visible ${SURFACE}`} type="button">
+            <MenuIcon aria-hidden="true" className="swap-off w:6 h:6" />
+            <XIcon aria-hidden="true" className="swap-on w:6 h:6" />
+          </button>
+        </>
       ),
     },
   ]),

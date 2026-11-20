@@ -4,11 +4,11 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import usage from "./dropdown.usage.json";
 
-const PANEL = "bg-color:neutral-100 text-color:neutral-950 border-color:neutral-500 max-inline-size:100% overflow-wrap:anywhere";
+const PANEL = "text-color:neutral-950 max-inline-size:100% overflow-wrap:anywhere";
 const ROOT = "dropdown max-w:100% min-inline-size:0";
 const TRIGGER = "btn max-w:100% min-inline-size:0 white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm overflow-wrap:anywhere";
-const POPOVER_PANEL = "bg-color:neutral-100 text-color:neutral-950 border-color:neutral-500";
-const SLOT = "flex-direction:column w:[17rem] h:[14rem]";
+const POPOVER_PANEL = "text-color:neutral-950";
+const SLOT = "flex-direction:column w:[17rem] max-w:100% h:[14rem]";
 const ITEM = "btn w:100% min-inline-size:0 white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm text-align:start juc:start border-color:transparent text-color:neutral-950";
 
 function FloatingPanel() {

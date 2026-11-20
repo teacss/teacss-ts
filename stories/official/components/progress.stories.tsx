@@ -7,7 +7,7 @@ import usage from "./progress.usage.json";
 const FORCED_TRACK = "bg-color:Canvas@forced-colors border-width:1@forced-colors border-color:CanvasText@forced-colors";
 const FORCED_NATIVE = `${FORCED_TRACK} bg-color:Canvas@[&::-webkit-progress-bar]@forced-colors bg-color:CanvasText@[&::-webkit-progress-value]@forced-colors bg-color:CanvasText@[&::-moz-progress-bar]@forced-colors`;
 const PRIMARY = `bg-color:neutral-150@[&::-webkit-progress-bar] bg-color:primary-900@[&::-webkit-progress-value] bg-color:primary-900@[&::-moz-progress-bar] ${FORCED_NATIVE}`;
-const DANGER = `bg-color:neutral-150@[&::-webkit-progress-bar] bg-color:failure-900@[&::-webkit-progress-value] bg-color:failure-900@[&::-moz-progress-bar] ${FORCED_NATIVE}`;
+const WARNING = `bg-color:neutral-150@[&::-webkit-progress-bar] bg-color:warning-900@[&::-webkit-progress-value] bg-color:warning-900@[&::-moz-progress-bar] ${FORCED_NATIVE}`;
 
 function LiveProgress() {
   const [value, setValue] = useState(20);
@@ -58,8 +58,10 @@ const rows = [
       caption: "Vendor track and value selectors can use a different palette.",
       node: (
         <div className="stack-column gap:2 w:[18rem] max-w:100%">
-          <progress aria-label="Storage used" className={`progress ${DANGER}`} max={100} value={92} />
-          <p className={`m:0 label-1x ${tone.muted}`}>The same geometry, a different palette, written on the element.</p>
+          <progress aria-describedby="storage-used-note" aria-label="Storage used" className={`progress ${WARNING}`} max={100} value={92} />
+          <p className={`m:0 prose-2x ${tone.muted}`} id="storage-used-note">
+            92% of storage used. Uploads stop at 100%.
+          </p>
         </div>
       ),
     },

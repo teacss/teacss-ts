@@ -6,7 +6,7 @@ import usage from "./collapse.usage.json";
 
 /** Collapse composes native open; component-managed state attaches the open looks to its own trigger. */
 const SURFACE = "border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
-const BODY = "label-1x text-color:neutral-900";
+const BODY = "prose-2x text-color:neutral-900";
 
 function DataOpenCollapse() {
   const contentId = useId();

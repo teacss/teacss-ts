@@ -61,11 +61,11 @@ const rows = [
         <div className="stack-column gap:3 w:[28rem] max-w:100%">
           <div className="alert alert--failure" role="alert">
             <div>
-              <h3 className="alert-title">Delete failed</h3>
-              <p className="alert-description">The record is locked by another reviewer.</p>
+              <h3 className="alert-title">Couldn’t delete “Q3 budget”</h3>
+              <p className="alert-description">Grace Hopper is reviewing it. You can delete it after the review closes.</p>
             </div>
-            <button className="btn btn--failure" type="button">
-              Delete anyway
+            <button className="btn btn--outline" type="button">
+              View review
             </button>
           </div>
           <div className="alert alert--warning">

@@ -4,7 +4,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import usage from "./popover.usage.json";
 
-const SURFACE = "border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 shadow:$shadow-lg";
+const SURFACE = "text-color:neutral-950";
 const PLACEMENTS = [
   "popover-content--block-start",
   "popover-content--block-start-inline-start",
@@ -70,7 +70,7 @@ function LivePopover() {
                 This native popover keeps light dismissal and Escape behavior in the browser.
               </p>
             </div>
-            <button className={`btn btn--outline`} popoverTarget="popover-demo" popoverTargetAction="hide" ref={closeButton} type="button">
+            <button className={`btn btn--minimal`} popoverTarget="popover-demo" popoverTargetAction="hide" ref={closeButton} type="button">
               Close
             </button>
           </div>

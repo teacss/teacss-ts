@@ -11,14 +11,24 @@ const ON = "bg-color:primary-900@checked border-color:transparent@checked text-c
 function AriaSwitch() {
   const [checked, setChecked] = useState(true);
 
-  return <button aria-checked={checked} aria-label="Automatic updates" className={`toggle ${TRACK} ${KNOB}`} onClick={() => setChecked((current) => !current)} role="switch" type="button" />;
+  return (
+    <span className={`field-row ${tone.text}`}>
+      <button aria-checked={checked} aria-labelledby="toggle-aria-updates" className={`toggle ${TRACK} ${KNOB}`} onClick={() => setChecked((current) => !current)} role="switch" type="button" />
+      <span id="toggle-aria-updates">Automatic updates</span>
+    </span>
+  );
 }
 
 const rows = [
   specimenRow("toggle", [
     {
       caption: "toggle · bg-color:currentColor@::before — A native checkbox rendered as a switch",
-      node: <input aria-label="Notifications" className={`toggle ${TRACK} ${KNOB}`} defaultChecked type="checkbox" />,
+      node: (
+        <label className={`field-row ${tone.text}`}>
+          <input className={`toggle ${TRACK} ${KNOB}`} defaultChecked type="checkbox" />
+          Email notifications
+        </label>
+      ),
     },
   ]),
   specimenRow("ARIA switch", [
@@ -33,17 +43,36 @@ const rows = [
       caption: "disabled · disabled and checked — Native disabled switch states",
       node: (
         <>
-          <input aria-label="Disabled, off" className={`toggle ${TRACK} ${KNOB}`} disabled type="checkbox" />
-          <input aria-label="Disabled, on" className={`toggle ${TRACK} ${KNOB} ${ON}`} defaultChecked disabled type="checkbox" />
+          <div className="stack-column gap:1">
+            <label className={`field-row ${tone.text}`}>
+              <input aria-describedby="toggle-receipts-reason" className={`toggle ${TRACK} ${KNOB}`} disabled type="checkbox" />
+              Read receipts
+            </label>
+            <p className={`prose-2x m:0 ${tone.muted}`} id="toggle-receipts-reason">
+              Your admin turned off read receipts for this workspace.
+            </p>
+          </div>
+          <div className="stack-column gap:1">
+            <label className={`field-row ${tone.text}`}>
+              <input aria-describedby="toggle-audit-reason" className={`toggle ${TRACK} ${KNOB} ${ON}`} defaultChecked disabled type="checkbox" />
+              Audit log
+            </label>
+            <p className={`prose-2x m:0 ${tone.muted}`} id="toggle-audit-reason">
+              Audit logging is required on the Enterprise plan.
+            </p>
+          </div>
         </>
       ),
     },
     {
       caption: ":has(> input:checked) — Only the track's direct input controls its checked appearance",
       node: (
-        <label className={`toggle ${TRACK} ${KNOB}`}>
-          <input aria-label="Wrapped input" className="appearance:none w:0 h:0 m:0 p:0 border-width:0" defaultChecked type="checkbox" />
-        </label>
+        <div className={`field-row ${tone.text}`}>
+          <label className={`toggle ${TRACK} ${KNOB}`}>
+            <input aria-labelledby="toggle-wrapped-backup" className="appearance:none w:0 h:0 m:0 p:0 border-width:0" defaultChecked type="checkbox" />
+          </label>
+          <span id="toggle-wrapped-backup">Nightly backup</span>
+        </div>
       ),
     },
   ]),
@@ -51,9 +80,17 @@ const rows = [
     {
       caption: ":has(> input:disabled) — A disabled direct input dims its visible track",
       node: (
-        <label className={`toggle ${TRACK} ${KNOB}`}>
-          <input aria-label="Disabled wrapped input" className="appearance:none w:0 h:0 m:0 p:0 border-width:0" defaultChecked disabled type="checkbox" />
-        </label>
+        <div className="stack-column gap:1">
+          <div className={`field-row ${tone.text}`}>
+            <label className={`toggle ${TRACK} ${KNOB}`}>
+              <input aria-describedby="toggle-wrapped-reason" aria-labelledby="toggle-wrapped-retention" className="appearance:none w:0 h:0 m:0 p:0 border-width:0" defaultChecked disabled type="checkbox" />
+            </label>
+            <span id="toggle-wrapped-retention">Keep deleted files for 30 days</span>
+          </div>
+          <p className={`prose-2x m:0 ${tone.muted}`} id="toggle-wrapped-reason">
+            Your retention policy requires this.
+          </p>
+        </div>
       ),
     },
   ]),
@@ -64,12 +101,12 @@ const rows = [
       node: (
         <>
           <label className={`stack-row gap:2 ${tone.text}`} dir="ltr">
-            <input aria-label="Left-to-right switch" className={`toggle ${TRACK} ${KNOB} ${ON}`} defaultChecked type="checkbox" />
-            LTR
+            <input className={`toggle ${TRACK} ${KNOB} ${ON}`} defaultChecked type="checkbox" />
+            Show my status
           </label>
-          <label className={`stack-row gap:2 ${tone.text}`} dir="rtl">
-            <input aria-label="Right-to-left switch" className={`toggle ${TRACK} ${KNOB} ${ON}`} defaultChecked type="checkbox" />
-            RTL
+          <label className={`stack-row gap:2 ${tone.text}`} dir="rtl" lang="ar">
+            <input className={`toggle ${TRACK} ${KNOB} ${ON}`} defaultChecked type="checkbox" />
+            إظهار حالتي
           </label>
         </>
       ),

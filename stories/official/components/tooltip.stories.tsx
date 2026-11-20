@@ -1,10 +1,10 @@
-import { Canvas, specimenRow, tone } from "@teacss/storybooks";
+import { Canvas, specimenRow } from "@teacss/storybooks";
 import { useEffect, useId, useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import usage from "./tooltip.usage.json";
 
-const BUBBLE = "bg-color:neutral-100 text-color:neutral-950 border-color:neutral-500";
+const BUBBLE = "text-color:neutral-950";
 const SLOT = "ali:center juc:center w:[24rem] min-w:[24rem] h:[14rem]";
 
 function HoverTooltip() {
@@ -62,9 +62,9 @@ function StaticTooltip({ hidden, id, label, labelLang, message, placement }: { h
     >
       <Canvas className={SLOT}>
         <span className="tooltip">
-          <span aria-describedby={hidden ? undefined : id} className={`label-2x font-weight:5x ${tone.text}`} lang={labelLang}>
+          <button aria-describedby={hidden ? undefined : id} className="btn btn--outline" lang={labelLang} type="button">
             {label}
-          </span>
+          </button>
           <span className={`tooltip-content max-w:[min(16rem,calc(100cqi_-_2rem))] ${placement} ${BUBBLE}`} hidden={hidden || undefined} id={id} role="tooltip">
             {message}
           </span>
