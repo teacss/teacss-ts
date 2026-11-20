@@ -1,7 +1,7 @@
 {
-  "file-input": "A native file input sized like other controls.",
+  "file-input": "A native file input sized like other controls; accept only filters the picker, so check type and size when the file arrives.",
   "dropzone": "An area that accepts dropped files and opens the file picker on click.",
-  "dropzone-input": "The invisible file input that covers the zone.",
+  "dropzone-input": "The invisible file input that covers the zone; accept only filters the picker, so check type and size when the file arrives.",
   "dropzone-content": "The prompt: an icon and instructions.",
   "dropzone-selection": "The names of the chosen files."
 }

@@ -4,7 +4,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import usage from "./modal.usage.json";
 
-const SURFACE = "border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
+const SURFACE = "text-color:neutral-950";
 const ACTION = "btn white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm p-y:2 max-w:100%";
 
 const FLATTENED = "pos:static d:grid i:auto m:0 w:100% max-h:none";
@@ -28,18 +28,21 @@ function LiveModal() {
       >
         <div className="modal-header">
           <h2 className="modal-title" id="modal-demo-title">
-            Delete workspace
+            Delete workspace “Acme”?
           </h2>
-          <p className={`prose-2x m:0 ${tone.text}`}>This cannot be undone. Everything in the workspace goes with it.</p>
+          <p className={`prose-2x m:0 ${tone.text}`}>This deletes 4 projects and 312 files. You can’t undo this.</p>
         </div>
         <form method="dialog" className="stack-column gap:8">
           <div className="modal-body field">
             <label className="field-label" htmlFor="workspace-name">
-              Workspace name
+              Workspace name{" "}
+              <span aria-hidden="true" className={`font-weight:4x ${tone.muted}`}>
+                Required
+              </span>
             </label>
-            <input aria-describedby="workspace-name-hint" className={`field-base ${tone.input}`} id="workspace-name" pattern="TeaCSS" required />
+            <input aria-describedby="workspace-name-hint" className={`field-base ${tone.input}`} id="workspace-name" pattern="Acme" required />
             <p className={`m:0 label-1x ${tone.muted}`} id="workspace-name-hint">
-              Enter “TeaCSS” to confirm.
+              Enter “Acme” to confirm.
             </p>
           </div>
           <div className="modal-footer pos:static@!sm bg-color:neutral-100">
@@ -70,17 +73,20 @@ const rows = [
       node: (
         <div className={`modal ${FLATTENED} ${SURFACE} max-w:[28rem]`}>
           <div className="modal-header">
-            <h2 className="modal-title">Delete workspace</h2>
-            <p className={`prose-2x m:0 ${tone.text}`}>This cannot be undone.</p>
+            <h2 className="modal-title">Delete workspace “Acme”?</h2>
+            <p className={`prose-2x m:0 ${tone.text}`}>This deletes 4 projects and 312 files. You can’t undo this.</p>
           </div>
           <form method="dialog" className="stack-column gap:8">
             <div className="modal-body field">
               <label className="field-label" htmlFor="flattened-workspace-name">
-                Workspace name
+                Workspace name{" "}
+                <span aria-hidden="true" className={`font-weight:4x ${tone.muted}`}>
+                  Required
+                </span>
               </label>
-              <input aria-describedby="flattened-workspace-name-hint" className={`field-base ${tone.input}`} id="flattened-workspace-name" pattern="TeaCSS" required />
+              <input aria-describedby="flattened-workspace-name-hint" className={`field-base ${tone.input}`} id="flattened-workspace-name" pattern="Acme" required />
               <p className={`m:0 label-1x ${tone.muted}`} id="flattened-workspace-name-hint">
-                Enter “TeaCSS” to confirm.
+                Enter “Acme” to confirm.
               </p>
             </div>
             <div className="modal-footer pos:static@!sm bg-color:neutral-100">

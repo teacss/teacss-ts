@@ -8,7 +8,7 @@ const LINK = "text-color:neutral-900 label-2x";
 const CURRENT = "text-color:neutral-950 label-2x font-weight:5x";
 const BRAND = "navbar-brand text-color:neutral-950";
 const BRAND_TEXT = "font-weight:6x text-color:neutral-950";
-const CLIP = "min-w:0 text-truncate";
+const WRAP = "min-w:0 overflow-wrap:anywhere";
 const NAVBAR = "navbar flex-direction:column flex-direction:row@container-min-[30rem]";
 const START = "navbar-start w:100% w:50%@container-min-[30rem]";
 const END = "navbar-end w:100% w:50%@container-min-[30rem]";
@@ -77,12 +77,12 @@ const rows = [
   ]),
   specimenRow("min-inline-size:0", [
     {
-      caption: "A long brand truncates without displacing the centre.",
+      caption: "A long brand wraps without displacing the centre.",
       node: (
         <div className="w:[34rem] max-w:100% container-type:inline-size">
           <div className={`${NAVBAR} ${BAR}`}>
             <div className={START}>
-              <span className={`${BRAND_TEXT} ${CLIP}`}>An unreasonably long product name that will not fit</span>
+              <span className={`${BRAND_TEXT} ${WRAP}`}>An unreasonably long product name that will not fit</span>
             </div>
             <span className={`${CENTER} ${BRAND_TEXT}`}>Centre</span>
             <div className={END}>
@@ -123,7 +123,7 @@ const meta = preview.meta({
   ...officialStory(
     "official-components--navbar",
     rows,
-    ["named-primary-navigation-regions-stack-below-a-30rem-container-and-balance-horiz", "in-wide-containers-equal-end-regions-keep-the-centre-stable-when-their-content-d", "a-long-brand-truncates-without-displacing-the-centre", "two-regions-split-a-wide-bar-when-no-centre-region-is-present-narrow-containers"],
+    ["named-primary-navigation-regions-stack-below-a-30rem-container-and-balance-horiz", "in-wide-containers-equal-end-regions-keep-the-centre-stable-when-their-content-d", "a-long-brand-wraps-without-displacing-the-centre", "two-regions-split-a-wide-bar-when-no-centre-region-is-present-narrow-containers"],
     usage,
     "navbar",
   ),

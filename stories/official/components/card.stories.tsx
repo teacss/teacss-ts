@@ -16,10 +16,10 @@ const rows = [
         <div className={`${CARD} ${tone.text} w:[22rem] max-w:100%`}>
           <div className={HEADER}>
             <h3 className="card-title">Project settings</h3>
-            <p className={`card-description label-1x ${tone.muted}`}>Manage how this project is configured.</p>
+            <p className={`card-description prose-1x ${tone.muted}`}>Manage how this project is configured.</p>
             <button
               aria-label="More project actions"
-              className={`card-action grid-column-start:1 grid-column-start:2@container-min-[20rem] grid-row-start:auto grid-row-start:1@container-min-[20rem] grid-row-end:auto grid-row-end:[span_2]@container-min-[20rem] jus:start jus:end@container-min-[20rem] btn aspect-ratio:square p-x:0 btn--outline`}
+              className={`card-action grid-column-start:1 grid-column-start:2@container-min-[20rem] grid-row-start:auto grid-row-start:1@container-min-[20rem] grid-row-end:auto grid-row-end:[span_2]@container-min-[20rem] jus:start jus:end@container-min-[20rem] btn aspect-ratio:square p-x:0 btn--minimal`}
               type="button"
             >
               <span aria-hidden="true">…</span>
@@ -27,7 +27,7 @@ const rows = [
           </div>
           <div className={BODY}>Body content sits under the header and carries the block's inline padding.</div>
           <div className="card-footer p-x:3 p-x:6@container-min-[20rem]">
-            <button className={`${ACTION} border-color:neutral-500`} type="button">
+            <button className={`${ACTION} btn--minimal`} type="button">
               Cancel
             </button>
             <button className={`${ACTION} btn--primary`} type="button">
@@ -45,7 +45,7 @@ const rows = [
         <div className={`${CARD} ${tone.text} w:[22rem] max-w:100%`}>
           <div className={HEADER}>
             <h3 className="card-title">Rendered as an h3</h3>
-            <p className={`card-description label-1x ${tone.muted}`}>The title keeps the component's size and line height.</p>
+            <p className={`card-description prose-1x ${tone.muted}`}>The title keeps the component's size and line height.</p>
           </div>
         </div>
       ),
@@ -60,7 +60,7 @@ const rows = [
             <div className="card-title">
               <h3>Passed in as a slot</h3>
             </div>
-            <p className={`card-description label-1x ${tone.muted}`}>Standard resets heading appearance; the h3 keeps its semantic level while card-title sets its presentation.</p>
+            <p className={`card-description prose-1x ${tone.muted}`}>Standard resets heading appearance; the h3 keeps its semantic level while card-title sets its presentation.</p>
           </div>
         </div>
       ),
@@ -95,7 +95,7 @@ const rows = [
           <figure className="card-media min-h:[9rem] h:[9rem]@container-min-[20rem] rd:4x bg-color:neutral-150">
             <figcaption className="card-overlay pos:static pos:absolute@container-min-[20rem] bg-color:neutral-950/85 text-color:neutral-100">
               <strong>Autumn release</strong>
-              <span className="label-1x">Media may be an image, video, picture, or SVG.</span>
+              <span className="prose-1x">Media may be an image, video, picture, or SVG.</span>
             </figcaption>
           </figure>
         </div>
@@ -106,12 +106,12 @@ const rows = [
       node: (
         <div className="w:[26rem] max-w:100% container-type:inline-size">
           <div className={`card card--side@container-min-[24rem] ${tone.text} w:100%`}>
-            <figure className="card-media center-flex w:100% w:[8rem]@container-min-[24rem] min-h:[6rem] bg-color:neutral-150">
+            <figure className="card-media center-flex w:100% w:[8rem]@container-min-[24rem] max-w:100% min-h:[6rem] bg-color:neutral-150">
               <div className="center-flex h:100% label-1x text-color:neutral-900">media</div>
             </figure>
             <div className={BODY}>
               <h3 className="card-title">Side card</h3>
-              <p className={`m:0 label-1x ${tone.muted}`}>Wide containers place media beside the content.</p>
+              <p className={`m:0 prose-1x ${tone.muted}`}>Wide containers place media beside the content.</p>
             </div>
           </div>
         </div>

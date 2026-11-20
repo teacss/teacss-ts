@@ -35,7 +35,7 @@ const rows = [
           </label>
           <input accept="image/png,image/jpeg" aria-describedby="file-avatar-hint" className={`file-input ${tone.input} ${BUTTON}`} id="file-avatar" type="file" />
           <p className={`field-hint ${tone.muted}`} id="file-avatar-hint">
-            PNG or JPEG. Validate file size in your upload handler.
+            PNG or JPEG, up to 10 MB.
           </p>
         </div>
       ),
@@ -50,10 +50,15 @@ const rows = [
       captionKind: "text",
       caption: "disabled nested input — unavailable dropzone state",
       node: (
-        <label className={`dropzone border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[24rem] max-w:100%`}>
-          <input className="dropzone-input" disabled type="file" />
-          <span className="dropzone-content">Uploads unavailable</span>
-        </label>
+        <div className="stack-column gap:2 w:[24rem] max-w:100%">
+          <label className="dropzone border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:100%">
+            <input aria-describedby="dropzone-disabled-reason" className="dropzone-input" disabled type="file" />
+            <span className="dropzone-content">Uploads unavailable</span>
+          </label>
+          <p className={`field-hint ${tone.muted}`} id="dropzone-disabled-reason">
+            This project has used its 5 GB of storage. Delete files to upload more.
+          </p>
+        </div>
       ),
     },
   ]),
@@ -62,21 +67,21 @@ const rows = [
       caption: "painted and unpainted native selector buttons",
       node: (
         <>
-          <input aria-label="Painted selector button" className={`file-input ${tone.input} ${BUTTON} w:[16rem]`} type="file" />
-          <input aria-label="Unpainted selector button" className={`file-input ${tone.input} w:[16rem]`} type="file" />
+          <input aria-label="Painted selector button" className={`file-input ${tone.input} ${BUTTON} w:[16rem] max-w:100%`} type="file" />
+          <input aria-label="Unpainted selector button" className={`file-input ${tone.input} w:[16rem] max-w:100%`} type="file" />
         </>
       ),
     },
     {
       caption: "consumer-provided selector divider colour",
-      node: <input aria-label="Divider between button and field" className={`file-input ${tone.input} border-color:failure-900@[&::file-selector-button] w:[16rem]`} type="file" />,
+      node: <input aria-label="Divider between button and field" className={`file-input ${tone.input} border-color:failure-900@[&::file-selector-button] w:[16rem] max-w:100%`} type="file" />,
     },
   ]),
   specimenRow("direction", [
     {
       caption: 'dir="rtl" — m-e:3 and border-e-width:1 are logical, so the button and its divider move to the right together',
       node: (
-        <div dir="rtl" className="w:[16rem]">
+        <div dir="rtl" className="w:[16rem] max-w:100%">
           <input aria-label="Right to left file input" className={`file-input ${tone.input} ${BUTTON}`} type="file" />
         </div>
       ),
@@ -87,8 +92,24 @@ const rows = [
       caption: "disabled · aria-disabled — both dim the whole shell; the ARIA example stays focusable while blockActivation prevents the file picker",
       node: (
         <>
-          <input aria-label="Disabled file input" className={`file-input ${tone.input} ${BUTTON} w:[16rem]`} disabled type="file" />
-          <input aria-disabled="true" aria-label="Aria-disabled file input" className={`file-input ${tone.input} ${BUTTON} w:[16rem]`} onClick={blockActivation} type="file" />
+          <div className="field w:[16rem] max-w:100%">
+            <label className={`field-label ${tone.text}`} htmlFor="file-contract">
+              Signed contract
+            </label>
+            <input aria-describedby="file-contract-reason" className={`file-input ${tone.input} ${BUTTON}`} disabled id="file-contract" type="file" />
+            <p className={`field-hint ${tone.muted}`} id="file-contract-reason">
+              Uploads open after legal approves the draft.
+            </p>
+          </div>
+          <div className="field w:[16rem] max-w:100%">
+            <label className={`field-label ${tone.text}`} htmlFor="file-invoice">
+              Invoice PDF
+            </label>
+            <input aria-disabled="true" aria-describedby="file-invoice-reason" className={`file-input ${tone.input} ${BUTTON}`} id="file-invoice" onClick={blockActivation} type="file" />
+            <p className={`field-hint ${tone.muted}`} id="file-invoice-reason">
+              This invoice is paid, so its file is locked.
+            </p>
+          </div>
         </>
       ),
     },

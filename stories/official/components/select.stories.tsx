@@ -69,10 +69,10 @@ const rows = [
       caption: "min-height — The same base supports single-row selects and listboxes.",
       node: (
         <>
-          <select className={`select ${tone.input} w:[13rem]`} defaultValue="melbourne" aria-label="Single-row select">
+          <select className={`select ${tone.input} w:[13rem] max-w:100%`} defaultValue="melbourne" aria-label="Single-row select">
             <option value="melbourne">Melbourne, Victoria, Australia</option>
           </select>
-          <select className={`select ${tone.input} w:[13rem]`} defaultValue={["chrome", "safari"]} multiple aria-label="Multi-row select" size={4}>
+          <select className={`select ${tone.input} w:[13rem] max-w:100%`} defaultValue={["chrome", "safari"]} multiple aria-label="Multi-row select" size={4}>
             <option value="chrome">Chrome</option>
             <option value="firefox">Firefox</option>
             <option value="safari">Safari</option>
@@ -86,7 +86,7 @@ const rows = [
     {
       caption: "text-overflow:ellipsis — Long selected values stay on one line.",
       node: (
-        <select className={`select ${tone.input} w:[11rem]`} defaultValue="long" aria-label="Long option">
+        <select className={`select ${tone.input} w:[11rem] max-w:100%`} defaultValue="long" aria-label="Long option">
           <option value="long">A deployment region with an unreasonably long name</option>
           <option value="short">us-east-1</option>
         </select>
@@ -97,7 +97,7 @@ const rows = [
     {
       caption: "dir=rtl — Logical padding keeps the indicator at the trailing edge.",
       node: (
-        <div className="w:[13rem]" dir="rtl">
+        <div className="w:[13rem] max-w:100%" dir="rtl">
           <select className={`select ${tone.input}`} defaultValue="two" aria-label="Right to left select">
             <option value="one" lang="ar">
               الخيار الأول
@@ -115,23 +115,40 @@ const rows = [
       caption: "disabled · aria-disabled — Both states remain visibly unavailable.",
       node: (
         <>
-          <select className={`select ${tone.input} w:[13rem]`} defaultValue="locked" disabled aria-label="Disabled select">
-            <option value="locked">Locked to this plan</option>
-            <option value="upgrade">Upgrade required</option>
-          </select>
-          <select
-            aria-disabled="true"
-            className={`select ${tone.input} w:[13rem]`}
-            defaultValue="locked"
-            aria-label="Aria-disabled select"
-            onKeyDown={specimenHandler((event: KeyboardEvent<HTMLSelectElement>) => {
-              if (event.key.length === 1 || ["Enter", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key)) blockActivation(event);
-            }, '(event) => { if (event.key.length === 1 || ["Enter", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key)) event.preventDefault(); }')}
-            onPointerDown={blockActivation}
-          >
-            <option value="locked">Locked to this plan</option>
-            <option value="upgrade">Upgrade required</option>
-          </select>
+          <div className="field w:[13rem] max-w:100%">
+            <label className={`field-label ${tone.text}`} htmlFor="select-plan">
+              Plan
+            </label>
+            <select aria-describedby="select-plan-reason" className={`select ${tone.input}`} defaultValue="team" disabled id="select-plan">
+              <option value="team">Team</option>
+              <option value="enterprise">Enterprise</option>
+            </select>
+            <p className={`field-hint ${tone.muted}`} id="select-plan-reason">
+              Your plan is set by your contract until 1 Jan 2027.
+            </p>
+          </div>
+          <div className="field w:[13rem] max-w:100%">
+            <label className={`field-label ${tone.text}`} htmlFor="select-region">
+              Data region
+            </label>
+            <select
+              aria-disabled="true"
+              aria-describedby="select-region-reason"
+              className={`select ${tone.input}`}
+              defaultValue="eu"
+              id="select-region"
+              onKeyDown={specimenHandler((event: KeyboardEvent<HTMLSelectElement>) => {
+                if (event.key.length === 1 || ["Enter", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key)) blockActivation(event);
+              }, '(event) => { if (event.key.length === 1 || ["Enter", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key)) event.preventDefault(); }')}
+              onPointerDown={blockActivation}
+            >
+              <option value="eu">EU (Frankfurt)</option>
+              <option value="us">US (Virginia)</option>
+            </select>
+            <p className={`field-hint ${tone.muted}`} id="select-region-reason">
+              Contact support to move your data to another region.
+            </p>
+          </div>
         </>
       ),
     },
@@ -140,7 +157,7 @@ const rows = [
     {
       caption: "compact — a 24px select for filter rows and table cells",
       node: (
-        <select aria-label="Compact status filter" className={`select compact ${tone.input} w:[12rem]`} defaultValue="all">
+        <select aria-label="Compact status filter" className={`select compact ${tone.input} w:[12rem] max-w:100%`} defaultValue="all">
           <option value="all">All statuses</option>
           <option value="leased">Leased</option>
           <option value="vacant">Vacant</option>

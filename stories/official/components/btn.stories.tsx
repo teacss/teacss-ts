@@ -8,29 +8,86 @@ import loadingSource from "./ButtonLoading.tsx?raw";
 import usage from "./btn.usage.json";
 
 const variants = ["btn--primary", "btn--outline", "btn--neutral", "btn--minimal", "btn--general", "btn--success", "btn--warning", "btn--failure"];
+const plain = (text: string, label: string, variant: string) =>
+  [
+    text,
+    <div className="stack-column gap:2 ali:start">
+      <p className="prose-2x m:0">{text}</p>
+      <button className={`btn ${variant}`} type="button">
+        {label}
+      </button>
+    </div>,
+  ] as const;
 const contexts = [
-  ["Create a workspace for your team.", "Create workspace"],
-  ["Hairline surface style: an ordinary action with a neutral boundary.", "Edit profile"],
-  ["Layered surface style: an ordinary action with a neutral fill.", "Edit profile"],
-  ["A low-emphasis action beside the workspace details.", "View activity"],
-  ["Information: the scheduled maintenance window has changed.", "View details"],
-  ["Ready for approval: all required checks passed.", "Approve request"],
-  ["Warning: two services are still using the previous release.", "Deploy anyway"],
-  ["Danger zone: deleting this workspace permanently removes its data.", "Delete workspace"],
-];
+  plain("Create a workspace for your team.", "Create workspace", "btn--primary"),
+  plain("Hairline surface style: an ordinary action with a neutral boundary.", "Edit profile", "btn--outline"),
+  plain("Layered surface style: an ordinary action with a neutral fill.", "Edit profile", "btn--neutral"),
+  plain("A low-emphasis action beside the workspace details.", "View activity", "btn--minimal"),
+  [
+    "btn--general — inside the general alert it acts on",
+    <div className="alert alert--general w:[30rem] max-w:100%">
+      <div>
+        <h3 className="alert-title">New billing contact</h3>
+        <p className="alert-description">Invoices from 1 Dec go to finance@example.com.</p>
+      </div>
+      <button className="btn btn--general" type="button">
+        View details
+      </button>
+    </div>,
+  ],
+  [
+    "btn--success — the one state button of an approval, beside a minimal alternative",
+    <div className="surface-panel stack-column gap:3 p:4 w:[30rem] max-w:100%">
+      <h3 className="heading-3x m:0">Approve “Q3 budget”?</h3>
+      <p className="prose-2x m:0">Finance can spend up to USD 48,000 once you approve.</p>
+      <div className="stack-wrap gap:2">
+        <button className="btn btn--success" type="button">
+          Approve budget
+        </button>
+        <button className="btn btn--minimal" type="button">
+          Request changes
+        </button>
+      </div>
+    </div>,
+  ],
+  [
+    "btn--warning — inside the warning alert that states what proceeding ships",
+    <div className="alert alert--warning w:[30rem] max-w:100%">
+      <div>
+        <h3 className="alert-title">3 checks failed on build 412</h3>
+        <p className="alert-description">Deploying now ships the failing build to production.</p>
+      </div>
+      <button className="btn btn--warning" type="button">
+        Deploy anyway
+      </button>
+    </div>,
+  ],
+  [
+    "btn--failure — inside a confirmation dialog, with a minimal Cancel",
+    <div aria-describedby="btn-delete-body" aria-labelledby="btn-delete-title" className="surface-dialog stack-column gap:3 p:4 w:[30rem] max-w:100%" role="alertdialog">
+      <h3 className="heading-3x m:0" id="btn-delete-title">
+        Delete workspace “Acme”?
+      </h3>
+      <p className="prose-2x m:0" id="btn-delete-body">
+        This deletes 4 projects and 312 files. You can’t undo this.
+      </p>
+      <div className="stack-wrap gap:2 juc:end">
+        <button className="btn btn--minimal" type="button">
+          Cancel
+        </button>
+        <button className="btn btn--failure" type="button">
+          Delete workspace
+        </button>
+      </div>
+    </div>,
+  ],
+] as const;
 const rows = [
   ...variants.map((variant, index) =>
     specimenRow(variant, [
       {
         caption: contexts[index][0],
-        node: (
-          <div className="stack-column gap:2 ali:start">
-            <p className="prose-2x m:0">{contexts[index][0]}</p>
-            <button className={`btn ${variant}`} type="button">
-              {contexts[index][1]}
-            </button>
-          </div>
-        ),
+        node: contexts[index][1],
       },
     ]),
   ),

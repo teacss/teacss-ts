@@ -22,7 +22,7 @@ const rows = [
       caption: "table-scroll · table · table-row · table-body · table-footer · table-caption · table-numeric — A labelled, keyboard-scrollable data table",
       node: (
         // biome-ignore lint/a11y/noNoninteractiveTabindex: The overflow container must be keyboard-scrollable.
-        <section aria-label="Scrollable workspace members table" className={`table-scroll ${FRAME} w:[30rem]`} tabIndex={0}>
+        <section aria-label="Scrollable workspace members table" className={`table-scroll ${FRAME} w:[30rem] max-w:100%`} tabIndex={0}>
           <table className="table">
             <caption className={`table-caption ${tone.muted}`}>Workspace members</caption>
             <thead>
@@ -64,42 +64,45 @@ const rows = [
     {
       caption: "compact — rows stay 32px and the controls inside become 24px, leaving 4px above and below; put it on the table or on one cell. table-sort is the button inside a sortable header; it takes table-sort--ascending@in-aria-[sort=ascending] and table-sort--descending@in-aria-[sort=descending] from the header",
       node: (
-        <table className={`table compact ${FRAME} w:[30rem]`}>
-          <thead>
-            <tr className="table-row">
-              <th aria-sort="ascending" className={SEPARATOR} scope="col">
-                <button className="table-sort table-sort--ascending@in-aria-[sort=ascending] table-sort--descending@in-aria-[sort=descending]" type="button">
-                  Name
-                </button>
-              </th>
-              <th className={SEPARATOR} scope="col">
-                <button className="table-sort table-sort--ascending@in-aria-[sort=ascending] table-sort--descending@in-aria-[sort=descending]" type="button">
-                  Plan
-                </button>
-              </th>
-              <th className={`table-numeric ${SEPARATOR}`} scope="col">
-                Seats
-              </th>
-              <th className={SEPARATOR} scope="col">
-                <span className="sr-only">Actions</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody className="table-body">
-            {ROWS.slice(0, 3).map((row) => (
-              <tr className="table-row" key={row.name}>
-                <td className={SEPARATOR}>{row.name}</td>
-                <td className={SEPARATOR}>{row.plan}</td>
-                <td className={`table-numeric ${SEPARATOR}`}>{row.seats}</td>
-                <td className={SEPARATOR}>
-                  <button className={`btn btn--outline`} type="button">
-                    Edit
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: The overflow container must be keyboard-scrollable.
+        <section aria-label="Workspace seats by member" className={`table-scroll ${FRAME} w:[30rem] max-w:100%`} tabIndex={0}>
+          <table className="table compact">
+            <thead>
+              <tr className="table-row">
+                <th aria-sort="ascending" className={SEPARATOR} scope="col">
+                  <button className="table-sort table-sort--ascending@in-aria-[sort=ascending] table-sort--descending@in-aria-[sort=descending]" type="button">
+                    Name
                   </button>
-                </td>
+                </th>
+                <th className={SEPARATOR} scope="col">
+                  <button className="table-sort table-sort--ascending@in-aria-[sort=ascending] table-sort--descending@in-aria-[sort=descending]" type="button">
+                    Plan
+                  </button>
+                </th>
+                <th className={`table-numeric ${SEPARATOR}`} scope="col">
+                  Seats
+                </th>
+                <th className={SEPARATOR} scope="col">
+                  <span className="sr-only">Actions</span>
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="table-body">
+              {ROWS.slice(0, 3).map((row) => (
+                <tr className="table-row" key={row.name}>
+                  <td className={SEPARATOR}>{row.name}</td>
+                  <td className={SEPARATOR}>{row.plan}</td>
+                  <td className={`table-numeric ${SEPARATOR}`}>{row.seats}</td>
+                  <td className={SEPARATOR}>
+                    <button aria-label={`Edit ${row.name}`} className="btn btn--minimal" type="button">
+                      Edit
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
       ),
     },
   ]),
@@ -108,7 +111,7 @@ const rows = [
       caption: "table--pin-rows keeps the header and footer visible. table-cell--pinned keeps each member’s name visible when scrolling across columns.",
       node: (
         // biome-ignore lint/a11y/noNoninteractiveTabindex: The overflow container must be keyboard-scrollable.
-        <section aria-label="Scrollable pinned rows table" className={`table-scroll ${FRAME} w:[24rem] max-h:[13rem]`} tabIndex={0}>
+        <section aria-label="Scrollable pinned rows table" className={`table-scroll ${FRAME} w:[24rem] max-w:100% max-h:[13rem]`} tabIndex={0}>
           <table className="table table--pin-rows min-inline-size:[32rem]">
             <caption className="sr-only">Workspace members with pinned rows</caption>
             <thead>
@@ -153,7 +156,7 @@ const rows = [
       caption: "table--pin-cols — Keeps row headers visible during horizontal scrolling",
       node: (
         // biome-ignore lint/a11y/noNoninteractiveTabindex: The overflow container must be keyboard-scrollable.
-        <section aria-label="Scrollable pinned columns table" className={`table-scroll ${FRAME} w:[22rem]`} tabIndex={0}>
+        <section aria-label="Scrollable pinned columns table" className={`table-scroll ${FRAME} w:[22rem] max-w:100%`} tabIndex={0}>
           <table className="table table--pin-cols">
             <caption className="sr-only">Workspace members with pinned columns</caption>
             <thead>
@@ -201,19 +204,28 @@ const rows = [
     {
       caption: "treegrid-label · treegrid-toggle — rows indent by aria-level and the toggle turns its chevron with aria-expanded",
       node: (
-        <div className="table-scroll w:[28rem] max-w:100%">
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: The overflow container must be keyboard-scrollable.
+        <section aria-label="Scrollable budget lines" className="table-scroll w:[28rem] max-w:100%" tabIndex={0}>
           {/* biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: a treegrid is the ARIA pattern for a table whose rows expand. */}
           <table aria-label="Budget lines" className="table table--pin-cols" role="treegrid">
             <thead>
               <tr className="table-row bg-color:neutral-150">
                 <th scope="col">Line</th>
                 <th className="table-numeric" scope="col">
-                  Amount
+                  Amount (USD)
                 </th>
               </tr>
             </thead>
             <tbody className="table-body">
-              <tr aria-expanded="true" aria-level={1} aria-selected="false" className="table-row bg-color:neutral-100 bg-color:neutral-300@hover@hover-hover table-row--selected@aria-selected bg-color:primary-200@aria-selected bg-color:primary-300@aria-selected@hover@hover-hover">
+              <tr
+                aria-expanded="true"
+                aria-level={1}
+                aria-posinset={1}
+                aria-selected="false"
+                aria-setsize={1}
+                className="table-row bg-color:neutral-100 bg-color:neutral-300@hover@hover-hover table-row--selected@aria-selected bg-color:primary-200@aria-selected bg-color:primary-300@aria-selected@hover@hover-hover"
+                tabIndex={0}
+              >
                 <th scope="row">
                   <span className="treegrid-label">
                     <button aria-label="Collapse Operations" className="treegrid-toggle" type="button">
@@ -224,9 +236,9 @@ const rows = [
                     Operations
                   </span>
                 </th>
-                <td className="table-numeric">185,000.00</td>
+                <td className="table-numeric">17,400.00</td>
               </tr>
-              <tr aria-level={2} aria-selected="true" className="table-row bg-color:neutral-100 bg-color:neutral-300@hover@hover-hover table-row--selected@aria-selected bg-color:primary-200@aria-selected bg-color:primary-300@aria-selected@hover@hover-hover">
+              <tr aria-level={2} aria-posinset={1} aria-selected="true" aria-setsize={2} className="table-row bg-color:neutral-100 bg-color:neutral-300@hover@hover-hover table-row--selected@aria-selected bg-color:primary-200@aria-selected bg-color:primary-300@aria-selected@hover@hover-hover">
                 <th scope="row">
                   <span className="treegrid-label">
                     <span className="tree-spacer" />
@@ -235,9 +247,18 @@ const rows = [
                 </th>
                 <td className="table-numeric">5,000.00</td>
               </tr>
+              <tr aria-level={2} aria-posinset={2} aria-selected="false" aria-setsize={2} className="table-row bg-color:neutral-100 bg-color:neutral-300@hover@hover-hover table-row--selected@aria-selected bg-color:primary-200@aria-selected bg-color:primary-300@aria-selected@hover@hover-hover">
+                <th scope="row">
+                  <span className="treegrid-label">
+                    <span className="tree-spacer" />
+                    Lodging
+                  </span>
+                </th>
+                <td className="table-numeric">12,400.00</td>
+              </tr>
             </tbody>
           </table>
-        </div>
+        </section>
       ),
     },
   ]),

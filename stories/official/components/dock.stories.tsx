@@ -84,22 +84,27 @@ const rows = [
   ]),
   specimenRow("state", [
     {
-      caption: "disabled · aria-disabled — unavailable button states",
+      caption: "disabled · aria-disabled — unavailable button states with their reason linked by aria-describedby",
       node: (
-        <nav aria-label="Dock availability states" className={`dock ${tone.text} ${FLATTENED}`}>
-          <button className={`dock-item ${tone.muted}`} disabled type="button">
-            <HouseIcon />
-            <span className="dock-label">Disabled</span>
-          </button>
-          <button aria-disabled="true" className={`dock-item ${tone.muted}`} onClick={blockActivation} type="button">
-            <InboxIcon />
-            <span className="dock-label">Aria-disabled</span>
-          </button>
-          <button className={`dock-item ${tone.muted}`} type="button">
-            <SettingsIcon />
-            <span className="dock-label">Enabled</span>
-          </button>
-        </nav>
+        <div className="stack-column gap:2 w:[24rem] max-w:100%">
+          <nav aria-label="Project tools" className={`dock ${tone.text} pos:static w:100% border-width:1 rd:4x`}>
+            <button aria-describedby="dock-unavailable-reason" className={`dock-item ${tone.muted}`} disabled type="button">
+              <HouseIcon />
+              <span className="dock-label">Publish</span>
+            </button>
+            <button aria-describedby="dock-unavailable-reason" aria-disabled="true" className={`dock-item ${tone.muted}`} onClick={blockActivation} type="button">
+              <InboxIcon />
+              <span className="dock-label">Share</span>
+            </button>
+            <button className={`dock-item ${tone.muted}`} type="button">
+              <SettingsIcon />
+              <span className="dock-label">Preview</span>
+            </button>
+          </nav>
+          <p className={`prose-2x m:0 ${tone.muted}`} id="dock-unavailable-reason">
+            Publish and Share open after the review is approved.
+          </p>
+        </div>
       ),
     },
   ]),

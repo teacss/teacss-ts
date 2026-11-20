@@ -37,9 +37,6 @@ const rows = [
           <div className={`${LONG_LABEL_RULE} text-color:neutral-900`}>
             <span className="text-color:neutral-900 white-space:normal overflow-wrap:anywhere">neutral-900</span>
           </div>
-          <div className={`${LONG_LABEL_RULE} text-color:failure-900`}>
-            <span className="text-color:neutral-900 white-space:normal overflow-wrap:anywhere">failure-900</span>
-          </div>
         </div>
       ),
     },
@@ -71,12 +68,12 @@ const rows = [
       caption: "stack-column gap:4 above, gap:1 below — the divider ships no margin, so the parent's gap is the only spacing",
       node: (
         <>
-          <div className="stack-column gap:4 w:[10rem]">
+          <div className="stack-column gap:4 w:[10rem] max-w:100%">
             <div className={TILE}>content</div>
             <hr className={`divider ${RULE}`} />
             <div className={TILE}>content</div>
           </div>
-          <div className="stack-column gap:1 w:[10rem]">
+          <div className="stack-column gap:1 w:[10rem] max-w:100%">
             <div className={TILE}>content</div>
             <hr className={`divider ${RULE}`} />
             <div className={TILE}>content</div>

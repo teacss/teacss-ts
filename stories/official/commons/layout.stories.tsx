@@ -102,8 +102,14 @@ const rows = [
       caption: "scroll-inline and scroll-block follow the element's writing mode.",
       node: (
         <div className={`stack-row gap:2 ${FRAME}`}>
-          <div className="scroll-inline w:24">scroll-inline · a long inline sequence</div>
-          <div className="scroll-block h:12">scroll-block · a long block sequence</div>
+          {/* biome-ignore lint/a11y/noNoninteractiveTabindex: this labelled region scrolls and must be reachable from the keyboard. */}
+          <section aria-label="Inline scroll" className="scroll-inline ring@focus-visible w:24" tabIndex={0}>
+            scroll-inline · a long inline sequence
+          </section>
+          {/* biome-ignore lint/a11y/noNoninteractiveTabindex: this labelled region scrolls and must be reachable from the keyboard. */}
+          <section aria-label="Block scroll" className="scroll-block ring@focus-visible h:12" tabIndex={0}>
+            scroll-block · a long block sequence
+          </section>
         </div>
       ),
     },

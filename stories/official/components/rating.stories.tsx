@@ -57,7 +57,7 @@ function AriaRating() {
 
   return (
     <div className={FRAME}>
-      <div aria-label="Rate this release" className="rating text-color:warning-900" onKeyDown={onKeyDown} ref={group} role="radiogroup">
+      <div aria-label="Rate this release" className="rating text-color:primary-900" onKeyDown={onKeyDown} ref={group} role="radiogroup">
         {SCORES.map((value) => (
           // biome-ignore lint/a11y/useSemanticElements: this specimen exists to show the wrapper+svg variant, and an <input type="radio"> cannot carry an svg child; the native-radio form is the specimen above.
           <button aria-checked={score === value} aria-label={`${value} of 5`} className={`${RESET} ${SIZE}`} key={value} onClick={() => select(value)} role="radio" tabIndex={score === value ? 0 : -1} type="button">
@@ -75,14 +75,10 @@ const rows = [
       caption: "rating — Five container-bounded targets, at least 24px, reveal the selected score and preceding values.",
       node: (
         <>
-          <NativeRating className="text-color:warning-900" initialScore={3} label="Rate this article" name="rating-stars" />
-          <NativeRating className="text-color:warning-900" label="Rate this build" name="rating-unset" />
+          <NativeRating className="text-color:primary-900" initialScore={3} label="Rate this article" name="rating-stars" />
+          <NativeRating className="text-color:primary-900" label="Rate this build" name="rating-unset" />
         </>
       ),
-    },
-    {
-      caption: "appearance:none — Shape the decoration, not the input: keep native focus and a forced-colors radio fallback.",
-      node: <NativeRating className="text-color:success-900" initialScore={4} label="Rate this build, alternate color" name="rating-success" />,
     },
   ]),
   specimenRow("the child combinator", [
@@ -96,7 +92,7 @@ const rows = [
       caption: "read-only — One image description conveys the complete score.",
       node: (
         <div className={FRAME}>
-          <span aria-label="Rated 4 out of 5" className="rating text-color:warning-900" role="img">
+          <span aria-label="Rated 4 out of 5" className="rating text-color:primary-900" role="img">
             {SCORES.map((value) => (
               <span aria-current={value === 4 ? "true" : undefined} className={SIZE} key={value}>
                 <StarIcon aria-hidden="true" className={GLYPH} fill={value <= 4 ? "currentColor" : "none"} stroke="currentColor" />
@@ -113,7 +109,7 @@ const rows = [
       caption: "Consumer sizing — Enlarge every rating item while keeping all five inside the container.",
       node: (
         <div className={FRAME}>
-          <span aria-label="Rated 3 out of 5, larger" className="rating text-color:warning-900" role="img">
+          <span aria-label="Rated 3 out of 5, larger" className="rating text-color:primary-900" role="img">
             {SCORES.map((value) => (
               <span aria-current={value === 3 ? "true" : undefined} className={LARGE_SIZE} key={value}>
                 <StarIcon aria-hidden="true" className={GLYPH} fill={value <= 3 ? "currentColor" : "none"} stroke="currentColor" />
@@ -128,7 +124,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--rating", rows, [null, null, null, "read-only", "consumer-sizing"], usage, "rating"),
+  ...officialStory("official-components--rating", rows, [null, null, "read-only", "consumer-sizing"], usage, "rating"),
 });
 
 export const Rating = meta.story({ name: "rating" });

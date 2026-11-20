@@ -35,12 +35,11 @@ const rows = [
   ]),
   specimenRow("the single grid cell", [
     {
-      caption: "background, tint, and content share one grid cell",
+      caption: "background and content share one grid cell",
       node: (
         <section aria-labelledby="hero-layout-title" className="hero w:[36rem] max-w:100% min-h:[14rem] border-width:1 border-color:neutral-500 rd:4x overflow:hidden" id="hero-layout">
-          <div className="w:100% h:100% bg-color:general-900" />
-          <div className="w:100% h:100% bg-color:neutral-950/50" />
-          <div className="hero-content p:2@!sm flex-direction:column text-align:center text-color:neutral-100">
+          <div className="w:100% h:100% bg-color:primary-800" />
+          <div className="hero-content p:2@!sm flex-direction:column text-align:center text-color:primary-000">
             <h3 className="m:0 font-size:4x line-height:4x font-weight:7x" id="hero-layout-title">
               Layered hero
             </h3>
@@ -75,7 +74,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--hero", rows, ["hero-hero-content-hero-actions", "background-tint-and-content-share-one-grid-cell", "hero-content-direction-remains-consumer-owned"], usage, "hero"),
+  ...officialStory("official-components--hero", rows, ["hero-hero-content-hero-actions", "background-and-content-share-one-grid-cell", "hero-content-direction-remains-consumer-owned"], usage, "hero"),
 });
 
 export const Hero = meta.story({ name: "hero" });

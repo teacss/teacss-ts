@@ -812,9 +812,10 @@ describe("catalogue correctness", () => {
   test("loading status semantics stay outside the rotating glyph", () => {
     const story = readFileSync(join(STORIES, "components/loading.stories.tsx"), "utf8");
 
-    expect(story.match(/aria-label="Loading" className="loading-shell" role="status"/gu)?.length).toBe(3);
+    expect(story).not.toContain('aria-label="Loading"');
+    expect(story.match(/<span className="loading-shell" role="status">/gu)?.length).toBe(3);
     expect(story).not.toMatch(/className=\{`loading[^`]*`\} role="status"/u);
-    expect(story.match(/<span aria-label="Loading" className="loading-shell" role="status">\s*<(?:LoaderCircleIcon|span) aria-hidden="true"/gu)?.length).toBe(3);
+    expect(story.match(/<span className="loading-shell" role="status">\s*<(?:LoaderCircleIcon|span) aria-hidden="true"[\s\S]*?<span className="sr-only">Loading [^<]+<\/span>\s*<\/span>/gu)?.length).toBe(3);
   });
 
   test("list titles use headings inside flow containers", () => {
@@ -863,7 +864,7 @@ describe("catalogue correctness", () => {
     const story = readFileSync(join(STORIES, "components/modal.stories.tsx"), "utf8");
 
     expect(story.match(/<form[^>]*method="dialog"/gu)?.length).toBe(2);
-    expect(story.match(/pattern="TeaCSS"/gu)?.length).toBe(2);
+    expect(story.match(/pattern="Acme"/gu)?.length).toBe(2);
     expect(story.match(/required/gu)?.length).toBe(2);
     expect(story.match(/>\s*Delete workspace\s*</gu)?.length).toBeGreaterThanOrEqual(2);
     expect(story).not.toMatch(/>\s*Delete\s*</u);
@@ -1076,7 +1077,9 @@ describe("catalogue correctness", () => {
     expect(story.includes("max-w:100% overflow-wrap:anywhere text-align:center")).toEqual(true);
     expect(story.includes('aria-label="Horizontal layout example"')).toEqual(true);
     expect(story.includes('aria-label="Vertical layout example"')).toEqual(true);
-    expect(story.match(/tabIndex=\{0\}/gu)?.length).toEqual(2);
+    expect(story.includes('aria-label="Inline scroll"')).toEqual(true);
+    expect(story.includes('aria-label="Block scroll"')).toEqual(true);
+    expect(story.match(/tabIndex=\{0\}/gu)?.length).toEqual(4);
   });
 
   test("typography examples describe the current reset with readable notes", () => {
@@ -1334,7 +1337,9 @@ describe("catalogue correctness", () => {
 
     expect(story).toContain('<nav aria-label="Primary"');
     expect(story).toContain('<nav aria-label="Dock anatomy"');
-    expect(story).toContain('<nav aria-label="Dock availability states"');
+    expect(story).toContain('<nav aria-label="Project tools"');
+    expect(story.match(/aria-describedby="dock-unavailable-reason"/gu)?.length).toEqual(2);
+    expect(story).toContain('id="dock-unavailable-reason"');
     expect(story).toMatch(/<a aria-current="page"[^>]*href="#dock-home"/u);
     expect(story).not.toMatch(/<button aria-current="page"/u);
     expect(item).toContain("w:5@[:where(&)>svg]");
@@ -1387,7 +1392,8 @@ describe("catalogue correctness", () => {
     expect(story.includes("onChange={(event) => setFileName(event.currentTarget.files?.[0]?.name ?? null)}")).toEqual(true);
     expect(story.includes('{fileName ?? "No file selected"}')).toEqual(true);
     expect(story.includes("release-notes.pdf")).toEqual(false);
-    expect(story).toContain('<input className="dropzone-input" disabled type="file" />');
+    expect(story).toContain('<input aria-describedby="dropzone-disabled-reason" className="dropzone-input" disabled type="file" />');
+    expect(story).toContain('id="dropzone-disabled-reason"');
     expect(story).not.toMatch(/<input aria-label="(?:Upload release artifact|Disabled upload)" className="dropzone-input"/u);
   });
 
@@ -1529,7 +1535,7 @@ describe("catalogue correctness", () => {
     const story = readFileSync(join(STORIES, "components/divider.stories.tsx"), "utf8");
     const divider = shortcuts.divider ?? "";
     expect(story.includes("min-inline-size:0 overflow-wrap:anywhere text-align:center")).toEqual(true);
-    expect(story.match(/white-space:normal overflow-wrap:anywhere/gu)?.length).toEqual(3);
+    expect(story.match(/white-space:normal overflow-wrap:anywhere/gu)?.length).toEqual(2);
     expect(story.includes("gap:2 min-w:2@::before min-w:2@::after")).toEqual(true);
 
     expect(divider).toContain("border-width:0");

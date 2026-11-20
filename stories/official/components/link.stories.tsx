@@ -20,7 +20,8 @@ const rows = [
     {
       caption: "in a table cell — the same link inside a row header table",
       node: (
-        <div className="table-scroll w:[20rem] max-w:100%">
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: The overflow container must be keyboard-scrollable.
+        <section aria-label="Invoices" className="table-scroll w:[20rem] max-w:100%" tabIndex={0}>
           <table className="table">
             <tbody className="table-body">
               <tr className="table-row">
@@ -33,7 +34,7 @@ const rows = [
               </tr>
             </tbody>
           </table>
-        </div>
+        </section>
       ),
     },
   ]),

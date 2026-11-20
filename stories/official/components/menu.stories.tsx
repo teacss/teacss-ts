@@ -5,7 +5,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import usage from "./menu.usage.json";
 
-const PANEL = "surface-panel p:1 max-w:100% overflow-wrap:anywhere border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
+const PANEL = "surface-panel p:1 max-w:100% overflow-wrap:anywhere text-color:neutral-950";
 const ROW = "white-space:normal flex-wrap:wrap@!sm text-color:neutral-950";
 const SELECTED = "white-space:normal flex-wrap:wrap@!sm";
 const CHECKBOX_ITEMS = ["Show archived", "Show drafts"] as const;
@@ -196,18 +196,24 @@ const rows = [
   ]),
   specimenRow("state", [
     {
-      caption: "disabled · aria-disabled — unavailable native and discoverable disabled actions",
+      caption: "disabled · aria-disabled — unavailable native and discoverable disabled actions, each with its reason linked by aria-describedby",
       node: (
         <ul className={`menu ${PANEL} w:[14rem]`}>
           <li className="menu-item">
-            <button className={`menu-action ${ROW}`} disabled type="button">
+            <button aria-describedby="menu-trash-reason" className={`menu-action ${ROW}`} disabled type="button">
               Move to trash
             </button>
+            <p className={`label-1x m:0 p-x:3 p-b:1 ${tone.muted}`} id="menu-trash-reason">
+              Only the file owner can delete it.
+            </p>
           </li>
           <li className="menu-item">
-            <button aria-disabled="true" className={`menu-action ${ROW}`} onClick={blockActivation} type="button">
+            <button aria-describedby="menu-transfer-reason" aria-disabled="true" className={`menu-action ${ROW}`} onClick={blockActivation} type="button">
               Transfer ownership
             </button>
+            <p className={`label-1x m:0 p-x:3 p-b:1 ${tone.muted}`} id="menu-transfer-reason">
+              Add a second owner first.
+            </p>
           </li>
         </ul>
       ),

@@ -57,8 +57,10 @@ const rows = [
             <div className="list-content">
               <h3 className="list-title">Release 4.2</h3>
             </div>
-            <span className={`label-1x ${tone.muted}`}>2 hours ago</span>
-            <p className={`list-col-wrap m:0 label-1x ${tone.muted}`}>The description starts on its own row.</p>
+            <time className={`label-1x ${tone.muted}`} dateTime="2026-11-20T09:15Z" title="20 Nov 2026, 09:15 UTC">
+              2 hours ago
+            </time>
+            <p className={`list-col-wrap m:0 prose-1x ${tone.muted}`}>The description starts on its own row.</p>
           </li>
         </ul>
       ),

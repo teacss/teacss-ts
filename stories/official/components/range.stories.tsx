@@ -23,24 +23,41 @@ const rows = [
     {
       captionKind: "text",
       caption: "constant target — Height stays stable across breakpoints.",
-      node: <input aria-label="Cross-axis size is constant across breakpoints" className={`range ${ACCENT} w:[18rem]`} defaultValue={70} type="range" />,
+      node: <input aria-label="Cross-axis size is constant across breakpoints" className={`range ${ACCENT} w:[18rem] max-w:100%`} defaultValue={70} type="range" />,
     },
   ]),
   specimenRow("native accent", [
     {
       caption: "accent-color — Native rendering keeps its platform thumb and track.",
       node: (
-        <>
-          <input aria-label="Primary range" className={`range ${ACCENT} w:[16rem]`} defaultValue={55} type="range" />
-          <input aria-label="Destructive range" className="range accent-color:failure-900 w:[16rem]" defaultValue={55} type="range" />
-        </>
+        <div className="stack-column gap:3 w:[16rem] max-w:100%">
+          <div className="field">
+            <label className={`field-label ${tone.text}`} htmlFor="range-bass">
+              Bass
+            </label>
+            <input className={`range ${ACCENT}`} defaultValue={55} id="range-bass" type="range" />
+          </div>
+          <div className="field">
+            <label className={`field-label ${tone.text}`} htmlFor="range-treble">
+              Treble
+            </label>
+            <input className="range accent-color:neutral-950" defaultValue={55} id="range-treble" type="range" />
+          </div>
+        </div>
       ),
     },
   ]),
   specimenRow("range--vertical", [
     {
       caption: "range--vertical — The slider exposes its orientation and increases upward.",
-      node: <input aria-label="Vertical volume" aria-orientation="vertical" className={`range range--vertical ${ACCENT}`} defaultValue={65} type="range" />,
+      node: (
+        <div className="field ali:start">
+          <label className={`field-label ${tone.text}`} htmlFor="range-vertical-volume">
+            Volume
+          </label>
+          <input aria-orientation="vertical" className={`range range--vertical ${ACCENT}`} defaultValue={65} id="range-vertical-volume" type="range" />
+        </div>
+      ),
     },
   ]),
   specimenRow("measure", [
@@ -67,20 +84,37 @@ const rows = [
     {
       caption: "disabled · aria-disabled — Both states remain visibly unavailable.",
       node: (
-        <>
-          <input aria-label="Disabled range" className={`range ${ACCENT} w:[16rem]`} defaultValue={30} disabled type="range" />
-          <input
-            aria-disabled="true"
-            aria-label="ARIA-disabled range"
-            className={`range ${ACCENT} w:[16rem]`}
-            defaultValue={30}
-            onKeyDown={specimenHandler((event: KeyboardEvent<HTMLInputElement>) => {
-              if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key)) blockActivation(event);
-            }, '(event) => { if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key)) event.preventDefault(); }')}
-            onPointerDown={blockActivation}
-            type="range"
-          />
-        </>
+        <div className="stack-column gap:3 w:[16rem] max-w:100%">
+          <div className="field">
+            <label className={`field-label ${tone.text}`} htmlFor="range-brightness">
+              Brightness
+            </label>
+            <input aria-describedby="range-brightness-reason" className={`range ${ACCENT}`} defaultValue={30} disabled id="range-brightness" type="range" />
+            <p className={`field-hint ${tone.muted}`} id="range-brightness-reason">
+              Brightness follows the system setting.
+            </p>
+          </div>
+          <div className="field">
+            <label className={`field-label ${tone.text}`} htmlFor="range-contrast">
+              Contrast
+            </label>
+            <input
+              aria-describedby="range-contrast-reason"
+              aria-disabled="true"
+              className={`range ${ACCENT}`}
+              defaultValue={30}
+              id="range-contrast"
+              onKeyDown={specimenHandler((event: KeyboardEvent<HTMLInputElement>) => {
+                if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key)) blockActivation(event);
+              }, '(event) => { if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key)) event.preventDefault(); }')}
+              onPointerDown={blockActivation}
+              type="range"
+            />
+            <p className={`field-hint ${tone.muted}`} id="range-contrast-reason">
+              Turn off high contrast mode to adjust contrast.
+            </p>
+          </div>
+        </div>
       ),
     },
   ]),
