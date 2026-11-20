@@ -6,21 +6,20 @@ import { presetOfficial } from "../src";
 const generator = await createGenerator<Theme>({ presets: [presetStandard({ preflight: false }) as unknown as Preset<Theme>, presetOfficial()] });
 const css = async (tokens: string[]) => (await generator.generate(tokens, { preflights: false, minify: true })).css;
 
-it("the four everyday commons generate their declarations (teacss-rs#864)", async () => {
+it("three everyday commons generate their declarations (teacss-rs#864)", async () => {
   expect(await css(["outlined"])).toContain(".outlined{border-width:1px;border-color:var(--color-neutral-500);}");
   expect(await css(["stack-wrap"])).toContain(".stack-wrap{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;}");
   expect(await css(["hoverable"])).toContain("@media (hover: hover){.hoverable:hover:where(:not(:disabled,[aria-disabled=true])){background-color:var(--color-neutral-300);}}");
-  const wrap = await css(["control-wrap"]);
-  expect(wrap).toContain(".control-wrap{white-space:normal;}");
-  expect(wrap).toContain(":where(.control-wrap){min-block-size:var(--teacss-official-control-size,calc(var(--spacing) * 9));}");
 });
 
-it("controls set white-space:nowrap at zero specificity, so control-wrap wins", async () => {
+it("controls wrap a label that does not fit, and buttons stay within their container (teacss-rs#867)", async () => {
   for (const name of ["control-base", "btn", "tab", "menu-action", "pagination-link"]) {
     const sheet = await css([name]);
-    expect(sheet).toContain(`:where(.${name}){white-space:nowrap;}`);
-    expect(sheet).not.toMatch(new RegExp(`(?<!:where\\()\\.${name}\\{[^}]*white-space:nowrap`, "u"));
+    expect(sheet).toMatch(new RegExp(`\\.${name}\\{[^}]*white-space:normal;`, "u"));
+    expect(sheet).not.toContain("white-space:nowrap");
   }
+  expect(await css(["control-base"])).toMatch(/\.control-base\{[^}]*max-width:100%;/u);
+  expect(await css(["control-wrap"])).toEqual("");
 });
 
 it("the busy-button spinner centers its child, and an empty span centers its chevron (teacss-rs#865)", async () => {

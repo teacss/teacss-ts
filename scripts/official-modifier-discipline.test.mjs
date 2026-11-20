@@ -13,6 +13,9 @@ const roleVariants = new Set(["btn--primary", "btn--outline", "btn--neutral", "b
 const positionFamilies = ["indicator-item--", "tooltip-content--", "popover-content--", "sheet--", "carousel-control--", "dropdown--"];
 const smallLimit = 3;
 const stateAttributes = /data-(?:avatar-hidden|active|dragover|open|state|starting-style|ending-style|checked|disabled|highlighted|pressed)\b/u;
+// teacss-rs#867 (v35.1): the otp script already sets data-active on the caret's
+// slot, and the focus ring follows it from the one input.
+const ownedFocusRings = new Set(["otp: ring-solid@[&[data-ready]:has(>.otp-input:focus-visible):not(:has(.otp-slot[data-active]))]", "otp-slot: ring-solid@[.otp[data-ready]:has(>.otp-input:focus-visible)_&[data-active]]"]);
 
 const tokens = (body) => (Array.isArray(body) ? body.flatMap(tokens) : typeof body === "string" ? body.split(/\s+/u).filter(Boolean) : []);
 const entries = shortcuts.filter(([name]) => typeof name === "string");
@@ -35,7 +38,8 @@ export function inventedTriggers(list) {
           .slice(1)
           .some((condition) => stateAttributes.test(condition)),
       )
-      .map((token) => `${name}: ${token}`),
+      .map((token) => `${name}: ${token}`)
+      .filter((entry) => !ownedFocusRings.has(entry)),
   );
 }
 

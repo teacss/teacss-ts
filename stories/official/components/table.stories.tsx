@@ -62,16 +62,20 @@ const rows = [
   ]),
   specimenRow("compact · table-sort", [
     {
-      caption: "compact — rows stay 32px and the controls inside become 24px, leaving 4px above and below; put it on the table or on one cell. table-sort reserves the chevron slot; the consumer attaches table-sort--ascending@aria-[sort=ascending] and table-sort--descending@aria-[sort=descending]",
+      caption: "compact — rows stay 32px and the controls inside become 24px, leaving 4px above and below; put it on the table or on one cell. table-sort is the button inside a sortable header; it takes table-sort--ascending@in-aria-[sort=ascending] and table-sort--descending@in-aria-[sort=descending] from the header",
       node: (
         <table className={`table compact ${FRAME} w:[30rem]`}>
           <thead>
             <tr className="table-row">
-              <th aria-sort="ascending" className={`table-sort table-sort--ascending@aria-[sort=ascending] table-sort--descending@aria-[sort=descending] ${SEPARATOR}`} scope="col">
-                Name
+              <th aria-sort="ascending" className={SEPARATOR} scope="col">
+                <button className="table-sort table-sort--ascending@in-aria-[sort=ascending] table-sort--descending@in-aria-[sort=descending]" type="button">
+                  Name
+                </button>
               </th>
-              <th className={`table-sort table-sort--ascending@aria-[sort=ascending] table-sort--descending@aria-[sort=descending] ${SEPARATOR}`} scope="col">
-                Plan
+              <th className={SEPARATOR} scope="col">
+                <button className="table-sort table-sort--ascending@in-aria-[sort=ascending] table-sort--descending@in-aria-[sort=descending]" type="button">
+                  Plan
+                </button>
               </th>
               <th className={`table-numeric ${SEPARATOR}`} scope="col">
                 Seats
@@ -209,7 +213,7 @@ const rows = [
               </tr>
             </thead>
             <tbody className="table-body">
-              <tr aria-expanded="true" aria-level={1} aria-selected="false" className="table-row bg-color:neutral-100 bg-color:neutral-300@hover@hover-hover bg-color:primary-200@aria-selected bg-color:primary-300@aria-selected@hover@hover-hover">
+              <tr aria-expanded="true" aria-level={1} aria-selected="false" className="table-row bg-color:neutral-100 bg-color:neutral-300@hover@hover-hover table-row--selected@aria-selected bg-color:primary-200@aria-selected bg-color:primary-300@aria-selected@hover@hover-hover">
                 <th scope="row">
                   <span className="treegrid-label">
                     <button aria-label="Collapse Operations" className="treegrid-toggle" type="button">
@@ -222,7 +226,7 @@ const rows = [
                 </th>
                 <td className="table-numeric">185,000.00</td>
               </tr>
-              <tr aria-level={2} aria-selected="true" className="table-row bg-color:neutral-100 bg-color:neutral-300@hover@hover-hover bg-color:primary-200@aria-selected bg-color:primary-300@aria-selected@hover@hover-hover">
+              <tr aria-level={2} aria-selected="true" className="table-row bg-color:neutral-100 bg-color:neutral-300@hover@hover-hover table-row--selected@aria-selected bg-color:primary-200@aria-selected bg-color:primary-300@aria-selected@hover@hover-hover">
                 <th scope="row">
                   <span className="treegrid-label">
                     <span className="tree-spacer" />

@@ -2,14 +2,15 @@
   "table-scroll": "The wrapper that scrolls a wide table sideways.",
   "table": "A data table.",
   "table-row": "A row with a line under its cells.",
+  "table-row--selected": "Mark a selected row with a bar at the start of its first cell.",
   "table-body": "The tbody; it drops the line under the last row.",
   "table-footer": "The tfoot; it draws a line above its first row.",
   "table-numeric": "A cell of numbers: aligned to the end, never wrapped.",
-  "table-sort": "A sortable column header, with a sort arrow.",
-  "table-sort--ascending": "Point the arrow up; apply under aria-sort=ascending.",
-  "table-sort--descending": "Point the arrow down; apply under aria-sort=descending.",
   "table-caption": "The caption under the table.",
-  "table-cell--pinned": "Pin one cell's column when several columns stay in view.",
+  "table-sort": "The button inside a sortable column header, with a sort arrow.",
+  "table-sort--ascending": "Point the arrow up; apply when the header has aria-sort=ascending.",
+  "table-sort--descending": "Point the arrow down; apply when the header has aria-sort=descending.",
   "table--pin-rows": "Keep the header and footer in view while the body scrolls.",
-  "table--pin-cols": "Keep the row header column in view while the table scrolls sideways."
+  "table--pin-cols": "Keep the row header column in view while the table scrolls sideways.",
+  "table-cell--pinned": "Pin one cell's column when several columns stay in view."
 }

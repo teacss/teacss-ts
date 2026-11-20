@@ -23,7 +23,7 @@ export const fieldShortcuts: CustomShortcut[] = [
   [
     "field-group--inline",
     [
-      "grid-columns:[max-content_minmax(0,1fr)]@[.field-group&]",
+      "grid-columns:[fit-content(40%)_minmax(0,1fr)]@[.field-group&]",
       "ali:center@[.field-group&]",
       "gap-column:4@[.field-group&]",
       "gap-row:3@[.field-group&]",
@@ -33,6 +33,7 @@ export const fieldShortcuts: CustomShortcut[] = [
       "ali:center@[.field-group&_>_.field_>_.field-label]",
       "juc:end@[.field-group&_>_.field_>_.field-label]",
       "text-align:end@[.field-group&_>_.field_>_.field-label]",
+      "overflow-wrap:anywhere@[.field-group&_>_.field_>_.field-label]",
       "min-h:[var(--teacss-official-control-size,calc(var(--spacing)*8))]@[.field-group&_>_.field_>_.field-label]",
       "grid-column:2@[.field-group&_>_.field_>_:not(.field-label)]",
       "grid-column:2@[.field-group&_>_.field-row]",

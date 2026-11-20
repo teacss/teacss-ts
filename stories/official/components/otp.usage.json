@@ -1,5 +1,7 @@
 {
-  "otp": "A one-time code entry.",
-  "otp-slot": "The box for one character.",
-  "otp-separator": "A divider between groups of boxes."
+  "otp": "A one-time code entry: one input; with data-ready from your script, the input turns invisible over a row of slots.",
+  "otp-input": "The one input that holds the whole code; a spaced text field until the otp is data-ready.",
+  "otp-slots": "The row of slots, hidden from assistive technology; shown only when the otp is data-ready.",
+  "otp-slot": "The box that shows one character; your script copies it from the input.",
+  "otp-separator": "A divider between groups of slots."
 }
