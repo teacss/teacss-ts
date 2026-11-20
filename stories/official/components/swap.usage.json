@@ -1,8 +1,8 @@
 {
-  "swap": "Two faces that trade places when a hidden checkbox changes, such as a menu and close icon.",
+  "swap": "Faces that trade places when a hidden checkbox changes, such as a menu and close icon.",
   "swap-on": "The face shown while checked.",
   "swap-off": "The face shown while unchecked.",
-  "swap-indeterminate": "The face shown while indeterminate.",
+  "swap-indeterminate": "The face shown while a script sets the input's indeterminate property, as on a select-all checkbox with icon faces.",
   "swap--active": "Show the on face from your own state, without the input.",
   "swap--rotate": "Rotate the faces as they trade.",
   "swap--scale": "Scale the faces as they trade."
