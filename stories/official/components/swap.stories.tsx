@@ -1,50 +1,11 @@
 import { specimenRow } from "@teacss/storybooks";
 import { MenuIcon, XIcon } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import usage from "./swap.usage.json";
 
 const SURFACE = "border-width:1 border-color:neutral-500 rd:4x p:3 bg-color:neutral-100 text-color:neutral-950";
-type Tri = "off" | "on" | "mixed";
-const STATE_LABELS: Record<Tri, string> = { off: "Unsorted", on: "Ascending", mixed: "Descending" };
-
-function TriStateSwap() {
-  const ref = useRef<HTMLInputElement>(null);
-  const [state, setState] = useState<Tri>("off");
-
-  useEffect(() => {
-    const input = ref.current;
-    if (!input) return;
-    input.checked = state === "on";
-    input.indeterminate = state === "mixed";
-  }, [state]);
-
-  return (
-    <div className="stack-row flex-wrap:wrap gap:4">
-      <label className={`swap ${SURFACE} font-size:3x font-weight:5x`}>
-        <input aria-label={`Sort direction: ${STATE_LABELS[state]}`} onChange={(event) => setState(event.currentTarget.checked ? "on" : "off")} ref={ref} type="checkbox" />
-        <span aria-hidden="true" className="swap-off">
-          Unsorted
-        </span>
-        <span aria-hidden="true" className="swap-on">
-          Ascending
-        </span>
-        <span aria-hidden="true" className="swap-indeterminate">
-          Descending
-        </span>
-      </label>
-      <fieldset className="stack-row flex-wrap:wrap gap:1 border-width:0 m:0 p:0">
-        <legend className="sr-only">Set sort direction</legend>
-        {(["off", "on", "mixed"] as const).map((option) => (
-          <button aria-pressed={state === option} className={`btn btn--outline`} key={option} onClick={() => setState(option)} type="button">
-            {STATE_LABELS[option]}
-          </button>
-        ))}
-      </fieldset>
-    </div>
-  );
-}
 
 function ActiveSwap() {
   const [active, setActive] = useState(false);
@@ -131,10 +92,29 @@ const rows = [
       ),
     },
   ]),
-  specimenRow("swap-indeterminate", [
+  specimenRow("sort direction", [
     {
-      caption: "swap-indeterminate — A third face for the mixed checkbox state",
-      node: <TriStateSwap />,
+      caption: "A sort-direction button: the accessible name states the order, and swap--active shows the other face",
+      node: (
+        <div className="stack-wrap gap:3">
+          <button aria-label="Sort: oldest first" className={`swap ring@focus-visible ${SURFACE} font-size:3x font-weight:5x`} type="button">
+            <span aria-hidden="true" className="swap-off">
+              Oldest first
+            </span>
+            <span aria-hidden="true" className="swap-on">
+              Newest first
+            </span>
+          </button>
+          <button aria-label="Sort: newest first" className={`swap swap--active ring@focus-visible ${SURFACE} font-size:3x font-weight:5x`} type="button">
+            <span aria-hidden="true" className="swap-off">
+              Oldest first
+            </span>
+            <span aria-hidden="true" className="swap-on">
+              Newest first
+            </span>
+          </button>
+        </div>
+      ),
     },
   ]),
   specimenRow("swap--active", [
