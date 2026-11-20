@@ -1,6 +1,6 @@
 {
   "name": "@teacss/preset-standard",
-  "version": "0.10.14",
+  "version": "0.10.15",
   "description": "The standard utility vocabulary for TeaCSS — spacing, sizing, color, layout, typography, and more.",
   "homepage": "https://css.teasim.com",
   "funding": "https://github.com/sponsors/billgo",
