@@ -23,6 +23,42 @@ function ActiveSwap() {
   );
 }
 
+const BOX = "M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z";
+const FACES = [
+  ["swap-off", BOX],
+  ["swap-on", `${BOX}M8 12l3 3 5-6`],
+  ["swap-indeterminate", `${BOX}M8 12h8`],
+] as const;
+
+// HTML has no indeterminate attribute; a select-all script sets the property.
+function SelectAll({ id, checked, mixed, count }: { id: string; checked?: boolean; mixed?: boolean; count: number }) {
+  return (
+    <div className="stack-wrap gap:3">
+      <label className="field-row text-color:neutral-950">
+        <span className="swap text-color:primary-900">
+          <input
+            aria-describedby={id}
+            defaultChecked={checked}
+            ref={(input) => {
+              if (input && mixed) input.indeterminate = true;
+            }}
+            type="checkbox"
+          />
+          {FACES.map(([face, path]) => (
+            <svg aria-hidden="true" className={`${face} w:5 h:5`} key={face} viewBox="0 0 24 24">
+              <path d={path} fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} />
+            </svg>
+          ))}
+        </span>
+        Select all files
+      </label>
+      <span className="label-2x text-color:neutral-900" id={id}>
+        {count} of 12 selected
+      </span>
+    </div>
+  );
+}
+
 const rows = [
   specimenRow("swap", [
     {
@@ -92,6 +128,18 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("swap-indeterminate", [
+    {
+      caption: "swap-indeterminate — the third face of a select-all checkbox: none, all, or some of the files selected",
+      node: (
+        <div className="stack-column gap:3">
+          <SelectAll count={0} id="swap-all-none" />
+          <SelectAll checked count={12} id="swap-all-every" />
+          <SelectAll count={4} id="swap-all-some" mixed />
+        </div>
+      ),
+    },
+  ]),
   specimenRow("sort direction", [
     {
       caption: "A sort-direction button: the accessible name states the order, and swap--active shows the other face",
@@ -127,7 +175,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--swap", rows, ["swap-swap-on-swap-off", "swap-inline", "swap-rotate", "swap-scale", null, null], usage, "swap"),
+  ...officialStory("official-components--swap", rows, ["swap-swap-on-swap-off", "swap-inline", "swap-rotate", "swap-scale", null, null, null], usage, "swap"),
 });
 
 export const Swap = meta.story({ name: "swap" });
