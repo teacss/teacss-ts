@@ -547,7 +547,7 @@ describe("catalogue correctness", () => {
 
   test("control specimens reflow without relying on colour alone for checked state", () => {
     const story = readFileSync(join(STORIES, "commons/control.stories.tsx"), "utf8");
-    expect(story.includes("control-base control-wrap max-w:100% overflow-wrap:anywhere")).toEqual(true);
+    expect(story.includes("control-base min-h:9 min-h:8@sm overflow-wrap:anywhere")).toEqual(true);
     expect(story.includes("reset-fieldset stack-row flex-wrap:wrap max-w:100% gap:2")).toEqual(true);
     expect(story.includes("p-x:3 p-x:1@!sm")).toEqual(true);
     expect(story.includes('checked ? "Checked" : "Unchecked"')).toEqual(true);
@@ -685,6 +685,8 @@ describe("catalogue correctness", () => {
       "field-group--inline",
       "table-sort--ascending",
       "table-sort--descending",
+      // v35.1
+      "table-row--selected",
     ].sort();
     const generated = await generator.generate(new Set(modifiers), { preflights: false });
     const css = generated.getLayers() ?? "";
@@ -953,19 +955,20 @@ describe("catalogue correctness", () => {
     expect(story.match(/<a className=\{`\$\{ACTION\}[^`]*`\} href="#navbar-sign-in">/gu)?.length).toEqual(2);
   });
 
-  test("otp inputs stay selectable and expose named groups", () => {
+  test("otp keeps one labelled input and hides the decorative slots", () => {
     const body = shortcuts["otp-slot"] ?? "";
     const story = readFileSync(join(STORIES, "components/otp.stories.tsx"), "utf8");
 
     expect(body).not.toContain("user-select:none");
-    expect(story.match(/<fieldset/gu)?.length).toBe(2);
-    expect(story).toContain('<legend className="sr-only">Verification code</legend>');
-    expect(story).toContain('<legend className="sr-only">Centred code cells</legend>');
+    expect(story).not.toContain("<fieldset");
+    expect(story).toContain('<label className="label-2x font-weight:5x" htmlFor="otp-code">');
+    expect(story).toContain('autoComplete="one-time-code" className="otp-input"');
+    expect(story.match(/<div aria-hidden="true" className=\{?[`"]otp-slots/gu)?.length).toBeGreaterThanOrEqual(4);
   });
 
   test("six-digit OTP specimens fit narrow content without changing default cell sizes", () => {
     const story = readFileSync(join(STORIES, "components/otp.stories.tsx"), "utf8");
-    expect(story.includes('className="otp gap:1px gap:2@sm"')).toEqual(true);
+    expect(story.includes('className="otp-slots gap:1px gap:2@sm"')).toEqual(true);
     expect(story.includes('const CELL = "otp-slot min-w:[24px] flex-shrink:1"')).toEqual(true);
     expect(story.includes(`\${CELL} w:7 h:7 w:8@sm h:8@sm`)).toEqual(true);
     expect(shortcuts["otp-slot"]?.includes("w:9 h:9 w:8@sm h:8@sm")).toEqual(true);
@@ -1407,7 +1410,7 @@ describe("catalogue correctness", () => {
     expect(control).not.toContain("d:none@[[hidden]]");
     const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>, presetOfficial()] });
     const { css } = await generator.generate("control-base", { preflights: false });
-    expect(css).toContain(".control-base{display:inline-flex;");
+    expect(css).toMatch(/\.control-base\{[^}]*display:inline-flex;/u);
     expect(story.match(/<fieldset/gu)?.length).toBe(6);
     expect(story).toContain('<legend className="sr-only">Framework button filter</legend>');
     expect(story).toContain('<legend className="sr-only">Sort order</legend>');
@@ -1566,7 +1569,7 @@ describe("catalogue correctness", () => {
   });
 
   test("Official colors use role steps or CSS context colors, never physical palettes", () => {
-    const allowed = /:(?:(?:primary|neutral|focused|success|warning|failure|general)-[0-9]{3}|transparent|current|inherit|\[(?:Highlight|ButtonBorder)\])!?(?:@|$)/u;
+    const allowed = /:(?:(?:primary|neutral|focused|success|warning|failure|general)-[0-9]{3}|transparent|current|inherit|Canvas|CanvasText|GrayText|Highlight|\[(?:Highlight|ButtonBorder)\])!?(?:@|$)/u;
     const offenders = Object.entries(shortcuts)
       .flatMap(([name, body]) => body.split(/\s+/u).map((token) => ({ name, token })))
       .filter(({ token }) => COLOUR.test(token) && !allowed.test(token));

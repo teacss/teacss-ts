@@ -23,7 +23,7 @@ export const menuShortcuts: CustomShortcut[] = [
       "p-x:2",
       "p-y:1",
       "text-align:start",
-      "white-space:nowrap@[:where(&)]",
+      "white-space:normal",
       "decoration-line:none",
       "cursor:pointer",
       "appearance:none",

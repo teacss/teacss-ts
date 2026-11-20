@@ -227,10 +227,18 @@ const changed = new Set<string>([
   "collapse-chevron",
   // teacss-rs #866: a span-wrapped spinner centers in running text.
   "loading",
+  // teacss-rs #867 (v35.1): ARIA checkboxes carry forced-color fills, OTP is one
+  // input over decorative slots, and unselected stars are neutral-600.
+  "checkbox",
+  "otp",
+  "rating",
 ]);
 const added: string[] = [
-  // teacss-rs #864: four commons for everyday markup.
-  "control-wrap",
+  // teacss-rs #867 (v35.1): one OTP input over its slots, and a selected-row bar.
+  "otp-input",
+  "otp-slots",
+  "table-row--selected",
+  // teacss-rs #864: everyday commons (control-wrap was removed again in #867).
   "hoverable",
   "outlined",
   "stack-wrap",

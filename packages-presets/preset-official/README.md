@@ -311,7 +311,7 @@ validation presentation. Addon controls are not disabled by CSS; implement
 their behavior in the application. Existing inline shells are unchanged.
 
 `field-group--inline` lays a fieldset out as a label-left entry form: labels
-size the first column, align to the control height (24px inside `compact`) and
+take up to 40% of the row and wrap anywhere, align to the control height (24px inside `compact`) and
 end-align; controls, `field-hint` and `field-error` fill the second column;
 `field-row` and `field-legend` span as expected. Each `field` becomes
 `display:contents`, so backgrounds or borders written on it no longer render.
@@ -632,11 +632,14 @@ taller than the controls in them: `compact` on the table, or on one cell, makes
 its controls 24px with 4px above and below, and text rows match their height.
 `table-cell--pinned` and the `table--pin-cols` cells take `bg-color:inherit`, so a
 pinned cell on an opaque row shows the row's fill as other cells scroll under it.
-`table-sort` is a sortable header: it reserves the inline end for a 12px chevron
-at 40% opacity, and the consumer attaches the direction looks to the state it
-exposes: `table-sort table-sort--ascending@aria-[sort=ascending]
-table-sort--descending@aria-[sort=descending]`. A selected row is color
-(`bg-color:primary-200`); an editable cell takes `ring-inset@focus-within`.
+`table-sort` is a `<button type="button">` inside a sortable header, which keeps
+`aria-sort`: the button fills the cell, reserves the inline end for a 12px chevron
+at 40% opacity, and reads the direction from the header:
+`table-sort table-sort--ascending@in-aria-[sort=ascending]
+table-sort--descending@in-aria-[sort=descending]`. A selected row takes
+`table-row--selected` (a 4px `primary-900` bar on its first cell, `Highlight` in
+forced colors) with its fill, for example `table-row--selected@aria-selected
+bg-color:primary-200@aria-selected`; an editable cell takes `ring-inset@focus-within`.
 Table pinning follows `table > thead/tbody/tfoot > tr > cell` ownership.
 `table-row` draws borders on its direct cells; nested tables keep their own
 pinning and row separators. Base table typography still flows into content.
@@ -648,18 +651,10 @@ still supply the thumb fill, for example `bg-color:current@::before`. In forced
 colors, native inputs recover their native appearance; non-native switches keep
 an outlined thumb. Applications remain responsible for labels and interaction.
 
-Non-native `checkbox` / `radio` marks also need consumer-owned forced-color
-fills: pair `Canvas` on the control with `CanvasText` for its border and mark.
-For a custom Checkbox, add:
-
-```text
-bg-color:Canvas@forced-colors@[&:not(input)]
-border-color:CanvasText@forced-colors@[&:not(input)]
-bg-color:CanvasText@forced-colors@[&:not(input)]@::after
-```
-
-Use `::before` for Radio. Keep `forced-color-adjust:auto`; normal-theme colors
-remain application-owned, and native inputs retain their browser fallback.
+Non-native `checkbox` / `radio` elements carry their own forced-color fills:
+`Canvas` on the control and `CanvasText` for its border and mark (`::after` for
+Checkbox, `::before` for Radio). Keep `forced-color-adjust:auto`; normal-theme
+colors remain application-owned, and native inputs retain their browser fallback.
 
 Directional decorations and motion resolve RTL from the element's own
 direction, including a self `dir` attribute and nested direction overrides.
@@ -702,11 +697,21 @@ disabled. It moves without shrinking the label; the placeholder is hidden
 until focus to avoid overlapping the label. Supply an associated label and
 an opaque label background that matches the input surface.
 
-`rating` keeps unselected choices at 80% opacity and focused choices at full
-opacity. Native inputs restore native appearance in forced colors. Shape a
+`rating` draws unselected choices in `neutral-600` (`GrayText` in forced colors)
+at 80% opacity, and focused or selected choices at full opacity. Native inputs restore native appearance in forced colors. Shape a
 decorative pseudo-element instead of clipping the input itself, and hide that
 decoration in forced colors. Supply an additional score cue (text or outlined
 versus filled glyphs) and verify contrast with the application's palette.
+
+`otp` is `otp > input.otp-input + otp-slots[aria-hidden] > otp-slot`: one input
+holds the whole code. Without `data-ready` on `otp` the input is a spaced text
+field and the slots are hidden. A script sets `data-ready`, which turns the input
+into an invisible overlay over the slots, and copies the digits and `data-active`
+into the slots.
+
+`btn`, `menu-action` and `pagination-link` wrap a label that does not fit and grow
+past their minimum height; `control-base` stays within its container. A `tab`
+keeps one line in its scrolling `tab-list`. Unbreakable words need `content-wrap`.
 
 `transition-*` helpers stop transitions under reduced motion. Prefer a
 property-specific helper over `transition-all`. `article` restores unordered and
@@ -1108,7 +1113,7 @@ mockup        mockup-code mockup-code-header mockup-code-title mockup-code-langu
 modal         modal modal-header modal-title modal-body modal-footer modal--motion modal--backdrop-motion
 popover       popover popover-content popover-header popover-title popover-description popover-content--block-start popover-content--block-start-inline-start popover-content--block-start-inline-end popover-content--inline-end popover-content--inline-end-block-start popover-content--inline-end-block-end popover-content--block-end popover-content--block-end-inline-start popover-content--block-end-inline-end popover-content--inline-start popover-content--inline-start-block-start popover-content--inline-start-block-end
 navbar        navbar navbar-brand navbar-start navbar-center navbar-end
-otp           otp otp-slot otp-separator
+otp           otp otp-input otp-slots otp-slot otp-separator
 pagination    pagination pagination-list pagination-item pagination-link pagination-ellipsis pagination-ellipsis-label
 article       article article-hans article-hant
 progress      progress progress-indicator progress-indicator--indeterminate
@@ -1122,7 +1127,7 @@ stat          stat-group stat-group--vertical stat-group--horizontal stat stat-t
 status        status
 steps         step-group step-group--vertical step step-row step-title step-content step-marker step-connector
 swap          swap swap-on swap-off swap-indeterminate swap--active swap--rotate swap--scale
-table         table-scroll table table-row table-body table-footer table-numeric table-caption table-sort table-sort--ascending table-sort--descending table--pin-rows table--pin-cols
+table         table-scroll table table-row table-row--selected table-body table-footer table-numeric table-caption table-sort table-sort--ascending table-sort--descending table--pin-rows table--pin-cols
 tabs          tab-group tab-list tab-list--vertical tab tab-content
 timeline      timeline timeline--vertical timeline-item timeline-start timeline-middle timeline-end timeline-box
 toast         toast toast-list toast-motion toast--shown

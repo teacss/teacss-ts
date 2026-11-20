@@ -3,7 +3,6 @@
   "control-icon": "A control you build that holds an icon: it sizes a nested svg or icon glyph.",
   "checkable-base": "The base of a custom checkbox, radio or switch: native look removed, dimmed when disabled.",
   "control-base": "The base of a button-like control you build: centred, with control text, radius and border, dimmed when disabled; add height and padding.",
-  "control-wrap": "A button, tab, menu action or pagination link whose label may wrap onto several lines; the control keeps its minimum height.",
   "field-base": "The base of a text-entry control you build: control size, padding, border and disabled state.",
   "hit-area": "A small control that needs a 44px touch target on touch screens.",
   "comfortable": "A region inside a compact area that returns to the default control size.",

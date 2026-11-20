@@ -23,7 +23,7 @@ export const tabsShortcuts: CustomShortcut[] = [
       controlInline("p-x", 2.5),
       controlBlock("p-y", 1),
       "text-align:center",
-      "white-space:nowrap@[:where(&)]",
+      "white-space:normal",
       "appearance:none",
       "cursor:pointer",
     ],
