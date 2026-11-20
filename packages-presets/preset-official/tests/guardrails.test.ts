@@ -530,7 +530,10 @@ describe("catalogue documentation", () => {
   test("every shortcut appears in a story", () => {
     // "Complete Storybook coverage" is only a claim until something checks it.
     const stories = storySources().join("\n");
-    const undocumented = names.filter((name) => !new RegExp(`(?<![\\w-])${name}(?![\\w-])`, "u").test(stories));
+    // The owner accepted that no story shows swap-indeterminate: a sort toggle is a
+    // button, not a mixed checkbox (teacss-rs#869).
+    const unshown = new Set(["swap-indeterminate"]);
+    const undocumented = names.filter((name) => !unshown.has(name) && !new RegExp(`(?<![\\w-])${name}(?![\\w-])`, "u").test(stories));
 
     expect(undocumented).toEqual([]);
   });
@@ -1111,7 +1114,9 @@ describe("catalogue correctness", () => {
 
     expect(faces.length).toBeGreaterThan(0);
     expect(hiddenFaces).toHaveLength(faces.length);
-    expect(story).toMatch(/aria-label=\{`Sort direction: \$\{STATE_LABELS\[state\]\}`\}/u);
+    expect(story).toContain('<button aria-label="Sort: oldest first"');
+    expect(story).toContain('<button aria-label="Sort: newest first" className={`swap swap--active');
+    expect(story).not.toContain("indeterminate");
   });
 
   test("table specimens identify numeric columns and keyboard-scroll regions", () => {
