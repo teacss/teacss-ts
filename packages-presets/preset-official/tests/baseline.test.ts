@@ -232,8 +232,24 @@ const changed = new Set<string>([
   "checkbox",
   "otp",
   "rating",
+  // teacss-rs#868 (v35.2): type roles for titles, the recipes carry selection,
+  // the toolbar's pressed buttons, and swap and meter change values only.
+  "card-title",
+  "empty-title",
+  "filter",
+  "footer-title",
+  "meter-indicator",
+  "modal-title",
+  "popover-title",
+  "step-title",
+  "swap--active",
+  "swap--rotate",
+  "swap--scale",
+  "toolbar-group",
 ]);
 const added: string[] = [
+  // teacss-rs#868 (v35.2): the dialog backdrop.
+  "scrim",
   // teacss-rs #867 (v35.1): one OTP input over its slots, and a selected-row bar.
   "otp-input",
   "otp-slots",

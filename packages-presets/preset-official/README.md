@@ -60,8 +60,8 @@ still limit selection themselves. If an
 application adds dragging, scope any `user-select:none` to that interaction.
 Swap only excludes inactive faces from selection; the visible face remains
 selectable. Its decorative faces still need `aria-hidden` and a named control.
-Swap fades for 150ms by default; explicit `swap--rotate` and `swap--scale`
-retain 300ms motion. Reduced motion disables all three transitions and removes
+Swap fades over 150ms ease-out; `swap--rotate` (30°) and `swap--scale` (50%)
+move over the same 150ms. Reduced motion disables all three transitions and removes
 rotate/scale poses. Active and motion modifiers can have independent conditions.
 Keep the native input before its direct faces: checked displays on, while
 indeterminate displays mixed even when `swap--active` also matches. Nested swaps
@@ -255,10 +255,16 @@ state of their own name it `component--state`: `checkbox--checked`,
 `checkbox--mixed`, `radio--checked`, `toggle--checked`, `collapse--open`,
 `collapse-content--open`, `collapse-chevron--open`, `filter-choice--collapsed`
 and `toast--shown`. A framework attaches them to its own attribute, for example
-`radio radio--checked@data-checked`. The current link's weight, the collapse
+`radio radio--checked@data-checked`. ARIA selection is built in:
+`aria-current="page"` on `menu-action`, `pagination-link` and `dock-item`;
+`aria-selected` on `listbox-option` (revealing a direct `choice-marker`) and
+`tab`; `aria-pressed` on `calendar-day` and on buttons directly inside `toolbar`,
+`toolbar-group` or `filter`. Lists take a `primary-200` fill with `neutral-950`
+text and a non-color cue (an underline, or a bar on `menu-action`); a selected
+`tab` is raised inside its sunken `tab-list`. These parts are `hoverable`.
+The current link's weight, the collapse
 icon's turn, the drag border and an explicit field error are plain utilities on
-the element itself: `font-weight:5x@aria-[current=page]` on `breadcrumb-link`
-and `dock-item`, `rotate:180@in-data-open` on `collapse-icon`,
+the element itself: `font-weight:5x@aria-[current=page]` on `breadcrumb-link`, `rotate:180@in-data-open` on `collapse-icon`,
 `border-style:solid@data-dragover` on `dropzone` and `vis:visible` on
 `field-error`. `tree-chevron` turns itself under `details[open]`; a tree driven
 by its own state writes `rotate:90@<condition>` on the chevron.
@@ -766,8 +772,9 @@ All six keep a 1px border, including transparent borders, and a visible border
 in forced colors. Surfaces set no text color, padding, layout or hover state.
 Interactive cards can add `border-color:neutral-600@hover@hover-hover`.
 Cards, stat groups, timeline boxes, calendars, dropzones and alerts use panel;
-toolbars and code mockups use sunken. Dropdowns and popovers use menu, modals
-and sheets use dialog, and tooltips use tooltip. Choose one surface before
+toolbars, tab lists and code mockups use sunken. Dropdowns and popovers use
+menu, modals and sheets use dialog, and tooltips use tooltip. `scrim`, 60%
+black in both modes, backs the `modal` and `sheet` `::backdrop`. Choose one surface before
 merging classes; `cn` does not resolve different surface names.
 
 Dark outer shadows use `--shadow-ambient`; `shadow-color:` overrides it.
@@ -778,8 +785,7 @@ parts such as badges, kbd, checkboxes and tree rows `rd:1x` (3px); surfaces
 `rd:4x` (8px). Pills use `rd:9999px` and square circles `rd:50%`. Nested layers
 with up to 8px between them are concentric: outer radius = inner radius +
 padding + border, so a 4px row inside an 8px panel with 4px padding lines up.
-`tab-list` is `rd:3x` with a 4px inset that holds an edge tab's focus ring, which
-trades the concentric corner for a visible ring. Write `rd:Nx` in
+`tab-list` is a sunken `rd:4x` surface with a 4px inset around `rd:2x` tabs. Write `rd:Nx` in
 markup; `$radius-*` belongs in CSS templates. `--T-radius-factor` scales all of
 them together.
 
@@ -998,7 +1004,9 @@ part for aligned gutters and a stationary header.
 description lists, inline/block code, figures, media and tables. It supplies a
 16px root type at the default theme scale, a 65ch logical reading measure and
 inline centering. Ordinary utilities can change these defaults.
-Headings use unitless 1.4 line height across all three Prose variants.
+Headings use unitless 1.4 line height across all three Prose variants (1.25 on
+`h1` and `h2`, which also take -0.01em letter spacing; Chinese headings keep
+normal letter spacing).
 Only headings opt into balanced wrapping; body text does not impose `pretty`.
 Use `text-wrap:pretty` explicitly for short descriptions when desired.
 

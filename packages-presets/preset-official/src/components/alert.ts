@@ -27,10 +27,7 @@ export const alertShortcuts: CustomShortcut[] = [
       `flex-shrink:0@[:where(&)>${svgOrIconGlyph}]`,
     ],
   ],
-  [
-    "alert-title",
-    ["stack-row", "heading-inherit", "text-balance", "gap:2", "m:0", "font-size:2x", "line-height:3x", "font-weight:5x", "w:4@[:where(&)_svg]", "h:4@[:where(&)_svg]", `${iconGlyphSize(4)}@[:where(&)_${iconGlyph}]`, `flex-shrink:0@[:where(&)_${svgOrIconGlyph}]`, `pointer-events:none@[:where(&)_${svgOrIconGlyph}]`],
-  ],
+  ["alert-title", ["stack-row", "heading-inherit", "text-balance", "gap:2", "m:0", "label-2x", "font-weight:6x", "w:4@[:where(&)_svg]", "h:4@[:where(&)_svg]", `${iconGlyphSize(4)}@[:where(&)_${iconGlyph}]`, `flex-shrink:0@[:where(&)_${svgOrIconGlyph}]`, `pointer-events:none@[:where(&)_${svgOrIconGlyph}]`]],
   ["alert-description", ["m:0", "font-size:2x", "line-height:3x", "text-wrap:pretty", "overflow-wrap:break-word"]],
   ["alert--general", ["border-color:general-900@[.alert&]", "text-color:general-900@[:where(&)>.alert-title]", "text-color:general-900@[:where(&)>*>.alert-title]", `text-color:general-900@[:where(&)>${svgOrIconGlyph}]`]],
   ["alert--success", ["border-color:success-900@[.alert&]", "text-color:success-900@[:where(&)>.alert-title]", "text-color:success-900@[:where(&)>*>.alert-title]", `text-color:success-900@[:where(&)>${svgOrIconGlyph}]`]],

@@ -5,11 +5,11 @@ import { officialStory } from "../officialLearning";
 import usage from "./filter.usage.json";
 
 /** Radio chips use their accessible name as visible generated content. */
-const CHIP = "btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after btn--outline bg-color:primary-200@checked border-color:transparent@checked text-color:primary-950@checked";
+const CHIP = "btn appearance:none content:[attr(aria-label)]@::after btn--outline";
 const RESET = "btn aspect-ratio:square p-x:0 appearance:none content:['×']@::after btn--outline";
 const NATIVE_RESET = "btn aspect-ratio:square p-x:0 btn--outline";
 const WRAPPED = "btn btn--outline";
-const BUTTON_CHIP = "btn min-w:9 min-w:8@sm p-x:2 decoration-line:underline@aria-pressed btn--outline bg-color:primary-200@aria-pressed border-color:transparent@aria-pressed text-color:primary-950@aria-pressed";
+const BUTTON_CHIP = "btn min-w:9 min-w:8@sm p-x:2 btn--outline";
 const GROUP = "m:0 p:0 border-width:0 min-inline-size:0";
 const FRAMEWORK_OPTIONS = ["Svelte", "Vue", "React"] as const;
 

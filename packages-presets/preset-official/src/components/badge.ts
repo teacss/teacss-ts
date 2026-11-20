@@ -17,6 +17,7 @@ export const badgeShortcuts: CustomShortcut[] = [
       "rd:1x",
       "border-width:1",
       "font-weight:5x",
+      "font-variant-numeric:tabular-nums",
       "white-space:nowrap",
       "w:3.5@[:where(&)_svg]",
       "h:3.5@[:where(&)_svg]",

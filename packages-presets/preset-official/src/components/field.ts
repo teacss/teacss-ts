@@ -14,7 +14,7 @@ const affixDefaults = { "--teacss-official-affix-area": "auto", "--teacss-offici
 export const fieldShortcuts: CustomShortcut[] = [
   ["field", ["stack-column", "ali:start", "gap:2", "min-inline-size:0"]],
   ["field-label", ["label-2x", "font-weight:5x"]],
-  ["field-hint", ["label-1x", "line-height:3x", "line-height:2x@sm", "m:0"]],
+  ["field-hint", ["prose-2x", "m:0"]],
   ["input", ["field-base"]],
   ["textarea", ["field-base", "min-block-size:20", "min-block-size:20@sm", "p-block:1.5", "line-height:4x", "line-height:3x@sm", "resize:vertical@[:where(&)]"]],
   ["field-group", ["d:grid", "gap:4", "min-inline-size:0", "m:0", "p:0", "border-width:0"]],
@@ -45,9 +45,7 @@ export const fieldShortcuts: CustomShortcut[] = [
   [
     "field-error",
     [
-      "label-1x",
-      "line-height:3x",
-      "line-height:2x@sm",
+      "prose-2x",
       "m:0",
       "vis:hidden@[:where(&)]",
       `vis:visible@[:where(.field>:is(input,textarea,select)${fieldSource}${invalid})~&]`,

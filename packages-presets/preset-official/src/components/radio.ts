@@ -1,7 +1,7 @@
 import type { CustomShortcut } from "../types";
 
 export const radioShortcuts: CustomShortcut[] = [
-  ["radio--checked", ["scale:100@::before"], { sort: 1 }],
+  ["radio--checked", ["opacity:100@::before"], { sort: 1 }],
   [
     "radio",
     [
@@ -27,9 +27,9 @@ export const radioShortcuts: CustomShortcut[] = [
       "w:[calc(100%_-_var(--spacing)*1.75)]@sm@::before",
       "h:[calc(100%_-_var(--spacing)*1.75)]@sm@::before",
       "rd:50%@::before",
-      "scale:0@::before",
+      "opacity:0@::before",
       "radio--checked@[&:is(:checked,[aria-checked=true])]",
-      "transition:[scale_150ms_ease-out]@::before",
+      "transition:[opacity_150ms_ease-out]@::before",
       "transition:none@motion-reduce@::before",
       "appearance:auto@forced-colors@[&:is(input)]",
       "bg-color:Canvas@forced-colors@[&:not(input)]",

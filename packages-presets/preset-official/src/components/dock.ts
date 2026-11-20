@@ -6,7 +6,12 @@ export const dockShortcuts: CustomShortcut[] = [
   [
     "dock-item",
     [
+      "hoverable",
       ...nativeControlDisabled,
+      "bg-color:primary-200@aria-[current=page]",
+      "bg-color:primary-300@aria-[current=page]@hover@hover-hover@[&:where(:not(:disabled,[aria-disabled=true]))]",
+      "text-color:neutral-950@aria-[current=page]",
+      "decoration-line:underline@aria-[current=page]",
       "stack-column",
       "ali:center",
       "juc:start",

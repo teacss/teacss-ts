@@ -5,7 +5,7 @@ import usage from "./pagination.usage.json";
 
 const LINK = "pagination-link";
 const PAGE = `${LINK} ${tone.text} border-color:transparent bg-color:transparent`;
-const CURRENT = `${LINK} border-color:transparent bg-color:primary-200 text-color:primary-950 decoration-line:underline@aria-[current=page]`;
+const CURRENT = LINK;
 
 const rows = [
   specimenRow("pagination", [

@@ -17,7 +17,7 @@ test("customizable select is opt-in, capability gated and single-row only", asyn
   expect(base.css.includes("base-select")).toEqual(false);
 });
 
-test("custom picker keeps native focus and marks while supplying geometry only", async () => {
+test("custom picker keeps native focus and marks and takes the surface-menu values", async () => {
   const { css } = await generator.generate("select--customizable", { preflights: false });
   expect(css.includes("max-height:min(20rem,calc(100% - 1rem))")).toEqual(true);
   expect(css.includes("position-area:")).toEqual(false);
@@ -28,6 +28,7 @@ test("custom picker keeps native focus and marks while supplying geometry only",
   expect(css.includes("background-image:none")).toEqual(true);
   expect(css.includes("outline-style:none")).toEqual(false);
   expect(css.includes("::checkmark")).toEqual(false);
-  expect(css.includes("background-color:")).toEqual(false);
-  expect(css.includes("border-color:")).toEqual(false);
+  // teacss-rs#868: the picker takes the surface-menu values.
+  expect(css.includes("background-color:")).toEqual(true);
+  expect(css.includes("border-color:")).toEqual(true);
 });

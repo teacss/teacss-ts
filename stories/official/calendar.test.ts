@@ -1,9 +1,11 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
+import { shortcuts } from "../../packages-presets/preset-official/src/index";
 
 test("keeps the selected calendar date distinct when forced colors reveal every border", () => {
   const source = readFileSync(new URL("./components/calendar.stories.tsx", import.meta.url), "utf8");
-  expect(source.includes("decoration-line:underline@aria-pressed@forced-colors")).toEqual(true);
+  const day = JSON.stringify(shortcuts.find(([key]) => key === "calendar-day")?.[1] ?? []);
+  expect(day).toContain("decoration-line:underline@aria-pressed@forced-colors");
   expect(source.includes("aria-pressed={selected === iso}")).toEqual(true);
   expect(source.includes("forced-color-adjust:none")).toEqual(false);
 });

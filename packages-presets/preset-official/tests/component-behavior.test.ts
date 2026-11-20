@@ -109,10 +109,11 @@ describe("component selector behavior", () => {
     expect((await declarations("filter", "transition")).includes(":where(.filter)>*:focus-visible{transition:none}")).toEqual(true);
   });
 
-  it("keeps default swap feedback brief and expressive variants opt-in", async () => {
+  it("keeps swap feedback at 150ms ease-out, and the rotate and scale variants change values only (teacss-rs#868)", async () => {
     expect(await declarations("swap", "transition-duration")).toEqual([":where(.swap)>*{transition-duration:150ms}"]);
-    expect(await declarations("swap--rotate", "transition-duration")).toEqual(["@media (prefers-reduced-motion:no-preference) .swap--rotate>*{transition-duration:300ms}"]);
-    expect(await declarations("swap--scale", "transition-duration")).toEqual(["@media (prefers-reduced-motion:no-preference) .swap--scale>*{transition-duration:300ms}"]);
+    expect(await declarations("swap", "transition-timing-function")).toEqual([":where(.swap)>*{transition-timing-function:ease-out}"]);
+    expect(await declarations("swap--rotate", "transition-duration")).toEqual([]);
+    expect(await declarations("swap--scale", "transition-duration")).toEqual([]);
   });
 
   it("keeps filter pointer feedback brief and non-spatial", async () => {
@@ -238,7 +239,7 @@ describe("component selector behavior", () => {
     expect(await declarations("mockup-code-body", "overflow-x")).toEqual([".mockup-code-body{overflow-x:auto}"]);
     expect(await declarations("mockup-code-body", "grid-template-columns")).toEqual([".mockup-code-body{grid-template-columns:minmax(max-content,1fr)}", ":where(.mockup-code-body)>pre{grid-template-columns:3ch 1fr}"]);
     expect(await declarations("mockup-code-body", "direction")).toEqual([".mockup-code-body{direction:ltr}"]);
-    expect(await declarations("mockup-code-body", "line-height")).toEqual([".mockup-code-body{line-height:1.75}"]);
+    expect(await declarations("mockup-code-body", "line-height")).toEqual([".mockup-code-body{line-height:1.375rem}"]);
     expect(await declarations("mockup-code-body", "column-gap")).toEqual([":where(.mockup-code-body)>pre{column-gap:2ch}"]);
     expect(await declarations("mockup-code", "direction")).toEqual([".mockup-code{direction:ltr}", ".mockup-code:where(:has(>.mockup-code-body):dir(rtl)){direction:rtl}", ".mockup-code:where(:has(>.mockup-code-body):dir(ltr)){direction:inherit}"]);
   });

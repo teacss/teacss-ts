@@ -17,7 +17,7 @@ export const swapShortcuts: CustomShortcut[] = [
       "grid-row-start:1@[:where(&)_>_*]",
       "transition-property:[opacity,rotate,scale]@[:where(&)_>_*]",
       "transition-duration:150@[:where(&)_>_*]",
-      "transition-timing:[cubic-bezier(0.2,0,0,1)]@[:where(&)_>_*]",
+      "transition-timing:ease-out@[:where(&)_>_*]",
       "transition:none@motion-reduce@[:where(&)_>_*]",
       "appearance:none@[:where(&)_>_input]",
       "w:0@[:where(&)_>_input]",
@@ -33,7 +33,7 @@ export const swapShortcuts: CustomShortcut[] = [
   [
     "swap--active",
     [
-      { "--teacss-official-swap-on-rotate": "0deg", "--teacss-official-swap-off-rotate": "-45deg", "--teacss-official-swap-on-scale": "1", "--teacss-official-swap-off-scale": ".25" },
+      { "--teacss-official-swap-on-rotate": "0deg", "--teacss-official-swap-off-rotate": "-30deg", "--teacss-official-swap-on-scale": "1", "--teacss-official-swap-off-scale": ".5" },
       "opacity:100@[:where(&)>.swap-on:where(:not(.swap>input:indeterminate~.swap-on))]",
       "user-select:auto@[:where(&)>.swap-on:where(:not(.swap>input:indeterminate~.swap-on))]",
       "opacity:0@[:where(&)>.swap-off]",
@@ -44,21 +44,19 @@ export const swapShortcuts: CustomShortcut[] = [
   [
     "swap--rotate",
     [
-      "transition-duration:300@motion-safe@[&>_*]",
-      "rotate:[var(--teacss-official-swap-on-rotate,45deg)]@motion-safe@[:where(&)>.swap-on]",
+      "rotate:[var(--teacss-official-swap-on-rotate,30deg)]@motion-safe@[:where(&)>.swap-on]",
       "rotate:[var(--teacss-official-swap-off-rotate,none)]@motion-safe@[:where(&)>.swap-off]",
       "rotate:0@motion-safe@[&>input:is(:checked,:indeterminate)~.swap-on]",
-      "rotate:-45@motion-safe@[&>input:is(:checked,:indeterminate)~.swap-off]",
+      "rotate:-30@motion-safe@[&>input:is(:checked,:indeterminate)~.swap-off]",
     ],
   ],
   [
     "swap--scale",
     [
-      "transition-duration:300@motion-safe@[&>_*]",
-      "scale:[var(--teacss-official-swap-on-scale,.25)]@motion-safe@[:where(&)>.swap-on]",
+      "scale:[var(--teacss-official-swap-on-scale,.5)]@motion-safe@[:where(&)>.swap-on]",
       "scale:[var(--teacss-official-swap-off-scale,none)]@motion-safe@[:where(&)>.swap-off]",
       "scale:100@motion-safe@[&>input:is(:checked,:indeterminate)~.swap-on]",
-      "scale:25@motion-safe@[&>input:is(:checked,:indeterminate)~.swap-off]",
+      "scale:50@motion-safe@[&>input:is(:checked,:indeterminate)~.swap-off]",
     ],
   ],
 ];
