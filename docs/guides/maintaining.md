@@ -23,7 +23,7 @@ bun run verify
 This release gate audits dependencies, lint, types, dependency-ordered builds,
 packages, examples, and tests.
 
-Use the Bun version pinned in `package.json` (`bun@1.4.4`) and install with
+Use the Bun version pinned in `package.json` (`bun@1.4.5`) and install with
 `bun install --frozen-lockfile`. Packaging uses that Bun's bundler and gzip
 implementation at level 9, logs the toolchain and consumer SHA-256, and retains
 the frozen raw/gzip budgets. Host Node's zlib is not used for size acceptance.
