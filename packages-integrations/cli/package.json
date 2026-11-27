@@ -1,6 +1,6 @@
 {
   "name": "@teacss/cli",
-  "version": "0.10.15",
+  "version": "0.10.16",
   "description": "The teacss-cli command: scan content and generate CSS, with watch mode and a programmatic build API.",
   "homepage": "https://css.teasim.com",
   "funding": "https://github.com/sponsors/billgo",

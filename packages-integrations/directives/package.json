@@ -1,6 +1,6 @@
 {
   "name": "@teacss/directives",
-  "version": "0.10.15",
+  "version": "0.10.16",
   "description": "Build-time CSS directive transformer for TeaCSS — @apply, theme(), icon(), and @screen.",
   "homepage": "https://css.teasim.com",
   "funding": "https://github.com/sponsors/billgo",
