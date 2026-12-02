@@ -2,7 +2,7 @@ import { iconGlyph, iconGlyphSize, nativeControlDisabled, svgOrIconGlyph } from 
 import type { CustomShortcut } from "../types";
 
 export const dockShortcuts: CustomShortcut[] = [
-  ["dock", ["pos:fixed", "i-b:0", "i-s:0", "i-e:0", "z-index:40", "stack-row", "ali:stretch", "juc:space-around", "gap:1", "w:100%", "min-h:[calc(4rem_+_env(safe-area-inset-bottom))]", "p:2", "p-b:[max(0.5rem,env(safe-area-inset-bottom))]", "border-t-width:1"]],
+  ["dock", ["pos:fixed", "i-b:0", "i-s:0", "i-e:0", "z-index:40", "stack-row", "ali:stretch", "juc:space-around", "gap:1", "w:100%", "min-h:[calc(4rem_+_env(safe-area-inset-bottom))]", "p:2", "p-b:[max(0.5rem,env(safe-area-inset-bottom))]", "border-t-width:1", "border-color:neutral-500"]],
   [
     "dock-item",
     [

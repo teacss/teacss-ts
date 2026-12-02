@@ -1540,8 +1540,8 @@ describe("catalogue correctness", () => {
     expect(story.includes("gap:2 min-w:2@::before min-w:2@::after")).toEqual(true);
 
     expect(divider).toContain("border-width:0");
-    expect(story).toMatch(/<hr className=\{`divider[^`]*`\} \/>/u);
-    expect(story).toMatch(/<hr aria-orientation="vertical" className=\{`divider divider--block[^`]*`\} \/>/u);
+    expect(story).toMatch(/<hr className="divider" \/>/u);
+    expect(story).toMatch(/<hr aria-orientation="vertical" className="divider divider--block" \/>/u);
   });
 
   test("aria-disabled styling does not create pointer-only disabling", () => {

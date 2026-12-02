@@ -47,7 +47,7 @@ test("toolbar separators change logical border axes only for their direct owner"
   expect(css.includes(".toolbar.toolbar--vertical .toolbar-separator")).toEqual(false);
   expect(css.includes("flex-basis:1px")).toEqual(true);
   expect(css.includes("pointer-events:none")).toEqual(true);
-  expect(css.includes("border-color:")).toEqual(false);
+  expect(css.includes(".toolbar-separator{border-color:var(--color-neutral-500);")).toEqual(true);
 });
 
 test("toolbar specimen owns focus scrolling and keeps native control semantics", () => {

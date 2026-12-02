@@ -29,6 +29,7 @@ export const timelineShortcuts: CustomShortcut[] = [
       "grid-rows:[minmax(0,1fr)_auto_minmax(0,1fr)]",
       "grid-columns:[minmax(0,1fr)_auto_minmax(0,1fr)]",
       "border-width:0@[:where(&)>hr]",
+      "bg-color:neutral-500@[:where(&)>hr]",
       "w:100%@[:where(&)>hr]",
       "h:1px@[:where(&)>hr]",
       "grid-row-start:2@[:where(&)>hr:first-child]",

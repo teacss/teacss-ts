@@ -73,7 +73,7 @@ const rows = [
           </label>
           <div className={GROUP}>
             <span className={`join-text ${tone.text}`}>USD</span>
-            <span aria-hidden="true" className="join-separator bg-color:neutral-500" />
+            <span aria-hidden="true" className="join-separator" />
             <input className={`input ${tone.input} w:[10rem] max-w:100% w:100%@container-max-[14rem]`} defaultValue="125.00" id="join-amount" inputMode="decimal" />
           </div>
         </div>

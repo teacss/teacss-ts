@@ -5,14 +5,14 @@ import { presetOfficial } from "../src";
 
 const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>, presetOfficial()] });
 
-test("tree branches use logical indentation without owning colors", async () => {
+test("tree branches use logical indentation and a panel-edge line", async () => {
   const { css, matched } = await generator.generate("tree tree-branch tree-item tree-row tree-label tree-spacer tree-icon", { preflights: false });
   expect(matched.size).toEqual(7);
   expect(css.includes("margin-inline-start:")).toEqual(true);
   expect(css.includes("padding-inline-start:")).toEqual(true);
   expect(css.includes("border-inline-start-width:1px")).toEqual(true);
   expect(css.includes("overflow-wrap:anywhere")).toEqual(true);
-  expect(css.includes("border-color:")).toEqual(false);
+  expect(css.includes(".tree-branch{border-color:var(--color-neutral-500);}")).toEqual(true);
 });
 
 test("tree disclosure and chevron read only their direct owner", async () => {
