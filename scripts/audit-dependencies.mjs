@@ -28,6 +28,29 @@ export const EXACT_AUDIT_ALLOWANCES = [
       "10.2.6": ["minimatch@10.2.6 > glob@13.0.6 > @joshwooding/vite-plugin-react-docgen-typescript@0.7.0 > @storybook/react-vite@10.6.2 > dev @teacss/workspace"],
     },
   },
+  {
+    // Fixed only in 14.0.6; the Storybook docgen plugin requires ^13. It runs in Storybook dev only, with no user-supplied ignore patterns.
+    advisoryId: "GHSA-qxr8-q827-836c",
+    packageName: "glob",
+    pathsByVersion: {
+      "13.0.6": ["glob@13.0.6 > @joshwooding/vite-plugin-react-docgen-typescript@0.7.0 > @storybook/react-vite@10.6.2 > dev @teacss/workspace"],
+    },
+  },
+  {
+    // Fixed only in 11.0.8; nx pins 10.2.5 exactly and glob 13 requires ^10. Dev tooling never escapes untrusted input.
+    advisoryId: "GHSA-c859-jr93-m5j4",
+    packageName: "minimatch",
+    pathsByVersion: {
+      "10.2.5": [
+        "minimatch@10.2.5 > @nx/devkit@23.2.1 > @nx/js@23.2.1 > dev @teacss/workspace",
+        "minimatch@10.2.5 > @nx/devkit@23.2.1 > @nx/workspace@23.2.1 > @nx/js@23.2.1 > dev @teacss/workspace",
+        "minimatch@10.2.5 > nx@23.2.1 > @nx/workspace@23.2.1 > *deduped",
+        "minimatch@10.2.5 > nx@23.2.1 > dev @teacss/workspace",
+        "minimatch@10.2.5 > nx@23.2.1 > peer @nx/devkit@23.2.1 > *deduped",
+      ],
+      "10.2.6": ["minimatch@10.2.6 > glob@13.0.6 > @joshwooding/vite-plugin-react-docgen-typescript@0.7.0 > @storybook/react-vite@10.6.2 > dev @teacss/workspace"],
+    },
+  },
 ];
 
 function dependencyLabel(line, markerIndex) {
