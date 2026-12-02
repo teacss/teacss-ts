@@ -56,23 +56,6 @@ for (const name of requested) {
     await page.clock.install({ time: new Date(0) });
     await page.clock.pauseAt(new Date(1000));
     await page.setContent(`<html><head><style>${fixture.css}</style></head><body><div id="app"></div></body></html>`);
-    await page.evaluate(() => {
-      const schedule = window.setTimeout.bind(window);
-      const cancel = window.clearTimeout.bind(window);
-      window.spinnerTimers = new Set();
-      window.setTimeout = (callback, delay, ...args) => {
-        const timer = schedule(() => {
-          window.spinnerTimers.delete(timer);
-          callback(...args);
-        }, delay);
-        if (delay === 500) window.spinnerTimers.add(timer);
-        return timer;
-      };
-      window.clearTimeout = (timer) => {
-        window.spinnerTimers.delete(timer);
-        cancel(timer);
-      };
-    });
     await page.addScriptTag({ content: fixture.script });
     const button = page.getByRole("button", { name: "Save changes", exact: true });
     const spinner = page.locator(".btn-spinner");
@@ -86,10 +69,13 @@ for (const name of requested) {
         label: node.children[0].textContent,
         labelPosition: getComputedStyle(node.children[0]).position,
         labelOpacity: getComputedStyle(node.children[0]).opacity,
+        spinner: getComputedStyle(node.children[1]).visibility,
       }));
+    const realWait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
     const waitStatus = (text) => page.getByRole("status").filter({ hasText: text }).waitFor();
     const before = await state();
-    assert.equal(await spinner.count(), 0, "idle has no spinner");
+    assert.equal(await spinner.count(), 1, "the spinner stays mounted");
+    assert.equal(before.spinner, "hidden", "idle hides the spinner");
     await button.focus();
     await page.evaluate(() => {
       const button = document.querySelector("button");
@@ -104,33 +90,38 @@ for (const name of requested) {
     assert.equal(pending.disabled, "true");
     assert.equal(pending.nativeDisabled, false);
     assert.equal(pending.focused, true, "busy button retains focus");
-    assert.equal(pending.labelOpacity, "1", "label remains visible before the spinner threshold");
-    result.checks.push("Synchronous duplicate pointer/keyboard guard and immediate busy/disabled state retain focus and visible label");
-    await page.clock.runFor(499);
-    assert.equal(await spinner.count(), 0, "no spinner at 499ms");
+    assert.equal(pending.labelOpacity, "1", "label remains visible while busy");
+    assert.equal(pending.spinner, "hidden", "the spinner waits before it shows");
+    assert.equal(pending.width, before.width, "busy does not resize the button");
+    result.checks.push("Synchronous duplicate pointer/keyboard guard and immediate busy/disabled state retain focus, width and visible label");
+    await realWait(200);
+    assert.equal((await state()).spinner, "hidden", "no spinner at 200ms");
     await page.evaluate(() => window.requests[0].resolve());
     await waitStatus("Changes saved.");
-    await page.clock.runFor(1);
-    assert.equal(await spinner.count(), 0, "fast completion never flashes a spinner");
-    assert.equal(await page.evaluate(() => window.spinnerTimers.size), 0, "fast completion clears the timer");
-    assert.equal((await state()).width, before.width);
-    result.checks.push("499ms fast completion clears the timer without mounting a spinner or changing width");
+    const fast = await state();
+    assert.equal(fast.spinner, "hidden", "fast completion never shows the spinner");
+    assert.equal(fast.width, before.width);
+    result.checks.push("Fast completion never shows the spinner or changes width");
 
     await button.click();
-    await page.clock.runFor(499);
-    assert.equal(await spinner.count(), 0);
-    await page.clock.runFor(1);
-    await spinner.waitFor();
+    const started = Date.now();
+    await realWait(200);
+    assert.equal((await state()).spinner, "hidden", "no spinner at 200ms");
+    while ((await state()).spinner !== "visible") {
+      assert.ok(Date.now() - started < 3000, "the spinner shows while still busy");
+      await realWait(25);
+    }
+    assert.ok(Date.now() - started >= 450, "the spinner waits about 500ms");
     const slow = await state();
-    assert.equal(slow.label, "Save changes", "accessible label survives spinner mount");
+    assert.equal(slow.label, "Save changes", "accessible label stays beside the spinner");
     assert.equal(slow.labelPosition, "static", "ordinary label remains in flow");
-    assert.equal(slow.labelOpacity, "0");
+    assert.equal(slow.labelOpacity, "1");
     assert.equal(slow.width, before.width, "spinner does not resize the button");
     assert.equal(await spinner.getAttribute("aria-hidden"), "true");
-    result.checks.push("Spinner mounts at 500ms while the ordinary label stays in flow, accessible and width-stable");
+    result.checks.push("Spinner shows about 500ms after busy while the label stays visible, in flow and width-stable");
     await page.evaluate(() => window.requests[1].reject(new Error("Network unavailable")));
     await waitStatus("could not be saved");
-    assert.equal(await spinner.count(), 0);
+    assert.equal((await state()).spinner, "hidden", "the spinner hides when busy ends");
     assert.equal((await state()).disabled, "false", "failure permits retry");
     await button.click();
     assert.equal(await page.evaluate(() => window.requests.length), 3);
@@ -144,27 +135,24 @@ for (const name of requested) {
       const index = await page.evaluate(() => window.requests.length - 1);
       await page.evaluate(() => window.remove());
       assert.equal(await page.evaluate((index) => window.requests[index].signal.aborted, index), true, "unmount aborts the request");
-      assert.equal(await page.evaluate(() => window.spinnerTimers.size), 0, "unmount clears the spinner timer");
       await page.evaluate(() => window.mount());
       await button.click();
       await page.evaluate(({ index, settle }) => window.requests[index][settle](settle === "reject" ? new Error("Late failure") : undefined), { index, settle });
       assert.equal((await state()).busy, "true", "stale completion cannot overwrite the next request");
-      await page.clock.runFor(500);
-      await spinner.waitFor();
       await page.evaluate(() => window.requests.at(-1).resolve());
       await waitStatus("Changes saved.");
     }
-    result.checks.push("Unmount aborts and clears timers; late resolve/reject cannot overwrite a new request");
+    result.checks.push("Unmount aborts the request; late resolve/reject cannot overwrite a new request");
     await page.evaluate(() => window.demo());
     await page.getByRole("combobox", { name: "Simulated response" }).selectOption("fast");
     await button.click();
     await page.clock.runFor(200);
     await waitStatus("Changes saved.");
-    assert.equal(await spinner.count(), 0, "copyable complete demo handles fast success");
+    assert.equal((await state()).spinner, "hidden", "copyable complete demo handles fast success");
     assert.deepEqual(errors, []);
     result.checks.push("Complete copied demo handles fast success with no page errors");
     result.passed = true;
-    console.log(`${name}: copied loading example passed timing, duplicate activation, retry, cleanup, accessible label and width checks.`);
+    console.log(`${name}: copied loading example passed delay, duplicate activation, retry, cleanup, accessible label and width checks.`);
   } catch (error) {
     result.error = String(error);
     throw error;

@@ -9,6 +9,5 @@
   "btn--warning": "Proceed despite a shown warning.",
   "btn--failure": "A destructive or irreversible action, inside a context that says so.",
   "btn--large": "A 48px button for marketing pages.",
-  "btn-spinner": "The mark that replaces the label while aria-busy is true, without resizing the button.",
-  "btn-spinner--inline": "Keep the label and show the mark beside it after 500ms."
+  "btn-spinner": "The mark beside the label; it holds its place and shows once aria-busy has been true for 500ms."
 }

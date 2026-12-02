@@ -351,7 +351,7 @@ describe("commons shortcut ownership", () => {
 
   test("owns repeated cross-component foundations under commons", () => {
     const expected = {
-      "checkable-base": `dimmed@disabled cursor:not-allowed@disabled dimmed@aria-disabled cursor:not-allowed@aria-disabled appearance:none box-sizing:border-box d:inline-block pos:relative vertical-align:middle flex-shrink:0 cursor:pointer`,
+      "checkable-base": `dimmed@disabled cursor:not-allowed@disabled dimmed@aria-disabled cursor:not-allowed@aria-disabled appearance:none box-sizing:border-box border-color:neutral-800 d:inline-block pos:relative vertical-align:middle flex-shrink:0 cursor:pointer`,
       "scroll-x": "min-w:0 overflow-x:auto overscroll-behavior-x:contain",
       "scroll-y": "min-h:0 overflow-y:auto overscroll-behavior-y:contain",
       "text-balance": "text-wrap:balance overflow-wrap:anywhere",
@@ -668,7 +668,6 @@ describe("catalogue correctness", () => {
       "alert--success",
       "alert--warning",
       "alert--failure",
-      "btn-spinner--inline",
       "carousel--paged",
       "loading--delayed",
       // v08 §2.2: component state looks.
@@ -1693,8 +1692,8 @@ describe("catalogue correctness", () => {
 
     // Device safe-area insets refer to physical screen edges, independent of dir.
     expect(offenders).toEqual([
-      { name: "sheet--safe-area", token: "p-r:[max(2rem,env(safe-area-inset-right))]@[.sheet&]" },
-      { name: "sheet--safe-area", token: "p-l:[max(2rem,env(safe-area-inset-left))]@[.sheet&]" },
+      { name: "sheet--safe-area", token: "p-r:[max(1.5rem,env(safe-area-inset-right))]@[.sheet&]" },
+      { name: "sheet--safe-area", token: "p-l:[max(1.5rem,env(safe-area-inset-left))]@[.sheet&]" },
     ]);
   });
 

@@ -203,13 +203,15 @@ export async function checkGeist(page, fixture, result, check) {
       const before = await read("loading");
       await page.locator("#loading").evaluate((node) => node.setAttribute("aria-busy", "true"));
       const after = await read("loading");
-      const loading = await page.locator("#loading").evaluate((node) => {
-        const r = node.getBoundingClientRect();
-        const spinner = node.querySelector(".btn-spinner");
-        const s = spinner.getBoundingClientRect();
-        return { opacity: getComputedStyle(node.firstElementChild).opacity, visible: getComputedStyle(spinner).visibility, dx: s.left + s.width / 2 - (r.left + r.width / 2), dy: s.top + s.height / 2 - (r.top + r.height / 2) };
-      });
-      check("loading preserves size and centers visible spinner", before.width === after.width && before.height === after.height && loading.opacity === "0" && loading.visible === "visible" && Math.abs(loading.dx) < 0.1 && Math.abs(loading.dy) < 0.1, { before, after, loading });
+      const spinnerState = () =>
+        page.locator("#loading").evaluate((node) => {
+          const spinner = node.querySelector(".btn-spinner");
+          return { opacity: getComputedStyle(node.firstElementChild).opacity, visible: getComputedStyle(spinner).visibility, position: getComputedStyle(spinner).position };
+        });
+      const early = await spinnerState();
+      await page.waitForFunction(() => getComputedStyle(document.querySelector("#loading>.btn-spinner")).visibility === "visible");
+      const late = await spinnerState();
+      check("loading keeps its size and label and shows the spinner after a delay", before.width === after.width && before.height === after.height && early.opacity === "1" && early.visible === "hidden" && late.visible === "visible" && late.position === "static", { before, after, early, late });
       await page.locator("#loading").evaluate((node) => node.removeAttribute("aria-busy"));
     }
     await page.locator("#loading").focus();

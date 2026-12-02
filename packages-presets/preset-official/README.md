@@ -199,17 +199,14 @@ neutral in layered surfaces; do not mix them in a group. Use minimal for Cancel.
 State actions require nearby text explaining the same state and consequence,
 without a primary beside them. Show why a disabled action is impossible.
 
-For loading, keep content in a plain `span`. Mark busy and block duplicate
-activation immediately, then mount a direct `btn-spinner` child after about
-500ms only if still pending. Busy without a spinner keeps the label visible;
-busy with a spinner hides it with opacity and reveals the centred spinner,
-preserving width. Applications own timing, completion/error feedback and cleanup.
-Supply an accessible status. `aria-busy` does not disable an action; use native
-`disabled` or implement `aria-disabled` behavior in the controller. A busy button
-is not dimmed by `disabled` or `aria-disabled`. `btn-spinner--inline` keeps the
-label: keep the spinner mounted, where it reserves its space beside the label,
-and it appears 500ms after `aria-busy` turns on. A spinner inserted in the same
-update as `aria-busy` appears at once.
+For loading, mark busy and block duplicate activation immediately. The label
+stays visible. Keep a direct `btn-spinner` child mounted: it reserves its space
+beside the label and appears 500ms after `aria-busy` turns on, so the width does
+not change. A spinner inserted in the same update as `aria-busy` appears at once.
+Applications own timing, completion/error feedback and cleanup. Supply an
+accessible status. `aria-busy` does not disable an action; use native `disabled`
+or implement `aria-disabled` behavior in the controller. A busy button is not
+dimmed by `disabled` or `aria-disabled`.
 
 The following markup shows the pending state after the delay:
 
@@ -350,8 +347,10 @@ trigger the outer error.
 </div>
 ```
 
-`input`, `textarea`, `select` and `input-shell` take a `failure-900` border on
-`:user-invalid` or `aria-invalid` (not `aria-invalid="false"`).
+Fields and checkable controls draw a `neutral-800` border by default; a
+`border-color:` utility on the element replaces it. `input`, `textarea`, `select`
+and `input-shell` take a `failure-900` border on `:user-invalid` or
+`aria-invalid` (not `aria-invalid="false"`).
 
 Hidden errors reserve space. Applications supply validation, error text and
 accessible associations; use `vis:hidden` to suppress an automatic error, or
@@ -472,7 +471,7 @@ Popover API. The base `dropdown-panel` remains independent of both modes.
 through the outer margin on logical sides and `translate` on physical sides.
 It does not impose display, placement, slide direction, focus or backdrop.
 Use native dialog state; setting opacity does not make closed content inert.
-`sheet sheet--safe-area` opts into physical four-edge `max(2rem, env(...))`
+`sheet sheet--safe-area` opts into physical four-edge `max(1.5rem, env(...))`
 padding. It preserves logical placement and requires the base on the same element.
 Override its padding with matching `.sheet` specificity if needed.
 `sheet--top`, `sheet--right`, `sheet--bottom` and `sheet--left` place a sheet on a
@@ -518,7 +517,7 @@ These margins match `.popover-content` specificity, above the base and the UA
 popover margin; override them the same way, for example `m-block:4@[.popover-content&]`.
 
 `modal` bounds its grid column and wraps long text. Padding is `p:4` below sm,
-`p:8` from sm; the sticky footer follows the same spacing scale for padding,
+`p:6` from sm; the sticky footer follows the same spacing scale for padding,
 insets and negative margins. Customizing `--spacing` keeps them aligned. If
 overriding the modal's padding directly, also adjust footer geometry. Supply its
 background and allow long action labels to wrap so scrolled text does not show through.
@@ -649,7 +648,7 @@ table-sort--descending@in-aria-[sort=descending]`. A selected row takes
 forced colors) with its fill, for example `table-row--selected@aria-selected
 bg-color:primary-200@aria-selected`; an editable cell takes `ring-inset@focus-within`.
 Table pinning follows `table > thead/tbody/tfoot > tr > cell` ownership.
-`table-row` draws borders on its direct cells; nested tables keep their own
+`table-row` draws `neutral-500` borders on its direct cells; nested tables keep their own
 pinning and row separators. Base table typography still flows into content.
 
 `toggle` supports width and height utility overrides using an inline-size
@@ -1090,7 +1089,7 @@ alert         alert alert-title alert-description alert--general alert--success 
 avatar        avatar avatar-image avatar-fallback avatar-group avatar-group--ring
 badge         badge badge--link
 breadcrumb    breadcrumb breadcrumb-list breadcrumb-item breadcrumb-link breadcrumb-current
-btn           btn btn--primary btn--outline btn--neutral btn--minimal btn--general btn--success btn--warning btn--failure btn--large btn-spinner btn-spinner--inline
+btn           btn btn--primary btn--outline btn--neutral btn--minimal btn--general btn--success btn--warning btn--failure btn--large btn-spinner
 calendar      calendar calendar-header calendar-grid calendar-weekday calendar-cell calendar-day
 card          card card-header card-body card-footer card-title card-description card-action card-media card-overlay card--side
 carousel      carousel-root carousel carousel--vertical carousel-item carousel-control carousel-control--start carousel-control--end carousel--paged carousel-nav carousel-position

@@ -13,7 +13,7 @@ test("sheet combines geometry and motion while stopping transitions when hidden"
   expect(css).toContain("dialog.sheet:not([open]){display:none;}");
   expect(css).toMatch(/\.sheet\{[^}]*display:flex;/);
   expect(css).not.toContain(".sheet[open]{display:flex;}");
-  expect(css).toContain("padding:calc(var(--spacing) * 8)");
+  expect(css).toContain("padding:calc(var(--spacing) * 6)");
   expect(css).toContain("position:fixed;flex-direction:column");
   expect(css).toMatch(/\.sheet\{[^}]*overflow-y:auto;/);
   expect(css).toMatch(/\.sheet\{[^}]*overscroll-behavior-y:contain;/);

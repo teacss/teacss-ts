@@ -25,7 +25,7 @@ export const tableShortcuts: CustomShortcut[] = [
       "font-weight:5x@[:where(&)_tfoot]",
     ],
   ],
-  ["table-row", ["border-n-width:1@[:where(&)_>_:is(th,td)]"]],
+  ["table-row", ["border-n-width:1@[:where(&)_>_:is(th,td)]", "border-color:neutral-500@[:where(&)_>_:is(th,td)]"]],
   [
     "table-row--selected",
     [
@@ -41,7 +41,7 @@ export const tableShortcuts: CustomShortcut[] = [
     ],
   ],
   ["table-body", ["border-n-width:0@[:where(&)>tr:last-child>:is(th,td)]"]],
-  ["table-footer", ["border-u-width:1@[:where(&)>tr:first-child>:is(th,td)]", "border-n-width:0@[:where(&)>tr:last-child>:is(th,td)]"]],
+  ["table-footer", ["border-u-width:1@[:where(&)>tr:first-child>:is(th,td)]", "border-color:neutral-500@[:where(&>tr:first-child)>:is(th,td)]", "border-n-width:0@[:where(&)>tr:last-child>:is(th,td)]"]],
   ["table-numeric", ["white-space:nowrap", "text-align:end"]],
   // A sortable header reserves room for a 12px chevron at the inline end; the
   // consumer attaches the direction looks to aria-sort.

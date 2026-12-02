@@ -12,12 +12,12 @@ const fieldSource = ":not(.field,.field-group)";
 const affixDefaults = { "--teacss-official-affix-area": "auto", "--teacss-official-affix-border-inline": "0px", "--teacss-official-affix-border-block": "0px" };
 
 export const fieldShortcuts: CustomShortcut[] = [
-  ["field", ["stack-column", "ali:start", "gap:2", "min-inline-size:0"]],
+  ["field", ["stack-column", "ali:start", "gap:1", "min-inline-size:0"]],
   ["field-label", ["label-2x", "font-weight:5x"]],
   ["field-hint", ["prose-2x", "m:0"]],
   ["input", ["field-base"]],
   ["textarea", ["field-base", "min-block-size:20", "min-block-size:20@sm", "p-block:1.5", "line-height:4x", "line-height:3x@sm", "resize:vertical@[:where(&)]"]],
-  ["field-group", ["d:grid", "gap:4", "min-inline-size:0", "m:0", "p:0", "border-width:0"]],
+  ["field-group", ["d:grid", "gap:3", "min-inline-size:0", "m:0", "p:0", "border-width:0"]],
   // Label-left entry forms: labels size the first column and align to the
   // control height; controls, hints and errors fill the second.
   [
@@ -90,6 +90,7 @@ export const fieldShortcuts: CustomShortcut[] = [
       `m-block:[calc(${affixBlock}*-1)]`,
       "font-size:inherit",
       "line-height:inherit",
+      "border-color:inherit",
       `m-s:[calc(${affixInset}*-1)]@[&:first-child]`,
       `m-e:[${affixInset}]@[&:first-child]`,
       "border-e-width:1@[&:first-child]",

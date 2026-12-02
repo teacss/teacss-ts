@@ -60,6 +60,16 @@ const removed = new Set<string>([
   "text-label",
 ]);
 const changed = new Set<string>([
+  // teacss-rs #891: default edges, tighter spacing.
+  "checkable-base",
+  "card-header",
+  "card-body",
+  "card-footer",
+  "field",
+  "field-group",
+  "sheet--safe-area",
+  "table-row",
+  "table-footer",
   // teacss-rs #831: the chevron also turns inside a treegrid toggle.
   "tree-chevron",
   "icon-crossfade",
@@ -268,7 +278,6 @@ const added: string[] = [
   "alert--success",
   "alert--warning",
   "alert--failure",
-  "btn-spinner--inline",
   "carousel--paged",
   "carousel-nav",
   "carousel-position",

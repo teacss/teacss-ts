@@ -18,6 +18,7 @@ export const colorInputShortcuts: CustomShortcut[] = [
       "p:1",
       "rd:2x",
       "border-width:1",
+      "border-color:neutral-800",
       "vertical-align:middle",
       "cursor:pointer",
       "p:0@[&::-webkit-color-swatch-wrapper]",
