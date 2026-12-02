@@ -1,6 +1,6 @@
 {
   "name": "@teacss/storybooks",
-  "version": "0.10.16",
+  "version": "1.0.0-rc.0",
   "private": true,
   "description": "Private Storybook support components for the TeaCSS workspace.",
   "homepage": "https://css.teasim.com",
