@@ -185,12 +185,12 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
       check(`btn ${scene}: each Save changes specimen appears once`, (await saveButtons.count()) === 2);
       if (scene === "loading") {
         const loading = workbench.getByRole("button", { name: "Save changes", exact: true });
-        check("Loading begins with an available labelled action", await loading.evaluate((node) => node.children.length === 1 && node.children[0].tagName === "SPAN" && !node.children[0].className && node.getAttribute("aria-busy") === "false"));
+        check("Loading begins with an available labelled action", await loading.evaluate((node) => node.children.length === 2 && node.children[1].className === "btn-spinner" && node.children[0].tagName === "SPAN" && !node.children[0].className && node.getAttribute("aria-busy") === "false"));
         check("Loading code includes a complete component and its imports", code.includes('from "react"') && code.includes("export function ButtonLoading") && code.includes("export function SaveChanges"), code);
         await workbench.getByRole("combobox", { name: "Simulated response" }).selectOption("fast");
         await loading.click();
         await workbench.getByRole("status").filter({ hasText: "Changes saved." }).waitFor();
-        check("Fast loading example completes without a spinner", (await loading.locator(".btn-spinner").count()) === 0);
+        check("Fast loading example completes without showing its spinner", (await loading.locator(".btn-spinner").evaluate((node) => getComputedStyle(node).visibility)) === "hidden");
       }
     }
   });

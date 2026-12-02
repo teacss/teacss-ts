@@ -134,7 +134,7 @@ describe("Official in-page learning", () => {
       "aria-disabled",
       "press-color",
       "compact",
-      "btn-spinner-inline",
+      "busy-label",
     ]);
     const page = Btn.meta.input.render?.({ scene: "disabled" }, {} as never);
     const html = renderStoryNode(page);
@@ -179,11 +179,11 @@ describe("Official in-page learning", () => {
     if ("learning" in story.parameters) expect(learningCode(story.parameters.learning, { scene: "live" })).toBe(source);
   });
 
-  it("starts the loading example with an available action and no spinner", () => {
+  it("starts the loading example with an available action and a mounted spinner", () => {
     const definition = Btn.meta.input.parameters?.learning as LearningDefinition;
     const html = renderStoryNode(definition.scenes.loading.render({}));
     expect(html).not.toContain('aria-busy="true"');
-    expect(html).not.toContain('class="btn-spinner"');
+    expect(html).toContain('class="btn-spinner"');
   });
 
   it("does not advertise an unimportable private component as consumer code", () => {

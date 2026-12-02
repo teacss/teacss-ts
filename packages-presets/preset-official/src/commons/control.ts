@@ -40,7 +40,7 @@ export const controlShortcuts: CustomShortcut[] = [
       `${iconGlyphSize(4)}@[:where(&)_${iconGlyph}]@sm`,
     ],
   ],
-  ["checkable-base", [...nativeFieldDisabled, "appearance:none", "box-sizing:border-box", "d:inline-block", "pos:relative", "vertical-align:middle", "flex-shrink:0", "cursor:pointer"]],
+  ["checkable-base", [...nativeFieldDisabled, "appearance:none", "box-sizing:border-box", "border-color:neutral-800", "d:inline-block", "pos:relative", "vertical-align:middle", "flex-shrink:0", "cursor:pointer"]],
   ["control-base", ["center-flex-inline", "control-icon", ...nativeControlDisabled, ...responsiveControlText, "flex-shrink:0", "max-w:100%", controlGap(2), "white-space:normal", "rd:2x", "border-width:1", "font-weight:5x", "cursor:pointer"]],
   // A control whose label may wrap: the fixed height is released, the control's minimum height is kept.
   [
@@ -53,6 +53,7 @@ export const controlShortcuts: CustomShortcut[] = [
       "min-inline-size:0",
       "rd:2x",
       "border-width:1",
+      "border-color:neutral-800",
       controlInline("p-inline", 3),
       controlBlock("p-block", 1),
       "block-size:auto",

@@ -216,11 +216,11 @@ const rows = [
   ]),
   specimenRow("busy with its label", [
     {
-      caption: "btn-spinner--inline — shown already busy: the label stays and the mounted spinner sits beside it; it appears 500ms after aria-busy turns on",
+      caption: "btn-spinner — shown already busy: the label stays and the mounted spinner sits beside it; it appears 500ms after aria-busy turns on",
       node: (
         <button aria-busy="true" aria-disabled="true" className="btn btn--primary" type="button">
           <span>Submit for review</span>
-          <svg aria-hidden="true" className="loading btn-spinner btn-spinner--inline" viewBox="0 0 16 16">
+          <svg aria-hidden="true" className="loading btn-spinner" viewBox="0 0 16 16">
             <path d="M8 1a7 7 0 0 1 7 7" fill="none" stroke="currentColor" />
           </svg>
         </button>
@@ -231,7 +231,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--btn", rows, [...variants, "large", "loading", "solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "press-color", "compact", "btn-spinner-inline"], usage, "btn", {
+  ...officialStory("official-components--btn", rows, [...variants, "large", "loading", "solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "press-color", "compact", "busy-label"], usage, "btn", {
     loading: {
       code: () => loadingSource,
       tokens: () => ["btn", "btn--primary", "btn-spinner", "loading", "select", "stack-column", "gap:2", "ali:start", "prose-2x", "m:0"],

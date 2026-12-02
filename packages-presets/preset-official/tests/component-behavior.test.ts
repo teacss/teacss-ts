@@ -388,7 +388,7 @@ describe("component selector behavior", () => {
   });
 
   it("gives the color input a system border in forced colors", async () => {
-    expect(await declarations("color-input", "border-color")).toEqual(["@media (forced-colors:active) .color-input{border-color:ButtonBorder}"]);
+    expect(await declarations("color-input", "border-color")).toEqual([".color-input{border-color:var(--color-neutral-800)}", "@media (forced-colors:active) .color-input{border-color:ButtonBorder}"]);
   });
 
   it("prints the whole content of scrolling regions", async () => {

@@ -21,13 +21,16 @@ test("button variants own role colors and instant color-only press feedback", as
   }
 });
 
-test("loading keeps its content in flow and positions the spinner independently", async () => {
+test("loading keeps the label visible beside a delayed spinner that holds its place", async () => {
   const { css, matched } = await generator.generate("btn btn-spinner", { preflights: false });
   expect(matched).toEqual(new Set(["btn", "btn-spinner"]));
-  expect(css).toContain("[aria-busy=true]:has(>.btn-spinner:not(.btn-spinner--inline))>:not(.btn-spinner)");
+  expect(css).not.toContain(":not(.btn-spinner)");
   expect(css).toContain("[aria-busy=true]:is(:disabled,[aria-disabled=true])");
-  expect(css).toContain("opacity:0");
-  expect(css).toContain("position:absolute");
+  expect(css).not.toContain("opacity:0");
+  expect(css).not.toContain("position:absolute");
+  expect(css).toContain(".btn[aria-busy=true]>.btn-spinner{");
+  expect(css).toContain("transition-property:visibility");
+  expect(css).toContain("transition-delay:500ms");
   expect(css).toContain("visibility:hidden");
   expect(css).toContain("visibility:visible");
   expect(css).not.toContain("display:none");

@@ -30,11 +30,11 @@ const rows = [
   ]),
   specimenRow("in a control", [
     {
-      caption: "btn · loading — aria-busy keeps the label, width and focus; btn-spinner--inline sits beside it",
+      caption: "btn · loading — aria-busy keeps the label, width and focus; btn-spinner sits beside it",
       node: (
         <button aria-busy="true" aria-disabled="true" className="btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm btn--outline" type="button">
           <span>Save changes</span>
-          <svg aria-hidden="true" className="loading btn-spinner btn-spinner--inline" viewBox="0 0 16 16">
+          <svg aria-hidden="true" className="loading btn-spinner" viewBox="0 0 16 16">
             <path d="M8 1a7 7 0 0 1 7 7" fill="none" stroke="currentColor" />
           </svg>
         </button>

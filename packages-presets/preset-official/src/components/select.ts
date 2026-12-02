@@ -22,6 +22,7 @@ export const selectShortcuts: CustomShortcut[] = [
       ...controlSize("min-h", 9, 8),
       "rd:2x",
       "border-width:1",
+      "border-color:neutral-800",
       controlInline("p-s", 3),
       "p-e:10",
       controlBlock("p-y", 1),

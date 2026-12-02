@@ -30,5 +30,5 @@ export const joinShortcuts: CustomShortcut[] = [
     ],
   ],
   ["join-separator", ["flex-shrink:0", "flex-grow:0", "flex-basis:px", "als:stretch", "pointer-events:none", "z-index:2", "border-width:0"]],
-  ["join-text", ["label-2x", "control-icon", "stack-row-inline", "gap:2", "white-space:nowrap", "rd:2x", "border-width:1", "p-x:3"]],
+  ["join-text", ["label-2x", "control-icon", "stack-row-inline", "gap:2", "white-space:nowrap", "rd:2x", "border-width:1", "border-color:neutral-800", "p-x:3"]],
 ];

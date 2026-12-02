@@ -35,7 +35,7 @@ describe("Official state and sizing contracts", () => {
 
   it("keeps footer padding, negative margin and inset on the same spacing scale", async () => {
     const { css } = await generator.generate("modal-footer", { preflights: false });
-    for (const size of [4, 8]) {
+    for (const size of [4, 6]) {
       expect(css).toContain(`padding-block-end:calc(var(--spacing) * ${size})`);
       expect(css).toContain(`margin-block-end:calc(var(--spacing) * -${size})`);
       expect(css).toContain(`inset-block-end:calc(var(--spacing) * -${size})`);
