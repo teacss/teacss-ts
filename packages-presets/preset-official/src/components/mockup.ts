@@ -29,7 +29,7 @@ export const mockupShortcuts: CustomShortcut[] = [
       "text-align:end@[:where(&)_>_pre[data-prefix]]@::before",
     ],
   ],
-  ["mockup-code-header", ["stack-row", "flex-wrap:wrap", "gap:2", "juc:space-between", "flex-shrink:0", "min-inline-size:0", "min-h:10", "border-b-width:1", "p-x:4", "p-y:1.5"]],
+  ["mockup-code-header", ["stack-row", "flex-wrap:wrap", "gap:2", "juc:space-between", "flex-shrink:0", "min-inline-size:0", "min-h:10", "border-b-width:1", "border-color:neutral-500", "p-x:4", "p-y:1.5"]],
   ["mockup-code-title", ["font-size:2x", "line-height:1.5", "flex:[1_1_12ch]", "content-wrap", "font-weight:5x"]],
   ["mockup-code-language", ["label-1x-mono", "flex-shrink:0", "max-w:100%", "overflow-wrap:anywhere", "rd:1x", "p-x:1.5"]],
   ["mockup-code-actions", ["stack-row", "flex-wrap:wrap", "gap:1", "flex-shrink:0", "max-w:100%", "m-s:auto"]],

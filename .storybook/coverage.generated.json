@@ -5457,8 +5457,8 @@
             "scene": "labelled-and-empty"
           },
           "expected": {
-            "code": "<div className=\"stack-column gap:2 w:[22rem] max-w:100%\">\n  <div className=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">\n    content\n  </div>\n  <div className=\"divider text-color:neutral-900 label-1x\">\n    <span>OR</span>\n  </div>\n  <div className=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">\n    content\n  </div>\n  <hr className=\"divider text-color:neutral-500\" />\n  <div className=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">\n    content\n  </div>\n</div>",
-            "preview": "<div class=\"stack-column gap:2 w:[22rem] max-w:100%\"><div class=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">content</div><div class=\"divider text-color:neutral-900 label-1x\"><span>OR</span></div><div class=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">content</div><hr class=\"divider text-color:neutral-500\"/><div class=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">content</div></div>",
+            "code": "<div className=\"stack-column gap:2 w:[22rem] max-w:100%\">\n  <div className=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">\n    content\n  </div>\n  <div className=\"divider text-color:neutral-900 label-1x\">\n    <span>OR</span>\n  </div>\n  <div className=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">\n    content\n  </div>\n  <hr className=\"divider\" />\n  <div className=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">\n    content\n  </div>\n</div>",
+            "preview": "<div class=\"stack-column gap:2 w:[22rem] max-w:100%\"><div class=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">content</div><div class=\"divider text-color:neutral-900 label-1x\"><span>OR</span></div><div class=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">content</div><hr class=\"divider\"/><div class=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">content</div></div>",
             "tokens": [
               "stack-column",
               "gap:2",
@@ -5475,21 +5475,20 @@
               "bg-color:neutral-150",
               "text-color:neutral-900",
               "label-1x",
-              "divider",
-              "text-color:neutral-500"
+              "divider"
             ]
           },
           "parameters": {},
           "label": "labelled and empty"
         },
         {
-          "key": "currentcolor",
+          "key": "line-colour",
           "defaults": {
-            "scene": "currentcolor"
+            "scene": "line-colour"
           },
           "expected": {
-            "code": "<div className=\"stack-column gap:2 w:[22rem] max-w:100%\">\n  <div className=\"divider gap:2 min-w:2@::before min-w:2@::after text-color:neutral-500\">\n    <span className=\"text-color:neutral-900 white-space:normal overflow-wrap:anywhere\">\n      neutral-500\n    </span>\n  </div>\n  <div className=\"divider gap:2 min-w:2@::before min-w:2@::after text-color:neutral-900\">\n    <span className=\"text-color:neutral-900 white-space:normal overflow-wrap:anywhere\">\n      neutral-900\n    </span>\n  </div>\n</div>",
-            "preview": "<div class=\"stack-column gap:2 w:[22rem] max-w:100%\"><div class=\"divider gap:2 min-w:2@::before min-w:2@::after text-color:neutral-500\"><span class=\"text-color:neutral-900 white-space:normal overflow-wrap:anywhere\">neutral-500</span></div><div class=\"divider gap:2 min-w:2@::before min-w:2@::after text-color:neutral-900\"><span class=\"text-color:neutral-900 white-space:normal overflow-wrap:anywhere\">neutral-900</span></div></div>",
+            "code": "<div className=\"stack-column gap:2 w:[22rem] max-w:100%\">\n  <div className=\"divider gap:2 min-w:2@::before min-w:2@::after text-color:neutral-900\">\n    <span className=\"white-space:normal overflow-wrap:anywhere\">default</span>\n  </div>\n  <div className=\"divider gap:2 min-w:2@::before min-w:2@::after border-color:neutral-900 text-color:neutral-900\">\n    <span className=\"white-space:normal overflow-wrap:anywhere\">\n      border-color:neutral-900\n    </span>\n  </div>\n</div>",
+            "preview": "<div class=\"stack-column gap:2 w:[22rem] max-w:100%\"><div class=\"divider gap:2 min-w:2@::before min-w:2@::after text-color:neutral-900\"><span class=\"white-space:normal overflow-wrap:anywhere\">default</span></div><div class=\"divider gap:2 min-w:2@::before min-w:2@::after border-color:neutral-900 text-color:neutral-900\"><span class=\"white-space:normal overflow-wrap:anywhere\">border-color:neutral-900</span></div></div>",
             "tokens": [
               "stack-column",
               "gap:2",
@@ -5498,14 +5497,14 @@
               "divider",
               "min-w:2@::before",
               "min-w:2@::after",
-              "text-color:neutral-500",
               "text-color:neutral-900",
               "white-space:normal",
-              "overflow-wrap:anywhere"
+              "overflow-wrap:anywhere",
+              "border-color:neutral-900"
             ]
           },
           "parameters": {},
-          "label": "currentcolor"
+          "label": "line colour"
         },
         {
           "key": "divider-block",
@@ -5545,8 +5544,8 @@
             "scene": "align-self-stretch-fills-the-cross-axis-divider-block-resets-the-native-hr-heigh"
           },
           "expected": {
-            "code": "<div className=\"stack-row gap:2 w:[22rem] max-w:100%\">\n  <div className=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x flex:1\">\n    content\n  </div>\n  <hr aria-orientation=\"vertical\" className=\"divider divider--block text-color:neutral-500\" />\n  <div className=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x flex:1\">\n    content\n  </div>\n</div>",
-            "preview": "<div class=\"stack-row gap:2 w:[22rem] max-w:100%\"><div class=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x flex:1\">content</div><hr aria-orientation=\"vertical\" class=\"divider divider--block text-color:neutral-500\"/><div class=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x flex:1\">content</div></div>",
+            "code": "<div className=\"stack-row gap:2 w:[22rem] max-w:100%\">\n  <div className=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x flex:1\">\n    content\n  </div>\n  <hr aria-orientation=\"vertical\" className=\"divider divider--block\" />\n  <div className=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x flex:1\">\n    content\n  </div>\n</div>",
+            "preview": "<div class=\"stack-row gap:2 w:[22rem] max-w:100%\"><div class=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x flex:1\">content</div><hr aria-orientation=\"vertical\" class=\"divider divider--block\"/><div class=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x flex:1\">content</div></div>",
             "tokens": [
               "stack-row",
               "gap:2",
@@ -5565,8 +5564,7 @@
               "label-1x",
               "flex:1",
               "divider",
-              "divider--block",
-              "text-color:neutral-500"
+              "divider--block"
             ]
           },
           "parameters": {},
@@ -5578,8 +5576,8 @@
             "scene": "stack-column-gap-4-above-gap-1-below"
           },
           "expected": {
-            "code": "<div className=\"stack-column gap:4 w:[10rem] max-w:100%\">\n  <div className=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">\n    content\n  </div>\n  <hr className=\"divider text-color:neutral-500\" />\n  <div className=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">\n    content\n  </div>\n</div>\n<div className=\"stack-column gap:1 w:[10rem] max-w:100%\">\n  <div className=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">\n    content\n  </div>\n  <hr className=\"divider text-color:neutral-500\" />\n  <div className=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">\n    content\n  </div>\n</div>",
-            "preview": "<div class=\"stack-column gap:4 w:[10rem] max-w:100%\"><div class=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">content</div><hr class=\"divider text-color:neutral-500\"/><div class=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">content</div></div><div class=\"stack-column gap:1 w:[10rem] max-w:100%\"><div class=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">content</div><hr class=\"divider text-color:neutral-500\"/><div class=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">content</div></div>",
+            "code": "<div className=\"stack-column gap:4 w:[10rem] max-w:100%\">\n  <div className=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">\n    content\n  </div>\n  <hr className=\"divider\" />\n  <div className=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">\n    content\n  </div>\n</div>\n<div className=\"stack-column gap:1 w:[10rem] max-w:100%\">\n  <div className=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">\n    content\n  </div>\n  <hr className=\"divider\" />\n  <div className=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">\n    content\n  </div>\n</div>",
+            "preview": "<div class=\"stack-column gap:4 w:[10rem] max-w:100%\"><div class=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">content</div><hr class=\"divider\"/><div class=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">content</div></div><div class=\"stack-column gap:1 w:[10rem] max-w:100%\"><div class=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">content</div><hr class=\"divider\"/><div class=\"center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x\">content</div></div>",
             "tokens": [
               "stack-column",
               "gap:4",
@@ -5597,7 +5595,6 @@
               "text-color:neutral-900",
               "label-1x",
               "divider",
-              "text-color:neutral-500",
               "gap:1"
             ]
           },
@@ -7894,8 +7891,8 @@
             "scene": "join-text-join-separator"
           },
           "expected": {
-            "code": "<div className=\"field w:[26rem] max-w:100% container-type:inline-size\">\n  <label className=\"field-label text-color:neutral-950\" htmlFor=\"join-amount\">\n    Amount\n  </label>\n  <div className=\"join max-w:100% join--block@container-max-[14rem]\">\n    <span className=\"join-text text-color:neutral-950\">USD</span>\n    <span aria-hidden=\"true\" className=\"join-separator bg-color:neutral-500\" />\n    <input className=\"input border-color:neutral-900 bg-color:neutral-100 text-color:neutral-950 text-color:neutral-900@::placeholder text-color:neutral-900@[&>:is(input,textarea)]@::placeholder w:[10rem] max-w:100% w:100%@container-max-[14rem]\" defaultValue=\"125.00\" id=\"join-amount\" inputMode=\"decimal\" />\n  </div>\n</div>",
-            "preview": "<div class=\"field w:[26rem] max-w:100% container-type:inline-size\"><label class=\"field-label text-color:neutral-950\" for=\"join-amount\">Amount</label><div class=\"join max-w:100% join--block@container-max-[14rem]\"><span class=\"join-text text-color:neutral-950\">USD</span><span aria-hidden=\"true\" class=\"join-separator bg-color:neutral-500\"></span><input class=\"input border-color:neutral-900 bg-color:neutral-100 text-color:neutral-950 text-color:neutral-900@::placeholder text-color:neutral-900@[&amp;&gt;:is(input,textarea)]@::placeholder w:[10rem] max-w:100% w:100%@container-max-[14rem]\" id=\"join-amount\" inputMode=\"decimal\" value=\"125.00\"/></div></div>",
+            "code": "<div className=\"field w:[26rem] max-w:100% container-type:inline-size\">\n  <label className=\"field-label text-color:neutral-950\" htmlFor=\"join-amount\">\n    Amount\n  </label>\n  <div className=\"join max-w:100% join--block@container-max-[14rem]\">\n    <span className=\"join-text text-color:neutral-950\">USD</span>\n    <span aria-hidden=\"true\" className=\"join-separator\" />\n    <input className=\"input border-color:neutral-900 bg-color:neutral-100 text-color:neutral-950 text-color:neutral-900@::placeholder text-color:neutral-900@[&>:is(input,textarea)]@::placeholder w:[10rem] max-w:100% w:100%@container-max-[14rem]\" defaultValue=\"125.00\" id=\"join-amount\" inputMode=\"decimal\" />\n  </div>\n</div>",
+            "preview": "<div class=\"field w:[26rem] max-w:100% container-type:inline-size\"><label class=\"field-label text-color:neutral-950\" for=\"join-amount\">Amount</label><div class=\"join max-w:100% join--block@container-max-[14rem]\"><span class=\"join-text text-color:neutral-950\">USD</span><span aria-hidden=\"true\" class=\"join-separator\"></span><input class=\"input border-color:neutral-900 bg-color:neutral-100 text-color:neutral-950 text-color:neutral-900@::placeholder text-color:neutral-900@[&amp;&gt;:is(input,textarea)]@::placeholder w:[10rem] max-w:100% w:100%@container-max-[14rem]\" id=\"join-amount\" inputMode=\"decimal\" value=\"125.00\"/></div></div>",
             "tokens": [
               "field",
               "w:[26rem]",
@@ -7907,7 +7904,6 @@
               "join--block@container-max-[14rem]",
               "join-text",
               "join-separator",
-              "bg-color:neutral-500",
               "input",
               "border-color:neutral-900",
               "bg-color:neutral-100",

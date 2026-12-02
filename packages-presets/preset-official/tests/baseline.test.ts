@@ -60,6 +60,19 @@ const removed = new Set<string>([
   "text-label",
 ]);
 const changed = new Set<string>([
+  // teacss-rs: rule lines take the panel edge colour.
+  "join-separator",
+  "timeline-item",
+  "menu-submenu",
+  "menu-separator",
+  "mockup-code-header",
+  "site-section",
+  "site-content",
+  "site-rule",
+  "step-marker",
+  "step-connector",
+  "toolbar-separator",
+  "tree-branch",
   // teacss-rs #891: default edges, tighter spacing.
   "checkable-base",
   "card-header",

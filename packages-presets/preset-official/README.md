@@ -366,7 +366,7 @@ marker reset and native focus. `tree-chevron` takes a right-pointing icon and
 reads only its direct `details > summary.tree-summary` owner; closed arrows
 mirror in RTL and motion runs only when motion-safe. `tree-spacer` aligns leaf
 rows with sibling directories, `tree-icon` sizes decorative icons, and
-`tree-label` allows long names to wrap. Supply branch border colors and emphasis;
+`tree-label` allows long names to wrap. Branch lines are `neutral-500`; supply emphasis;
 use links for navigation and do not add `role="tree"` without its keyboard model.
 
 In a `role="treegrid"` table, `treegrid-label` indents a row header by its row's
@@ -432,8 +432,8 @@ Verify focus scrolling in target browsers: partially visible controls may need
 consumer-owned `scrollIntoView({ block: "nearest", inline: "nearest" })`, as the
 specimen demonstrates. Root scroll padding matches its padding to leave space
 for native focus outlines; keep both aligned when customizing spacing.
-Put `toolbar-separator` directly inside its owning toolbar and supply its border
-color. `toolbar toolbar--vertical` stacks groups and rotates only its direct
+Put `toolbar-separator` directly inside its owning toolbar; its line is
+`neutral-500`. `toolbar toolbar--vertical` stacks groups and rotates only its direct
 separators to horizontal rules; nested toolbars keep their own orientation.
 Groups remain horizontal in either orientation. Vertical layout does not impose
 scrolling or height limits; consumers must accommodate wide groups on small screens.
@@ -588,8 +588,10 @@ The same direct ownership applies to `chat` media/bubbles, `swap` inputs/faces,
 and `card--side` media. Keep the paths `step-group > step > step-row` and
 `timeline > timeline-item`; connectors, markers, and content belong directly
 inside their step row, while timeline parts and connecting `hr` elements
-belong directly inside their item. Nested components retain their own layout
-and state.
+belong directly inside their item. Step connectors and markers draw
+`neutral-500` borders; timeline `hr` connectors and `join-separator` fill with
+`neutral-500`, and `bg-color:` on the element recolours them. Nested components
+retain their own layout and state.
 
 `card-media` sizes only direct `img`, `video`, `picture` and `svg` media, plus
 the direct `img` inside a direct `picture`. Icons and nested media inside
@@ -949,8 +951,10 @@ height 3 (12px) and one bottom border. Use `aria-hidden="true"` for decoration
 or an `hr` for a thematic break; height utilities can override either minimum.
 
 Use site lines only on marketing pages and documentation homepages. Nest at
-most one grid level; use ordinary grid when no lines are needed. Give lines
-`neutral-500` in both modes and mark decorative line elements `aria-hidden="true"`.
+most one grid level; use ordinary grid when no lines are needed. Lines are
+`neutral-500`; `border-color:` on `site-section` recolours the frame, its
+content edges and the grids inside it. A standalone `site-grid` keeps its own
+colour. Mark decorative line elements `aria-hidden="true"`.
 A direct `site-cross` child of `site-grid` draws a 9px cross from two 1px lines,
 inherits the grid border color, and centres on the intersection you position
 with inset utilities. Mark the cross `aria-hidden="true"`; do not draw dashed
@@ -965,12 +969,12 @@ keep their top border and have no negative margin. Use one grid per content
 wrapper when it should meet section edges.
 
 ```html
-<section class="site-section border-color:neutral-500 border-color:neutral-500@::before border-color:neutral-500@::after">
-  <div class="site-content border-color:neutral-500@::before border-color:neutral-500@::after">
+<section class="site-section">
+  <div class="site-content">
     <div class="site-intro">Content grows beyond the minimum height.</div>
-    <div class="site-grid grid-columns:[repeat(2,minmax(0,1fr))]@md border-color:neutral-500">
-      <div class="site-cell border-color:neutral-500">First</div>
-      <div class="site-cell border-color:neutral-500">Second</div>
+    <div class="site-grid grid-columns:[repeat(2,minmax(0,1fr))]@md">
+      <div class="site-cell">First</div>
+      <div class="site-cell">Second</div>
       <span class="site-cross i-l:50% i-t:0 d:none d:block@md" aria-hidden="true"></span>
     </div>
   </div>
@@ -1083,6 +1087,8 @@ ARIA-disabled inputs. Native vertical Home/End behavior can differ between brows
 
 `divider--block` restores automatic height for vertical native `<hr>` elements.
 Long divider labels can opt into `white-space:normal overflow-wrap:anywhere`.
+Divider lines are `neutral-500`, not the text color; `border-color:` on the
+divider recolours both.
 
 ```txt
 alert         alert alert-title alert-description alert--general alert--success alert--warning alert--failure
