@@ -2,7 +2,7 @@
   "pagination": "The nav that holds the page links.",
   "pagination-list": "The list of pages; it wraps.",
   "pagination-item": "The list item for one page.",
-  "pagination-link": "A page number, or Previous and Next; aria-current=\"page\" fills and underlines it.",
+  "pagination-link": "A page number, or Previous and Next; aria-current=\"page\" fills it.",
   "pagination-ellipsis": "The gap between distant pages.",
   "pagination-ellipsis-label": "Screen-reader text for the gap, such as “More pages”."
 }

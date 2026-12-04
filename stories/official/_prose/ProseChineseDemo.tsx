@@ -9,7 +9,7 @@ const verticalClasses = { hans: "article-hans writing-mode:vertical-rl", hant: "
 
 const sampleLabelClassName = "d:block m:0 m-b:2x font-family:mono font-size:[12.5px] text-color:primary-900 overflow-wrap:anywhere";
 const sampleNoteClassName = "m:0 m-b:2x font-size:[12.5px] line-height:[1.5] text-color:neutral-950";
-const sampleFrameClassName = "p:4x bg-color:neutral-150 text-color:neutral-950 border-s-color:neutral-600@_blockquote";
+const sampleFrameClassName = "p:4x bg-color:neutral-150 text-color:neutral-950 border-s-color:neutral-500@_blockquote";
 
 /**
  * One canvas per script, showing that script flat and turned.

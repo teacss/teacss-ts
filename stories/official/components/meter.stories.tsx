@@ -16,7 +16,7 @@ function MeterDemo() {
         <span className={`meter-value ${tone.muted}`}>64%</span>
       </div>
       {/* biome-ignore lint/a11y/useSemanticElements: the shortcut documents a custom two-element meter track whose indicator must remain a child. */}
-      <div aria-labelledby={labelId} aria-valuemax={100} aria-valuemin={0} aria-valuenow={64} className="meter-track bg-color:neutral-150 bg-color:Canvas@forced-colors border-width:1@forced-colors border-color:CanvasText@forced-colors" role="meter">
+      <div aria-labelledby={labelId} aria-valuemax={100} aria-valuemin={0} aria-valuenow={64} className="meter-track bg-color:Canvas@forced-colors border-width:1@forced-colors border-color:CanvasText@forced-colors" role="meter">
         <span className="meter-indicator w:64% bg-color:primary-900 bg-color:CanvasText@forced-colors" />
       </div>
     </div>

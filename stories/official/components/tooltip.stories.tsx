@@ -107,9 +107,9 @@ const rows = [
   ]),
   specimenRow("rtl", [
     {
-      caption: 'dir="rtl" — Logical placement mirrors with document direction',
+      caption: 'dir="rtl" lang="ar" — Logical placement mirrors with document direction; Vite lowers :dir() to :lang()',
       node: (
-        <div className="w:100% max-w:100%" dir="rtl">
+        <div className="w:100% max-w:100%" dir="rtl" lang="ar">
           {renderStaticTooltip({ id: "tip-rtl-top", label: "فوق", labelLang: "ar", message: "still centred", placement: "tooltip-content--top" })}
           {renderStaticTooltip({ id: "tip-rtl-start", label: "قبل", labelLang: "ar", message: "now on the right", placement: "tooltip-content--inline-start" })}
         </div>

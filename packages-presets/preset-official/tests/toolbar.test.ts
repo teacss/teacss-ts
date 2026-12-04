@@ -6,7 +6,7 @@ import { presetOfficial } from "../src";
 
 const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>, presetOfficial()] });
 
-test("toolbar confines horizontal overflow on its sunken surface and leaves focus to consumers", async () => {
+test("toolbar confines horizontal overflow on its panel surface and leaves focus to consumers", async () => {
   const { css, matched } = await generator.generate("toolbar", { preflights: false });
   expect(matched.has("toolbar")).toEqual(true);
   expect(css.includes("display:flex")).toEqual(true);
@@ -14,8 +14,8 @@ test("toolbar confines horizontal overflow on its sunken surface and leaves focu
   expect(css.includes("min-inline-size:0;")).toEqual(true);
   expect(css.includes("overflow-x:auto")).toEqual(true);
   expect(css.includes("scroll-padding:calc(var(--spacing) * 1)")).toEqual(true);
-  expect(css).toContain("border-color:transparent");
-  expect(css).toContain("background-color:var(--color-neutral-150)");
+  expect(css).toContain("border-color:var(--color-neutral-500)");
+  expect(css).toContain("background-color:var(--color-neutral-100)");
   expect(css.includes("outline:none")).toEqual(false);
 });
 
@@ -24,7 +24,7 @@ test("toolbar groups keep their intrinsic control widths", async () => {
   expect(matched.has("toolbar-group")).toEqual(true);
   expect(css.includes("display:flex")).toEqual(true);
   expect(css.includes("flex-shrink:0")).toEqual(true);
-  expect(css.includes("gap:calc(var(--spacing) * 1)")).toEqual(true);
+  expect(css.includes("gap:calc(var(--spacing) * 0.5)")).toEqual(true);
 });
 
 test("vertical toolbar requires its base and does not reverse DOM order", async () => {

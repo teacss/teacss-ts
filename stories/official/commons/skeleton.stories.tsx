@@ -18,16 +18,12 @@ const rows = [
         </div>
       ),
     },
-    {
-      caption: "skeleton · rd:4x — Override all four corners explicitly when a larger radius is needed.",
-      node: <span aria-hidden="true" className={`${BOX} rd:4x w:[12rem] max-w:100%`} />,
-    },
   ]),
 ];
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--skeleton", rows, ["skeleton", "skeleton-rd-4x"], usage, "skeleton"),
+  ...officialStory("official-commons--skeleton", rows, ["skeleton"], usage, "skeleton"),
 });
 
 export const Skeleton = meta.story({ name: "skeleton" });

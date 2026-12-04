@@ -73,7 +73,7 @@ const rows = [
     {
       caption: "Fixed key caps stay together; the complete action label wraps when space is tight.",
       node: (
-        <div className="stack-row flex-wrap:wrap gap:2 w:[16rem] max-w:100% border-width:1 border-color:neutral-500 rd:4x p:3">
+        <div className="stack-row flex-wrap:wrap gap:2 w:[16rem] max-w:100% border-width:1 border-color:neutral-500 p:3">
           <span className="label-1x flex:[1_1_12ch] min-w:0 overflow-wrap:anywhere">Duplicate this deployment</span>
           <span className="kbd-group">
             <kbd className={`kbd ${CAP}`}>⌘</kbd>

@@ -28,6 +28,6 @@ const chevronBase = [
 export const chevronShortcuts: CustomShortcut[] = [
   ["chevron-up", [...chevronBase, "rotate:225@::after"]],
   ["chevron-down", [...chevronBase, "rotate:45@::after"]],
-  ["chevron-left", [...chevronBase, "rotate:135@::after"]],
-  ["chevron-right", [...chevronBase, "rotate:315@::after"]],
+  ["chevron-left", [...chevronBase, "rotate:135@::after", "rotate:315@[&:where(:dir(rtl))]@::after"]],
+  ["chevron-right", [...chevronBase, "rotate:315@::after", "rotate:135@[&:where(:dir(rtl))]@::after"]],
 ];

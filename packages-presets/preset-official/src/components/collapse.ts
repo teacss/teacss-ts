@@ -16,7 +16,7 @@ export const collapseShortcuts: CustomShortcut[] = [
       "min-inline-size:0",
       "pos:relative",
       "isolation:isolate",
-      "rd:4x",
+      "rd:0",
       "transition:[grid-template-rows_150ms_ease-out]",
       "transition:none@motion-reduce",
       "collapse--open@open",
@@ -26,7 +26,7 @@ export const collapseShortcuts: CustomShortcut[] = [
       "transition:none@motion-reduce@[&::details-content]",
     ],
   ],
-  ["collapse-title", ["stack-row", "collapse-marker-reset", "gap:2", "w:100%", "min-inline-size:0", "min-h:[1lh]", "grid-row-start:1", "grid-column-start:1", "p:4", "p-e:12", "pos:relative", "text-align:start", "cursor:pointer"]],
+  ["collapse-title", ["stack-row", "collapse-marker-reset", "ring-solid@[:where(&:focus-visible)]", "gap:2", "w:100%", "min-inline-size:0", "min-h:[1lh]", "grid-row-start:1", "grid-column-start:1", "p:4", "p-e:12", "pos:relative", "text-align:start", "cursor:pointer"]],
   ["collapse-marker-reset", ["list-style-type:none", "d:none@[&::-webkit-details-marker]"]],
   ["collapse-chevron", ["chevron-down", "collapse-chevron--open@[details[open]_>_summary&]"]],
   [
@@ -40,7 +40,7 @@ export const collapseShortcuts: CustomShortcut[] = [
       "h:auto@[details&[open]::details-content]@supports(interpolate-size:allow-keywords)@motion-safe",
     ],
   ],
-  ["collapse-icon", ["pos:absolute", "i-e:4", "center-flex-inline", "w:4", "h:4", "flex-shrink:0", "pointer-events:none", "transition-transform", "transition:none@motion-reduce", "rotate:180@[.collapse[open]_>_.collapse-title_>_&]"]],
+  ["collapse-icon", ["pos:absolute", "i-e:4", "center-flex-inline", "w:4", "h:4", "flex-shrink:0", "pointer-events:none", "transition-transform", "transition:none@motion-reduce", "rotate:180@[[open]_>_.collapse-title_>_&]"]],
   ["collapse-folds", ["d:none@[&:not([open])_>_*:not(summary)]"]],
   ["collapse-content", ["grid-row-start:2", "grid-column-start:1", "min-h:0", "min-inline-size:0", "overflow:clip", "overflow-clip-m:4", "vis:hidden@[:where(&)]", "p-x:4", "p-b:0", "collapse-content--open@[[open]_>_&]", "transition:[padding_150ms_ease-out,visibility_150ms_ease-out]", "transition:none@motion-reduce"]],
 ];

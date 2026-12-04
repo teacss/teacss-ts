@@ -22,5 +22,5 @@ test("tree disclosure and chevron read only their direct owner", async () => {
   expect(css.includes("details[open] > summary.tree-summary > .tree-chevron")).toEqual(true);
   expect(css.includes("details:not([open]) > summary.tree-summary > .tree-chevron:dir(rtl)")).toEqual(true);
   expect(css.includes("prefers-reduced-motion: no-preference")).toEqual(true);
-  expect(css.includes("outline-style:auto")).toEqual(true);
+  expect(css.includes("outline-style:solid")).toEqual(true);
 });

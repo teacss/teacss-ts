@@ -46,7 +46,7 @@ function LivePopover() {
           </select>
         </label>
       </div>
-      <div className="d:grid pli:center min-h:[16rem] w:100% border-width:1 border-color:neutral-500 rd:4x bg-color:neutral-150" dir={direction}>
+      <div className="d:grid pli:center min-h:[16rem] w:100% border-width:1 border-color:neutral-500 bg-color:neutral-150" dir={direction}>
         <div className="popover">
           <button aria-controls="popover-demo" aria-haspopup="dialog" className={`btn btn--outline`} popoverTarget="popover-demo" type="button">
             Open popover

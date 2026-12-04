@@ -4,7 +4,7 @@ import { officialStory } from "../officialLearning";
 import usage from "./indicator.usage.json";
 
 /** Indicator placement composes one logical inline axis with one block axis. */
-const SURFACE = "d:grid pli:center max-w:100% overflow-wrap:anywhere text-align:center rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950";
+const SURFACE = "d:grid pli:center max-w:100% overflow-wrap:anywhere text-align:center border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950";
 const MARK = "bg-color:neutral-150 text-color:neutral-950 border-color:transparent";
 const TARGET = "indicator max-w:[calc(100%_-_1.5rem)] m-x:3 m-y:2";
 const STATUS = "w:max max-w:[3.5rem] p-x:0.5 white-space:normal overflow-wrap:anywhere h:auto h:auto@sm min-h:5.5 min-h:4.5@sm";

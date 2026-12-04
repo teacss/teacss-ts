@@ -1,5 +1,5 @@
 {
-  "progress": "A progress bar, on a native progress element or a div track.",
+  "progress": "A progress bar on a native progress element or a div track, with a neutral-500 track and a text-color fill until you set them; a native bar without a value is striped.",
   "progress-indicator": "The filled part of a div track; set its width.",
-  "progress-indicator--indeterminate": "A fill for work that cannot be measured."
+  "progress-indicator--indeterminate": "A striped full-width fill for work that cannot be measured; it pulses, and stays still under reduced motion."
 }

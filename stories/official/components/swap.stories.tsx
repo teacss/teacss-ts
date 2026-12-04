@@ -5,7 +5,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import usage from "./swap.usage.json";
 
-const SURFACE = "border-width:1 border-color:neutral-500 rd:4x p:3 bg-color:neutral-100 text-color:neutral-950";
+const SURFACE = "border-width:1 border-color:neutral-500 p:3 bg-color:neutral-100 text-color:neutral-950";
 
 function ActiveSwap() {
   const [active, setActive] = useState(false);

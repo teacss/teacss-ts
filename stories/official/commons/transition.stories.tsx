@@ -5,7 +5,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import usage from "./transition.usage.json";
 
-const LABEL = `center-flex-inline min-h:8 p-x:3 rd:2x border-width:1 ${tone.outline}`;
+const LABEL = `center-flex-inline min-h:8 p-x:3 border-width:1 ${tone.outline}`;
 const ICON = "icon-crossfade grid-area:[1/1] w:5 h:5";
 
 function CrossfadeDemo() {

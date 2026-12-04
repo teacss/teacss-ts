@@ -16,7 +16,7 @@ function CheckableDemo() {
   const [checked, setChecked] = useState(true);
   return (
     <label className="stack-row flex-wrap:wrap max-w:100% overflow-wrap:anywhere gap:2 min-h:8">
-      <input checked={checked} className={`checkable-base w:5 h:5 rd:2x border-width:1 ${tone.input} bg-color:primary-900@checked`} onChange={(event) => setChecked(event.currentTarget.checked)} type="checkbox" />
+      <input checked={checked} className={`checkable-base w:5 h:5 border-width:1 ${tone.input} bg-color:primary-900@checked`} onChange={(event) => setChecked(event.currentTarget.checked)} type="checkbox" />
       <span>
         Shared checkable foundation
         <span aria-hidden="true" className="d:block label-1x">

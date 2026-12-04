@@ -8,13 +8,13 @@ import usage from "./layout.usage.json";
  * Layout primitives carry no colour at all, so every specimen here paints its
  * children with utilities just to make the geometry visible.
  */
-const TILE = "d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x";
+const TILE = "d:flex ali:center juc:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x";
 /**
  * No width here on purpose. Two conflicting `w:` utilities on one element
  * resolve by emission order, which the author does not control — so each
  * specimen states its own width instead of overriding a shared one.
  */
-const FRAME = "border-width:1 border-color:neutral-500 rd:4x p:3 max-w:100%";
+const FRAME = "border-width:1 border-color:neutral-500 p:3 max-w:100%";
 
 function Tile({ children }: { children: ReactNode }) {
   return <span className={TILE}>{children}</span>;

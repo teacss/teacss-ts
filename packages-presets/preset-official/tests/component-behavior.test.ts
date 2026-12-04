@@ -151,7 +151,7 @@ describe("component selector behavior", () => {
     expect(await declarations("dock-item", "height")).toEqual([":where(.dock-item)>svg{height:calc(var(--spacing)*5)}"]);
     expect(await declarations("dock-item", "min-inline-size")).toEqual([".dock-item{min-inline-size:0}"]);
     expect(await declarations("dock-label", "overflow-wrap")).toEqual([".dock-label{overflow-wrap:anywhere}"]);
-    expect(await declarations("dock-item", "justify-content")).toEqual([".dock-item{justify-content:start}"]);
+    expect(await declarations("dock-item", "justify-content")).toEqual([".dock-item{justify-content:center}"]);
     expect(await declarations("dock", "gap")).toEqual([".dock{gap:calc(var(--spacing)*1)}"]);
   });
 
@@ -202,8 +202,8 @@ describe("component selector behavior", () => {
   });
 
   it("shows wrapped toggle keyboard focus on the visible track", async () => {
-    expect(await declarations("toggle", "outline-style")).toEqual([".toggle:has(>:is(input,textarea,select):focus-visible){outline-style:auto}"]);
-    expect(await declarations("toggle", "outline-offset")).toEqual([".toggle:has(>:is(input,textarea,select):focus-visible){outline-offset:2px}"]);
+    expect(await declarations("toggle", "outline-style")).toEqual([".toggle:has(>:is(input,textarea,select):focus-visible),:where(.toggle:focus-visible){outline-style:solid}"]);
+    expect(await declarations("toggle", "outline-offset")).toEqual([".toggle:has(>:is(input,textarea,select):focus-visible),:where(.toggle:focus-visible){outline-offset:2px}"]);
   });
 
   it("pins only a table's own sections and row headers", async () => {
@@ -299,7 +299,8 @@ describe("component selector behavior", () => {
 
   it("restores native rating inputs in forced colors without fading focus", async () => {
     expect(await declarations("rating", "appearance")).toEqual([":where(.rating)>input{appearance:none}", "@media (forced-colors:active) :where(.rating)>input{appearance:auto}"]);
-    expect((await declarations("rating", "opacity")).some((entry) => entry.includes(":where(.rating)>:focus-visible") && entry.endsWith("{opacity:100%}"))).toEqual(true);
+    expect(await declarations("rating", "outline-style")).toEqual([":where(.rating)>input:focus-visible{outline-style:solid}"]);
+    expect(await declarations("rating", "opacity")).toEqual([]);
   });
 
   it("disables standalone motion transitions under reduced motion", async () => {
@@ -322,7 +323,7 @@ describe("component selector behavior", () => {
   });
 
   it("rotates collapse icons only for their owning root's native open state", async () => {
-    expect(await declarations("collapse-icon", "rotate")).toEqual([".collapse[open]>.collapse-title>.collapse-icon{rotate:180deg}"]);
+    expect(await declarations("collapse-icon", "rotate")).toEqual(["[open]>.collapse-title>.collapse-icon{rotate:180deg}"]);
   });
 
   it("limits dropdown alignment modifiers to directly owned content", async () => {
@@ -388,7 +389,11 @@ describe("component selector behavior", () => {
   });
 
   it("gives the color input a system border in forced colors", async () => {
-    expect(await declarations("color-input", "border-color")).toEqual([".color-input{border-color:var(--color-neutral-800)}", "@media (forced-colors:active) .color-input{border-color:ButtonBorder}"]);
+    expect(await declarations("color-input", "border-color")).toEqual([
+      ".color-input{border-color:var(--color-neutral-800)}",
+      "@media (forced-colors:active) .color-input{border-color:ButtonBorder}",
+      "@media (hover:hover) .color-input:hover:where(:not(:disabled,[aria-disabled=true])){border-color:var(--color-neutral-850)}",
+    ]);
   });
 
   it("prints the whole content of scrolling regions", async () => {
@@ -406,8 +411,12 @@ describe("component selector behavior", () => {
   });
 });
 
-it("state buttons use the pressed role step with and without hover capability", async () => {
+it("state buttons press only while enabled and outside forced colors", async () => {
   for (const role of ["general", "success", "warning", "failure"]) {
-    expect(await declarations(`btn--${role}`, "background-color")).toEqual([`.btn--${role}{background-color:var(--color-${role}-900)}`, `.btn--${role}:active{background-color:var(--color-${role}-950)}`, `@media (hover:hover) .btn--${role}:active,.btn--${role}:hover{background-color:var(--color-${role}-950)}`]);
+    expect(await declarations(`btn--${role}`, "background-color")).toEqual([
+      `.btn--${role}{background-color:var(--color-${role}-900)}`,
+      `@media not (forced-colors:active) .btn--${role}:active:where(:not(:disabled,[aria-disabled=true])),.btn--${role}:hover:where(:not(:disabled,[aria-disabled=true])){background-color:var(--color-${role}-950)}`,
+      `@media not (forced-colors:active) .btn--${role}:active:where(:not(:disabled,[aria-disabled=true])){background-color:var(--color-${role}-950)}`,
+    ]);
   }
 });

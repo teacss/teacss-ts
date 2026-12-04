@@ -4,7 +4,7 @@ export const skeletonShortcuts: CustomShortcut[] = [
   [
     "skeleton",
     [
-      "rd:1x",
+      "rd:0",
       "border-style:none!",
       "bg-image:none!",
       "bg-clip:border-box!",

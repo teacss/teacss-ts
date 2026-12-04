@@ -19,7 +19,7 @@ export function ProseDemo(): ReactNode {
       examplesNote="A complete editorial specimen. Colors on code, borders and captions are consumer-owned utilities, not article defaults."
     >
       <div className="p-y:4x p-x:[min(1rem,4%)] bg-color:neutral-100 text-color:neutral-950">
-        <article data-article-template="" className="article">
+        <article data-article-template="" className="article border-color:neutral-500@_:is(hr,th,td,blockquote)">
           <p>
             <strong>Field notes</strong> · 7 min read
           </p>
@@ -39,7 +39,7 @@ export function ProseDemo(): ReactNode {
 
           <h2>Start with readable structure</h2>
           <p>Semantic HTML gives the article a useful shape before decoration arrives. The utility can then establish rhythm while ordinary utilities continue to own width, color, and responsive scale.</p>
-          <blockquote className="border-s-color:neutral-600">Good defaults do not remove choice. They make the common path feel considered before customization begins.</blockquote>
+          <blockquote>Good defaults do not remove choice. They make the common path feel considered before customization begins.</blockquote>
 
           <h2>A small publishing checklist</h2>
           <ul>
@@ -79,7 +79,7 @@ export function ProseDemo(): ReactNode {
           <p>
             A long reference should wrap: <a href="#publishing-reference">publishing-reference-with-a-deliberately-long-unbroken-identifier-for-narrow-reading-measures</a>.
           </p>
-          <hr className="border-u-color:neutral-600" />
+          <hr />
           <table>
             <caption className="text-color:neutral-900">A small publishing schedule</caption>
             <thead>

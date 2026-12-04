@@ -23,16 +23,16 @@ test("the panel always keeps its neutral border, floating surfaces their shadow"
   expect(panel).toContain("border-color:var(--color-neutral-500)");
   expect(panel).not.toContain("data-css-surface");
   expect(panel).not.toContain("border-color:transparent");
-  for (const [name, shadow, radius] of [
-    ["tooltip", "0 1px 3px 0", "2x"],
-    ["menu", "0 8px 40px", "4x"],
-    ["dialog", "0 12px 60px", "4x"],
-    ["fullscreen", "0 16px 64px", "6x"],
+  for (const [name, shadow] of [
+    ["tooltip", "0 1px 3px 0"],
+    ["menu", "0 8px 40px"],
+    ["dialog", "0 12px 60px"],
+    ["fullscreen", "0 16px 64px"],
   ]) {
     const css = (await generator.generate(`surface-${name}`, { preflights: false })).css;
     expect(css).toContain(`--T-shadow:`);
     expect(css).toContain(shadow!);
-    expect(css).toContain(`border-radius:var(--radius-${radius})`);
+    expect(css).toContain("border-radius:0");
     expect(css).toContain("border-color:var(--color-neutral-500)");
   }
 });

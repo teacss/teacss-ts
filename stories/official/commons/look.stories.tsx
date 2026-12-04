@@ -33,7 +33,7 @@ function FadeDemo() {
       <button className={CONTROL} onClick={() => setShown(!shown)} type="button">
         {shown ? "Hide" : "Show"}
       </button>
-      <span className={`p:2 rd:2x border-width:1 ${tone.outline} transition-opacity faded-down@data-hidden`} data-hidden={shown ? undefined : ""}>
+      <span className={`p:2 border-width:1 ${tone.outline} transition-opacity faded-down@data-hidden`} data-hidden={shown ? undefined : ""}>
         faded-down@data-hidden
       </span>
     </span>
@@ -49,7 +49,7 @@ function DrawerDemo() {
       <button className={CONTROL} onClick={() => setClosed(!closed)} type="button">
         {closed ? "Open drawer" : "Close drawer"}
       </button>
-      <span className="pos:relative d:block w:[16rem] h:20 overflow:hidden rd:2x border-width:1 border-color:neutral-500">
+      <span className="pos:relative d:block w:[16rem] h:20 overflow:hidden border-width:1 border-color:neutral-500">
         <span className={`pos:absolute i-t:0 i-e:0 h:100% w:1/2 p:2 bg-color:neutral-200 transition-overlay offscreen-inline-end@data-closed faded@data-closed`} data-closed={closed ? "" : undefined}>
           Drawer
         </span>
@@ -91,7 +91,7 @@ const rows = [
     {
       captionKind: "code",
       caption: "faded",
-      node: <span className={`faded p:2 rd:2x border-width:1 ${tone.outline}`}>faded (invisible)</span>,
+      node: <span className={`faded p:2 border-width:1 ${tone.outline}`}>faded (invisible)</span>,
     },
   ]),
   specimenRow("overlay looks", [
@@ -126,9 +126,9 @@ const rows = [
       caption: "hoverable — the neutral-300 hover fill of a row that is not a button; it carries its own hover condition and leaves a disabled item alone",
       node: (
         <span className="stack-column w:48 surface-panel p:1">
-          <span className="hoverable p-x:2 p-y:1 rd:2x">Rename</span>
-          <span className="hoverable p-x:2 p-y:1 rd:2x">Duplicate</span>
-          <span aria-disabled="true" className="hoverable dimmed p-x:2 p-y:1 rd:2x">
+          <span className="hoverable p-x:2 p-y:1">Rename</span>
+          <span className="hoverable p-x:2 p-y:1">Duplicate</span>
+          <span aria-disabled="true" className="hoverable dimmed p-x:2 p-y:1">
             Delete
           </span>
         </span>

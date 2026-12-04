@@ -6,7 +6,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import usage from "./fab.usage.json";
 
-const FRAME = "pos:relative overflow:hidden rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 p:4";
+const FRAME = "pos:relative overflow:hidden border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 p:4";
 const ACTION = "btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm";
 
 function LiveFab() {

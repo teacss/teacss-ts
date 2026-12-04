@@ -1,10 +1,10 @@
 {
   "surface-panel": "Cards, panels and groups that sit on the page.",
-  "surface-sunken": "Recessed areas: sidebars, toolbars and code blocks.",
+  "surface-sunken": "Recessed areas: sidebars, tab lists and code blocks.",
   "surface-tooltip": "A tooltip surface.",
   "surface-menu": "Dropdowns, popovers and pickers.",
   "surface-dialog": "Dialogs and sheets.",
   "surface-fullscreen": "A surface that takes over the whole screen.",
-  "outlined": "The border of surface-panel alone, with no fill or radius: frames, tiles and divided regions.",
+  "outlined": "The border of surface-panel alone, with no fill: frames, tiles and divided regions.",
   "scrim": "A 60% black layer behind a modal or sheet, or under white text on media, that darkens in both appearances."
 }

@@ -1,8 +1,8 @@
 {
-  "menu": "A list of commands or links.",
+  "menu": "A list of commands or links; its rows sit 1px apart.",
   "menu--horizontal": "Lay the items out in a row.",
   "menu-item": "The list item that wraps one action.",
-  "menu-action": "The clickable row: a link or button; aria-current=\"page\" fills it and draws a bar at its start.",
+  "menu-action": "The clickable row: a link or button; aria-current=\"page\" fills it.",
   "menu-indicator": "The check mark of a checked item, which takes no fill; reveal it with your condition.",
   "menu-label": "The heading of a group of items.",
   "menu-submenu": "A nested list, indented under its parent.",
