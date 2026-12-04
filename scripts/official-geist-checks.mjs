@@ -138,7 +138,7 @@ export async function checkGeist(page, fixture, result, check) {
         const actual = await read(`surface-${material}`);
         const border = material === "menu" || material === "panel" || (["tooltip", "dialog", "fullscreen"].includes(material) && mode === "dark") ? reference.line : "rgba(0, 0, 0, 0)";
         check(`${route} ${mode} ${material} fill/border`, actual.background === (material === "sunken" ? reference.sunken : reference.fill) && actual.border === border && actual.borderWidth === "1px", actual);
-        check(`${material} radius`, actual.radius === { panel: "8px", sunken: "0px", tooltip: "4px", menu: "8px", dialog: "8px", fullscreen: "16px" }[material], actual);
+        check(`${material} radius is square (teacss-rs #908)`, actual.radius === "0px", actual);
         check(`${material} shadow`, ["panel", "sunken"].includes(material) ? actual.shadow === "none" : actual.shadow !== "none", actual);
       }
       for (const palette of route === fixture.routes[0] ? fixture.palettes : ["ink"]) {
@@ -303,7 +303,7 @@ export async function checkGeist(page, fixture, result, check) {
       for (const sheet of sheets.closed) check(`${direction} ${sheet.id} exits by 4px with opacity`, (logical(sheet) ? sheet.margins[side(sheet)] === "-4px" : sheet.translate === offsets[side(sheet)]) && sheet.opacity === "0", sheet);
       for (const sheet of sheets.open) check(`${direction} ${sheet.id} opens in place in 150ms`, (logical(sheet) ? sheet.margins[side(sheet)] === "0px" : sheet.translate === "0px") && sheet.opacity === "1" && sheet.duration.split(", ").every((value) => value === "0.15s"), sheet);
     }
-    check("dock action has a control radius", (await read("dock-control")).radius === "4px");
+    check("dock action is square (teacss-rs #908)", (await read("dock-control")).radius === "0px");
     const crossfade = await read("crossfade");
     check("icon crossfade animates only opacity in 150ms", crossfade.transitionProperty === "opacity" && crossfade.transition === "0.15s", crossfade);
     await page.locator("#atomic-button").hover();
