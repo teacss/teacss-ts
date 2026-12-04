@@ -1,6 +1,6 @@
 {
   "name": "@teacss/preset-official",
-  "version": "1.0.0-rc.0",
+  "version": "1.0.0",
   "description": "TeaCSS official structural component preset.",
   "homepage": "https://css.teasim.com",
   "license": "MIT",
