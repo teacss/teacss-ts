@@ -10,7 +10,7 @@ const rows = [
     {
       caption: "article — readable measure, resilient wrapping and semantic rhythm for long-form content",
       node: (
-        <article className="article">
+        <article className="article border-color:neutral-500@_:is(hr,th,td,blockquote)">
           <h1>Designing readable documentation</h1>
           <p>Good documentation gives readers a clear path from intent to a working result.</p>
           <h2>Keep the structure semantic</h2>

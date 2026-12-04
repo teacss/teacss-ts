@@ -1,6 +1,6 @@
 {
-  "toolbar": "A bar of commands for the content next to it; a button with aria-pressed=\"true\" inside it is filled and underlined.",
-  "toolbar-group": "Commands that belong together.",
+  "toolbar": "A bar of commands for the content next to it, on the panel surface; a button with aria-pressed=\"true\" inside it is filled.",
+  "toolbar-group": "Commands that belong together, 2px apart.",
   "toolbar-separator": "A line between groups.",
   "toolbar--vertical": "Stack the groups.",
   "toolbar--wrap": "Wrap onto more lines instead of scrolling."

@@ -4,7 +4,7 @@ import { officialStory } from "../officialLearning";
 import usage from "./footer.usage.json";
 
 /** Direct-child grid rules exclude non-rendered script, style, and template nodes. */
-const BAND = "border-width:1 border-color:neutral-500 rd:4x bg-color:neutral-100 text-color:neutral-950 p:6 p:3@!sm overflow-wrap:anywhere";
+const BAND = "border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 p:6 p:3@!sm overflow-wrap:anywhere";
 const TITLE = "footer-title text-color:neutral-900";
 const LINK = "label-2x text-color:neutral-950";
 

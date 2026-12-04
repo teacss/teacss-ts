@@ -9,7 +9,7 @@ const css = async (tokens: string[]) => (await generator.generate(tokens, { pref
 it("three everyday commons generate their declarations (teacss-rs#864)", async () => {
   expect(await css(["outlined"])).toContain(".outlined{border-width:1px;border-color:var(--color-neutral-500);}");
   expect(await css(["stack-wrap"])).toContain(".stack-wrap{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;}");
-  expect(await css(["hoverable"])).toContain("@media (hover: hover){.hoverable:hover:where(:not(:disabled,[aria-disabled=true])){background-color:var(--color-neutral-300);}}");
+  expect(await css(["hoverable"])).toContain("@media (hover: hover){@media not (forced-colors: active){.hoverable:hover:where(:not(:disabled,[aria-disabled=true])){background-color:var(--color-neutral-300);}}}");
 });
 
 it("controls wrap a label that does not fit, and buttons stay within their container (teacss-rs#867)", async () => {

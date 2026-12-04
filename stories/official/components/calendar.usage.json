@@ -4,5 +4,5 @@
   "calendar-grid": "The table of days; do not combine it with table.",
   "calendar-weekday": "A weekday column header.",
   "calendar-cell": "A table cell that holds one day.",
-  "calendar-day": "The button for one day; aria-pressed=\"true\" fills and outlines it."
+  "calendar-day": "The button for one day, which aria-pressed=\"true\" fills and outlines; keep one day in the tab order (tabindex=\"-1\" on the rest), and give the table role=\"grid\" when a script moves focus with the arrow keys."
 }

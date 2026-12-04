@@ -20,10 +20,10 @@ const rows = [
   ),
   specimenRow("outlined", [
     {
-      caption: "outlined — the hairline border of surface-panel alone, with no fill or radius: frames, tiles and divided regions",
+      caption: "outlined — the hairline border of surface-panel alone, with no fill: frames, tiles and divided regions",
       node: (
         <div className="p:6 bg-color:neutral-100">
-          <div className="outlined rd:2x p:5 text-color:neutral-950">outlined</div>
+          <div className="outlined p:5 text-color:neutral-950">outlined</div>
         </div>
       ),
     },
@@ -32,7 +32,7 @@ const rows = [
     {
       caption: "scrim — the translucent black behind a dialog; modal and sheet put it on their ::backdrop",
       node: (
-        <div className="pos:relative d:grid w:[24rem] max-w:100% h:40 rd:4x overflow:hidden outlined">
+        <div className="pos:relative d:grid w:[24rem] max-w:100% h:40 overflow:hidden outlined">
           <p className="prose-2x m:0 p:4">Page content stays in place behind the scrim.</p>
           <div className="scrim fill-absolute center-flex p:4">
             <div className="surface-dialog p:4 text-color:neutral-950">Dialog above the scrim</div>

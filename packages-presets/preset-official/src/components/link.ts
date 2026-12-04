@@ -1,3 +1,3 @@
 import type { CustomShortcut } from "../types";
 
-export const linkShortcuts: CustomShortcut[] = [["link", ["text-color:primary-900", "decoration-line:underline", "text-color:primary-950@hover@hover-hover", "rd:1x", "cursor:pointer", "ring-solid@[:where(&:focus-visible)]"]]];
+export const linkShortcuts: CustomShortcut[] = [["link", ["text-color:primary-900", "decoration-line:underline", "text-color:primary-950@hover@hover-hover", "rd:0", "cursor:pointer", "ring-solid@[:where(&:focus-visible)]"]]];

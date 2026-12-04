@@ -8,7 +8,7 @@ const SOFT = "bg-color:success-200 text-color:success-950 border-color:transpare
 const rows = [
   specimenRow("badge", [
     {
-      caption: "badge — one shape, three tones written as utilities; the medium box is 22px, at least square, and uses a 3x radius",
+      caption: "badge — one shape, three tones written as utilities; the medium box is 22px, at least square, and has square corners",
       node: (
         <>
           <span className={`badge ${tone.solid}`}>New</span>
@@ -40,18 +40,6 @@ const rows = [
       ),
     },
   ]),
-  specimenRow("radius is yours", [
-    {
-      caption: "badge defaults to a 3x radius; ordinary utilities can choose a smaller radius or square corners",
-      node: (
-        <>
-          <span className={`badge ${tone.solid}`}>default</span>
-          <span className={`badge rd:1x ${tone.solid}`}>rd:1x</span>
-          <span className={`badge rd:0 ${tone.solid}`}>rd:0</span>
-        </>
-      ),
-    },
-  ]),
   specimenRow("in context", [
     {
       caption: "flex-shrink:0 white-space:nowrap — a count inside a button keeps its width and never breaks across two lines",
@@ -66,7 +54,7 @@ const rows = [
       captionKind: "text",
       caption: "in a squeezed row — the label truncates, the badge does not",
       node: (
-        <div className="stack-row gap:2 w:[15rem] max-w:100% border-width:1 border-color:neutral-500 rd:4x p:3">
+        <div className="stack-row gap:2 w:[15rem] max-w:100% border-width:1 border-color:neutral-500 p:3">
           <a className="label-1x min-w:0 text-truncate" href="#deployment-4821" title="A deployment name long enough to run out of room">
             A deployment name long enough to run out of room
           </a>
@@ -79,7 +67,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--badge", rows, ["badge", "badge-link", "the-svg-slot-is-inlined-at-badge-scale", "badge-defaults-to-a-3x-radius-ordinary-utilities-can-choose-a-smaller-radius-or", "flex-shrink-0-white-space-nowrap", "in-a-squeezed-row"], usage, "badge"),
+  ...officialStory("official-components--badge", rows, ["badge", "badge-link", "the-svg-slot-is-inlined-at-badge-scale", "flex-shrink-0-white-space-nowrap", "in-a-squeezed-row"], usage, "badge"),
 });
 
 export const Badge = meta.story({ name: "badge" });

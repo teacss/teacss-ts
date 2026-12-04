@@ -113,14 +113,14 @@ const rows = [
   ]),
   specimenRow("override", [
     {
-      caption: "collapse rd:0 — the base uses rd:4x and an unconditional utility can still square it",
+      caption: "collapse-title p:3 — an unconditional utility on the element still tightens the title",
       node: (
-        <details className={`collapse rd:0 ${SURFACE} w:[22rem] max-w:100%`} open>
+        <details className={`collapse ${SURFACE} w:[22rem] max-w:100%`} open>
           <summary className="collapse-title p:3 p-e:10">
-            Squared, with a tighter title
+            With a tighter title
             <span aria-hidden="true" className="collapse-icon chevron-down" />
           </summary>
-          <div className={`collapse-content p-x:3 ${BODY}`}>Radius and padding overridden on the elements themselves.</div>
+          <div className={`collapse-content p-x:3 ${BODY}`}>Padding overridden on the elements themselves.</div>
         </details>
       ),
     },
@@ -129,7 +129,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--collapse", rows, ["collapse-motion-collapse-marker-reset-collapse-chevron", "collapse-collapse-title-collapse-content", null, "collapse-folds", "collapse-title-collapse-icon", "collapse-content", "collapse-rd-0"], usage, "collapse"),
+  ...officialStory("official-components--collapse", rows, ["collapse-motion-collapse-marker-reset-collapse-chevron", "collapse-collapse-title-collapse-content", null, "collapse-folds", "collapse-title-collapse-icon", "collapse-content", "collapse-title-p-3"], usage, "collapse"),
 });
 
 export const Collapse = meta.story({ name: "collapse" });

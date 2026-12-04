@@ -7,6 +7,7 @@ export const stepsShortcuts: CustomShortcut[] = [
     [
       "grid-auto-flow:row@[.step-group&]",
       "grid-auto-rows:[1fr]@[.step-group&]",
+      "text-align:start@[:where(&)>.step]",
       "min-h:16@[:where(&)>.step]",
       "grid-rows:[auto]@[:where(&)>:where(.step)>.step-row]",
       "grid-columns:[2.5rem_minmax(0,1fr)]@[:where(&)>:where(.step)>.step-row]",

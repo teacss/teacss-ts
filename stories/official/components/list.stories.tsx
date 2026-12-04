@@ -4,10 +4,9 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import usage from "./list.usage.json";
 
-const SURFACE = "border-width:1 border-color:neutral-500 rd:4x bg-color:neutral-100 text-color:neutral-950";
+const SURFACE = "border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
 const MEDIA_TONE = "bg-color:neutral-150 text-color:neutral-900 border-color:neutral-500";
-// A shared row divider stays straight; standalone rows keep their default radius.
-const RULE = "border-t-width:1 border-color:neutral-500 rd-t:0";
+const RULE = "border-t-width:1 border-color:neutral-500";
 const ACTION = "btn aspect-ratio:square p-x:0 border-color:transparent";
 
 const rows = [

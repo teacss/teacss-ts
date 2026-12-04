@@ -53,7 +53,7 @@ describe("Commons output", () => {
     const generator = await generatorPromise;
     const { css } = await generator.generate("skeleton rd:4x", { preflights: false });
 
-    expect(declarations(css, ".skeleton", "border-radius")).toEqual(["var(--radius-1x)"]);
+    expect(declarations(css, ".skeleton", "border-radius")).toEqual(["0"]);
     expect(declarations(css, ".rd\\:4x", "border-radius")).toEqual(["var(--radius-4x)"]);
     expect(css).not.toMatch(/\.skeleton[^{}]*:(?:first-child|nth-last-child)[^{}]*\{[^{}]*radius/u);
     expect(css).toContain("@media (prefers-reduced-motion: reduce)");

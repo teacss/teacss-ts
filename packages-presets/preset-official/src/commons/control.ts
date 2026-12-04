@@ -15,8 +15,10 @@ export const responsiveControlText = [`font-size:[var(${control}-font-size,var(-
 // They are not registered: consumers attach their own trigger to a look.
 export const nativeControlDisabled = ["dimmed@disabled", "pointer-events:none@disabled", "dimmed@aria-disabled"];
 export const nativeFieldDisabled = ["dimmed@disabled", "cursor:not-allowed@disabled", "dimmed@aria-disabled", "cursor:not-allowed@aria-disabled"];
+// Hover darkens the border unless the control is disabled or already shows the invalid border.
+const fieldHoverBorder = "border-color:neutral-850@hover@hover-hover@[&:where(:not(:disabled,[aria-disabled=true],:user-invalid,[aria-invalid]:not([aria-invalid=false])))]";
 // A wrapper shows the ring while its direct native input has keyboard focus.
-export const nativeFocusProxy = ["ring@[&:has(>:is(input,textarea,select):focus-visible)]"];
+export const nativeFocusProxy = ["ring-solid@[&:has(>:is(input,textarea,select):focus-visible)]"];
 
 // An Icons glyph: an element with a class token starting `icon:`, at the start
 // of the attribute or after any CSS whitespace. Its own rule sets `width` and
@@ -40,8 +42,8 @@ export const controlShortcuts: CustomShortcut[] = [
       `${iconGlyphSize(4)}@[:where(&)_${iconGlyph}]@sm`,
     ],
   ],
-  ["checkable-base", [...nativeFieldDisabled, "appearance:none", "box-sizing:border-box", "border-color:neutral-800", "d:inline-block", "pos:relative", "vertical-align:middle", "flex-shrink:0", "cursor:pointer"]],
-  ["control-base", ["center-flex-inline", "control-icon", ...nativeControlDisabled, ...responsiveControlText, "flex-shrink:0", "max-w:100%", controlGap(2), "white-space:normal", "rd:2x", "border-width:1", "font-weight:5x", "cursor:pointer"]],
+  ["checkable-base", [...nativeFieldDisabled, "appearance:none", "box-sizing:border-box", "border-color:neutral-800", fieldHoverBorder, "ring-solid@[:where(&:focus-visible)]", "d:inline-block", "pos:relative", "vertical-align:middle", "flex-shrink:0", "cursor:pointer"]],
+  ["control-base", ["center-flex-inline", "control-icon", ...nativeControlDisabled, "cursor:not-allowed@aria-disabled", ...responsiveControlText, "flex-shrink:0", "max-w:100%", controlGap(2), "white-space:normal", "rd:0", "border-width:1", "font-weight:5x", "cursor:pointer"]],
   // A control whose label may wrap: the fixed height is released, the control's minimum height is kept.
   [
     "field-base",
@@ -51,7 +53,7 @@ export const controlShortcuts: CustomShortcut[] = [
       ...nativeFieldDisabled,
       "inline-size:100%",
       "min-inline-size:0",
-      "rd:2x",
+      "rd:0",
       "border-width:1",
       "border-color:neutral-800",
       controlInline("p-inline", 3),
@@ -59,6 +61,7 @@ export const controlShortcuts: CustomShortcut[] = [
       "block-size:auto",
       ...controlSize("min-block-size", 9, 8),
       "ring-solid@[:where(&:focus-visible)]",
+      fieldHoverBorder,
       "border-color:failure-900@[&:is(:user-invalid,[aria-invalid]:where(:not([aria-invalid=false])))]",
     ],
   ],

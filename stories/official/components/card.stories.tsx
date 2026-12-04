@@ -92,7 +92,7 @@ const rows = [
       caption: "card-overlay — the caption fills the media and pins content to the block end; narrow containers keep the caption in flow",
       node: (
         <div className="w:[22rem] max-w:100% container-type:inline-size">
-          <figure className="card-media min-h:[9rem] h:[9rem]@container-min-[20rem] rd:4x bg-color:neutral-150">
+          <figure className="card-media min-h:[9rem] h:[9rem]@container-min-[20rem] bg-color:neutral-150">
             <figcaption className="card-overlay pos:static pos:absolute@container-min-[20rem] bg-color:neutral-950/85 text-color:neutral-100">
               <strong>Autumn release</strong>
               <span className="prose-1x">Media may be an image, video, picture, or SVG.</span>
@@ -120,10 +120,10 @@ const rows = [
   ]),
   specimenRow("overridden", [
     {
-      caption: "card p:0 rd:0 — unconditional utilities beat the structural class",
+      caption: "card-body p:2 — unconditional utilities beat the structural class",
       node: (
-        <div className={`${CARD} ${tone.text} rd:0 w:[22rem] max-w:100%`}>
-          <div className="card-body p:2">Radius and padding overridden on the element.</div>
+        <div className={`${CARD} ${tone.text} w:[22rem] max-w:100%`}>
+          <div className="card-body p:2">Padding overridden on the element.</div>
         </div>
       ),
     },
@@ -132,7 +132,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--card", rows, ["card-card-header-card-title-card-description-card-action-card-body-card-footer", "card-title-on-the-heading-itself", "card-title-on-a-wrapper", "card-card-body", "card-media", "card-overlay", "card-side", "card-p-0-rd-0"], usage, "card"),
+  ...officialStory("official-components--card", rows, ["card-card-header-card-title-card-description-card-action-card-body-card-footer", "card-title-on-the-heading-itself", "card-title-on-a-wrapper", "card-card-body", "card-media", "card-overlay", "card-side", "card-body-p-2"], usage, "card"),
 });
 
 export const Card = meta.story({ name: "card" });

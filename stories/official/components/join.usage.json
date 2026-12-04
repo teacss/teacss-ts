@@ -1,5 +1,5 @@
 {
-  "join": "Controls fused into one group: shared borders, outer corners only.",
+  "join": "Controls fused into one group: shared borders and square corners.",
   "join--block": "Stack the joined controls vertically.",
   "join-separator": "A 1px line between two joined parts; supply its background color.",
   "join-text": "Static text or an icon in the group, such as a unit or a prefix."

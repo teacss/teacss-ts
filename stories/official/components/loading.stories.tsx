@@ -7,11 +7,11 @@ import usage from "./loading.usage.json";
 const rows = [
   specimenRow("loading", [
     {
-      caption: "loading-shell · loading — status semantics stay outside the rotating glyph",
+      caption: "loading-shell · loading — status semantics stay outside the rotating glyph, with visible words beside it",
       node: (
         <span className="loading-shell" role="status">
           <LoaderCircleIcon aria-hidden="true" className={`loading ${tone.accent}`} />
-          <span className="sr-only">Loading the report</span>
+          <span className="label-2x">Loading the report</span>
         </span>
       ),
     },
@@ -23,7 +23,7 @@ const rows = [
           <span aria-hidden="true" className={`loading ${tone.muted}`}>
             <LoaderCircleIcon className="d:block w:100% h:100%" />
           </span>
-          <span className="sr-only">Loading comments</span>
+          <span className="label-2x text-color:neutral-900">Loading comments</span>
         </span>
       ),
     },
@@ -61,7 +61,7 @@ const rows = [
           <span aria-hidden="true" className={`loading ${tone.accent} w:12`}>
             <LoaderCircleIcon className="d:block w:100% h:100%" />
           </span>
-          <span className="sr-only">Loading the dashboard</span>
+          <span className="label-2x">Loading the dashboard</span>
         </span>
       ),
     },

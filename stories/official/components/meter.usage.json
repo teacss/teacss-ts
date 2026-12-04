@@ -2,6 +2,6 @@
   "meter": "A labelled gauge for a known quantity, such as storage used.",
   "meter-header": "The row with the label and the value.",
   "meter-value": "The number.",
-  "meter-track": "The full bar.",
-  "meter-indicator": "The filled part; set its width."
+  "meter-track": "The full bar, neutral-500 until you set it.",
+  "meter-indicator": "The filled part, in the text color until you set it; set its width."
 }

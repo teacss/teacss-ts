@@ -19,7 +19,7 @@ function ViewSwitcher() {
       <div className={GROUP}>
         <span hidden>Hidden prefix</span>
         {VIEW_OPTIONS.map((option) => (
-          <button aria-pressed={selected === option} className={`${ACTION} decoration-line:underline@aria-pressed ${selected === option ? "btn--primary" : "btn--outline"}`} key={option} onClick={() => setSelected(option)} type="button">
+          <button aria-pressed={selected === option} className={`${ACTION} ${selected === option ? "btn--primary" : "btn--outline"}`} key={option} onClick={() => setSelected(option)} type="button">
             {option}
           </button>
         ))}
@@ -33,16 +33,6 @@ const rows = [
     {
       caption: "join — stateful segmented choices with welded visible edges",
       node: <ViewSwitcher />,
-    },
-    {
-      caption: "one visible child keeps its complete radius",
-      node: (
-        <div className="join max-w:100%">
-          <button className={`${ACTION} ${tone.text}`} type="button">
-            Open details
-          </button>
-        </div>
-      ),
     },
   ]),
   specimenRow("mixed controls", [
@@ -140,7 +130,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--join", rows, [null, "one-visible-child-keeps-its-complete-radius", "input-and-action-share-one-labelled-control-group", "join-text-join-separator", "join-block", "join-block-md", "direct-child-styling-applies-to-an-input-wrapper"], usage, "join"),
+  ...officialStory("official-components--join", rows, [null, "input-and-action-share-one-labelled-control-group", "join-text-join-separator", "join-block", "join-block-md", "direct-child-styling-applies-to-an-input-wrapper"], usage, "join"),
 });
 
 export const Join = meta.story({ name: "join" });

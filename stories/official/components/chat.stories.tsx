@@ -47,21 +47,6 @@ const rows = [
       ),
     },
   ]),
-  specimenRow("the flattened corner", [
-    {
-      caption: "chat--start squares the bubble's block-end start corner; chat--end squares its block-end end corner",
-      node: (
-        <div className="stack-column gap:2 w:[24rem] max-w:100%">
-          <div className="chat chat--start">
-            <div className={`chat-bubble ${INCOMING}`}>Bottom-start corner squared</div>
-          </div>
-          <div className="chat chat--end">
-            <div className={`chat-bubble ${OUTGOING}`}>Bottom-end corner squared</div>
-          </div>
-        </div>
-      ),
-    },
-  ]),
   specimenRow("chat-media", [
     {
       caption: "chat-media — spans the header and bubble, aligned to the bubble's block end",
@@ -133,7 +118,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--chat", rows, ["chat-chat-start-chat-chat-end", "chat-start-squares-the-bubble-s-block-end-start-corner-chat-end-squares-its-bloc", "chat-media", "chat-header-chat-footer", "min-w-10-max-w-90-min-h-8", "chat-bubble-pos-relative"], usage, "chat"),
+  ...officialStory("official-components--chat", rows, ["chat-chat-start-chat-chat-end", "chat-media", "chat-header-chat-footer", "min-w-10-max-w-90-min-h-8", "chat-bubble-pos-relative"], usage, "chat"),
 });
 
 export const Chat = meta.story({ name: "chat" });

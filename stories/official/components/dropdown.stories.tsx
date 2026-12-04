@@ -9,7 +9,7 @@ const ROOT = "dropdown max-w:100% min-inline-size:0";
 const TRIGGER = "btn max-w:100% min-inline-size:0 white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm overflow-wrap:anywhere";
 const POPOVER_PANEL = "text-color:neutral-950";
 const SLOT = "flex-direction:column w:[17rem] max-w:100% h:[14rem]";
-const ITEM = "btn w:100% min-inline-size:0 white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm text-align:start juc:start border-color:transparent text-color:neutral-950";
+const ITEM = "menu-action";
 
 function FloatingPanel() {
   const [open, setOpen] = useState(false);
@@ -68,7 +68,7 @@ function LiveDropdown() {
     <Canvas className={`${SLOT} juc:start`}>
       <details className={ROOT} onKeyDown={closeDropdownOnEscape}>
         <summary className={`${TRIGGER} btn--outline`}>Project actions</summary>
-        <div className={`dropdown-content stack-column gap:1 ${PANEL}`}>
+        <div className={`dropdown-content stack-column gap:px ${PANEL}`}>
           <button className={ITEM} type="button">
             Rename project
           </button>
@@ -156,7 +156,7 @@ const rows = [
         <Canvas className={`${SLOT} juc:start`}>
           <details className={ROOT} onKeyDown={closeDropdownOnEscape} open>
             <summary className={`${TRIGGER} btn--outline`}>Choose a branch</summary>
-            <div className={`dropdown-content stack-column gap:1 ${PANEL} max-h:[8rem]`}>
+            <div className={`dropdown-content stack-column gap:px ${PANEL} max-h:[8rem]`}>
               {["master", "release/1.4", "feat/tooltip", "feat/toast", "fix/rtl-flip", "chore/deps"].map((branch) => (
                 <button className={ITEM} key={branch} type="button">
                   {branch}
@@ -172,7 +172,7 @@ const rows = [
     {
       caption: "dropdown-panel — placement-free surface for runtime positioners",
       node: (
-        <div className={`dropdown-panel stack-column gap:1 ${PANEL}`}>
+        <div className={`dropdown-panel stack-column gap:px ${PANEL}`}>
           <button className={ITEM} type="button">
             Portalled panel
           </button>

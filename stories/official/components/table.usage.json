@@ -6,7 +6,7 @@
   "table-body": "The tbody; it drops the line under the last row.",
   "table-footer": "The tfoot; it draws a line above its first row.",
   "table-numeric": "A cell of numbers: aligned to the end, never wrapped.",
-  "table-caption": "The caption under the table.",
+  "table-caption": "The caption under the table: centred, 14px muted text, 16px from the last row and from the frame.",
   "table-sort": "The button inside a sortable column header, with a sort arrow.",
   "table-sort--ascending": "Point the arrow up; apply when the header has aria-sort=ascending.",
   "table-sort--descending": "Point the arrow down; apply when the header has aria-sort=descending.",

@@ -11,7 +11,7 @@ const rows = [
       node: (
         <section className="empty p-x:2@!sm">
           <div className="empty-header">
-            <span className={`empty-media ${tone.input} w:10 h:10 rd:2x border-width:1`}>
+            <span className={`empty-media ${tone.input} w:10 h:10 border-width:1`}>
               <InboxIcon aria-hidden="true" className="w:5 h:5" />
             </span>
             <h2 className="empty-title">No messages yet</h2>

@@ -58,37 +58,30 @@ describe("dense layout geometry", () => {
     );
   });
 
-  it("groups Official radii into controls (2x), small parts (1x) and surfaces (4x)", () => {
+  it("draws every Official component square (teacss-rs #908)", () => {
     // A component may take its radius from a composed surface.
     const radius = (name: string): string | undefined => {
       const tokens = shortcuts.get(name) ?? [];
       return (
-        tokens.find((token) => /^rd:\dx$/.test(token)) ??
+        tokens.find((token) => /^rd:(?:0|\dx)$/.test(token)) ??
         tokens
           .filter((token) => token.startsWith("surface-"))
           .map(radius)
           .find(Boolean)
       );
     };
-    for (const name of ["control-base", "field-base", "select", "tab", "dock-item", "pagination-link", "otp-slot", "list-row"]) expect({ name, radius: radius(name) }).toEqual({ name, radius: "rd:2x" });
-    for (const name of ["badge", "kbd", "tree-row"]) expect({ name, radius: radius(name) }).toEqual({ name, radius: "rd:1x" });
-    // Popup rows sit in an 8px panel with 4px padding, so they are 4px controls (v10 R2, R3).
-    for (const name of ["menu-action", "listbox-option"]) expect({ name, radius: radius(name) }).toEqual({ name, radius: "rd:2x" });
+    for (const name of ["control-base", "field-base", "select", "tab", "dock-item", "pagination-link", "otp-slot", "list-row", "badge", "kbd", "tree-row", "menu-action", "listbox-option", "surface-panel", "surface-menu", "tab-content", "popover-content", "tab-list"])
+      expect({ name, radius: radius(name) }).toEqual({ name, radius: "rd:0" });
     for (const [outer, inner] of [
       ["dropdown-panel", "menu-action"],
       ["listbox", "listbox-option"],
       ["toolbar", "control-base"],
     ]) {
       expect({ outer, padding: (shortcuts.get(outer) ?? []).find((token) => /^p:\d/.test(token)) }).toEqual({ outer, padding: "p:1" });
-      expect({ inner, radius: radius(inner) }).toEqual({ inner, radius: "rd:2x" });
+      expect({ inner, radius: radius(inner) }).toEqual({ inner, radius: "rd:0" });
     }
-    // teacss-rs#868: the tab list is a sunken surface with surface corners;
-    // the selected tab is raised inside it.
-    expect(radius("tab-list")).toBe("rd:4x");
     expect((shortcuts.get("tab-list") ?? []).includes("p:1")).toBe(true);
-    // join's outer corners match the 4px controls it joins.
-    expect((shortcuts.get("join") ?? []).filter((token) => /^rd-[se]:/.test(token) && !token.startsWith("rd-s:0") && !token.startsWith("rd-e:0")).every((token) => token.startsWith("rd-s:2x") || token.startsWith("rd-e:2x"))).toBe(true);
-    for (const name of ["surface-panel", "surface-menu", "tab-content", "popover-content"]) expect({ name, radius: radius(name) }).toEqual({ name, radius: "rd:4x" });
+    expect([...(shortcuts.get("join") ?? []), ...(shortcuts.get("join--block") ?? [])].filter((token) => /^rd-/.test(token)).every((token) => /^rd-[seun]:0@/.test(token))).toBe(true);
   });
 
   it("pulls input-affix by the same inline padding the shell uses", async () => {

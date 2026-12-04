@@ -48,13 +48,13 @@ const rows = [
       caption: "status in a flex row — Keeps its circular shape and exposes the state by name",
       node: (
         <div className="stack-column gap:2 w:[15rem] max-w:100%">
-          <div className="stack-row gap:2 border-width:1 border-color:neutral-500 rd:4x p:3">
+          <div className="stack-row gap:2 border-width:1 border-color:neutral-500 p:3">
             <div className="stack-column gap:1 min-w:0">
               <span className={`overflow-wrap:anywhere ${LABEL}`}>eu-west-1 primary replica</span>
               <StatusLabel label="Operational" className="bg-color:success-900" />
             </div>
           </div>
-          <div className="stack-row gap:2 border-width:1 border-color:neutral-500 rd:4x p:3">
+          <div className="stack-row gap:2 border-width:1 border-color:neutral-500 p:3">
             <div className="stack-column gap:1 min-w:0">
               <span className={`overflow-wrap:anywhere ${LABEL}`}>ap-southeast-2 read replica</span>
               <StatusLabel label="Down" className="bg-color:failure-900" />

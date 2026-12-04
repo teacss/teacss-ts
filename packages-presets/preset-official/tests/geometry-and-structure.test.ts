@@ -80,7 +80,7 @@ describe("physical sheet edges", () => {
 
 describe("teacss-rs #638 surfaces and layering", () => {
   const declaration = (rules: string, property: string) => new RegExp(`[{;]${property}:([^;}]+)`, "u").exec(rules)?.[1];
-  const plainRule = (output: string, name: string) => new RegExp(`(?:^|\\})\\.${name}\\{([^}]*)\\}`, "u").exec(output)?.[1] ?? "";
+  const plainRule = (output: string, name: string) => [...output.matchAll(new RegExp(`(?:^|\\})\\.${name}\\{([^}]*)\\}`, "gu"))].map((match) => match[1]).join(";");
 
   test("a sticky modal footer paints the dialog surface", async () => {
     const footer = plainRule(await css("modal-footer"), "modal-footer");

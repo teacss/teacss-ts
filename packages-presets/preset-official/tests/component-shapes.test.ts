@@ -8,7 +8,7 @@ const generator = await createGenerator<Theme>({ presets: [presetStandard() as u
 test("progress tracks and values inherit a root radius override", async () => {
   const { css, matched } = await generator.generate("progress progress-indicator rd:0 rd:4x", { preflights: false });
   expect(matched.size).toEqual(4);
-  expect(css).toContain(".progress{border-radius:9999px;}");
+  expect(css).toContain(".progress{border-width:0px;border-radius:9999px;}");
   expect(css).toContain(".progress::-webkit-progress-bar{border-radius:inherit;}");
   expect(css).toContain(".progress::-webkit-progress-value{border-radius:inherit;}");
   expect(css).toContain(".progress::-moz-progress-bar{border-radius:inherit;}");

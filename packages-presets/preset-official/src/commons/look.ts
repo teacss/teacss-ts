@@ -21,5 +21,5 @@ export const lookShortcuts: CustomShortcut[] = [
   ["ring-shadow", ["outline-style:none", "shadow-outline-width:2", "shadow-outline-offset:1", "outline-width:2@forced-colors", "outline-style:solid@forced-colors", "outline-offset:1@forced-colors", "outline-color:[Highlight]@forced-colors"], { sort: 1 }],
   ["ring-shadow-flat", ["outline-style:none", "shadow-outline-width:2", "shadow-outline-offset:0", "outline-width:2@forced-colors", "outline-style:solid@forced-colors", "outline-offset:0@forced-colors", "outline-color:[Highlight]@forced-colors"], { sort: 1 }],
   // A row's hover fill, skipped on a disabled item.
-  ["hoverable", ["bg-color:neutral-300@hover@hover-hover@[&:where(:not(:disabled,[aria-disabled=true]))]"], { sort: 1 }],
+  ["hoverable", ["bg-color:neutral-300@hover@hover-hover@[&:where(:not(:disabled,[aria-disabled=true]))]@!forced-colors"], { sort: 1 }],
 ];

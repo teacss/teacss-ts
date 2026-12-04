@@ -38,7 +38,7 @@ const articleStyles: readonly ArticleStyle[] = [
     target: "a",
     declarations: {
       "text-decoration-line": "underline",
-      "text-underline-offset": "calc(var(--spacing) * 2)",
+      "text-underline-offset": "0.15em",
       "text-decoration-thickness": "from-font",
     },
   },
@@ -97,7 +97,9 @@ const articleStyles: readonly ArticleStyle[] = [
   {
     order: 40,
     target: ":is(code, pre)",
-    declarations: { "font-family": "ui-monospace, monospace" },
+    declarations: {
+      "font-family": "var(--font-family-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace)",
+    },
   },
   {
     order: 41,
@@ -465,7 +467,7 @@ export const articleRule: Rule<Theme> = [
         declarations: {
           "overflow-wrap": "anywhere",
           "inline-size": "100%",
-          "max-inline-size": "65ch",
+          "max-inline-size": "34em",
           "margin-inline": "auto",
           "font-size": "var(--font-size-3x)",
           "line-height": "var(--line-height-4x)",

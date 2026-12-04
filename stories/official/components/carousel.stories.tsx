@@ -4,8 +4,8 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import usage from "./carousel.usage.json";
 
-const SLIDE = "center-flex rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x";
-const TRACK = "border-width:1 border-color:neutral-500 rd:4x p-x:2";
+const SLIDE = "center-flex border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 label-1x";
+const TRACK = "border-width:1 border-color:neutral-500 p-x:2";
 const INLINE_CONTROL = "pos:static@container-max-[18rem] grid-row-start:2@container-max-[18rem] m:0@container-max-[18rem]";
 
 const SLIDES = ["one", "two", "three", "four", "five", "six"];

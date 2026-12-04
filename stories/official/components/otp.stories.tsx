@@ -54,15 +54,15 @@ const rows = [
   ]),
   specimenRow("joined", [
     {
-      caption: "Joined cells use consumer-owned corners and border overlap.",
+      caption: "Joined cells use consumer-owned border overlap.",
       node: (
         <div className="otp" data-ready="">
           <input aria-label="Joined code" autoComplete="one-time-code" className="otp-input" defaultValue="4207" id="otp-joined" inputMode="numeric" maxLength={4} name="otp-joined" pattern="[0-9]*" />
           <div aria-hidden="true" className="otp-slots gap:0">
-            <span className={`${CELL} ${tone.input} rd-e:0`}>4</span>
-            <span className={`${CELL} ${tone.input} rd:0 m-s:[-1px]`}>2</span>
-            <span className={`${CELL} ${tone.input} rd:0 m-s:[-1px]`}>0</span>
-            <span className={`${CELL} ${tone.input} rd-s:0 m-s:[-1px]`}>7</span>
+            <span className={`${CELL} ${tone.input}`}>4</span>
+            <span className={`${CELL} ${tone.input} m-s:[-1px]`}>2</span>
+            <span className={`${CELL} ${tone.input} m-s:[-1px]`}>0</span>
+            <span className={`${CELL} ${tone.input} m-s:[-1px]`}>7</span>
           </div>
         </div>
       ),
@@ -130,7 +130,7 @@ const meta = preview.meta({
     [
       "one-labelled-input-holds-the-code-with-data-ready-the-slots-show-the-digits-and-the-active-slot",
       "without-a-script-the-input-is-a-spaced-text-field-and-the-slots-stay-hidden",
-      "joined-cells-use-consumer-owned-corners-and-border-overlap",
+      "joined-cells-use-consumer-owned-border-overlap",
       "one-time-codes-stay-left-to-right-inside-a-right-to-left-context",
       "tabular-figures-keep-changing-digits-on-a-stable-width",
     ],

@@ -4,9 +4,9 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import usage from "./frame.usage.json";
 
-const SHELL = "flex-wrap:wrap border-width:1 border-color:neutral-500 rd:4x overflow:hidden overflow-wrap:anywhere bg-color:neutral-100 text-color:neutral-950";
+const SHELL = "flex-wrap:wrap border-width:1 border-color:neutral-500 overflow:hidden overflow-wrap:anywhere bg-color:neutral-100 text-color:neutral-950";
 const FRAME = "max-w:100% border-e-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950";
-const NAV_LINK = "ring@focus-visible d:block p-y:2 p-x:3 rd:4x label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible";
+const NAV_LINK = "ring@focus-visible d:block p-y:2 p-x:3 label-2x text-color:neutral-950 bg-color:primary-200@aria-[current=page] outline-color:focused-900@focus-visible";
 
 function ToggleableFrame() {
   const [open, setOpen] = useState(true);

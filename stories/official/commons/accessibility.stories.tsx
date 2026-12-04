@@ -3,7 +3,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import usage from "./accessibility.usage.json";
 
-const FRAME = `stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 ${tone.outline}`;
+const FRAME = `stack-row gap:2 min-h:8 p-x:3 border-width:1 ${tone.outline}`;
 
 const rows = [
   specimenRow("focus ring", [
@@ -60,7 +60,7 @@ const rows = [
     {
       caption: "ring-shadow@focus-within — The same ring on a wrapper whenever focus is anywhere inside it, such as a field shell around its input.",
       node: (
-        <label className={`ring-shadow@focus-within d:flex gap:2 ali:center rd:4x border-width:1 border-color:neutral-500 shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100 bg-color:neutral-100 p-x:3 p-y:1`}>
+        <label className={`ring-shadow@focus-within d:flex gap:2 ali:center border-width:1 border-color:neutral-500 shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100 bg-color:neutral-100 p-x:3 p-y:1`}>
           <span>Search</span>
           <input className="min-w:0 flex:1 border-width:0 bg-color:transparent outline-style:none" type="search" />
         </label>

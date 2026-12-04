@@ -5,7 +5,7 @@ import { presetOfficial } from "../src";
 
 const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>, presetOfficial()] });
 
-test("color-input exposes a native square picker without owning its palette or focus", async () => {
+test("color-input exposes a native square picker without owning its palette", async () => {
   const { css, matched } = await generator.generate("color-input", { preflights: false });
   expect(matched.has("color-input")).toEqual(true);
   expect(css.includes("appearance:auto")).toEqual(true);
@@ -17,7 +17,7 @@ test("color-input exposes a native square picker without owning its palette or f
   expect(css.includes('.color-input[aria-disabled="true"]')).toEqual(true);
   expect(css.includes("background-color:")).toEqual(false);
   expect(css.includes("outline:")).toEqual(false);
-  expect(css.includes("outline-style:")).toEqual(false);
+  expect(css.includes(":where(.color-input:focus-visible){outline-style:solid;")).toEqual(true);
 });
 
 test("color swatches use separate engine selectors with no synthetic replacement", async () => {

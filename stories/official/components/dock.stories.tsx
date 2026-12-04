@@ -6,7 +6,7 @@ import { officialStory } from "../officialLearning";
 import usage from "./dock.usage.json";
 
 /** Reparents the fixed dock into a specimen frame. */
-const FLATTENED = "pos:static w:[24rem] max-w:100% border-width:1 rd:4x";
+const FLATTENED = "pos:static w:[24rem] max-w:100% border-width:1";
 
 function DockedDemo() {
   const dockRef = useRef<HTMLElement>(null);
@@ -27,7 +27,7 @@ function DockedDemo() {
   }, []);
 
   return (
-    <div className="pos:relative contain:layout overflow:hidden w:[20rem] max-w:100% h:[15rem] border-width:1 border-color:neutral-500 rd:4x bg-color:neutral-100 text-color:neutral-950">
+    <div className="pos:relative contain:layout overflow:hidden w:[20rem] max-w:100% h:[15rem] border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950">
       {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the named page specimen must remain keyboard-scrollable. */}
       <section aria-label="Dock page content" className="scroll-y ring-inset@focus-visible h:100%" ref={contentRef} tabIndex={0}>
         <p className="prose-2x m:0 p:4 m:0">Page content scrolls with space reserved for the bar; the bar stays at the bottom edge.</p>
@@ -59,7 +59,7 @@ const rows = [
   ]),
   specimenRow("dock-item · dock-label", [
     {
-      caption: "dock-item · dock-label — equal-width links; the current page takes a primary fill and an underline from the recipe",
+      caption: "dock-item · dock-label — equal-width links; the current page takes its darker text and bar from the recipe",
       node: (
         <nav aria-label="Dock anatomy" className={`dock ${tone.text} ${FLATTENED}`}>
           <a aria-current="page" className="dock-item" href="#dock-home">
@@ -87,7 +87,7 @@ const rows = [
       caption: "disabled · aria-disabled — unavailable button states with their reason linked by aria-describedby",
       node: (
         <div className="stack-column gap:2 w:[24rem] max-w:100%">
-          <nav aria-label="Project tools" className={`dock ${tone.text} pos:static w:100% border-width:1 rd:4x`}>
+          <nav aria-label="Project tools" className={`dock ${tone.text} pos:static w:100% border-width:1`}>
             <button aria-describedby="dock-unavailable-reason" className={`dock-item ${tone.muted}`} disabled type="button">
               <HouseIcon />
               <span className="dock-label">Publish</span>

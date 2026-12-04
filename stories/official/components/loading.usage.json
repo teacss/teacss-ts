@@ -1,5 +1,5 @@
 {
-  "loading-shell": "The role=\"status\" wrapper of a standalone spinner; render it empty, then add sr-only text so the change is announced.",
-  "loading": "The spinning mark; supply the glyph and its color.",
+  "loading-shell": "The role=\"status\" wrapper of a spinner and the words beside it, such as \"Loading the report\"; render it empty, then add both so the change is announced.",
+  "loading": "The spinning mark, which pulses instead under reduced motion; supply the glyph and its color.",
   "loading--delayed": "Hide a newly mounted mark for 500ms, so short waits show nothing."
 }

@@ -25,7 +25,7 @@ describe("ProseDemo", () => {
 
     expect(html.includes(">Complete semantic content</h1>")).toEqual(true);
     expect(html.includes('data-article-template=""')).toEqual(true);
-    expect(html.includes('<article data-article-template="" class="article">')).toEqual(true);
+    expect(html.includes('<article data-article-template="" class="article border-color:neutral-500@_:is(hr,th,td,blockquote)">')).toEqual(true);
     expect(html.includes('data-demo-section-row=""')).toEqual(false);
     expect(html.includes("A compact, ready-to-adapt long-form layout built from semantic HTML.")).toEqual(false);
     expect(html.includes("data-article-target")).toEqual(false);

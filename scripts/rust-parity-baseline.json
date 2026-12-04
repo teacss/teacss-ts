@@ -90,6 +90,12 @@
       "kind": "moved",
       "block": "tr[aria-level=\"9\"] .treegrid-label{--teacss-official-tree-level:8}",
       "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. The aria-level rules keep the same relative order on both sides, and no other rule sets --teacss-official-tree-level, so computed styles are identical."
+    },
+    {
+      "layer": "shortcuts",
+      "kind": "moved",
+      "block": ".sheet--block-end,.sheet--bottom,.sheet--inline-end,.sheet--inline-start,.sheet--left,.sheet--right,.sheet.sheet--safe-area{--teacss-official-sheet-end:max(1.5rem,env(safe-area-inset-bottom))}",
+      "reason": "Rule order only: TS sorts these $-property utilities with an arbitrary selector after the article :where() group, Rust after the first .article block. No other rule sets --teacss-official-sheet-end, so computed styles are identical."
     }
   ]
 }

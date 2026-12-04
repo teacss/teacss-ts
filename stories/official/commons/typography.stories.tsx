@@ -3,9 +3,9 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import usage from "./typography.usage.json";
 
-const FRAME = "d:flex flex-direction:column gap:1 border-width:1 border-color:neutral-500 rd:4x p:4 p:2@!sm max-w:100% overflow-wrap:anywhere text-color:neutral-950";
+const FRAME = "d:flex flex-direction:column gap:1 border-width:1 border-color:neutral-500 p:4 p:2@!sm max-w:100% overflow-wrap:anywhere text-color:neutral-950";
 const TAG = "text-color:neutral-900 font-family:mono font-size:1x line-height:1.5 overflow-wrap:anywhere";
-const TRUNCATE_FRAME = "text-truncate m:0 w:[18rem] max-w:100% border-width:1 border-color:neutral-500 rd:4x p:3 text-color:neutral-950";
+const TRUNCATE_FRAME = "text-truncate m:0 w:[18rem] max-w:100% border-width:1 border-color:neutral-500 p:3 text-color:neutral-950";
 
 const SAMPLE = "The quick brown fox jumps over the lazy dog.";
 const SCALE_SAMPLE = "Clear words. Shared ideas.";

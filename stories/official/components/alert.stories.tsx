@@ -45,11 +45,11 @@ const rows = [
   ]),
   specimenRow("overridden", [
     {
-      caption: "alert gap:2 p:2 rd:0 — unconditional utilities beat the structural class, so the padding and radius are the consumer's whenever they want them",
+      caption: "alert gap:2 p:2 — unconditional utilities beat the structural class, so the gap and padding are the consumer's whenever they want them",
       node: (
-        <div className={`alert ${tone.text} gap:2 p:2 rd:0 w:[26rem] max-w:100%`}>
+        <div className={`alert ${tone.text} gap:2 p:2 w:[26rem] max-w:100%`}>
           <InfoIcon aria-hidden="true" focusable="false" />
-          <span>Tighter, squarer, same grid.</span>
+          <span>Tighter, same grid.</span>
         </div>
       ),
     },
@@ -88,7 +88,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--alert", rows, ["alert", "alert-2", "alert-gap-2-p-2-rd-0", "alert-failure-alert-warning-alert-success-alert-general"], usage, "alert"),
+  ...officialStory("official-components--alert", rows, ["alert", "alert-2", "alert-gap-2-p-2", "alert-failure-alert-warning-alert-success-alert-general"], usage, "alert"),
 });
 
 export const Alert = meta.story({ name: "alert" });

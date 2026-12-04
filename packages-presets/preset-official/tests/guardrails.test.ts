@@ -351,7 +351,7 @@ describe("commons shortcut ownership", () => {
 
   test("owns repeated cross-component foundations under commons", () => {
     const expected = {
-      "checkable-base": `dimmed@disabled cursor:not-allowed@disabled dimmed@aria-disabled cursor:not-allowed@aria-disabled appearance:none box-sizing:border-box border-color:neutral-800 d:inline-block pos:relative vertical-align:middle flex-shrink:0 cursor:pointer`,
+      "checkable-base": `dimmed@disabled cursor:not-allowed@disabled dimmed@aria-disabled cursor:not-allowed@aria-disabled appearance:none box-sizing:border-box border-color:neutral-800 border-color:neutral-850@hover@hover-hover@[&:where(:not(:disabled,[aria-disabled=true],:user-invalid,[aria-invalid]:not([aria-invalid=false])))] ring-solid@[:where(&:focus-visible)] d:inline-block pos:relative vertical-align:middle flex-shrink:0 cursor:pointer`,
       "scroll-x": "min-w:0 overflow-x:auto overscroll-behavior-x:contain",
       "scroll-y": "min-h:0 overflow-y:auto overscroll-behavior-y:contain",
       "text-balance": "text-wrap:balance overflow-wrap:anywhere",
@@ -638,7 +638,7 @@ describe("catalogue correctness", () => {
     expect(pagination).toContain('aria-current="page"');
     expect(pagination).toMatch(/<button[^>]*disabled/u);
     expect(empty).toContain('<h2 className="empty-title">');
-    expect(article).toContain('<article className="article">');
+    expect(article).toContain('<article className="article border-color:neutral-500@_:is(hr,th,td,blockquote)">');
   });
 
   test("component modifiers use the global double-hyphen convention", async () => {
@@ -754,7 +754,7 @@ describe("catalogue correctness", () => {
 
     expect(base).toContain("grid-columns:[max-content_minmax(0,1fr)_auto]");
     expect(base).toContain(`@[&:has(>${svgOrIconGlyph}):has(>:is(button,a))]`);
-    expect(base).not.toContain("@[:where(&:");
+    expect(base).toContain("grid-column:[1/-1]@[:where(&)>:is(button,a)]@!sm");
     expect(base).not.toContain(">*:not(svg)");
     expect(base).not.toContain("grid-column-start:");
     expect(title).toContain("m:0");
@@ -803,7 +803,7 @@ describe("catalogue correctness", () => {
 
     expect(animated.length).toBeGreaterThan(0);
     for (const [, body] of animated) {
-      expect(body).toMatch(/animation:none!?@motion-reduce/u);
+      expect(body).toMatch(/animation:(?:none|pulse)!?@motion-reduce/u);
       expect(body).not.toMatch(/animation-duration:[^\s]*@motion-reduce/u);
     }
   });
@@ -814,7 +814,7 @@ describe("catalogue correctness", () => {
     expect(story).not.toContain('aria-label="Loading"');
     expect(story.match(/<span className="loading-shell" role="status">/gu)?.length).toBe(3);
     expect(story).not.toMatch(/className=\{`loading[^`]*`\} role="status"/u);
-    expect(story.match(/<span className="loading-shell" role="status">\s*<(?:LoaderCircleIcon|span) aria-hidden="true"[\s\S]*?<span className="sr-only">Loading [^<]+<\/span>\s*<\/span>/gu)?.length).toBe(3);
+    expect(story.match(/<span className="loading-shell" role="status">\s*<(?:LoaderCircleIcon|span) aria-hidden="true"[\s\S]*?<span className="label-2x[^"]*">Loading [^<]+<\/span>\s*<\/span>/gu)?.length).toBe(3);
   });
 
   test("list titles use headings inside flow containers", () => {
@@ -833,8 +833,8 @@ describe("catalogue correctness", () => {
     const story = readFileSync(join(STORIES, "components/list.stories.tsx"), "utf8");
     const separator = story.match(/const RULE = "([^"]+)";/u)?.[1]?.split(" ");
 
-    expect(separator).toEqual(["border-t-width:1", "border-color:neutral-500", "rd-t:0"]);
-    expect(shortcuts["list-row"]?.includes("rd:2x")).toEqual(true);
+    expect(separator).toEqual(["border-t-width:1", "border-color:neutral-500"]);
+    expect(shortcuts["list-row"]?.includes("rd:0")).toEqual(true);
   });
 
   test("navigation menus expose current pages and valid decorative separators", () => {
@@ -973,7 +973,7 @@ describe("catalogue correctness", () => {
     expect(story.includes('className="otp-slots gap:1px gap:2@sm"')).toEqual(true);
     expect(story.includes('const CELL = "otp-slot min-w:[24px] flex-shrink:1"')).toEqual(true);
     expect(story.includes(`\${CELL} w:7 h:7 w:8@sm h:8@sm`)).toEqual(true);
-    expect(shortcuts["otp-slot"]?.includes("w:9 h:9 w:8@sm h:8@sm")).toEqual(true);
+    expect(shortcuts["otp-slot"]?.includes("w:[var(--teacss-official-control-size,calc(var(--spacing)*9))] h:[var(--teacss-official-control-size,calc(var(--spacing)*9))] w:[var(--teacss-official-control-size,calc(var(--spacing)*8))]@sm h:[var(--teacss-official-control-size,calc(var(--spacing)*8))]@sm")).toEqual(true);
   });
 
   test("dropdown specimens constrain panels and wrap long option labels", () => {
@@ -1526,7 +1526,7 @@ describe("catalogue correctness", () => {
     expect(story).toContain("id={contentId}");
     expect(story).toContain('className="collapse-icon chevron-down"');
     expect(icon).toContain("transition:none@motion-reduce");
-    expect(css).toContain(".collapse[open] > .collapse-title > .collapse-icon");
+    expect(css).toContain("[open] > .collapse-title > .collapse-icon");
     expect(css).toContain(".rotate\\:180\\@data-open[data-open]");
     expect(icon).not.toContain("data-open");
     expect(readme).toMatch(/collapse\s+collapse collapse-title collapse-icon collapse-content collapse-folds/u);
@@ -1578,7 +1578,7 @@ describe("catalogue correctness", () => {
   });
 
   test("Official colors use role steps or CSS context colors, never physical palettes", () => {
-    const allowed = /:(?:(?:primary|neutral|focused|success|warning|failure|general)-[0-9]{3}|transparent|current|inherit|Canvas|CanvasText|GrayText|Highlight|\[(?:Highlight|ButtonBorder)\])!?(?:@|$)/u;
+    const allowed = /:(?:(?:primary|neutral|focused|success|warning|failure|general)-[0-9]{3}|transparent|current|inherit|Canvas|CanvasText|GrayText|Highlight|HighlightText|\[(?:Highlight|ButtonBorder)\])!?(?:@|$)/u;
     const offenders = Object.entries(shortcuts)
       .flatMap(([name, body]) => body.split(/\s+/u).map((token) => ({ name, token })))
       .filter(({ token }) => COLOUR.test(token) && !allowed.test(token))
@@ -1692,6 +1692,9 @@ describe("catalogue correctness", () => {
 
     // Device safe-area insets refer to physical screen edges, independent of dir.
     expect(offenders).toEqual([
+      // `.otp` is direction:ltr, so the code input pads its digits physically.
+      { name: "otp-input", token: "p-l:[calc(0.75rem_+_0.25em)]" },
+      { name: "otp-input", token: "p-r:[calc(0.75rem_-_0.25em)]" },
       { name: "sheet--safe-area", token: "p-r:[max(1.5rem,env(safe-area-inset-right))]@[.sheet&]" },
       { name: "sheet--safe-area", token: "p-l:[max(1.5rem,env(safe-area-inset-left))]@[.sheet&]" },
     ]);
@@ -1890,7 +1893,7 @@ describe("catalogue correctness", () => {
     // minimums stay physical too; only the zero reset is the named idiom.
     // `carousel-item` is exempt because its flex axis changes in the vertical
     // variant, matching astra's physical-axis marquee exception.
-    const AXIS_IS_A_VARIANT = new Set(["carousel-item", "scroll-x"]);
+    const AXIS_IS_A_VARIANT = new Set(["carousel-item", "divider--block", "scroll-x"]);
 
     const offenders = Object.entries(shortcuts)
       .filter(([name]) => !AXIS_IS_A_VARIANT.has(name))

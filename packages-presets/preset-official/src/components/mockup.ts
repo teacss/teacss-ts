@@ -9,7 +9,7 @@ export const mockupShortcuts: CustomShortcut[] = [
       "w:100%",
       "overflow-y:hidden",
       "surface-sunken",
-      "rd:4x",
+      "rd:0",
       "p-y:5",
       "direction:ltr",
       "font-size:2x",
@@ -31,12 +31,13 @@ export const mockupShortcuts: CustomShortcut[] = [
   ],
   ["mockup-code-header", ["stack-row", "flex-wrap:wrap", "gap:2", "juc:space-between", "flex-shrink:0", "min-inline-size:0", "min-h:10", "border-b-width:1", "border-color:neutral-500", "p-x:4", "p-y:1.5"]],
   ["mockup-code-title", ["font-size:2x", "line-height:1.5", "flex:[1_1_12ch]", "content-wrap", "font-weight:5x"]],
-  ["mockup-code-language", ["label-1x-mono", "flex-shrink:0", "max-w:100%", "overflow-wrap:anywhere", "rd:1x", "p-x:1.5"]],
+  ["mockup-code-language", ["label-1x-mono", "flex-shrink:0", "max-w:100%", "overflow-wrap:anywhere", "rd:0", "p-x:1.5"]],
   ["mockup-code-actions", ["stack-row", "flex-wrap:wrap", "gap:1", "flex-shrink:0", "max-w:100%", "m-s:auto"]],
   [
     "mockup-code-body",
     [
       "scroll-x",
+      "ring-solid@[:where(&:focus-visible)]",
       "d:grid",
       "grid-columns:[minmax(max-content,1fr)]",
       "p-y:4",

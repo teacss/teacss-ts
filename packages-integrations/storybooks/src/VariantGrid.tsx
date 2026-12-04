@@ -25,7 +25,7 @@ export function VariantGrid({ rows, title, workbench }: VariantGridProps): React
     <div className="d:flex flex-direction:column gap:4 ali:stretch min-w:0">
       <header className="d:grid gap:4 p-n:4 border-n-width:1 border-color:neutral-500">
         <h1 className="m:0 heading-6x text-color:neutral-950 overflow-wrap:anywhere">{pageTitle}</h1>
-        <p className="m:0 max-w:[65ch] prose-3x prose-2x@sm text-color:neutral-900">Explore the structure, variations, and compositions. Official provides the shape; Standard utilities make it yours.</p>
+        <p className="m:0 max-w:[34em] prose-3x prose-2x@sm text-color:neutral-900">Explore the structure, variations, and compositions. Official provides the shape; Standard utilities make it yours.</p>
         <div className="d:flex flex-wrap:wrap gap:3 ali:center label-1x text-color:neutral-900">
           <code className="p-block:1 p-inline:2 rd:1x bg-color:neutral-100 font-family:mono text-color:neutral-950 overflow-wrap:anywhere">@presets "standard,icons,official";</code>
           <span>
