@@ -9,6 +9,11 @@ const materials = ["panel", "sunken", "tooltip", "menu", "dialog", "fullscreen"]
 const sheetSides = ["block-start", "block-end", "inline-start", "inline-end", "top", "bottom", "left", "right"];
 const variants = ["primary", "outline", "neutral", "minimal", "general", "success", "warning", "failure"];
 const radiusSteps = ["none", "small", "medium", "large"];
+const tip = (id: string, place: string, text: string, trigger = "btn") => `<span id="page-${id}" class="tooltip"><button class="${trigger}" type="button">${id}</button><span class="tooltip-content tooltip-content--${place}" role="tooltip">${text}</span></span>`;
+const tips = `<main class="p:4 d:grid gap:16">
+<div class="stack-row juc:space-between">${tip("start", "inline-start", "Starts here and is long enough")}${tip("end", "inline-end", "Ends here and is long enough")}</div>
+<div class="stack-row juc:space-between">${tip("top", "top", "A top tip near the edge that is fairly long")}${tip("bottom", "bottom", "A bottom tip near the edge, fairly long")}</div>
+<div class="toolbar w:[18rem] max-w:100%">${tip("toolbar", "top", "Bold (Ctrl+B)", "btn btn--minimal")}</div></main>`;
 const bar = (id: string, classes: string) => `<div id="${id}" class="toolbar ${classes}"><button class="btn btn--minimal" type="button">Bold</button></div>`;
 const markup = `
 <div id="materials">${materials.map((name) => `<div id="surface-${name}" class="surface-${name} p:4 m:4">${name}</div>`).join("")}</div>
@@ -33,6 +38,17 @@ ${bar("edge-block-end", "toolbar--block-end")}${bar("edge-inline-start", "toolba
 <div dir="rtl">${bar("edge-inline-start-rtl", "toolbar--vertical toolbar--inline-start")}${bar("edge-inline-end-rtl", "toolbar--vertical toolbar--inline-end")}</div>
 ${bar("edge-conditional", "toolbar--block-start@max-md toolbar--vertical@md toolbar--inline-start@md")}${bar("edge-overlap", "toolbar--block-start toolbar--vertical@md toolbar--inline-start@md")}
 ${bar("edge-no-line", "toolbar--block-start border-n-width:0")}${bar("edge-rounded", "toolbar--block-start rd:2x")}</div>
+<div id="own-borders" hidden><i id="primary-border" class="border-width:1 border-color:primary-900"></i>
+<div id="dialog-own" class="surface-dialog border-color:primary-900">Dialog</div><div id="dialog-plain" class="surface-dialog">Dialog</div>
+<div id="fullscreen-own" class="surface-fullscreen border-color:primary-900">Fullscreen</div><div id="tooltip-surface-own" class="surface-tooltip border-color:primary-900">Tip</div>
+<span id="tip-own" class="tooltip-content pos:static border-color:primary-900">Tip</span><dialog id="modal-own" class="modal border-color:primary-900">Modal</dialog>
+<dialog id="modal-plain" class="modal">Modal</dialog><dialog id="own-sheet" class="sheet sheet--inline-end border-color:primary-900">Sheet</dialog></div>
+<div id="joins"><div class="join join--block@md"><button id="md-first" class="btn" type="button">A</button><button class="btn" type="button">B</button><button id="md-last" class="btn" type="button">C</button></div>
+<div dir="rtl"><div class="join join--block@md"><button id="md-rtl-first" class="btn" type="button">A</button><button id="md-rtl-last" class="btn" type="button">B</button></div></div>
+<div class="w:[10rem] container-type:inline-size"><div class="join join--block@container-max-[14rem]"><span hidden>Hidden</span><button id="cq-first" class="btn" type="button">A</button><button id="cq-last" class="btn" type="button">B</button></div></div>
+<div class="join join--block"><button id="own-first" class="btn rd:2x" type="button">A</button><button id="own-last" class="btn rd:2x" type="button">B</button></div></div>
+<header class="navbar"><div class="navbar-start"><a id="brand-long" class="navbar-brand" href="#grid">Northwind Procurement and Contract Operations</a></div><div class="navbar-end"><button class="btn" type="button">Sign out</button></div></header>
+<header class="navbar"><div class="navbar-start"><a id="brand-short" class="navbar-brand" href="#grid">Acme</a></div></header>
 `;
 const { config } = await resolveEntryConfig(`@presets "standard"; @primary "${BUILTIN_ROLE_PALETTES.join(",")}";`, import.meta.dir);
 const pages = new Map<string, string>();
@@ -51,13 +67,22 @@ for (const step of radiusSteps) {
   const generator = await createGenerator({ ...stepConfig, presets: [presetStandard(), ...stepConfig.presets!, presetOfficial()] } as never);
   pages.set(`?radius=${step}`, (await generator.generate(markup + " bg-color:neutral-100 text-color:neutral-950")).css);
 }
+const { config: tipsConfig } = await resolveEntryConfig(`@presets "standard";`, import.meta.dir);
+const tipsCss = (await (await createGenerator({ ...tipsConfig, presets: [presetStandard(), ...tipsConfig.presets!, presetOfficial()] } as never)).generate(tips)).css;
+const documents = new Map(
+  [
+    ["ltr", 'lang="en"'],
+    ["rtl", 'dir="rtl" lang="ar"'],
+  ].map(([direction, attributes]) => [`?tips=${direction}`, `<!doctype html><html ${attributes}><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Placed tips</title><style>${tipsCss}</style><body style="margin:0">${tips}</body></html>`]),
+);
 const server = Bun.serve({
   hostname: "127.0.0.1",
   port: 0,
   fetch(request) {
     const route = new URL(request.url).search;
     return new Response(
-      `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Geist alignment</title><style>${pages.get(route)}body{padding:24px}#materials{display:flex;flex-wrap:wrap}#buttons{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}#modal{position:static;margin:20px 0}#grid{margin:20px}#materials>div{min-width:120px}</style><body class="bg-color:neutral-100 text-color:neutral-950">${markup}</body></html>`,
+      documents.get(route) ??
+        `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Geist alignment</title><style>${pages.get(route)}body{padding:24px}#materials{display:flex;flex-wrap:wrap}#buttons{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}#modal{position:static;margin:20px 0}#grid{margin:20px}#materials>div{min-width:120px}</style><body class="bg-color:neutral-100 text-color:neutral-950">${markup}</body></html>`,
       { headers: { "content-type": "text/html" } },
     );
   },

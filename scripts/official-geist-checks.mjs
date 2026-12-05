@@ -141,6 +141,14 @@ export async function checkGeist(page, fixture, result, check) {
         check(`${material} radius follows its @radius step`, actual.radius === { panel: "8px", sunken: "0px", tooltip: "6px", menu: "8px", dialog: "8px", fullscreen: "16px" }[material], actual);
         check(`${material} shadow`, ["panel", "sunken"].includes(material) ? actual.shadow === "none" : actual.shadow !== "none", actual);
       }
+      const borders = Object.fromEntries(await Promise.all(["primary-border", "dialog-own", "fullscreen-own", "tooltip-surface-own", "tip-own", "modal-own", "own-sheet", "dialog-plain", "modal-plain"].map(async (id) => [id, (await read(id)).border])));
+      const plain = mode === "dark" ? reference.line : "rgba(0, 0, 0, 0)";
+      check(
+        `${route} ${mode} a product's border-color wins over the dialog and tooltip surfaces`,
+        ["dialog-own", "fullscreen-own", "tooltip-surface-own", "tip-own", "modal-own", "own-sheet"].every((id) => borders[id] === borders["primary-border"]),
+        borders,
+      );
+      check(`${route} ${mode} a plain dialog surface keeps its border`, borders["dialog-plain"] === plain && borders["modal-plain"] === plain, { plain, borders });
       for (const palette of route === fixture.routes[0] ? fixture.palettes : ["ink"]) {
         await page.evaluate((palette) => {
           document.documentElement.dataset.cssPrimary = palette;
@@ -373,4 +381,52 @@ export async function checkGeist(page, fixture, result, check) {
   const narrow = { conditional: await edge("edge-conditional"), overlap: await edge("edge-overlap") };
   check("below md the conditional bar is a top bar", narrow.conditional.direction === "row" && narrow.conditional.lines === "0px 0px 1px 0px", narrow.conditional);
   check("below md the base edge keeps its line", narrow.overlap.lines === "0px 0px 1px 0px", narrow.overlap);
+  const joinCorners = async (ids) => Object.fromEntries(await Promise.all(ids.map(async (id) => [id, (await edge(id)).corners.join(" ")])));
+  for (const [step, r] of [
+    ["medium", "6px"],
+    ["large", "9px"],
+  ]) {
+    await page.goto(new URL(`?radius=${step}`, fixture.url).href);
+    await page.setViewportSize({ width: 1200, height: 800 });
+    const ends = await joinCorners(["md-first", "md-rtl-first", "cq-first", "md-last", "md-rtl-last", "cq-last"]);
+    check(
+      `${step} a conditional join--block keeps both outer corners of its first and last child`,
+      Object.entries(ends).every(([id, corners]) => corners === (id.endsWith("-first") ? `${r} ${r} 0px 0px` : `0px 0px ${r} ${r}`)),
+      ends,
+    );
+  }
+  await page.goto(new URL("?radius=medium", fixture.url).href);
+  await page.setViewportSize({ width: 600, height: 800 });
+  const row = await joinCorners(["md-first", "md-last", "own-first"]);
+  check("below md the join is a row again", row["md-first"] === "6px 0px 0px 6px" && row["md-last"] === "0px 6px 6px 0px", row);
+  check("the bare join--block keeps a product's rd:2x", row["own-first"] === "4px 4px 0px 0px", row);
+  for (const width of [1280, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    const brands = await page.evaluate(() => {
+      const long = document.getElementById("brand-long");
+      return { scrollHeight: long.scrollHeight, clientHeight: long.clientHeight, short: document.getElementById("brand-short").getBoundingClientRect().height };
+    });
+    check(`a long navbar brand holds all of its lines at ${width}px`, brands.scrollHeight <= brands.clientHeight, brands);
+    check(`a one-line navbar brand keeps its height at ${width}px`, brands.short === (width === 320 ? 36 : 32), brands);
+  }
+  for (const direction of ["ltr", "rtl"]) {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto(new URL(`?tips=${direction}`, fixture.url).href);
+    const tips = await page.evaluate(() =>
+      Object.fromEntries(
+        [...document.querySelectorAll(".tooltip-content")].map((tip) => {
+          const box = tip.getBoundingClientRect();
+          const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+          return [tip.parentElement.id, { left: box.left, right: box.right, unclipped: !!hit && tip.contains(hit) }];
+        }),
+      ),
+    );
+    check(
+      `placed tips stay on a 320px screen on a ${direction} page`,
+      Object.values(tips).every((tip) => tip.left >= 0 && tip.right <= 320),
+      tips,
+    );
+    check(`a toolbar's scroller does not clip its tip on a ${direction} page`, tips["page-toolbar"].unclipped, tips);
+    result.routes.push(`geist tips ${direction}`);
+  }
 }

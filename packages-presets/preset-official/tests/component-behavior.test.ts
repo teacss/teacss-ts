@@ -155,6 +155,11 @@ describe("component selector behavior", () => {
     expect(await declarations("dock", "gap")).toEqual([".dock{gap:calc(var(--spacing)*1)}"]);
   });
 
+  it("lets a long navbar brand grow above its minimum height (teacss-rs #944)", async () => {
+    expect(await declarations("navbar-brand", "height")).toEqual([]);
+    expect(await declarations("navbar-brand", "min-height")).toEqual([".navbar-brand{min-height:calc(var(--spacing)*9)}", "@media (min-width:768px) .navbar-brand{min-height:calc(var(--spacing)*8)}"]);
+  });
+
   it("bounds hero layering to one shrinkable column and wraps long content", async () => {
     expect(await declarations("hero", "grid-template-columns")).toEqual([".hero{grid-template-columns:minmax(0,1fr)}"]);
     expect(await declarations("hero-content", "min-inline-size")).toEqual([".hero-content{min-inline-size:0}"]);
@@ -282,6 +287,28 @@ describe("component selector behavior", () => {
     expect((await declarations("badge--link", "--T-translate-x")).some((entry) => entry.startsWith(".badge--link:where(:dir(rtl))::before{"))).toEqual(true);
     expect((await declarations("breadcrumb-item", "rotate")).some((entry) => entry.startsWith(".breadcrumb-item:where(:dir(rtl))::after{"))).toEqual(true);
     expect((await declarations("tooltip-content--top", "--T-translate-x")).some((entry) => entry.startsWith(".tooltip-content--top:where(:dir(rtl)){"))).toEqual(true);
+  });
+
+  it("anchors placed tips in left-to-right text and on a right-to-left page, mirroring the inline pair there (teacss-rs #945)", async () => {
+    const anchored = async (name: string, property: string) => {
+      const values: Record<string, string> = {};
+      for (const entry of await declarations(name, property)) {
+        const [, selectors, value] = /^@supports \(position-area:top\) (.+)\{[^:]+:(.+)\}$/u.exec(entry) ?? [];
+        for (const selector of selectors?.split(",") ?? []) values[selector] = value!;
+      }
+      return values;
+    };
+    for (const [placement, ltr, rtl] of [
+      ["top", "top", "top"],
+      ["bottom", "bottom", "bottom"],
+      ["inline-start", "left", "right"],
+      ["inline-end", "right", "left"],
+    ]) {
+      const name = `tooltip-content--${placement}`;
+      const selectors = { ltr: `.${name}:where(:dir(ltr))`, rtlPage: `:where(:root:dir(rtl)) .${name}:where(:dir(rtl))` };
+      expect(await anchored(name, "position-area")).toEqual({ [selectors.ltr]: ltr!, [selectors.rtlPage]: rtl! });
+      expect(await anchored(name, "position-anchor")).toEqual({ [selectors.ltr]: "--tooltip", [selectors.rtlPage]: "--tooltip" });
+    }
   });
 
   it("keeps nested component parts outside an outer modifier's ownership", async () => {

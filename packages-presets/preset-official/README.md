@@ -427,7 +427,8 @@ The rotated separator is shifted to its visual centre, mirrored in RTL.
 ### Toolbar structure
 
 `toolbar` is a bordered, padded horizontal flex container with local horizontal
-scrolling. `toolbar-group` keeps related controls together without shrinking.
+scrolling that clips menus as `card` does. `toolbar-group` keeps related controls
+together without shrinking.
 Verify focus scrolling in target browsers: partially visible controls may need
 consumer-owned `scrollIntoView({ block: "nearest", inline: "nearest" })`, as the
 specimen demonstrates. Root scroll padding matches its padding to leave space
@@ -563,7 +564,9 @@ the progress sequence. Consumers can override `overflow-wrap` when needed.
 
 Tooltip placements are `tooltip-content--top`, `tooltip-content--bottom`,
 `tooltip-content--inline-start`, and `tooltip-content--inline-end`. These follow the
-logical inline axis and mirror in RTL.
+logical inline axis and mirror in RTL. With anchor positioning, tips in LTR text or
+on an RTL page anchor to `tooltip` and flip to stay on screen; inset utilities no
+longer place them, so place a bare `tooltip-content` yourself.
 
 The preset owns structure: layout, sizing, geometry, type metrics, interaction
 mechanics, and color-independent motion. Applications own palette, tone,
@@ -606,8 +609,8 @@ its image fill the media height, including images with intrinsic size attributes
 `card` clips its content to its corners with `overflow:clip`, so it is not a
 scroll container and sticky children pin to the page. A menu or tip opened inside
 it is a native `popover` element with `dropdown-panel--popover` or
-`popover-content`, which renders in the top layer; `dropdown-content` and
-`tooltip-content` stay clipped. A focusable child at the card edge, such as
+`popover-content`, which renders in the top layer; `dropdown-content` and a
+bare `tooltip-content` stay clipped. A focusable child at the card edge, such as
 `a.card-media`, takes `ring-inset@focus-visible` so the clip keeps its ring.
 A card keeps its content height, so one whose body scrolls inside a fixed-height
 grid or flex slot takes `min-h:0`.

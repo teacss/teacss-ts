@@ -83,7 +83,9 @@ describe("dense layout geometry", () => {
     for (const parent of ["toolbar", "toolbar-group"]) expect(shortcuts.get(parent)).toContain(`${derived}@[&>*]`);
     expect(shortcuts.get("color-input")).toContain("rd:[calc(var(--radius-3x)_-_var(--spacing)_-_1px)]@[&::-webkit-color-swatch]");
     expect(shortcuts.get("color-input")).toContain("rd:[calc(var(--radius-3x)_-_var(--spacing)_-_1px)]@[&::-moz-color-swatch]");
-    expect([...(shortcuts.get("join") ?? []), ...(shortcuts.get("join--block") ?? [])].filter((token) => /^rd-/.test(token)).every((token) => /^rd-[seun]:0@/.test(token))).toBe(true);
+    const joinRadii = [...(shortcuts.get("join") ?? []), ...(shortcuts.get("join--block") ?? [])].filter((token) => /^rd-/.test(token));
+    expect(joinRadii.filter((token) => /^rd-[seun]:/.test(token)).every((token) => /^rd-[seun]:0@/.test(token))).toBe(true);
+    expect(joinRadii.filter((token) => !/^rd-[seun]:/.test(token)).map((token) => token.split("@")[0])).toEqual(["rd-se:3x", "rd-es:3x"]);
   });
 
   it("pulls input-affix by the same inline padding the shell uses", async () => {

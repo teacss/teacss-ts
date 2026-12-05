@@ -139,11 +139,43 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("menu", [
+    {
+      caption: "dropdown-panel--popover — A toolbar clips menus as card does, so More opens a native popover anchored to its trigger, above it when there is no room below. The panel follows the toolbar inside the fieldset.",
+      node: (
+        <fieldset className="m:0 p:0 border-width:0 min-inline-size:0 max-w:100% w:[24rem]">
+          <legend className="sr-only">Document actions</legend>
+          <div className="toolbar text-color:neutral-950">
+            <div className="toolbar-group">
+              <button aria-pressed="true" className={CONTROL} type="button">
+                Bold
+              </button>
+              <button aria-pressed="false" className={CONTROL} type="button">
+                Italic
+              </button>
+            </div>
+            <span aria-hidden="true" className="toolbar-separator" />
+            <button className={`${CONTROL} anchor-name:--toolbar-more`} popoverTarget="toolbar-more" type="button">
+              More
+            </button>
+          </div>
+          <div className="dropdown-panel dropdown-panel--popover position-anchor:--toolbar-more position-area:[block-end_span-inline-end] position-try:flip-block m-block:1@[.dropdown-panel&] gap:px text-color:neutral-950" id="toolbar-more" popover="auto">
+            <button className="menu-action" type="button">
+              Archive
+            </button>
+            <button className="menu-action" type="button">
+              Move to folder
+            </button>
+          </div>
+        </fieldset>
+      ),
+    },
+  ]),
 ];
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--toolbar", rows, [null, null, null, null, null, null, null, null], usage, "toolbar"),
+  ...officialStory("official-components--toolbar", rows, [null, null, null, null, null, null, null, null, null], usage, "toolbar"),
 });
 
 export const Toolbar = meta.story({ name: "toolbar" });
