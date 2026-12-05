@@ -4,7 +4,7 @@
   "description": "TeaCSS suggestion engine — utility-class completions for a partial token or a position in a file.",
   "homepage": "https://css.teakit.org",
   "funding": "https://github.com/sponsors/billgo",
-  "license": "MIT",
+  "license": "MIT AND MPL-2.0",
   "author": "Billgo <hi@billgo.me>",
   "sideEffects": false,
   "type": "module",
@@ -15,6 +15,8 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
+    "src/fuzzy-unicode.generated.ts",
+    "src/fuzzy.ts",
     "README.md"
   ],
   "scripts": {
