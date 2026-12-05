@@ -1153,7 +1153,7 @@ tabs          tab-group tab-list tab-list--vertical tab tab-content
 timeline      timeline timeline--vertical timeline-item timeline-start timeline-middle timeline-end timeline-box
 toast         toast toast-list toast-motion toast--shown
 toggle        toggle toggle--checked
-toolbar       toolbar toolbar-group toolbar-separator toolbar--block-start toolbar--block-end toolbar--inline-start toolbar--inline-end toolbar--vertical
+toolbar       toolbar toolbar-group toolbar-separator toolbar--block-start toolbar--block-end toolbar--inline-start toolbar--inline-end toolbar--vertical toolbar--wrap
 tooltip       tooltip tooltip-content tooltip-content--top tooltip-content--bottom tooltip-content--inline-start tooltip-content--inline-end tooltip-content--motion
 tree          tree tree-item tree-disclosure tree-summary tree-branch tree-row tree-chevron tree-spacer tree-icon tree-label treegrid-label treegrid-toggle
 ```
