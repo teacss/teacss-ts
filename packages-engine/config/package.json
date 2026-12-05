@@ -1,6 +1,6 @@
 {
   "name": "@teacss/config",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "TeaCSS config loader — discovers the CSS entry and resolves its directives into a config (no teacss.config file).",
   "homepage": "https://css.teakit.org",
   "funding": "https://github.com/sponsors/billgo",

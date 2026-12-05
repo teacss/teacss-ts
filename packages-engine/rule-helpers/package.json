@@ -1,6 +1,6 @@
 {
   "name": "@teacss/rule-helpers",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Helpers for authoring TeaCSS preset rules — static/dynamic rule builders and value resolvers.",
   "homepage": "https://css.teakit.org",
   "funding": "https://github.com/sponsors/billgo",

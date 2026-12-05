@@ -67,7 +67,7 @@ Run from zsh or bash. This release uses the following version and packages;
 check them against the saved record:
 
 ```sh
-release_version=1.0.1
+release_version=1.1.0
 release_registry=https://registry.npmjs.org/
 release_packages=(
   @teacss/autocomplete
@@ -107,7 +107,7 @@ Repeat once to allow for propagation. Only an explicit `E404` means missing;
 stop on every other lookup error. For each published package, record:
 
 ```sh
-npm view "@teacss/core@1.0.1" name version dist.integrity dist.tarball --json \
+npm view "@teacss/core@1.1.0" name version dist.integrity dist.tarball --json \
   --registry=https://registry.npmjs.org/
 ```
 
@@ -120,7 +120,7 @@ Follow the package order in `release.json`, skipping verified published
 packages. Use the exact saved tarball, with the recorded registry, tag and access:
 
 ```sh
-bun publish "$TEACSS_RELEASE_DIR/teacss-core-1.0.1.tgz" \
+bun publish "$TEACSS_RELEASE_DIR/teacss-core-1.1.0.tgz" \
   --registry=https://registry.npmjs.org/ \
   --tag=latest \
   --access=public \
@@ -138,14 +138,14 @@ Run the inventory again; `missing_packages` must be empty. For all 11
 packages, verify the exact version, `dist.integrity`, and `latest` tag:
 
 ```sh
-npm view "@teacss/core@1.0.1" version dist.integrity --json --registry=https://registry.npmjs.org/
+npm view "@teacss/core@1.1.0" version dist.integrity --json --registry=https://registry.npmjs.org/
 npm view "@teacss/core" dist-tags.latest --registry=https://registry.npmjs.org/
 ```
 
 If a verified tarball only lacks the tag:
 
 ```sh
-npm dist-tag add "@teacss/core@1.0.1" latest \
+npm dist-tag add "@teacss/core@1.1.0" latest \
   --registry=https://registry.npmjs.org/
 ```
 
@@ -156,8 +156,8 @@ Create and push the annotated release tag only after npm and the consumer smoke
 test pass:
 
 ```sh
-git tag -a v1.0.1 -m "TeaCSS 1.0.1"
-git push origin v1.0.1
+git tag -a v1.1.0 -m "TeaCSS 1.1.0"
+git push origin v1.1.0
 ```
 
 ## Wrong tarball
