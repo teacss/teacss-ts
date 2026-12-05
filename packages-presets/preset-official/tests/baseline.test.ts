@@ -303,6 +303,11 @@ const changed = new Set<string>([
   "toolbar-group",
 ]);
 const added: string[] = [
+  // teacss-rs #929: edge modifiers dock a toolbar to a pane's edge, like sheet.
+  "toolbar--block-start",
+  "toolbar--block-end",
+  "toolbar--inline-start",
+  "toolbar--inline-end",
   // teacss-rs#868 (v35.2): the dialog backdrop.
   "scrim",
   // teacss-rs #867 (v35.1): one OTP input over its slots, and a selected-row bar.

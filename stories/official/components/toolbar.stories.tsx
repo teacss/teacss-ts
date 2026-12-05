@@ -70,11 +70,80 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("docked", [
+    {
+      caption: "toolbar--block-start · toolbar--block-end — Docked to the top and bottom of a card, which clips; each bar is square and keeps one line toward the text.",
+      node: (
+        <div className="card max-w:100% w:[24rem]">
+          <fieldset className="m:0 p:0 border-width:0 min-inline-size:0">
+            <legend className="sr-only">Document formatting</legend>
+            <div className="toolbar toolbar--block-start text-color:neutral-950">
+              <div className="toolbar-group">
+                <button aria-pressed="true" className={CONTROL} type="button">
+                  Bold
+                </button>
+                <button aria-pressed="false" className={CONTROL} type="button">
+                  Italic
+                </button>
+              </div>
+            </div>
+          </fieldset>
+          <p className="card-body overflow-wrap:anywhere">The pane's text sits between a bar docked to its top and one docked to its bottom.</p>
+          <fieldset className="m:0 p:0 border-width:0 min-inline-size:0">
+            <legend className="sr-only">Document status</legend>
+            <div className="toolbar toolbar--block-end text-color:neutral-950">
+              <button className={CONTROL} type="button">
+                Word count
+              </button>
+            </div>
+          </fieldset>
+        </div>
+      ),
+    },
+    {
+      caption: "toolbar--vertical toolbar--inline-start — Docked to the start edge of a side card; the flex fieldset lets the bar's line run the pane's full height.",
+      node: (
+        <div className="card card--side max-w:100% w:[24rem]">
+          <fieldset className="d:flex flex-shrink:0 m:0 p:0 border-width:0 min-inline-size:0">
+            <legend className="sr-only">Drawing tools</legend>
+            <div className="toolbar toolbar--vertical toolbar--inline-start text-color:neutral-950">
+              <button aria-pressed="true" className="btn btn--minimal" type="button">
+                Pen
+              </button>
+              <button aria-pressed="false" className="btn btn--minimal" type="button">
+                Shape
+              </button>
+            </div>
+          </fieldset>
+          <p className="card-body flex-grow:1 overflow-wrap:anywhere">The canvas starts after the bar's line.</p>
+        </div>
+      ),
+    },
+    {
+      caption: "toolbar--vertical toolbar--inline-end — Docked to the end edge of a side card, after the content; right-to-left text moves it to the left.",
+      node: (
+        <div className="card card--side max-w:100% w:[24rem]">
+          <p className="card-body flex-grow:1 overflow-wrap:anywhere">The canvas ends at the bar's line.</p>
+          <fieldset className="d:flex flex-shrink:0 m:0 p:0 border-width:0 min-inline-size:0">
+            <legend className="sr-only">Layer tools</legend>
+            <div className="toolbar toolbar--vertical toolbar--inline-end text-color:neutral-950">
+              <button aria-pressed="false" className="btn btn--minimal" type="button">
+                Hide
+              </button>
+              <button aria-pressed="false" className="btn btn--minimal" type="button">
+                Lock
+              </button>
+            </div>
+          </fieldset>
+        </div>
+      ),
+    },
+  ]),
 ];
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--toolbar", rows, [null, null, null, null, null], usage, "toolbar"),
+  ...officialStory("official-components--toolbar", rows, [null, null, null, null, null, null, null, null], usage, "toolbar"),
 });
 
 export const Toolbar = meta.story({ name: "toolbar" });

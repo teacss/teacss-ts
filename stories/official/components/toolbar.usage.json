@@ -2,6 +2,10 @@
   "toolbar": "A bar of commands for the content next to it, on the panel surface; a button with aria-pressed=\"true\" inside it is filled.",
   "toolbar-group": "Commands that belong together, 2px apart.",
   "toolbar-separator": "A line between groups.",
+  "toolbar--block-start": "Dock the bar to the top of a pane that clips, square with one line below it.",
+  "toolbar--block-end": "Dock the bar to the bottom of a pane that clips, square with one line above it.",
+  "toolbar--inline-start": "Dock a vertical bar to the start edge of a pane that clips, square with one line toward the content.",
+  "toolbar--inline-end": "Dock a vertical bar to the end edge of a pane that clips, square with one line toward the content.",
   "toolbar--vertical": "Stack the groups.",
   "toolbar--wrap": "Wrap onto more lines instead of scrolling."
 }

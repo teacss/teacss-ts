@@ -8,6 +8,8 @@ import { presetOfficial } from "../src";
 const materials = ["panel", "sunken", "tooltip", "menu", "dialog", "fullscreen"];
 const sheetSides = ["block-start", "block-end", "inline-start", "inline-end", "top", "bottom", "left", "right"];
 const variants = ["primary", "outline", "neutral", "minimal", "general", "success", "warning", "failure"];
+const radiusSteps = ["none", "small", "medium", "large"];
+const bar = (id: string, classes: string) => `<div id="${id}" class="toolbar ${classes}"><button class="btn btn--minimal" type="button">Bold</button></div>`;
 const markup = `
 <div id="materials">${materials.map((name) => `<div id="surface-${name}" class="surface-${name} p:4 m:4">${name}</div>`).join("")}</div>
 <div id="buttons">${variants.map((name) => `<button id="btn-${name}" class="btn btn--${name}" type="button"><span>${name}</span></button>`).join("")}</div>
@@ -25,6 +27,12 @@ const markup = `
 <button id="dock-control" class="dock-item" type="button">Home</button>
 <div id="fade" class="faded-down"></div><dialog id="modal" class="modal modal--motion" open>Dialog</dialog>
 <div id="role" class="prose-3x-mono"><strong>Strong</strong></div><div id="override" class="heading-4x font-size:5x line-height:6x font-weight:4x">Override</div>
+<div id="toolbars"><div id="toolbar" class="toolbar"><button id="toolbar-btn" class="btn btn--minimal" type="button">Bold</button></div>
+<div id="edge-block-start" class="toolbar toolbar--block-start"><div class="toolbar-group"><button id="edge-btn" class="btn btn--minimal" type="button">Bold</button></div></div>
+${bar("edge-block-end", "toolbar--block-end")}${bar("edge-inline-start", "toolbar--vertical toolbar--inline-start")}${bar("edge-inline-end", "toolbar--vertical toolbar--inline-end")}
+<div dir="rtl">${bar("edge-inline-start-rtl", "toolbar--vertical toolbar--inline-start")}${bar("edge-inline-end-rtl", "toolbar--vertical toolbar--inline-end")}</div>
+${bar("edge-conditional", "toolbar--block-start@max-md toolbar--vertical@md toolbar--inline-start@md")}${bar("edge-overlap", "toolbar--block-start toolbar--vertical@md toolbar--inline-start@md")}
+${bar("edge-no-line", "toolbar--block-start border-n-width:0")}${bar("edge-rounded", "toolbar--block-start rd:2x")}</div>
 `;
 const { config } = await resolveEntryConfig(`@presets "standard"; @primary "${BUILTIN_ROLE_PALETTES.join(",")}";`, import.meta.dir);
 const pages = new Map<string, string>();
@@ -38,6 +46,11 @@ for (const preflight of [true, "on-demand"] as const) {
     }
   }
 }
+for (const step of radiusSteps) {
+  const { config: stepConfig } = await resolveEntryConfig(`@presets "standard"; @radius ${step};`, import.meta.dir);
+  const generator = await createGenerator({ ...stepConfig, presets: [presetStandard(), ...stepConfig.presets!, presetOfficial()] } as never);
+  pages.set(`?radius=${step}`, (await generator.generate(markup + " bg-color:neutral-100 text-color:neutral-950")).css);
+}
 const server = Bun.serve({
   hostname: "127.0.0.1",
   port: 0,
@@ -49,4 +62,4 @@ const server = Bun.serve({
     );
   },
 });
-console.log(JSON.stringify({ teacssBrowserFixture: "geist", url: server.url.href, routes: [...pages.keys()], materials, variants, palettes: BUILTIN_ROLE_PALETTES }));
+console.log(JSON.stringify({ teacssBrowserFixture: "geist", url: server.url.href, routes: [...pages.keys()].filter((route) => !route.startsWith("?radius=")), radiusSteps, materials, variants, palettes: BUILTIN_ROLE_PALETTES }));
