@@ -563,7 +563,9 @@ the progress sequence. Consumers can override `overflow-wrap` when needed.
 
 Tooltip placements are `tooltip-content--top`, `tooltip-content--bottom`,
 `tooltip-content--inline-start`, and `tooltip-content--inline-end`. These follow the
-logical inline axis and mirror in RTL.
+logical inline axis and mirror in RTL. With anchor positioning, tips in LTR text or
+on an RTL page anchor to `tooltip` and flip to stay on screen; inset utilities no
+longer place them, so place a bare `tooltip-content` yourself.
 
 The preset owns structure: layout, sizing, geometry, type metrics, interaction
 mechanics, and color-independent motion. Applications own palette, tone,

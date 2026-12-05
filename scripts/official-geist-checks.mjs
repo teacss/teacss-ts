@@ -409,4 +409,24 @@ export async function checkGeist(page, fixture, result, check) {
     check(`a long navbar brand holds all of its lines at ${width}px`, brands.scrollHeight <= brands.clientHeight, brands);
     check(`a one-line navbar brand keeps its height at ${width}px`, brands.short === (width === 320 ? 36 : 32), brands);
   }
+  for (const direction of ["ltr", "rtl"]) {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto(new URL(`?tips=${direction}`, fixture.url).href);
+    const tips = await page.evaluate(() =>
+      Object.fromEntries(
+        [...document.querySelectorAll(".tooltip-content")].map((tip) => {
+          const box = tip.getBoundingClientRect();
+          const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+          return [tip.parentElement.id, { left: box.left, right: box.right, unclipped: !!hit && tip.contains(hit) }];
+        }),
+      ),
+    );
+    check(
+      `placed tips stay on a 320px screen on a ${direction} page`,
+      Object.values(tips).every((tip) => tip.left >= 0 && tip.right <= 320),
+      tips,
+    );
+    check(`a toolbar's scroller does not clip its tip on a ${direction} page`, tips["page-toolbar"].unclipped, tips);
+    result.routes.push(`geist tips ${direction}`);
+  }
 }

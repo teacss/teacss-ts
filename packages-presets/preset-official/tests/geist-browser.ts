@@ -9,6 +9,11 @@ const materials = ["panel", "sunken", "tooltip", "menu", "dialog", "fullscreen"]
 const sheetSides = ["block-start", "block-end", "inline-start", "inline-end", "top", "bottom", "left", "right"];
 const variants = ["primary", "outline", "neutral", "minimal", "general", "success", "warning", "failure"];
 const radiusSteps = ["none", "small", "medium", "large"];
+const tip = (id: string, place: string, text: string, trigger = "btn") => `<span id="page-${id}" class="tooltip"><button class="${trigger}" type="button">${id}</button><span class="tooltip-content tooltip-content--${place}" role="tooltip">${text}</span></span>`;
+const tips = `<main class="p:4 d:grid gap:16">
+<div class="stack-row juc:space-between">${tip("start", "inline-start", "Starts here and is long enough")}${tip("end", "inline-end", "Ends here and is long enough")}</div>
+<div class="stack-row juc:space-between">${tip("top", "top", "A top tip near the edge that is fairly long")}${tip("bottom", "bottom", "A bottom tip near the edge, fairly long")}</div>
+<div class="toolbar w:[18rem] max-w:100%">${tip("toolbar", "top", "Bold (Ctrl+B)", "btn btn--minimal")}</div></main>`;
 const bar = (id: string, classes: string) => `<div id="${id}" class="toolbar ${classes}"><button class="btn btn--minimal" type="button">Bold</button></div>`;
 const markup = `
 <div id="materials">${materials.map((name) => `<div id="surface-${name}" class="surface-${name} p:4 m:4">${name}</div>`).join("")}</div>
@@ -62,13 +67,22 @@ for (const step of radiusSteps) {
   const generator = await createGenerator({ ...stepConfig, presets: [presetStandard(), ...stepConfig.presets!, presetOfficial()] } as never);
   pages.set(`?radius=${step}`, (await generator.generate(markup + " bg-color:neutral-100 text-color:neutral-950")).css);
 }
+const { config: tipsConfig } = await resolveEntryConfig(`@presets "standard";`, import.meta.dir);
+const tipsCss = (await (await createGenerator({ ...tipsConfig, presets: [presetStandard(), ...tipsConfig.presets!, presetOfficial()] } as never)).generate(tips)).css;
+const documents = new Map(
+  [
+    ["ltr", 'lang="en"'],
+    ["rtl", 'dir="rtl" lang="ar"'],
+  ].map(([direction, attributes]) => [`?tips=${direction}`, `<!doctype html><html ${attributes}><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Placed tips</title><style>${tipsCss}</style><body style="margin:0">${tips}</body></html>`]),
+);
 const server = Bun.serve({
   hostname: "127.0.0.1",
   port: 0,
   fetch(request) {
     const route = new URL(request.url).search;
     return new Response(
-      `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Geist alignment</title><style>${pages.get(route)}body{padding:24px}#materials{display:flex;flex-wrap:wrap}#buttons{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}#modal{position:static;margin:20px 0}#grid{margin:20px}#materials>div{min-width:120px}</style><body class="bg-color:neutral-100 text-color:neutral-950">${markup}</body></html>`,
+      documents.get(route) ??
+        `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Geist alignment</title><style>${pages.get(route)}body{padding:24px}#materials{display:flex;flex-wrap:wrap}#buttons{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}#modal{position:static;margin:20px 0}#grid{margin:20px}#materials>div{min-width:120px}</style><body class="bg-color:neutral-100 text-color:neutral-950">${markup}</body></html>`,
       { headers: { "content-type": "text/html" } },
     );
   },

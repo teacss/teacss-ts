@@ -289,6 +289,28 @@ describe("component selector behavior", () => {
     expect((await declarations("tooltip-content--top", "--T-translate-x")).some((entry) => entry.startsWith(".tooltip-content--top:where(:dir(rtl)){"))).toEqual(true);
   });
 
+  it("anchors placed tips in left-to-right text and on a right-to-left page, mirroring the inline pair there (teacss-rs #945)", async () => {
+    const anchored = async (name: string, property: string) => {
+      const values: Record<string, string> = {};
+      for (const entry of await declarations(name, property)) {
+        const [, selectors, value] = /^@supports \(position-area:top\) (.+)\{[^:]+:(.+)\}$/u.exec(entry) ?? [];
+        for (const selector of selectors?.split(",") ?? []) values[selector] = value!;
+      }
+      return values;
+    };
+    for (const [placement, ltr, rtl] of [
+      ["top", "top", "top"],
+      ["bottom", "bottom", "bottom"],
+      ["inline-start", "left", "right"],
+      ["inline-end", "right", "left"],
+    ]) {
+      const name = `tooltip-content--${placement}`;
+      const selectors = { ltr: `.${name}:where(:dir(ltr))`, rtlPage: `:where(:root:dir(rtl)) .${name}:where(:dir(rtl))` };
+      expect(await anchored(name, "position-area")).toEqual({ [selectors.ltr]: ltr!, [selectors.rtlPage]: rtl! });
+      expect(await anchored(name, "position-anchor")).toEqual({ [selectors.ltr]: "--tooltip", [selectors.rtlPage]: "--tooltip" });
+    }
+  });
+
   it("keeps nested component parts outside an outer modifier's ownership", async () => {
     expect(await declarations("chat--end", "border-end-end-radius")).toEqual([":where(.chat--end)>.chat-bubble{border-end-end-radius:0}"]);
     expect(await declarations("swap--active", "opacity")).toEqual([":where(.swap--active)>.swap-on:where(:not(.swap>input:indeterminate~.swap-on)){opacity:100%}", ":where(.swap--active)>.swap-off{opacity:0%}"]);
