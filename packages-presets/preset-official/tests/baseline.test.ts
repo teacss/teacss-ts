@@ -92,6 +92,8 @@ const changed = new Set<string>([
   "tooltip-content--bottom",
   "tooltip-content--inline-start",
   "tooltip-content--inline-end",
+  // teacss-rs #949: the compact density reaches the pagination ellipsis.
+  "pagination-ellipsis",
   // teacss-rs: rule lines take the panel edge colour.
   "join-separator",
   "timeline-item",

@@ -1,9 +1,9 @@
 import type { CustomShortcut } from "../types";
 
 const anchorSupport = "@supports(position-area:top)";
-const anchoredLtr = `@[&:where(:dir(ltr))]${anchorSupport}`;
 // Firefox 159 misplaces an anchored tip whose direction differs from <html>'s,
-// so right-to-left tips anchor only on a right-to-left page.
+// so a tip anchors only when its direction matches the page's.
+const anchoredLtr = `@[:where(:root:dir(ltr))_&:where(:dir(ltr))]${anchorSupport}`;
 const anchoredRtlPage = `@[:where(:root:dir(rtl))_&:where(:dir(rtl))]${anchorSupport}`;
 
 function anchored(when: string, area: string, fallback: string): string[] {

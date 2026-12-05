@@ -40,7 +40,7 @@ export const toolbarShortcuts: CustomShortcut[] = [
       "outline-color:CanvasText@forced-colors@[&>[aria-pressed=true]]",
     ],
   ],
-  ["toolbar--wrap", ["flex-wrap:wrap", "flex-wrap:wrap@[&>.toolbar-group]", "flex-shrink:1@[&>.toolbar-group]", "min-inline-size:0@[&>.toolbar-group]", "overflow-wrap:anywhere@[&>.toolbar-group>.btn]"]],
+  ["toolbar--wrap", ["flex-wrap:wrap", "flex-wrap:wrap@[&>.toolbar-group]", "flex-shrink:1@[&>.toolbar-group]", "min-inline-size:0@[&>.toolbar-group]", "overflow-wrap:anywhere@[:where(&)>.btn]", "overflow-wrap:anywhere@[:where(&>.toolbar-group)>.btn]"]],
   ["toolbar--vertical", ["flex-direction:column@[.toolbar&]", "ali:stretch@[.toolbar&]", "overflow-x:visible@[.toolbar&]", "border-s-width:0@[:where(&)>.toolbar-separator]", "border-u-width:1@[:where(&)>.toolbar-separator]", "m-y:0@[:where(&)>.toolbar-separator]", "m-x:1.5@[:where(&)>.toolbar-separator]"]],
   ["toolbar--block-start", ["rd:0", "border-n-width:1", "border-u-width:0", "border-s-width:0", "border-e-width:0"]],
   ["toolbar--block-end", ["rd:0", "border-u-width:1", "border-n-width:0", "border-s-width:0", "border-e-width:0"]],
