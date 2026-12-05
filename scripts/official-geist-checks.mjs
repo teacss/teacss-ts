@@ -352,7 +352,8 @@ export async function checkGeist(page, fixture, result, check) {
       const actual = await edge(id);
       check(`${step} ${id} is square and keeps one line toward the content`, actual.corners.every((radius) => radius === "0px") && actual.lines === lines, actual);
     }
-    check(`${step} a docked line keeps the toolbar's line color`, (await edge("edge-block-start")).lineColor === (await edge("toolbar")).lineColor);
+    const colors = { docked: (await edge("edge-block-start")).lineColor, framed: (await edge("toolbar")).lineColor };
+    check(`${step} a docked line keeps the toolbar's line color`, colors.docked === colors.framed, colors);
     const buttons = { docked: (await read("edge-btn")).radius, framed: (await read("toolbar-btn")).radius };
     check(`${step} buttons in a docked bar keep the derived corner`, buttons.docked === buttons.framed, buttons);
     result.routes.push(`geist radius ${step}`);

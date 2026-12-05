@@ -66,3 +66,14 @@ test("edge modifiers square a docked toolbar and keep only the line toward the c
     expect(css).toEqual(`.toolbar--${edge}{border-${line}-width:1px;${others.map((side) => `border-${side}-width:0px;`).join("")}border-radius:0;}`);
   }
 });
+
+test("edge modifiers come after the toolbar's own border width and radius, in any input order", async () => {
+  for (const edge of ["block-start", "block-end", "inline-start", "inline-end"]) {
+    const { css } = await generator.generate(`toolbar--${edge} toolbar`, { preflights: false, minify: true });
+    const base = { width: css.search(/\.toolbar\{[^}]*border-width:1px/u), radius: css.search(/\.toolbar\{[^}]*border-radius:var\(--radius-4x\)/u) };
+    const docked = { width: css.indexOf(`.toolbar--${edge}{`), radius: css.search(new RegExp(`\\.toolbar--${edge}\\{[^}]*border-radius:0`, "u")) };
+    expect(Math.min(base.width, base.radius, docked.width, docked.radius)).toBeGreaterThan(-1);
+    expect(docked.width).toBeGreaterThan(base.width);
+    expect(docked.radius).toBeGreaterThan(base.radius);
+  }
+});
