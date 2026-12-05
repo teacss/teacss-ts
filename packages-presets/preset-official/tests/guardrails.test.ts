@@ -834,7 +834,7 @@ describe("catalogue correctness", () => {
     const separator = story.match(/const RULE = "([^"]+)";/u)?.[1]?.split(" ");
 
     expect(separator).toEqual(["border-t-width:1", "border-color:neutral-500"]);
-    expect(shortcuts["list-row"]?.includes("rd:0")).toEqual(true);
+    expect(shortcuts["list-row"]?.includes("rd:3x")).toEqual(true);
   });
 
   test("navigation menus expose current pages and valid decorative separators", () => {

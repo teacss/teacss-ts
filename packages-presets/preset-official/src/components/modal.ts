@@ -19,7 +19,7 @@ export const modalShortcuts: CustomShortcut[] = [
       "scroll-p-n:26",
       "scroll-p-n:17@sm",
       "surface-dialog",
-      "rd:0",
+      "rd:4x",
       "p:4",
       "p:6@sm",
       "scrim@::backdrop",

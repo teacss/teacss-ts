@@ -21,7 +21,7 @@ export const calendarShortcuts: CustomShortcut[] = [
       "w:8@sm",
       "h:8@sm",
       "p:0",
-      "rd:0",
+      "rd:3x",
       "border-width:1",
       "border-color:transparent",
       "bg-color:primary-200@aria-pressed",

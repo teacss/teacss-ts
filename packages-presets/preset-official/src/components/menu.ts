@@ -2,7 +2,7 @@ import { iconGlyph, iconGlyphSize, nativeControlDisabled } from "../commons/cont
 import type { CustomShortcut } from "../types";
 
 export const menuShortcuts: CustomShortcut[] = [
-  ["menu", ["plain-list", "label-2x", "stack-column", "flex-wrap:wrap", "w:fit", "gap:1px", "p:2"]],
+  ["menu", ["plain-list", "label-2x", "stack-column", "flex-wrap:wrap", "w:fit", "gap:1px", "p:1"]],
   ["menu--horizontal", ["d:inline-flex@[.menu&]", "flex-direction:row@[.menu&]", "flex-wrap:wrap@[.menu&]", "ali:start@[.menu&]"]],
   ["menu-item", ["stack-column", "gap:1px", "ali:stretch", "flex-shrink:0", "min-inline-size:0", "pos:relative"]],
   [
@@ -28,7 +28,7 @@ export const menuShortcuts: CustomShortcut[] = [
       "min-inline-size:0",
       "min-h:8",
       "min-h:7@sm",
-      "rd:0",
+      "rd:[calc(var(--radius-4x)_-_var(--spacing)_-_1px)]",
       "p-x:2",
       "p-y:1",
       "text-align:start",

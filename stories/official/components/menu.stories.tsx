@@ -5,7 +5,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import usage from "./menu.usage.json";
 
-const PANEL = "surface-panel p:1 max-w:100% overflow-wrap:anywhere text-color:neutral-950";
+const PANEL = "surface-panel max-w:100% overflow-wrap:anywhere text-color:neutral-950";
 const ROW = "white-space:normal flex-wrap:wrap@!sm text-color:neutral-950";
 const SELECTED = "white-space:normal flex-wrap:wrap@!sm";
 const CHECKBOX_ITEMS = ["Show archived", "Show drafts"] as const;

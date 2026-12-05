@@ -12,7 +12,7 @@ export const kbdShortcuts: CustomShortcut[] = [
       "h:fit",
       "p-x:0.5em",
       "p-b:0.05em",
-      "rd:0",
+      "rd:1x",
       "font-family:inherit",
       "font-size:[0.75em]",
       "line-height:[1.7em]",

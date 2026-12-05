@@ -57,7 +57,7 @@ export const tableShortcuts: CustomShortcut[] = [
       "p-s:0",
       "p-e:4",
       "border-width:0",
-      "rd:0",
+      "rd:1x",
       "bg-color:transparent",
       "text-color:inherit",
       "font-family:inherit",

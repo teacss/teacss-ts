@@ -2,7 +2,7 @@
   "choice-marker": "The check slot in a choice row: 16px, hidden until your selected condition shows it.",
   "control-icon": "A control you build that holds an icon: it sizes a nested svg or icon glyph.",
   "checkable-base": "The base of a custom checkbox, radio or switch: native look removed, dimmed when disabled.",
-  "control-base": "The base of a button-like control you build: centred, with control text, square corners and a border, dimmed when disabled; add height and padding.",
+  "control-base": "The base of a button-like control you build: centred, with control text, rounded corners and a border, dimmed when disabled; add height and padding.",
   "field-base": "The base of a text-entry control you build: control size, padding, border and disabled state.",
   "hit-area": "A small control that needs a 44px touch target on touch screens.",
   "comfortable": "A region inside a compact area that returns to the default control size.",

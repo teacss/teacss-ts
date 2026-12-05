@@ -17,7 +17,7 @@ export const fileInputShortcuts: CustomShortcut[] = [
       "block-size:auto",
       "min-block-size:[var(--teacss-official-control-size,calc(var(--spacing)*9))]",
       "min-block-size:[var(--teacss-official-control-size,calc(var(--spacing)*8))]@sm",
-      "rd:0",
+      "rd:3x",
       "border-width:1",
       "border-color:neutral-800",
       "p-s:0",

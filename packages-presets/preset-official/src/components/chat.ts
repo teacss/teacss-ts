@@ -7,5 +7,5 @@ export const chatShortcuts: CustomShortcut[] = [
   ["chat-media", ["grid-row-span:2", "als:end", "als:end@[.avatar&]"]],
   ["chat-header", ["label-1x", "grid-row-start:1", "stack-row", "gap:1"]],
   ["chat-footer", ["label-1x", "grid-row-start:3", "stack-row", "gap:1"]],
-  ["chat-bubble", ["grid-row-end:3", "d:block", "pos:relative", "w:fit", "min-w:10", "max-w:90%", "min-h:8", "p-y:2", "p-x:4", "rd:0", "overflow-wrap:anywhere"]],
+  ["chat-bubble", ["grid-row-end:3", "d:block", "pos:relative", "w:fit", "min-w:10", "max-w:90%", "min-h:8", "p-y:2", "p-x:4", "rd:4x", "overflow-wrap:anywhere"]],
 ];

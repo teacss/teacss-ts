@@ -1,7 +1,7 @@
 import type { CustomShortcut } from "../types";
 
 export const otpShortcuts: CustomShortcut[] = [
-  ["otp", ["stack-row-inline", "pos:relative", "w:fit", "max-w:100%", "rd:0", "direction:ltr", "ring-solid@[&[data-ready]:has(>.otp-input:focus-visible):not(:has(.otp-slot[data-active]))]"]],
+  ["otp", ["stack-row-inline", "pos:relative", "w:fit", "max-w:100%", "rd:3x", "direction:ltr", "ring-solid@[&[data-ready]:has(>.otp-input:focus-visible):not(:has(.otp-slot[data-active]))]"]],
   [
     "otp-input",
     [
@@ -15,7 +15,7 @@ export const otpShortcuts: CustomShortcut[] = [
       "p-l:[calc(0.75rem_+_0.25em)]",
       "p-r:[calc(0.75rem_-_0.25em)]",
       "p-y:0",
-      "rd:0",
+      "rd:3x",
       "border-width:1",
       "border-color:neutral-800",
       "font-family:inherit",
@@ -53,7 +53,7 @@ export const otpShortcuts: CustomShortcut[] = [
       "h:[var(--teacss-official-control-size,calc(var(--spacing)*9))]",
       "w:[var(--teacss-official-control-size,calc(var(--spacing)*8))]@sm",
       "h:[var(--teacss-official-control-size,calc(var(--spacing)*8))]@sm",
-      "rd:0",
+      "rd:3x",
       "border-width:1",
       "border-color:neutral-800",
       "font-size:[var(--teacss-official-control-font-size,var(--font-size-4x))]",

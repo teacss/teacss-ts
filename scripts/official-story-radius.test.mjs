@@ -2,13 +2,14 @@ import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 
 // Official samples and the Storybook shell show the shapes a product gets
-// (teacss-rs docs/specs/v24.1-official-radius-rules.md §5): controls 4px, small parts 3px,
-// surfaces 8px, pills 9999px, circles 50%. 12px and 16px frames, theme-variable
-// spellings and arbitrary radii are rejected. Site and Standard demo chrome is
-// site appearance, not a component shape, and is excluded.
+// (teacss-rs spec v37.1 §2.3): small parts 1x, controls 3x, surfaces 4x, fullscreen 6x,
+// rows in a p:1 panel the derived 4x, pills 9999px, circles 50%. The shell's own
+// controls keep 2x. 12px frames, theme-variable spellings and other arbitrary radii are
+// rejected. Site and Standard demo chrome is site appearance, not a component shape,
+// and is excluded.
 const roots = ["stories/official", "packages-integrations/storybooks/src"];
 const excludedDirectories = ["packages-integrations/storybooks/src/site/", "packages-integrations/storybooks/src/standard/"];
-const allowedValues = new Set(["0", "1x", "2x", "3x", "4x", "50%", "9999px", "inherit"]);
+const allowedValues = new Set(["0", "1x", "2x", "3x", "4x", "6x", "50%", "9999px", "inherit", "[calc(var(--radius-4x)_-_var(--spacing)_-_1px)]"]);
 const radiusToken = /(?<![\w-])rd(?:-[a-z]{1,2})?:(\[[^\]\s]+\]|[^\s"'`}@)<]+)/gu;
 
 function sources() {
@@ -28,9 +29,8 @@ export function radiusViolations(text, file = "sample") {
   text.split("\n").forEach((line, index) => {
     for (const match of line.matchAll(radiusToken)) {
       const value = match[1] ?? "";
-      // 3x is the tab-list's concentric radius; it appears only beside tab-list.
       const concentricFooter = file === "packages-integrations/storybooks/src/Specimen.tsx" && match[0] === "rd-n:[max(0px,calc(var(--radius-4x)-1px))]";
-      const allowed = concentricFooter || (allowedValues.has(value) && (value !== "3x" || line.includes("tab-list")));
+      const allowed = concentricFooter || allowedValues.has(value);
       if (!allowed) findings.push(`${file}:${index + 1} ${match[0]}`);
     }
   });
@@ -56,9 +56,8 @@ describe("Official story radius discipline", () => {
     }
   });
 
-  it("rejects 12px and 16px frames, theme-variable spellings, 100% circles and arbitrary radii", () => {
-    const sample = "rd:4x rd:2x rd:1x rd:0 rd:50% rd:9999px rd-s:2x rd:6x rd:5x rd:$radius-4x rd:100% rd:[10px] rd:3x";
-    expect(radiusViolations(sample)).toEqual(["sample:1 rd:6x", "sample:1 rd:5x", "sample:1 rd:$radius-4x", "sample:1 rd:100%", "sample:1 rd:[10px]", "sample:1 rd:3x"]);
-    expect(radiusViolations('className="tab-list rd:3x"')).toEqual([]);
+  it("rejects 12px frames, theme-variable spellings, 100% circles and arbitrary radii", () => {
+    const sample = "rd:4x rd:2x rd:1x rd:0 rd:50% rd:9999px rd-s:2x rd:6x rd:3x rd:[calc(var(--radius-4x)_-_var(--spacing)_-_1px)] rd:5x rd:$radius-4x rd:100% rd:[10px] rd:[calc(var(--radius-4x)_-_5px)]";
+    expect(radiusViolations(sample)).toEqual(["sample:1 rd:5x", "sample:1 rd:$radius-4x", "sample:1 rd:100%", "sample:1 rd:[10px]", "sample:1 rd:[calc(var(--radius-4x)_-_5px)]"]);
   });
 });

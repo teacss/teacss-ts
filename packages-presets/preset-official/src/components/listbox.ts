@@ -23,7 +23,7 @@ export const listboxShortcuts: CustomShortcut[] = [
       "min-h:8",
       "min-h:7@sm",
       "gap:2",
-      "rd:0",
+      "rd:[calc(var(--radius-4x)_-_var(--spacing)_-_1px)]",
       "p-x:2",
       "p-y:1",
       "text-align:start",

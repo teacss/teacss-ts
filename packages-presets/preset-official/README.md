@@ -766,7 +766,7 @@ The page uses `bg-color:neutral-100`.
 | --- | --- | --- | --- | --- |
 | `surface-panel` | neutral-100 | neutral-500 | none | 4x |
 | `surface-sunken` | neutral-150 | transparent | none | component-owned |
-| `surface-tooltip` | neutral-100 | transparent; neutral-500 in dark | 2x | 2x |
+| `surface-tooltip` | neutral-100 | transparent; neutral-500 in dark | 2x | 3x |
 | `surface-menu` | neutral-100 | neutral-500 | 4x | 4x |
 | `surface-dialog` | neutral-100 | transparent; neutral-500 in dark | 5x | 4x |
 | `surface-fullscreen` | neutral-100 | transparent; neutral-500 in dark | 6x | 6x |
@@ -782,15 +782,16 @@ merging classes; `cn` does not resolve different surface names.
 
 Dark outer shadows use `--shadow-ambient`; `shadow-color:` overrides it.
 
-Official radii follow three classes: controls, tabs, dock items, joined groups and the rows
-inside popups (menu actions, listbox and select options) `rd:2x` (4px); small
-parts such as badges, kbd, checkboxes and tree rows `rd:1x` (3px); surfaces
-`rd:4x` (8px). Pills use `rd:9999px` and square circles `rd:50%`. Nested layers
-with up to 8px between them are concentric: outer radius = inner radius +
-padding + border, so a 4px row inside an 8px panel with 4px padding lines up.
-`tab-list` is a sunken `rd:4x` surface with a 4px inset around `rd:2x` tabs. Write `rd:Nx` in
-markup; `$radius-*` belongs in CSS templates. `--T-radius-factor` scales all of
-them together.
+Official corners follow the entry's `@radius` step (default `medium`): controls,
+fields, dock items, joined text and tooltips `rd:3x`; panels, cards, menus,
+dialogs, `tab-list` and `tab-content` `rd:4x`; small parts such as badges, kbd,
+checkboxes and tree rows `rd:1x`; `surface-fullscreen` `rd:6x`. Rows, options,
+tabs and toolbar buttons inside a `p:1` panel derive theirs as
+`rd:[calc(var(--radius-4x)_-_var(--spacing)_-_1px)]`, so outer radius = inner
+radius + padding + border at every step; a negative result draws a square
+corner. Table cells, the inner corners of `join`, docked sheets and the input
+inside `input-shell` stay square. Pills use `rd:9999px` and circles `rd:50%`.
+Write `rd:Nx` in markup; `$radius-*` belongs in CSS templates.
 
 Materials use Standard role colors and radius variables. With preflight disabled,
 the application supplies those variables and the border baseline.

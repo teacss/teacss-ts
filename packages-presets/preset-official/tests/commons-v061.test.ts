@@ -25,12 +25,12 @@ const expectedCommons = {
   "media-fluid": ["d:block", "inline-size:100%", "block-size:auto"],
   "content-wrap": ["min-inline-size:0", "overflow-wrap:anywhere"],
   "content-inline-bounds": ["min-inline-size:0", "max-inline-size:100%"],
-  "surface-panel": ["bg-color:neutral-100", "border-width:1", "border-color:neutral-500", "rd:0"],
+  "surface-panel": ["bg-color:neutral-100", "border-width:1", "border-color:neutral-500", "rd:4x"],
   "surface-sunken": ["bg-color:neutral-150", "border-width:1", "border-color:transparent"],
-  "surface-tooltip": ["bg-color:neutral-100", "border-width:1", "border-color:transparent", "border-color:neutral-500@dark", "shadow:2x", "rd:0"],
-  "surface-menu": ["bg-color:neutral-100", "border-width:1", "border-color:neutral-500", "shadow:4x", "rd:0"],
-  "surface-dialog": ["bg-color:neutral-100", "border-width:1", "border-color:transparent", "border-color:neutral-500@dark", "shadow:5x", "rd:0"],
-  "surface-fullscreen": ["bg-color:neutral-100", "border-width:1", "border-color:transparent", "border-color:neutral-500@dark", "shadow:6x", "rd:0"],
+  "surface-tooltip": ["bg-color:neutral-100", "border-width:1", "border-color:transparent", "border-color:neutral-500@dark", "shadow:2x", "rd:3x"],
+  "surface-menu": ["bg-color:neutral-100", "border-width:1", "border-color:neutral-500", "shadow:4x", "rd:4x"],
+  "surface-dialog": ["bg-color:neutral-100", "border-width:1", "border-color:transparent", "border-color:neutral-500@dark", "shadow:5x", "rd:4x"],
+  "surface-fullscreen": ["bg-color:neutral-100", "border-width:1", "border-color:transparent", "border-color:neutral-500@dark", "shadow:6x", "rd:6x"],
 };
 
 const zero = "0";
@@ -133,7 +133,7 @@ describe("0.6.1 Official commons contract", () => {
       const actual = Object.fromEntries(declarationList(css).map(([property, value]) => [property, value]));
       expect(Object.keys(actual).sort()).toEqual(["background-color", "border-color", "border-width", "border-radius", "--T-shadow", "box-shadow"].sort());
       expect(actual["border-width"]).toBe("1px");
-      expect(actual["border-radius"]).toBe("0");
+      expect(actual["border-radius"]).toBe("var(--radius-4x)");
       expect(actual["background-color"]).toBe("var(--color-neutral-100)");
       expect(actual["border-color"]).toBe("var(--color-neutral-500)");
       expect(actual["--T-shadow"]).toContain("var(--T-shadow-color,");
