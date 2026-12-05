@@ -161,7 +161,7 @@ function exportTargets(exports, out = []) {
   return out;
 }
 
-function loadWorkspacePackages() {
+export function loadWorkspacePackages() {
   const packages = [];
   for (const group of GROUPS) {
     if (!existsSync(group)) continue;

@@ -63,7 +63,6 @@ correctly typed calculations retain CSS rounding and clamping even where browser
 support differs. Escaped function names, comments around arguments, variable step
 positions and complete variable argument lists are accepted. The validator does
 not expand variables mixed with other arguments into multiple components.
-See the [audit and remaining parser/browser limits](https://github.com/teacss/teacss-rs/blob/master/docs/knowledge/steps-and-cubic-bezier-easing.md).
 
 This package does not choose vocabulary or run generation.
 

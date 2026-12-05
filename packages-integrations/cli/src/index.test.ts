@@ -33,7 +33,7 @@ it("starts source reads concurrently within a scan batch", async () => {
   const second = join(root, "second.html");
   const output = join(root, "tea.css");
   const sourceFiles = new Set([first, second]);
-  const readFile = fs.readFile.bind(fs);
+  const open = fs.open.bind(fs);
   let firstSourceRead: string | undefined;
   let overlappingRead = false;
   let markFirstStarted!: () => void;
@@ -47,7 +47,7 @@ it("starts source reads concurrently within a scan batch", async () => {
   writeFileSync(first, '<div class="p:4"></div>\n');
   writeFileSync(second, '<div class="m:2"></div>\n');
 
-  const mockReadFile = async (...arguments_: Parameters<typeof fs.readFile>) => {
+  const mockOpen = async (...arguments_: Parameters<typeof fs.open>) => {
     const file = String(arguments_[0]);
     if (sourceFiles.has(file)) {
       if (firstSourceRead === undefined) {
@@ -58,9 +58,9 @@ it("starts source reads concurrently within a scan batch", async () => {
         overlappingRead = true;
       }
     }
-    return await readFile(...arguments_);
+    return await open(...arguments_);
   };
-  const readSource = spyOn(fs, "readFile").mockImplementation(mockReadFile as typeof fs.readFile);
+  const readSource = spyOn(fs, "open").mockImplementation(mockOpen as typeof fs.open);
 
   try {
     const pendingBuild = build({ cwd: root, patterns: ["*.html"], outFile: output, preset: "standard", preflights: false });
@@ -117,18 +117,18 @@ it("tolerates a source file deleted between globbing and reading", async () => {
   const first = join(root, "first.html");
   const second = join(root, "second.html");
   const output = join(root, "tea.css");
-  const readFile = fs.readFile.bind(fs);
+  const open = fs.open.bind(fs);
   writeFileSync(first, '<div class="p:4"></div>\n');
   writeFileSync(second, '<div class="m:2"></div>\n');
 
-  const mockReadFile = async (...arguments_: Parameters<typeof fs.readFile>) => {
+  const mockOpen = async (...arguments_: Parameters<typeof fs.open>) => {
     if (String(arguments_[0]) === first) {
       const error = Object.assign(new Error(`ENOENT: no such file or directory, open '${first}'`), { code: "ENOENT" });
       throw error;
     }
-    return await readFile(...arguments_);
+    return await open(...arguments_);
   };
-  const readSource = spyOn(fs, "readFile").mockImplementation(mockReadFile as typeof fs.readFile);
+  const readSource = spyOn(fs, "open").mockImplementation(mockOpen as typeof fs.open);
 
   try {
     await build({ cwd: root, patterns: ["*.html"], outFile: output, preset: "standard", preflights: false });
@@ -147,15 +147,15 @@ it("warns about a source file it cannot read and builds the rest", async () => {
   const first = join(root, "first.html");
   const second = join(root, "second.html");
   const output = join(root, "tea.css");
-  const readFile = fs.readFile.bind(fs);
+  const open = fs.open.bind(fs);
   writeFileSync(first, '<div class="p:4"></div>\n');
   writeFileSync(second, '<div class="m:2"></div>\n');
 
-  const mockReadFile = async (...arguments_: Parameters<typeof fs.readFile>) => {
+  const mockOpen = async (...arguments_: Parameters<typeof fs.open>) => {
     if (String(arguments_[0]) === first) throw Object.assign(new Error(`EACCES: permission denied, open '${first}'`), { code: "EACCES" });
-    return await readFile(...arguments_);
+    return await open(...arguments_);
   };
-  const readSource = spyOn(fs, "readFile").mockImplementation(mockReadFile as typeof fs.readFile);
+  const readSource = spyOn(fs, "open").mockImplementation(mockOpen as typeof fs.open);
   const warn = spyOn(consola, "warn").mockImplementation((() => {}) as unknown as typeof consola.warn);
 
   try {
@@ -168,6 +168,49 @@ it("warns about a source file it cannot read and builds the rest", async () => {
   } finally {
     warn.mockRestore();
     readSource.mockRestore();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("takes no tokens from a source with a NUL byte in its first 8 KiB on disk", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-binary-"));
+  const output = join(root, "tea.css");
+  mkdirSync(join(root, "src"));
+  writeFileSync(join(root, "src/photo.jpg"), Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, ...Buffer.from('JFIF\0 <div class="p:4">')]));
+  // Each 0xff decodes to a three-byte U+FFFD, so only the bytes on disk put this NUL inside 8 KiB.
+  writeFileSync(join(root, "src/invalid.ts"), Buffer.concat([Buffer.alloc(8000, 0xff), Buffer.from('\0 <div class="p:4">')]));
+  writeFileSync(join(root, "src/outside.ts"), `${"a".repeat(8192)}\0 <div class="m:2">`);
+
+  try {
+    await build({ cwd: root, patterns: ["src/*"], outFile: output, preset: "standard", preflights: false });
+    const css = readFileSync(output, "utf8");
+
+    expect(css.includes("margin:")).toEqual(true);
+    expect(css.includes("padding:")).toEqual(false);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("warns about a source over 16 MiB, does not scan it and builds the rest", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-oversized-"));
+  const over = join(root, "over.html");
+  const output = join(root, "tea.css");
+  const limit = 16 * 1024 * 1024;
+  writeFileSync(over, Buffer.concat([Buffer.from('<div class="p:4">'), Buffer.alloc(limit + 1 - 17, 0x20)]));
+  writeFileSync(join(root, "small.html"), '<div class="m:2"></div>\n');
+  const warn = spyOn(consola, "warn").mockImplementation((() => {}) as unknown as typeof consola.warn);
+
+  try {
+    await build({ cwd: root, patterns: ["*.html"], outFile: output, preset: "standard", preflights: false });
+    const css = readFileSync(output, "utf8");
+
+    expect(statSync(over).size).toEqual(limit + 1);
+    expect(css.includes("margin:")).toEqual(true);
+    expect(css.includes("padding:")).toEqual(false);
+    expect(warn.mock.calls.map(([message]) => message)).toEqual([`Could not read ${over} (over 16 MiB); it was not scanned.`]);
+  } finally {
+    warn.mockRestore();
     rmSync(root, { recursive: true, force: true });
   }
 });
@@ -327,12 +370,12 @@ it("scans a pattern that names a directory as the files below it and leaves gene
   writeFileSync(join(root, "styles/deep/b.html"), '<div class="m:2"></div>\n');
   writeFileSync(join(root, "app.html"), '<div class="font-family:sans"></div>\n');
   const options = { cwd: root, patterns: ["styles", "app.html", "missing"], outFile: "styles/tea.css", preset: "standard" as const };
-  const readFile = fs.readFile.bind(fs);
+  const open = fs.open.bind(fs);
   const reads: string[] = [];
-  const readSource = spyOn(fs, "readFile").mockImplementation((async (...arguments_: Parameters<typeof fs.readFile>) => {
+  const readSource = spyOn(fs, "open").mockImplementation((async (...arguments_: Parameters<typeof fs.open>) => {
     reads.push(String(arguments_[0]));
-    return readFile(...arguments_);
-  }) as typeof fs.readFile);
+    return open(...arguments_);
+  }) as typeof fs.open);
   const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
   const reportWarning = spyOn(consola, "warn").mockImplementation(ignoreLog);
   try {

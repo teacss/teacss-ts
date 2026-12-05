@@ -283,6 +283,14 @@ function copyExtractedSet<T>(input: Set<T> | CountableSet<T>): Set<T> | Countabl
   return isCountableSet<T>(input) ? copyCountableSet(input) : new Set(input);
 }
 
+/** teacss-rs treats code with a NUL byte in the first 8 KiB of its UTF-8 as binary, such as an image, and extracts nothing from it. */
+const BINARY_PREFIX_BYTES = 8 * 1024;
+
+function isBinarySource(code: string): boolean {
+  const nul = code.indexOf("\0");
+  return nul !== -1 && nul < BINARY_PREFIX_BYTES && new TextEncoder().encode(code.slice(0, nul)).length < BINARY_PREFIX_BYTES;
+}
+
 function applyExtractedSetDelta<T>(target: Set<T> | CountableSet<T>, baseline: Set<T> | CountableSet<T>, source: Set<T> | CountableSet<T>): void {
   if (isCountableSet<T>(target) && isCountableSet<T>(baseline) && isCountableSet<T>(source)) {
     for (const key of new Set([...baseline, ...source])) {
@@ -2113,6 +2121,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   private async applyExtractorsForConfig(config: ResolvedConfig<Theme>, code: string, id: string | undefined, extracted: Set<string> | CountableSet<string>): Promise<Set<string> | CountableSet<string>> {
+    if (isBinarySource(code)) return extracted;
     const context: ExtractorContext = {
       original: code,
       code,
