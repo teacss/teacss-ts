@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { EntryConfigError } from "./entry-lists";
 import { expandEntryImports } from "./expandEntryImports";
+import { parseEntry } from "./parseEntry";
 import { resolveEntryConfig } from "./resolveEntryConfig";
 
 const dirs: string[] = [];
@@ -295,5 +297,36 @@ describe("resolveEntryConfig — unsaved source snapshots", () => {
     writeFileSync(join(dir, "remote.css"), "@import url(https://x.test/a.css)");
     const { hasTeacss } = await resolveEntryConfig(`@import "./remote.css";\n@teacss;`, dir);
     expect(hasTeacss).toBe(true);
+  });
+});
+
+describe("expandEntryImports — @radius across files", () => {
+  test("one @radius may sit in an imported file", async () => {
+    const dir = fixtureDir("teacss-import-radius-");
+    writeFileSync(join(dir, "theme.css"), "@radius small;\n");
+    const expanded = expandEntryImports(`@presets "standard";\n@import "./theme.css";\n@teacss;`, dir);
+    expect(expanded.hasRadius).toBe(true);
+    expect(parseEntry(expanded.css).radius).toBe("small");
+    expect(expandEntryImports("@teacss;", dir).hasRadius).toBe(false);
+  });
+
+  test("a second @radius in another file is reported where it is written", () => {
+    const dir = fixtureDir("teacss-import-radius-repeat-");
+    const child = join(dir, "theme.css");
+    writeFileSync(child, "/* x */ @radius large;\n");
+    let error: unknown;
+    try {
+      expandEntryImports(`@radius small;\n@import "./theme.css";\n@teacss;`, dir);
+    } catch (caught) {
+      error = caught;
+    }
+    expect(error).toBeInstanceOf(EntryConfigError);
+    expect((error as EntryConfigError).diagnostics).toEqual([{ file: child, start: 8, end: 22, message: `@radius: write @radius none, small, medium or large once in the entry and its imports; ${child} sets it again` }]);
+  });
+
+  test("the entry's own later @radius is reported at the entry", async () => {
+    const dir = fixtureDir("teacss-import-radius-entry-");
+    writeFileSync(join(dir, "theme.css"), "@radius large;\n");
+    await expect(resolveEntryConfig(`@presets "standard";\n@import "./theme.css";\n@radius small;\n@teacss;`, dir)).rejects.toThrow("@radius: write @radius none, small, medium or large once in the entry and its imports; the entry sets it again");
   });
 });

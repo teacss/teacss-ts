@@ -91,6 +91,19 @@ function sourceGlobError(glob: string): string | undefined {
   if (groups > 0) return "unclosed alternate group; missing '}' (maybe escape '{' with '[{]'?)";
 }
 
+const STANDARD_PRESET = "@teacss/preset-standard";
+
+/**
+ * Standard's theme holds the medium scale. Another step's scale goes in a theme-only preset right
+ * after Standard, so later presets and `@custom` still override it; with Standard nested in another
+ * preset, it goes after every preset.
+ */
+function withRadiusStep(presets: Preset[], radius: Readonly<Record<string, string>> | undefined): Preset[] {
+  if (!radius) return presets;
+  const at = presets.findIndex((preset) => preset.name === STANDARD_PRESET) + 1 || presets.length;
+  return [...presets.slice(0, at), { name: "@teacss/config/radius", theme: { radius } }, ...presets.slice(at)];
+}
+
 /** The first `@source` that is not a glob, which would otherwise match nothing unnoticed. */
 function diagnoseSourceGlobs(sources: readonly EntrySource[], file: string | undefined): EntryDiagnostic[] {
   for (const { glob, exclude } of sources) {
@@ -157,6 +170,7 @@ async function resolveEntry(entryCss: string, base: string, entryFile: string | 
   let theme: Record<string, unknown> = {};
   let unknown: string[] = [];
   let aliases: readonly string[] = [];
+  let radius: Readonly<Record<string, string>> | undefined;
   const candidates = Object.freeze(Object.fromEntries(Object.entries(entry.rolePalettes ?? {}).map(([role, names]) => [role, Object.freeze([...names])])));
   // A preset hook survives generic config merges and clones; a top-level symbol
   // would be dropped by mergeConfigs. This is internal parser data, not theme.
@@ -172,9 +186,10 @@ async function resolveEntry(entryCss: string, base: string, entryFile: string | 
     configResolved(config) {
       const metadata = config as unknown as Record<symbol, readonly string[]>;
       ({ theme, unknown, aliases } = resolveCustomTheme(entry.custom, { theme: config.theme as Record<string, unknown>, physicalPalettes: metadata[Symbol.for("@teacss/preset-standard/physical-palettes")], aliases: metadata[Symbol.for("@teacss/config/color-aliases")] }));
-      if (entry.rolePalettes) {
-        if (!config.presets.some((preset) => preset.name === "@teacss/preset-standard")) throw new TypeError("Role palette directives require an explicitly enabled Standard preset");
-      }
+      const hasStandard = config.presets.some((preset) => preset.name === STANDARD_PRESET);
+      if (entry.rolePalettes && !hasStandard) throw new TypeError("Role palette directives require an explicitly enabled Standard preset");
+      if (imports.hasRadius && !hasStandard) throw new TypeError("The @radius directive requires an explicitly enabled Standard preset");
+      if (entry.radius !== "medium") radius = (metadata[Symbol.for("@teacss/preset-standard/radius-scales")] as unknown as Record<string, Readonly<Record<string, string>>> | undefined)?.[entry.radius];
       config.theme = mergeDeep(config.theme, theme);
       if (entry.rolePalettes || aliases.length) candidatePreset.configResolved?.(config);
     },
@@ -195,7 +210,8 @@ async function resolveEntry(entryCss: string, base: string, entryFile: string | 
   // No `@source` leaves `content` undeclared so integrations keep their
   // default-glob implicit source discovery — an empty `filesystem` array
   // would silently scan nothing.
-  const config = { presets: entry.rolePalettes || aliases.length ? [...presets, candidatePreset] : presets, theme, ...(entry.sources.length ? { content: { filesystem } } : {}), ...(shortcutDecls.length ? { shortcuts } : {}), ...(safelist.length ? { safelist } : {}) } as UserConfig;
+  const stepPresets = withRadiusStep(presets, radius);
+  const config = { presets: entry.rolePalettes || aliases.length ? [...stepPresets, candidatePreset] : stepPresets, theme, ...(entry.sources.length ? { content: { filesystem } } : {}), ...(shortcutDecls.length ? { shortcuts } : {}), ...(safelist.length ? { safelist } : {}) } as UserConfig;
   // Engine facades (v02.9 §4.4) read the entry identity and the declaration
   // snapshot off the config object itself; both stay non-enumerable so
   // mergeDefinedConfig/mergeConfigs never copy them into clones.

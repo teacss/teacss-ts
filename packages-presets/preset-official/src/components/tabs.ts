@@ -3,7 +3,7 @@ import type { CustomShortcut } from "../types";
 
 export const tabsShortcuts: CustomShortcut[] = [
   ["tab-group", ["d:grid", "grid-columns:[minmax(0,1fr)]", "min-inline-size:0", "gap:2"]],
-  ["tab-list", ["stack-row-inline", "max-w:100%", "w:fit", "juc:start", "gap:0.5", "surface-sunken", "bg-color:neutral-200", "rd:0", "p:1", "scroll-p:1", "overflow-x:auto", "scrollbar-width:thin", "flex-wrap:wrap@print", "overflow:visible@print"]],
+  ["tab-list", ["stack-row-inline", "max-w:100%", "w:fit", "juc:start", "gap:0.5", "surface-sunken", "bg-color:neutral-200", "rd:4x", "p:1", "scroll-p:1", "overflow-x:auto", "scrollbar-width:thin", "flex-wrap:wrap@print", "overflow:visible@print"]],
   ["tab-list--vertical", ["flex-direction:column@[.tab-list&]", "ali:stretch@[.tab-list&]", "overflow-x:visible@[.tab-list&]"]],
   [
     "tab",
@@ -27,7 +27,7 @@ export const tabsShortcuts: CustomShortcut[] = [
       ...controlSize("min-h", 9, 8),
       ...controlSize("min-w", 9),
       "gap:1.5",
-      "rd:0",
+      "rd:[calc(var(--radius-4x)_-_var(--spacing)_-_1px)]",
       "border-width:1",
       "border-color:transparent",
       controlInline("p-x", 2.5),
@@ -38,5 +38,5 @@ export const tabsShortcuts: CustomShortcut[] = [
       "cursor:pointer",
     ],
   ],
-  ["tab-content", ["w:100%", "min-inline-size:0", "rd:0", "p:4"]],
+  ["tab-content", ["w:100%", "min-inline-size:0", "rd:4x", "p:4"]],
 ];

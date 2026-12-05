@@ -147,10 +147,10 @@ describe("parseEntry — @teacss", () => {
     expect(parseEntry(`.example { content: "@teacss;"; }\n"@teacss;"`).hasTeacss).toEqual(false);
   });
   test("similarly named at-rules do not match entry directives", () => {
-    expect(parseEntry(`@presets-extra "x"; @source-map "x"; @custom_media { --c: x; } @teacss-other;`)).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
+    expect(parseEntry(`@presets-extra "x"; @source-map "x"; @custom_media { --c: x; } @teacss-other;`)).toEqual({ presets: [], radius: "medium", sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
   });
   test("only an empty statement is an entry placeholder", () => {
-    expect(parseEntry(`@teacss utilities; @teacss { color: red; }`)).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
+    expect(parseEntry(`@teacss utilities; @teacss { color: red; }`)).toEqual({ presets: [], radius: "medium", sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
     expect(parseEntry(`@teacss /* comment */;`).hasTeacss).toEqual(true);
   });
 });
@@ -163,18 +163,18 @@ describe("parseEntry — ignores non-TeaCSS CSS", () => {
 @custom { --spacing: 9rem; }
 @teacss;
 */`);
-    expect(out).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
+    expect(out).toEqual({ presets: [], radius: "medium", sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
   });
   test("native @import and plain rules are ignored", () => {
     const out = parseEntry(`@import "./reset.css";\n.foo { color: red }\n@media (min-width: 600px) { .bar { display: flex } }`);
-    expect(out).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
+    expect(out).toEqual({ presets: [], radius: "medium", sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
   });
   test("garbage input → empty result, no throw", () => {
-    expect(parseEntry(`@@@ not css {{{`)).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
+    expect(parseEntry(`@@@ not css {{{`)).toEqual({ presets: [], radius: "medium", sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
   });
   test("@recipe is no longer a TeaCSS entry directive", () => {
     const out = parseEntry(`@recipe btn { @apply d:inline-flex p:4 rd:2x; }`);
-    expect(out).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
+    expect(out).toEqual({ presets: [], radius: "medium", sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
   });
 });
 

@@ -9,6 +9,7 @@ import { rules } from "./rules";
 import { sizingThemeAutocomplete } from "./rules/sizing";
 import { shorthands } from "./shorthands";
 import { theme } from "./themes";
+import { RADIUS_SCALES } from "./themes/radius";
 import transformerCompileClass from "./transformers/compile-class";
 import type { PresetStandardOptions, Theme } from "./types";
 import { conditionOptions, variants } from "./variants";
@@ -72,6 +73,7 @@ export const presetStandard = definePreset<object, PresetStandardOptions>((optio
     autocomplete: { shorthands },
     configResolved(config) {
       Object.defineProperty(config, Symbol.for("@teacss/preset-standard/physical-palettes"), { value: BUILTIN_ROLE_PALETTES, configurable: true });
+      Object.defineProperty(config, Symbol.for("@teacss/preset-standard/radius-scales"), { value: RADIUS_SCALES, configurable: true });
       const key = Symbol.for("@teacss/core/config-validators");
       type FinalConfig = Pick<ResolvedConfig<Theme>, "theme" | "autocomplete">;
       const target = config as unknown as Record<symbol, ((config: FinalConfig) => void)[]>;

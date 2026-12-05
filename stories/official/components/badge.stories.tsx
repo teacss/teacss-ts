@@ -8,7 +8,7 @@ const SOFT = "bg-color:success-200 text-color:success-950 border-color:transpare
 const rows = [
   specimenRow("badge", [
     {
-      caption: "badge — one shape, three tones written as utilities; the medium box is 22px, at least square, and has square corners",
+      caption: "badge — one shape, three tones written as utilities; the medium box is 22px, at least square, and uses a 1x radius",
       node: (
         <>
           <span className={`badge ${tone.solid}`}>New</span>

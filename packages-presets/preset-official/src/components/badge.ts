@@ -15,7 +15,7 @@ export const badgeShortcuts: CustomShortcut[] = [
       "min-w:5.5",
       "min-w:4.5@sm",
       "p-x:1",
-      "rd:0",
+      "rd:1x",
       "border-width:1",
       "border-color:transparent",
       "font-weight:5x",

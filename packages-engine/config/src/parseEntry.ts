@@ -1,5 +1,5 @@
 import { aliasDeclarations, type EntryColorAlias, parseCustomAlias } from "./customAlias";
-import { type ColorRole, isLowerKebab, parseEntryList, ROLE_DIRECTIVES, type RolePalettes } from "./entry-lists";
+import { type ColorRole, isLowerKebab, isRadiusStep, parseEntryList, type RadiusStep, ROLE_DIRECTIVES, type RolePalettes } from "./entry-lists";
 import { blankLineComments, type CssDialect, scanCustomBlocks, scanTopLevelAtRules, skipUnquotedUrl } from "./scanCustom";
 
 export interface EntrySource {
@@ -44,6 +44,8 @@ export interface EntryConfig {
   presets: string[];
   /** Explicit selectable physical palettes, only present for declared roles. */
   rolePalettes?: RolePalettes;
+  /** The `@radius` step: `medium` when none is written or the step is invalid, the last one when several are. */
+  radius: RadiusStep;
   /** `@source "<glob>"` entries (`!`-prefixed → exclude). */
   sources: EntrySource[];
   /** Custom blocks and expanded alias statements, in source order. */
@@ -109,11 +111,16 @@ export function parseEntry(source: string, /** @internal Original source identit
   const shortcuts: EntryShortcut[] = [];
   const safelist: string[] = [];
   const customEntries: { start: number; block: EntryCustomBlock }[] = [];
+  let radius: RadiusStep = "medium";
   let hasTeacss = false;
 
   for (const rule of topLevelAtRules) {
     if (rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block") hasTeacss = true;
 
+    if (rule.name === "radius" && (rule.terminator === ";" || rule.terminator === "eof")) {
+      radius = isRadiusStep(rule.prelude) ? rule.prelude : "medium";
+      continue;
+    }
     if (rule.terminator !== ";") continue;
     if (rule.name === "custom") {
       const alias = parseCustomAlias(css, rule, file);
@@ -179,5 +186,5 @@ export function parseEntry(source: string, /** @internal Original source identit
   );
   const custom = customEntries.sort((a, b) => a.start - b.start).map(({ block }) => block);
 
-  return { presets, ...(Object.keys(rolePalettes).length ? { rolePalettes } : {}), sources, custom, shortcuts, safelist, hasTeacss };
+  return { presets, ...(Object.keys(rolePalettes).length ? { rolePalettes } : {}), radius, sources, custom, shortcuts, safelist, hasTeacss };
 }

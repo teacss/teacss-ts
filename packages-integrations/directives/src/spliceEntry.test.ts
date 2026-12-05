@@ -43,6 +43,11 @@ describe("spliceEntry", () => {
     expect(out.match(/LAYERS/g)?.length).toBe(1);
   });
 
+  test("@radius is stripped from the final stylesheet", () => {
+    expect(spliceEntry(`@presets "standard";\n@radius small;\n@teacss;`, `LAYERS`)).toBe(`\n\nLAYERS`);
+    expect(spliceEntry(`@teacss;\n@radius large`, `LAYERS`)).toBe(`LAYERS\n`);
+  });
+
   test("@teacss inside a quoted @presets package name is not replaced", () => {
     const out = spliceEntry(`@presets "standard";\n@teacss;`, `LAYERS`);
     expect(out).toBe(`\nLAYERS`);

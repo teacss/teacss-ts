@@ -22,5 +22,5 @@ export const joinShortcuts: CustomShortcut[] = [
   ],
   ["join--block", ["flex-direction:column@[&:not(:root)]", "rd-u:0@[&:not(:root)_>_*:not([hidden])_~_*:not([hidden])]", "rd-n:0@[&:not(:root)_>_*:not([hidden]):has(~*:not([hidden]))]", "m-s:0@[&:not(:root)_>_*:not([hidden])_~_*:not([hidden])]", "m-u:-1px@[&:not(:root)_>_*:not([hidden])_~_*:not([hidden])]"]],
   ["join-separator", ["flex-shrink:0", "flex-grow:0", "flex-basis:px", "als:stretch", "pointer-events:none", "z-index:2", "border-width:0", "bg-color:neutral-500"]],
-  ["join-text", ["label-2x", "control-icon", "stack-row-inline", "gap:2", "white-space:nowrap", "rd:0", "border-width:1", "border-color:neutral-800", "p-x:3"]],
+  ["join-text", ["label-2x", "control-icon", "stack-row-inline", "gap:2", "white-space:nowrap", "rd:3x", "border-width:1", "border-color:neutral-800", "p-x:3"]],
 ];

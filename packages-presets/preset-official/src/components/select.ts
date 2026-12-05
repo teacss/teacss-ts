@@ -3,7 +3,7 @@ import type { CustomShortcut } from "../types";
 
 const customizable = "@[select.select&:not([multiple]):not([size])]@supports(appearance:base-select)@!forced-colors";
 
-const optionStyles = ["min-inline-size:0", "min-h:8", "ali:center", "gap:2", "p-x:2", "p-y:1", "font-family:inherit", "font-size:3x", "line-height:3x", "white-space:normal", "overflow-wrap:anywhere", "cursor:pointer"];
+const optionStyles = ["min-inline-size:0", "min-h:8", "ali:center", "gap:2", "p-x:2", "p-y:1", "rd:[calc(var(--radius-4x)_-_var(--spacing)_-_1px)]", "font-family:inherit", "font-size:3x", "line-height:3x", "white-space:normal", "overflow-wrap:anywhere", "cursor:pointer"];
 const smallOptionStyles = ["min-h:7", "font-size:2x", "line-height:2x"];
 const disabledOptionStyles = ["cursor:not-allowed", "opacity:64"];
 
@@ -20,7 +20,7 @@ export const selectShortcuts: CustomShortcut[] = [
       "w:100%",
       "min-inline-size:0",
       ...controlSize("min-h", 9, 8),
-      "rd:0",
+      "rd:3x",
       "border-width:1",
       "border-color:neutral-800",
       "border-color:neutral-850@hover@hover-hover@[&:where(:not(:disabled,[aria-disabled=true],:user-invalid,[aria-invalid]:not([aria-invalid=false])))]",

@@ -232,12 +232,12 @@ describe("preflightTheme", () => {
       { preflight: true, variablePrefix: "" },
       {
         preflightBase: {
-          "--T-radius-factor": "1",
-          "--radius-1x": "calc(1rem * var(--T-radius-factor, 1))",
+          "--T-gap-factor": "1",
+          "--radius-1x": "calc(1rem * var(--T-gap-factor, 1))",
         },
       },
     );
-    expect(themeBodies(css)).toEqual(["--radius-factor:1;--radius-1x:calc(1rem * var(--radius-factor, 1));"]);
+    expect(themeBodies(css)).toEqual(["--gap-factor:1;--radius-1x:calc(1rem * var(--gap-factor, 1));"]);
   });
 
   it("does not replace prefix when variablePrefix is the default T-", async () => {

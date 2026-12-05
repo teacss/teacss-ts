@@ -183,7 +183,7 @@ function isMultiOutputPath(cwd: string, file: string): boolean {
   return match !== null && multiOutputSuffix(cwd, `${match[1]}.css`) === match[2];
 }
 
-const OUTPUT_DIRECTIVES = new Set<string>(["teacss", "import", "presets", "source", "shortcut", "safelist", "custom", ...ROLE_DIRECTIVES]);
+const OUTPUT_DIRECTIVES = new Set<string>(["teacss", "import", "presets", "source", "shortcut", "safelist", "radius", "custom", ...ROLE_DIRECTIVES]);
 
 const carriesDirectives = (css: string) => scanTopLevelAtRules(css).some((rule) => OUTPUT_DIRECTIVES.has(rule.name));
 

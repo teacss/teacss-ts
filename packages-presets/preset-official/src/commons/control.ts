@@ -43,7 +43,7 @@ export const controlShortcuts: CustomShortcut[] = [
     ],
   ],
   ["checkable-base", [...nativeFieldDisabled, "appearance:none", "box-sizing:border-box", "border-color:neutral-800", fieldHoverBorder, "ring-solid@[:where(&:focus-visible)]", "d:inline-block", "pos:relative", "vertical-align:middle", "flex-shrink:0", "cursor:pointer"]],
-  ["control-base", ["center-flex-inline", "control-icon", ...nativeControlDisabled, "cursor:not-allowed@aria-disabled", ...responsiveControlText, "flex-shrink:0", "max-w:100%", controlGap(2), "white-space:normal", "rd:0", "border-width:1", "font-weight:5x", "cursor:pointer"]],
+  ["control-base", ["center-flex-inline", "control-icon", ...nativeControlDisabled, "cursor:not-allowed@aria-disabled", ...responsiveControlText, "flex-shrink:0", "max-w:100%", controlGap(2), "white-space:normal", "rd:3x", "border-width:1", "font-weight:5x", "cursor:pointer"]],
   // A control whose label may wrap: the fixed height is released, the control's minimum height is kept.
   [
     "field-base",
@@ -53,7 +53,7 @@ export const controlShortcuts: CustomShortcut[] = [
       ...nativeFieldDisabled,
       "inline-size:100%",
       "min-inline-size:0",
-      "rd:0",
+      "rd:3x",
       "border-width:1",
       "border-color:neutral-800",
       controlInline("p-inline", 3),

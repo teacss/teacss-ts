@@ -7,6 +7,7 @@ import { SELECT_STORY } from "storybook/internal/core-events";
 import { useChannel, useEffect } from "storybook/preview-api";
 import { withLearning } from "./learning";
 import { hasStorybookManager } from "./preview-navigation";
+import { type RadiusStep, radiusScale, radiusSteps } from "./radius";
 import "../stories/standard/_learning/candidates.generated";
 import "../index.css";
 import "./preview.css";
@@ -14,7 +15,7 @@ import "./learning.css";
 
 const preview = definePreview({
   addons: [],
-  initialGlobals: { theme: "light", primary: "ink", neutral: "gray" },
+  initialGlobals: { theme: "light", primary: "ink", neutral: "gray", radius: "medium" },
   globalTypes: {
     theme: {
       description: "Appearance",
@@ -33,6 +34,15 @@ const preview = definePreview({
         icon: "contrast",
         dynamicTitle: false,
         items: ["gray", "sage", "slate"].map((value) => ({ value, title: `neutral: ${value}` })),
+      },
+    },
+    radius: {
+      description: "Corner radius step (@radius)",
+      toolbar: {
+        title: "Radius",
+        icon: "circlehollow",
+        dynamicTitle: true,
+        items: Object.keys(radiusSteps).map((value) => ({ value, title: `@radius ${value}` })),
       },
     },
   },
@@ -59,10 +69,12 @@ const preview = definePreview({
     (Story, { globals }) => {
       const primary = typeof globals.primary === "string" ? globals.primary : "ink";
       const neutral = typeof globals.neutral === "string" ? globals.neutral : "gray";
+      const radius = typeof globals.radius === "string" && Object.hasOwn(radiusSteps, globals.radius) ? (globals.radius as RadiusStep) : "medium";
       useEffect(() => {
         document.documentElement.setAttribute("data-css-primary", primary);
         document.documentElement.setAttribute("data-css-neutral", neutral);
-      }, [primary, neutral]);
+        for (const [property, value] of radiusScale(radius)) document.documentElement.style.setProperty(property, value);
+      }, [primary, neutral, radius]);
       return Story();
     },
   ],

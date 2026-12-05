@@ -26,7 +26,7 @@ export const paginationShortcuts: CustomShortcut[] = [
       ...controlSize("min-h", 9, 8),
       ...controlSize("min-w", 9, 8),
       controlInline("p-x", 2.5),
-      "rd:0",
+      "rd:3x",
       "border-width:1",
       "border-color:transparent",
       "font-variant-numeric:tabular-nums",

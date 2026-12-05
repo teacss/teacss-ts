@@ -27,6 +27,6 @@ export const breadcrumbShortcuts: CustomShortcut[] = [
       "d:none@[:where(:not(:has(~.breadcrumb-item:not([hidden]))))]@::after",
     ],
   ],
-  ["breadcrumb-link", ["center-flex-inline", "gap:2", "min-inline-size:0", "rd:0", "cursor:pointer", "decoration-line:none", "underline-offset:4", "ring-solid@[:where(&:focus-visible)]"]],
+  ["breadcrumb-link", ["center-flex-inline", "gap:2", "min-inline-size:0", "rd:1x", "cursor:pointer", "decoration-line:none", "underline-offset:4", "ring-solid@[:where(&:focus-visible)]"]],
   ["breadcrumb-current", ["font-weight:5x", "overflow-wrap:anywhere"]],
 ];

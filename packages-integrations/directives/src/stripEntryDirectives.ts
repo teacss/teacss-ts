@@ -21,7 +21,8 @@ export function stripStrayEntryDirectives(code: MagicStringLike, css: string, di
   const rules = scanTopLevelAtRules(css, false, dialect);
   if (rules.some((rule) => rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block")) return removed;
   for (const rule of rules) {
-    if (ENTRY_STATEMENT_DIRECTIVES.has(rule.name) ? rule.terminator === ";" : rule.name === "custom" && (rule.terminator === "block" || rule.terminator === ";")) {
+    const removable = ENTRY_STATEMENT_DIRECTIVES.has(rule.name) ? rule.terminator === ";" : rule.name === "radius" ? rule.terminator === ";" || rule.terminator === "eof" : rule.name === "custom" && (rule.terminator === "block" || rule.terminator === ";");
+    if (removable) {
       code.remove(rule.start, rule.end);
       removed.add(rule.start);
     }
@@ -31,5 +32,5 @@ export function stripStrayEntryDirectives(code: MagicStringLike, css: string, di
 
 /** Whether the stylesheet contains any stray entry directive worth a strip pass. */
 export function hasStrayEntryDirectives(css: string): boolean {
-  return ROLE_DIRECTIVES.some((role) => css.includes(`@${role}`)) || css.includes("@preset") || css.includes("@source") || css.includes("@shortcut") || css.includes("@safelist") || css.includes("@custom");
+  return ROLE_DIRECTIVES.some((role) => css.includes(`@${role}`)) || css.includes("@preset") || css.includes("@source") || css.includes("@shortcut") || css.includes("@safelist") || css.includes("@radius") || css.includes("@custom");
 }

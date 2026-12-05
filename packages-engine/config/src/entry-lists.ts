@@ -5,6 +5,13 @@ export const ROLE_DIRECTIVES = ["primary", "neutral", "success", "warning", "fai
 export type ColorRole = (typeof ROLE_DIRECTIVES)[number] | "focused";
 export type RolePalettes = Partial<Record<ColorRole, readonly string[]>>;
 
+export const RADIUS_STEPS = ["none", "small", "medium", "large"] as const;
+export type RadiusStep = (typeof RADIUS_STEPS)[number];
+/** @internal */
+export const isRadiusStep = (value: string): value is RadiusStep => (RADIUS_STEPS as readonly string[]).includes(value);
+/** @internal */
+export const RADIUS_REPEATED_MESSAGE = "write @radius none, small, medium or large once in the entry and its imports";
+
 const STATEMENT_DIRECTIVES = new Set(["source", "shortcut", "safelist"]);
 const THEME_CALL_RE = /(?<![\w-])theme\(/;
 /** @internal */
@@ -49,12 +56,21 @@ export const isLowerKebab = (name: string): boolean => /^[a-z][a-z0-9]*(?:-[a-z0
 export function diagnoseEntry(source: string, dialect: CssDialect = "css"): EntryDiagnostic[] {
   const css = dialect === "css" ? source : blankLineComments(source, dialect);
   const diagnostics: EntryDiagnostic[] = [];
+  let hasRadius = false;
   for (const rule of scanTopLevelAtRules(css, true, dialect)) {
     let message: string | undefined;
     const role = (ROLE_DIRECTIVES as readonly string[]).includes(rule.name);
     if (rule.name === "custom" && rule.terminator === "block") message = !rule.depth && rule.prelude !== "" && !isLowerKebab(rule.prelude) ? "expected one lowercase kebab-case mode name before the block, as in @custom dark { }" : undefined;
     else if (rule.name === "custom" && rule.terminator !== "block") message = rule.depth ? "configuration directives must be top-level" : customAliasSyntax(rule);
-    else if (rule.name === "presets" || role) {
+    else if (rule.name === "radius") {
+      if (rule.depth) message = "configuration directives must be top-level; write @radius none, small, medium or large once, at the top level of the entry";
+      else {
+        const repeated = hasRadius;
+        hasRadius = true;
+        if ((rule.terminator !== ";" && rule.terminator !== "eof") || !isRadiusStep(rule.prelude)) message = "expected one of none, small, medium or large, unquoted, ending with a semicolon";
+        else if (repeated) message = RADIUS_REPEATED_MESSAGE;
+      }
+    } else if (rule.name === "presets" || role) {
       if (rule.depth) message = "configuration directives must be top-level";
       else if (rule.terminator !== ";") message = "expected a quoted list ending with a semicolon, without a block";
       else {
