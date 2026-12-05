@@ -36,6 +36,9 @@ export const paginationShortcuts: CustomShortcut[] = [
       "ring-solid@[:where(&:focus-visible)]",
     ],
   ],
-  ["pagination-ellipsis", ["center-flex-inline", "h:9", "min-w:9", "h:8@sm", "min-w:8@sm", "p-x:2.5"]],
+  [
+    "pagination-ellipsis",
+    ["center-flex-inline", "h:[var(--teacss-official-control-size,calc(var(--spacing)*9))]", "min-w:[var(--teacss-official-control-size,calc(var(--spacing)*9))]", "h:[var(--teacss-official-control-size,calc(var(--spacing)*8))]@sm", "min-w:[var(--teacss-official-control-size,calc(var(--spacing)*8))]@sm", "p-x:2.5"],
+  ],
   ["pagination-ellipsis-label", ["sr-only"]],
 ];

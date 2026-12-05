@@ -46,7 +46,7 @@ describe("component selector behavior", () => {
     expect(await declarations("table-cell--pinned", "z-index")).toEqual([".table-cell--pinned{z-index:3}"]);
   });
 
-  it("wraps only the toolbar's direct groups and breaks their button labels anywhere", async () => {
+  it("wraps only the toolbar's direct groups, and breaks button labels in the bar and its groups at zero added specificity (teacss-rs #949)", async () => {
     const toolbar = "toolbar--wrap";
     const group = ".toolbar--wrap>.toolbar-group";
     expect(await declarations(toolbar, "flex-wrap")).toEqual([".toolbar--wrap{flex-wrap:wrap}", `${group}{flex-wrap:wrap}`]);
@@ -54,7 +54,7 @@ describe("component selector behavior", () => {
     expect(await declarations(toolbar, "min-inline-size")).toEqual([`${group}{min-inline-size:0}`]);
     expect(await declarations(toolbar, "white-space")).toEqual([]);
     expect(await declarations(toolbar, "max-inline-size")).toEqual([]);
-    expect(await declarations(toolbar, "overflow-wrap")).toEqual([`${group}>.btn{overflow-wrap:anywhere}`]);
+    expect(await declarations(toolbar, "overflow-wrap")).toEqual([":where(.toolbar--wrap)>.btn,:where(.toolbar--wrap>.toolbar-group)>.btn{overflow-wrap:anywhere}"]);
   });
 
   it("gives the button a solid keyboard outline at zero specificity while preserving the native ring utility", async () => {
@@ -139,6 +139,14 @@ describe("component selector behavior", () => {
     expect(await declarations("rating", "user-select")).toEqual([]);
     expect(await declarations("toggle", "user-select")).toEqual([]);
     expect(await declarations("pagination-ellipsis", "user-select")).toEqual([]);
+  });
+
+  it("sizes the pagination ellipsis from the control size, so compact density reaches it (teacss-rs #949)", async () => {
+    for (const property of ["height", "min-width"]) {
+      const rules = await declarations("pagination-ellipsis", property);
+      expect(rules.length).toBe(2);
+      for (const rule of rules) expect(rule).toContain("var(--teacss-official-control-size,");
+    }
   });
 
   it("lets native vertical separators stretch past the hr reset height", async () => {
@@ -289,7 +297,7 @@ describe("component selector behavior", () => {
     expect((await declarations("tooltip-content--top", "--T-translate-x")).some((entry) => entry.startsWith(".tooltip-content--top:where(:dir(rtl)){"))).toEqual(true);
   });
 
-  it("anchors placed tips in left-to-right text and on a right-to-left page, mirroring the inline pair there (teacss-rs #945)", async () => {
+  it("anchors placed tips only when their direction matches <html>'s, mirroring the inline pair on a right-to-left page (teacss-rs #945, #949)", async () => {
     const anchored = async (name: string, property: string) => {
       const values: Record<string, string> = {};
       for (const entry of await declarations(name, property)) {
@@ -305,7 +313,7 @@ describe("component selector behavior", () => {
       ["inline-end", "right", "left"],
     ]) {
       const name = `tooltip-content--${placement}`;
-      const selectors = { ltr: `.${name}:where(:dir(ltr))`, rtlPage: `:where(:root:dir(rtl)) .${name}:where(:dir(rtl))` };
+      const selectors = { ltr: `:where(:root:dir(ltr)) .${name}:where(:dir(ltr))`, rtlPage: `:where(:root:dir(rtl)) .${name}:where(:dir(rtl))` };
       expect(await anchored(name, "position-area")).toEqual({ [selectors.ltr]: ltr!, [selectors.rtlPage]: rtl! });
       expect(await anchored(name, "position-anchor")).toEqual({ [selectors.ltr]: "--tooltip", [selectors.rtlPage]: "--tooltip" });
     }
