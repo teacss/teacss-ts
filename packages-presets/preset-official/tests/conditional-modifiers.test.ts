@@ -73,6 +73,12 @@ describe("conditional Official modifiers", () => {
     }
   });
 
+  it("restores the outer corners of a conditional join--block's first and last child (teacss-rs #943)", async () => {
+    const restored = async (property: string) => (await declarations(["join--block@md"], property)).filter((entry) => entry.endsWith(`{${property}:var(--radius-3x)}`));
+    expect(await restored("border-start-end-radius")).toEqual(["@media (min-width:1024px) .join--block\\@md:not(:root,.join--block)>*:not([hidden]):has(~*:not([hidden])):not(*:not([hidden])~*){border-start-end-radius:var(--radius-3x)}"]);
+    expect(await restored("border-end-start-radius")).toEqual(["@media (min-width:1024px) .join--block\\@md:not(:root,.join--block)>*:not([hidden])~*:not([hidden]):not(:has(~*:not([hidden]))){border-end-start-radius:var(--radius-3x)}"]);
+  });
+
   it("excludes native mixed on faces even under compounded relation conditions", async () => {
     for (const property of ["opacity", "user-select"]) {
       const output = (await declarations(["swap--active@group-hover@group-focus-within"], property)).join("\n");

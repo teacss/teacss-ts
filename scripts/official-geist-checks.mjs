@@ -381,4 +381,23 @@ export async function checkGeist(page, fixture, result, check) {
   const narrow = { conditional: await edge("edge-conditional"), overlap: await edge("edge-overlap") };
   check("below md the conditional bar is a top bar", narrow.conditional.direction === "row" && narrow.conditional.lines === "0px 0px 1px 0px", narrow.conditional);
   check("below md the base edge keeps its line", narrow.overlap.lines === "0px 0px 1px 0px", narrow.overlap);
+  const joinCorners = async (ids) => Object.fromEntries(await Promise.all(ids.map(async (id) => [id, (await edge(id)).corners.join(" ")])));
+  for (const [step, r] of [
+    ["medium", "6px"],
+    ["large", "9px"],
+  ]) {
+    await page.goto(new URL(`?radius=${step}`, fixture.url).href);
+    await page.setViewportSize({ width: 1200, height: 800 });
+    const ends = await joinCorners(["md-first", "md-rtl-first", "cq-first", "md-last", "md-rtl-last", "cq-last"]);
+    check(
+      `${step} a conditional join--block keeps both outer corners of its first and last child`,
+      Object.entries(ends).every(([id, corners]) => corners === (id.endsWith("-first") ? `${r} ${r} 0px 0px` : `0px 0px ${r} ${r}`)),
+      ends,
+    );
+  }
+  await page.goto(new URL("?radius=medium", fixture.url).href);
+  await page.setViewportSize({ width: 600, height: 800 });
+  const row = await joinCorners(["md-first", "md-last", "own-first"]);
+  check("below md the join is a row again", row["md-first"] === "6px 0px 0px 6px" && row["md-last"] === "0px 6px 6px 0px", row);
+  check("the bare join--block keeps a product's rd:2x", row["own-first"] === "4px 4px 0px 0px", row);
 }

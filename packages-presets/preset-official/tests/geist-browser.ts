@@ -38,6 +38,10 @@ ${bar("edge-no-line", "toolbar--block-start border-n-width:0")}${bar("edge-round
 <div id="fullscreen-own" class="surface-fullscreen border-color:primary-900">Fullscreen</div><div id="tooltip-surface-own" class="surface-tooltip border-color:primary-900">Tip</div>
 <span id="tip-own" class="tooltip-content pos:static border-color:primary-900">Tip</span><dialog id="modal-own" class="modal border-color:primary-900">Modal</dialog>
 <dialog id="modal-plain" class="modal">Modal</dialog><dialog id="own-sheet" class="sheet sheet--inline-end border-color:primary-900">Sheet</dialog></div>
+<div id="joins"><div class="join join--block@md"><button id="md-first" class="btn" type="button">A</button><button class="btn" type="button">B</button><button id="md-last" class="btn" type="button">C</button></div>
+<div dir="rtl"><div class="join join--block@md"><button id="md-rtl-first" class="btn" type="button">A</button><button id="md-rtl-last" class="btn" type="button">B</button></div></div>
+<div class="w:[10rem] container-type:inline-size"><div class="join join--block@container-max-[14rem]"><span hidden>Hidden</span><button id="cq-first" class="btn" type="button">A</button><button id="cq-last" class="btn" type="button">B</button></div></div>
+<div class="join join--block"><button id="own-first" class="btn rd:2x" type="button">A</button><button id="own-last" class="btn rd:2x" type="button">B</button></div></div>
 `;
 const { config } = await resolveEntryConfig(`@presets "standard"; @primary "${BUILTIN_ROLE_PALETTES.join(",")}";`, import.meta.dir);
 const pages = new Map<string, string>();
