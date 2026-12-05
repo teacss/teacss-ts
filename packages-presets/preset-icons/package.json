@@ -1,6 +1,6 @@
 {
   "name": "@teacss/preset-icons",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Pure-CSS Iconify icon utilities for TeaCSS — one class per icon, no runtime.",
   "homepage": "https://css.teakit.org",
   "funding": "https://github.com/sponsors/billgo",
