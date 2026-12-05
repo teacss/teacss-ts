@@ -598,7 +598,7 @@ const toneRules = (): UserConfig => ({
   ],
 });
 
-async function sourceFixture(files: Record<string, string>) {
+async function sourceFixture(files: Record<string, string | Uint8Array>) {
   const { mkdtemp, writeFile } = await import("node:fs/promises");
   const { tmpdir } = await import("node:os");
   const { join } = await import("node:path");
@@ -617,4 +617,44 @@ it("reads path-only sources from the filesystem", async () => {
   expect(result.css).toEqual(".tone\\:red{color:red;}");
   expect(inline.css).toEqual(result.css);
   expect((await generateSources(generator, [path("missing.html")], undefined, { minify: true, preflights: false })).css).toEqual("");
+});
+
+it("reads no tokens from a file with a NUL byte in its first 8 KiB and no error", async () => {
+  const { path } = await sourceFixture({
+    "photo.jpg": Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, ...Buffer.from("JFIF\0 tone:red")]),
+    // Each 0xff decodes to a three-byte U+FFFD, so only the bytes on disk put this NUL inside 8 KiB.
+    "invalid.ts": Buffer.concat([Buffer.alloc(8000, 0xff), Buffer.from("\0 tone:red")]),
+    "inside.ts": `${"a".repeat(8191)}\0 tone:red`,
+    "outside.ts": `${"a".repeat(8192)}\0 tone:green`,
+  });
+  const generator = await createGenerator(toneRules());
+
+  const result = await generateSources(generator, ["photo.jpg", "invalid.ts", "inside.ts", "outside.ts"].map(path), undefined, { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".tone\\:green{color:green;}");
+});
+
+it("skips inline content with a NUL byte in its first 8 KiB and keeps the rest", async () => {
+  const generator = await createGenerator(toneRules());
+
+  const result = await generateSources(generator, [], ["\0 tone:red", "tone:green"], { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".tone\\:green{color:green;}");
+});
+
+it("warns about a file over 16 MiB and takes no tokens from it", async () => {
+  const limit = 16 * 1024 * 1024;
+  const source = (length: number, token: string) => Buffer.concat([Buffer.from(`${token} `), Buffer.alloc(length - token.length - 1, 0x20)]);
+  const { path } = await sourceFixture({ "over.html": source(limit + 1, "tone:red"), "at.html": source(limit, "tone:green") });
+  const generator = await createGenerator(toneRules());
+  const warn = spyOn(console, "warn").mockImplementation(() => {});
+
+  try {
+    const result = await generateSources(generator, [path("over.html"), path("at.html")], undefined, { minify: true, preflights: false });
+
+    expect(result.css).toEqual(".tone\\:green{color:green;}");
+    expect(warn.mock.calls).toEqual([["[Teacss]", `Could not read ${path("over.html")} (over 16 MiB); it was not scanned.`]]);
+  } finally {
+    warn.mockRestore();
+  }
 });

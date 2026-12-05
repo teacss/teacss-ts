@@ -16,7 +16,10 @@ names; `@presets "standard,icons,official"` needs `@teacss/preset-standard`,
 
 A pattern's wildcards, and a pattern that names a directory, never walk into
 `node_modules` or `.git`. To scan files there, name the path, such as
-`"node_modules/pkg/*.html"`.
+`"node_modules/pkg/*.html"`. A matched file with a NUL byte in its first 8 KiB,
+such as an image, yields no tokens. A file over 16 MiB is not read, and a
+warning names it. Both rules also apply to the matched CSS files merged into
+the output: a binary one merges as empty text, and one over 16 MiB is left out.
 
 Matched CSS files are merged into the output. The current output, the `-o`
 path or `tea.css` with `--stdout`, is never read back. An output whose merged

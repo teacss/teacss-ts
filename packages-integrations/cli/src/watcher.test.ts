@@ -719,18 +719,23 @@ it("reconciles a source change while watch mode starts", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-startup-"));
   const source = join(root, "index.html");
   const output = join(root, "tea.css");
-  const readFile = fs.readFile.bind(fs);
+  const open = fs.open.bind(fs);
   let changedSource = false;
   writeFileSync(source, '<div class="p:4"></div>\n');
-  const mockReadFile = async (...args: Parameters<typeof fs.readFile>) => {
-    const content = await readFile(...args);
+  const mockOpen = async (...args: Parameters<typeof fs.open>) => {
+    const handle = await open(...args);
     if (!changedSource && String(args[0]) === source) {
       changedSource = true;
-      writeFileSync(source, '<div class="m:2"></div>\n');
+      // The CLI closes the handle once it has read the file, so this edit lands just after the first read.
+      const close = handle.close.bind(handle);
+      handle.close = async () => {
+        await close();
+        writeFileSync(source, '<div class="m:2"></div>\n');
+      };
     }
-    return content;
+    return handle;
   };
-  const readSource = spyOn(fs, "readFile").mockImplementation(mockReadFile as typeof fs.readFile);
+  const readSource = spyOn(fs, "open").mockImplementation(mockOpen as typeof fs.open);
 
   try {
     await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, preset: "standard", preflights: false });
@@ -748,18 +753,48 @@ it("reconciles a source change while watch mode starts", async () => {
   }
 });
 
+it("warns about a watched source that grows over 16 MiB and drops its tokens", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-oversized-"));
+  const grown = join(root, "a.html");
+  const other = join(root, "b.html");
+  const output = join(root, "tea.css");
+  const limit = 16 * 1024 * 1024;
+  writeFileSync(grown, '<div class="p:4"></div>\n');
+  writeFileSync(other, '<div class="m:2"></div>\n');
+  const warn = spyOn(consola, "warn").mockImplementation((() => {}) as unknown as typeof consola.warn);
+  const session = await build({ cwd: root, patterns: ["*.html"], outFile: output, watch: true, preset: "standard", preflights: false });
+
+  try {
+    await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("padding:"), "the first build");
+    const watcher = await getWatcher();
+    const content = Buffer.from('<div class="p:4"></div>');
+    writeFileSync(grown, Buffer.concat([content, Buffer.alloc(limit + 1 - content.length, 0x20)]));
+    watcher.emit("all", "change", grown);
+    writeFileSync(other, '<div class="gap:2"></div>\n');
+    watcher.emit("all", "change", other);
+    await waitFor(() => readFileSync(output, "utf8").includes("gap:"), "the output to contain gap:");
+
+    expect(readFileSync(output, "utf8").includes("padding:")).toEqual(false);
+    expect(warn.mock.calls.map(([message]) => message)).toContain(`Could not read ${grown} (over 16 MiB); it was not scanned.`);
+  } finally {
+    warn.mockRestore();
+    await session.dispose();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("coalesces initial watcher additions into one source rescan", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-startup-coalesce-"));
   const output = join(root, "tea.css");
   const sources = ["one.html", "two.html", "three.html", "four.html"].map((file) => join(root, file));
   const sourceSet = new Set(sources);
-  const readFile = fs.readFile.bind(fs);
+  const open = fs.open.bind(fs);
   let sourceReads = 0;
   for (const source of sources) writeFileSync(source, '<div class="p:4"></div>\n');
-  const readSource = spyOn(fs, "readFile").mockImplementation((async (...arguments_: Parameters<typeof fs.readFile>) => {
+  const readSource = spyOn(fs, "open").mockImplementation((async (...arguments_: Parameters<typeof fs.open>) => {
     if (sourceSet.has(String(arguments_[0]))) sourceReads++;
-    return readFile(...arguments_);
-  }) as typeof fs.readFile);
+    return open(...arguments_);
+  }) as typeof fs.open);
   let session: { dispose(): Promise<void> } | undefined;
 
   try {
@@ -1233,7 +1268,7 @@ it("waits for an active source event before a watch session finishes disposal", 
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-dispose-active-"));
   const source = join(root, "index.html");
   const output = join(root, "tea.css");
-  const readFile = fs.readFile.bind(fs);
+  const open = fs.open.bind(fs);
   let markReadStarted!: () => void;
   let releaseRead!: () => void;
   const readStarted = new Promise<void>((resolve) => {
@@ -1243,17 +1278,17 @@ it("waits for an active source event before a watch session finishes disposal", 
     releaseRead = resolve;
   });
   let pauseNextRead = false;
-  const mockReadFile = async (...arguments_: Parameters<typeof fs.readFile>) => {
+  const mockOpen = async (...arguments_: Parameters<typeof fs.open>) => {
     if (pauseNextRead && String(arguments_[0]) === source) {
       pauseNextRead = false;
       markReadStarted();
       await readPaused;
     }
-    return readFile(...arguments_);
+    return open(...arguments_);
   };
   writeFileSync(source, '<div class="p:4"></div>\n');
   const session = await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, preset: "standard", preflights: false });
-  const readSource = spyOn(fs, "readFile").mockImplementation(mockReadFile as typeof fs.readFile);
+  const readSource = spyOn(fs, "open").mockImplementation(mockOpen as typeof fs.open);
 
   try {
     await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("padding:"), "the output to contain padding:");

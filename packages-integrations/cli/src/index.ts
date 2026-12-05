@@ -1,4 +1,5 @@
 import { existsSync, promises as fs, statSync, watch as watchFileSystem } from "node:fs";
+import type { FileHandle } from "node:fs/promises";
 import { posix } from "node:path";
 import process from "node:process";
 import { ROLE_DIRECTIVES, scanTopLevelAtRules } from "@teacss/config";
@@ -39,6 +40,10 @@ import {
 export type { CliOptions, CliWatchSession } from "./types";
 
 const FILE_READ_BATCH_SIZE = 32;
+/** teacss-rs refuses a source file over 16 MiB from its length, before reading it. */
+const SOURCE_BYTES = 16 * 1024 * 1024;
+/** teacss-rs extracts nothing from a source with a NUL byte in its first 8 KiB, such as an image. */
+const BINARY_PREFIX_BYTES = 8 * 1024;
 const declarationSnapshots = new WeakMap<object, ReturnType<typeof sourceDeclarationStateOf>>();
 const loadedConfigSourceStates = new WeakMap<object, Map<string, string>>();
 const configLoadStarts = new WeakMap<object, number>();
@@ -56,18 +61,47 @@ function configSourceState(file: string, loadStartedAt = Number.POSITIVE_INFINIT
   }
 }
 
+const oversizedSource = (file: string) => `Could not read ${file} (over 16 MiB); it was not scanned.`;
+
+/** At most 16 MiB + 1 bytes, as teacss-rs reads a source; undefined when the file is over 16 MiB. */
+async function readCapped(handle: FileHandle): Promise<Buffer | undefined> {
+  const { size } = await handle.stat();
+  if (size > SOURCE_BYTES) return undefined;
+  let bytes = Buffer.allocUnsafe(size + 1);
+  let length = 0;
+  for (let read: number; (read = (await handle.read(bytes, length, bytes.length - length, length)).bytesRead) > 0; ) {
+    length += read;
+    if (length > SOURCE_BYTES) return undefined;
+    if (length === bytes.length) bytes = Buffer.concat([bytes], Math.min(2 * length, SOURCE_BYTES + 1));
+  }
+  return bytes.subarray(0, length);
+}
+
+/** A binary source reads as empty text, so it yields no tokens and is never rewritten; undefined when it is over 16 MiB. */
+async function readSource(file: string): Promise<string | undefined> {
+  const handle = await fs.open(file);
+  try {
+    const bytes = await readCapped(handle);
+    return bytes && (bytes.subarray(0, BINARY_PREFIX_BYTES).includes(0) ? "" : bytes.toString("utf8"));
+  } finally {
+    await handle.close();
+  }
+}
+
 async function readFilesInOrder(files: readonly string[], consume: (file: string, code: string) => void) {
   for (let offset = 0; offset < files.length; offset += FILE_READ_BATCH_SIZE) {
     const batch = files.slice(offset, offset + FILE_READ_BATCH_SIZE);
-    const results = await Promise.allSettled(batch.map((file) => fs.readFile(file, "utf-8")));
+    const results = await Promise.allSettled(batch.map((file) => readSource(file)));
     for (let index = 0; index < results.length; index++) {
       const result = results[index]!;
       if (result.status === "rejected") {
         // A file deleted between globbing and reading is simply gone.
         if ((result.reason as NodeJS.ErrnoException | undefined)?.code !== "ENOENT") consola.warn(`Could not read ${batch[index]}; it was not scanned.`);
-        continue;
+      } else if (result.value === undefined) {
+        consola.warn(oversizedSource(batch[index]!));
+      } else {
+        consume(batch[index]!, result.value);
       }
-      consume(batch[index]!, result.value);
     }
   }
 }
@@ -765,7 +799,11 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
     async function handleSourceEvent(type: string, file: string, absolutePath: string) {
       if (type === "change") {
         logger.log(`${green(type)} ${dim(file)}`);
-        const content = await fs.readFile(absolutePath, "utf8");
+        let content = await readSource(absolutePath);
+        if (content === undefined) {
+          logger.warn(oversizedSource(absolutePath));
+          content = "";
+        }
 
         const changedEntries = Array.from(fileCache.values()).flatMap((files) => files.filter((fileEntry) => fileEntry.id === absolutePath));
         // A scan leaves a sealed output out, so a CSS source an edit seals or unseals changes the source set.

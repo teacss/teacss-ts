@@ -35,8 +35,11 @@ import {
 ```
 
 `readSourceFile` treats a missing file as empty and preserves other filesystem
-errors. `generateSources` applies configured extractors to supplied file paths
-and source content. Pass file paths alone and the runtime reads them through
+errors. A file with a NUL byte in its first 8 KiB, such as an image, reads as
+empty. A file over 16 MiB is not read: it reads as empty, and a warning names
+it. `generateSources` applies configured extractors to supplied file paths
+and source content. Given source content without file paths, it leaves out a
+source with a NUL byte in its first 8 KiB. Pass file paths alone and the runtime reads them through
 `readSourceFile`. If the generator configuration or extraction hooks change
 mid-build, it re-extracts those sources before returning a result. A caller's
 `isInputCurrent` check remains authoritative: a failed or false check is not
