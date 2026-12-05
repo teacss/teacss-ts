@@ -512,10 +512,10 @@ describe("catalogue documentation", () => {
     expect(titles.every((title) => title?.startsWith("official/"))).toBe(true);
   });
 
-  test("Storybook initializes its appearance and palette selectors with the default design", () => {
+  test("Storybook initializes its appearance, palette and radius selectors with the default design", () => {
     const preview = readFileSync(join(ROOT, ".storybook/preview.tsx"), "utf8");
 
-    expect(preview).toContain('initialGlobals: { theme: "light", primary: "ink", neutral: "gray" }');
+    expect(preview).toContain('initialGlobals: { theme: "light", primary: "ink", neutral: "gray", radius: "medium" }');
   });
 
   test("package documentation uses the current Storybook groups", () => {
