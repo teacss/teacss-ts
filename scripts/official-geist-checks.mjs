@@ -327,4 +327,49 @@ export async function checkGeist(page, fixture, result, check) {
     }
     await page.emulateMedia({ forcedColors: "none" });
   }
+  const edge = (id) =>
+    page.locator(`#${id}`).evaluate((node) => {
+      const s = getComputedStyle(node);
+      return {
+        corners: [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius],
+        lines: [s.borderTopWidth, s.borderRightWidth, s.borderBottomWidth, s.borderLeftWidth].join(" "),
+        lineColor: s.borderBottomColor,
+        direction: s.flexDirection,
+      };
+    });
+  const edges = {
+    "edge-block-start": "0px 0px 1px 0px",
+    "edge-block-end": "1px 0px 0px 0px",
+    "edge-inline-start": "0px 1px 0px 0px",
+    "edge-inline-end": "0px 0px 0px 1px",
+    "edge-inline-start-rtl": "0px 0px 0px 1px",
+    "edge-inline-end-rtl": "0px 1px 0px 0px",
+  };
+  for (const step of fixture.radiusSteps) {
+    await page.goto(new URL(`?radius=${step}`, fixture.url).href);
+    await page.setViewportSize({ width: 900, height: 1100 });
+    for (const [id, lines] of Object.entries(edges)) {
+      const actual = await edge(id);
+      check(`${step} ${id} is square and keeps one line toward the content`, actual.corners.every((radius) => radius === "0px") && actual.lines === lines, actual);
+    }
+    check(`${step} a docked line keeps the toolbar's line color`, (await edge("edge-block-start")).lineColor === (await edge("toolbar")).lineColor);
+    const buttons = { docked: (await read("edge-btn")).radius, framed: (await read("toolbar-btn")).radius };
+    check(`${step} buttons in a docked bar keep the derived corner`, buttons.docked === buttons.framed, buttons);
+    result.routes.push(`geist radius ${step}`);
+  }
+  await page.goto(new URL("?radius=medium", fixture.url).href);
+  await page.setViewportSize({ width: 1200, height: 800 });
+  const wide = { conditional: await edge("edge-conditional"), overlap: await edge("edge-overlap"), noLine: await edge("edge-no-line"), rounded: await edge("edge-rounded") };
+  check("a vertical bar docked from md up keeps its inline-end line", wide.conditional.direction === "column" && wide.conditional.lines === "0px 1px 0px 0px", wide.conditional);
+  check("an edge set under a condition replaces the base edge's line", wide.overlap.lines === "0px 1px 0px 0px", wide.overlap);
+  check("border-n-width:0 removes a docked bar's line", wide.noLine.lines === "0px 0px 0px 0px", wide.noLine);
+  check(
+    "rd:2x rounds a docked bar",
+    wide.rounded.corners.every((radius) => radius === "4px"),
+    wide.rounded,
+  );
+  await page.setViewportSize({ width: 600, height: 800 });
+  const narrow = { conditional: await edge("edge-conditional"), overlap: await edge("edge-overlap") };
+  check("below md the conditional bar is a top bar", narrow.conditional.direction === "row" && narrow.conditional.lines === "0px 0px 1px 0px", narrow.conditional);
+  check("below md the base edge keeps its line", narrow.overlap.lines === "0px 0px 1px 0px", narrow.overlap);
 }
