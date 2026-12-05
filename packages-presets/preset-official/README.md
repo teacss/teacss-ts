@@ -437,6 +437,11 @@ Put `toolbar-separator` directly inside its owning toolbar; its line is
 separators to horizontal rules; nested toolbars keep their own orientation.
 Groups remain horizontal in either orientation. Vertical layout does not impose
 scrolling or height limits; consumers must accommodate wide groups on small screens.
+`toolbar--block-start`, `toolbar--block-end`, `toolbar--inline-start` and
+`toolbar--inline-end` dock the bar square to that edge of a `card` or another pane
+that clips, with one line toward the content; use the inline pair with
+`toolbar--vertical`. They take suffix conditions, and ordinary utilities such as
+`border-n-width:0` or `rd:2x` override them.
 
 These classes do not create ARIA roles, roving focus, arrow-key navigation or
 selection state. Use a named fieldset for ordinary controls with native Tab order,
@@ -789,9 +794,9 @@ checkboxes and tree rows `rd:1x`; `surface-fullscreen` `rd:6x`. Rows, options,
 tabs and toolbar buttons inside a `p:1` panel derive theirs as
 `rd:[calc(var(--radius-4x)_-_var(--spacing)_-_1px)]`, so outer radius = inner
 radius + padding + border at every step; a negative result draws a square
-corner. Table cells, the inner corners of `join`, docked sheets and the input
-inside `input-shell` stay square. Pills use `rd:9999px` and circles `rd:50%`.
-Write `rd:Nx` in markup; `$radius-*` belongs in CSS templates.
+corner. Table cells, the inner corners of `join`, docked sheets and toolbars,
+and the input inside `input-shell` stay square. Pills use `rd:9999px` and
+circles `rd:50%`. Write `rd:Nx` in markup; `$radius-*` belongs in CSS templates.
 
 Materials use Standard role colors and radius variables. With preflight disabled,
 the application supplies those variables and the border baseline.
@@ -1148,7 +1153,7 @@ tabs          tab-group tab-list tab-list--vertical tab tab-content
 timeline      timeline timeline--vertical timeline-item timeline-start timeline-middle timeline-end timeline-box
 toast         toast toast-list toast-motion toast--shown
 toggle        toggle toggle--checked
-toolbar       toolbar toolbar-group toolbar-separator toolbar--vertical
+toolbar       toolbar toolbar-group toolbar-separator toolbar--block-start toolbar--block-end toolbar--inline-start toolbar--inline-end toolbar--vertical
 tooltip       tooltip tooltip-content tooltip-content--top tooltip-content--bottom tooltip-content--inline-start tooltip-content--inline-end tooltip-content--motion
 tree          tree tree-item tree-disclosure tree-summary tree-branch tree-row tree-chevron tree-spacer tree-icon tree-label treegrid-label treegrid-toggle
 ```

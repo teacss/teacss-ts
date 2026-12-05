@@ -42,5 +42,9 @@ export const toolbarShortcuts: CustomShortcut[] = [
   ],
   ["toolbar--wrap", ["flex-wrap:wrap", "flex-wrap:wrap@[&>.toolbar-group]", "flex-shrink:1@[&>.toolbar-group]", "min-inline-size:0@[&>.toolbar-group]", "overflow-wrap:anywhere@[&>.toolbar-group>.btn]"]],
   ["toolbar--vertical", ["flex-direction:column@[.toolbar&]", "ali:stretch@[.toolbar&]", "overflow-x:visible@[.toolbar&]", "border-s-width:0@[:where(&)>.toolbar-separator]", "border-u-width:1@[:where(&)>.toolbar-separator]", "m-y:0@[:where(&)>.toolbar-separator]", "m-x:1.5@[:where(&)>.toolbar-separator]"]],
+  ["toolbar--block-start", ["rd:0", "border-n-width:1", "border-u-width:0", "border-s-width:0", "border-e-width:0"]],
+  ["toolbar--block-end", ["rd:0", "border-u-width:1", "border-n-width:0", "border-s-width:0", "border-e-width:0"]],
+  ["toolbar--inline-start", ["rd:0", "border-e-width:1", "border-u-width:0", "border-n-width:0", "border-s-width:0"]],
+  ["toolbar--inline-end", ["rd:0", "border-s-width:1", "border-u-width:0", "border-n-width:0", "border-e-width:0"]],
   ["toolbar-separator", ["flex-shrink:0", "flex-grow:0", "flex-basis:px", "als:stretch", "pointer-events:none", "border-width:0@[:where(&)]", "border-s-width:1@[:where(&)]", "border-color:neutral-500", "m-y:1.5@[:where(&)]"]],
 ];

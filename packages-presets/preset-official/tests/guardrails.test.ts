@@ -656,6 +656,11 @@ describe("catalogue correctness", () => {
       "select--customizable",
       "avatar-group--ring",
       "toolbar--vertical",
+      // teacss-rs #929: toolbar edges.
+      "toolbar--block-start",
+      "toolbar--block-end",
+      "toolbar--inline-start",
+      "toolbar--inline-end",
       "sheet--safe-area",
       "sheet--top",
       "sheet--right",

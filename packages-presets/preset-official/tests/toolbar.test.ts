@@ -57,3 +57,12 @@ test("toolbar specimen owns focus scrolling and keeps native control semantics",
   expect(story.includes('scrollIntoView({ block: "nearest", inline: "nearest" })')).toEqual(true);
   expect(story.includes('role="toolbar"')).toEqual(false);
 });
+
+test("edge modifiers square a docked toolbar and keep only the line toward the content (teacss-rs #929)", async () => {
+  const kept = { "block-start": "block-end", "block-end": "block-start", "inline-start": "inline-end", "inline-end": "inline-start" } as const;
+  for (const [edge, line] of Object.entries(kept)) {
+    const others = ["block-start", "block-end", "inline-start", "inline-end"].filter((side) => side !== line);
+    const { css } = await generator.generate(`toolbar--${edge}`, { preflights: false, minify: true });
+    expect(css).toEqual(`.toolbar--${edge}{border-${line}-width:1px;${others.map((side) => `border-${side}-width:0px;`).join("")}border-radius:0;}`);
+  }
+});
