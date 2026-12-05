@@ -1,5 +1,5 @@
 {
-  "surface-panel": "Cards, panels and groups that sit on the page.",
+  "surface-panel": "A panel or group that sits on the page; it does not clip, so a flush table needs overflow:clip or a card, which does.",
   "surface-sunken": "Recessed areas: sidebars, tab lists and code blocks.",
   "surface-tooltip": "A tooltip surface.",
   "surface-menu": "Dropdowns, popovers and pickers.",
