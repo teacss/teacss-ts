@@ -766,10 +766,12 @@ it("preserves unrelated empty rules when another rule uses @apply", async () => 
 
 it("strips stray entry directives from a non-entry stylesheet", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
-  const code = new MagicString('@shortcut card-surface "p:4 rd:2x";\n@safelist "p:8@hover";\n@presets "standard";\n@source "./src/**/*.tsx";\n@custom { --color-brand-500: #0f766e; }\n@custom office "indigo";\n.keep { color: red }\n');
+  const code = new MagicString('@shortcut card-surface "p:4 rd:2x";\n@safelist "p:8@hover";\n@presets "standard";\n@source "./src/**/*.tsx";\n@custom { --color-brand-500: #0f766e; }\n@custom office "indigo";\n@radius small;\n.keep { color: red }\n');
 
   await transformDirectives(code, generator, {}, "shortcuts.css");
   const out = code.toString();
+
+  expect(out).not.toContain("@radius");
 
   expect(out).not.toContain("@shortcut");
   expect(out).not.toContain("@safelist");
@@ -777,6 +779,25 @@ it("strips stray entry directives from a non-entry stylesheet", async () => {
   expect(out).not.toContain("@source");
   expect(out).not.toContain("@custom");
   expect(out).toContain(".keep { color: red }");
+});
+
+it("strips a stray final @radius without its semicolon", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".keep { color: red }\n@radius small");
+
+  await transformDirectives(code, generator, {}, "theme.css");
+
+  expect(code.toString()).toEqual(".keep { color: red }\n");
+});
+
+it("keeps a Less @radius variable in a non-entry stylesheet", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const source = "@radius: 4px;\n.a { border-radius: @radius; }\n";
+  const code = new MagicString(source);
+
+  await transformDirectives(code, generator, {}, "theme.less");
+
+  expect(code.toString()).toEqual(source);
 });
 
 it("strips stray entry directives even alongside @apply content", async () => {

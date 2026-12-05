@@ -40,7 +40,7 @@ interface Edit {
  * Produce the final stylesheet from an entry CSS file and the generated layers:
  *
  * - `@teacss;` → replaced by `layers`
- * - `@presets` / `@source` / `@shortcut` / `@safelist` / `@custom {}` → stripped (consumed)
+ * - `@presets` / `@source` / `@shortcut` / `@safelist` / `@radius` / `@custom {}` → stripped (consumed)
  * - native `@charset` / `@import`, and the `@layer` statements leading the file → hoisted in CSS-required order;
  *   a final `@import` without its `;` gains one
  * - everything else (plain rules, comments, `@media`, …) → kept in place
@@ -72,6 +72,8 @@ export function spliceEntry(entryCss: string, layers: string, dialect: CssDialec
       imports.push(`${entryCss.slice(rule.start, codeEnd)};${entryCss.slice(codeEnd, rule.end).trimEnd()}`);
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
     } else if (((ROLE_DIRECTIVES as readonly string[]).includes(rule.name) || rule.name === "presets" || rule.name === "source" || rule.name === "shortcut" || rule.name === "safelist") && rule.terminator === ";") {
+      edits.push({ start: rule.start, end: rule.end, replacement: "" });
+    } else if (rule.name === "radius" && (rule.terminator === ";" || rule.terminator === "eof")) {
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
     } else if (rule.name === "custom" && (rule.terminator === "block" || rule.terminator === ";")) {
       edits.push({ start: rule.start, end: rule.end, replacement: "" });

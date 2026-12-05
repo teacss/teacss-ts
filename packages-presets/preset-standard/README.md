@@ -223,8 +223,9 @@ whole-page size change use browser zoom or the root font size: every scale is
 rem-based. `--scaling` was removed in 0.7.2 for that reason. Explicit named
 overrides remain final values; reference `--spacing` to make a custom step follow.
 Variables resolve where declared, so a descendant-only override does not
-recompute inherited root spacing. `--T-radius-factor` (default `1`) is the only
-shape knob. Data-dense screens use explicit density classes, not multipliers;
+recompute inherited root spacing. `@radius none|small|medium|large;` in the CSS
+entry is the only shape knob: it scales `--radius-1x` to `--radius-9x` by 0, 0.5,
+1 (default) or 1.5. Data-dense screens use explicit density classes, not multipliers;
 see the Skill's density rules.
 
 The default `sans` stack is Geist Sans, its measured local fallback, then

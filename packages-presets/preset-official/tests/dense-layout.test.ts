@@ -93,11 +93,12 @@ describe("dense layout geometry", () => {
     expect(css).toContain(`.input-affix:last-child{margin-inline-start:${inset};margin-inline-end:calc(${inset} * -1);}`);
   });
 
-  it("scales every radius through the --T-radius-factor root knob", async () => {
+  it("reads radii from the literal --radius-* scale, with no radius factor", async () => {
     const full = await createGenerator<Theme>({ presets: [presetStandard({ preflight: true }) as unknown as Preset<Theme>, presetOfficial()] });
-    const { css } = await full.generate("$T-radius-factor:0.5 btn");
-    expect(css).toContain("--T-radius-factor:0.5;");
-    expect(css).toContain("--radius-2x:calc(0.25rem * var(--T-radius-factor,1));");
-    expect(css).not.toMatch(/var\(--radius-factor/);
+    const { css } = await full.generate("btn menu-action");
+    expect(css).toContain("--radius-3x:0.375rem;");
+    expect(css).toContain("--radius-4x:0.5rem;");
+    expect(css).toContain("border-radius:calc(var(--radius-4x) - var(--spacing) - 1px)");
+    expect(css).not.toContain("radius-factor");
   });
 });

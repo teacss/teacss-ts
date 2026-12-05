@@ -1,9 +1,9 @@
 import * as fs from "node:fs";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { type EntryColorAlias, parseCustomAlias } from "./customAlias";
-import { assertEntryDirectives, parseEntryList, STRING_OR_COMMENT_RE } from "./entry-lists";
+import { assertEntryDirectives, EntryConfigError, type EntryDiagnostic, parseEntryList, RADIUS_REPEATED_MESSAGE, STRING_OR_COMMENT_RE } from "./entry-lists";
 import { addPresetSourcesToError } from "./resolvePresets";
-import { blankLineComments, type CssDialect, cssDialectOf, scanTopLevelAtRules } from "./scanCustom";
+import { blankLineComments, type CssDialect, cssDialectOf, type ScannedTopLevelAtRule, scanTopLevelAtRules } from "./scanCustom";
 
 export interface ExpandedEntryImports {
   /** Entry text with followed `@import` statements replaced by their file contents. */
@@ -14,6 +14,20 @@ export interface ExpandedEntryImports {
   missing: string[];
   /** @internal Alias origins in expanded source order, before any path rebasing. */
   aliases: EntryColorAlias[];
+  /** @internal Whether the entry or a followed import writes `@radius`. */
+  hasRadius: boolean;
+}
+
+interface RadiusCount {
+  seen: boolean;
+  /** Every `@radius` after the first across the import graph, where it is written. */
+  repeated: EntryDiagnostic[];
+}
+
+function countRadius(rule: ScannedTopLevelAtRule, radius: RadiusCount, sourceFile: string | undefined): void {
+  if (rule.name !== "radius" || (rule.terminator !== ";" && rule.terminator !== "eof")) return;
+  if (radius.seen) radius.repeated.push({ file: sourceFile, start: rule.start, end: rule.end, message: `@radius: ${RADIUS_REPEATED_MESSAGE}; ${sourceFile ?? "the entry"} sets it again` });
+  radius.seen = true;
 }
 
 const IMPORT_DEPTH_LIMIT = 32;
@@ -153,7 +167,7 @@ function rebaseDirectivePaths(css: string, childDir: string, parentDir: string, 
   return applyEdits(css, edits);
 }
 
-function expand(source: string, base: string, visited: Set<string>, files: string[], missing: string[], aliases: EntryColorAlias[], depth: number, sourceOverrides?: ReadonlyMap<string, string>, sourceFile?: string): string {
+function expand(source: string, base: string, visited: Set<string>, files: string[], missing: string[], aliases: EntryColorAlias[], radius: RadiusCount, depth: number, sourceOverrides?: ReadonlyMap<string, string>, sourceFile?: string): string {
   // A preprocessor file's `//` comments are blanked before its text joins the entry's.
   const dialect = cssDialectOf(sourceFile);
   const css = dialect === "css" ? source : blankLineComments(source, dialect);
@@ -161,6 +175,7 @@ function expand(source: string, base: string, visited: Set<string>, files: strin
   if (depth > IMPORT_DEPTH_LIMIT) {
     // Text at the import limit still reaches parseEntry; retain its alias origins.
     for (const rule of scanTopLevelAtRules(css, false, dialect)) {
+      countRadius(rule, radius, sourceFile);
       if (rule.name !== "custom" || rule.terminator !== ";") continue;
       const alias = parseCustomAlias(css, rule, sourceFile);
       if (alias) aliases.push(alias);
@@ -173,6 +188,7 @@ function expand(source: string, base: string, visited: Set<string>, files: strin
       const alias = parseCustomAlias(css, rule, sourceFile);
       if (alias) aliases.push(alias);
     }
+    countRadius(rule, radius, sourceFile);
     if (rule.name.toLowerCase() !== "import" || (rule.terminator !== ";" && rule.terminator !== "eof")) continue;
     const path = importPreludePath(rule.prelude);
     if (path === undefined || !isFollowablePath(path)) continue;
@@ -194,7 +210,7 @@ function expand(source: string, base: string, visited: Set<string>, files: strin
     visited.add(file);
     files.push(file);
     const childDir = dirname(file);
-    let childCss = expand(sourceOverrides?.get(file) ?? fs.readFileSync(file, "utf8"), childDir, visited, files, missing, aliases, depth + 1, sourceOverrides, file);
+    let childCss = expand(sourceOverrides?.get(file) ?? fs.readFileSync(file, "utf8"), childDir, visited, files, missing, aliases, radius, depth + 1, sourceOverrides, file);
     const childDialect = cssDialectOf(file);
     childCss = readableAs(rebaseDirectivePaths(childCss, childDir, base, childDialect), childDialect, dialect);
     // End of file closes the child's last statement; the parent's text after it must not extend it.
@@ -216,9 +232,12 @@ export function expandEntryImports(css: string, base: string, entryFile?: string
   const files: string[] = [];
   const missing: string[] = [];
   const aliases: EntryColorAlias[] = [];
+  const radius: RadiusCount = { seen: false, repeated: [] };
   const visited = new Set(entryFile ? [resolve(base, entryFile)] : []);
   try {
-    return { css: expand(css, base, visited, files, missing, aliases, 0, sourceOverrides, entryFile ? resolve(base, entryFile) : undefined), files, missing, aliases };
+    const expanded = expand(css, base, visited, files, missing, aliases, radius, 0, sourceOverrides, entryFile ? resolve(base, entryFile) : undefined);
+    if (radius.repeated.length) throw new EntryConfigError(radius.repeated);
+    return { css: expanded, files, missing, aliases, hasRadius: radius.seen };
   } catch (error) {
     addPresetSourcesToError(error, [...files, ...missing]);
     throw error;

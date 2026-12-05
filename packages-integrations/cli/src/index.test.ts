@@ -281,6 +281,7 @@ for (const [label, source, carried] of [
   ["an @import", '@import url("https://x.test/y.css");\n.a{@apply p:4;}', '@import url("https://x.test/y.css");'],
   ["a block @shortcut", "@shortcut card { p:4; }\n.a{@apply p:4;}", "@shortcut card { p:4; }"],
   ["an entry's @teacss and @shortcut", '@teacss;\n@shortcut card "p:4";\n.a{@apply p:4;}', '@shortcut card "p:4";'],
+  ["an entry's @teacss and @radius", "@teacss;\n@radius small;\n.a{@apply p:4;}", "@radius small;"],
 ] as const) {
   it(`rebuilds over its own output when a merged CSS source carries ${label} through`, async () => {
     const root = mkdtempSync(join(tmpdir(), "teacss-cli-rebuild-"));
