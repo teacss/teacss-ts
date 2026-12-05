@@ -37,6 +37,15 @@ test("the panel always keeps its neutral border, floating surfaces their shadow"
   }
 });
 
+test("the dark border of the dialog and tooltip surfaces adds no specificity, so a product's border-color wins (teacss-rs #942)", async () => {
+  const dark = ':is(:root:where(html[data-css-appearance="dark"]),:where(html[data-css-appearance="dark"]) *)';
+  for (const name of ["surface-tooltip", "surface-dialog", "surface-fullscreen", "tooltip-content", "modal", "sheet"]) {
+    const { css } = await generator.generate(name, { preflights: false });
+    const selectors = [...css.matchAll(/([^{}]+)\{border-color:var\(--color-neutral-500\);\}/gu)].map(([, selector]) => selector!.trim());
+    expect({ name, selectors }).toEqual({ name, selectors: [`:where(.${name})${dark}`] });
+  }
+});
+
 test("removed surface names have no aliases", async () => {
   expect((await generator.generate("material-surface material-sunken material-tooltip material-menu material-dialog material-fullscreen surface-card surface-popup surface-overlay", { preflights: false })).matched).toEqual(new Set());
 });

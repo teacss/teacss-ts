@@ -33,6 +33,11 @@ ${bar("edge-block-end", "toolbar--block-end")}${bar("edge-inline-start", "toolba
 <div dir="rtl">${bar("edge-inline-start-rtl", "toolbar--vertical toolbar--inline-start")}${bar("edge-inline-end-rtl", "toolbar--vertical toolbar--inline-end")}</div>
 ${bar("edge-conditional", "toolbar--block-start@max-md toolbar--vertical@md toolbar--inline-start@md")}${bar("edge-overlap", "toolbar--block-start toolbar--vertical@md toolbar--inline-start@md")}
 ${bar("edge-no-line", "toolbar--block-start border-n-width:0")}${bar("edge-rounded", "toolbar--block-start rd:2x")}</div>
+<div id="own-borders" hidden><i id="primary-border" class="border-width:1 border-color:primary-900"></i>
+<div id="dialog-own" class="surface-dialog border-color:primary-900">Dialog</div><div id="dialog-plain" class="surface-dialog">Dialog</div>
+<div id="fullscreen-own" class="surface-fullscreen border-color:primary-900">Fullscreen</div><div id="tooltip-surface-own" class="surface-tooltip border-color:primary-900">Tip</div>
+<span id="tip-own" class="tooltip-content pos:static border-color:primary-900">Tip</span><dialog id="modal-own" class="modal border-color:primary-900">Modal</dialog>
+<dialog id="modal-plain" class="modal">Modal</dialog><dialog id="own-sheet" class="sheet sheet--inline-end border-color:primary-900">Sheet</dialog></div>
 `;
 const { config } = await resolveEntryConfig(`@presets "standard"; @primary "${BUILTIN_ROLE_PALETTES.join(",")}";`, import.meta.dir);
 const pages = new Map<string, string>();

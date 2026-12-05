@@ -141,6 +141,14 @@ export async function checkGeist(page, fixture, result, check) {
         check(`${material} radius follows its @radius step`, actual.radius === { panel: "8px", sunken: "0px", tooltip: "6px", menu: "8px", dialog: "8px", fullscreen: "16px" }[material], actual);
         check(`${material} shadow`, ["panel", "sunken"].includes(material) ? actual.shadow === "none" : actual.shadow !== "none", actual);
       }
+      const borders = Object.fromEntries(await Promise.all(["primary-border", "dialog-own", "fullscreen-own", "tooltip-surface-own", "tip-own", "modal-own", "own-sheet", "dialog-plain", "modal-plain"].map(async (id) => [id, (await read(id)).border])));
+      const plain = mode === "dark" ? reference.line : "rgba(0, 0, 0, 0)";
+      check(
+        `${route} ${mode} a product's border-color wins over the dialog and tooltip surfaces`,
+        ["dialog-own", "fullscreen-own", "tooltip-surface-own", "tip-own", "modal-own", "own-sheet"].every((id) => borders[id] === borders["primary-border"]),
+        borders,
+      );
+      check(`${route} ${mode} a plain dialog surface keeps its border`, borders["dialog-plain"] === plain && borders["modal-plain"] === plain, { plain, borders });
       for (const palette of route === fixture.routes[0] ? fixture.palettes : ["ink"]) {
         await page.evaluate((palette) => {
           document.documentElement.dataset.cssPrimary = palette;
