@@ -10,7 +10,8 @@ The source package was published on 2026-06-01. Version 1.8.1, published on
 2026-10-16, did not meet the two-week minimum age on the 2026-10-19 decision date.
 Both releases contain variable WOFF2 files covering weights 100–900.
 
-To reproduce the measurements and subsets from the repository root:
+Maintainers reproduce the measurements and subsets from the root of the TeaCSS
+source checkout:
 
 ```sh
 python3 -m venv .cache/geist-font-venv
@@ -22,9 +23,10 @@ node packages-presets/preset-standard/scripts/generate-fonts.mjs --check
 The Python script downloads the pinned source releases and writes into
 `.cache/geist-font-source/`. It measures installed macOS fallback fonts when
 available; their presence and versions can differ on another machine. It does
-not copy system font files. The checked-in
-[raw evidence](https://github.com/teacss/teacss-ts/blob/master/packages-presets/preset-standard/scripts/font-source/evidence.json) records the measured
-outlines, tables, shaping results, fallback versions, and source digests.
+not copy system font files. The raw evidence, checked in to the TeaCSS source
+checkout as `packages-presets/preset-standard/scripts/font-source/evidence.json`,
+records the measured outlines, tables, shaping results, fallback versions, and
+source digests.
 Regeneration should match the four WOFF2 digests in the manifest. Review any
 source or measurement change before replacing the frozen assets and manifest.
 Run `generate-fonts.mjs` without `--check` after an approved asset update.

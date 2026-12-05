@@ -2,7 +2,7 @@
   "name": "@teacss/directives",
   "version": "1.0.1",
   "description": "Build-time CSS directive transformer for TeaCSS — @apply, theme(), icon(), and @screen.",
-  "homepage": "https://css.teasim.com",
+  "homepage": "https://css.teakit.org",
   "funding": "https://github.com/sponsors/billgo",
   "license": "MIT",
   "author": "Billgo <hi@billgo.me>",

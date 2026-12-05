@@ -2,7 +2,7 @@
   "name": "@teacss/cli",
   "version": "1.0.1",
   "description": "The teacss-cli command: scan content and generate CSS, with watch mode and a programmatic build API.",
-  "homepage": "https://css.teasim.com",
+  "homepage": "https://css.teakit.org",
   "funding": "https://github.com/sponsors/billgo",
   "license": "MIT",
   "author": "Billgo <hi@billgo.me>",
