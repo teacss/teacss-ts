@@ -42,6 +42,8 @@ ${bar("edge-no-line", "toolbar--block-start border-n-width:0")}${bar("edge-round
 <div dir="rtl"><div class="join join--block@md"><button id="md-rtl-first" class="btn" type="button">A</button><button id="md-rtl-last" class="btn" type="button">B</button></div></div>
 <div class="w:[10rem] container-type:inline-size"><div class="join join--block@container-max-[14rem]"><span hidden>Hidden</span><button id="cq-first" class="btn" type="button">A</button><button id="cq-last" class="btn" type="button">B</button></div></div>
 <div class="join join--block"><button id="own-first" class="btn rd:2x" type="button">A</button><button id="own-last" class="btn rd:2x" type="button">B</button></div></div>
+<header class="navbar"><div class="navbar-start"><a id="brand-long" class="navbar-brand" href="#grid">Northwind Procurement and Contract Operations</a></div><div class="navbar-end"><button class="btn" type="button">Sign out</button></div></header>
+<header class="navbar"><div class="navbar-start"><a id="brand-short" class="navbar-brand" href="#grid">Acme</a></div></header>
 `;
 const { config } = await resolveEntryConfig(`@presets "standard"; @primary "${BUILTIN_ROLE_PALETTES.join(",")}";`, import.meta.dir);
 const pages = new Map<string, string>();

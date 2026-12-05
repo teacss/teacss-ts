@@ -155,6 +155,11 @@ describe("component selector behavior", () => {
     expect(await declarations("dock", "gap")).toEqual([".dock{gap:calc(var(--spacing)*1)}"]);
   });
 
+  it("lets a long navbar brand grow above its minimum height (teacss-rs #944)", async () => {
+    expect(await declarations("navbar-brand", "height")).toEqual([]);
+    expect(await declarations("navbar-brand", "min-height")).toEqual([".navbar-brand{min-height:calc(var(--spacing)*9)}", "@media (min-width:768px) .navbar-brand{min-height:calc(var(--spacing)*8)}"]);
+  });
+
   it("bounds hero layering to one shrinkable column and wraps long content", async () => {
     expect(await declarations("hero", "grid-template-columns")).toEqual([".hero{grid-template-columns:minmax(0,1fr)}"]);
     expect(await declarations("hero-content", "min-inline-size")).toEqual([".hero-content{min-inline-size:0}"]);

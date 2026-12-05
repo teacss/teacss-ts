@@ -400,4 +400,13 @@ export async function checkGeist(page, fixture, result, check) {
   const row = await joinCorners(["md-first", "md-last", "own-first"]);
   check("below md the join is a row again", row["md-first"] === "6px 0px 0px 6px" && row["md-last"] === "0px 6px 6px 0px", row);
   check("the bare join--block keeps a product's rd:2x", row["own-first"] === "4px 4px 0px 0px", row);
+  for (const width of [1280, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    const brands = await page.evaluate(() => {
+      const long = document.getElementById("brand-long");
+      return { scrollHeight: long.scrollHeight, clientHeight: long.clientHeight, short: document.getElementById("brand-short").getBoundingClientRect().height };
+    });
+    check(`a long navbar brand holds all of its lines at ${width}px`, brands.scrollHeight <= brands.clientHeight, brands);
+    check(`a one-line navbar brand keeps its height at ${width}px`, brands.short === (width === 320 ? 36 : 32), brands);
+  }
 }
