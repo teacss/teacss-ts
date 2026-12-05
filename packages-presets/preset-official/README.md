@@ -427,7 +427,8 @@ The rotated separator is shifted to its visual centre, mirrored in RTL.
 ### Toolbar structure
 
 `toolbar` is a bordered, padded horizontal flex container with local horizontal
-scrolling. `toolbar-group` keeps related controls together without shrinking.
+scrolling that clips menus as `card` does. `toolbar-group` keeps related controls
+together without shrinking.
 Verify focus scrolling in target browsers: partially visible controls may need
 consumer-owned `scrollIntoView({ block: "nearest", inline: "nearest" })`, as the
 specimen demonstrates. Root scroll padding matches its padding to leave space
