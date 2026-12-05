@@ -173,8 +173,8 @@ describe("createConditionVariant (core, vocabulary-free skeleton)", () => {
       rules: [[/^p:(\d+)$/, ([, n]) => ({ padding: `${n}px` })]],
     });
 
-    const joined = (await gen.generate("p:4@left\0right@tail", { preflights: false, minify: true })).css;
-    const split = (await gen.generate("p:4@left@right\0tail", { preflights: false, minify: true })).css;
+    const joined = (await gen.generate(["p:4@left\0right@tail"], { preflights: false, minify: true })).css;
+    const split = (await gen.generate(["p:4@left@right\0tail"], { preflights: false, minify: true })).css;
 
     expect(joined.includes(".joined-left.joined-tail{padding:4px;}")).toEqual(true);
     expect(split.includes(".split-left.split-tail{padding:4px;}")).toEqual(true);

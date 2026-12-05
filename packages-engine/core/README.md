@@ -35,7 +35,9 @@ manage a build tool, or compose runtime class strings.
 Rule declaration tuples use `[property, value, operators?]`. Core serializes
 the property and value; the optional third slot is available to custom
 processors. The default extractor supports quoted and valid unquoted HTML class
-attributes, along with JavaScript, TypeScript, JSX, TSX, and MDX source.
+attributes, along with JavaScript, TypeScript, JSX, TSX, and MDX source. Code
+with a NUL byte in the first 8 KiB of its UTF-8, such as an image's bytes, is
+binary: `applyExtractors` and `generate()` extract no tokens from it.
 
 ## Rule and shortcut names
 
