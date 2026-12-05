@@ -37,6 +37,15 @@ export const EXACT_AUDIT_ALLOWANCES = [
     },
   },
   {
+    // Fixed only in 14.0.6; the Storybook docgen plugin requires ^13 and rimraf ^7. Both are dev tooling with this repository's own roots and no absolute ignore patterns.
+    advisoryId: "GHSA-c6wh-w8c3-cv3g",
+    packageName: "glob",
+    pathsByVersion: {
+      "13.0.6": ["glob@13.0.6 > @joshwooding/vite-plugin-react-docgen-typescript@0.7.0 > @storybook/react-vite@10.6.2 > dev @teacss/workspace"],
+      "7.2.3": ["glob@7.2.3 > @devjskit/rimraf@1.0.0 > dev @teacss/workspace"],
+    },
+  },
+  {
     // Fixed only in 11.0.8; nx pins 10.2.5 exactly and glob 13 requires ^10. Dev tooling never escapes untrusted input.
     advisoryId: "GHSA-c859-jr93-m5j4",
     packageName: "minimatch",
