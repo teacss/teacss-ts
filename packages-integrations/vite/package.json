@@ -1,6 +1,6 @@
 {
   "name": "@teacss/vite-ts",
-  "version": "10.0.0",
+  "version": "10.0.1",
   "description": "Vite plugin for TeaCSS.",
   "homepage": "https://css.teakit.org",
   "funding": "https://github.com/sponsors/billgo",
