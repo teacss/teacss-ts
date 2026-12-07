@@ -1,0 +1,20 @@
+# gitleaks generic-api-key false positives: Storybook coverage "key" fields and a spec sentence.
+164944d9f5e952ea1913ba5bb6785a6b515c2191:.storybook/coverage.generated.json:generic-api-key:8200
+164944d9f5e952ea1913ba5bb6785a6b515c2191:.storybook/coverage.generated.json:generic-api-key:8374
+164944d9f5e952ea1913ba5bb6785a6b515c2191:.storybook/coverage.generated.json:generic-api-key:8548
+164944d9f5e952ea1913ba5bb6785a6b515c2191:.storybook/coverage.generated.json:generic-api-key:8722
+164944d9f5e952ea1913ba5bb6785a6b515c2191:.storybook/coverage.generated.json:generic-api-key:8896
+164944d9f5e952ea1913ba5bb6785a6b515c2191:.storybook/coverage.generated.json:generic-api-key:9070
+164944d9f5e952ea1913ba5bb6785a6b515c2191:.storybook/coverage.generated.json:generic-api-key:9244
+164944d9f5e952ea1913ba5bb6785a6b515c2191:.storybook/coverage.generated.json:generic-api-key:9418
+164944d9f5e952ea1913ba5bb6785a6b515c2191:.storybook/coverage.generated.json:generic-api-key:9592
+09651a8b710b4cd66caf23e43715baa1f5e92c8d:docs/specs/v02.01-shape-driven-merge.md:generic-api-key:701
+.storybook/coverage.generated.json:generic-api-key:1928
+.storybook/coverage.generated.json:generic-api-key:2090
+.storybook/coverage.generated.json:generic-api-key:2252
+.storybook/coverage.generated.json:generic-api-key:2414
+.storybook/coverage.generated.json:generic-api-key:2576
+.storybook/coverage.generated.json:generic-api-key:2738
+.storybook/coverage.generated.json:generic-api-key:2900
+.storybook/coverage.generated.json:generic-api-key:3062
+.storybook/coverage.generated.json:generic-api-key:3224
