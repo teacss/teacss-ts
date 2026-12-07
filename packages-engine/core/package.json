@@ -1,6 +1,6 @@
 {
   "name": "@teacss/core",
-  "version": "10.0.0",
+  "version": "10.0.1",
   "description": "TeaCSS engine core — token parsing, condition resolution, rule matching, and CSS generation.",
   "homepage": "https://css.teakit.org",
   "funding": "https://github.com/sponsors/billgo",

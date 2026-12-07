@@ -72,7 +72,7 @@
     },
     "packages-engine/autocomplete": {
       "name": "@teacss/autocomplete",
-      "version": "10.0.0",
+      "version": "10.0.1",
       "dependencies": {
         "@teacss/core": "workspace:*",
         "fzf": "catalog:",
@@ -81,7 +81,7 @@
     },
     "packages-engine/config": {
       "name": "@teacss/config",
-      "version": "10.0.0",
+      "version": "10.0.1",
       "dependencies": {
         "@teacss/core": "workspace:*",
         "consola": "catalog:",
@@ -95,18 +95,18 @@
     },
     "packages-engine/core": {
       "name": "@teacss/core",
-      "version": "10.0.0",
+      "version": "10.0.1",
     },
     "packages-engine/rule-helpers": {
       "name": "@teacss/rule-helpers",
-      "version": "10.0.0",
+      "version": "10.0.1",
       "dependencies": {
         "@teacss/core": "workspace:*",
       },
     },
     "packages-engine/runtime": {
       "name": "@teacss/runtime",
-      "version": "10.0.0",
+      "version": "10.0.1",
       "dependencies": {
         "@jridgewell/remapping": "catalog:",
         "@teacss/config": "workspace:*",
@@ -121,7 +121,7 @@
     },
     "packages-integrations/cli": {
       "name": "@teacss/cli",
-      "version": "10.0.0",
+      "version": "10.0.1",
       "bin": {
         "teacss-cli": "./bin/teacss-cli.mjs",
       },
@@ -142,7 +142,7 @@
     },
     "packages-integrations/directives": {
       "name": "@teacss/directives",
-      "version": "10.0.0",
+      "version": "10.0.1",
       "dependencies": {
         "@teacss/config": "workspace:*",
         "@teacss/core": "workspace:*",
@@ -160,7 +160,7 @@
     },
     "packages-integrations/storybooks": {
       "name": "@teacss/storybooks",
-      "version": "10.0.0",
+      "version": "10.0.1",
       "peerDependencies": {
         "react": "^19.2.8",
         "react-dom": "^19.2.8",
@@ -168,7 +168,7 @@
     },
     "packages-integrations/vite": {
       "name": "@teacss/vite-ts",
-      "version": "10.0.0",
+      "version": "10.0.1",
       "dependencies": {
         "@jridgewell/remapping": "catalog:",
         "@teacss/config": "workspace:*",
@@ -188,7 +188,7 @@
     },
     "packages-presets/preset-icons": {
       "name": "@teacss/preset-icons",
-      "version": "10.0.0",
+      "version": "10.0.1",
       "dependencies": {
         "@iconify-json/bxl": "catalog:",
         "@iconify-json/carbon": "catalog:",
@@ -202,7 +202,7 @@
     },
     "packages-presets/preset-official": {
       "name": "@teacss/preset-official",
-      "version": "10.0.0",
+      "version": "10.0.1",
       "dependencies": {
         "@teacss/core": "workspace:*",
         "@teacss/preset-standard": "workspace:*",
@@ -213,7 +213,7 @@
     },
     "packages-presets/preset-standard": {
       "name": "@teacss/preset-standard",
-      "version": "10.0.0",
+      "version": "10.0.1",
       "dependencies": {
         "@teacss/core": "workspace:*",
         "@teacss/rule-helpers": "workspace:*",

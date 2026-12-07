@@ -1,6 +1,6 @@
 {
   "name": "@teacss/storybooks",
-  "version": "10.0.0",
+  "version": "10.0.1",
   "private": true,
   "description": "Private Storybook support components for the TeaCSS workspace.",
   "homepage": "https://css.teakit.org",

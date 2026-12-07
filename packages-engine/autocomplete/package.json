@@ -1,6 +1,6 @@
 {
   "name": "@teacss/autocomplete",
-  "version": "10.0.0",
+  "version": "10.0.1",
   "description": "TeaCSS suggestion engine — utility-class completions for a partial token or a position in a file.",
   "homepage": "https://css.teakit.org",
   "funding": "https://github.com/sponsors/billgo",
