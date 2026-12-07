@@ -78,6 +78,15 @@ def shape(font, text, features, weight=400):
     return {'glyphs': [font.getGlyphName(x.codepoint) for x in buffer.glyph_infos], 'advances': [x.x_advance for x in buffer.glyph_positions]}
 
 
+def portable(path):
+    path = Path(path)
+    if path.is_relative_to(ROOT):
+        return path.relative_to(ROOT).as_posix()
+    if path.is_relative_to(Path.home()):
+        return '~/' + path.relative_to(Path.home()).as_posix()
+    return str(path)
+
+
 def measure(path, index=0):
     f = TTFont(path, fontNumber=index, recalcTimestamp=False)
     os2, hhea = f['OS/2'], f['hhea']
@@ -90,7 +99,7 @@ def measure(path, index=0):
         xbounds[str(weight)] = list(pen.bounds)
     features = {tag: sorted(set(r.FeatureTag for r in f[tag].table.FeatureList.FeatureRecord)) for tag in ['GSUB', 'GPOS'] if tag in f and f[tag].table.FeatureList}
     return {
-        'path': str(path), 'sha256': sha(path), 'bytes': path.stat().st_size,
+        'path': portable(path), 'sha256': sha(path), 'bytes': path.stat().st_size,
         'collectionIndex': index, 'names': names(f), 'unitsPerEm': upm,
         'sxHeight': getattr(os2, 'sxHeight', None), 'xBoundsByWeight': xbounds,
         'xHeightRatio': xbounds['400'][3] / upm if xbounds else None,
@@ -172,7 +181,7 @@ for label, filename in {
     if path.exists():
         report['localFallbacks'][label] = measure(path)
     else:
-        report['localFallbacks'][label] = {'available': False, 'path': filename}
+        report['localFallbacks'][label] = {'available': False, 'path': portable(filename)}
 report['localUnavailable'] = ['Segoe UI', 'Liberation Sans', 'Liberation Mono', 'Consolas']
 
 fallbacks = ROOT / 'open-fallbacks'
