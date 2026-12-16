@@ -429,6 +429,10 @@ Nx and `@nx/js` require 23.2.1 or later to fix
 The `smol-toml@1.9.0` override fixes
 [quadratic TOML parsing](https://github.com/advisories/GHSA-r4xh-jqrq-34v2);
 Nx 23.2.1 still pins 1.6.1. Remove the override when Nx accepts a patched release.
+The `semver@^6` (6.3.2) and `semver@^7` (7.8.6) overrides fix
+[range-parsing ReDoS](https://github.com/advisories/GHSA-rfgr-cjwv-66j6):
+Babel's `^6.3.1` and the other `^7` ranges already accept the patches, and Nx
+23.2.1 pins 7.8.4. Remove them when Nx pins a patched release.
 The lockfile resolves `source-map-js@1.2.2` within its parents' existing ranges
 to fix [indexed map offsets](https://github.com/advisories/GHSA-68fv-2mgg-jv7q).
 
