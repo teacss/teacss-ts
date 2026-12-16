@@ -43,25 +43,25 @@ describe("release configuration", () => {
     }
   });
 
-  it("keeps every versioned package at 10.0.2", () => {
+  it("keeps every versioned package at 10.0.3", () => {
     const versions = readVersionedManifests()
       .map(({ manifest }) => `${manifest.name}@${manifest.version}`)
       .sort();
 
     expect(versions).toEqual([
-      "@teacss/autocomplete@10.0.2",
-      "@teacss/cli@10.0.2",
-      "@teacss/config@10.0.2",
-      "@teacss/core@10.0.2",
-      "@teacss/directives@10.0.2",
-      "@teacss/preset-icons@10.0.2",
-      "@teacss/preset-official@10.0.2",
-      "@teacss/preset-standard@10.0.2",
-      "@teacss/rule-helpers@10.0.2",
-      "@teacss/runtime@10.0.2",
-      "@teacss/storybooks@10.0.2",
-      "@teacss/vite-ts@10.0.2",
-      "@teacss/workspace@10.0.2",
+      "@teacss/autocomplete@10.0.3",
+      "@teacss/cli@10.0.3",
+      "@teacss/config@10.0.3",
+      "@teacss/core@10.0.3",
+      "@teacss/directives@10.0.3",
+      "@teacss/preset-icons@10.0.3",
+      "@teacss/preset-official@10.0.3",
+      "@teacss/preset-standard@10.0.3",
+      "@teacss/rule-helpers@10.0.3",
+      "@teacss/runtime@10.0.3",
+      "@teacss/storybooks@10.0.3",
+      "@teacss/vite-ts@10.0.3",
+      "@teacss/workspace@10.0.3",
     ]);
   });
 
@@ -70,7 +70,7 @@ describe("release configuration", () => {
     const versions = [...workspaceSection.matchAll(/^\s+"version": "([^"]+)",$/gm)].map((match) => match[1]);
 
     expect(versions.length).toEqual(12);
-    expect([...new Set(versions)]).toEqual(["10.0.2"]);
+    expect([...new Set(versions)]).toEqual(["10.0.3"]);
   });
 
   it("keeps the partial-release runbook pinned to the release version", () => {
