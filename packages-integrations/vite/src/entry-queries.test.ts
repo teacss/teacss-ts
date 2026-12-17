@@ -88,3 +88,34 @@ it("dev serves the entry imported with ?url as its URL and with ?raw or ?inline 
     await server.close();
   }
 });
+
+it("dev serves CSS at the URL a ?url import exports, and that CSS and ?raw follow new tokens", async () => {
+  const root = fixture({ "main.tsx": 'export const used = "p:4";\n' });
+  const server = await createServer({ root, configFile: false, logLevel: "silent", server: { port: 0, host: "127.0.0.1" }, optimizeDeps: { noDiscovery: true }, plugins: pluginTeacss({ presets: [presetStandard()] }) });
+  try {
+    await server.listen();
+    const address = server.httpServer?.address();
+    const origin = `http://127.0.0.1:${typeof address === "object" && address ? address.port : 0}`;
+    await server.transformRequest("/main.tsx");
+    const href = /export default "([^"]+)"/.exec((await server.transformRequest("\0/__tea.css?url"))?.code ?? "")?.[1];
+    expect(href).toBe("/__tea.css");
+    const stylesheet = async () => {
+      const response = await fetch(`${origin}${href}`, { headers: { accept: "text/css" } });
+      return { type: response.headers.get("content-type"), css: await response.text() };
+    };
+    const before = await stylesheet();
+    expect(before.type).toContain("text/css");
+    expect(before.css).toContain(".p\\:4");
+    expect(before.css).not.toContain("createHotContext");
+    expect((await server.transformRequest("\0/__tea.css?raw"))?.code).not.toContain(".p\\\\:9");
+
+    writeFileSync(join(root, "taught.tsx"), 'export const taught = "p:9";\n');
+    await server.transformRequest("/taught.tsx");
+    let after = before;
+    for (const deadline = Date.now() + 3000; Date.now() < deadline && !after.css.includes(".p\\:9"); await new Promise((resolve) => setTimeout(resolve, 50))) after = await stylesheet();
+    expect(after.css).toContain(".p\\:9");
+    expect((await server.transformRequest("\0/__tea.css?raw"))?.code).toContain(".p\\\\:9");
+  } finally {
+    await server.close();
+  }
+}, 20_000);

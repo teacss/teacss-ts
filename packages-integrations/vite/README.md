@@ -24,7 +24,8 @@ import "virtual:teacss.css";
 `virtual:teacss.css?inline` and `virtual:teacss.css?raw` import the generated
 CSS as a string. `virtual:teacss.css?url` imports a URL: in a build it names an
 emitted stylesheet, and in dev it names the entry, which serves the current CSS.
-In dev, only the plain import and `?url` follow source changes.
+In dev, each of them returns the current CSS when it is requested again, and
+only the plain import updates the page through HMR.
 
 A dev server restart, including one that Vite runs when a `.env` file changes,
 keeps the generated CSS updating. With Vite 8.4 or later, a failed restart does

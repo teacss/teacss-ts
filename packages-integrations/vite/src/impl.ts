@@ -43,7 +43,7 @@ const PLACEHOLDER_IN_JS_RE = (() => {
 })();
 
 /** Queries the resolved entry keeps, because they change what an import of it returns. */
-const ENTRY_QUERY_RE = /[?&](?:inline|raw|url|transform-only)(?:&|$)/;
+const ENTRY_QUERY_RE = /[?&](?:direct|inline|raw|url|transform-only)(?:&|$)/;
 const URL_QUERY_RE = /[?&]url(?:&|$)/;
 const RAW_QUERY_RE = /[?&]raw(?:&|$)/;
 
@@ -530,6 +530,12 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
         const processedVersion = entryClientReady ? reloadedEntryInvalidationVersion : processedEntryInvalidationVersion;
         if (server !== activeServer || processedVersion >= entryInvalidationVersion) return;
         const version = entryInvalidationVersion;
+        // A request with a kept query, such as the <link> a ?url import feeds (?direct), has a module of its own.
+        for (const environment of Object.values(activeServer.environments ?? {})) {
+          for (const [id, variant] of environment.moduleGraph.idToModuleMap) {
+            if (id !== resolvedEntry && isEntryId(id)) environment.moduleGraph.invalidateModule(variant);
+          }
+        }
         const mod = activeServer.moduleGraph.getModuleById(resolvedEntry);
         // No loaded client currently consumes the virtual entry. Treat this
         // version as settled: a later request loads fresh CSS directly, while
