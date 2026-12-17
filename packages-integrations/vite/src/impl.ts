@@ -35,6 +35,18 @@ const BUILD_PLACEHOLDER_RE = new RegExp(`#${CSS_PLACEHOLDER.slice(1)}\\s*\\{\\s*
  */
 const MINIFIED_PLACEHOLDER = `${CSS_PLACEHOLDER};`;
 
+/** Either placeholder inside a JavaScript string literal, where a line break or a tab can be an escape sequence. */
+const PLACEHOLDER_IN_JS_RE = (() => {
+  const name = CSS_PLACEHOLDER.slice(1);
+  const space = "(?:\\s|\\\\[nrt])*";
+  return new RegExp(`#${name}${space}\\{${space}--${name}${space}:${space}0${space};?${space}\\}|${CSS_PLACEHOLDER};`, "g");
+})();
+
+/** Queries the resolved entry keeps, because they change what an import of it returns. */
+const ENTRY_QUERY_RE = /[?&](?:direct|inline|raw|url|transform-only)(?:&|$)/;
+const URL_QUERY_RE = /[?&]url(?:&|$)/;
+const RAW_QUERY_RE = /[?&]raw(?:&|$)/;
+
 /** Collapse the initial module crawl and bursty source transforms into one CSS update. */
 const ENTRY_INVALIDATION_DEBOUNCE_MS = 20;
 
@@ -277,6 +289,9 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
   let easingVisitor: LightningCSSOptions["visitor"];
   let userVisitor: LightningCSSOptions["visitor"];
   let server: ViteDevServer | undefined;
+  // The server an in-place restart replaces. Vite configures the new server before it closes the old one,
+  // and keeps the old one when the restart fails, so this lives until one of the two closes.
+  let replaced: { server: ViteDevServer; config: ResolvedConfig | undefined; clientReady: boolean } | undefined;
   let disposeInvalidation: (() => void) | undefined;
   let entryClientReady = false;
   let removeEntryReadyListener: (() => void) | undefined;
@@ -368,6 +383,10 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
       for (const file of entryDiscoveryFiles) nextSources.add(normalizePath(join(target, file)));
     }
     configSources = nextSources;
+  }
+
+  function isEntryId(id: string) {
+    return id === resolvedEntry || id.startsWith(`${resolvedEntry}?`) || id.startsWith(`\0${resolvedEntry}?`);
   }
 
   async function resolveEntryId() {
@@ -511,6 +530,12 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
         const processedVersion = entryClientReady ? reloadedEntryInvalidationVersion : processedEntryInvalidationVersion;
         if (server !== activeServer || processedVersion >= entryInvalidationVersion) return;
         const version = entryInvalidationVersion;
+        // A request with a kept query, such as the <link> a ?url import feeds (?direct), has a module of its own.
+        for (const environment of Object.values(activeServer.environments ?? {})) {
+          for (const [id, variant] of environment.moduleGraph.idToModuleMap) {
+            if (id !== resolvedEntry && isEntryId(id)) environment.moduleGraph.invalidateModule(variant);
+          }
+        }
         const mod = activeServer.moduleGraph.getModuleById(resolvedEntry);
         // No loaded client currently consumes the virtual entry. Treat this
         // version as settled: a later request loads fresh CSS directly, while
@@ -592,6 +617,29 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
     removeServerCloseListener = undefined;
     server = undefined;
     entryInvalidationTask = undefined;
+  }
+
+  function bindServer(_server: ViteDevServer, clientReady = false) {
+    disposeServerBindings();
+    server = _server;
+    entryClientReady = clientReady;
+    const entryReady = () => {
+      if (server !== _server) return;
+      entryClientReady = true;
+      if (reloadedEntryInvalidationVersion < entryInvalidationVersion) scheduleEntryInvalidation();
+    };
+    _server.hot?.on(ENTRY_READY_EVENT, entryReady);
+    removeEntryReadyListener = () => _server.hot?.off(ENTRY_READY_EVENT, entryReady);
+    if (_server.httpServer) {
+      const close = () => {
+        if (server === _server) {
+          disposeBindings();
+          void closeDeclarationWatcher();
+        }
+      };
+      _server.httpServer.once("close", close);
+      removeServerCloseListener = () => _server.httpServer?.off("close", close);
+    }
   }
 
   function ensureInvalidationBinding() {
@@ -793,8 +841,9 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
     },
 
     configureServer(_server) {
-      disposeServerBindings();
-      server = _server;
+      // A replaced server still on record means the last restart failed and Vite never closed its new server.
+      if (!replaced && server?.environments && server !== _server) replaced = { server, config: server.config, clientReady: entryClientReady };
+      bindServer(_server);
       _server.middlewares?.use((request, response, next) => {
         const prefix = `${_server.config.base}__teacss_fonts/`;
         const pathname = request.url?.split("?", 1)[0];
@@ -807,26 +856,26 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
       void startDeclarationWatcher().catch((error) => _server.config?.logger.error(String(error)));
       // Regenerate the virtual stylesheet when the config reloads.
       ensureInvalidationBinding();
-      const entryReady = () => {
-        if (server !== _server) return;
-        entryClientReady = true;
-        if (reloadedEntryInvalidationVersion < entryInvalidationVersion) scheduleEntryInvalidation();
-      };
-      _server.hot?.on(ENTRY_READY_EVENT, entryReady);
-      removeEntryReadyListener = () => _server.hot?.off(ENTRY_READY_EVENT, entryReady);
-      if (_server.httpServer) {
-        const close = () => {
-          if (server === _server) {
-            disposeBindings();
-            void closeDeclarationWatcher();
-          }
-        };
-        _server.httpServer.once("close", close);
-        removeServerCloseListener = () => _server.httpServer?.off("close", close);
-      }
     },
 
     async closeBundle() {
+      const environment = this?.environment;
+      const owns = (candidate: ViteDevServer | undefined) => environment !== undefined && candidate?.environments?.[environment.name] === environment;
+      if (environment && server?.environments && !owns(server)) {
+        // Another server is closing: the one a restart replaced, or a build that shares these plugin instances.
+        if (owns(replaced?.server)) replaced = undefined;
+        return;
+      }
+      if (replaced && owns(server)) {
+        // A restart failed after its new server was configured, and Vite closes that server and keeps the old one.
+        const previous = replaced;
+        replaced = undefined;
+        resolvedViteConfig = previous.config ?? resolvedViteConfig;
+        bindServer(previous.server, previous.clientReady);
+        invalidateEntry();
+        return;
+      }
+      replaced = undefined;
       disposeBindings();
       if (isDev || !resolvedViteConfig?.build?.watch) await closeDeclarationWatcher();
     },
@@ -845,22 +894,37 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
     },
 
     async resolveId(id) {
-      if (ENTRY_IDS.has(id) || ENTRY_IDS.has(id.replace(/^\//, ""))) return resolvedEntry;
-      if (id.startsWith(`${resolvedEntry}?`)) return resolvedEntry;
-      return null;
+      const queryStart = id.indexOf("?");
+      const path = queryStart < 0 ? id : id.slice(0, queryStart);
+      const query = queryStart < 0 ? "" : id.slice(queryStart);
+      if (!ENTRY_IDS.has(path) && !ENTRY_IDS.has(path.replace(/^\//, "")) && !(query && (path === resolvedEntry || path === `\0${resolvedEntry}`))) return null;
+      if (!ENTRY_QUERY_RE.test(query)) return resolvedEntry;
+      // The dev server checks that an id with ?raw, ?url or ?inline is a file it may read, unless the id is virtual.
+      return `${isDev ? "\0" : ""}${resolvedEntry}${query}`;
     },
 
     async load(id) {
-      if (id !== resolvedEntry) return null;
-      // Dev serves the freshly generated CSS; build emits a marker that
-      // `generateBundle` rewrites once every module has been scanned.
-      if (isDev) return await generateDevCss();
-      buildEntryLoaded = true;
-      return (this.environment?.config?.build?.cssMinify ?? resolvedViteConfig?.build?.cssMinify) === "esbuild" ? MINIFIED_PLACEHOLDER : BUILD_PLACEHOLDER;
+      if (!isEntryId(id)) return null;
+      if (URL_QUERY_RE.test(id)) {
+        // In a build vite:css turns the import into a CSS file, as for a stylesheet on disk; in dev the entry's URL serves the current CSS.
+        if (!isDev) return null;
+        const config = this.environment?.config ?? resolvedViteConfig;
+        return `export default ${JSON.stringify(`${config?.server?.origin ?? ""}${config?.base ?? "/"}${resolvedEntry.slice(1)}`)}`;
+      }
+      // Dev serves the freshly generated CSS; build emits a marker that `renderChunk`
+      // and `generateBundle` rewrite once every module has been scanned.
+      let css: string;
+      if (isDev) css = await generateDevCss();
+      else {
+        buildEntryLoaded = true;
+        css = (this.environment?.config?.build?.cssMinify ?? resolvedViteConfig?.build?.cssMinify) === "esbuild" ? MINIFIED_PLACEHOLDER : BUILD_PLACEHOLDER;
+      }
+      // Vite keeps a ?raw id out of its CSS pipeline, so the module must be JavaScript.
+      return RAW_QUERY_RE.test(id) ? { code: `export default ${JSON.stringify(css)}`, map: { mappings: "" }, moduleType: "js" } : css;
     },
 
     async transform(code, id) {
-      if (id === resolvedEntry) return null;
+      if (isEntryId(id)) return null;
       // Run the source transformers in enforce order so `pre` transformers
       // (e.g. `transformerCompileClass`, which rewrites `:css: …` before
       // extraction) and `default` ones (e.g. `@apply` in `.css`) both fire. Each
@@ -932,8 +996,10 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
         let finalSource = await renderFonts(file.fileName);
 
         for (const output of Object.values(bundle)) {
-          if (output.type === "chunk" && output.viteMetadata?.importedCss.has(file.fileName)) {
-            for (const fontFile of fontFiles) output.viteMetadata.importedAssets.add(fontFile);
+          // A chunk lists a stylesheet imported with ?url among its assets.
+          const metadata = output.type === "chunk" ? output.viteMetadata : undefined;
+          if (metadata?.importedCss.has(file.fileName) || metadata?.importedAssets.has(file.fileName)) {
+            for (const fontFile of fontFiles) metadata.importedAssets.add(fontFile);
           }
         }
 
@@ -990,6 +1056,11 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
           }
           if (output.type === "chunk") {
             output.code = replaceVitePreloadReference(output.code, file.fileName, nextFileName);
+            // A chunk that imports the entry with ?url holds the stylesheet's URL, which ends in its hashed name.
+            if (output.viteMetadata?.importedAssets.delete(file.fileName)) {
+              output.viteMetadata.importedAssets.add(nextFileName);
+              output.code = output.code.replaceAll(basename(file.fileName), basename(nextFileName));
+            }
           } else if (output !== file && typeof output.source === "string") {
             if (manifestFileNames.has(output.fileName)) {
               output.source = replaceManifestReference(output.source, file.fileName, nextFileName);
@@ -1017,6 +1088,32 @@ export function createTeacssPlugins<Theme extends object>(configOrPath?: TeacssV
     },
     augmentChunkHash() {
       return finalizedBuildCssHash;
+    },
+    // An entry imported with ?inline or ?raw, and the styles vite:css-post injects into an iife or umd chunk,
+    // reach the chunk as a string. The chunk's hash already follows the generated CSS through augmentChunkHash.
+    async renderChunk(code, chunk) {
+      if (isDev || code.search(PLACEHOLDER_IN_JS_RE) === -1) return null;
+      const config = this.environment?.config ?? resolvedViteConfig;
+      let css = finalizedBuildCss ?? (await finalizeBuildCss(this.environment?.config?.build?.cssMinify));
+      // No static font URL is right for every page that uses the CSS with a relative base or in a library, so the fonts stay embedded there.
+      if (config && config.base !== "./" && config.base !== "" && !config.build.lib) {
+        const fontReferences = buildFontReferences.get(this.environment ?? ctx) ?? new Map<string, string>();
+        buildFontReferences.set(this.environment ?? ctx, fontReferences);
+        css = (
+          await rewriteBundledAssets(css, (asset) => {
+            let reference = fontReferences.get(asset.digest);
+            if (!reference) {
+              reference = this.emitFile({ type: "asset", name: bundledAssetName(asset), source: asset.bytes });
+              fontReferences.set(asset.digest, reference);
+            }
+            const fileName = this.getFileName(reference);
+            chunk.viteMetadata?.importedAssets.add(fileName);
+            return `${decodeURI(config.base)}${fileName}`;
+          })
+        ).toString();
+      }
+      const literal = JSON.stringify(css).slice(1, -1).replace(/['`$]/g, "\\$&");
+      return { code: code.replace(PLACEHOLDER_IN_JS_RE, () => literal), map: null };
     },
     generateBundle: {
       order: "post",
