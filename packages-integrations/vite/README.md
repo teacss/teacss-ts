@@ -21,6 +21,15 @@ import "virtual:teacss.css";
 @teacss;
 ```
 
+`virtual:teacss.css?inline` and `virtual:teacss.css?raw` import the generated
+CSS as a string. `virtual:teacss.css?url` imports a URL: in a build it names an
+emitted stylesheet, and in dev it names the entry, which serves the current CSS.
+In dev, only the plain import and `?url` follow source changes.
+
+A dev server restart, including one that Vite runs when a `.env` file changes,
+keeps the generated CSS updating. With Vite 8.4 or later, a failed restart does
+too: Vite closes the new server and keeps the old one.
+
 The plugin looks for the CSS entry under the Vite root, in this order: the
 `package.json` `teacss.entry` path, `index.css`, then `src/index.css`. The last
 two count only when they contain a top-level `@teacss;`. With no entry and no

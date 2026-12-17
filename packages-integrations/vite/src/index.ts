@@ -67,6 +67,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       },
       transform: hook(1, "transform"),
       augmentChunkHash: hook(1, "augmentChunkHash"),
+      renderChunk: hook(1, "renderChunk"),
       generateBundle: { order: "post", handler: handler(1, "generateBundle") },
     },
     { name: "teacss:easing-source", enforce: "pre", transform: hook(2, "transform") },
