@@ -51,7 +51,7 @@ function blocksCommaCssVarFallback(raw: string) {
   return false;
 }
 
-export const presetStandard = definePreset<object, PresetStandardOptions>((options: PresetStandardOptions = {}) => {
+export const presetStandard = definePreset<PresetStandardOptions>((options: PresetStandardOptions = {}) => {
   const resolvedOptions: PresetStandardOptions = {
     ...options,
     preflight: options.preflight ?? "on-demand",

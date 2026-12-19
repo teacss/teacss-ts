@@ -2,8 +2,9 @@ import { expect, test } from "bun:test";
 import { createAutocomplete } from "@teacss/autocomplete";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "../src/index";
+import type { Theme } from "../src/types";
 
-const generator = await createGenerator({ presets: [presetStandard()] });
+const generator = await createGenerator<Theme>({ presets: [presetStandard()] });
 
 function colorValues(colors: Record<string, unknown>, path = ""): string[] {
   const values: string[] = [];
@@ -35,7 +36,7 @@ test("fuzzy matching fills a color property's list from a theme with six times a
   const shades = ["000", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
   const palette = Object.fromEntries(shades.map((shade) => [shade, "oklch(0.5 0.1 200)"]));
   const colors = Object.fromEntries(Array.from({ length: 200 }, (_, index) => [`synthetic${index}`, palette]));
-  const large = await createGenerator({ presets: [presetStandard()], theme: { colors } });
+  const large = await createGenerator<Theme>({ presets: [presetStandard()], theme: { colors } });
   const values = colorValues(large.config.theme.colors as Record<string, unknown>)
     .map((value) => `bg-color:${value}`)
     .sort(byLengthThenCodeUnits);
