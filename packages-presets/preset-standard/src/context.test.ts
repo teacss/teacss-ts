@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "./index";
+import type { Theme } from "./types";
 
 describe("html color context", () => {
   test("conditions use root appearance selectors without retired attributes or invalidation helpers", async () => {
@@ -70,7 +71,7 @@ describe("html color context", () => {
       ).rejects.toThrow(TypeError);
       expect(generator.config).toBe(previous);
     }
-    generator.config.theme.modes = { "\ud800": {} };
+    (generator.config.theme as Theme).modes = { "\ud800": {} };
     await expect(generator.generate("p:4")).rejects.toThrow(TypeError);
   });
 
